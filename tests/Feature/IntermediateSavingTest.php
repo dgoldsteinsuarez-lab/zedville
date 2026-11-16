@@ -108,7 +108,8 @@ class IntermediateSavingTest extends TestCase
         $this->assertSame(790.48, $this->fundTransfer($user));
     }
 
-    public function test_the_money_market_asks_only_for_the_tasks_from_the_intermediate(): void
+    /** From the Intermediate (2026-11-08), and since the plan costs a third at every level (2026-11-15). */
+    public function test_the_money_market_asks_only_for_the_tasks(): void
     {
         Carbon::setTestNow(Carbon::create(2026, 12, 27, 10, 0, 0, 'Europe/Berlin'));
         $intermediate = $this->student();
@@ -119,20 +120,21 @@ class IntermediateSavingTest extends TestCase
         $bank = app(BankTransferService::class);
 
         $this->assertNull($bank->moneyMarketLock($intermediate));
-        $this->assertSame('mm_locked_spend', $bank->moneyMarketLock($rookie));   // nothing spent yet
+        $this->assertNull($bank->moneyMarketLock($rookie));   // nothing spent yet
     }
 
-    public function test_spending_4_is_the_intermediates_own_plans_about_fifteen_percent(): void
+    public function test_spending_4_is_the_intermediates_own_plans_about_thirteen_percent(): void
     {
         $class = $this->classAt('Intermediate', 'Beach Day');
         $user = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id]);
         $budget = (float) Activity::where('title', 'Beach Day')->value('budget');
 
         $this->assertSame('mid', WantsPlanService::kindFor($user));
-        $this->assertSame(round(0.15 * WantsPlanService::salary() - $budget, 2), WantsPlanService::minimum('mid', $class->id));
+        // 13 % since the youth tax withholds 2 % (2026-11-09; it was 15 %), the plans Ƶ 330-480
+        $this->assertSame(round(0.13 * WantsPlanService::salary() - $budget, 2), WantsPlanService::minimum('mid', $class->id));
         $offers = WantsPlanService::offers($user);
         $this->assertCount(4, $offers);
-        $this->assertTrue($offers->every(fn ($p) => $p->kind === 'mid' && $p->monthlyCost() >= 410 && $p->monthlyCost() <= 560));
+        $this->assertTrue($offers->every(fn ($p) => $p->kind === 'mid' && $p->monthlyCost() >= 330 && $p->monthlyCost() <= 480));
         $this->assertSame('low', WantsPlanService::kindFor($this->student('Rookie')));
     }
 
@@ -172,9 +174,10 @@ class IntermediateSavingTest extends TestCase
         $intermediate = GradeLevel::where('name', 'Intermediate')->value('id');
         $rookie = GradeLevel::where('name', 'Rookie')->value('id');
 
+        // each level's own tasks first, the others under "Other levels" (App\Support\FinheroTaskCatalog, 2026-11-09)
         $this->actingAs($admin)->get('/admin/finhero/activities?level=' . $intermediate)->assertOk()
-            ->assertSee('How much have I saved?')->assertDontSee('Budget Rule')->assertDontSee('Needs, Wants &amp; Savings Match', false);
+            ->assertSeeInOrder(['How much have I saved?', 'Other levels', 'Budget Rule'])->assertDontSee('Needs, Wants &amp; Savings Match', false);
         $this->actingAs($admin)->get('/admin/finhero/activities?level=' . $rookie)->assertOk()
-            ->assertDontSee('How much have I saved?')->assertSee('Budget Rule');
+            ->assertSeeInOrder(['Budget Rule', 'Other levels', 'How much have I saved?']);
     }
 }

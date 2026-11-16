@@ -116,7 +116,7 @@ class FraudTest extends TestCase
         $this->assertSame(0.0, fmod((float) $loss->amount, 10));
         $this->assertSame(1, Mailbox::where('student_id', $fooled->id)->where('template', 'fraud-loss')->count());
         // covered with the fund (300 in it) or a loan only - never the current account
-        $this->assertSame((float) $loss->amount <= 300 ? ['fund', 'loan_6', 'loan_12'] : ['loan_6', 'loan_12'], array_keys(EmergencyService::options($loss, $fooled)));
+        $this->assertSame((float) $loss->amount <= 300 ? ['fund', 'loan_6'] : ['loan_6'], array_keys(EmergencyService::options($loss, $fooled)));
         $this->assertSame(EmergencyService::CHANGES_FRAUD, EmergencyService::changes($loss));
     }
 
@@ -142,8 +142,8 @@ class FraudTest extends TestCase
         $this->actingAs($wise)->get(route('fraud.lesson', $mail->token))->assertOk()->assertSee(__('fraud.safe_title'));
         $this->assertSame(0, Emergency::where('user_id', $wise->id)->count());
 
-        // month 7 is also B's second emergency: the fraud's loss doesn't stop it
-        $this->setDay('2026-10-08');
+        // month 8 is B's second emergency (two a year since 2026-11-09): the fraud's loss doesn't stop it
+        $this->setDay('2026-11-08');
         $emergency = EmergencyService::arrive($fooled);
         $this->assertInstanceOf(Emergency::class, $emergency);
         $this->assertSame(2, $emergency->number);

@@ -23,6 +23,7 @@
 @endphp
 <div class="zs-page" x-data="zsCheck()">
     <h1 class="zs-title">{{ __('savings_check.title') }}</h1>
+    <p style="margin:-6px 0 14px">@include('finhero._pisa-level')</p>
 
     <section class="zs-card">
         @if ($now['amount'] > 0)

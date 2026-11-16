@@ -41,7 +41,8 @@ class CitizenActivationController extends Controller
         $salary = ConsumerSurvey::salaryFor($user->id);
         // The fixed bills every citizen has (same as the simulated first
         // bank statement in the Needs, Wants & Savings Match).
-        $bills = ['rent' => 300.00, 'school_fees' => 1000.00, 'electricity' => 86.00, 'water' => 59.00, 'internet' => 20.00];
+        $bills = ['rent' => (float) config('zedville.rent', 580), 'school_fees' => (float) config('zedville.school_fees', 1000),
+            'electricity' => 86.00, 'water' => 59.00, 'internet' => 20.00];
 
         return view('citizen-activation.index', [
             'user' => $user,
@@ -310,7 +311,7 @@ class CitizenActivationController extends Controller
                 'serviceaddress' => $serviceAddress,
                 'bankname' => $request->bankname,
                 'bankaccountnumber' => $request->bankaccountnumber,
-                'amount' => config('zedville.rent', 300), // fixed rent
+                'amount' => config('zedville.rent', 580), // fixed rent
                 'startDate' => now(),
                 'signature' => $user->name,
                 'date' => now(),
@@ -349,7 +350,7 @@ class CitizenActivationController extends Controller
             'Utility - Electricity' => rand(60, 90),
             'Utility - Water' => rand(30, 60),
             'Internet' => 20,
-            'Rent' => config('zedville.rent', 300),
+            'Rent' => config('zedville.rent', 580),
             'School Fees' => config('zedville.school_fees', 1000),
         ];
 

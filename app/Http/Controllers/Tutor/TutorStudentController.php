@@ -81,8 +81,8 @@ class TutorStudentController extends Controller
 
         $student = User::where('role', 4)->findOrFail($studentId);
 
-        $engagementYear = $engagementCalc->getAcademicYear(now()->month, now()->year);
-        $finheroYear = $finheroCalc->getAcademicYear(now()->month, now()->year);
+        $engagementYear = $engagementCalc->getAcademicYear(now()->month, now()->year, $studentId);
+        $finheroYear = $finheroCalc->getAcademicYear(now()->month, now()->year, $studentId);
 
         $engagementHistory = StudentBadgeRecord::forStudent($studentId)->forYear($engagementYear)
             ->orderBy('year')->orderBy('month')->get();

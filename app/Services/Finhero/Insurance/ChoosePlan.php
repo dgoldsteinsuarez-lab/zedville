@@ -88,7 +88,8 @@ class ChoosePlan
             if ($refusal = InsuranceService::choose($user, (string) $input['plan'])) {
                 $policy = InsuranceService::current($user->id);
 
-                return ['complete' => false, 'error' => __('flash.' . $refusal, ['date' => self::date(InsuranceService::changeFrom($policy))])];
+                return ['complete' => false, 'error' => __('flash.' . $refusal, ['date' => self::date(InsuranceService::changeFrom($policy)),
+                    'plan' => __('insurance.plan_' . InsuranceService::DEFAULT)])];
             }
             $chosen = InsuranceService::current($user->id);
         }

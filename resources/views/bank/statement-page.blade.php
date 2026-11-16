@@ -81,6 +81,9 @@
                                     @if ($line['memo'])
                                         <div class="zb-small">“{{ $line['memo'] }}”</div>
                                     @endif
+                                    @if ($line['receipt'] ?? null)
+                                        <div class="zb-small zb-noprint"><a href="{{ $line['receipt'] }}">🧾 {{ __('shop.receipt.link') }}</a></div>
+                                    @endif
                                 </td>
                                 <td class="num zb-in">{{ $line['in'] !== null ? zeds($line['in']) : '' }}</td>
                                 <td class="num">{{ $line['out'] !== null ? zeds($line['out']) : '' }}</td>

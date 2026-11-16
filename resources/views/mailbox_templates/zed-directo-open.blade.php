@@ -9,7 +9,8 @@
 
 <p><strong>{{ __('mail.dear', ['name' => $user->display_name]) }}</strong></p>
 <p>{{ __('mail.zed-directo-open.what', ['month' => $label]) }}</p>
-<p>{{ __('mail.zed-directo-open.offer', ['savings' => $pct('zd_savings'), 'deposit' => $pct('zd_deposit')]) }}</p>
+{{-- without the deposit in the Intermediate (App\Support\LevelFeatures 'zd_deposit') --}}
+<p>{{ __(\App\Services\ZedDirecto::deposits($user) ? 'mail.zed-directo-open.offer' : 'mail.zed-directo-open.offer_simple', ['savings' => $pct('zd_savings'), 'deposit' => $pct('zd_deposit')]) }}</p>
 <p>{{ __('mail.zed-directo-open.compare') }} <a href="{{ route('zeddirecto.index') }}">{{ __('mail.zed-directo-open.link') }}</a></p>
 <br>
 <p>{{ __('mail.sincerely') }}<br><strong>{{ __('mail.zed-directo-open.sign') }}</strong></p>

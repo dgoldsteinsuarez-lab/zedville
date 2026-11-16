@@ -11,7 +11,7 @@
         for the whole class, the next four every month. A class has <strong>Low Spending 4</strong>, next to its Low Spending activity:
         together at least {{ round(\App\Services\WantsPlanService::LOW_TOTAL * 100) }}% of the salary (Ƶ {{ number_format(\App\Services\WantsPlanService::LOW_TOTAL * $salary, 2) }}), so only the
         plans that reach it with that activity's budget are offered; or <strong>High Spending 4</strong>, on its own: every plan more than {{ round(\App\Services\WantsPlanService::HIGH_MIN * 100) }}%
-        (Ƶ {{ number_format(\App\Services\WantsPlanService::HIGH_MIN * $salary, 2) }}). Classes from the <strong>Intermediate</strong> on have their own, cheaper plans:
+        (Ƶ {{ number_format(\App\Services\WantsPlanService::HIGH_MIN * $salary, 2) }}). Classes from the <strong>Intermediate</strong> on have their own plans:
         with the Low Spending activity about {{ round(\App\Services\WantsPlanService::MID_TOTAL * 100) }}% (Ƶ {{ number_format(\App\Services\WantsPlanService::MID_TOTAL * $salary, 2) }}),
         because they save as much as they can and give 4-6% to a charity.
         A plan is a Want, paid from the current account; a payment there's no money for waits and is paid as soon as there is -

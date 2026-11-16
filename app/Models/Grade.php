@@ -27,10 +27,14 @@ class Grade extends Model
         'default_language',
         'language_level',
         'start_month',
+        'end_month',
+        'tax_month',
     ];
 
     protected $casts = [
         'start_month' => 'integer',
+        'end_month' => 'integer',
+        'tax_month' => 'integer',
     ];
 
     /** The Grade's language choice, as SchoolClass language columns. */

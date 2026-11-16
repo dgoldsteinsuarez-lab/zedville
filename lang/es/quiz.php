@@ -8,4 +8,9 @@ return [
     'all_right' => '¡Todo bien! Tarea hecha.',
     'not_right' => '{1} :count respuesta no está bien todavía. Revísala y vuelve a intentarlo.|[2,*] :count respuestas no están bien todavía. Revísalas y vuelve a intentarlo.',
     'error' => 'No se ha podido comprobar. Inténtalo otra vez.',
+    // the PISA levels of a task and of each question, and the help at the end (2026-11-15)
+    'pisa' => 'Nivel PISA :level',
+    'pisa_range' => 'Niveles PISA :from–:to',
+    'help' => '¿Necesitas ayuda?',
+    'same_picture' => 'La misma imagen de arriba',
 ];

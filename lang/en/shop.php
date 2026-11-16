@@ -133,4 +133,33 @@ return [
         'also_unavailable' => 'That item is currently unavailable too.',
         'not_in_diet' => 'That item is not part of your diet catalog.',
     ],
+
+    // The Supermarket's shelf labels: the price per kilo, litre or unit (App\Support\UnitPrice)
+    'unit' => [
+        'hint' => 'Next to each price you see the price per kilo, litre or unit: use it to compare products of different sizes.',
+        'per' => ['kg' => '/kg', 'l' => '/L', 'unit' => '/unit'],
+        'short' => ['kg' => 'kg', 'l' => 'L'],
+        'loose' => ['kg' => 'Price per kilo', 'l' => 'Price per litre', 'unit' => 'Price per unit'],
+        'units' => '{1} :n unit|[2,*] :n units',
+    ],
+
+    // The receipt after paying (OrderController::receipt)
+    'receipt' => [
+        'title' => 'Receipt',
+        'see' => 'See your receipt',
+        'link' => 'Receipt',
+        'number' => 'Receipt no. :n',
+        'item' => 'Item',
+        'amount' => 'Amount',
+        'total' => 'Total',
+        'paid_debit' => 'Paid by debit card ···· :last4',
+        'paid_credit' => 'Paid by credit card',
+        'thanks' => 'Thank you for your purchase!',
+        'keep' => 'Keep your receipt: it shows what you paid, you need it to return something, and you can check it against your bank statement.',
+        'print' => 'Print',
+        // the VAT inside the total (config zedville.vat)
+        'vat' => 'VAT included (:rate)',
+        'vat_base' => 'Total before VAT',
+        'vat_note' => 'Prices in Zedville already include VAT (:rate), the tax on what you buy. The shop pays it to the Tax Office. In real life the rate depends on the country and on the product.',
+    ],
 ];

@@ -68,7 +68,7 @@
                                     <td>
                                         <div class="actionBtns d-flex align-items-center justify-content-end">
 
-                                            @php $libraryModule = $type == 'library' ? $libraryModules->firstWhere('module_key', $a->activity_key) : null; @endphp
+                                            @php $libraryModule = $type == 'library' ? $libraryModules->concat($otherLibraryModules ?? collect())->firstWhere('module_key', $a->activity_key) : null; @endphp
                                             @if ($libraryModule && auth()->user()->isSuperAdmin())
                                                 <!-- QUESTIONS (shared by every class the module is assigned to - Super Admin only).
                                                      A text button, not tableActionBtn: that one is a 24px icon square and
@@ -138,34 +138,34 @@
                                     @foreach($libraryModules as $module)
                                         <option value="{{ $module->module_key }}">{{ $module->title }}</option>
                                     @endforeach
+                                    {{-- the other levels' Libraries, each under its level: they can be assigned too --}}
+                                    @foreach (($otherLibraryModules ?? collect())->groupBy(fn ($m) => \App\Support\AdminLevel::names($m->levels)) as $levelNames => $modules)
+                                        <optgroup label="Other levels: {{ $levelNames }}">
+                                            @foreach ($modules as $module)
+                                                <option value="{{ $module->module_key }}">{{ $module->title }}</option>
+                                            @endforeach
+                                        </optgroup>
+                                    @endforeach
                                 @else
-                                    {{-- Tasks 3 and 4 teach 50/30/20, for Junior and Rookie; Task 5 replaces them
-                                         and the Match from the Intermediate on (Daniel, 2026-11-04) --}}
-                                    @php $taskLevel = (int) optional(\App\Support\AdminLevel::current())->sort_order; @endphp
-                                    <option value="task_1">Classify Your Salary</option>
-                                    <option value="task_2">Budget Calculations</option>
-                                    @if (!$taskLevel || $taskLevel < \App\Support\Level::INTERMEDIATE)
-                                        <option value="task_3">Budget Rule</option>
-                                        <option value="task_4">IT TASK 4 Budgeting</option>
-                                    @endif
-                                    @if (!$taskLevel || $taskLevel >= \App\Support\Level::INTERMEDIATE)
-                                        <option value="task_5">How much have I saved? (Intermediate and up)</option>
-                                        {{-- compound interest (Daniel, 2026-11-08): financial education, not the Money Factory --}}
-                                        <option value="task_6">The snowball: compound interest (Intermediate and up)</option>
-                                        <option value="task_7">Who will have more? (Intermediate and up)</option>
-                                        <option value="task_8">The rule of 72 (Intermediate and up)</option>
-                                        {{-- the price rise of the level's second month (App\Services\PriceRise) --}}
-                                        <option value="task_9">What went up? (Intermediate, from month 2)</option>
-                                        <option value="task_10">My shopping, before and after (Intermediate, from month 2)</option>
-                                        <option value="task_11">What is my salary worth? (Intermediate, from month 2)</option>
-                                        <option value="task_12">How much is left to save? (Intermediate, from month 2)</option>
-                                        <option value="task_13">What is my money worth? (Intermediate, from month 2)</option>
-                                        <option value="task_14">Move the line: supply and demand (Intermediate, from month 2)</option>
-                                        {{-- the health insurance (App\Services\InsuranceService): Required in the level's first month --}}
-                                        <option value="task_15">Choose your health insurance (Intermediate, month 1, Required)</option>
-                                        {{-- the proposal's month 4 (credit) and month 3 (Money Market) activities, Required --}}
-                                        <option value="task_16">Compare two loans (Intermediate, month 4, Required)</option>
-                                        <option value="task_17">Your money grows (Intermediate, month 3, Required)</option>
+                                    {{-- The level's tasks first, the others' under "Other levels" (App\Support\FinheroTaskCatalog;
+                                         the lighter Intermediate, Daniel 2026-11-09): nothing is lost. Tasks 3 and 4 teach 50/30/20,
+                                         for Junior and Rookie; Task 5 replaces them and the Match from the Intermediate on. --}}
+                                    @php [$ownTasks, $otherTasks, $pisaTasks] = \App\Support\FinheroTaskCatalog::forLevel((int) optional(\App\Support\AdminLevel::current())->sort_order); @endphp
+                                    @foreach ($ownTasks as $taskKey => [$taskName, $taskLabel])
+                                        <option value="{{ $taskKey }}" data-name="{{ $taskName }}">{{ $taskLabel }}</option>
+                                    @endforeach
+                                    {{-- what the PISA questions ask (Finhero\Pisa, 2026-11-15): this level's first --}}
+                                    <optgroup label="PISA practice">
+                                        @foreach ($pisaTasks as $taskKey => [$taskName, $taskLabel])
+                                            <option value="{{ $taskKey }}" data-name="{{ $taskName }}">{{ $taskLabel }}</option>
+                                        @endforeach
+                                    </optgroup>
+                                    @if ($otherTasks)
+                                        <optgroup label="Other levels">
+                                            @foreach ($otherTasks as $taskKey => [$taskName, $taskLabel])
+                                                <option value="{{ $taskKey }}" data-name="{{ $taskName }}">{{ $taskLabel }}</option>
+                                            @endforeach
+                                        </optgroup>
                                     @endif
                                 @endif
                             </select>
@@ -283,7 +283,8 @@
         document.getElementById('module_select').addEventListener('change', function () {
 
             let key = this.value;
-            let text = this.options[this.selectedIndex].text;
+            // a task's own name, without the "(month 3)" the list shows (FinheroTaskCatalog)
+            let text = this.options[this.selectedIndex].dataset.name || this.options[this.selectedIndex].text;
 
             document.getElementById('activity_key').value = key;
             document.getElementById('activity_name').value = text;

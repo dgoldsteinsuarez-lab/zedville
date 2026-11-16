@@ -4,6 +4,18 @@
 // shown in the reader's language (Daniel, 2026-10-25).
 
 return [
+    // Hacienda's automatic tax return of the youth tax (App\Services\YouthTax::fileDue)
+    'tax-return' => [
+        'subject' => 'Your tax return is done',
+        'done' => 'The Tax Office has done your tax return for :year automatically: you don\'t have to do anything.',
+        'income' => 'Your income: :amount',
+        'withheld' => 'Withheld from your salary (:rate): :amount',
+        'due' => 'Your youth tax (:rate): :amount',
+        'refund' => 'We are giving you back :amount: it is already in your current account.',
+        'nothing' => 'There is nothing to give back.',
+        'why' => 'What is withheld every payday is a payment in advance. For young people the tax is lower, so we give you the difference back.',
+        'sign' => 'Zedville Tax Office',
+    ],
     'regards' => 'Best regards,',
     'sincerely' => 'Sincerely,',
     'city_hall' => 'Zedville City Hall',
@@ -162,6 +174,7 @@ return [
         'subject' => 'Zed Directo opens in Zedville',
         'what' => 'From :month there is a new bank in Zedville: Zed Directo, an online bank.',
         'offer' => 'We offer a savings account at :savings a year and a 6-month deposit that pays what prices rise plus 3%: this year, :deposit. The deposit can\'t be touched for 6 months: if you take the money out earlier, you lose the interest.',
+        'offer_simple' => 'We offer a savings account at :savings a year: you can put money in and take it out whenever you like.',
         'compare' => 'Compare our terms with your bank\'s before you decide where to save.',
         'compare_hy' => 'Compare before you decide.',
         'link' => 'Discover Zed Directo',
@@ -185,6 +198,9 @@ return [
     ],
     // The health insurance the City Hall gives whoever doesn't choose (App\Services\InsuranceService::assignDefault)
     'insurance-default' => [
+        // the Intermediate: the City Hall gives the Basic plan from the first bills (App\Support\LevelFeatures 'insurance_choice' off)
+        'given_simple' => 'Every resident of Zedville has health insurance. The City Hall gives you the :plan: :premium a month, with the bills.',
+        'pays' => 'If an illness or an accident costs a lot, the insurance pays part of it; small costs you pay yourself.',
         'subject' => 'Your health insurance',
         'given' => 'Every resident of Zedville must have health insurance, and you had not chosen yours in your first month. The City Hall has given you the :plan: :premium a month, with the bills.',
         'why' => 'Without insurance, you would pay the whole cost of an illness or an accident yourself.',

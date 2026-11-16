@@ -72,9 +72,9 @@ class AdminSpendingCatalogTest extends TestCase
     {
         $admin = $this->admin();
 
-        // a High Spending 4 plan must be more than 20% of the salary on its own
+        // a High Spending 4 plan must be more than 6% of the salary on its own (Ƶ 237.14)
         $this->actingAs($admin)->from(route('admin.spending.plans'))->post(route('admin.spending.plans.store'), [
-            'kind' => 'high', 'name' => 'Weekend away', 'description' => 'A short trip.', 'cost' => 300, 'times_per_month' => 1,
+            'kind' => 'high', 'name' => 'Weekend away', 'description' => 'A short trip.', 'cost' => 200, 'times_per_month' => 1,
         ])->assertSessionHasErrors('cost');
 
         $this->actingAs($admin)->post(route('admin.spending.plans.store'), [

@@ -111,7 +111,7 @@ class CitizenActivationService
                 'serviceaddress' => $bankAccount->student_address,
                 'bankname' => $bankAccount->bank_name,
                 'bankaccountnumber' => $bankAccount->primary_savings_account_number,
-                'amount' => config('zedville.rent', 300),
+                'amount' => config('zedville.rent', 580),
                 'startDate' => now(),
                 'signature' => $user->name,
                 'date' => now(),
@@ -151,7 +151,7 @@ class CitizenActivationService
         // Rent and School Fees once a month (it was once a day: a tutor paid them
         // again on every day they logged in - bank review, 2026-10-29), locked
         // and through the ledger so the running balance is right.
-        foreach (['Rent' => config('zedville.rent', 300), 'School Fees' => config('zedville.school_fees', 1000)] as $description => $amount) {
+        foreach (['Rent' => config('zedville.rent', 580), 'School Fees' => config('zedville.school_fees', 1000)] as $description => $amount) {
             \Illuminate\Support\Facades\DB::transaction(function () use ($user, $bankAccount, $description, $amount) {
                 BankAccount::whereKey($bankAccount->id)->lockForUpdate()->first();
                 $alreadyPosted = Transaction1::where('user_id', $user->id)

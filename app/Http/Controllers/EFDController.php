@@ -168,7 +168,7 @@ class EFDController extends Controller
         // give the answers away.
         $lines = [
             ['salary', $salary, 'income'],
-            ['rent', -300.00, 'needs'],
+            ['rent', -(float) config('zedville.rent', 580), 'needs'],
             ['cinema', -25.00, 'wants'],
             ['groceries', -210.00, 'needs'],
             ['emergency_fund', -round($salary * 0.20, 2), 'savings'],

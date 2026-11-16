@@ -64,8 +64,9 @@ class PlaceOrderSupermarketCatalogTest extends TestCase
 
         // Deliberately the same id in both tables, different items/prices -
         // this is exactly what happened live (id 47: Chicken vs Competition
-        // Basketball).
+        // Basketball). An id free in both, whatever their auto-increments are.
         $groceryId = DB::table('supermarkets')->insertGetId([
+            'id' => max(DB::table('supermarkets')->max('id'), DB::table('products')->max('id')) + 1,
             'product_name' => 'Chicken',
             'type' => 'omnivore',
             'category' => 'Needs',

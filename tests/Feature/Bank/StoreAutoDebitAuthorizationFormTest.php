@@ -47,7 +47,7 @@ class StoreAutoDebitAuthorizationFormTest extends TestCase
 
         $rent = AutoDebitRequest::where('user_id', $user->id)->where('type', 'Rent')->first();
         $this->assertEquals(9001, $rent->sid);
-        $this->assertEquals(300, (float) $rent->amount);
+        $this->assertEquals(580, (float) $rent->amount);   // config zedville.rent (2026-11-15)
     }
 
     public function test_submitting_twice_for_the_same_service_is_rejected(): void

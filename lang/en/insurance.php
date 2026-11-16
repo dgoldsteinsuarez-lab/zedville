@@ -23,6 +23,9 @@ return [
     'card_plan' => ':plan · :premium a month, with the bills',
     'card_terms' => 'Deductible :deductible · co-payment :copay',
     'card_auto' => 'The City Hall gave you this plan. You can still choose your own.',
+    // the Intermediate (App\Support\LevelFeatures 'insurance_choice' off): no deductible or co-payment on show
+    'card_terms_simple' => 'If an illness or an accident costs a lot, the insurance pays part of it; small costs you pay yourself.',
+    'card_auto_simple' => 'The City Hall gave you this plan. In the Advance you will choose your own.',
     'card_choose' => 'Choose my insurance',
     'card_see' => 'See the plans',
 

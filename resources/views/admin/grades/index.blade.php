@@ -146,6 +146,44 @@
         </div>
     </div>
 
+    {{-- The new school year (App\Services\GradePromotion, 2026-11-15): each grade keeps its classes, students and
+         money and gets next year's name and level - changeable, as the Junior takes two school years. --}}
+    @if (count($promotion))
+    <div class="card mb-4" id="move-up">
+        <div class="card-header"><strong>Move up a year (new school year)</strong></div>
+        <div class="card-body">
+            <p class="text-muted">
+                At the start of the new school year, tick the grades that move up and check next year's name and level.
+                Classes, students and their money stay. Afterwards: assign the Monthly Donation again, check the
+                Intermediate start month in Intermediate setup, and add a grade for the new students. Badges start again by themselves.
+            </p>
+            <form method="POST" action="{{ route('admin.grades.promote') }}" onsubmit="return confirm('Move the ticked grades up a year?')">
+                @csrf
+                <table class="table align-middle">
+                    <thead><tr><th>Move</th><th>This year</th><th>Next year's name</th><th>Next year's level</th></tr></thead>
+                    <tbody>
+                    @foreach ($promotion as ['grade' => $g, 'name' => $nextName, 'level_id' => $nextLevel])
+                        <tr>
+                            <td><input type="checkbox" class="form-check-input" name="grades[{{ $g->id }}][move]" value="1" @checked($nextLevel) aria-label="Move {{ $g->name }}"></td>
+                            <td>{{ $g->name }} <span class="text-muted">· {{ optional($g->level)->name ?? 'No level' }}</span></td>
+                            <td><input type="text" class="form-control form-control-sm" name="grades[{{ $g->id }}][name]" value="{{ $nextName }}" maxlength="255"></td>
+                            <td>
+                                <select class="form-select form-select-sm" name="grades[{{ $g->id }}][level_id]">
+                                    @foreach ($levels as $level)
+                                        <option value="{{ $level->id }}" @selected((int) $level->id === (int) ($nextLevel ?? $g->grade_level_id))>{{ $level->name }}</option>
+                                    @endforeach
+                                </select>
+                            </td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+                <button type="submit" class="btn btn-primary">Move up a year</button>
+            </form>
+        </div>
+    </div>
+    @endif
+
     @if (auth()->user()->isSuperAdmin())
     {{-- Managing a level writes to AdminDashboardController::addGradeLevel()/
          updateGradeLevel()/deleteGradeLevel(), all Super-Admin-only (levels

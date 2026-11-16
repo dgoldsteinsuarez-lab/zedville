@@ -25,6 +25,9 @@ return [
     'ask' => 'Kredit beantragen',
     'blocked' => 'Du hast in den letzten 6 Monaten zwei Raten verspätet bezahlt: Die Bank leiht dir jetzt nichts.',
     'yours' => 'Deine Kredite',
+    // the Intermediate: a simple loan only to pay an emergency (App\Support\LevelFeatures 'loan_requests' off)
+    'simple_title' => 'Ein Kredit für eine unerwartete Ausgabe',
+    'simple_text' => 'Im Intermediate leiht dir die Bank nur Geld, um eine unerwartete Ausgabe oder einen Betrug zu bezahlen, über »Regle deine unerwartete Ausgabe«: einen einfachen Kredit über 6 Monate. Du zahlst ihn in gleichen Raten mit den Rechnungen zurück und zahlst mehr zurück, als du geliehen hast: die Zinsen. Deine Kredite stehen unten.',
     'none' => 'Du hast keinen Kredit.',
     'loan_line' => ':amount über :months Monate · Rate :instalment · :interest Zinsen',
     'status_active' => 'Läuft',

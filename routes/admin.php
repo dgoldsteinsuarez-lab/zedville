@@ -79,6 +79,7 @@ Route::middleware('role:super_admin,tutor')->group(function () {
 
 //For Calender
 Route::get('/calendar', [AdminDashboardController::class, 'calendar'])->name('admin.calendar');
+Route::get('/calendar/activities', [AdminDashboardController::class, 'calendarActivities'])->name('calendar.activities');
 
 // Civic Chamber — viewing only (taking action is restricted further below)
 Route::get('/referendum', [CivicChamberController::class, 'referendumIndex'])->name('referendum.index');
@@ -218,6 +219,8 @@ Route::middleware('role:super_admin,school_admin')->group(function () {
     // Grades (the real curriculum container - "Grade 8") - Classes stay at /grade above
     Route::get('/grades', [\App\Http\Controllers\Admin\GradeController::class, 'index'])->name('grades.index');
     Route::post('/grades', [\App\Http\Controllers\Admin\GradeController::class, 'store'])->name('grades.store');
+    // the new school year: every grade a year up (App\Services\GradePromotion)
+    Route::post('/grades/promote', [\App\Http\Controllers\Admin\GradeController::class, 'promote'])->name('grades.promote');
     Route::put('/grades/{id}', [\App\Http\Controllers\Admin\GradeController::class, 'update'])->name('grades.update');
     Route::delete('/grades/{id}', [\App\Http\Controllers\Admin\GradeController::class, 'destroy'])->name('grades.delete');
 
@@ -273,6 +276,9 @@ Route::middleware('role:super_admin,school_admin')->group(function () {
     // the unexpected expenses of a saver level: on or off, the months of each scenario (App\Services\EmergencyService)
     Route::get('/emergencies', [\App\Http\Controllers\Admin\EmergencyAdminController::class, 'index'])->name('emergencies.index');
     Route::post('/emergencies', [\App\Http\Controllers\Admin\EmergencyAdminController::class, 'update'])->name('emergencies.update');
+    // what a level has switched on: loans, credit card, deposit, choosing the health plan, youth tax (App\Support\LevelFeatures)
+    Route::get('/level-features', [\App\Http\Controllers\Admin\LevelFeaturesController::class, 'index'])->name('level-features.index');
+    Route::post('/level-features', [\App\Http\Controllers\Admin\LevelFeaturesController::class, 'update'])->name('level-features.update');
 
     // Unified Spending Activity screen (Daniel, 2026-10-21) - see below.
     Route::get('/education/spending-activity', [\App\Http\Controllers\Admin\SpendingActivityController::class, 'index'])->name('spending-activity.index');
@@ -335,8 +341,9 @@ Route::middleware('role:super_admin,school_admin')->group(function () {
     Route::post('/npo/update/{id}', [NpoController::class, 'update_npo']);
     Route::get('/npo/delete/{id}', [NpoController::class, 'delete_npo']);
     //For Login Question (the questions themselves: with the activity screens of the menu by level, above)
-    Route::get('/login-question/school-month-settings', [AdminDashboardController::class, 'school_month_settings'])->name('admin.login-question.school-month-settings');
-    Route::post('/login-question/bulkSaveSMS', [AdminDashboardController::class, 'bulkSaveSMS'])->name('admin.login-question.bulkSaveSMS');
+    // the school's months and each Grade's (Daniel, 2026-11-15)
+    Route::get('/login-question/school-month-settings', [\App\Http\Controllers\Admin\SchoolMonthSettingsController::class, 'index'])->name('school-month-settings');
+    Route::put('/login-question/school-month-settings', [\App\Http\Controllers\Admin\SchoolMonthSettingsController::class, 'update'])->name('school-month-settings.update');
 });
 
 

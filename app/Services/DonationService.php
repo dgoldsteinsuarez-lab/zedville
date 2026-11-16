@@ -54,18 +54,16 @@ class DonationService
     }
 
     /**
-     * The last day of the school year a date is in (config academic_year_start_month):
+     * The last day of the school year a date is in (the student's school's first month):
      * a donation runs until then, and the next year the student sets it up again,
      * keeping or changing it (Daniel, 2026-11-08: "el próximo año, también les daría
      * un cambio o mantener, pero deberán hacer la actividad de transferencia periódica
      * nuevamente").
      */
-    public static function yearEnd(Carbon $date): Carbon
+    public static function yearEnd(Carbon $date, ?User $user = null): Carbon
     {
-        $start = (int) config('zedville.academic_year_start_month', 4);
-        $year = $date->month >= $start ? $date->year + 1 : $date->year;
-
-        return Carbon::create($year, $start, 1, 0, 0, 0, $date->getTimezone())->subDay()->endOfDay();
+        // the student's school year (App\Support\SchoolYear: each school has its own first month)
+        return \App\Support\SchoolYear::endOfYear(\App\Support\SchoolYear::startMonthFor($user), $date);
     }
 
     /** A charity that takes donations, by its account number (dashes and spaces don't count). */
@@ -136,7 +134,7 @@ class DonationService
             'kind' => self::KIND,
             'status' => 'done',
             'start_date' => $first->copy()->startOfDay(),
-            'end_date' => self::yearEnd($first),
+            'end_date' => self::yearEnd($first, $user),
             'frequency' => 'monthly',
         ]);
         // a recurring order stays scheduled after a run that failed (not enough money): it tries next month

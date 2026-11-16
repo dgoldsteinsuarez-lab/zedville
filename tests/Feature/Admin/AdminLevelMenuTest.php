@@ -119,6 +119,19 @@ class AdminLevelMenuTest extends TestCase
         $this->assertEqualsCanonicalizing($levels, $module->fresh()->levels);
     }
 
+    /** Daniel, 2026-11-15: "la biblioteca para cada nivel, con la opción de elegir también las otras bibliotecas". */
+    public function test_a_levels_library_screen_offers_the_other_levels_modules_too(): void
+    {
+        FinheroLibraryModule::create(['module_key' => 'lib_x_rookie', 'title' => 'Rookie module', 'icon' => 'book', 'sort_order' => 1, 'lesson' => [],
+            'levels' => [$this->level('Rookie')->id]]);
+        FinheroLibraryModule::create(['module_key' => 'lib_x_int', 'title' => 'Intermediate module', 'icon' => 'book', 'sort_order' => 1, 'lesson' => [],
+            'levels' => [$this->level('Intermediate')->id]]);
+
+        $this->actingAs($this->admin())->get('/admin/finhero/task-activities?level=' . $this->level('Rookie')->id)->assertOk()
+            ->assertSeeInOrder(['<option value="lib_x_rookie">Rookie module</option>', '<optgroup label="Other levels: Intermediate">',
+                '<option value="lib_x_int">Intermediate module</option>'], false);
+    }
+
     public function test_an_emergency_fund_assignment_can_be_removed(): void
     {
         // it said "Record not found": the removal only knew the Needs, Wants & Savings Match

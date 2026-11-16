@@ -34,6 +34,8 @@ class DashboardController extends Controller
         \App\Services\EmergencyService::arrive($user);
         // in their months, the fraud call (it rings in the layout) or the fake email (App\Services\FraudService)
         \App\Services\FraudService::arrive($user);
+        // in the school's tax month, the Intermediate's automatic tax return (App\Services\YouthTax)
+        \App\Services\YouthTax::fileDue($user);
 
         $data = [
             'studentName' => $user->display_name,

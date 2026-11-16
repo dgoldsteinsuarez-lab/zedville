@@ -40,12 +40,12 @@ class BadgeOverview
     {
         $model = $type === 'engagement' ? StudentBadgeRecord::class : FinheroBadgeRecord::class;
         $records = $model::where('student_id', $studentId)
-            ->where('academic_year', $this->engagement->getAcademicYear($now->month, $now->year))
+            ->where('academic_year', $this->engagement->getAcademicYear($now->month, $now->year, $studentId))
             ->get()
             ->keyBy(fn ($record) => sprintf('%04d-%02d', $record->year, $record->month));
 
-        // the academic year's ten months (from config zedville.academic_year_start_month)
-        $startMonth = (int) config('zedville.academic_year_start_month', 4);
+        // the academic year's ten months, from the student's school's first month (App\Support\SchoolYear)
+        $startMonth = \App\Support\SchoolYear::startMonthFor(\App\Models\User::find($studentId));
         $start = Carbon::create($now->month >= $startMonth ? $now->year : $now->year - 1, $startMonth, 1);
         $thisMonth = $now->copy()->startOfMonth();
         $months = [];

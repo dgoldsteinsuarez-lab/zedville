@@ -178,8 +178,8 @@ class MonthEndPenaltyTest extends TestCase
         }
     }
 
-    /** Daniel, 2026-11-04: from the 26th, with the month's tasks done and 91% of the salary spent. */
-    public function test_the_money_market_waits_for_the_tasks_and_91_percent_spent(): void
+    /** Daniel, 2026-11-04: from the 26th, with the month's tasks done (the 91% spent too, until the plan cost a third, 2026-11-15). */
+    public function test_the_money_market_waits_for_the_26th_and_the_tasks(): void
     {
         $user = $this->student();
         $bank = app(BankTransferService::class);
@@ -196,10 +196,7 @@ class MonthEndPenaltyTest extends TestCase
 
         DB::table('activity_completions')->insert(['student_id' => $user->id, 'activity_id' => $event, 'activity_type' => 'mba',
             'completed_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
-        $this->assertSame('mm_locked_spend', $bank->moneyMarketLock($user));   // the plan is about a fifth of the salary
-
-        LedgerService::post($user->id, 'debit', 'Needs', round(MonthEndPenaltyService::salary() * 0.75, 2), 'Rent', ['sid' => '1']);
-        $this->assertNull($bank->moneyMarketLock($user));
+        $this->assertNull($bank->moneyMarketLock($user));   // however little was spent
     }
 
     public function test_the_month_end_job_fines_only_students_without_a_plan(): void

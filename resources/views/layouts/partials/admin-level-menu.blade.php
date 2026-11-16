@@ -5,7 +5,7 @@
      and assigns to that level's classes. Expects $navOrg and $navSuper from the layout. --}}
 @php
     $levelPages = ['admin/education/spending-activity*', 'admin/spending/*', 'admin/education/monthly-budget-activity*',
-        'admin/education/emergency-fund-account*', 'admin/education/donation*', 'admin/intermediate/*', 'admin/emergencies*','admin/finhero/activities*', 'admin/finhero/task-activities*', 'admin/login-question',
+        'admin/education/emergency-fund-account*', 'admin/education/donation*', 'admin/intermediate/*', 'admin/emergencies*', 'admin/level-features*','admin/finhero/activities*', 'admin/finhero/task-activities*', 'admin/login-question',
         'admin/engagement/*', 'admin/money-factory*', 'admin/hybrid/*'];
     $onLevelPage = request()->is(...$levelPages);
     $workingLevel = $onLevelPage ? (int) session(\App\Support\AdminLevel::SESSION) : 0;
@@ -45,6 +45,8 @@
                         {{-- the unexpected expenses (App\Services\EmergencyService) --}}
                         <li class="nav-item {{ $here('admin/emergencies*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.emergencies.index')) }}"><span class="navTxt">Emergencies</span></a></li>
                     @endif
+                    {{-- what the level has switched on (App\Support\LevelFeatures, 2026-11-09) --}}
+                    <li class="nav-item {{ $here('admin/level-features*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.level-features.index')) }}"><span class="navTxt">Level features</span></a></li>
                     {{-- Needs, Wants & Savings Match is a tab of FinHero tasks, not an entry of its own (Daniel, 2026-10-31 and 2026-11-03) --}}
                     <li class="nav-item {{ $here('admin/finhero/activities*', 'admin/education/monthly-budget-activity*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/finhero/activities')) }}"><span class="navTxt">FinHero tasks</span></a></li>
                     <li class="nav-item {{ $here('admin/finhero/task-activities*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/finhero/task-activities')) }}"><span class="navTxt">Library</span></a></li>

@@ -25,9 +25,81 @@ return [
     'new' => 'New to Zedville?',
     'create_account' => 'Create an account',
 
+    // the levels, right after the picture (auth/partials/login-levels, 2026-11-15)
+    'levels' => [
+        'link' => 'The levels',
+        'kicker' => 'The levels',
+        'title' => 'Five levels: one a year, from grade 7 to grade 12',
+        'lead' => 'Students can start in grade 7 with Junior, but we recommend starting in grade 9 with Rookie and moving up one level each school year. Every level changes what students do with their salary, and ends with a final exam on what it taught.',
+        'step' => 'Level :n',
+        'turn' => '1 school month = :months months in Zedville',
+        'items' => [
+            'junior' => [
+                'name' => 'Junior',
+                'grades' => 'Grades 7 and 8 (ages 12 to 14)',
+                'goal' => 'Learns to use their money',
+                'points' => [
+                    'Their first salary, with its payslip, and an account at the city bank.',
+                    'A first look at the 50/30/20 rule: needs, wants and savings.',
+                    'Spending on wants within a budget, sending money to a classmate and giving to a charity every month.',
+                    'Short activities that show how money works.',
+                ],
+            ],
+            'rookie' => [
+                'name' => 'Rookie',
+                'grades' => 'Grade 9 (ages 14 to 15)',
+                'goal' => 'Splits their salary with the 50/30/20 rule',
+                'points' => [
+                    'A budget: needs, wants and savings.',
+                    'An emergency fund, with 20% of every salary.',
+                    'Bills, supermarket shopping with its receipt, and the bank statement.',
+                    'Simple interest, and comparing prices per kilo to buy better.',
+                ],
+            ],
+            'intermediate' => [
+                'name' => 'Intermediate',
+                'grades' => 'Grade 10 (ages 15 to 16)',
+                'goal' => 'Covers the essentials and saves all they can',
+                'points' => [
+                    'Goodbye to the 50/30/20 rule: each student decides how much to save.',
+                    'Insurance arrives: health cover with an excess and a co-payment.',
+                    'Prices go up but the salary doesn\'t: inflation in their own shopping.',
+                    'Unexpected expenses, frauds, a second bank, compound interest and their first tax, withheld on their payslip.',
+                ],
+            ],
+            'advance' => [
+                'name' => 'Advance',
+                'grades' => 'Grade 11 (ages 16 to 17)',
+                'goal' => 'Makes their savings grow',
+                'points' => [
+                    'They take out loans, use a credit card and choose their health insurance.',
+                    'Fixed-term deposits, real interest and what their money is worth with inflation.',
+                    'Supply and demand, exchange rates and the role of the central bank.',
+                ],
+            ],
+            'economist' => [
+                'name' => 'Advance Economist',
+                'grades' => 'Grade 12 (ages 17 to 18)',
+                'goal' => 'Understands the city\'s economy',
+                'points' => [
+                    'In one school year, :years years go by in the city.',
+                    'Inflation, the central bank, exchange rates, and supply and demand, in depth.',
+                    'For students of Economics: it complements the subject; it does not replace it.',
+                ],
+            ],
+        ],
+        // [icon, title, text]
+        'ideas' => [
+            ['🍲', 'Slow-cooked, like a stew', 'Managing money isn\'t learned in one lesson. Every month students get their salary, pay their bills and make decisions; as they watch their account change month after month, the learning cooks slowly and stays.'],
+            ['🚀', 'The required, and much more', 'Each month there are only a few required activities, sized to the time the school chooses, from half an hour a month. Students who want to learn more have plenty of others: the libraries of every level, the Money Factory and the Academy\'s practice.'],
+            ['🎯', 'PISA, a bonus', 'The goal is financial literacy, not an exam. Even so, by the end of Rookie students are ready for PISA questions up to level 3 of 5, above level 2, which the OECD considers the baseline.'],
+            ['📈', 'And economics in the higher levels', 'Advance and Advance Economist cover topics from the Economics subject, such as inflation, the central bank or supply and demand. They complement it; they don\'t replace it.'],
+        ],
+    ],
+
     'about' => [
         'title' => 'A virtual city where students learn to manage real-life money.',
-        'lead' => 'Zedville is a <b>financial literacy platform for schools</b>. Every student becomes a citizen of a virtual city: they earn a <b>monthly salary in Zeds</b>, open a bank account, pay rent, school fees and bills, shop, save, invest and take part in city life. <b>No real money is ever used</b>: mistakes cost nothing, and the lessons last a lifetime.',
+        'lead' => 'Zedville is a <b>financial literacy platform for schools</b>. Its central idea: instead of subsidising school and making it free, Zedville\'s City Hall gives every student the money their education costs, and the student manages it. Each month they earn a <b>salary in Zeds</b>, open a bank account and use it to pay their school fees, rent and bills; they also shop, save, invest and take part in city life. <b>No real money is ever used</b>: mistakes cost nothing, and the lessons last a lifetime.',
         'students' => [
             'label' => 'For students',
             'title' => 'Learn by living it',
@@ -44,7 +116,7 @@ return [
             'title' => 'Guide every step',
             'items' => [
                 'Assign activities and follow each student\'s progress.',
-                'A curriculum by level, from Rookie to Advance Economist.',
+                'A curriculum by level, from Junior to Advance Economist.',
                 'Financial literacy practice in the style of PISA.',
                 'Autopilot keeps the city running over school holidays.',
             ],
@@ -73,4 +145,7 @@ return [
         'contact' => 'Contact',
         'home' => 'Home',
     ],
+
+    // back on the log-in page after sending an expired form (App\Exceptions\Handler::pageExpired)
+    'page_expired' => 'The page had expired: the session closes after a while without activity. Please log in again.',
 ];

@@ -8,12 +8,17 @@
     <nav class="zb-tabs" aria-label="{{ __('messages.nav_bank_account') }}">
         @php
             $zbTabs = ['bank.index' => 'bank_ui.tab_overview', 'bank.transfer' => 'bank_ui.tab_pay'];
-            // from the Intermediate, the personal loan and the credit card (App\Services\LoanService, CreditCardService)
-            if (\App\Services\LoanService::offered(auth()->user())) {
+            // the personal loan and the credit card (App\Services\LoanService, CreditCardService): from the
+            // Advance by default (App\Support\LevelFeatures); in the Intermediate the Loans tab only once a
+            // loan was taken to pay an emergency
+            if (\App\Services\LoanService::tab(auth()->user())) {
                 $zbTabs['bank.loans'] = 'bank_ui.tab_loans';
+            }
+            if (\App\Services\CreditCardService::tab(auth()->user())) {
                 $zbTabs['bank.card'] = 'bank_ui.tab_card';
             }
-            $zbTabs += ['bank.bank_statement_show' => 'bank_ui.tab_statements', 'bank.my_account' => 'bank_ui.tab_details'];
+            // the pay slip after the statements (PayslipController)
+            $zbTabs += ['bank.bank_statement_show' => 'bank_ui.tab_statements', 'bank.payslip' => 'bank_ui.tab_payslip', 'bank.my_account' => 'bank_ui.tab_details'];
         @endphp
         @foreach ($zbTabs as $route => $label)
             <a href="{{ route($route) }}" class="zb-tab{{ request()->routeIs($route) ? ' is-on' : '' }}" @if (request()->routeIs($route)) aria-current="page" @endif>{{ __($label) }}</a>

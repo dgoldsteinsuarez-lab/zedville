@@ -76,4 +76,8 @@ return [
         'correct_answer_was' => 'La respuesta correcta era:',
         'done' => 'Listo',
     ],
+
+    // a form sent from an expired page (App\Exceptions\Handler::pageExpired); "reload" for the page's scripts
+    'page_expired' => 'La página había caducado y no se ha guardado nada. Vuelve a intentarlo.',
+    'page_expired_reload' => 'La página había caducado y no se ha guardado nada. Recarga la página y vuelve a intentarlo.',
 ];

@@ -43,4 +43,12 @@ class Money
 
         return $before ? $prefix . 'Ƶ ' . $number : $prefix . $number . "\u{00A0}Ƶ";
     }
+
+    /** A rate (0.02) as the student's language writes it: en "2%", es/fr/de "2 %". */
+    public static function percent(float $rate): string
+    {
+        $number = rtrim(rtrim(self::number($rate * 100, 1), '0'), '.,');
+
+        return app()->getLocale() === 'en' ? $number . '%' : $number . "\u{00A0}%";
+    }
 }

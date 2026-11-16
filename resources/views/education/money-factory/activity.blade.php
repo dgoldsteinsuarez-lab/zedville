@@ -42,7 +42,7 @@
         <h2 id="zm-questions"><span class="zm-ico" aria-hidden="true">✏️</span>{{ __('money_tasks.questions') }}</h2>
         <div class="zm-quiz" style="border-top:0;padding-top:0">
             <template x-for="(q, qi) in cfg.questions" :key="qi">
-                <fieldset class="zm-q" :class="result && (result.right[qi] ? 'is-right' : 'is-wrong')">
+                <fieldset class="zm-q" :class="result && (result.right[qi] ? 'is-right' : 'is-wrong')" :disabled="allRight()">
                     <legend x-text="(qi + 1) + '. ' + q.text"></legend>
                     <p class="zm-q-lead" x-show="q.lead" x-text="q.lead"></p>
                     <div class="zm-chips" x-show="q.facts">
@@ -86,9 +86,11 @@
             <p class="zm-error" x-show="error" x-cloak x-text="error"></p>
             <p class="zm-done" x-show="result && !result.right.includes(false)" x-cloak x-text="result && result.message"></p>
             <p class="zm-error" x-show="result && result.right.includes(false)" x-cloak x-text="result && result.message"></p>
-            <button type="button" class="zm-btn" style="width:auto;padding:10px 22px" @click="check()" :disabled="checking || !ready()">
+            <button type="button" class="zm-btn" style="width:auto;padding:10px 22px" @click="check()" :disabled="checking || !ready()" x-show="!allRight()">
                 <span x-show="!checking">{{ __('money_tasks.check') }}</span><span x-show="checking" x-cloak>{{ __('money_tasks.checking') }}</span>
             </button>
+            {{-- all right: Finish, back to the page the student came from (Daniel, 2026-11-10) --}}
+            <div x-show="allRight()" x-cloak>@include('partials.finish', ['to' => $finishTo])</div>
         </div>
     </section>
 
@@ -123,6 +125,7 @@
             ready() {
                 return this.cfg.questions.every((q, qi) => (q.kind === 'order' ? this.answers[qi].length === q.options.length : this.answers[qi] !== null));
             },
+            allRight() { return !!this.result && !this.result.right.includes(false); },
             check() {
                 this.checking = true;
                 this.error = '';

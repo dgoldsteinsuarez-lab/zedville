@@ -1,0 +1,2369 @@
+{
+ "level": "Intermediate",
+ "login_months": [
+  {
+   "month": 1,
+   "theme": "Saving, health insurance, donating and your first tax",
+   "activities": [
+    "Choose the share of the salary (0–50%) that goes to the Emergency Fund on payday (SaverService)",
+    "Basic health insurance from the City Hall: 30 zeds a month, with the bills (InsuranceService)",
+    "Monthly Donation: a standing order of 4–6% of the salary to a charity (DonationService)",
+    "Spending 4: choose the plan of the month",
+    "Youth tax: 2% of the salary withheld on payday for the Tax Office (YouthTax)",
+    "FinHero Task 18 — Direct or indirect? Taxes",
+    "FinHero Task 5 — How much have I saved? (every month)"
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "In the Intermediate, who decides how much of your salary goes to your Emergency Fund on payday?",
+     "options": [
+      "The bank: always 20%",
+      "The City Hall: a different amount each month",
+      "You do: you choose a share from 0% to 50%",
+      "Nobody: there is no saving in the Intermediate"
+     ],
+     "correct": 2,
+     "note": "Bank overview: from the Intermediate the student chooses the share for the Emergency Fund, 0–50% (SaverService); the fixed 20% was the Rookie's."
+    },
+    {
+     "type": "mcq",
+     "question": "You choose to send 25% of your salary to your Emergency Fund on payday. If your salary were 4,000 zeds, how much would you save each month?",
+     "options": [
+      "25 zeds",
+      "250 zeds",
+      "400 zeds",
+      "1,000 zeds"
+     ],
+     "correct": 3,
+     "note": "Bank overview: the share chosen for the Emergency Fund, worked out in zeds."
+    },
+    {
+     "type": "mcq",
+     "question": "The City Hall gave you health insurance, the Basic plan: 30 zeds a month, paid with your bills. What do you get in return?",
+     "options": [
+      "A discount on your plan of the month",
+      "If you get ill or hurt, the insurance pays part of the cost",
+      "Interest on your savings",
+      "Your bills paid for the whole year"
+     ],
+     "correct": 1,
+     "note": "Health insurance: the City Hall gives everyone the Basic plan, 30 zeds a month with the bills (InsuranceService, letter insurance-default)."
+    },
+    {
+     "type": "mcq",
+     "question": "Your monthly donation to a charity is a standing order. What does a standing order do?",
+     "options": [
+      "It sends the same amount from your account every month, automatically",
+      "It sends money only once, today",
+      "It asks the charity to send you money",
+      "It moves your salary to your Emergency Fund"
+     ],
+     "correct": 0,
+     "note": "Monthly Donation: the standing order to a charity, set up in the bank (Pay & transfer > Donate to a charity)."
+    },
+    {
+     "type": "mcq",
+     "question": "On payday, 2% of your salary is withheld for the Tax Office: it is Zedville's youth tax. If your salary were 4,000 zeds, how much would be withheld each month?",
+     "options": [
+      "8 zeds",
+      "20 zeds",
+      "80 zeds",
+      "800 zeds"
+     ],
+     "correct": 2,
+     "note": "Youth tax: 2% of the salary withheld on payday for the Tax Office (YouthTax)."
+    },
+    {
+     "type": "mcq",
+     "question": "The Tax Office explains that there are two kinds of taxes. Which of these is an indirect tax?",
+     "options": [
+      "The youth tax, taken from your salary",
+      "Income tax, on what you earn",
+      "A tax on a house you own",
+      "VAT, included in the price of what you buy"
+     ],
+     "correct": 3,
+     "note": "FinHero Task 18 — Direct or indirect? Taxes: an indirect tax is paid on what you buy (VAT)."
+    },
+    {
+     "type": "mcq",
+     "question": "What do the taxes collected by the Tax Office pay for?",
+     "options": [
+      "Public services, like roads, parks, the police and firefighters",
+      "The interest the bank pays on your savings",
+      "Your plan of the month",
+      "Your own phone and clothes"
+     ],
+     "correct": 0,
+     "note": "Tax Office (FinHero Task 18): taxes pay for public services."
+    },
+    {
+     "type": "true_false",
+     "question": "You only pay for your health insurance in the months when you get ill.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Health insurance: the 30-zed premium comes every month with the bills."
+    },
+    {
+     "type": "true_false",
+     "question": "During the school year you can cancel your monthly donation whenever you like.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Monthly Donation: it can be moved to another charity but not cancelled during the school year."
+    },
+    {
+     "type": "true_false",
+     "question": "When you buy something in a shop, the VAT is already included in the price.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "FinHero Task 18: VAT, an indirect tax, is part of the price."
+    }
+   ]
+  },
+  {
+   "month": 2,
+   "theme": "Prices go up",
+   "activities": [
+    "City Hall letter: prices up 5% on average (the Statistics Office's price index, PriceRise)",
+    "The Statistics Office's page with charts: what went up, and by how much",
+    "The salary does not go up: the same money buys less",
+    "FinHero Task 9 — What went up?",
+    "FinHero Task 11 — What is my salary worth?",
+    "FinHero Task 5 — How much have I saved?"
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "The Statistics Office says prices in Zedville have gone up 5% on average. What does “on average” mean here?",
+     "options": [
+      "Every product went up by exactly 5%",
+      "Some things went up more than 5% and others less",
+      "Only food went up",
+      "Prices will go up 5% every week"
+     ],
+     "correct": 1,
+     "note": "City Hall letter price-rise and the Statistics Office's page: 5% on average, uneven by product (PriceRise::GROUPS)."
+    },
+    {
+     "type": "mcq",
+     "question": "Your plan of the month used to cost 500 zeds, and leisure has gone up 4%. What does it cost now?",
+     "options": [
+      "504 zeds",
+      "540 zeds",
+      "520 zeds",
+      "2,000 zeds"
+     ],
+     "correct": 2,
+     "note": "FinHero Task 9 — What went up?: leisure and the plan of the month went up 4% (PriceRise::PLAN)."
+    },
+    {
+     "type": "mcq",
+     "question": "What do we call how much you can buy with your money?",
+     "options": [
+      "Purchasing power",
+      "The interest rate",
+      "The price index",
+      "Your balance"
+     ],
+     "correct": 0,
+     "note": "FinHero Task 11 — What is my salary worth?: purchasing power."
+    },
+    {
+     "type": "mcq",
+     "question": "Look at the Statistics Office's chart. Which of these got cheaper?",
+     "options": [
+      "Olive oil",
+      "Electricity",
+      "Fruit and vegetables",
+      "Electronics"
+     ],
+     "correct": 3,
+     "note": "FinHero Task 9 — What went up?: electronics went down 3%; oil, electricity and fruit and vegetables went up most (PriceRise::GROUPS)."
+    },
+    {
+     "type": "mcq",
+     "question": "Why did fruit, vegetables and olive oil go up so much in Zedville?",
+     "options": [
+      "A drought spoiled the harvest",
+      "Salaries went up",
+      "The shops want to earn more",
+      "The bank raised its interest rates"
+     ],
+     "correct": 0,
+     "note": "City Hall letter price-rise: a drought spoiled the harvest of fruit, vegetables and olives."
+    },
+    {
+     "type": "mcq",
+     "question": "If your salary were 4,000 zeds and prices went up 5%, what salary would you need to buy the same as before?",
+     "options": [
+      "4,005 zeds",
+      "4,200 zeds",
+      "4,500 zeds",
+      "5,000 zeds"
+     ],
+     "correct": 1,
+     "note": "FinHero Task 11 — What is my salary worth?: the salary needed to buy the same as before."
+    },
+    {
+     "type": "mcq",
+     "question": "At the new prices, your bills and shopping cost 200 zeds more a month, and your salary stays the same. If you spend the same on everything else, what happens to what you save each month?",
+     "options": [
+      "You save 200 zeds more a month",
+      "You save the same",
+      "You save 200 zeds less a month",
+      "You save 5 zeds less a month"
+     ],
+     "correct": 2,
+     "note": "City Hall letter price-rise (bills and shopping cost more every month) and FinHero Task 5 — How much have I saved?"
+    },
+    {
+     "type": "true_false",
+     "question": "In Zedville, your salary goes up this school year to keep up with prices.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "City Hall letter and FinHero Task 11: the salary does not go up this school year."
+    },
+    {
+     "type": "true_false",
+     "question": "The Statistics Office measures the price rise by checking what the things a typical student buys cost.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "The Statistics Office's page: the index follows what a typical Zedville student buys."
+    },
+    {
+     "type": "true_false",
+     "question": "Money kept at home earns no interest, so when prices go up it buys less and less.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "FinHero Task 11: with the same money and higher prices you buy less."
+    }
+   ]
+  },
+  {
+   "month": 3,
+   "theme": "Better interest and compound interest",
+   "activities": [
+    "Zed Directo, a second bank, opens: a savings account at 7% a year (letter zed-directo-open, page /zed-directo)",
+    "The central bank raises rates: the Money Market Account goes from 5% to 6% (letter rates-up)",
+    "Taking money out of the Money Market: a 2% fee (at most the interest earned) and no interest that month",
+    "FinHero Task 7 — Who will have more?",
+    "FinHero Task 17 — Your money grows (with the student's own Money Market balance)",
+    "First unexpected expense for students who started with savings (scenario A)"
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Zed Directo pays 7% a year on its savings account, and your Money Market Account pays 6%. With 1,000 zeds for a year, about how much more interest would Zed Directo pay you?",
+     "options": [
+      "About 1 zed",
+      "About 10 zeds",
+      "About 70 zeds",
+      "About 100 zeds"
+     ],
+     "correct": 1,
+     "note": "Zed Directo opens (letter zed-directo-open): 7% against the Money Market's 6% — compare banks before you choose."
+    },
+    {
+     "type": "mcq",
+     "question": "Zedville's central bank has raised interest rates. What changed in your Money Market Account?",
+     "options": [
+      "It pays 6% a year instead of 5%",
+      "It pays 4% a year instead of 5%",
+      "It was closed",
+      "Nothing changed"
+     ],
+     "correct": 0,
+     "note": "Universal Bank letter rates-up: from month 3 the Money Market Account pays 6% instead of 5%."
+    },
+    {
+     "type": "mcq",
+     "question": "Why did Zedville's central bank raise interest rates?",
+     "options": [
+      "To make loans cheaper",
+      "To pay for the City Hall's parks",
+      "Because Zed Directo opened",
+      "To slow down rising prices"
+     ],
+     "correct": 3,
+     "note": "Letter rates-up: the central bank raises rates to slow down rising prices."
+    },
+    {
+     "type": "mcq",
+     "question": "What happens if you take money out of your Money Market Account?",
+     "options": [
+      "Nothing: it's free",
+      "You lose all the interest of the year",
+      "You pay a 2% fee and that month it earns no interest",
+      "The bank closes the account"
+     ],
+     "correct": 2,
+     "note": "Money Market contract: a 2% fee, at most the interest earned, and no interest that month (SavingsLedger)."
+    },
+    {
+     "type": "mcq",
+     "question": "What is compound interest?",
+     "options": [
+      "A fee the bank charges you every month",
+      "Interest paid only on the money you first saved",
+      "Earning interest on your money and also on the interest it has already earned",
+      "The interest you pay on a loan"
+     ],
+     "correct": 2,
+     "note": "FinHero Task 17 — Your money grows: compound interest against simple interest."
+    },
+    {
+     "type": "mcq",
+     "question": "You leave 1,000 zeds in an account that pays 10% a year and don't touch them. With compound interest, how much will you have after 2 years?",
+     "options": [
+      "1,020 zeds",
+      "1,200 zeds",
+      "2,000 zeds",
+      "1,210 zeds"
+     ],
+     "correct": 3,
+     "note": "FinHero Task 17 — Your money grows: each year's interest earns interest (1,000 → 1,100 → 1,210)."
+    },
+    {
+     "type": "mcq",
+     "question": "Ana starts saving at 15. Bea starts at 25 and saves more every month. They get the same interest rate. Who has more at 45?",
+     "options": [
+      "Ana, because her money had ten more years to grow",
+      "Bea, because she saved more every month",
+      "Both have the same",
+      "Bea, because she put in more money in total"
+     ],
+     "correct": 0,
+     "note": "FinHero Task 7 — Who will have more?: starting early beats saving more later."
+    },
+    {
+     "type": "true_false",
+     "question": "Zed Directo is another bank: the money you keep there is not at Universal Bank.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Zed Directo's page: another bank; the money comes from the current account and goes back to it."
+    },
+    {
+     "type": "true_false",
+     "question": "Taking money out of your Money Market Account can make you lose part of the money you put in.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Money Market contract: the fee is at most the interest earned — you never lose the money you put in."
+    },
+    {
+     "type": "true_false",
+     "question": "If an unexpected expense arrives and you have enough in your Emergency Fund, you can pay it without borrowing.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "First unexpected expense for students who started with savings (EmergencyService, scenario A, month 3)."
+    }
+   ]
+  },
+  {
+   "month": 4,
+   "theme": "Frauds I: the phone call",
+   "activities": [
+    "An in-app call pretends to be Universal Bank (a code, a “safe account”), technical support or a cousin asking for money (FraudService)",
+    "The real bank never asks for your PIN or codes: hang up and call its official number (Universal Bank: 900 555 010, in the bank's Help)",
+    "Saver bonus of the quarter: 5% of what was saved in three months, at most 150 zeds (SaverBonus, letter saver-bonus)",
+    "FinHero Task 5 — How much have I saved?"
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "A caller says they are from Universal Bank's security department and asks you to read them the code they have just sent you by SMS. What do you do?",
+     "options": [
+      "I read them the code quickly",
+      "I ask for their name, then give them the code",
+      "I hang up and call the bank myself, on its official number",
+      "I give them only half of the code"
+     ],
+     "correct": 2,
+     "note": "The fraud call (FraudService, script bank_code): hang up and call the bank yourself."
+    },
+    {
+     "type": "mcq",
+     "question": "A caller from “Universal Bank” says someone is trying to get into your account and asks you to move your money to a “safe account”. What is going on?",
+     "options": [
+      "It's a real warning: you must move all your money now",
+      "It's a fraud: your bank never asks you to move your money",
+      "It's safe if you move only half of it",
+      "It's a new savings account from your bank"
+     ],
+     "correct": 1,
+     "note": "The fraud call (script safe_account): nobody from the bank asks you to move your money."
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these would your real bank never ask you to do?",
+     "options": [
+      "Keep your PIN secret",
+      "Check your statement every month",
+      "Call its official number if you have a question",
+      "Tell them your PIN or a code you got by SMS"
+     ],
+     "correct": 3,
+     "note": "Universal Bank's Help: “We will never ask you for a code or a password, or to move your money.”"
+    },
+    {
+     "type": "mcq",
+     "question": "Where should you look for Universal Bank's real phone number?",
+     "options": [
+      "On the bank's own website, in its Help section",
+      "In the SMS the caller sent you",
+      "You ask the caller for it",
+      "In a link in an email"
+     ],
+     "correct": 0,
+     "note": "The bank's Help shows Universal Bank's phone number, 900 555 010 (fraud lesson: call the official number)."
+    },
+    {
+     "type": "mcq",
+     "question": "A caller from “technical support” says your computer has a virus. They want you to install a program and pay for the repair. What do you do?",
+     "options": [
+      "I install the program so they remove the virus",
+      "I pay for the repair with my card",
+      "I give them my password so they can fix it",
+      "I hang up: I didn't ask anyone for help"
+     ],
+     "correct": 3,
+     "note": "The fraud call (script tech_support): a call you didn't ask for that wants you to install something and pay."
+    },
+    {
+     "type": "mcq",
+     "question": "An unknown number calls: “Hi, it's your cousin! I lost my phone and this is my new number. Can you send me some money? It's urgent.” What do you do first?",
+     "options": [
+      "I send the money: it's urgent",
+      "I call my cousin's usual number to check it's really them",
+      "I ask how much they need and send it",
+      "I send half, just in case"
+     ],
+     "correct": 1,
+     "note": "The fraud call (script family, the ‘Hi Mum’ scam): call the person's usual number first."
+    },
+    {
+     "type": "mcq",
+     "question": "Every three months you get a saver bonus: 5% of what you saved in those three months, up to 150 zeds. You saved 1,800 zeds. How much is your bonus?",
+     "options": [
+      "18 zeds",
+      "150 zeds",
+      "90 zeds",
+      "180 zeds"
+     ],
+     "correct": 2,
+     "note": "Saver bonus of the quarter (SaverBonus, letter saver-bonus): 5% of 1,800 = 90 zeds."
+    },
+    {
+     "type": "true_false",
+     "question": "Your phone shows 900 555 010, Universal Bank's real number. That proves the call really comes from your bank.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Fraud lesson, the signs: the number was the bank's, but a number can be faked (number spoofing)."
+    },
+    {
+     "type": "true_false",
+     "question": "Scammers often rush you, so that you don't have time to stop and think.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Fraud lesson, the signs: they ask for a code and rush you."
+    },
+    {
+     "type": "true_false",
+     "question": "If you saved 5,000 zeds in three months, your saver bonus would be 250 zeds.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Saver bonus: 5% of what was saved, but never more than 150 zeds."
+    }
+   ]
+  },
+  {
+   "month": 5,
+   "theme": "Unexpected expenses",
+   "activities": [
+    "Unexpected expenses (EmergencyService): broken arm 800, filling 250, washing machine 450, phone 300, bike 200, family trip 600 zeds",
+    "Page “Sort out your unexpected expense”: the Emergency Fund (the rest from the current account), the current account, or a simple 6-month loan",
+    "30 days to pay; unpaid, it is taken from the current account, even into overdraft (15% a year plus 8 zeds a month)",
+    "First unexpected expense for students who started with no savings (scenario B)"
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "An unexpected expense arrives in Zedville. How long do you have to pay it?",
+     "options": [
+      "1 day",
+      "7 days",
+      "30 days",
+      "A whole year"
+     ],
+     "correct": 2,
+     "note": "Letter emergency: 30 days to pay it (EmergencyService::DAYS)."
+    },
+    {
+     "type": "mcq",
+     "question": "Your new washing machine costs 450 zeds. Which way of paying makes it cost you more than 450 zeds in total?",
+     "options": [
+      "With your Emergency Fund",
+      "With your current account",
+      "With your Emergency Fund and the rest from your current account",
+      "With a 6-month loan"
+     ],
+     "correct": 3,
+     "note": "Page “Sort out your unexpected expense”: only the loan adds interest (a 450-zed expense needs the bank's minimum loan, 500 zeds)."
+    },
+    {
+     "type": "mcq",
+     "question": "You borrow 600 zeds for 6 months to pay an unexpected expense, and you pay back about 614 zeds in total. What are the extra zeds?",
+     "options": [
+      "The interest on the loan",
+      "A City Hall fine for paying late",
+      "A fee for using your Emergency Fund",
+      "The youth tax on the loan"
+     ],
+     "correct": 0,
+     "note": "Page “Sort out your unexpected expense”: 600 zeds over 6 months = 6 instalments of 102.26, 613.58 in all (LoanService)."
+    },
+    {
+     "type": "mcq",
+     "question": "Repairing your phone screen costs 300 zeds, but your Emergency Fund only has 200 zeds. How can you pay without borrowing?",
+     "options": [
+      "You can't: you have to take a loan",
+      "200 zeds from your fund and 100 zeds from your current account",
+      "You pay 200 zeds and forget about the rest",
+      "With your health insurance"
+     ],
+     "correct": 1,
+     "note": "Page “Sort out your unexpected expense”: all the Emergency Fund and the rest from the current account."
+    },
+    {
+     "type": "mcq",
+     "question": "What happens if you don't pay an unexpected expense within the 30 days?",
+     "options": [
+      "It is cancelled",
+      "The City Hall pays it for you",
+      "It is taken from your current account, even if that leaves it below zero",
+      "Its price doubles"
+     ],
+     "correct": 2,
+     "note": "Letter emergency: unpaid in time, it is taken from the current account, even into overdraft."
+    },
+    {
+     "type": "mcq",
+     "question": "Your current account is overdrawn. What does that mean?",
+     "options": [
+      "It is below zero: you owe the bank money",
+      "It has more money than usual",
+      "It has been closed",
+      "It earns extra interest"
+     ],
+     "correct": 0,
+     "note": "Overdraft (App\\Services\\Overdraft, letter overdraft): below zero, you owe the bank."
+    },
+    {
+     "type": "mcq",
+     "question": "You broke your arm and the hospital bill is 800 zeds. Why do you pay less than 800 zeds?",
+     "options": [
+      "Because the hospital gives students a discount",
+      "Because the Emergency Fund pays half",
+      "Because the bank pays for accidents",
+      "Because your health insurance pays part of it"
+     ],
+     "correct": 3,
+     "note": "Letter emergency (health): the insurance covers part and the student pays the rest (InsuranceService::studentPart)."
+    },
+    {
+     "type": "true_false",
+     "question": "With a loan, you pay back exactly what you borrowed.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Page “Sort out your unexpected expense”: a loan's total includes interest."
+    },
+    {
+     "type": "true_false",
+     "question": "If you pay an unexpected expense from your Emergency Fund, you pay no interest.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "The Emergency Fund option costs exactly the expense."
+    },
+    {
+     "type": "true_false",
+     "question": "An overdraft costs nothing if your next salary covers it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Letter overdraft: every month that ends below zero costs 15% a year on what you owe, plus an 8-zed fee."
+    }
+   ]
+  },
+  {
+   "month": 6,
+   "theme": "What each way of paying really costs",
+   "activities": [
+    "Second unexpected expense for students who started with savings (scenario A)",
+    "Page “Sort out your unexpected expense”: the total of each way of paying; “What did it really cost you?” and “What would you do differently next time?”",
+    "Why the Emergency Fund is the cheapest way",
+    "FinHero Task 5 — How much have I saved?"
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Mia pays a 600-zed family trip with her Emergency Fund. Leo pays the same trip with a 6-month loan. Who pays more in total?",
+     "options": [
+      "Mia, because her fund loses that money",
+      "Leo: about 614 zeds, because of the loan's interest",
+      "Both pay 600 zeds",
+      "Leo: 1,200 zeds, double the price"
+     ],
+     "correct": 1,
+     "note": "Page “Sort out your unexpected expense”: the loan's total (613.58 for 600 over 6 months) against the fund's 600."
+    },
+    {
+     "type": "mcq",
+     "question": "Why is your Emergency Fund usually the cheapest way to pay an unexpected expense?",
+     "options": [
+      "The bank gives you a discount",
+      "The City Hall pays half of it",
+      "You use your own money, so you pay no interest",
+      "It never runs out"
+     ],
+     "correct": 2,
+     "note": "Page “Sort out your unexpected expense”: the fund's total is the expense itself; a loan adds interest."
+    },
+    {
+     "type": "mcq",
+     "question": "An unexpected expense arrives and you have 30 days to pay it. What is a smart first step?",
+     "options": [
+      "Compare what each way of paying costs you in total",
+      "Pay with the first option you see",
+      "Wait until the 30 days are over",
+      "Ask for a loan straight away"
+     ],
+     "correct": 0,
+     "note": "Page “Sort out your unexpected expense”: “Choose a way. Look at what each one costs you in all.”"
+    },
+    {
+     "type": "mcq",
+     "question": "You paid an unexpected expense with a loan. What is the best lesson for next time?",
+     "options": [
+      "Always ask for a bigger loan",
+      "Never pay unexpected expenses",
+      "Spend your savings before the next one comes",
+      "Save more in your Emergency Fund, so you don't need to borrow"
+     ],
+     "correct": 3,
+     "note": "Page “Sort out your unexpected expense”, question 2: “What would you do differently next time?” — save more in my Emergency Fund."
+    },
+    {
+     "type": "mcq",
+     "question": "When might a loan be the only way to pay an unexpected expense?",
+     "options": [
+      "When you have plenty of savings",
+      "When the expense is very small",
+      "When your Emergency Fund and your current account together don't have enough",
+      "Never: there are no loans in Zedville"
+     ],
+     "correct": 2,
+     "note": "Page “Sort out your unexpected expense”: the loan is for when the fund and the current account aren't enough."
+    },
+    {
+     "type": "mcq",
+     "question": "A new washing machine costs 450 zeds. You could pay it from your current account or from your Emergency Fund. Why is the fund the better choice?",
+     "options": [
+      "Your current account needs that money for this month's bills and spending",
+      "The fund pays interest on the washing machine",
+      "The current account charges a fee for big payments",
+      "The shop gives a discount if you pay with the fund"
+     ],
+     "correct": 0,
+     "note": "Page “Sort out your unexpected expense”: the fund is for the unexpected, the current account for the month."
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these unexpected expenses can your health insurance help with?",
+     "options": [
+      "A broken phone screen",
+      "A broken arm",
+      "A broken washing machine",
+      "A bent bike frame"
+     ],
+     "correct": 1,
+     "note": "EmergencyService::KINDS: the arm is a health problem; the insurance pays nothing for phones, machines or bikes."
+    },
+    {
+     "type": "true_false",
+     "question": "An unexpected expense always costs just its price, whatever way you pay it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Page “Sort out your unexpected expense”, question 1: “What did this unexpected expense really cost you?” — a loan adds interest."
+    },
+    {
+     "type": "true_false",
+     "question": "With the 6-month loan, a payment is taken from your current account every month for 6 months.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "The loan's instalments are taken on the 7th, with the bills (LoanService)."
+    },
+    {
+     "type": "true_false",
+     "question": "The interest on a loan is the price you pay for borrowing money.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Page “Sort out your unexpected expense”: what a loan costs is its interest."
+    }
+   ]
+  },
+  {
+   "month": 7,
+   "theme": "Frauds II: the fake email",
+   "activities": [
+    "A fake email in the mailbox pretends to be the Education Finance Department, from “educacion-financiera@zedvi11e.zv” (ones instead of l's), with a link to a fake page (FraudService)",
+    "Check the sender, never type your details from a link, report it as fraud",
+    "Falling for it costs 5–25% of the salary, covered with the Emergency Fund or a loan within 30 days (letter fraud-loss)",
+    "Saver bonus of the quarter",
+    "FinHero Task 5 — How much have I saved?"
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "An email says it comes from the Education Finance Department, but the sender's address is “educacion-financiera@zedvi11e.zv”. What gives it away?",
+     "options": [
+      "Nothing: it looks official",
+      "The ending “.zv”",
+      "The time: it was sent at night",
+      "“zedvi11e”: it has the number 1 instead of the letter l"
+     ],
+     "correct": 3,
+     "note": "The fake email (FraudService::FAKE_SENDER): a 1 instead of an l in the address."
+    },
+    {
+     "type": "mcq",
+     "question": "An email says: “URGENT: verify your account within 24 hours or it will be blocked.” What should you do?",
+     "options": [
+      "Don't press the link, and report it as fraud",
+      "Press the link quickly so your account isn't blocked",
+      "Reply with your password",
+      "Forward it to your friends so they verify theirs too"
+     ],
+     "correct": 0,
+     "note": "The fake email (template fraud-verify) and its “Report as fraud” button."
+    },
+    {
+     "type": "mcq",
+     "question": "What is phishing?",
+     "options": [
+      "A safe way to pay online",
+      "A bank's monthly statement",
+      "A fake email or message that tries to trick you into giving your details or money",
+      "A kind of savings account"
+     ],
+     "correct": 2,
+     "note": "Fraud lesson (fraud/lesson): its name, phishing, fraud by email."
+    },
+    {
+     "type": "mcq",
+     "question": "Why do fake emails often say “URGENT” or “within 24 hours”?",
+     "options": [
+      "Because the bank is very busy",
+      "To rush you, so you don't stop to check",
+      "Because the law says so",
+      "To help you save time"
+     ],
+     "correct": 1,
+     "note": "Fraud lesson, the signs: they rush you."
+    },
+    {
+     "type": "mcq",
+     "question": "An email says you have won a mobile phone, but you must first pay a small delivery fee. What is the sign that it's a fraud?",
+     "options": [
+      "You have to pay to collect a prize",
+      "The phone is a brand-new model",
+      "The email has a photo of the phone",
+      "The email arrived in the morning"
+     ],
+     "correct": 0,
+     "note": "The fake email (template fraud-prize): you have to pay to collect a prize."
+    },
+    {
+     "type": "mcq",
+     "question": "In Zedville, falling for a fraud can cost you up to 25% of your salary. If your salary were 4,000 zeds, how much could you lose at most?",
+     "options": [
+      "25 zeds",
+      "400 zeds",
+      "1,000 zeds",
+      "2,500 zeds"
+     ],
+     "correct": 2,
+     "note": "FraudService: a fraud victim loses 5–25% of the salary (letter fraud-loss)."
+    },
+    {
+     "type": "mcq",
+     "question": "The saver bonus is 5% of what you saved in the last three months, up to 150 zeds. You saved 2,400 zeds. How much is your bonus?",
+     "options": [
+      "24 zeds",
+      "120 zeds",
+      "150 zeds",
+      "240 zeds"
+     ],
+     "correct": 1,
+     "note": "Saver bonus of the quarter (SaverBonus): 5% of 2,400 = 120 zeds."
+    },
+    {
+     "type": "true_false",
+     "question": "If the sender's name says “Education Finance Department”, the email must be real.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Fraud lesson: look at the address, not the name — anyone can write a name."
+    },
+    {
+     "type": "true_false",
+     "question": "A real bank or department never asks you to type your password or details through a link in an email.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Fraud lesson: “The Department never asks you to verify your account.”"
+    },
+    {
+     "type": "true_false",
+     "question": "If you fall for a fraud in Zedville, you can cover what you lost with your Emergency Fund or a loan.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Letter fraud-loss: 30 days to cover it with the Emergency Fund or a loan."
+    }
+   ]
+  },
+  {
+   "month": 8,
+   "theme": "Refilling your Emergency Fund",
+   "activities": [
+    "Second unexpected expense for students who started with no savings (scenario B)",
+    "Refilling the Emergency Fund after using it: raising the share that goes to it on payday",
+    "FinHero Task 5 — How much have I saved?"
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "You used 600 zeds of your Emergency Fund for an unexpected expense. What is the smart thing to do next?",
+     "options": [
+      "Leave it as it is: the emergency is over",
+      "Refill it little by little from your next salaries",
+      "Take a loan to refill it",
+      "Spend what is left in it too"
+     ],
+     "correct": 1,
+     "note": "After an unexpected expense: refilling the Emergency Fund."
+    },
+    {
+     "type": "mcq",
+     "question": "You want to put 600 zeds back into your Emergency Fund in 3 months. How much do you need to save each month?",
+     "options": [
+      "100 zeds",
+      "300 zeds",
+      "600 zeds",
+      "200 zeds"
+     ],
+     "correct": 3,
+     "note": "Refilling the Emergency Fund: a monthly goal."
+    },
+    {
+     "type": "mcq",
+     "question": "How can you refill your Emergency Fund faster?",
+     "options": [
+      "By raising the share of your salary that goes to it on payday",
+      "By lowering that share to 0%",
+      "By waiting for the interest to fill it",
+      "By spending more on the plan of the month"
+     ],
+     "correct": 0,
+     "note": "Bank overview: the share for the Emergency Fund can be changed every month (0–50%)."
+    },
+    {
+     "type": "mcq",
+     "question": "Being overdrawn costs 15% a year on what you owe, plus 8 zeds for each month that ends below zero. If you owed 800 zeds for a whole year, how much would the 15% alone cost?",
+     "options": [
+      "12 zeds",
+      "80 zeds",
+      "120 zeds",
+      "150 zeds"
+     ],
+     "correct": 2,
+     "note": "Overdraft (App\\Services\\Overdraft): 15% a year plus 8 zeds a month — why having no fund is risky."
+    },
+    {
+     "type": "mcq",
+     "question": "Someone with no savings must pay a 600-zed unexpected expense and has only 100 zeds in their current account. What can they do?",
+     "options": [
+      "Pay it with their Emergency Fund",
+      "Take the 6-month loan and pay back about 614 zeds in total",
+      "Ignore it: it will go away by itself",
+      "Ask the City Hall to pay it"
+     ],
+     "correct": 1,
+     "note": "Scenario B's second unexpected expense (EmergencyService::MONTHS, B: months 5 and 8): without savings, the 6-month loan."
+    },
+    {
+     "type": "mcq",
+     "question": "You save 800 zeds of a 4,000-zed salary in a month. What share of the salary is that?",
+     "options": [
+      "20%",
+      "8%",
+      "40%",
+      "80%"
+     ],
+     "correct": 0,
+     "note": "FinHero Task 5 — How much have I saved?: what was saved as a share of the salary."
+    },
+    {
+     "type": "mcq",
+     "question": "Experts suggest an emergency fund of 3 to 6 months of expenses. If your expenses are 3,000 zeds a month, what is a good target?",
+     "options": [
+      "300 to 600 zeds",
+      "3,000 zeds",
+      "30,000 to 60,000 zeds",
+      "9,000 to 18,000 zeds"
+     ],
+     "correct": 3,
+     "note": "The Rookie's Emergency Fund lesson (3–6 months of expenses), as the target when refilling the fund."
+    },
+    {
+     "type": "true_false",
+     "question": "An Emergency Fund that pays 2% a year refills itself quickly with its interest alone.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "The Emergency Fund earns 2% a year: 1,000 zeds earn about 20 zeds in a year."
+    },
+    {
+     "type": "true_false",
+     "question": "Someone who starts the year with no savings can build an Emergency Fund by saving part of every salary.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Scenario B (no savings at the start): the share on payday builds the fund."
+    },
+    {
+     "type": "true_false",
+     "question": "Your Emergency Fund is a good way to pay for planned things, like the plan of the month.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "The Emergency Fund is for the unexpected; the plan of the month is paid from the current account."
+    }
+   ]
+  },
+  {
+   "month": 9,
+   "theme": "The automatic tax return",
+   "activities": [
+    "The Tax Office does each student's tax return automatically, two or three months before the end of the school year (YouthTax)",
+    "It adds up the youth tax withheld (2% every payday) and works out the real youth tax for young people (1.5% of the year's income)",
+    "It gives back the difference: the refund",
+    "Withholding is a payment in advance",
+    "FinHero Task 5 — How much have I saved?"
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "In your tax return, what does the Tax Office work out?",
+     "options": [
+      "The tax you really owe for the year, compared with what was already withheld",
+      "How much the bank can lend you",
+      "Your saver bonus",
+      "The price of your plan of the month"
+     ],
+     "correct": 0,
+     "note": "The automatic tax return (YouthTax): what was withheld against the real youth tax."
+    },
+    {
+     "type": "mcq",
+     "question": "Every payday 2% of your salary was withheld, but the real youth tax for young people is 1.5% of the year's income. What happens in your tax return?",
+     "options": [
+      "You must pay 0.5% more",
+      "Nothing: the Tax Office keeps the 2%",
+      "The Tax Office gives you back the difference",
+      "Your salary goes down"
+     ],
+     "correct": 2,
+     "note": "The automatic tax return: 2% withheld against 1.5% due; the difference comes back."
+    },
+    {
+     "type": "mcq",
+     "question": "In a year you earned 40,000 zeds and 800 zeds of youth tax were withheld (2%). The real youth tax is 1.5%: 600 zeds. How much is your refund?",
+     "options": [
+      "600 zeds",
+      "800 zeds",
+      "1,400 zeds",
+      "200 zeds"
+     ],
+     "correct": 3,
+     "note": "The automatic tax return: refund = youth tax withheld − real youth tax (800 − 600)."
+    },
+    {
+     "type": "mcq",
+     "question": "Why is the tax withheld on payday called a payment in advance?",
+     "options": [
+      "Because you pay it before you get your salary",
+      "Because you pay part of your tax during the year, before the exact amount is worked out",
+      "Because the Tax Office lends it to you",
+      "Because you get it back with interest"
+     ],
+     "correct": 1,
+     "note": "YouthTax: withholding is a payment in advance; the tax return settles the year."
+    },
+    {
+     "type": "mcq",
+     "question": "What does it mean that the youth tax is “withheld” from your salary?",
+     "options": [
+      "You pay it in cash at the Tax Office",
+      "You pay it at the end of the year",
+      "It is taken out before your salary reaches your account",
+      "The bank keeps it as savings"
+     ],
+     "correct": 2,
+     "note": "Youth tax: 2% withheld on payday, before the salary reaches the current account."
+    },
+    {
+     "type": "mcq",
+     "question": "If the tax withheld during the year is less than the tax you really owe, what happens in the tax return?",
+     "options": [
+      "You pay the difference to the Tax Office",
+      "You get a refund",
+      "Nothing happens",
+      "The bank pays the difference"
+     ],
+     "correct": 0,
+     "note": "The tax return compares both amounts: a refund or a payment (in Zedville always a refund, since 2% > 1.5%)."
+    },
+    {
+     "type": "mcq",
+     "question": "Who did your youth tax return in Zedville?",
+     "options": [
+      "You, by hand, on paper",
+      "Universal Bank",
+      "Your school",
+      "The Tax Office, automatically"
+     ],
+     "correct": 3,
+     "note": "The automatic tax return: the Tax Office does it for every student."
+    },
+    {
+     "type": "true_false",
+     "question": "A tax refund is extra money the Tax Office gives you as a prize.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "The refund gives back your own money: the youth tax withheld above the real tax."
+    },
+    {
+     "type": "true_false",
+     "question": "The youth tax is an indirect tax, like VAT.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "FinHero Task 18 (month 1): the youth tax is a direct tax, on what you earn."
+    },
+    {
+     "type": "true_false",
+     "question": "The youth tax withheld from your salary helps pay for public services, like roads and parks.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Tax Office (month 1): taxes pay for public services."
+    }
+   ]
+  },
+  {
+   "month": 10,
+   "theme": "Review of the year",
+   "activities": [
+    "Review: saving, prices and purchasing power, interest, unexpected expenses, frauds and taxes",
+    "Saver bonus of the quarter",
+    "FinHero Task 5 — How much have I saved?"
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Looking back at the year, which habit helps you most to build your savings?",
+     "options": [
+      "Spending first and saving whatever is left at the end of the month",
+      "Moving a share of your salary to savings every payday",
+      "Saving only when you get a bonus",
+      "Borrowing money to put it into savings"
+     ],
+     "correct": 1,
+     "note": "Review: the share for the Emergency Fund on payday and FinHero Task 5 every month."
+    },
+    {
+     "type": "mcq",
+     "question": "Prices went up 5% this year and your salary stayed the same. What happened to your purchasing power?",
+     "options": [
+      "It went up",
+      "It stayed the same",
+      "It went down",
+      "It doubled"
+     ],
+     "correct": 2,
+     "note": "Review of month 2: the price rise and purchasing power."
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these had the highest interest rate this year?",
+     "options": [
+      "The Emergency Fund, at 2% a year",
+      "The current account",
+      "The Money Market Account, at 6% a year",
+      "Zed Directo's savings account, at 7% a year"
+     ],
+     "correct": 3,
+     "note": "Review of month 3: Universal Bank's accounts and Zed Directo."
+    },
+    {
+     "type": "mcq",
+     "question": "Which is the cheapest way to pay an unexpected expense?",
+     "options": [
+      "With your Emergency Fund",
+      "With a 6-month loan",
+      "By letting your current account go below zero",
+      "With a bigger loan, so you have some money left over"
+     ],
+     "correct": 0,
+     "note": "Review of months 5, 6 and 8: unexpected expenses."
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these is always a sign of a fraud?",
+     "options": [
+      "Your bank sends you your monthly statement",
+      "Someone asks for your PIN or a code from an SMS",
+      "Your salary arrives on payday",
+      "A shop gives you a receipt"
+     ],
+     "correct": 1,
+     "note": "Review of months 4 and 7: frauds."
+    },
+    {
+     "type": "mcq",
+     "question": "Which tax did you pay every time you bought something this year?",
+     "options": [
+      "The youth tax",
+      "Income tax",
+      "None: shops don't charge any tax",
+      "VAT"
+     ],
+     "correct": 3,
+     "note": "Review of month 1: VAT, the indirect tax included in prices (FinHero Task 18)."
+    },
+    {
+     "type": "mcq",
+     "question": "In the last three months you saved 3,000 zeds. Your saver bonus is 5% of that, up to 150 zeds. How much do you get?",
+     "options": [
+      "150 zeds",
+      "30 zeds",
+      "300 zeds",
+      "3,000 zeds"
+     ],
+     "correct": 0,
+     "note": "Saver bonus of the quarter (month 10): 5% of 3,000 = 150 zeds, the most it can be."
+    },
+    {
+     "type": "true_false",
+     "question": "With compound interest, you earn interest on the interest you have already earned.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Review of month 3: compound interest (FinHero Tasks 7 and 17)."
+    },
+    {
+     "type": "true_false",
+     "question": "You got a youth tax refund because you had paid more youth tax than you really owed.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Review of month 9: the automatic tax return."
+    },
+    {
+     "type": "true_false",
+     "question": "If an email looks official, it is safe to type your details through its link.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Review of month 7: the fake email."
+    }
+   ]
+  }
+ ],
+ "library_modules": [
+  {
+   "id": 101,
+   "key": "lib_int_1",
+   "title": "Save as Much as You Can",
+   "icon": "🎯",
+   "month": 1,
+   "lesson": [
+    {
+     "title": "Pay Yourself First",
+     "lines": [
+      "In the Intermediate level, you choose how much of your salary goes to your Emergency Fund: from 0% to 50%.",
+      "• It moves there by itself on payday, before you spend anything — that's paying yourself first",
+      "• You can change it in the bank every month; the new share counts from your next salary",
+      "• Example: 30% of 3,952.40 zeds is about 1,186 zeds a month",
+      "Why no 50/30/20 rule now? It was a good start, but 20% is not a limit: now the goal is to save as much as you can.",
+      "Adjust your share to what happens each month, like rising prices or an emergency."
+     ]
+    },
+    {
+     "title": "Your Savings and Your Donation",
+     "lines": [
+      "Universal Bank gives you two places to save:",
+      "• Emergency Fund — money ready for surprises; it earns 2% a year",
+      "• Money Market Account — savings for the long term; it earns more (5% a year), but taking money out costs a fee",
+      "You can move money to your Money Market Account from the 26th, once the month's tasks are done.",
+      "Each month you also give to a charity: a standing order of 4% to 6% of your salary (about 158 to 237 zeds).",
+      "Set it up in the bank, in “Donate to a charity”. You can switch charity, but you can't cancel it."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "In the Intermediate level, how much of your salary goes to your Emergency Fund?",
+     "options": [
+      "Always exactly 20%",
+      "Half, always",
+      "The share you choose, from 0% to 50%",
+      "Nothing — the fund is closed"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Your share moves to your fund on payday, before you spend anything. What is this habit called?",
+     "options": [
+      "Paying yourself first",
+      "The 50/30/20 rule",
+      "Borrowing",
+      "Overspending"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Your salary is 3,952.40 zeds and you choose 30%. About how much goes to your fund each month?",
+     "options": [
+      "About 395 zeds",
+      "About 790 zeds",
+      "About 1,976 zeds",
+      "About 1,186 zeds"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "Why doesn't the Intermediate level use the 50/30/20 rule?",
+     "options": [
+      "Saving doesn't matter any more",
+      "The goal is to save as much as you can, and 20% is not a limit",
+      "The bank doesn't allow it",
+      "Wants should now be 50% of the salary"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "You might need money next week for a surprise. Where should it be?",
+     "options": [
+      "In your Emergency Fund",
+      "In your Money Market Account",
+      "In a loan",
+      "In your charity's account"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Your donation must be 4% to 6% of your salary. Which amount fits a salary of 3,952.40 zeds?",
+     "options": [
+      "50 zeds",
+      "400 zeds",
+      "200 zeds",
+      "790 zeds"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "When can you move money to your Money Market Account?",
+     "options": [
+      "Any day, even before paying your bills",
+      "Only on payday",
+      "Never — it's closed",
+      "From the 26th, once the month's tasks are done"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "true_false",
+     "question": "You can change your Emergency Fund share every month.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "Once your monthly donation is set up, you can cancel it whenever you like.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "true_false",
+     "question": "The Emergency Fund earns more interest than the Money Market Account.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "key": "lib_int_2",
+   "title": "Taxes: Direct and Indirect",
+   "icon": "🧾",
+   "month": 1,
+   "lesson": [
+    {
+     "title": "What Taxes Pay For",
+     "lines": [
+      "Taxes are money we all pay to the city and the country. They pay for things everyone uses:",
+      "• Street lights and rubbish collection",
+      "• Streets, roads and parks",
+      "• The police and firefighters",
+      "In Zedville, the Tax Office collects taxes.",
+      "In many countries taxes also pay for public schools and hospitals. In Zedville you pay school fees, and there is no public health care."
+     ]
+    },
+    {
+     "title": "Two Kinds of Taxes",
+     "lines": [
+      "• Direct taxes — on what you earn or own. Income tax is one: the more you earn, the more you pay.",
+      "• Indirect taxes — on what you buy. VAT is one: it's already inside the price, so everyone pays it when they shop.",
+      "Your youth tax is a direct tax: on payday, 2% of your salary is withheld for the Tax Office. That's 79.05 zeds of 3,952.40.",
+      "Withholding is a payment in advance. Once a year, the Tax Office does your tax return by itself.",
+      "For young people the tax is only 1.5%, so you get the difference back in your current account: a refund."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What do taxes pay for?",
+     "options": [
+      "Your plan of the month",
+      "Things everyone uses, like streets, parks and the police",
+      "Your phone bill",
+      "Your savings"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Who collects taxes in Zedville?",
+     "options": [
+      "Universal Bank",
+      "Zed Directo",
+      "The Tax Office",
+      "The City Mall"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "What is a direct tax?",
+     "options": [
+      "A tax on what you earn or own",
+      "A tax inside the price of what you buy",
+      "A fee your bank charges",
+      "A tip at a restaurant"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these is an indirect tax?",
+     "options": [
+      "Income tax",
+      "The youth tax",
+      "A tax refund",
+      "VAT"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "What does “withheld” mean for your youth tax?",
+     "options": [
+      "You pay it in cash at the end of the year",
+      "On payday, part of your salary goes straight to the Tax Office",
+      "Your bank adds it to your salary",
+      "You only pay it if you want to"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Your salary is 3,952.40 zeds. How much is withheld every payday for the youth tax (2%)?",
+     "options": [
+      "7.90 zeds",
+      "39.52 zeds",
+      "395.24 zeds",
+      "79.05 zeds"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "In your tax return, what was withheld is more than your tax. What happens?",
+     "options": [
+      "You get the difference back: a refund",
+      "You pay it all again",
+      "Your salary stops",
+      "Nothing at all"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "VAT is added at the till, on top of the price you see in the shop.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Taxes pay for the police and firefighters.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "Only people who earn a salary pay taxes.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "key": "lib_int_3",
+   "title": "When Prices Rise",
+   "icon": "🛒",
+   "month": 2,
+   "lesson": [
+    {
+     "title": "What Is Inflation?",
+     "lines": [
+      "Inflation means prices go up over time, so the same money buys less.",
+      "In month 2, Zedville's Statistics Office says prices are 5% higher on average. Not everything rose the same:",
+      "• Oil — up 20%, because a drought spoiled the olive harvest",
+      "• Electricity — up 15%, because gas got dearer and part of the electricity is made with gas",
+      "• Internet — no change: it has a fixed-price contract",
+      "• Electronics — 3% cheaper: technology usually gets cheaper",
+      "So 5% is an average: your own shopping may rise more or less."
+     ]
+    },
+    {
+     "title": "What It Means for You",
+     "lines": [
+      "Your salary stays at 3,952.40 zeds all year. With higher prices, it buys less.",
+      "What your money can buy is called purchasing power. When prices rise and your salary doesn't, purchasing power falls.",
+      "Example: shopping that cost 100 zeds now costs 105 zeds.",
+      "Savings lose value too:",
+      "• Cash at home earns nothing, so a year later it buys about 5% less",
+      "• Money that earns less interest than the price rise loses value",
+      "• Only interest above the price rise makes your money really grow"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What is inflation?",
+     "options": [
+      "Prices going down",
+      "Your salary going up",
+      "Prices going up over time",
+      "The interest a bank pays"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Prices in Zedville rose 5% on average. What does “on average” mean here?",
+     "options": [
+      "Everything rose exactly 5%",
+      "Some things rose more, some less, and some not at all",
+      "Only food rose",
+      "Prices rise 5% every week"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these went up the most in Zedville?",
+     "options": [
+      "Internet",
+      "Electronics",
+      "Electricity",
+      "Oil"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "Why did electricity get dearer in Zedville?",
+     "options": [
+      "Gas got dearer, and part of the electricity is made with gas",
+      "People stopped using it",
+      "The internet contract changed",
+      "Electronics got cheaper"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Shopping that cost 200 zeds goes up 5%. What does it cost now?",
+     "options": [
+      "205 zeds",
+      "210 zeds",
+      "250 zeds",
+      "300 zeds"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Your salary stays the same and prices rise. What happens to your purchasing power?",
+     "options": [
+      "It rises",
+      "It doesn't change",
+      "It falls",
+      "It doubles"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Prices rise 5% a year. Where does your money keep its value best?",
+     "options": [
+      "In an account that pays 7% a year",
+      "As cash at home",
+      "In an account that pays 2% a year",
+      "In a piggy bank"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "When prices rise, the same money buys less.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "In Zedville, electronics got more expensive, like everything else.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Money that earns less interest than the price rise loses value.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "key": "lib_int_4",
+   "title": "Interest That Grows: Compound Interest",
+   "icon": "🌱",
+   "month": 3,
+   "lesson": [
+    {
+     "title": "Interest on Interest",
+     "lines": [
+      "With simple interest, you earn interest only on the money you first saved.",
+      "With compound interest, the interest is added to your money, and then it earns interest too.",
+      "Example: 1,000 zeds at 5% a year:",
+      "• After 1 year: 1,000 + 50 = 1,050 zeds",
+      "• After 2 years: 1,050 + 52.50 = 1,102.50 zeds",
+      "Those extra 2.50 zeds are interest on interest. Like a snowball, your money grows faster and faster."
+     ]
+    },
+    {
+     "title": "Start Early",
+     "lines": [
+      "Time makes compound interest stronger: the longer your money stays, the more it grows.",
+      "• At 5%, 1,000 zeds become about 1,629 zeds in 10 years and about 2,653 in 20 years",
+      "• Starting early can matter more than saving more later",
+      "Zedville's rates:",
+      "• Money Market Account — 5% a year, and 6% from month 3, when the central bank raises rates",
+      "• Zed Directo savings account — 7% a year (it opens in month 3)"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What is compound interest?",
+     "options": [
+      "Interest only on the money you first saved",
+      "A fee for taking money out",
+      "Interest on your money and on the interest it already earned",
+      "A tax on savings"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "You save 1,000 zeds at 5% a year. How much do you have after 1 year?",
+     "options": [
+      "1,005 zeds",
+      "1,050 zeds",
+      "1,500 zeds",
+      "1,100 zeds"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "1,000 zeds at 5% become 1,102.50 zeds in 2 years with compound interest, but 1,100 with simple interest. Where do the extra 2.50 zeds come from?",
+     "options": [
+      "Interest on interest",
+      "A gift from the bank",
+      "A higher rate in year 2",
+      "A mistake"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Two friends save the same amount every month at the same rate. One starts at 15, the other at 25. Who has more at 45?",
+     "options": [
+      "The one who starts at 25",
+      "Both the same",
+      "It depends on luck",
+      "The one who starts at 15"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "At 5% a year, about how much do 1,000 zeds become in 10 years?",
+     "options": [
+      "About 1,050 zeds",
+      "About 1,500 zeds",
+      "About 1,629 zeds",
+      "About 5,000 zeds"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "What happens to your Money Market Account in month 3?",
+     "options": [
+      "It pays 6% a year instead of 5%",
+      "It closes",
+      "It pays 2% a year",
+      "It stops paying interest"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "From month 3, which pays the most interest in Zedville?",
+     "options": [
+      "Your Emergency Fund",
+      "Zed Directo's savings account",
+      "Your Money Market Account",
+      "Cash at home"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "true_false",
+     "question": "With compound interest, your money grows faster and faster over time.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "At 5% a year, 1,000 zeds become more than 2,000 zeds in 20 years.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "Compound interest works best if you take your money out often.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "key": "lib_int_5",
+   "title": "Banks, Rates and the Central Bank",
+   "icon": "🏛️",
+   "month": 3,
+   "lesson": [
+    {
+     "title": "Why Banks Pay Interest",
+     "lines": [
+      "Banks lend the money people save to others, who pay interest on their loans.",
+      "Part of that interest goes to savers, and the rest helps the bank earn money.",
+      "Each bank sets its own rates, so compare before you save:",
+      "• Universal Bank, Money Market Account — 6% a year from month 3",
+      "• Zed Directo, savings account — 7% a year, and you can take money out whenever you like",
+      "Zed Directo is another bank: you bring money from your current account and send it back there."
+     ]
+    },
+    {
+     "title": "The Central Bank",
+     "lines": [
+      "Zedville's central bank is the banks' bank. When prices rise too fast, it raises interest rates.",
+      "Then saving pays more and borrowing costs more, so people spend a little less and prices rise more slowly.",
+      "That's why your Money Market Account goes from 5% to 6% in month 3.",
+      "Remember its rule: taking money out costs 2% of what you take out — never more than the interest you've earned — and that month it earns no interest.",
+      "Example: you take out 500 zeds after earning 40 zeds of interest. The fee is 10 zeds."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Where does the interest that banks pay savers come from?",
+     "options": [
+      "From the interest borrowers pay on their loans",
+      "From printing new money",
+      "From the Tax Office",
+      "From the savers' salaries"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Why can Universal Bank and Zed Directo pay different interest rates?",
+     "options": [
+      "The Tax Office decides them",
+      "Each bank sets its own rates",
+      "It depends on your age",
+      "It's a mistake"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "What does Zedville's central bank do when prices rise too fast?",
+     "options": [
+      "It lowers interest rates",
+      "It closes the banks",
+      "It raises interest rates",
+      "It raises everyone's salary"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Why do higher interest rates slow down rising prices?",
+     "options": [
+      "Shops must lower their prices",
+      "Salaries go down",
+      "People must keep their cash at home",
+      "Saving pays more and borrowing costs more, so people spend a little less"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "You take 500 zeds out of your Money Market Account after earning 40 zeds of interest. What is the fee?",
+     "options": [
+      "0 zeds",
+      "10 zeds",
+      "40 zeds",
+      "50 zeds"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "You take 1,000 zeds out, but you've earned only 5 zeds of interest so far. What is the fee?",
+     "options": [
+      "20 zeds",
+      "10 zeds",
+      "5 zeds",
+      "0 zeds"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "What else happens in a month when you take money out of your Money Market Account?",
+     "options": [
+      "It earns no interest that month",
+      "It earns double interest",
+      "Your salary is lower",
+      "Your account closes"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "Zedville's central bank is the bank where you open your current account.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "true_false",
+     "question": "The Money Market fee can make you lose part of the money you put in.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Zed Directo is a different bank from Universal Bank.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "key": "lib_int_6",
+   "title": "Emergencies and Insurance",
+   "icon": "🚑",
+   "month": 5,
+   "lesson": [
+    {
+     "title": "When an Emergency Arrives",
+     "lines": [
+      "A real emergency is unexpected, necessary and urgent — like a broken arm or a washing machine that stops working.",
+      "It comes in a letter, and you have 30 days to pay it in “Sort out your unexpected expense”. You can pay:",
+      "• With your Emergency Fund — that's what it's for",
+      "• From your current account — if the money is there",
+      "• With a simple loan over 6 months — but you pay back more than you borrowed",
+      "Not paid in 30 days? It's taken from your current account. If the money isn't there, the account goes below zero (an overdraft): 15% a year on what you owe, plus 8 zeds a month."
+     ]
+    },
+    {
+     "title": "Health Insurance",
+     "lines": [
+      "Zedville has no public health care, so everyone has health insurance.",
+      "In the Intermediate level, the City Hall gives you the Basic plan: 30 zeds a month, paid with your bills.",
+      "If you get ill or hurt, the insurance pays part of the cost and you pay the rest.",
+      "That's how insurance works: many people pay a little every month, so there's money for whoever needs it."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Which of these is a real emergency?",
+     "options": [
+      "A new game you really want",
+      "A broken arm",
+      "A birthday party you're planning",
+      "A sale at the City Mall"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "An emergency arrives. How long do you have to pay it?",
+     "options": [
+      "7 days",
+      "14 days",
+      "30 days",
+      "A whole year"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "What is usually the best way to pay an emergency?",
+     "options": [
+      "With your Emergency Fund",
+      "With a loan",
+      "By not paying it",
+      "By going into overdraft"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "You pay a 600-zed emergency with a loan over 6 months. How much do you pay back?",
+     "options": [
+      "Less than 600 zeds",
+      "Exactly 600 zeds",
+      "Nothing, if you pay on time",
+      "More than 600 zeds, because of the interest"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "You didn't pay an emergency in 30 days, and there's no money in your current account. What happens?",
+     "options": [
+      "It's forgotten",
+      "Your account goes below zero, and that costs you extra",
+      "The City Hall pays it",
+      "Your insurance pays all of it"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "How much does an overdraft cost in Zedville?",
+     "options": [
+      "15% a year on what you owe, plus 8 zeds a month",
+      "Nothing",
+      "2%, only once",
+      "8 zeds a year"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "In the Intermediate level, how much does your Basic health plan cost each month?",
+     "options": [
+      "Nothing",
+      "8 zeds",
+      "30 zeds",
+      "80 zeds"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "true_false",
+     "question": "In Zedville, you need health insurance because there is no public health care.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "With health insurance, you never pay anything when you get ill.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "true_false",
+     "question": "An emergency is something you can plan for, like a holiday.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 107,
+   "key": "lib_int_7",
+   "title": "Borrowing Simply",
+   "icon": "💸",
+   "month": 6,
+   "lesson": [
+    {
+     "title": "A Loan in Plain Words",
+     "lines": [
+      "A loan is money the bank gives you now, which you pay back bit by bit, with interest.",
+      "• Amount — how much you borrow",
+      "• Term — how many months you take to pay it back",
+      "• Instalment — what you pay back each month",
+      "• Interest — the price of borrowing",
+      "• Total paid back — all your instalments together, always more than the amount",
+      "Example: 600 zeds over 6 months is about 102 zeds a month: 613.58 zeds in all, so 13.58 zeds of interest."
+     ]
+    },
+    {
+     "title": "Borrow Only What You Can Repay",
+     "lines": [
+      "In the Intermediate level, Universal Bank lends only to pay an emergency or a fraud's loss: a simple loan over 6 months.",
+      "Of the ways you can choose to pay an emergency, a loan costs the most. Your Emergency Fund costs you nothing extra.",
+      "Never borrow more than you can repay: every instalment comes out of your salary.",
+      "Universal Bank only lends while all your instalments together are at most 20% of your salary: about 790 zeds a month.",
+      "Pay every instalment on time: if one isn't paid in its month, the bank takes it anyway, even if your account goes below zero."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What is a loan instalment?",
+     "options": [
+      "What you pay back each month",
+      "The whole amount you borrow",
+      "A fee for opening an account",
+      "Your monthly salary"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "What is the interest on a loan?",
+     "options": [
+      "A present from the bank",
+      "Money the bank pays you",
+      "The price you pay for borrowing",
+      "A tax for the Tax Office"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "You borrow 500 zeds and pay back 511.32 zeds in all. How much interest do you pay?",
+     "options": [
+      "5 zeds",
+      "50 zeds",
+      "511.32 zeds",
+      "11.32 zeds"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "In the Intermediate level, when does Universal Bank lend you money?",
+     "options": [
+      "Whenever you want to buy something",
+      "Only to pay an emergency or a fraud's loss",
+      "Never",
+      "Only to pay for your plan of the month"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Which way of paying an emergency costs you the most?",
+     "options": [
+      "Your Emergency Fund",
+      "Your current account",
+      "A loan",
+      "Part fund, part current account"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "With a salary of 3,952.40 zeds, what is the most all your instalments together can be each month?",
+     "options": [
+      "About 198 zeds",
+      "About 790 zeds",
+      "About 1,976 zeds",
+      "About 3,952 zeds"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "An instalment isn't paid in its month. What happens?",
+     "options": [
+      "Nothing: the bank forgets it",
+      "The loan is cancelled",
+      "The bank pays it as a gift",
+      "The bank takes it anyway, even if your account goes below zero"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "true_false",
+     "question": "With a loan, you always pay back more than you borrowed.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "It's a good idea to borrow as much as the bank will lend you.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "true_false",
+     "question": "The bank will lend you any amount, whatever your salary.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "id": 108,
+   "key": "lib_int_8",
+   "title": "Spotting Frauds",
+   "icon": "🎣",
+   "month": 4,
+   "lesson": [
+    {
+     "title": "The Phone Call",
+     "lines": [
+      "Scammers pretend to be someone you trust, and they rush you. Watch out for calls like these:",
+      "• “Your bank” asks for a code, your PIN or your password",
+      "• Someone tells you to move your money to a “safe account”",
+      "• “Tech support” says your computer has a virus, and you must install something and pay",
+      "• A “family member” with a new number needs money right now",
+      "Hang up and call your bank yourself, on its official number. Universal Bank: 900 555 010.",
+      "Your bank never asks for codes or your PIN, or tells you to move your money. And the number on your screen can be faked."
+     ]
+    },
+    {
+     "title": "The Fake Email",
+     "lines": [
+      "A fake email looks official, but it has signs:",
+      "• The sender — “zedvi11e” has the number 1 instead of the letter l: it isn't Zedville",
+      "• It rushes you — “Verify your account within 24 hours or it will be blocked”",
+      "• It has a link that asks for your details — never type them from a link",
+      "Don't press the link: press “Report as fraud” instead.",
+      "Fell for it? Call your bank at once, change your passwords and tell an adult. In Zedville, you then have 30 days to cover the loss with your Emergency Fund or a loan."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Someone calls from “your bank” and asks for the code they've just sent you. What do you do?",
+     "options": [
+      "Read them the code",
+      "Give it only if they know your name",
+      "Hang up and call your bank yourself on its official number",
+      "Send the code by email instead"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "A caller says your money is in danger and you must move it to a “safe account”. What is it?",
+     "options": [
+      "A fraud",
+      "A normal bank service",
+      "A new savings account",
+      "A loan"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "What is Universal Bank's official phone number?",
+     "options": [
+      "The one the caller gives you",
+      "900 555 010",
+      "Any number you find online",
+      "The one in the email"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Your “cousin” writes from a new number asking for money urgently. What's a safe first step?",
+     "options": [
+      "Send the money at once",
+      "Ask how much they need and send it",
+      "Give them your PIN",
+      "Call your cousin on their usual number"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "An email comes from an address with “zedvi11e” in it. What does that tell you?",
+     "options": [
+      "It's from Zedville",
+      "It's fake: it has the number 1 instead of the letter l",
+      "It's from your school",
+      "It's a spelling game"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "What should you do with a fake email?",
+     "options": [
+      "Press the link to check",
+      "Reply with your details",
+      "Report it as fraud",
+      "Send it to your friends"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "You fell for a fraud. What should you do first?",
+     "options": [
+      "Call your bank at once",
+      "Wait and see what happens",
+      "Give the scammer more details",
+      "Delete your mailbox"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "Your bank will never ask you for your PIN or a code over the phone.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "true_false",
+     "question": "If a call shows your bank's real number, it must really be your bank.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "true_false",
+     "question": "It's safe to type your bank details on a page you opened from an email link.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1
+    }
+   ]
+  }
+ ]
+}

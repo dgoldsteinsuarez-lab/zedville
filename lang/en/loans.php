@@ -25,6 +25,9 @@ return [
     'ask' => 'Ask for the loan',
     'blocked' => 'You have two instalments that were late in the last 6 months: the bank will not lend to you now.',
     'yours' => 'Your loans',
+    // the Intermediate: a simple loan only to pay an emergency (App\Support\LevelFeatures 'loan_requests' off)
+    'simple_title' => 'A loan to pay an unexpected expense',
+    'simple_text' => 'In the Intermediate the bank lends you money only to pay an unexpected expense or a fraud, from «Sort out your unexpected expense»: a simple loan over 6 months. You pay it back in equal instalments with the bills, and you pay back more than you borrowed: the interest. Your loans are below.',
     'none' => 'You have no loans.',
     'loan_line' => ':amount over :months months · :instalment a month · :interest in interest',
     'status_active' => 'Running',

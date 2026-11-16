@@ -36,6 +36,8 @@ class ZedDirectoController extends Controller
         }
 
         return view('zeddirecto.index', [
+            // the deposit: its level's (LevelFeatures 'zd_deposit'), or one already made
+            'withDeposit' => ZedDirecto::deposits($user) || (int) $account->is_open_zd_deposit === 1,
             'open' => $open,
             'opensOn' => $opensOn,
             'account' => $account,

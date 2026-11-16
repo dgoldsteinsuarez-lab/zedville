@@ -147,6 +147,7 @@ return [
     // Library pop-up (Financial Literacy modules)
     'library' => [
         'back_to_department' => 'Back to the Department',
+        'see_all' => 'Every Library',
         'close' => 'Close',
         'level_named' => ':level Level',
         'shelf' => 'Library',

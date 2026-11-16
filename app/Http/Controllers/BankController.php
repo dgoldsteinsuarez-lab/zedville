@@ -750,6 +750,8 @@ class BankController extends Controller
                 'bank_account_id' => $locked->id,
                 'transaction_date' => $salaryDate,
             ]);
+            // the Intermediate's youth tax, 2 % withheld right after the salary (App\Services\YouthTax)
+            $tax = \App\Services\YouthTax::withhold(User::find($userId), $locked, $amount, $salaryDate->copy()->addMinute());
 
             // Auto Transfer to the Emergency Fund: 20%, or from the Intermediate
             // on the share the student chose (SaverService; 0% sends nothing)
@@ -763,7 +765,7 @@ class BankController extends Controller
                     ->exists();
                 $savingsAmount = round($amount * $fundPercent / 100, 2);
 
-                if (!$alreadyTransferred && (float) $salary->balance >= $savingsAmount) {
+                if (!$alreadyTransferred && (float) ($tax ?? $salary)->balance >= $savingsAmount) {
                     $when = $salaryDate->copy()->addMinutes(5);
                     LedgerService::post($userId, 'debit', 'Savings', $savingsAmount, 'Auto Transfer to Emergency Fund', [
                         'sid' => $locked->sid,
@@ -822,7 +824,7 @@ class BankController extends Controller
      */
     public static function billAmounts(): array
     {
-        $rent = (float) config('zedville.rent', 300);
+        $rent = (float) config('zedville.rent', 580);
         $school = (float) config('zedville.school_fees', 1000);
 
         return [
@@ -928,6 +930,10 @@ class BankController extends Controller
         // whoever ended their first month without a plan gets Basic first
         \App\Services\InsuranceService::assignDefault($user);
         \App\Services\InsuranceService::chargePremium($user);
+        // the youth tax of a salary paid another way (a new citizen's first), and in the
+        // school's tax month the automatic tax return (App\Services\YouthTax)
+        \App\Services\YouthTax::withholdDue($user);
+        \App\Services\YouthTax::fileDue($user);
 
         // The month's shopping from the student's consumer survey, with the bills
         // (Daniel, 2026-11-08): it was only charged the month the survey was first

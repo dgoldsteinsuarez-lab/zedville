@@ -4,6 +4,18 @@
 // affichés dans la langue de la personne qui les lit (Daniel, 2026-10-25).
 
 return [
+    // Hacienda's automatic tax return of the youth tax (App\Services\YouthTax::fileDue)
+    'tax-return' => [
+        'subject' => 'Ta déclaration est faite',
+        'done' => 'Le centre des impôts a fait ta déclaration de l\'année :year automatiquement : tu n\'as rien à faire.',
+        'income' => 'Tes revenus : :amount',
+        'withheld' => 'Prélevé sur ton salaire (:rate) : :amount',
+        'due' => 'Ton impôt jeune (:rate) : :amount',
+        'refund' => 'Nous te remboursons :amount : ils sont déjà sur ton compte courant.',
+        'nothing' => 'Il n\'y a rien à te rembourser.',
+        'why' => 'Ce qui est prélevé à chaque jour de paie est un paiement d\'avance. Pour les jeunes, l\'impôt est plus bas : c\'est pourquoi nous te remboursons la différence.',
+        'sign' => 'Centre des impôts de Zedville',
+    ],
     'regards' => 'Bien cordialement,',
     'sincerely' => 'Cordialement,',
     'city_hall' => 'Mairie de Zedville',
@@ -162,6 +174,7 @@ return [
         'subject' => 'Zed Directo ouvre à Zedville',
         'what' => 'Depuis :month, il y a une nouvelle banque à Zedville : Zed Directo, une banque en ligne.',
         'offer' => 'Nous te proposons un compte d\'épargne à :savings par an et un dépôt de 6 mois qui rapporte la hausse des prix plus 3 % : cette année, :deposit. On ne peut pas toucher au dépôt pendant 6 mois : si tu retires l\'argent avant, tu perds les intérêts.',
+        'offer_simple' => 'Nous te proposons un compte d\'épargne à :savings par an : tu peux y mettre et en retirer de l\'argent quand tu veux.',
         'compare' => 'Compare nos conditions avec celles de ta banque avant de décider où épargner.',
         'compare_hy' => 'Compare avant de décider.',
         'link' => 'Découvrir Zed Directo',
@@ -185,6 +198,9 @@ return [
     ],
     // L'assurance santé que la mairie donne à qui ne choisit pas (App\Services\InsuranceService::assignDefault)
     'insurance-default' => [
+        // the Intermediate: the City Hall gives the Basic plan from the first bills (App\Support\LevelFeatures 'insurance_choice' off)
+        'given_simple' => 'Chaque habitant de Zedville a une assurance santé. La mairie te donne la :plan : :premium par mois, avec les factures.',
+        'pays' => 'Si une maladie ou un accident coûte cher, l\'assurance en paie une partie ; les petites dépenses, c\'est toi qui les paies.',
         'subject' => 'Ton assurance santé',
         'given' => 'Chaque habitant de Zedville doit avoir une assurance santé, et tu n\'avais pas choisi la tienne pendant ton premier mois. La mairie t\'a donné la :plan : :premium par mois, avec les factures.',
         'why' => 'Sans assurance, tu paierais toi-même tout ce que coûte une maladie ou un accident.',

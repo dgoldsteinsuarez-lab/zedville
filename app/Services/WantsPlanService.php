@@ -22,16 +22,19 @@ use Illuminate\Support\Facades\DB;
  * una actividad de Spending 4". A class has one of two kinds:
  *
  *  - Low Spending 4, next to the class's Low Spending activity: together they
- *    are at least 20% of the salary (LOW_TOTAL), so only the plans that reach
+ *    are at least 6% of the salary (LOW_TOTAL), so only the plans that reach
  *    it with that activity's budget are offered;
- *  - High Spending 4, on its own: every plan at least 20% of the salary
+ *  - High Spending 4, on its own: every plan at least 6% of the salary
  *    (HIGH_MIN; "lo puedo usar en Intermediate level para que puedan estar en
  *    menos en su cuenta y pedir crédito").
  * Daniel, 2026-11-08: "entre Spending y Spending 4 Low, deberían sumar esos
  * 91% ... Spending 4 High, que solo esto cubre el gasto necesario para llegar
- * a 91%": with the bills, the 20% to the fund, the month's shopping from the
- * consumer survey and the monthly donation of 4-6% (DonationService), it
- * takes a student to about 91%.
+ * a 91%". Since the rent went up to 580 Ƶ the needs are half the salary, so
+ * the plans cost a third (2026-11-15): with the bills, the 20% to the fund,
+ * the month's shopping from the consumer survey and the monthly donation of
+ * 4-6% (DonationService), a student who does it all spends about 85-93% and
+ * keeps the rest; one who chooses no plan is fined up to 99%
+ * (MonthEndPenaltyService).
  *
  * The four come one from each price level of those plans, the same for the
  * whole class, the next four every month. A plan is for the whole month,
@@ -49,23 +52,26 @@ class WantsPlanService
 {
     /**
      * Low Spending + Low Spending 4: at least this share of the salary. It was
-     * 0.24 (Daniel, 2026-11-08: they should take a student to 91%); the same
-     * day the monthly donation of 4-6% of the salary came in (DonationService:
-     * "podríamos reducir los Spending activities y añadir esto"), so 4 points
-     * less: with the smallest donation a student still reaches about 91%.
+     * 0.24 (Daniel, 2026-11-08: they should take a student to 91%), then 0.20
+     * for the monthly donation of 4-6% (DonationService). Now 0.06 (Daniel,
+     * 2026-11-15: "baja el plan de Rookie a 6% o más, ya que quiero penalizar a
+     * los que no hacen nada con ese gasto o multa hasta casi el 99% del
+     * sueldo"): the Low plans cost Ƶ 240-300, each one 6% or more on its own.
      */
-    public const LOW_TOTAL = 0.20;
+    public const LOW_TOTAL = 0.06;
 
-    /** Every High Spending 4 plan: at least this share (also 4 points less for the donation). */
-    public const HIGH_MIN = 0.20;
+    /** Every High Spending 4 plan: at least this share (Ƶ 370-530 since 2026-11-15). */
+    public const HIGH_MIN = 0.06;
 
     /**
      * The Intermediate and after: their own, cheaper plans ("mid"), with the
      * Low Spending activity about this share (Daniel, 2026-11-08: "for
      * intermediate, if we add the donation per month, adjust to 15% Spending 4"):
-     * the point there is to save as much as possible.
+     * the point there is to save as much as possible. 13 % since the youth tax
+     * withholds 2 % (App\Services\YouthTax; Daniel, 2026-11-09: "con este mini
+     * impuesto, se puede incluso bajar más la tarea de Spending"), the plans 80 Ƶ less.
      */
-    public const MID_TOTAL = 0.15;
+    public const MID_TOTAL = 0.13;
 
     /** A payment's bank line (App\Support\TransactionText translates it). */
     public const LINE = 'Monthly plan: ';

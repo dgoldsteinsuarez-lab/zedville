@@ -22,10 +22,12 @@ use Tests\TestCase;
 /**
  * Spending 4, the plan of the month (Daniel, 2026-10-31): one plan a month
  * after the question of the day; Low Spending 4 next to the class's Low
- * Spending activity - together at least 20% of the salary - or High Spending
- * 4 on its own, every plan at least 20% (2026-11-08: 24% at first, which with
+ * Spending activity - together at least 6% of the salary - or High Spending
+ * 4 on its own, every plan at least 6% (2026-11-08: 24% at first, which with
  * the bills, the fund and the month's shopping takes a student to 91%; then
- * 4 points went to the monthly donation of 4-6%, DonationService).
+ * 20%, 4 points went to the monthly donation of 4-6%, DonationService; then
+ * 2026-11-15, with the rent at 580 Ƶ, a third: "baja el plan de Rookie a 6%
+ * o más").
  */
 class WantsPlanTest extends TestCase
 {
@@ -73,7 +75,9 @@ class WantsPlanTest extends TestCase
 
         $this->assertCount(40, $low);
         $this->assertCount(12, $high);
-        $this->assertTrue($low->every(fn ($p) => $p->monthlyCost() >= 710 && $p->monthlyCost() <= 900));
+        $this->assertTrue($low->every(fn ($p) => $p->monthlyCost() >= 240 && $p->monthlyCost() <= 300));
+        $this->assertTrue($low->every(fn ($p) => $p->monthlyCost() >= WantsPlanService::LOW_TOTAL * $salary));   // each one 6% on its own
+        $this->assertTrue($high->every(fn ($p) => $p->monthlyCost() >= 370 && $p->monthlyCost() <= 530));
         $this->assertTrue($high->every(fn ($p) => $p->monthlyCost() >= WantsPlanService::HIGH_MIN * $salary));
         $this->assertTrue($low->contains('name', 'Mexican cooking course') && $low->contains('name', 'Cinema month') && $low->contains('name', 'Long weekend in Smith City'));
         $this->assertTrue($high->contains('name', 'Luxury staycation in Zedville') && $high->contains('name', 'Flight and 4 days in Galbraith Bay'));
@@ -81,7 +85,57 @@ class WantsPlanTest extends TestCase
         $this->assertSame(50.0, (float) Activity::where('title', 'Community Food Drive')->value('budget'));
     }
 
-    public function test_low_spending_4_with_the_low_activity_is_at_least_20_percent(): void
+    /**
+     * 2026-11-15: a third of the price, the parts of each description still add up to it, in every language;
+     * 2026-11-16, true to real prices, the Intermediate's too, their prices "(Ƶ N)" for PriceRise::planText.
+     */
+    public function test_each_plans_prices_add_up_to_its_cost_in_every_language(): void
+    {
+        $price = '/Ƶ\s?(\d{1,3}(?:[,. \x{00A0}\x{202F}]\d{3})+|\d+)/u';
+        $sum = function (string $text) use ($price) {
+            preg_match_all($price, $text, $m);
+
+            return array_sum(array_map(fn ($a) => (int) preg_replace('/\D/u', '', $a), $m[1]));
+        };
+        foreach (WantsPlan::all() as $plan) {
+            $this->assertSame((int) $plan->cost, $sum($plan->description), $plan->name);
+            foreach (['es', 'fr', 'de'] as $lang) {
+                $this->assertSame((int) $plan->cost, $sum($plan->translations[$lang]['description']), "{$plan->name} ($lang)");
+            }
+            if ($plan->kind === 'mid') {
+                $this->assertSame(preg_match_all($price, $plan->description), preg_match_all('/\(Ƶ \d+\)/u', $plan->description), $plan->name);
+            }
+        }
+        $this->assertStringContainsString('Train Ƶ 50, three nights in a shared cabin Ƶ 105', WantsPlan::where('name', 'Long weekend in Ostrom Forest')->value('description'));
+    }
+
+    /**
+     * 2026-11-16 (Daniel: "ajústalo a la realidad"): each plan buys what its price buys in Spain, 1 Ƶ about 1 €.
+     * A plan whose name was no longer true is a new plan; the old one stays inactive, so its bank lines still
+     * translate.
+     */
+    public function test_the_plans_buy_what_their_prices_really_buy(): void
+    {
+        $this->assertStringStartsWith('One night in a five-star hotel', WantsPlan::where('name', 'Luxury staycation in Zedville')->value('description'));
+        $this->assertStringContainsString('an inside cabin with no window that you share with a friend', WantsPlan::where('name', 'Cruise along the coast')->value('description'));
+        $this->assertStringContainsString('three nights in a youth hostel Ƶ 95', WantsPlan::where('name', 'Long weekend in Smith City')->value('description'));
+
+        $renamed = ['Ski week in Hayek Peaks' => 'Ski weekend in Hayek Peaks', 'Diving certificate on Samuelson Island' => 'First dives on Samuelson Island'];
+        foreach ($renamed as $old => $new) {
+            $was = WantsPlan::where('name', $old)->first();
+            $plan = WantsPlan::where('name', $new)->first();
+            $this->assertFalse($was->is_active, $old);
+            $this->assertTrue($plan->is_active, $new);
+            $this->assertSame([$was->kind, $was->cost, $was->image, $was->sort_order], [$plan->kind, $plan->cost, $plan->image, $plan->sort_order]);
+        }
+        $this->assertSame('Fin de semana de esquí en Hayek Peaks', WantsPlan::where('name', 'Ski weekend in Hayek Peaks')->first()->translations['es']['name']);
+
+        app()->setLocale('es');
+        $this->assertSame('Semana de esquí en Hayek Peaks', WantsPlan::translatedName('Ski week in Hayek Peaks'));
+        $this->assertSame(12, WantsPlan::where('kind', 'high')->where('is_active', true)->count());
+    }
+
+    public function test_low_spending_4_with_the_low_activity_is_at_least_6_percent(): void
     {
         $target = WantsPlanService::LOW_TOTAL * WantsPlanService::salary();
         foreach (['Community Food Drive', 'Birthday Party Budget', 'Cosy Winter'] as $title) {
@@ -95,11 +149,11 @@ class WantsPlanTest extends TestCase
             }
         }
 
-        // no Low Spending activity: the dearest Low plans, the admin is warned
+        // no Low Spending activity: still four plans, each 6% on its own; the admin is warned
         $this->assertCount(4, WantsPlanService::offers($this->student($this->classWith(null))));
     }
 
-    public function test_high_spending_4_plans_are_each_at_least_20_percent(): void
+    public function test_high_spending_4_plans_are_each_at_least_6_percent(): void
     {
         $student = $this->student($this->classWith(null, 'high'));
         $offers = WantsPlanService::offers($student);
@@ -111,7 +165,7 @@ class WantsPlanTest extends TestCase
 
     public function test_a_new_four_every_month_the_same_for_the_class(): void
     {
-        $class = $this->classWith('Cosy Winter'); // every Low plan reaches 20% with it
+        $class = $this->classWith('Cosy Winter'); // every Low plan reaches 6% with it
         $student = $this->student($class);
         $classmate = $this->student($class);
         $this->assertSame(WantsPlanService::offers($student)->pluck('id')->all(), WantsPlanService::offers($classmate)->pluck('id')->all());

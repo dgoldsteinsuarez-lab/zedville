@@ -15,7 +15,7 @@ use Carbon\Carbon;
  * start without one - a new account, or none saved - so their emergencies come
  * later, counted from when they arrived. The level's months count from the
  * month the class started it: the one an admin sets (Admin > Intermediate >
- * Intermediate setup) or, by default, the start of the school year.
+ * Intermediate setup) or, by default, the start of the school's year.
  */
 class IntermediateClassService
 {
@@ -26,7 +26,8 @@ class IntermediateClassService
             return $class->intermediate_started_on->copy()->startOfMonth();
         }
         $now ??= now();
-        $month = (int) config('zedville.academic_year_start_month', 4);
+        // the class's school year (its Grade's first month, else the school's: App\Support\SchoolYear)
+        $month = \App\Support\SchoolYear::startMonth($class->grade, $class->sid);
 
         return Carbon::create($now->month >= $month ? $now->year : $now->year - 1, $month, 1);
     }

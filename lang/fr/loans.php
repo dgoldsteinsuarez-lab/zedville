@@ -25,6 +25,9 @@ return [
     'ask' => 'Demander le prêt',
     'blocked' => 'Tu as deux mensualités en retard sur les 6 derniers mois : la banque ne te prête pas pour le moment.',
     'yours' => 'Tes prêts',
+    // the Intermediate: a simple loan only to pay an emergency (App\Support\LevelFeatures 'loan_requests' off)
+    'simple_title' => 'Un prêt pour régler un imprévu',
+    'simple_text' => 'Au niveau Intermédiaire, la banque te prête de l\'argent seulement pour régler un imprévu ou une fraude, depuis « Règle ton imprévu » : un prêt simple sur 6 mois. Tu le rembourses en mensualités égales avec les factures, et tu rembourses plus que ce qu\'on t\'a prêté : les intérêts. Tes prêts sont ci-dessous.',
     'none' => 'Tu n\'as aucun prêt.',
     'loan_line' => ':amount sur :months mois · mensualité de :instalment · :interest d\'intérêts',
     'status_active' => 'En cours',

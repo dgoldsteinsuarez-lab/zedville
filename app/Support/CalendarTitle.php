@@ -26,6 +26,12 @@ class CalendarTitle
         'Monthly Donation' => 'npos.activity',
     ];
 
+    /** Whether the app itself puts the activity on the calendar, from one of its own Admin screens. */
+    public static function builtIn(?string $title): bool
+    {
+        return isset(self::BUILT_IN[(string) $title]);
+    }
+
     public static function forStudent(?string $title): string
     {
         $title = (string) $title;

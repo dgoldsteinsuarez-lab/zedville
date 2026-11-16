@@ -235,6 +235,22 @@ return [
         'right_answer' => 'Right answer: :answer',
         'not_answered' => 'Not answered',
         'try_again' => 'Try again',
+        // every level's Library (FinheroStudentController::libraryIndex, 2026-11-09)
+        'all_title' => 'Every Library',
+        'all_intro' => 'Each level has its own Library, and you can read all of them. The modules your class has been given earn points; the rest are practice.',
+        'every_level' => 'For every level',
+        'your_level' => 'Your level',
+        'assigned' => 'Earns points',
+        'practice_tag' => 'Practice',
+        'not_assigned' => 'This module isn\'t assigned to your class: it was practice, without points.',
+        'none' => 'There are no Library modules yet.',
+        'levels' => [
+            'Junior' => 'Junior',
+            'Rookie' => 'Rookie',
+            'Intermediate' => 'Intermediate',
+            'Advance' => 'Advance',
+            'Advance Economist' => 'Advance Economist',
+        ],
     ],
 
     // FinHero badge section (Settings > Badges)

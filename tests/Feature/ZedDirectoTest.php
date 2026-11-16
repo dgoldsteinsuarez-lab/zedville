@@ -36,6 +36,9 @@ class ZedDirectoTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // the 6-month deposit starts in the Advance since 2026-11-09 (App\Support\LevelFeatures); these tests keep
+        // the Intermediate's months with it switched on, as Admin > Intermediate > Level features can
+        \App\Support\LevelFeatures::save(GradeLevel::where('name', 'Intermediate')->first(), ['zd_deposit', 'youth_tax']);
         // the school year starts on 1 April: June is the Intermediate's third month
         $this->setDay('2026-06-10');
     }

@@ -1,0 +1,1015 @@
+{
+  "_about": "A final exam for each level, on what that level teaches (Daniel, 2026-11-16). Loaded by Database\\Seeders\\LevelFinalExamSeeder into each level's Exams category; texts in es/fr/de in resources/content-translations/<locale>/curriculum.php. \"source\" says where the level teaches each question; it is not loaded.",
+  "exams": [
+    {
+      "level": "Junior",
+      "title": "Junior Final Exam",
+      "description": "15 questions on what you learned this year in the Junior level. You take it only once, on the day your tutor opens it; your tutor will tell you when you can see your result.",
+      "questions": [
+        {
+          "month": 1,
+          "question": "Your bank statement starts with a balance of Ƶ 150. Then your salary of Ƶ 3,952.40 comes in by direct deposit, and the electricity bill of Ƶ 75 goes out by auto-debit. What is the balance at the end?",
+          "options": [
+            "Ƶ 4,177.40",
+            "Ƶ 4,027.40",
+            "Ƶ 3,877.40",
+            "Ƶ 3,727.40"
+          ],
+          "correct": 1,
+          "explanation": "Direct deposit is money in and auto-debit is money out: 150 + 3,952.40 − 75 = 4,027.40, so the balance at the end is Ƶ 4,027.40.",
+          "source": "Log In month 1 (direct deposit = money in, auto-debit = money out; reading the balance); Library lib_junior_3 'Money In, Money Out' (the statement lists money in, money out and the balance)"
+        },
+        {
+          "month": 2,
+          "question": "You have Ƶ 650 in your current account and need Ƶ 300 of it for food this month. The plans of the month cost Ƶ 280, Ƶ 390 and Ƶ 520. Which can you choose and still buy your food?",
+          "options": [
+            "Any of the three plans",
+            "The Ƶ 280 or the Ƶ 390 plan",
+            "None of the three plans",
+            "Only the Ƶ 280 plan"
+          ],
+          "correct": 3,
+          "explanation": "Needs come first: 650 − 300 = 350, so Ƶ 350 is left for wants. Only the Ƶ 280 plan fits; the other two would use your food money.",
+          "source": "Library lib_junior_2 'Plan Before You Spend' (needs first; your plan of the month is a want: check what is left in your current account before you choose it); Log In month 2"
+        },
+        {
+          "month": 3,
+          "question": "Bruno gets Ƶ 30 of pocket money a week. Every school day, he buys a Ƶ 4 smoothie. How much is left at the end of the week?",
+          "options": [
+            "Ƶ 10",
+            "Ƶ 26",
+            "Ƶ 2",
+            "Ƶ 50"
+          ],
+          "correct": 0,
+          "explanation": "A school week has 5 days, so the smoothies cost 5 × 4 = 20. Income minus expenses: 30 − 20 = 10, so Ƶ 10 is left.",
+          "source": "Library lib_junior_3 'Money In, Money Out' (what is left = income − expenses; small buys add up: a 3-zed juice every school day costs 5 × 3 = 15 a week); Log In month 3"
+        },
+        {
+          "month": 4,
+          "question": "Alba wants headphones that cost Ƶ 70. She already has Ƶ 20 and saves Ƶ 10 a week. How many weeks of saving does she need?",
+          "options": [
+            "7 weeks",
+            "2 weeks",
+            "5 weeks",
+            "9 weeks"
+          ],
+          "correct": 2,
+          "explanation": "First take off what she already has: 70 − 20 = 50 still to save. Then 50 ÷ 10 = 5 weeks.",
+          "source": "Library lib_junior_4 'Saving, Little by Little' (Your Savings Goal: take off what you already saved, then price ÷ what you save each week); Log In month 4"
+        },
+        {
+          "month": 5,
+          "question": "Which of these should you pay for with your Emergency Fund?",
+          "options": [
+            "Your rent, which is the same every month",
+            "A present for your cousin's birthday next month",
+            "Fixing your front door lock, broken this morning",
+            "New trainers that are on sale this week"
+          ],
+          "correct": 2,
+          "explanation": "An emergency is a cost you didn't expect, for something you need, that can't wait. A broken lock is all three; rent, presents and sales can be planned.",
+          "source": "Library lib_junior_5 'The Emergency Fund and the 50/30/20 Rule' (Ready for Surprises: a cost you didn't expect, for something you need, that can't wait); Log In month 5"
+        },
+        {
+          "month": 5,
+          "question": "Carla has Ƶ 200 this month and has already spent Ƶ 35 on wants. With the 50/30/20 rule, how much more can she spend on wants?",
+          "options": [
+            "Ƶ 25",
+            "Ƶ 60",
+            "Ƶ 0",
+            "Ƶ 65"
+          ],
+          "correct": 0,
+          "explanation": "Wants get 30%, and with Ƶ 200 everything doubles: 2 × 30 = 60. She has spent 35, so 60 − 35 = 25: Ƶ 25 is left for wants.",
+          "source": "FinHero task 31 'The 50/30/20 rule, made easy' (with Ƶ 200, everything doubles: Ƶ 100, Ƶ 60 and Ƶ 40); Library lib_junior_5; Log In month 5"
+        },
+        {
+          "month": 6,
+          "question": "You move Ƶ 600 to your Money Market Account, which pays 4% a year, and leave it there for a whole year. About how much will be in the account then?",
+          "options": [
+            "Ƶ 604",
+            "Ƶ 24",
+            "Ƶ 840",
+            "Ƶ 624"
+          ],
+          "correct": 3,
+          "explanation": "4% a year means 4 for every 100, so the interest is 6 × 4 = 24. After a year, the account will have about 600 + 24 = 624.",
+          "source": "Library lib_junior_6 'Your Savings Earn Interest' (4% a year: 4 zeds for every 100 zeds; the Money Market Account pays 4% a year); Log In month 6"
+        },
+        {
+          "month": 6,
+          "question": "You will pay Ƶ 100 for a school trip in two weeks. Where is the best place to keep that money until then?",
+          "options": [
+            "In your Money Market Account",
+            "In your current account",
+            "In your Emergency Fund",
+            "In a box under your bed"
+          ],
+          "correct": 1,
+          "explanation": "Money you need soon belongs in your current account. The Money Market Account is for money you won't need for a long time (taking it out costs a 2% fee), and the Emergency Fund is for surprises.",
+          "source": "Library lib_junior_6 'Your Savings Earn Interest' (Interest at Universal Bank: Emergency Fund for surprises, Money Market Account for money you won't need for a long time, a 2% fee to take money out); Library lib_junior_5"
+        },
+        {
+          "month": 7,
+          "question": "Your bills are paid by auto-debit from your current account. What do you have to do each month?",
+          "options": [
+            "Make sure the account has enough money",
+            "Pay each bill yourself before its due date",
+            "Take the money in cash to each company",
+            "Nothing: the bank pays them if you can't"
+          ],
+          "correct": 0,
+          "explanation": "Auto-debit pays your bills by itself on the 7th, but only with the money in your current account. If there isn't enough, the bank tries again every day until there is.",
+          "source": "Library lib_junior_7 'Bills: What They Say and When to Pay' (Your Bills in Zedville: auto-debit from the current account on the 7th; the bank tries again every day); Log In month 7"
+        },
+        {
+          "month": 7,
+          "question": "You are paying at the Supermarket, and the person behind you in the queue is standing very close. What should you do when you type your PIN?",
+          "options": [
+            "Type it very fast so they can't follow it",
+            "Cover the keypad with your other hand",
+            "Ask the cashier to type it in for you",
+            "Read it from the note in your wallet"
+          ],
+          "correct": 1,
+          "explanation": "Your PIN is only for you, so cover the keypad when you type it. Never tell it to anyone, not even the cashier, and learn it by heart instead of keeping it on a note.",
+          "source": "Library lib_junior_1 'Your First Bank Account' (the PIN: cover the keypad when you type it, learn it by heart, never give it to anyone); Log In month 7 (Who can you tell your PIN to?); paying at the Supermarket asks for the card's 4-digit PIN"
+        },
+        {
+          "month": 8,
+          "question": "Your water bills for the last three months were Ƶ 30, Ƶ 35 and Ƶ 55. About how much should you plan for the next one?",
+          "options": [
+            "Ƶ 120",
+            "Ƶ 35",
+            "Ƶ 55",
+            "Ƶ 40"
+          ],
+          "correct": 3,
+          "explanation": "Water is a variable expense, so plan about what you paid on average: 30 + 35 + 55 = 120, and 120 ÷ 3 = 40.",
+          "source": "Library lib_junior_8 'Fixed or Variable? Your Month's Expenses' (for a variable expense, look at what you spent before and plan about the same: 30 ÷ 3 = 10; water costs 30 to 60 zeds); Log In month 8"
+        },
+        {
+          "month": 9,
+          "question": "Which list puts the story of money in order, from the oldest to the newest?",
+          "options": [
+            "Coins, swapping, paper money, cards",
+            "Swapping, paper money, coins, cards",
+            "Swapping, coins, paper money, cards",
+            "Swapping, coins, cards, paper money"
+          ],
+          "correct": 2,
+          "explanation": "First people swapped things. The first coins came about 2,600 years ago, paper money about 1,000 years ago, and paying by card only in 1950.",
+          "source": "Money Factory activity 'The story of money' (put the cards in order: swapping, coins, paper money, card 1950...); Library lib_junior_9 'How Money Began, and How to Spot a Fake' (From Swapping to Banknotes); Log In month 9"
+        },
+        {
+          "month": 9,
+          "question": "A shop gives you a Ƶ 50 note as change. Which of these shows that it is probably real?",
+          "options": [
+            "The number changes colour when you tilt it",
+            "It feels smooth, with no raised print",
+            "A QR code appears against the light",
+            "The silver stripe stays blank when you tilt it"
+          ],
+          "correct": 0,
+          "explanation": "Check a note with feel, look and tilt: a real one has raised print, a watermark against the light, and a number that changes colour when you tilt it.",
+          "source": "Money Factory activity 'Real or fake banknote?' (feel, look, tilt); Library lib_junior_9 (Real or Fake? Feel, Look, Tilt); Log In month 9"
+        },
+        {
+          "month": 10,
+          "question": "Before a holiday in London, you change Ƶ 250 into pounds sterling at the Money Factory. It charges a 2% commission on top. How much is taken from your current account?",
+          "options": [
+            "Ƶ 245",
+            "Ƶ 252",
+            "Ƶ 255",
+            "Ƶ 300"
+          ],
+          "correct": 2,
+          "explanation": "The commission is 2% of 250 = 5, and it is added on top of what you change: 250 + 5 = 255, so Ƶ 255 is taken from your account.",
+          "source": "Library lib_junior_10 'Money Around the World, and Giving' (the Money Factory's 2% commission on top: changing 100 zeds takes 102); the Money Factory's currency exchange; Log In month 10"
+        },
+        {
+          "month": 10,
+          "question": "In March, you want your monthly donation to go to the Food Bank instead of the Animal Shelter. What can you do?",
+          "options": [
+            "Cancel it and set up a new one next year",
+            "Move your standing order to the Food Bank",
+            "Nothing: it must go to the shelter all year",
+            "Ask the shelter to send your money back"
+          ],
+          "correct": 1,
+          "explanation": "Your donation is a standing order: you can't cancel it, but you can move it to another charity. It then goes to the Food Bank every month until the school year ends.",
+          "source": "Library lib_junior_10 (Giving Every Month: you can move it to another charity, but not cancel it); the Monthly Donation, a standing order set from the Donation Center (it ends with the school year); Log In month 10"
+        }
+      ]
+    },
+    {
+      "level": "Rookie",
+      "title": "Rookie Final Exam",
+      "description": "15 questions on what you learned this year in the Rookie level. You take it only once, on the day your tutor opens it; your tutor will tell you when you can see your result.",
+      "questions": [
+        {
+          "month": 1,
+          "question": "Your salary of Ƶ 3,952.40 arrives by direct deposit. Then your monthly Emergency Fund transfer goes out, and auto-debits pay the rent (Ƶ 580) and the School Fees (Ƶ 1,000). How much of the salary is left?",
+          "options": [
+            "Ƶ 2,372.40 left",
+            "Ƶ 1,897.92 left",
+            "Ƶ 2,293.35 left",
+            "Ƶ 1,581.92 left"
+          ],
+          "correct": 3,
+          "explanation": "In the Rookie level, the Emergency Fund gets 20% of the salary: Ƶ 3,952.40 × 20% = Ƶ 790.48. Then Ƶ 3,952.40 − Ƶ 790.48 − Ƶ 580 − Ƶ 1,000 = Ƶ 1,581.92.",
+          "source": "Log In month 1 (Citizen Activation: direct deposit, auto-debit, the Emergency Fund's 20%); Library task_5 'Introduction to Banking'; the bank: salary on the 6th, 20% to the Emergency Fund right after it, rent and School Fees by auto-debit on the 7th"
+        },
+        {
+          "month": 2,
+          "question": "Nadia earns Ƶ 1,350 a month. She plans Ƶ 720 for needs, Ƶ 410 for wants and Ƶ 300 for savings. What does her budget show, and what should she do?",
+          "options": [
+            "Ƶ 80 too much: cut her savings by Ƶ 80",
+            "Ƶ 80 too much: cut her wants by Ƶ 80",
+            "Ƶ 220 left over: add it to her wants",
+            "Ƶ 80 left over: add it to her savings"
+          ],
+          "correct": 1,
+          "explanation": "Ƶ 720 + Ƶ 410 + Ƶ 300 = Ƶ 1,430, which is Ƶ 80 more than she earns. Needs and savings come first, so she cuts her wants to Ƶ 330.",
+          "source": "Log In month 2 ('What is a budget?'); Library task_1 'Introduction to Budget' (needs and savings first, then wants with what's left); FinHero task 2 'Budget Calculations'"
+        },
+        {
+          "month": 3,
+          "question": "Bruno's pay slip shows a gross pay of Ƶ 1,850 and Ƶ 296 of deductions. On payday he also moves Ƶ 200 to his savings account. What is his net pay?",
+          "options": [
+            "Net pay: Ƶ 1,554",
+            "Net pay: Ƶ 1,354",
+            "Net pay: Ƶ 2,146",
+            "Net pay: Ƶ 1,650"
+          ],
+          "correct": 0,
+          "explanation": "Net pay = gross pay − deductions: Ƶ 1,850 − Ƶ 296 = Ƶ 1,554. The Ƶ 200 he moves to savings is his own saving, not a deduction.",
+          "source": "Library lib_rookie_1 'Your Pay: Gross and Net' (month 3: net pay = gross pay − deductions; the Emergency Fund transfer is not a deduction); FinHero task 22; the bank's Pay slip tab"
+        },
+        {
+          "month": 4,
+          "question": "Vera wants a Ƶ 385 drone and can save Ƶ 50 a month for it. She already has Ƶ 60 saved for the drone, and her emergency fund holds Ƶ 900. How many more months does she need?",
+          "options": [
+            "6 more months",
+            "7 more months",
+            "8 more months",
+            "None: she has enough"
+          ],
+          "correct": 1,
+          "explanation": "Missing: Ƶ 385 − Ƶ 60 = Ƶ 325, and Ƶ 325 ÷ Ƶ 50 = 6.5, rounded up to 7 months. Her emergency fund is for surprises, not for a drone.",
+          "source": "Library lib_rookie_2 'Saving for a Goal' (month 4: missing = price − saved; missing ÷ monthly saving, rounded up; keep the Emergency Fund apart from your goal); Log In months 4 and 10; FinHero task 25"
+        },
+        {
+          "month": 5,
+          "question": "Hugo earns Ƶ 1,650 a month and spends Ƶ 1,250 a month on living expenses. His emergency fund holds Ƶ 2,900. How much more does he need for the smallest emergency fund experts recommend?",
+          "options": [
+            "Ƶ 3,750 more",
+            "Ƶ 2,050 more",
+            "Ƶ 4,600 more",
+            "Ƶ 850 more"
+          ],
+          "correct": 3,
+          "explanation": "Experts recommend 3 to 6 months of living expenses, not of salary. The smallest is 3 × Ƶ 1,250 = Ƶ 3,750, so he needs Ƶ 3,750 − Ƶ 2,900 = Ƶ 850 more.",
+          "source": "Log In month 5 (3–6 months of living expenses); Library task_4 'Emergency Fund' (the guideline is about expenses, not salary)"
+        },
+        {
+          "month": 5,
+          "question": "Yara earns Ƶ 2,700 a month. She spends Ƶ 1,290 on needs and Ƶ 920 on wants, and saves the rest. Compared with the 50-30-20 rule, which is true?",
+          "options": [
+            "Her needs are Ƶ 60 over the rule",
+            "Her wants are Ƶ 20 over the rule",
+            "Her wants are Ƶ 110 over the rule",
+            "Her savings are Ƶ 50 over the rule"
+          ],
+          "correct": 2,
+          "explanation": "The rule gives 30% to wants: Ƶ 2,700 × 30% = Ƶ 810, and she spends Ƶ 920, which is Ƶ 110 more. Her needs (Ƶ 1,290) and savings (Ƶ 490) are under Ƶ 1,350 and Ƶ 540.",
+          "source": "Log In month 5 (the 50-30-20 rule); Library task_4 'Emergency Fund'; FinHero tasks 3 'The 50/30/20 Rule' and 4 'Budget Reality Check' (ideal vs actual)"
+        },
+        {
+          "month": 6,
+          "question": "Inés puts Ƶ 800 in a savings account that pays 3% simple interest a year, and takes nothing out. How much is in the account after 4 years?",
+          "options": [
+            "She has Ƶ 896",
+            "She has Ƶ 96",
+            "She has Ƶ 900.41",
+            "She has Ƶ 824"
+          ],
+          "correct": 0,
+          "explanation": "Each year: Ƶ 800 × 3% = Ƶ 24, always worked out on the Ƶ 800. In 4 years: 4 × Ƶ 24 = Ƶ 96 of interest, so Ƶ 800 + Ƶ 96 = Ƶ 896.",
+          "source": "Log In month 6; Library task_6 'Simple Interest' (principal × rate × time; interest only on the original principal, the compound trap)"
+        },
+        {
+          "month": 6,
+          "question": "You have Ƶ 2,000 in your Money Market Account and have earned Ƶ 35 of interest so far. In March you take out Ƶ 600. What happens?",
+          "options": [
+            "A Ƶ 40 fee, and no interest for March",
+            "A Ƶ 12 fee, but March still earns interest",
+            "A Ƶ 12 fee, and no interest for March",
+            "A Ƶ 40 fee, but March still earns interest"
+          ],
+          "correct": 2,
+          "explanation": "Taking money out costs 2% of what you take out: Ƶ 600 × 2% = Ƶ 12, less than the Ƶ 35 already earned. And a month with a withdrawal earns no interest.",
+          "source": "Log In month 6 (Money Market Account at 4%); the bank's Money Market Account conditions (bank_ui mm_fee / mm_withdraw; SavingsLedger::withdrawalFee): taking money out costs 2% of the amount, at most the interest earned, and that month earns no interest"
+        },
+        {
+          "month": 7,
+          "question": "The invoice from the phone shop says: screen repair Ƶ 48, 2 phone cases × Ƶ 6.50 = Ƶ 13, total Ƶ 61. You got only one case. What should you pay once it is corrected?",
+          "options": [
+            "You pay Ƶ 48",
+            "You pay Ƶ 54.50",
+            "You pay Ƶ 61",
+            "You pay Ƶ 67.50"
+          ],
+          "correct": 1,
+          "explanation": "With one case: Ƶ 48 + Ƶ 6.50 = Ƶ 54.50. Check every line of an invoice before you pay, and ask the seller to correct any mistake.",
+          "source": "Library lib_rookie_4 'Receipts, Invoices and Your Statement' (month 7: check every line of an invoice; ask the seller to correct it); Log In month 7 'Paying bills'; FinHero task 20"
+        },
+        {
+          "month": 7,
+          "question": "Pau's contract for guitar lessons has 5 months left, at Ƶ 26 a month, but he doesn't want to go any more. Ending it early costs Ƶ 90. Which costs him less?",
+          "options": [
+            "Keeping it: Ƶ 40 less",
+            "Ending it now: Ƶ 130 less",
+            "Ending it now: Ƶ 40 less",
+            "Not going: then he pays nothing"
+          ],
+          "correct": 2,
+          "explanation": "Not going doesn't end a contract: keeping it costs 5 × Ƶ 26 = Ƶ 130. Ending it costs Ƶ 90, which is Ƶ 130 − Ƶ 90 = Ƶ 40 less.",
+          "source": "Library lib_rookie_5 'Contracts and Safe Giving' (month 7: a contract binds both sides; you pay even in the months you don't use it; early termination fee); FinHero task 23; Log In month 10"
+        },
+        {
+          "month": 8,
+          "question": "Which of these expenses is both fixed and a want?",
+          "options": [
+            "Your music app subscription: Ƶ 9 every month",
+            "Your rent for the flat: Ƶ 580 every month",
+            "Your electricity bill: Ƶ 60 to Ƶ 90 a month",
+            "Your plan of the month: a new price each month"
+          ],
+          "correct": 0,
+          "explanation": "A subscription costs the same every month, so it is fixed, but you could live without it: it is a want. Fixed doesn't always mean need.",
+          "source": "Log In month 8; Library task_7 'Fixed vs Variable Expenses' (a subscription is fixed; fixed doesn't always mean need); the bank's bills (rent Ƶ 580 fixed, electricity Ƶ 60–90); the plan of the month (a want)"
+        },
+        {
+          "month": 9,
+          "question": "At the Supermarket, a 250 g pack of coffee costs Ƶ 2.90 and a 500 g pack costs Ƶ 5.40. Which is cheaper per kilo?",
+          "options": [
+            "The 250 g pack: Ƶ 5.80 a kilo",
+            "The 500 g pack: Ƶ 10.80 a kilo",
+            "The 250 g pack, because it costs less",
+            "Both packs cost the same per kilo"
+          ],
+          "correct": 1,
+          "explanation": "250 g is a quarter of a kilo: Ƶ 2.90 × 4 = Ƶ 11.60 a kilo. 500 g is half a kilo: Ƶ 5.40 × 2 = Ƶ 10.80 a kilo, so the 500 g pack is cheaper.",
+          "source": "Log In month 9; Library lib_rookie_3 'Unit Prices and Sales' (for 250 g multiply by 4, for 500 g by 2); FinHero task 19; the Supermarket's shelf labels (price per kilo)"
+        },
+        {
+          "month": 9,
+          "question": "The same tennis racket costs Ƶ 64 in one shop, with 25% off, and Ƶ 52 in another shop, with no discount. Where is it cheaper, and by how much?",
+          "options": [
+            "In the first shop, by Ƶ 4",
+            "In the second shop, by Ƶ 12",
+            "In the first shop, by Ƶ 13",
+            "It costs the same in both"
+          ],
+          "correct": 0,
+          "explanation": "25% of Ƶ 64 is Ƶ 16, so the first shop charges Ƶ 64 − Ƶ 16 = Ƶ 48. That is Ƶ 52 − Ƶ 48 = Ƶ 4 less than the second shop.",
+          "source": "Log In month 9; Library lib_rookie_3 'Unit Prices and Sales' (% off; final price = price − discount; compare the final prices); FinHero task 21"
+        },
+        {
+          "month": 10,
+          "question": "Marta's statement for May: opening balance Ƶ 640; money in: salary Ƶ 1,480; money out: rent Ƶ 700 and card payments Ƶ 385.60. There is also an account fee of Ƶ 4. What is her closing balance?",
+          "options": [
+            "Ƶ 1,034.40",
+            "Ƶ 390.40",
+            "Ƶ 1,038.40",
+            "Ƶ 1,030.40"
+          ],
+          "correct": 3,
+          "explanation": "Opening balance + money in − money out: Ƶ 640 + Ƶ 1,480 − Ƶ 700 − Ƶ 385.60 − Ƶ 4 = Ƶ 1,030.40. A fee is money out too.",
+          "source": "Log In month 10; Library lib_rookie_4 (opening balance + money in − money out = closing balance; fees are money out); FinHero task 24; the bank's Statements tab"
+        },
+        {
+          "month": 10,
+          "question": "Your salary is Ƶ 3,952.40. In the bank, you set up a standing order for your monthly donation to a charity. Which of these amounts can you choose?",
+          "options": [
+            "Ƶ 150 a month",
+            "Ƶ 250 a month",
+            "Ƶ 210 a month",
+            "Ƶ 790 a month"
+          ],
+          "correct": 2,
+          "explanation": "In Zedville the donation is 4% to 6% of the salary: from Ƶ 158.10 to Ƶ 237.14 a month. Only Ƶ 210 is in that range.",
+          "source": "Log In month 10; Library lib_rookie_5 (a standing order of 4% to 6% of the salary, set up in the bank); the Donation Center and the bank's donation form (DonationService::range: Ƶ 158.10 to Ƶ 237.14)"
+        }
+      ]
+    },
+    {
+      "level": "Intermediate",
+      "title": "Intermediate Final Exam",
+      "description": "15 questions on what you learned this year in the Intermediate level. You take it only once, on the day your tutor opens it; your tutor will tell you when you can see your result.",
+      "questions": [
+        {
+          "month": 1,
+          "question": "Imagine your gross pay is Ƶ 3,600. On payday, 2% is withheld for the youth tax and you send 25% to your Emergency Fund. What net pay does your pay slip show?",
+          "options": [
+            "Ƶ 2,628",
+            "Ƶ 3,672",
+            "Ƶ 3,528",
+            "Ƶ 2,700"
+          ],
+          "correct": 2,
+          "explanation": "Only the youth tax is a deduction: 2% of Ƶ 3,600 = Ƶ 72, so Ƶ 3,600 − Ƶ 72 = Ƶ 3,528. The 25% for your Emergency Fund is your own saving, not a deduction.",
+          "source": "Library lib_int_9 'Your Pay Slip' (the fund share is not a deduction); Log In month 1 (PISA: gross and net pay); the bank's Pay slip tab; YouthTax::WITHHELD = 2% (YouthTax::amount(3600) = 72)"
+        },
+        {
+          "month": 1,
+          "question": "Your 12-year-old brother has no job and no salary. He buys a Ƶ 15 book at the City Mall. Does he pay any tax?",
+          "options": [
+            "Yes: VAT, an indirect tax already in the price",
+            "No: you only pay taxes once you earn a salary",
+            "Yes: the youth tax, a direct tax on what he buys",
+            "Yes: VAT, a direct tax added at the till"
+          ],
+          "correct": 0,
+          "explanation": "VAT is an indirect tax: it is already inside the price, so everyone who buys pays it, with or without a salary. Direct taxes, like the youth tax, are on what you earn or own.",
+          "source": "Library lib_int_2 'Taxes: Direct and Indirect'; FinHero task 18 'Direct or indirect?' (lang/en/tax.php); Log In month 1"
+        },
+        {
+          "month": 2,
+          "question": "Before prices rose, Jon spent Ƶ 70 a month on fruit and vegetables and Ƶ 30 on electronics. Fruit and vegetables went up 12% and electronics went down 3%. What do the same things cost him now?",
+          "options": [
+            "Ƶ 105.00",
+            "Ƶ 109.00",
+            "Ƶ 108.40",
+            "Ƶ 107.50"
+          ],
+          "correct": 3,
+          "explanation": "Fruit and vegetables: Ƶ 70 + 12% (Ƶ 8.40) = Ƶ 78.40. Electronics: Ƶ 30 − 3% (Ƶ 0.90) = Ƶ 29.10. In all Ƶ 107.50: each thing changes by its own rate, not by the 5% average.",
+          "source": "Library lib_int_3 'When Prices Rise' (5% is an average); FinHero task 9 'What went up?' (lang/en/inflation.php; PriceRise::GROUPS: fruit and vegetables +12%, electronics -3%); Log In month 2; the Statistics Office's page"
+        },
+        {
+          "month": 3,
+          "question": "Zoe puts Ƶ 3,000 in a savings account that pays 7% a year. At the end of each year the interest is added to her money, and she takes nothing out. How much does she have after 2 years?",
+          "options": [
+            "Ƶ 3,420.00",
+            "Ƶ 3,434.70",
+            "Ƶ 3,224.70",
+            "Ƶ 3,210.00"
+          ],
+          "correct": 1,
+          "explanation": "Year 1: Ƶ 3,000 + 7% (Ƶ 210) = Ƶ 3,210. Year 2: Ƶ 3,210 + 7% (Ƶ 224.70) = Ƶ 3,434.70. The second year pays more because the first year's interest earns interest too.",
+          "source": "Library lib_int_4 'Interest That Grows: Compound Interest'; FinHero tasks 7 'Who will have more?' and 17 'Your money grows' (lang/en/compound.php); Log In month 3"
+        },
+        {
+          "month": 3,
+          "question": "You need Ƶ 1,200 from your Money Market Account for a family trip. So far the account has earned Ƶ 15 of interest. What does taking the money out cost you?",
+          "options": [
+            "A Ƶ 15 fee, and no interest that month",
+            "A Ƶ 24 fee, and no interest that month",
+            "No fee: you only lose that month's interest",
+            "A Ƶ 24 fee, but it keeps that month's interest"
+          ],
+          "correct": 0,
+          "explanation": "The fee is 2% of what you take out (Ƶ 24), but never more than the interest earned so far, so it is Ƶ 15: you never lose the money you put in. That month the account earns no interest.",
+          "source": "Library lib_int_5 'Banks, Rates and the Central Bank'; Log In month 3; the Money Market contract (SavingsLedger::withdrawalFee: 2% of the amount, at most the interest earned; SavingsLedger::withdrewIn: no interest that month)"
+        },
+        {
+          "month": 3,
+          "question": "Ivo paid Ƶ 8.40 each for 15 shares. A year later he sold them all at Ƶ 7.60 each. Did he gain or lose money, and how much?",
+          "options": [
+            "He gained Ƶ 12.00",
+            "He lost Ƶ 0.80",
+            "He lost Ƶ 12.00",
+            "He lost Ƶ 1.20"
+          ],
+          "correct": 2,
+          "explanation": "Gain or loss = (selling price − buying price) × number of shares: (Ƶ 7.60 − Ƶ 8.40) × 15 = −Ƶ 12.00, a loss of Ƶ 12.00. A share's price can fall as well as rise.",
+          "source": "Library lib_int_10 'What Is a Share?'; FinHero task 30 'What is a share?' (lang/en/pisa_shares.php); Log In month 3 (PISA)"
+        },
+        {
+          "month": 4,
+          "question": "A call comes from 900 555 010, Universal Bank's official number. The caller knows your name and asks for the code just sent to you by SMS, to stop a payment. What should you do?",
+          "options": [
+            "Read the code: the number proves it's your bank",
+            "Read the code, since the caller knows your name",
+            "Ask the caller to send the request by email",
+            "Hang up and call 900 555 010 yourself"
+          ],
+          "correct": 3,
+          "explanation": "Your bank never asks for a code or your PIN, and the number on your screen can be faked. Hang up and call the bank's official number yourself.",
+          "source": "Library lib_int_8 'Spotting Frauds' (The Phone Call); Log In month 4; the fraud call (FraudService, script bank_code: number spoofing); Universal Bank's Help (FraudService::BANK_PHONE 900 555 010)"
+        },
+        {
+          "month": 5,
+          "question": "You hurt your knee and need an operation: the hospital bill is Ƶ 2,600. Your Basic plan has a Ƶ 500 excess and a 30% co-payment. How much do you pay yourself?",
+          "options": [
+            "Ƶ 1,280",
+            "Ƶ 1,130",
+            "Ƶ 630",
+            "Ƶ 780"
+          ],
+          "correct": 1,
+          "explanation": "First the excess: Ƶ 500. Then 30% of the other Ƶ 2,100 = Ƶ 630. You pay Ƶ 500 + Ƶ 630 = Ƶ 1,130, and the insurance pays the other Ƶ 1,470.",
+          "source": "Library lib_int_11 'Insurance: Excess and Co-payment'; FinHero task 26 'Insurance and the excess' (lang/en/pisa_excess.php); InsuranceService::PLANS['basic'], studentPart('basic', 2600) = 1130; Log In month 5 (PISA)"
+        },
+        {
+          "month": 5,
+          "question": "A Ƶ 650 unexpected expense is still unpaid when its 30 days end. Your current account has Ƶ 200 and your Emergency Fund Ƶ 700. What happens?",
+          "options": [
+            "Ƶ 650 is taken from your Emergency Fund, which has enough",
+            "Ƶ 650 is taken from your current account, which goes to −Ƶ 450",
+            "Ƶ 200 is taken, and the other Ƶ 450 is cancelled",
+            "Nothing is taken: after 30 days the expense is cancelled"
+          ],
+          "correct": 1,
+          "explanation": "An unpaid expense is taken from your current account even without the money: Ƶ 200 − Ƶ 650 = −Ƶ 450, an overdraft. Each month that ends below zero costs 15% a year on what you owe, plus Ƶ 8.",
+          "source": "Library lib_int_6 'Emergencies and Insurance'; Log In month 5; the emergency letter; EmergencyService::chargeDue() (current account, else Overdraft::charge); Overdraft::TAE 15% and FEE 8"
+        },
+        {
+          "month": 6,
+          "question": "A burst pipe costs Ƶ 840 to repair. You pay it with the bank's 6-month loan at 8% a year: 6 instalments of Ƶ 143.17. How much more does it cost you than paying from your Emergency Fund?",
+          "options": [
+            "Ƶ 19.02",
+            "Ƶ 67.20",
+            "Ƶ 143.17",
+            "Ƶ 33.60"
+          ],
+          "correct": 0,
+          "explanation": "With the loan you pay 6 × Ƶ 143.17 = Ƶ 859.02; from your fund, just Ƶ 840. The difference, Ƶ 859.02 − Ƶ 840 = Ƶ 19.02, is the loan's interest.",
+          "source": "Library lib_int_7 'Borrowing Simply' and lib_int_12 'Loans: Term, Instalment and Total Interest'; Log In month 6; the page 'Sort out your unexpected expense' (EmergencyService::options); LoanService::quote(840, 6) = instalment 143.17, total 859.02, interest 19.02 (checked with tinker)"
+        },
+        {
+          "month": 7,
+          "question": "You get an email you didn't expect: headphones that cost Ƶ 140 elsewhere for only Ƶ 25. Its link opens a shop page with a padlock that only accepts bank transfers. What should you do?",
+          "options": [
+            "Buy: the padlock means the shop has been checked",
+            "Buy, but only if the reviews on its own page are good",
+            "Don't buy: real shops never show a padlock",
+            "Don't buy: there are several signs of a fraud"
+          ],
+          "correct": 3,
+          "explanation": "A padlock only means the connection is encrypted: fake shops have one too. An unexpected email, a price far too low and payment only by transfer, which is hard to get back, are all signs of a fraud.",
+          "source": "Library lib_int_8 'Spotting Frauds' (The Fake Email) and lib_int_13 'Shopping Safely Online'; FinHero task 29 'Shop safely online' (lang/en/pisa_online.php); Log In month 7"
+        },
+        {
+          "month": 8,
+          "question": "Your Emergency Fund had Ƶ 1,500 until an unexpected expense took Ƶ 900. If your salary were Ƶ 3,000 and you sent 10% of it to the fund every payday, how many paydays would it take to get back to Ƶ 1,500?",
+          "options": [
+            "5 paydays",
+            "2 paydays",
+            "3 paydays",
+            "10 paydays"
+          ],
+          "correct": 2,
+          "explanation": "10% of Ƶ 3,000 = Ƶ 300 each payday. To go from Ƶ 600 back to Ƶ 1,500, the fund needs Ƶ 900: Ƶ 900 ÷ Ƶ 300 = 3 paydays.",
+          "source": "Log In month 8 'Refilling your Emergency Fund'; Library lib_int_1 'Save as Much as You Can' (the share for the fund, 0-50%, on payday); FinHero task 5 'How much have I saved?'"
+        },
+        {
+          "month": 9,
+          "question": "Suppose you earned Ƶ 3,800 a month for 8 months, and 2% was withheld on each payday for the youth tax. Your real youth tax is 1.5% of that income. How much does the Tax Office give back?",
+          "options": [
+            "Ƶ 456",
+            "Ƶ 152",
+            "Ƶ 608",
+            "Ƶ 1,064"
+          ],
+          "correct": 1,
+          "explanation": "Income: 8 × Ƶ 3,800 = Ƶ 30,400. Withheld: 2% = Ƶ 608. Real youth tax: 1.5% = Ƶ 456. The refund is the difference: Ƶ 608 − Ƶ 456 = Ƶ 152.",
+          "source": "Log In month 9 'The automatic tax return'; Library lib_int_2 and lib_int_9 ('A Payment in Advance'); YouthTax::WITHHELD 2% and RATE 1.5%; the Tax Office's letter tax-return"
+        },
+        {
+          "month": 9,
+          "question": "In a country, income tax is 0% up to Ƶ 8,000, 20% from Ƶ 8,000 to Ƶ 25,000 and 40% above Ƶ 25,000. Iker's income rises from Ƶ 24,000 to Ƶ 26,000. On which part of his income does he now pay 40%?",
+          "options": [
+            "On all of his Ƶ 26,000 of income",
+            "On the Ƶ 2,000 of his pay rise",
+            "Only on the Ƶ 1,000 above Ƶ 25,000",
+            "On the Ƶ 18,000 above the tax-free part"
+          ],
+          "correct": 2,
+          "explanation": "Each rate applies only to the part of the income inside its band. Only Ƶ 26,000 − Ƶ 25,000 = Ƶ 1,000 pays 40%; the first Ƶ 1,000 of his rise is still in the 20% band.",
+          "source": "Library lib_int_14 'Income Tax in Bands'; FinHero task 28 'Income tax in bands' (lang/en/pisa_bands.php); Log In month 9 (PISA)"
+        },
+        {
+          "month": 10,
+          "question": "This year prices rose 5% and your salary stayed the same. You also kept Ƶ 2,000 for the whole year in an account paying 7%. Which of these is true?",
+          "options": [
+            "Your salary buys less, but those savings buy a little more",
+            "Your salary and your savings both buy less than before",
+            "Your salary buys the same, and your savings buy 7% more",
+            "Your salary buys less, and your savings buy 12% more"
+          ],
+          "correct": 0,
+          "explanation": "Your salary didn't grow, so it buys less. Your Ƶ 2,000 became Ƶ 2,140, while what cost Ƶ 2,000 now costs Ƶ 2,100: interest above the price rise makes savings really grow.",
+          "source": "Log In month 10 'Review of the year' (purchasing power, interest); Library lib_int_3 'When Prices Rise' (only interest above the price rise makes your money really grow); FinHero task 11 'What is my salary worth?'; Universal Bank's letter rates-up (real interest)"
+        }
+      ]
+    },
+    {
+      "level": "Advance",
+      "title": "Advance Final Exam",
+      "description": "15 questions on what you learned this year in the Advance level. You take it only once, on the day your tutor opens it; your tutor will tell you when you can see your result.",
+      "questions": [
+        {
+          "month": 1,
+          "question": "With the Basic plan (a Ƶ 500 deductible, then a 30% co-payment on the rest), you sprain your wrist (Ƶ 300) and, months later, need a shoulder operation (Ƶ 1,700). Not counting the premiums, how much do you pay?",
+          "options": [
+            "Ƶ 950",
+            "Ƶ 800",
+            "Ƶ 1,160",
+            "Ƶ 600"
+          ],
+          "correct": 2,
+          "explanation": "Each health problem has its own deductible: the wrist's Ƶ 300 is under Ƶ 500, so it is all yours. The shoulder costs you Ƶ 500 + 30% of Ƶ 1,200 = Ƶ 860: Ƶ 1,160 in all.",
+          "source": "Library lib_advance_1 'Choosing Your Health Insurance' (each health problem has its own deductible); FinHero task 15 'Choose your health insurance'; Log In month 1; InsuranceService::studentPart (300 -> 300, 1,700 -> 860)"
+        },
+        {
+          "month": 1,
+          "question": "Vera will need a Ƶ 2,000 operation this year. Basic costs Ƶ 30 a month (a Ƶ 500 deductible, then 30% of the rest) and Complete Ƶ 80 a month (10% of every cost). Premiums included, which plan costs her less this year?",
+          "options": [
+            "The Complete plan, by Ƶ 150",
+            "The Basic plan, by Ƶ 600",
+            "The Complete plan, by Ƶ 750",
+            "The Basic plan, by Ƶ 300"
+          ],
+          "correct": 0,
+          "explanation": "Basic: 12 × Ƶ 30 + Ƶ 500 + 30% of Ƶ 1,500 = Ƶ 360 + Ƶ 500 + Ƶ 450 = Ƶ 1,310. Complete: 12 × Ƶ 80 + 10% of Ƶ 2,000 = Ƶ 960 + Ƶ 200 = Ƶ 1,160, which is Ƶ 150 less.",
+          "source": "FinHero task 15 'Choose your health insurance' (a whole year with each plan); Library lib_advance_1 'Choosing Your Health Insurance' (the 12 premiums plus what you pay for each health problem); Log In month 1; InsuranceService::yearCost (basic 1,310, complete 1,160)"
+        },
+        {
+          "month": 2,
+          "question": "You already pay a Ƶ 350 instalment, and all your instalments may total at most Ƶ 790 a month. A Ƶ 2,800 loan costs Ƶ 477.23 a month over 6 months, Ƶ 243.21 over 12 or Ƶ 126.28 over 24. Which term should you choose?",
+          "options": [
+            "6 months: the shortest term is always the cheapest",
+            "24 months: the smallest instalment costs the least",
+            "None: Ƶ 2,800 is more than Ƶ 790",
+            "12 months: 6 months would go over the limit"
+          ],
+          "correct": 3,
+          "explanation": "Ƶ 350 + Ƶ 477.23 = Ƶ 827.23, over the Ƶ 790 limit, so the bank refuses 6 months. Of the other two, 12 months costs less interest: about Ƶ 119, against about Ƶ 231 over 24 months.",
+          "source": "The bank's Loans tab (all instalments at most 20% of the salary, Ƶ 790.48; LoanService::refusal and LoanService::quote for Ƶ 2,800: 477.23 / 243.21 / 126.28, checked with tinker); Library lib_advance_2 'Borrowing: What It Really Costs' (a longer term means more interest); FinHero tasks 16 and 27; Log In month 2"
+        },
+        {
+          "month": 2,
+          "question": "Your credit card statement is Ƶ 720. On the 7th you pay only the minimum: 3% of what you owe, but at least Ƶ 25. How much do you leave unpaid, at 20% APR?",
+          "options": [
+            "Ƶ 698.40",
+            "Ƶ 695",
+            "Ƶ 576",
+            "Ƶ 25"
+          ],
+          "correct": 1,
+          "explanation": "3% of Ƶ 720 is Ƶ 21.60, less than Ƶ 25, so the minimum is Ƶ 25. You leave Ƶ 720 − Ƶ 25 = Ƶ 695 unpaid at 20% APR; paying all Ƶ 720 on the 7th would cost nothing.",
+          "source": "The bank's Credit card tab (minimum 3%, at least Ƶ 25; 20% APR on what is deferred; paying it all on the 7th is free; CreditCardService::minimum); Library lib_advance_2 'The Minimum Payment Trap'; Log In month 2"
+        },
+        {
+          "month": 3,
+          "question": "You put Ƶ 1,750 in Zed Directo's 6-month deposit, at 8% a year. In the Advance, when does it pay you, and how much interest?",
+          "options": [
+            "After 2 months of play: Ƶ 140",
+            "After 2 months of play: Ƶ 70",
+            "After 6 months of play: Ƶ 70",
+            "After 6 months of play: Ƶ 140"
+          ],
+          "correct": 1,
+          "explanation": "In the Advance a month of play counts as 3 months for saved money, so 6 months are 2 months of play. The deposit then pays half a year's interest: Ƶ 1,750 × 8% × 6 ÷ 12 = Ƶ 70.",
+          "source": "Library lib_advance_3 'Compound Interest and Time' (Time in the Advance: the 6-month deposit pays half a year's interest after 2 months of play); Zed Directo's page (ZedDirecto::openDeposit, depositInterest); the bank's turn note (Level::turnMonths = 3); Log In month 3"
+        },
+        {
+          "month": 3,
+          "question": "An account pays 4% a year. By the rule of 72, about how much will Ƶ 1,250 become in 36 years if you never touch it?",
+          "options": [
+            "About Ƶ 5,000",
+            "About Ƶ 2,500",
+            "About Ƶ 3,050",
+            "About Ƶ 3,750"
+          ],
+          "correct": 0,
+          "explanation": "72 ÷ 4 = 18, so the money doubles about every 18 years. In 36 years it doubles twice: Ƶ 1,250 → Ƶ 2,500 → Ƶ 5,000 (Ƶ 5,129.92 exactly).",
+          "source": "FinHero task 8 'The rule of 72'; Library lib_advance_3 'Compound Interest and Time' (Start Early, and the Rule of 72: twice the time doubles it twice); FinHero task 6 'The snowball'; Log In month 3"
+        },
+        {
+          "month": 4,
+          "question": "Each month you spend Ƶ 60 on electricity, Ƶ 200 on fruit and vegetables and Ƶ 40 on internet. Electricity goes up 15%, fruit and vegetables 12% and internet stays the same. By what percentage do these costs go up in all?",
+          "options": [
+            "9%",
+            "27%",
+            "11%",
+            "5%"
+          ],
+          "correct": 2,
+          "explanation": "Ƶ 60 × 15% = Ƶ 9 and Ƶ 200 × 12% = Ƶ 24, so these costs rise Ƶ 33 on Ƶ 300: Ƶ 33 ÷ Ƶ 300 = 11%. Each cost counts as much as you spend on it.",
+          "source": "FinHero task 10 'My shopping, before and after'; Library lib_advance_4 'Inflation in Your Shopping Basket' (Your Own Basket: your basket's rise = (new total − old total) ÷ old total); the Statistics Office's chart (PriceRise::GROUPS electricity +15%, fruit_veg +12%, internet 0%); Log In month 4"
+        },
+        {
+          "month": 5,
+          "question": "Last year your savings account paid 3% and prices rose 1%. This year it pays 6%, but prices rise 7%. In which of the two years does your money really gain value?",
+          "options": [
+            "This year: its 6% is twice last year's 3%",
+            "Both years: the account paid interest both times",
+            "This year: 6% plus 7% makes a 13% gain",
+            "Last year: the interest beat the price rise by 2%"
+          ],
+          "correct": 3,
+          "explanation": "Real interest ≈ interest − the price rise. Last year: 3% − 1% = +2%, a real gain; this year: 6% − 7% = −1%, so you have more zeds, but they buy less.",
+          "source": "FinHero task 13 'What is my money worth?' (real interest = interest − the price rise); Library lib_advance_5 'Real Interest: What Your Money Is Worth' (Nominal and Real); Log In month 5"
+        },
+        {
+          "month": 6,
+          "question": "News: electricity gets much dearer for Zedland's greenhouses, and tomatoes cost more in the shops. On the supply-and-demand chart, which line moved, and what is this kind of price rise called?",
+          "options": [
+            "Supply moved left: cost-push inflation",
+            "Demand moved right: demand-pull inflation",
+            "Demand moved left: cost-push inflation",
+            "Supply moved right: demand-pull inflation"
+          ],
+          "correct": 0,
+          "explanation": "Growing tomatoes costs more, so growers produce less: supply moves to the left, prices go up and fewer are sold. A price rise that starts with higher costs is cost-push inflation.",
+          "source": "FinHero task 14 'Move the line: supply and demand' (producing costs more: supply to the left; cost-push and demand-pull inflation); Library lib_advance_6 'Supply, Demand and the Market Price' (What Moves Each Line); Log In month 6"
+        },
+        {
+          "month": 7,
+          "question": "This year Zedland's government spends Ƶ 215 million and collects Ƶ 200 million in taxes. It covers the gap by selling bonds at 4% a year. How much interest will those bonds cost it each year?",
+          "options": [
+            "Ƶ 15 million",
+            "Ƶ 8 million",
+            "Ƶ 0.6 million",
+            "Ƶ 8.6 million"
+          ],
+          "correct": 2,
+          "explanation": "The deficit is Ƶ 215 million − Ƶ 200 million = Ƶ 15 million, borrowed by selling bonds. Their interest is 4% of Ƶ 15 million = Ƶ 0.6 million, that is Ƶ 600,000 every year.",
+          "source": "Library lib_advance_7 'Deficits, Debt and Printing Money' (deficit; Four Ways to Cover the Gap: borrowing with bonds, whose interest is more spending); Money Factory «Print money or cut spending?»; Log In month 7"
+        },
+        {
+          "month": 7,
+          "question": "A website sells tickets for a sold-out concert at half price. It has https and a padlock, gives no address or phone number, and asks you to pay by bank transfer within 10 minutes. What should you think?",
+          "options": [
+            "It is safe: a padlock proves that the website is honest",
+            "It is probably a fake shop: a padlock only means the data travel encrypted",
+            "It is safe: a bank transfer is the safest way to pay",
+            "It is a real bargain, if you pay before the 10 minutes end"
+          ],
+          "correct": 1,
+          "explanation": "A price far too good, no address or phone and a rush to pay by transfer are signs of a fake shop. A padlock only means the data travel encrypted: fake shops can have one too.",
+          "source": "PISA FinHero task 29 'Shop safely online' (https and the padlock, the signs of a fake shop, paying safely); Log In month 7"
+        },
+        {
+          "month": 8,
+          "question": "Headline: “Zedland prints money to pay the government's bills.” What usually happens to the zed, and to the price in zeds of laptops bought abroad?",
+          "options": [
+            "The zed goes up, and the laptops get dearer in zeds",
+            "The zed goes up, and the laptops get cheaper in zeds",
+            "The zed goes down, and the laptops get dearer in zeds",
+            "The zed goes down, and the laptops get cheaper in zeds"
+          ],
+          "correct": 2,
+          "explanation": "With more zeds printed, each one is worth less and fewer people want zeds, so the zed goes down. A weaker zed buys less foreign money, so laptops from abroad cost more zeds.",
+          "source": "Library lib_advance_8 'Reading the Economic News' (Headlines That Move the Zed: down with printing money; a weaker zed makes goods from abroad dearer); Money Factory «Headlines that move the Zed»; Log In month 8 (a weaker zed: imports get dearer)"
+        },
+        {
+          "month": 9,
+          "question": "Hugo earned Ƶ 29,000 this year, and Ƶ 3,800 of income tax was withheld from his pay. With Zedville's bands (0% up to Ƶ 12,000, 20% up to Ƶ 40,000, 35% above), what does his tax return say?",
+          "options": [
+            "He gets Ƶ 400 back",
+            "He pays Ƶ 400 more",
+            "He pays Ƶ 2,000 more",
+            "Nothing: the Ƶ 3,800 withheld is his tax"
+          ],
+          "correct": 0,
+          "explanation": "His tax is 20% of (Ƶ 29,000 − Ƶ 12,000) = Ƶ 3,400. The Ƶ 3,800 withheld was a payment in advance, so the Tax Office gives him back Ƶ 3,800 − Ƶ 3,400 = Ƶ 400.",
+          "source": "PISA FinHero task 28 'Income tax in bands'; Library lib_advance_9 'Tax Returns, Pay Rises and Deductions' (withholding is a payment in advance; the tax return gives back or asks for the difference); the Tax Office; Log In month 9"
+        },
+        {
+          "month": 9,
+          "question": "Iris earns Ƶ 38,500 a year and gets a raise of Ƶ 2,500. With Zedville's bands (20% up to Ƶ 40,000, 35% above), how much of the raise does she keep after tax?",
+          "options": [
+            "Ƶ 1,625",
+            "Ƶ 2,000",
+            "Ƶ 650",
+            "Ƶ 1,850"
+          ],
+          "correct": 3,
+          "explanation": "Ƶ 1,500 of the raise stays in the 20% band (Ƶ 300 of tax) and Ƶ 1,000 goes above Ƶ 40,000, at 35% (Ƶ 350). That is Ƶ 650 of tax, so she keeps Ƶ 2,500 − Ƶ 650 = Ƶ 1,850.",
+          "source": "Library lib_advance_9 'Tax Returns, Pay Rises and Deductions' (Pay Rises and Your Marginal Rate); PISA FinHero task 28 'Income tax in bands' (a raise is taxed only at the rate of its band); Log In month 9"
+        },
+        {
+          "month": 10,
+          "question": "You have the Basic plan and Ƶ 2,500 of savings: Ƶ 500 you may need any day for the deductible, and Ƶ 2,000 you won't need for at least six months. Prices rise 5%. Where should you keep them?",
+          "options": [
+            "Ƶ 500 in Zed Directo's deposit and Ƶ 2,000 in the Emergency Fund",
+            "Ƶ 500 in the Emergency Fund and Ƶ 2,000 in Zed Directo's deposit",
+            "All Ƶ 2,500 in the deposit, taking it out if you get ill",
+            "All Ƶ 2,500 in cash at home, ready for any bill"
+          ],
+          "correct": 1,
+          "explanation": "The Emergency Fund pays only 2% (−3% real), but its money is there any day. The deposit pays 8% (+3% real), but taken out early it pays no interest, so it suits money you won't need.",
+          "source": "Review of the year (Log In month 10): Library lib_advance_5 'Real Interest: What Your Money Is Worth' (Where to Keep Each Zed: the Emergency Fund for the Basic plan's deductible, positive real interest elsewhere); Zed Directo's 'Compare before you choose' table; Library lib_advance_1 (keep Ƶ 500 for the deductible)"
+        }
+      ]
+    },
+    {
+      "level": "Advance Economist",
+      "title": "Advance Economist Final Exam",
+      "description": "15 questions on what you learned this year in the Advance Economist level. You take it only once, on the day your tutor opens it; your tutor will tell you when you can see your result.",
+      "questions": [
+        {
+          "month": 1,
+          "question": "A frost destroys part of Zedland's orange harvest and, at the same time, a health report makes oranges more popular. What can we say for sure about the orange market?",
+          "options": [
+            "The price and the quantity sold both rise",
+            "The price rises and the quantity sold falls",
+            "The quantity sold rises, but the price could rise or fall",
+            "The price rises, but the quantity sold could rise or fall"
+          ],
+          "correct": 3,
+          "explanation": "The frost shifts supply to the left and the report shifts demand to the right: both push the price up. Supply cuts the quantity and demand raises it, so the quantity depends on which shift is bigger.",
+          "source": "Log In month 1 (Q8: both curves shift); Library lib_economist_1 'Demand, Supply and the Market Price', section 'Equilibrium, Shortage and Surplus' ('If both curves shift, one result is certain...'; Zedville's drought and olive oil)"
+        },
+        {
+          "month": 2,
+          "question": "Zedville's swimming pool raises its ticket price from Ƶ 5 to Ƶ 6, and weekly visits fall from 1,200 to 900. What is the price elasticity of demand, and what happens to the pool's revenue?",
+          "options": [
+            "−0.8: demand is inelastic, so revenue rises by Ƶ 600 a week",
+            "−1.25: demand is elastic, so revenue falls by Ƶ 600 a week",
+            "−1.25: demand is elastic, so revenue rises by Ƶ 1,200 a week",
+            "−0.8: demand is inelastic, so revenue falls by Ƶ 600 a week"
+          ],
+          "correct": 1,
+          "explanation": "Visits fall 25% (300 ÷ 1,200) and the price rises 20% (1 ÷ 5): PED = −25 ÷ 20 = −1.25, elastic. Revenue falls from 5 × 1,200 = Ƶ 6,000 to 6 × 900 = Ƶ 5,400.",
+          "source": "Log In month 2 (Q4 PED, Q5 revenue); Library lib_economist_2 'Elasticity of Demand and Supply' (PED = % change in quantity demanded ÷ % change in price; section 'Elasticity and Total Revenue')"
+        },
+        {
+          "month": 3,
+          "question": "Making a tonne of cement costs a Zedland plant Ƶ 80, and its dust does Ƶ 25 of harm to the people living nearby. Which policy makes the plant pay the full social cost of each tonne?",
+          "options": [
+            "A tax of Ƶ 105 a tonne, so each tonne costs it Ƶ 185",
+            "A subsidy of Ƶ 25 a tonne, so each tonne costs it Ƶ 55",
+            "A tax of Ƶ 25 a tonne, so each tonne costs it Ƶ 105",
+            "A tax of Ƶ 12.50 a tonne, so each tonne costs it Ƶ 92.50"
+          ],
+          "correct": 2,
+          "explanation": "Social cost = private cost + external cost = 80 + 25 = Ƶ 105 a tonne. A tax equal to the harm, Ƶ 25 a tonne, puts that external cost into the plant's own costs.",
+          "source": "Log In month 3 (Q2, Q7: a tax on each tonne of waste); Library lib_economist_3 'Market Failure: Externalities and Public Goods' (Social cost = private cost + external cost; the fix: a tax per unit equal to the harm)"
+        },
+        {
+          "month": 3,
+          "question": "Families in Zedville who fit solar panels on their roofs also cut the city's air pollution, a benefit for everyone. Left to the market, what happens, and which policy would help?",
+          "options": [
+            "Too few panels are fitted; a subsidy per panel would help",
+            "Too many panels are fitted; a tax per panel would help",
+            "The right number are fitted, so no policy is needed",
+            "Too few panels are fitted; a maximum price for panels would help"
+          ],
+          "correct": 0,
+          "explanation": "Panels bring a positive externality: their social benefit is above the private benefit, so the market buys too few. A subsidy lowers their price and raises the quantity; a maximum price would cause a shortage.",
+          "source": "Log In month 3 (Q3 vaccines) and month 4 (Q4 subsidy, Q5 maximum rent); Library lib_economist_3 ('Positive, in consumption... too little is bought'; 'subsidise the benefit') and lib_economist_4 (subsidy shifts supply down; maximum price below equilibrium: a shortage)"
+        },
+        {
+          "month": 4,
+          "question": "A flight from Zedville cost Ƶ 120. After a new tax of Ƶ 20 per ticket, it costs Ƶ 135. How much of the tax do passengers pay, and how much do airlines now keep per ticket?",
+          "options": [
+            "Passengers pay Ƶ 20, and airlines keep Ƶ 120",
+            "Passengers pay Ƶ 15, and airlines keep Ƶ 115",
+            "Passengers pay Ƶ 15, and airlines keep Ƶ 135",
+            "Passengers pay Ƶ 5, and airlines keep Ƶ 105"
+          ],
+          "correct": 1,
+          "explanation": "Passengers pay the rise in the price: 135 − 120 = Ƶ 15. Airlines hand Ƶ 20 to the Tax Office, so they keep 135 − 20 = Ƶ 115 and bear the other Ƶ 5.",
+          "source": "Log In month 4 (Q2 tax incidence); Library lib_economist_4 'Taxes, Subsidies and Price Controls', section 'Indirect Taxes: Who Really Pays?' (buyers pay the rise in the price; sellers pay the tax − the rise; juice example)"
+        },
+        {
+          "month": 4,
+          "question": "Suppose Zedland's government guarantees farms Ƶ 1.50 a kilo of potatoes, above the equilibrium price. At that price, farms grow 280,000 kilos a week and shoppers buy 220,000. If the government buys the rest, what does it cost each week?",
+          "options": [
+            "Ƶ 420,000 a week",
+            "Ƶ 330,000 a week",
+            "Ƶ 90,000 a week",
+            "Ƶ 60,000 a week"
+          ],
+          "correct": 2,
+          "explanation": "The surplus is 280,000 − 220,000 = 60,000 kilos a week. The government buys it at the guaranteed price: 60,000 × 1.50 = Ƶ 90,000.",
+          "source": "Log In month 4 (Q8 minimum price for milk); Library lib_economist_4, section 'Maximum and Minimum Prices' (a surplus, which the government often buys: cost = surplus × price)"
+        },
+        {
+          "month": 5,
+          "question": "This year Zedland's nominal GDP rose from Ƶ 800 million to Ƶ 840 million, while the CPI rose from 120 to 124.8. About how much did real GDP grow?",
+          "options": [
+            "By about 0.2%",
+            "By about 1%",
+            "By about 5%",
+            "By about 9%"
+          ],
+          "correct": 1,
+          "explanation": "Nominal GDP grew 40 ÷ 800 = 5%, and inflation was 4.8 ÷ 120 = 4%. Real growth ≈ nominal growth − inflation: 5% − 4% = about 1%.",
+          "source": "Log In month 5 (Q2 real against nominal GDP, Q5 inflation from a price index); Library lib_economist_5 'The Economy's Goals: Growth, Jobs and Stable Prices' (real growth ≈ nominal growth − inflation; inflation rate = (CPI this year − CPI last year) ÷ CPI last year × 100)"
+        },
+        {
+          "month": 5,
+          "question": "In Zedland, builders have lost their jobs because people spend less in a recession, and printers have lost theirs because the news moved online. Whose unemployment would a cut in interest rates reduce most?",
+          "options": [
+            "The builders': it is cyclical, caused by too little spending",
+            "The printers': their skills no longer match the jobs on offer",
+            "Both equally: cheaper loans raise spending in every industry",
+            "Neither: interest rates affect prices, but never jobs"
+          ],
+          "correct": 0,
+          "explanation": "The builders' unemployment is cyclical: there is too little spending, and a rate cut makes borrowing cheaper and raises spending. The printers' is structural: their skills no longer match the jobs, and cheaper loans don't change that.",
+          "source": "Log In month 5 (Q4 types of unemployment) and month 6 (Q4); Library lib_economist_5, section 'Jobs: the Unemployment Rate' (structural and cyclical unemployment) and lib_economist_6 ('Expansionary (loose) policy — cutting the rate, to help spending and jobs in a recession')"
+        },
+        {
+          "month": 6,
+          "question": "Inflation in Zedland is well above the 2% target, so the Central Bank of Zedland raises its policy rate. Which pair of effects is most likely?",
+          "options": [
+            "Instalments on variable-rate loans rise, and the Zed gets weaker",
+            "Banks pay less on savings, and the Zed gets stronger",
+            "Instalments on variable-rate loans rise, and the Zed gets stronger",
+            "Firms borrow more to build factories, and imports get dearer"
+          ],
+          "correct": 2,
+          "explanation": "Banks pass the higher rate on to loans and savings, so variable-rate instalments go up. Saving in Zedland pays more, so investors want zeds: the Zed gets stronger and imports get cheaper.",
+          "source": "Log In month 6 (Q3 variable-rate loan, Q4 investment, Q6 transmission); Library lib_economist_6 'Monetary Policy and Interest Rates', section 'How a Rate Rise Cools the Economy' (variable-rate instalments go up; the Zed tends to get stronger)"
+        },
+        {
+          "month": 7,
+          "question": "In Zedland, 0.8 of each extra zed of income is spent again in the country. The government spends Ƶ 15 million on a new tram line. In the simple model, by how much does GDP rise?",
+          "options": [
+            "By Ƶ 12 million",
+            "By Ƶ 15 million",
+            "By Ƶ 18.75 million",
+            "By Ƶ 75 million"
+          ],
+          "correct": 3,
+          "explanation": "MPC = 0.8, so the multiplier is 1 ÷ (1 − 0.8) = 5. GDP rises by 5 × 15 = Ƶ 75 million, because each zed spent becomes someone else's income.",
+          "source": "Log In month 7 (Q7 the multiplier effect); Library lib_economist_7 'Fiscal Policy: The Government's Budget', section 'The Multiplier' (MPC; multiplier = 1 ÷ (1 − MPC); change in GDP = multiplier × the new spending)"
+        },
+        {
+          "month": 7,
+          "question": "In a recession, Zedland's income tax revenue falls and its spending on unemployment benefits rises, without any new law. What happens to the budget, and how does this affect the economy?",
+          "options": [
+            "The deficit grows, and this props up spending",
+            "The deficit shrinks, and this cools spending",
+            "The deficit grows, and this cools spending even more",
+            "Nothing changes until the government passes a new budget"
+          ],
+          "correct": 0,
+          "explanation": "Less tax and more benefits widen the gap between spending and tax revenue, so the deficit grows. People keep more income to spend, which props up spending: these are automatic stabilisers.",
+          "source": "Log In month 7 (Q2 deficit, Q8 and Q9 automatic stabilisers); Library lib_economist_7, sections 'Deficit, Surplus and Debt' and 'Expansionary or Contractionary?' (automatic stabilisers prop up spending in a recession)"
+        },
+        {
+          "month": 8,
+          "question": "In a day, a worker in Zedland makes 10 phones or 30 shirts; a worker in a neighbouring country makes 2 phones or 10 shirts. Which good should Zedland specialise in, and why?",
+          "options": [
+            "Shirts: it makes 30 a day, against 10 for the neighbour",
+            "Both: it makes more of each good than the neighbour",
+            "Shirts: one costs it a third of a phone, the neighbour a fifth",
+            "Phones: one costs it 3 shirts, against 5 for the neighbour"
+          ],
+          "correct": 3,
+          "explanation": "A phone costs Zedland 30 ÷ 10 = 3 shirts and the neighbour 10 ÷ 2 = 5. Zedland has the lower opportunity cost, the comparative advantage, in phones; the neighbour has it in shirts.",
+          "source": "Log In month 8 (Q2 and Q9 comparative advantage); Library lib_economist_8 'Trade, Tariffs and Exchange Rates', section 'Comparative Advantage' (absolute against comparative advantage; lower opportunity cost; bikes and cheese example)"
+        },
+        {
+          "month": 8,
+          "question": "Suppose 1 zed = 1.60 dollars, and a pair of trainers costs 80 dollars on a foreign website. If the Zed depreciates to 1.25 dollars, what happens to their price in zeds?",
+          "options": [
+            "It falls from Ƶ 128 to Ƶ 100",
+            "It falls from Ƶ 64 to Ƶ 50",
+            "It rises from Ƶ 50 to Ƶ 64",
+            "It stays at Ƶ 50: the price is set in dollars"
+          ],
+          "correct": 2,
+          "explanation": "Dollars into zeds: divide by the rate, so the price goes from 80 ÷ 1.60 = Ƶ 50 to 80 ÷ 1.25 = Ƶ 64. A weaker Zed makes imports dearer.",
+          "source": "Log In month 8 (Q5 exchange rate, Q7 winners and losers); Library lib_economist_8, section 'Exchange Rates: Who Gains?' ('Zeds into dollars: multiply by the rate; dollars into zeds: divide'; depreciation: imports get dearer)"
+        },
+        {
+          "month": 9,
+          "question": "Each month, a tax takes Ƶ 90 from Nadia, who earns Ƶ 1,200, and Ƶ 225 from Marco, who earns Ƶ 4,500. What kind of tax is it?",
+          "options": [
+            "Regressive: it takes 7.5% of Nadia's income and 5% of Marco's",
+            "Progressive: Marco pays Ƶ 135 more than Nadia",
+            "Proportional: each pays the same share of what they earn",
+            "Progressive: it takes 5% of Nadia's income and 7.5% of Marco's"
+          ],
+          "correct": 0,
+          "explanation": "Nadia pays 90 ÷ 1,200 = 7.5% of her income and Marco 225 ÷ 4,500 = 5%. The lower income pays the bigger share, so the tax is regressive, even though Marco pays more zeds.",
+          "source": "Log In month 9 (Q4 progressive tax, Q5 redistribution); Library lib_economist_9 'Development and Inequality', section 'Reducing Inequality and Poverty' (progressive and regressive taxes; VAT takes a bigger share of low incomes)"
+        },
+        {
+          "month": 10,
+          "question": "Zedland buys most of its gas and petrol abroad. If the Zed depreciates sharply, what is likely to happen to inflation, and how might the Central Bank of Zedland respond?",
+          "options": [
+            "Inflation tends to fall, so the central bank may cut its rate",
+            "Inflation tends to rise, so the central bank may raise its rate",
+            "Inflation tends to rise, so the central bank may cut its rate",
+            "Nothing: exchange rates don't affect the prices people pay at home"
+          ],
+          "correct": 1,
+          "explanation": "A weaker Zed makes imports dearer: the same gas and petrol cost more zeds, so prices rise. To cool inflation, the central bank may raise its rate, which also tends to make the Zed stronger.",
+          "source": "Log In month 10 (review: Q5 and Q7, the exchange-rate channel) and month 8 (Q7); Library lib_economist_8 ('A strong Zed... keeps inflation down...; a weak one, the opposite') and lib_economist_6 ('Contractionary (tight) policy — raising the rate, to cool spending and inflation'; the Zed tends to get stronger)"
+        }
+      ]
+    }
+  ]
+}

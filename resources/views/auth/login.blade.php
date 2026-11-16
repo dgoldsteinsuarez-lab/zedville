@@ -48,6 +48,7 @@
         .lf-alt { text-align: center; font-size: 14px; color: var(--lf-muted); margin: 4px 0 0; }
         .lf-alt a { font-weight: 800; color: var(--lf-accent); text-decoration: none; }
         .lf-error { padding: 12px 14px; border-radius: 12px; background: #FDECEC; color: #9B1C1C; font-size: 14px; font-weight: 600; border: 1px solid #F5C2C2; }
+        .lf-note { padding: 12px 14px; border-radius: 12px; background: #FFF6E0; color: #7A4B00; font-size: 14px; font-weight: 600; border: 1px solid #F3D58C; }
 
         .o3 { --city-h: max(150px, 21.28vw); --ground-h: 26px; --sun-size: 120px; --sun-x: 28%;
             position: relative; min-height: 100vh; overflow: hidden; display: flex; flex-direction: column; padding: 24px clamp(16px, 4vw, 40px) 0;
@@ -135,7 +136,7 @@
 
     <header class="o3-top">
         <a href="{{ url('/') }}"><img class="o3-logo" src="{{ asset('asset/front/images/logo.svg') }}" alt="Zedville"></a>
-        <div class="o3-links"><a href="#about">{{ __('login.what_is') }}</a></div>
+        <div class="o3-links"><a href="#levels">{{ __('login.levels.link') }}</a><a href="#about">{{ __('login.what_is') }}</a></div>
         <nav class="o3-langs" aria-label="{{ __('login.language') }}">
             @foreach (config('zedville.languages') as $code => $language)
                 <a href="{{ url()->current() }}?lang={{ $code }}" lang="{{ $code }}" title="{{ $language }}" @if (app()->getLocale() === $code) aria-current="true" @endif>{{ strtoupper($code) }}</a>
@@ -152,6 +153,9 @@
             @csrf
             @if ($errors->any())
                 <div class="lf-error" role="alert">{{ $errors->first('email') ?: $errors->first() }}</div>
+            @elseif (session('page_expired'))
+                {{-- sent from an expired page (App\Exceptions\Handler::pageExpired) --}}
+                <div class="lf-note" role="status">{{ __('login.page_expired') }}</div>
             @endif
             <label>
                 <span class="lf-label">{{ __('login.email') }}</span>
@@ -185,6 +189,7 @@
     <div class="o3-ground" aria-hidden="true"></div>
 </div>
 
+@include('auth.partials.login-levels')
 @include('auth.partials.login-about')
 
 <script>

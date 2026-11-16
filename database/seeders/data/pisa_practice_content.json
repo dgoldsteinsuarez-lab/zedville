@@ -10,12 +10,12 @@
                 {
                     "question": "How much did Kai's shopping cost in total?",
                     "options": [
-                        "Ƶ 11.20",
                         "Ƶ 20.00",
                         "Ƶ 8.80",
-                        "Ƶ 4.50"
+                        "Ƶ 4.50",
+                        "Ƶ 11.20"
                     ],
-                    "correct": 0,
+                    "correct": 3,
                     "explanation": "The TOTAL line adds up all the items: 2.40 + 1.10 + 3.20 + 4.50 = 11.20 zeds. Ƶ 20.00 is the note Kai paid with, not the cost."
                 },
                 {
@@ -32,12 +32,12 @@
                 {
                     "question": "Which item on the receipt cost the most?",
                     "options": [
+                        "Notebook",
                         "Bread",
                         "Milk",
-                        "Apples (1 kg)",
-                        "Notebook"
+                        "Apples (1 kg)"
                     ],
-                    "correct": 3,
+                    "correct": 0,
                     "explanation": "The notebook cost Ƶ 4.50, more than any other item on the receipt."
                 },
                 {
@@ -63,44 +63,44 @@
                     "question": "Which of these is a NEED for Lina this week?",
                     "options": [
                         "The phone case",
-                        "The cinema ticket",
                         "The bus ticket to school",
+                        "The cinema ticket",
                         "A new video game"
                     ],
-                    "correct": 2,
+                    "correct": 1,
                     "explanation": "A need is something you must have, like getting to school. The phone case, cinema and games are wants: nice to have, but not necessary."
                 },
                 {
                     "question": "How much money does Lina have left after paying the bus ticket and her lunches?",
                     "options": [
                         "Ƶ 32",
-                        "Ƶ 18",
                         "Ƶ 38",
-                        "Ƶ 26"
+                        "Ƶ 26",
+                        "Ƶ 18"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "Needs cost 12 + 20 = 32 zeds. 50 - 32 = 18 zeds left."
                 },
                 {
                     "question": "Can Lina buy both the phone case and the cinema ticket this week?",
                     "options": [
-                        "Yes, she has enough",
                         "No, together they cost Ƶ 24 and she only has Ƶ 18 left",
+                        "Yes, she has enough",
                         "Yes, if she skips the bus ticket",
                         "No, because cinema tickets are a need"
                     ],
-                    "correct": 1,
+                    "correct": 0,
                     "explanation": "15 + 9 = 24 zeds, but after her needs she only has 18 zeds. Skipping the bus ticket would mean not getting to school - needs come first."
                 },
                 {
                     "question": "What is a sensible choice for Lina?",
                     "options": [
                         "Borrow money from a friend for both",
-                        "Buy one of the wants now and save for the other",
                         "Skip lunch to buy both",
+                        "Buy one of the wants now and save for the other",
                         "Spend everything on the first day"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "Choosing one want now and saving for the other keeps Lina inside her money without giving up her needs or going into debt."
                 }
             ]
@@ -114,45 +114,45 @@
                 {
                     "question": "Omar takes the bus 7 times this month. Which ticket is the cheapest for him?",
                     "options": [
-                        "Single rides",
                         "One 10-ride card",
+                        "Single rides",
                         "The monthly pass",
                         "They all cost the same"
                     ],
-                    "correct": 0,
+                    "correct": 1,
                     "explanation": "7 single rides cost 7 x 2.50 = 17.50 zeds. A 10-ride card costs 20 zeds and the monthly pass 48 zeds, so single rides are cheapest."
                 },
                 {
                     "question": "Sara takes the bus 40 times this month. Which ticket is the cheapest for her?",
                     "options": [
+                        "The monthly pass",
                         "Single rides",
                         "10-ride cards",
-                        "The monthly pass",
                         "They all cost the same"
                     ],
-                    "correct": 2,
+                    "correct": 0,
                     "explanation": "Single rides: 40 x 2.50 = 100 zeds. 10-ride cards: 4 x 20 = 80 zeds. The monthly pass is only 48 zeds."
                 },
                 {
                     "question": "How much does one ride cost when you use a 10-ride card?",
                     "options": [
                         "Ƶ 2.50",
-                        "Ƶ 2.00",
                         "Ƶ 1.00",
+                        "Ƶ 2.00",
                         "Ƶ 20.00"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "The card costs 20 zeds for 10 rides: 20 / 10 = 2 zeds per ride."
                 },
                 {
                     "question": "How much does Sara save with the monthly pass instead of paying for 40 single rides?",
                     "options": [
-                        "Ƶ 52",
                         "Ƶ 48",
                         "Ƶ 32",
-                        "Ƶ 100"
+                        "Ƶ 100",
+                        "Ƶ 52"
                     ],
-                    "correct": 0,
+                    "correct": 3,
                     "explanation": "40 single rides cost 100 zeds. The pass costs 48 zeds. 100 - 48 = 52 zeds saved."
                 }
             ]
@@ -189,11 +189,11 @@
                     "question": "Jonas needs only 1 kg of oranges and does not want to waste food. What is the best choice?",
                     "options": [
                         "Buy the 3 kg bag because it is cheaper per kilo",
-                        "Buy 1 kg loose for Ƶ 3.00",
                         "Buy two 3 kg bags",
-                        "Buy tomatoes instead"
+                        "Buy tomatoes instead",
+                        "Buy 1 kg loose for Ƶ 3.00"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "The bag is cheaper per kilo, but Jonas would pay 7.50 zeds and throw away fruit he does not need. A lower price per kilo only helps if you use everything."
                 },
                 {
@@ -219,11 +219,11 @@
                     "question": "How much money is paid into Nora's bank account for May?",
                     "options": [
                         "Ƶ 1,800.00",
-                        "Ƶ 1,368.00",
                         "Ƶ 432.00",
-                        "Ƶ 2,232.00"
+                        "Ƶ 2,232.00",
+                        "Ƶ 1,368.00"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "The money paid into the account is the NET PAY: gross pay minus all deductions, 1,800 - 432 = 1,368 zeds."
                 },
                 {
@@ -240,12 +240,12 @@
                 {
                     "question": "What percentage of Nora's gross pay goes to income tax?",
                     "options": [
-                        "10%",
                         "15%",
+                        "10%",
                         "20%",
                         "27%"
                     ],
-                    "correct": 1,
+                    "correct": 0,
                     "explanation": "270 / 1,800 = 0.15, which is 15%."
                 },
                 {
@@ -305,10 +305,10 @@
                     "options": [
                         "Ƶ 168",
                         "Ƶ 288",
-                        "Ƶ 336",
-                        "Ƶ 528"
+                        "Ƶ 528",
+                        "Ƶ 336"
                     ],
-                    "correct": 2,
+                    "correct": 3,
                     "explanation": "14 zeds x 24 months = 336 zeds. Always look at the total cost of a contract, not just the monthly price."
                 }
             ]
@@ -323,22 +323,22 @@
                     "question": "In which month did Elif save the most?",
                     "options": [
                         "February",
-                        "April",
                         "May",
+                        "April",
                         "June"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "April has the tallest bar: 50 zeds."
                 },
                 {
                     "question": "How much has Elif saved in total after these six months?",
                     "options": [
-                        "Ƶ 200",
                         "Ƶ 220",
+                        "Ƶ 200",
                         "Ƶ 240",
                         "Ƶ 360"
                     ],
-                    "correct": 1,
+                    "correct": 0,
                     "explanation": "30 + 45 + 20 + 50 + 35 + 40 = 220 zeds."
                 },
                 {
@@ -356,11 +356,11 @@
                     "question": "About how much did Elif save on average per month?",
                     "options": [
                         "Ƶ 30.00",
-                        "Ƶ 36.67",
                         "Ƶ 40.00",
-                        "Ƶ 45.00"
+                        "Ƶ 45.00",
+                        "Ƶ 36.67"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "Average = total / number of months = 220 / 6 ≈ 36.67 zeds."
                 }
             ]
@@ -385,34 +385,34 @@
                 {
                     "question": "Which sign shows most clearly that the e-mail is a scam?",
                     "options": [
-                        "It starts with 'Dear customer'",
                         "It asks for his PIN",
+                        "It starts with 'Dear customer'",
                         "It has a blue button",
                         "It was sent in the morning"
                     ],
-                    "correct": 1,
+                    "correct": 0,
                     "explanation": "A real bank never asks for your PIN. Pressure (24 hours!), threats and a strange sender address are other warning signs."
                 },
                 {
                     "question": "What do we call a fake message that tries to steal your bank details?",
                     "options": [
-                        "Phishing",
                         "Direct debit",
+                        "Phishing",
                         "Overdraft",
                         "Inflation"
                     ],
-                    "correct": 0,
+                    "correct": 1,
                     "explanation": "Phishing messages pretend to be a trusted company to 'fish' for passwords, card numbers or PINs."
                 },
                 {
                     "question": "Lucas already typed his card number on the page. What should he do first?",
                     "options": [
                         "Wait to see if money disappears",
-                        "Call his bank straight away to block the card",
                         "Delete the e-mail and forget it",
-                        "Change his e-mail password only"
+                        "Change his e-mail password only",
+                        "Call his bank straight away to block the card"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "Blocking the card quickly stops anyone using the stolen number. Then he should watch his statements for strange payments."
                 }
             ]
@@ -426,45 +426,45 @@
                 {
                     "question": "At the end of which month was the share price the highest?",
                     "options": [
+                        "December",
                         "May",
                         "September",
-                        "November",
-                        "December"
+                        "November"
                     ],
-                    "correct": 3,
+                    "correct": 0,
                     "explanation": "December is the highest point on the line: 36 zeds."
                 },
                 {
                     "question": "Ana bought 10 shares at the end of January and sold all of them at the end of May. How much did she gain (ignore fees)?",
                     "options": [
                         "Ƶ 11",
-                        "Ƶ 110",
                         "Ƶ 310",
+                        "Ƶ 110",
                         "Ƶ 31"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "The price went from 20 to 31 zeds: a gain of 11 zeds per share. 10 shares x 11 = 110 zeds."
                 },
                 {
                     "question": "By what percentage did the share price change from January to December?",
                     "options": [
                         "16%",
-                        "36%",
                         "80%",
+                        "36%",
                         "180%"
                     ],
-                    "correct": 2,
+                    "correct": 1,
                     "explanation": "Change = 36 - 20 = 16 zeds. 16 / 20 = 0.8 = 80%."
                 },
                 {
                     "question": "Which statement is TRUE?",
                     "options": [
                         "The price will keep rising next year because it rose this year",
-                        "The price fell in some months, so share prices can go down as well as up",
                         "Shares always pay more than a savings account",
-                        "The price never went below its January value"
+                        "The price never went below its January value",
+                        "The price fell in some months, so share prices can go down as well as up"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "The line goes down in March, June, July and October. Past rises never guarantee future rises - that is the risk of investing."
                 }
             ]
@@ -478,12 +478,12 @@
                 {
                     "question": "Ana is 17. How much is her yearly premium?",
                     "options": [
+                        "Ƶ 420",
                         "Ƶ 150",
                         "Ƶ 210",
-                        "Ƶ 300",
-                        "Ƶ 420"
+                        "Ƶ 300"
                     ],
-                    "correct": 3,
+                    "correct": 0,
                     "explanation": "Riders aged 16 to 18 pay 420 zeds per year."
                 },
                 {
@@ -501,22 +501,22 @@
                     "question": "Why do younger riders pay a higher premium?",
                     "options": [
                         "They have more money",
-                        "The insurer expects them to have more accidents",
                         "The law says so",
+                        "The insurer expects them to have more accidents",
                         "Their scooters are more expensive"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "Premiums follow risk. If a group is expected to claim more often, the insurer charges that group more."
                 },
                 {
                     "question": "Ben is 17 and makes no claim this year. How much will he pay next year (he is still 17)?",
                     "options": [
                         "Ƶ 420",
-                        "Ƶ 378",
                         "Ƶ 300",
-                        "Ƶ 410"
+                        "Ƶ 410",
+                        "Ƶ 378"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "With no claim he gets 10% off: 10% of 420 = 42. 420 - 42 = 378 zeds."
                 }
             ]
@@ -530,12 +530,12 @@
                 {
                     "question": "How much interest does Tom pay per year on his current loan?",
                     "options": [
+                        "Ƶ 720",
                         "Ƶ 120",
                         "Ƶ 480",
-                        "Ƶ 720",
                         "Ƶ 1,440"
                     ],
-                    "correct": 2,
+                    "correct": 0,
                     "explanation": "12% of 6,000 = 0.12 x 6,000 = 720 zeds per year."
                 },
                 {
@@ -552,23 +552,23 @@
                 {
                     "question": "How much would Tom save in total by switching?",
                     "options": [
-                        "Ƶ 180",
                         "Ƶ 300",
                         "Ƶ 480",
-                        "Nothing - it costs more"
+                        "Nothing - it costs more",
+                        "Ƶ 180"
                     ],
-                    "correct": 0,
+                    "correct": 3,
                     "explanation": "Current loan: 2 x 720 = 1,440 zeds. New offer: 1,260 zeds. 1,440 - 1,260 = 180 zeds saved - much less than the 4% rate difference suggests, because of the fee."
                 },
                 {
                     "question": "What else should Tom check before switching?",
                     "options": [
-                        "Whether his current bank charges a penalty for paying the loan back early",
                         "The colour of the new bank's logo",
                         "How many customers the new bank has",
+                        "Whether his current bank charges a penalty for paying the loan back early",
                         "Nothing, the interest rate is all that matters"
                     ],
-                    "correct": 0,
+                    "correct": 2,
                     "explanation": "Hidden costs like early-repayment penalties can wipe out the saving. Compare the total cost, not just the rate."
                 }
             ]
@@ -583,22 +583,22 @@
                     "question": "Ben earns Ƶ 30,000 a year. How much income tax does he pay?",
                     "options": [
                         "Ƶ 6,000",
-                        "Ƶ 3,600",
                         "Ƶ 2,400",
-                        "Ƶ 10,500"
+                        "Ƶ 10,500",
+                        "Ƶ 3,600"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "The first 12,000 is tax-free. The next 18,000 (30,000 - 12,000) is taxed at 20%: 0.2 x 18,000 = 3,600 zeds."
                 },
                 {
                     "question": "Clara earns Ƶ 50,000 a year. How much income tax does she pay?",
                     "options": [
                         "Ƶ 17,500",
-                        "Ƶ 10,000",
                         "Ƶ 9,100",
+                        "Ƶ 10,000",
                         "Ƶ 5,600"
                     ],
-                    "correct": 2,
+                    "correct": 1,
                     "explanation": "20% of 28,000 (from 12,000 to 40,000) = 5,600, plus 35% of 10,000 (above 40,000) = 3,500. Total 9,100 zeds."
                 },
                 {
@@ -635,34 +635,34 @@
                 {
                     "question": "Why was this invoice sent to Mia?",
                     "options": [
-                        "Because Mia has to pay the money to Nimbus Sportswear",
                         "Because Nimbus Sportswear has to pay money to Mia",
                         "Because Mia has already paid",
-                        "Because Nimbus Sportswear has already paid Mia"
+                        "Because Nimbus Sportswear has already paid Mia",
+                        "Because Mia has to pay the money to Nimbus Sportswear"
                     ],
-                    "correct": 0,
+                    "correct": 3,
                     "explanation": "An invoice is a bill: the seller tells the buyer how much to pay and by when. \"Already paid: Ƶ 0.00\" shows Mia still has to pay."
                 },
                 {
                     "question": "How much did Nimbus Sportswear charge for delivering the parcel?",
                     "options": [
                         "Ƶ 7.40",
-                        "Ƶ 6.00",
                         "Ƶ 12.00",
+                        "Ƶ 6.00",
                         "Ƶ 87.40"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "The line \"Delivery (fixed)\" shows Ƶ 6.00. Ƶ 7.40 is the tax."
                 },
                 {
                     "question": "By which date must Mia pay?",
                     "options": [
+                        "30 April",
                         "3 April",
                         "12 April",
-                        "30 April",
                         "There is no date"
                     ],
-                    "correct": 2,
+                    "correct": 0,
                     "explanation": "The invoice says \"Please pay by 30 April\". 3 April is the date the invoice was issued."
                 }
             ]
@@ -688,23 +688,23 @@
                 {
                     "question": "Which TWO tasks are needs?",
                     "options": [
-                        "Pay the rent and buy food for the week",
                         "Buy garden chairs and get a bigger TV",
                         "Streaming service and food",
-                        "Rent and streaming service"
+                        "Rent and streaming service",
+                        "Pay the rent and buy food for the week"
                     ],
-                    "correct": 0,
+                    "correct": 3,
                     "explanation": "You need a home and food to live. Garden chairs, a bigger TV and streaming are nice to have."
                 },
                 {
                     "question": "They have money left after the needs. What is the wisest plan?",
                     "options": [
                         "Buy everything on the list today",
-                        "Keep some money for the rest of the month and choose one want",
                         "Borrow money to buy the TV",
+                        "Keep some money for the rest of the month and choose one want",
                         "Spend it all before the next pay day"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "With no savings, keeping a cushion protects them from surprises. One want can be bought if money is left."
                 }
             ]
@@ -719,12 +719,12 @@
                 {
                     "question": "What should Elena do with her PIN?",
                     "options": [
+                        "Learn it by heart",
                         "Write it on a paper and keep it in her wallet",
                         "Tell it to her best friends",
-                        "Write it on the back of the card",
-                        "Learn it by heart"
+                        "Write it on the back of the card"
                     ],
-                    "correct": 3,
+                    "correct": 0,
                     "explanation": "A PIN protects your money only if nobody else can find it. If the card is lost with the PIN written near it, anyone can use it."
                 },
                 {
@@ -800,22 +800,22 @@
                     "question": "Why did Lucía take a financial risk?",
                     "options": [
                         "She gave too little money",
-                        "She gave her card details to a caller she did not know",
                         "Animal charities are not allowed",
+                        "She gave her card details to a caller she did not know",
                         "She paid by card instead of cash"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "The caller may not be a real charity, and with her card number and the 3 security numbers they can take more money later."
                 },
                 {
                     "question": "What would have been a safer way to donate?",
                     "options": [
                         "Give the card details again to check",
-                        "Find the charity's official website or office herself and donate there",
                         "Donate to anyone who calls first",
-                        "Post her card details online so the charity can find them"
+                        "Post her card details online so the charity can find them",
+                        "Find the charity's official website or office herself and donate there"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "Contact an organisation through a channel you found yourself, so you know it is genuine."
                 },
                 {
@@ -841,34 +841,34 @@
                 {
                     "question": "If the family drives the car much more, what happens to the monthly loan repayment?",
                     "options": [
-                        "It increases",
                         "It stays the same",
+                        "It increases",
                         "It decreases",
                         "It stops"
                     ],
-                    "correct": 1,
+                    "correct": 0,
                     "explanation": "The loan repayment is a fixed cost: it depends on the loan, not on how much you drive."
                 },
                 {
                     "question": "If the family drives the car much more, what happens to the fuel cost?",
                     "options": [
-                        "It increases",
                         "It stays the same",
                         "It decreases",
-                        "It disappears"
+                        "It disappears",
+                        "It increases"
                     ],
-                    "correct": 0,
+                    "correct": 3,
                     "explanation": "Fuel is a variable cost: the more you drive, the more fuel you buy."
                 },
                 {
                     "question": "Which cost is variable, like fuel?",
                     "options": [
                         "Monthly loan repayment",
-                        "Repairs and maintenance",
                         "The price the car was bought for",
+                        "Repairs and maintenance",
                         "The interest rate"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "Driving more wears out tyres, brakes and parts, so repairs and maintenance go up with use."
                 }
             ]
@@ -884,33 +884,33 @@
                     "question": "How much does Mateo earn in one week, including tips?",
                     "options": [
                         "Ƶ 120",
-                        "Ƶ 180",
                         "Ƶ 90",
-                        "Ƶ 60"
+                        "Ƶ 60",
+                        "Ƶ 180"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "3 evenings x 5 hours x Ƶ 8 = Ƶ 120. Plus Ƶ 60 tips = Ƶ 180."
                 },
                 {
                     "question": "How much does he save each week?",
                     "options": [
                         "Ƶ 60",
-                        "Ƶ 90",
                         "Ƶ 120",
+                        "Ƶ 90",
                         "Ƶ 180"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "He saves half: 180 / 2 = Ƶ 90."
                 },
                 {
                     "question": "Mateo wants to save Ƶ 720 for a holiday. How many weeks will it take?",
                     "options": [
-                        "6 weeks",
                         "8 weeks",
+                        "6 weeks",
                         "4 weeks",
                         "12 weeks"
                     ],
-                    "correct": 1,
+                    "correct": 0,
                     "explanation": "720 / 90 = 8 weeks."
                 }
             ]
@@ -936,12 +936,12 @@
                 {
                     "question": "Max talks about 1,350 minutes a month. Which monthly plan is cheapest for him?",
                     "options": [
-                        "TalkNow",
                         "ZedCall",
+                        "TalkNow",
                         "Ringo",
                         "Vox"
                     ],
-                    "correct": 1,
+                    "correct": 0,
                     "explanation": "TalkNow: 18 + 1,250 x 0.20 = 268. ZedCall: 18 + 1,250 x 0.18 = 243. Ringo: 25 + 1,150 x 0.22 = 278. Vox: 25 + 1,300 x 0.18 = 259. ZedCall is cheapest. Texts barely matter for Max."
                 },
                 {
@@ -968,22 +968,22 @@
                     "question": "Compared with 2 years, what happens to the MONTHLY payment over 3 years?",
                     "options": [
                         "It is larger",
-                        "It is smaller",
                         "It is the same",
-                        "It is zero in the third year"
+                        "It is zero in the third year",
+                        "It is smaller"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "The amount is spread over more months, so each payment is smaller."
                 },
                 {
                     "question": "Compared with 2 years, what happens to the TOTAL interest over 3 years?",
                     "options": [
-                        "It is larger",
                         "It is smaller",
                         "It is the same",
+                        "It is larger",
                         "There is no interest"
                     ],
-                    "correct": 0,
+                    "correct": 2,
                     "explanation": "He owes money for longer, so interest is charged for longer. Smaller payments cost more in total."
                 },
                 {
@@ -1009,12 +1009,12 @@
                 {
                     "question": "How much did the bank charge in transfer fees in March?",
                     "options": [
+                        "Ƶ 4.80",
                         "Ƶ 1.20",
                         "Ƶ 3.60",
-                        "Ƶ 4.80",
                         "Ƶ 320"
                     ],
-                    "correct": 2,
+                    "correct": 0,
                     "explanation": "There are 4 transfer fees of Ƶ 1.20: 4 x 1.20 = Ƶ 4.80. The fees are listed one by one, not as a total."
                 },
                 {
@@ -1022,21 +1022,21 @@
                     "options": [
                         "Ƶ 610",
                         "Ƶ 1,830",
-                        "Ƶ 2,440",
-                        "Ƶ 2,269.10"
+                        "Ƶ 2,269.10",
+                        "Ƶ 2,440"
                     ],
-                    "correct": 2,
+                    "correct": 3,
                     "explanation": "Four wage payments of Ƶ 610: 4 x 610 = Ƶ 2,440."
                 },
                 {
                     "question": "What does the \"Interest\" line on 31 March mean?",
                     "options": [
                         "The bank took Ƶ 3.40 as a fee",
-                        "The bank paid Mr Ruiz Ƶ 3.40 for keeping money in the account",
                         "Mr Ruiz paid his rent",
+                        "The bank paid Mr Ruiz Ƶ 3.40 for keeping money in the account",
                         "Ana sent money back"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "It is in the \"In\" column: the bank paid interest on his balance."
                 }
             ]
@@ -1051,34 +1051,34 @@
                 {
                     "question": "Lina texts GLOW and then does not use her phone or add credit. She is charged on the first day and once every day after that. How much credit does she have after 7 charges?",
                     "options": [
-                        "Ƶ 23",
                         "Ƶ 11",
+                        "Ƶ 23",
                         "Ƶ 14",
                         "Ƶ 25"
                     ],
-                    "correct": 1,
+                    "correct": 0,
                     "explanation": "The small print says a new pack arrives (and is paid) every day: 7 x 2 = Ƶ 14. 25 - 14 = Ƶ 11."
                 },
                 {
                     "question": "If Lina had texted STOP straight after the first pack, how much would the \"Ƶ 2\" offer have cost her?",
                     "options": [
                         "Ƶ 2",
-                        "Ƶ 4",
                         "Ƶ 6",
+                        "Ƶ 4",
                         "Nothing"
                     ],
-                    "correct": 2,
+                    "correct": 1,
                     "explanation": "First pack Ƶ 2 + cancelling Ƶ 4 = Ƶ 6 - three times the advertised price."
                 },
                 {
                     "question": "What is the most important lesson from this advert?",
                     "options": [
                         "Big letters show the real price",
-                        "Read the small print before you agree to anything",
                         "Stickers are always free",
-                        "Adverts on games websites are always honest"
+                        "Adverts on games websites are always honest",
+                        "Read the small print before you agree to anything"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "The real cost (a daily subscription and a cancelling fee) was hidden in the small print."
                 }
             ]
@@ -1093,12 +1093,12 @@
                 {
                     "question": "What could Kai have done to make his payment safer?",
                     "options": [
-                        "Use his own device at home instead of a public computer",
                         "Save his card details on the café computer",
                         "Use the café computer but shout his card number",
+                        "Use his own device at home instead of a public computer",
                         "Pay faster"
                     ],
-                    "correct": 0,
+                    "correct": 2,
                     "explanation": "Public computers can record what you type. Your own device on a private connection is much safer."
                 },
                 {
@@ -1137,32 +1137,32 @@
                     "options": [
                         "Ƶ 18",
                         "Ƶ 24",
-                        "Ƶ 28",
-                        "Ƶ 160"
+                        "Ƶ 160",
+                        "Ƶ 28"
                     ],
-                    "correct": 2,
+                    "correct": 3,
                     "explanation": "Membership Ƶ 18. School trips are under 45 minutes, so free. Two rides of 91+ minutes: 2 x 5 = Ƶ 10. Total Ƶ 28."
                 },
                 {
                     "question": "Which part of the price is a fixed cost for Julia?",
                     "options": [
-                        "The monthly membership",
                         "The long weekend rides",
                         "The 30-minute trips",
+                        "The monthly membership",
                         "None of it"
                     ],
-                    "correct": 0,
+                    "correct": 2,
                     "explanation": "The membership costs the same however much she rides. The long rides are variable costs."
                 },
                 {
                     "question": "How much would Julia pay in one month if she skipped the weekend rides?",
                     "options": [
                         "Ƶ 0",
-                        "Ƶ 18",
                         "Ƶ 28",
-                        "Ƶ 10"
+                        "Ƶ 10",
+                        "Ƶ 18"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "Only the membership remains, because rides up to 45 minutes are free."
                 }
             ]
@@ -1177,23 +1177,23 @@
                 {
                     "question": "What should the correct total due be?",
                     "options": [
-                        "Ƶ 62.40",
                         "Ƶ 59.90",
+                        "Ƶ 62.40",
                         "Ƶ 53.90",
                         "Ƶ 87.40"
                     ],
-                    "correct": 1,
+                    "correct": 0,
                     "explanation": "Total before tax: 74 - 25 = 49. New tax: 10% of 49 = 4.90. Delivery stays 6. Total: 49 + 4.90 + 6 = Ƶ 59.90. If you kept the old tax (7.40) you got 62.40 - the tax must change too."
                 },
                 {
                     "question": "Why is Ƶ 62.40 NOT the right new total?",
                     "options": [
                         "Delivery should be removed",
-                        "The tax was calculated on the old amount and must be recalculated",
                         "Hoodies have no tax",
+                        "The tax was calculated on the old amount and must be recalculated",
                         "The socks were also wrong"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "Tax is 10% of the goods. Fewer goods means less tax: 4.90 instead of 7.40."
                 },
                 {
@@ -1220,11 +1220,11 @@
                     "question": "What is Mr Ruiz's balance at the end of 3 April?",
                     "options": [
                         "Ƶ 2,799.10",
-                        "Ƶ 2,797.90",
                         "Ƶ 2,879.10",
+                        "Ƶ 2,797.90",
                         "Ƶ 2,189.10"
                     ],
-                    "correct": 1,
+                    "correct": 2,
                     "explanation": "Start from the March closing balance 2,269.10 + 610 - 80 - 1.20 (the transfer fee) = Ƶ 2,797.90. Forgetting the fee gives 2,799.10."
                 },
                 {
@@ -1242,11 +1242,11 @@
                     "question": "In March, did Mr Ruiz spend more or less than he earned (wages and interest)?",
                     "options": [
                         "More",
-                        "Less",
                         "Exactly the same",
-                        "You cannot tell from a statement"
+                        "You cannot tell from a statement",
+                        "Less"
                     ],
-                    "correct": 1,
+                    "correct": 3,
                     "explanation": "The balance rose from 1,240.50 to 2,269.10, so money in was larger than money out."
                 }
             ]
@@ -1272,12 +1272,12 @@
                 {
                     "question": "What should the correct total be?",
                     "options": [
-                        "Ƶ 40",
                         "Ƶ 28",
+                        "Ƶ 40",
                         "Ƶ 18",
                         "Ƶ 30"
                     ],
-                    "correct": 1,
+                    "correct": 0,
                     "explanation": "18 (membership) + 0 + 0 + 10 (two long rides) = Ƶ 28."
                 },
                 {
@@ -1303,71 +1303,71 @@
                 "question": "A pen costs Ƶ 1.50. How much do 4 pens cost?",
                 "options": [
                     "Ƶ 5.50",
-                    "Ƶ 6.00",
                     "Ƶ 4.50",
+                    "Ƶ 6.00",
                     "Ƶ 7.50"
-                ],
-                "correct": 1
-            },
-            {
-                "question": "Which of these is a WANT rather than a need?",
-                "options": [
-                    "Rent",
-                    "Electricity",
-                    "A concert ticket",
-                    "Food"
                 ],
                 "correct": 2
             },
             {
+                "question": "Which of these is a WANT rather than a need?",
+                "options": [
+                    "A concert ticket",
+                    "Rent",
+                    "Electricity",
+                    "Food"
+                ],
+                "correct": 0
+            },
+            {
                 "question": "Shop A sells 6 eggs for Ƶ 2.40. Shop B sells 12 eggs for Ƶ 4.20. Which shop is cheaper per egg?",
                 "options": [
-                    "Shop A",
-                    "Shop B",
                     "Both the same",
-                    "It depends on the day"
+                    "It depends on the day",
+                    "Shop A",
+                    "Shop B"
                 ],
-                "correct": 1
+                "correct": 3
             },
             {
                 "question": "Look at Jonas's budget in the chart. How much does he spend each month in total, including saving?",
                 "options": [
                     "Ƶ 1,000",
-                    "Ƶ 1,100",
                     "Ƶ 1,200",
+                    "Ƶ 1,100",
                     "Ƶ 900"
                 ],
-                "correct": 2
+                "correct": 1
             },
             {
                 "question": "In Jonas's budget, which share of his money goes to rent?",
                 "options": [
-                    "About 25%",
                     "About 42%",
+                    "About 25%",
                     "About 50%",
                     "About 60%"
                 ],
-                "correct": 1
+                "correct": 0
             },
             {
                 "question": "Your gross pay is Ƶ 2,400 and the deductions are Ƶ 600. What is your net pay?",
                 "options": [
                     "Ƶ 3,000",
                     "Ƶ 2,400",
-                    "Ƶ 1,800",
-                    "Ƶ 600"
+                    "Ƶ 600",
+                    "Ƶ 1,800"
                 ],
-                "correct": 2
+                "correct": 3
             },
             {
                 "question": "Which document does a company send you to ask you to pay for goods or a service you received?",
                 "options": [
                     "A receipt",
-                    "An invoice",
                     "A pay slip",
+                    "An invoice",
                     "A bank statement"
                 ],
-                "correct": 1
+                "correct": 2
             },
             {
                 "question": "A jacket costs Ƶ 60 and is on sale with 15% off. What is the sale price?",
@@ -1383,31 +1383,31 @@
                 "question": "You put Ƶ 500 in a savings account paying 4% interest per year. How much interest do you get after one year?",
                 "options": [
                     "Ƶ 4",
-                    "Ƶ 20",
                     "Ƶ 40",
-                    "Ƶ 504"
+                    "Ƶ 504",
+                    "Ƶ 20"
                 ],
-                "correct": 1
+                "correct": 3
             },
             {
                 "question": "You keep Ƶ 1,000 in an account for 2 years at 5% compound interest per year. How much is in the account after 2 years?",
                 "options": [
-                    "Ƶ 1,100.00",
                     "Ƶ 1,102.50",
+                    "Ƶ 1,100.00",
                     "Ƶ 1,050.00",
                     "Ƶ 1,010.00"
                 ],
-                "correct": 1
+                "correct": 0
             },
             {
                 "question": "Your insurance has an excess of Ƶ 200. The damage costs Ƶ 900. How much does the insurance company pay?",
                 "options": [
                     "Ƶ 900",
-                    "Ƶ 700",
                     "Ƶ 200",
+                    "Ƶ 700",
                     "Ƶ 1,100"
                 ],
-                "correct": 1
+                "correct": 2
             },
             {
                 "question": "Income up to Ƶ 10,000 is tax-free and every zed above that is taxed at 25%. Mila earns Ƶ 18,000. How much tax does she pay?",

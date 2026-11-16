@@ -25,6 +25,9 @@ return [
     'ask' => 'Pedir el préstamo',
     'blocked' => 'Tienes dos cuotas que llegaron tarde en los últimos 6 meses: ahora el banco no te presta.',
     'yours' => 'Tus préstamos',
+    // the Intermediate: a simple loan only to pay an emergency (App\Support\LevelFeatures 'loan_requests' off)
+    'simple_title' => 'Un préstamo para pagar un imprevisto',
+    'simple_text' => 'En el Intermedio, el banco solo te presta dinero para pagar un imprevisto o un fraude, desde «Resuelve tu imprevisto»: un préstamo sencillo a 6 meses. Lo devuelves en cuotas iguales con las facturas y devuelves más de lo que te prestaron: los intereses. Abajo tienes tus préstamos.',
     'none' => 'No tienes ningún préstamo.',
     'loan_line' => ':amount a :months meses · cuota de :instalment · :interest de intereses',
     'status_active' => 'En curso',

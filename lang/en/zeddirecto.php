@@ -45,6 +45,8 @@ return [
     'no_movements' => 'No movements yet.',
     'card_title' => 'Zed Directo, another bank in town',
     'card_text' => 'A savings account at :savings and a 6-month deposit that pays what prices rise plus 3% (this year, :deposit). Compare before you choose where to save.',
+    // without the deposit (the Intermediate: App\Support\LevelFeatures 'zd_deposit' off)
+    'card_text_simple' => 'A savings account at :savings a year, more than your Money Market Account. Compare before you choose where to save.',
     'card_link' => 'Go to Zed Directo',
     'card_have' => 'You have :amount at Zed Directo.',
 ];

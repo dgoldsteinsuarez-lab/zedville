@@ -25,7 +25,8 @@ use Tests\TestCase;
 
 /**
  * The unexpected expenses, from the Intermediate (proposal «El imprevisto»,
- * step 13): months 3, 6 and 9 of the level in scenario A, 5, 7 and 9 in B;
+ * step 13): months 3 and 6 of the level in scenario A, 5 and 8 in B (two a year
+ * since 2026-11-09; it was three);
  * it comes the first time the student logs in from the 7th, or on the
  * month's last day; 30 days to pay it with the fund, the current account or a
  * loan, then two questions; not paid, it is taken - into overdraft if need be.
@@ -69,7 +70,7 @@ class EmergencyTest extends TestCase
     public function test_the_months_by_scenario_and_level(): void
     {
         $intermediate = GradeLevel::where('name', 'Intermediate')->value('id');
-        $this->assertSame(['enabled' => true, 'A' => [3, 6, 9], 'B' => [5, 7, 9], 'frauds' => true, 'call' => 4, 'email' => 7], EmergencyService::settings($intermediate));
+        $this->assertSame(['enabled' => true, 'A' => [3, 6], 'B' => [5, 8], 'frauds' => true, 'call' => 4, 'email' => 7], EmergencyService::settings($intermediate));
         $this->assertFalse(EmergencyService::settings(GradeLevel::where('name', 'Rookie')->value('id'))['enabled']);
         $this->assertSame([2, 4, 10], EmergencyService::months('10, 4,2, 4, 13'));
 
@@ -147,11 +148,12 @@ class EmergencyTest extends TestCase
         $emergency = Emergency::create(['user_id' => $student->id, 'number' => 1, 'month_in_level' => 3, 'kind' => 'trip', 'cost' => 600,
             'amount' => 600, 'arrived_at' => now(), 'due_on' => now()->addDays(29)]);
         $options = EmergencyService::options($emergency, $student);
-        // 300 in the fund: not enough alone - all of it and 300 from the current account; the current account; loans
-        $this->assertSame(['fund_current', 'current', 'loan_6', 'loan_12'], array_keys($options));
+        // 300 in the fund: not enough alone - all of it and 300 from the current account; the current account; the
+        // Intermediate's simple loan of 6 months (the Advance also has 12: LighterIntermediateTest)
+        $this->assertSame(['fund_current', 'current', 'loan_6'], array_keys($options));
         $this->assertSame([300.0, 300.0], [$options['fund_current']['fund'], $options['fund_current']['current']]);
         $this->assertSame(600.0, $options['current']['total']);
-        $this->assertGreaterThan($options['loan_6']['total'], $options['loan_12']['total']);   // longer, dearer
+        $this->assertGreaterThan(600.0, $options['loan_6']['total']);   // the interest on top
         $this->assertSame('emergency_option', EmergencyService::pay($student, $emergency, 'fund'));
 
         // with a loan: 600 over 6 months, the interest on top
@@ -219,7 +221,7 @@ class EmergencyTest extends TestCase
         $admin = User::factory()->create(['role' => 1]);
         $intermediate = GradeLevel::where('name', 'Intermediate')->value('id');
         $this->actingAs($admin)->get(route('admin.emergencies.index', ['level' => $intermediate]))->assertOk()
-            ->assertSee('Emergencies')->assertSee('3, 6, 9')->assertSee(number_format((float) $emergency->amount, 2) . ' Ƶ');
+            ->assertSee('Emergencies')->assertSee('3, 6')->assertSee(number_format((float) $emergency->amount, 2) . ' Ƶ');
         $this->actingAs($admin)->post(route('admin.emergencies.update', ['level' => $intermediate]),
             ['enabled' => 1, 'months_a' => '2, 5, 8', 'months_b' => '4,6,9', 'frauds_enabled' => 0, 'call_month' => 4, 'email_month' => 7])
             ->assertSessionHas('success');

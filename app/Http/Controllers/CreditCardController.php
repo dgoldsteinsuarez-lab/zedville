@@ -18,7 +18,7 @@ class CreditCardController extends Controller
     public function index()
     {
         $user = auth()->user();
-        abort_unless(CreditCardService::offered($user), 404);
+        abort_unless(CreditCardService::tab($user), 404);
         CreditCardService::settle($user);
         $card = CreditCardService::card($user->id);
         $owed = $card ? CreditCardService::owed($card) : 0.0;

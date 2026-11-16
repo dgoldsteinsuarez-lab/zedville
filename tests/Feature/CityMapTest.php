@@ -141,15 +141,32 @@ class CityMapTest extends TestCase
         $this->assertSame(['City Hall'], array_column(\App\Http\Controllers\CityController::buildingSpots('civic-plaza'), 'name'));
     }
 
-    public function test_a_building_without_a_page_is_not_clickable_on_the_map(): void
+    public function test_the_npos_are_only_in_the_donation_center(): void
     {
-        // Switching the Senior Care Home NPO off removes its page, so it
-        // gets no map area.
-        \App\Models\Npo::where('slug', 'senior-care-home')->update(['status' => 0]);
-        $names = array_column(\App\Http\Controllers\CityController::buildingSpots('overview'), 'name');
+        // not among the important buildings
+        $npos = ['Senior Care Home', 'Community Center', 'Library', "Children's Orphanage"];
+        $important = array_column(\App\Http\Controllers\CityController::importantBuildings(), 'name');
+        $this->assertContains('Donation Center', $important);
+        $this->assertSame([], array_values(array_intersect($npos, $important)));
 
-        $this->assertContains('Universal Bank', $names);
-        $this->assertNotContains('Senior Care Home', $names);
+        // on the map their heart pins open their card in the Donation Center
+        $spots = collect(\App\Http\Controllers\CityController::buildingSpots('overview'))->keyBy('name');
+        $this->assertTrue($spots->has('Universal Bank'));
+        foreach ($npos as $name) {
+            $this->assertTrue($spots[$name]['npo'], $name);
+            $this->assertStringStartsWith(route('education.npos') . '#npo-', $spots[$name]['route'], $name);
+        }
+
+        // not in their district's list, only the pin, and never their donation page
+        $student = User::factory()->create(['role' => 4]);
+        $this->actingAs($student)->get(route('education.city.district', 'community-care'))->assertOk()
+            ->assertSee('href="' . route('education.npos') . '"', false)
+            ->assertSee('href="' . route('education.npos') . '#npo-childrens-orphanage"', false)
+            ->assertDontSee(route('education.npos.donate', 'childrens-orphanage'), false);
+
+        // the Donation Center has the card the pin points at
+        $this->actingAs($student)->get(route('education.npos'))->assertOk()
+            ->assertSee('id="npo-childrens-orphanage"', false);
     }
 
     public function test_a_student_sees_their_own_assigned_address(): void

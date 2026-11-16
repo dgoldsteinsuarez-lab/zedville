@@ -189,9 +189,22 @@ class ZedDirecto
         });
     }
 
+    /**
+     * The 6-month deposit: from the Advance by default (App\Support\LevelFeatures 'zd_deposit';
+     * the lighter Intermediate, 2026-11-09, keeps only the savings account); a deposit already
+     * made stays until it ends.
+     */
+    public static function deposits(?User $user): bool
+    {
+        return \App\Support\LevelFeatures::on('zd_deposit', $user);
+    }
+
     /** A deposit from the savings account, 6 months at 7%. Null when made, else why not (a flash.* key). */
     public function openDeposit(User $user, float $amount): ?string
     {
+        if (!self::deposits($user)) {
+            return 'zd_not_open';
+        }
         $amount = round($amount, 2);
         if ($amount < self::MIN_DEPOSIT) {
             return 'zd_deposit_min';

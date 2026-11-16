@@ -41,8 +41,35 @@ class GradeController extends Controller
         // Grade is assigned is per-school.
         $levels = GradeLevel::orderBy('sort_order')->get();
         $schoolStart = \App\Models\SchoolMonthSetting::schoolStartMonth($sid);
+        // "Move up a year": next year's name and level for each grade (App\Services\GradePromotion)
+        $promotion = \App\Services\GradePromotion::plan((string) $sid);
 
-        return view('admin.grades.index', compact('grades', 'levels', 'schoolStart'));
+        return view('admin.grades.index', compact('grades', 'levels', 'schoolStart', 'promotion'));
+    }
+
+    /** The new school year: the chosen grades get next year's names and levels (App\Services\GradePromotion). */
+    public function promote(Request $request)
+    {
+        $sid = session('selected_school');
+        if ($sid === null) {
+            return redirect()->route('admin.dashboard')->with('error', 'Select a school first - use the banner at the top of the page.');
+        }
+        $data = $request->validate([
+            'grades' => ['required', 'array'],
+            'grades.*.move' => ['nullable', 'boolean'],
+            'grades.*.name' => ['required', 'string', 'max:255'],
+            'grades.*.level_id' => ['required', 'integer', 'exists:grade_levels,id'],
+        ]);
+        $changes = collect($data['grades'])->filter(fn ($row) => !empty($row['move']))->all();
+        if (!$changes) {
+            return back()->with('error', 'Tick at least one grade to move up.');
+        }
+
+        $problems = \App\Services\GradePromotion::apply((string) $sid, $changes);
+
+        return back()->with('success', count($changes) . ' ' . \Illuminate\Support\Str::plural('grade', count($changes))
+            . ' moved up a year. Now assign the Monthly Donation again, and check the Intermediate start month in Intermediate setup.'
+            . ($problems ? ' ' . implode(' ', $problems) : ''));
     }
 
     public function store(Request $request)

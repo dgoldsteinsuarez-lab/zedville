@@ -45,6 +45,8 @@ return [
     'no_movements' => 'Noch keine Umsätze.',
     'card_title' => 'Zed Directo, eine andere Bank in der Stadt',
     'card_text' => 'Ein Tagesgeldkonto mit :savings und Festgeld für 6 Monate, das so viel bringt, wie die Preise steigen, plus 3 % (dieses Jahr :deposit). Vergleiche, bevor du entscheidest, wo du sparst.',
+    // without the deposit (the Intermediate: App\Support\LevelFeatures 'zd_deposit' off)
+    'card_text_simple' => 'Ein Tagesgeldkonto mit :savings im Jahr, mehr als dein Geldmarktkonto. Vergleiche, bevor du entscheidest, wo du sparst.',
     'card_link' => 'Zu Zed Directo',
     'card_have' => 'Du hast :amount bei Zed Directo.',
 ];

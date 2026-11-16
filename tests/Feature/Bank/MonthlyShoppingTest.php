@@ -91,7 +91,7 @@ class MonthlyShoppingTest extends TestCase
 
     public function test_it_waits_for_the_money_like_a_bill(): void
     {
-        $user = $this->student(1500);   // the bills take almost all of it
+        $user = $this->student(1800);   // the bills (1,720 with the rent at 580) take almost all of it
 
         app(BankController::class)->ensureMonthlyBills($user);
         $this->assertGreaterThanOrEqual(0.0, (float) Transaction1::where('user_id', $user->id)->latest('id')->value('balance'));

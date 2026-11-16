@@ -846,6 +846,7 @@
 
 @endsection
 @push('scripts')
+    @include('partials.receipt-link')
     <script>
         // Texts in the student's language (lang/<language>/shop.php).
         const T = @json(__('shop'));
@@ -1116,6 +1117,7 @@
                     if (!document.getElementById('deliveryMessage').textContent) {
                         document.getElementById('deliveryMessage').innerHTML = t(T.payment_done, { amount: res.total_text, balance: res.balance_text });
                     }
+                    document.getElementById('deliveryMessage').insertAdjacentHTML('beforeend', zvReceiptLink(res));
 
                     document.getElementById('overlay').classList.add('show');
 

@@ -190,6 +190,8 @@
 <!-- Currency Modal End -->
 
 <!-- Change School Modal -->
+{{-- only a Super Admin switches school (IsAdmin pins everyone else), so only they get the list of every school --}}
+@if (auth()->check() && auth()->user()->isSuperAdmin())
 <div class="themeModal">
     <div class="modal fade" id="editmodel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="editmodelLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -228,4 +230,5 @@
         </div>
     </div>
 </div>
+@endif
 <!-- Change School Modal End -->

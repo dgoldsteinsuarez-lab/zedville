@@ -113,7 +113,7 @@ class AutoDebitController extends Controller
                 'serviceaddress' => $serviceAddress,
                 'bankname' => $request->bankname,
                 'bankaccountnumber' => $request->bankaccountnumber,
-                'amount' => config('zedville.rent', 300), // fixed rent
+                'amount' => config('zedville.rent', 580), // fixed rent
                 'startDate' => now(),
                 'signature' => $user->name,
                 'date' => now(),

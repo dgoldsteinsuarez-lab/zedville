@@ -45,7 +45,7 @@
         font-size: 12px; font-weight: 700; color: #fff; background: #00A47D; border-radius: 999px; padding: 3px 10px;
         box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
     .zv-building.is-npo .zv-building-name { background: #E0523A; }
-    .zv-npo { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #E0523A;
+    .zv-npo { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #E0523A;
         background: #fff; border-radius: 999px; padding: 1px 6px; }
     @media (prefers-reduced-motion: reduce) { .zv-pin { transition: opacity .15s; } }
 </style>

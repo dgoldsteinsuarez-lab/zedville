@@ -85,11 +85,11 @@ class PriceRiseActivitiesTest extends TestCase
         $basket = $this->right('task_10', $student);
         $this->assertSame([zeds(213), zeds(13), PriceRise::pct(6.5, false), zeds(156)], $basket);
 
-        // bills 1,440 → 1,511.60, the shopping 200 → 213, the plan of the month 15 % of the salary + 4 %
-        $plan = round(0.15 * 3952.40, 2);
-        $after = round(1511.6 + 213 + round($plan * 1.04, 2), 2);
+        // bills 1,720 → 1,800 (the rent 580 → 597.40), the shopping 200 → 213, the plan of the month 13 % of the salary + 4 %
+        $plan = round(\App\Services\WantsPlanService::MID_TOTAL * 3952.40, 2);
+        $after = round(1800 + 213 + round($plan * 1.04, 2), 2);
         $left = $this->right('task_12', $student);
-        $this->assertSame(zeds(round($after - (1440 + 200 + $plan), 2)), $left[0]);
+        $this->assertSame(zeds(round($after - (1720 + 200 + $plan), 2)), $left[0]);
         $this->assertSame(zeds(round(3952.40 - $after, 2)), $left[1]);
     }
 

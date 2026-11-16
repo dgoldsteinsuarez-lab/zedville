@@ -102,15 +102,22 @@ class LibraryActivityTest extends TestCase
             ->where('student_id', $student->id)->where('source_type', 'library')->sum('points_earned'));
     }
 
-    public function test_a_student_outside_the_assigned_class_cannot_open_it(): void
+    /**
+     * Every Library can be seen (Daniel, 2026-11-09: "todas se pueden ver"): a student outside the
+     * assigned class opens it as practice - no points, nothing completed.
+     */
+    public function test_a_student_outside_the_assigned_class_practises_it_without_points(): void
     {
-        $this->studentWithLibraryActivity();
+        [, $question, $correctOption] = $this->studentWithLibraryActivity();
         $otherLevel = GradeLevel::create(['name' => 'Intermediate ' . uniqid(), 'sort_order' => 99]);
         $otherGrade = Grade::create(['sid' => 1, 'name' => 'Other Grade', 'grade_level_id' => $otherLevel->id]);
         $otherClass = SchoolClass::create(['sid' => 1, 'grade_id' => $otherGrade->id, 'name' => 'Other Class']);
         $outsider = User::factory()->create(['role' => 4, 'sid' => 1, 'grade' => $otherClass->id]);
 
-        $this->actingAs($outsider)->get(route('library.page', 'task-1'))->assertNotFound();
+        $this->actingAs($outsider)->get(route('library.page', 'task-1'))->assertOk()->assertSee(__('finhero.library.practice_tag'));
+        $this->actingAs($outsider)->postJson(route('library.submit', 'task-1'), ['answers' => [$question->id => $correctOption->id]])
+            ->assertOk()->assertJson(['points' => 0, 'first_attempt' => false, 'assigned' => false]);
+        $this->assertSame(0, \Illuminate\Support\Facades\DB::table('finhero_student_points')->where('student_id', $outsider->id)->count());
     }
 
     /**

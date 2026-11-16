@@ -12,6 +12,7 @@ use App\Services\LedgerService;
 use App\Services\MoneyFactory\Activities;
 use App\Services\MoneyFactory\BanknoteJourney;
 use App\Support\BankLevel;
+use App\Support\CameFrom;
 use App\Support\Hybrid;
 use App\Support\Money;
 use Carbon\Carbon;
@@ -52,6 +53,8 @@ class MoneyFactoryController extends Controller
             'hybrid' => Hybrid::on(),
             'money' => Money::style(),
             'now' => now()->getTimestamp(), // the board runs on the server's clock
+            // the tracker's Finish: back to where the student came from before the Money Factory
+            'finishTo' => CameFrom::url($request, route('education.educational_finance_department'), ['/education/money-factory']),
         ]);
     }
 
@@ -220,6 +223,7 @@ class MoneyFactoryController extends Controller
             'questions' => Activities::forPage(Activities::questions($type, (int) $user->id)),
             'hybrid' => Hybrid::on(),
             'ownCounts' => $this->ownCounts($request),
+            'finishTo' => CameFrom::url($request, route('education.money-factory')),
         ]);
     }
 

@@ -89,6 +89,16 @@ class InsuranceService
         return $policy && !$policy->auto ? $policy->started_on->copy()->addYear() : null;
     }
 
+    /**
+     * Choosing the plan (FinHero Task 15): from the Advance by default (App\Support\LevelFeatures
+     * 'insurance_choice'); in the lighter Intermediate (Daniel, 2026-11-09) the City Hall gives
+     * everyone the Basic plan from the first bills.
+     */
+    public static function choosing(?User $user): bool
+    {
+        return self::offered($user) && \App\Support\LevelFeatures::on('insurance_choice', $user);
+    }
+
     public static function canChoose(int $userId): bool
     {
         $from = self::changeFrom(self::current($userId));
@@ -101,6 +111,9 @@ class InsuranceService
     {
         if (!self::offered($user) || !isset(self::PLANS[$plan])) {
             return 'insurance_not_offered';
+        }
+        if (!self::choosing($user)) {
+            return 'insurance_given';
         }
         $current = self::current($user->id);
         if ($current && $current->plan === $plan && !$current->auto) {
@@ -127,15 +140,17 @@ class InsuranceService
     /**
      * Basic for whoever has no plan once their first month of the level is
      * over (IntermediateClassService::studentMonth), with the City Hall's
-     * letter. True if it was given now.
+     * letter - or from the first month where the level doesn't choose
+     * (choosing()), with a simpler letter. True if it was given now.
      */
     public static function assignDefault(User $user): bool
     {
-        if (!self::offered($user) || self::current($user->id) || (IntermediateClassService::studentMonth($user) ?? 0) < 2) {
+        $choosing = self::choosing($user);
+        if (!self::offered($user) || self::current($user->id) || (IntermediateClassService::studentMonth($user) ?? 0) < ($choosing ? 2 : 1)) {
             return false;
         }
         InsurancePolicy::create(['user_id' => $user->id, 'sid' => $user->sid, 'plan' => self::DEFAULT, 'auto' => true, 'started_on' => today()]);
-        $data = ['plan' => self::DEFAULT];
+        $data = ['plan' => self::DEFAULT, 'simple' => !$choosing];
         Mailbox::create([
             'student_id' => $user->id,
             'sid' => $user->sid,

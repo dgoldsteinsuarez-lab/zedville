@@ -299,6 +299,7 @@
             <div style="padding:15px;">
                 <input type="text" id="searchInput" class="grid-input" placeholder="Search product…"
                     onkeyup="filterProducts()">
+                <p style="margin-top:8px;font-size:13px;color:#666;">Unit and Pack size give the shelf label its price per kilo, litre or unit. No pack size: sold loose, the price is per kilo (or per unit). Example: Hamburger, kg, 0.25 → “250 g · 12.00 Ƶ/kg”.</p>
             </div>
 
             {{-- TABLE --}}
@@ -312,6 +313,8 @@
                             <th style="display:none">Category</th>
                             <th>Price</th>
                             <th>Quantity</th>
+                            <th>Unit</th>
+                            <th>Pack size</th>
                             <th>Image</th>
                             <th>Actions</th>
                         </tr>
@@ -348,6 +351,8 @@
                             <th style="display:none">Category</th>
                             <th>Price</th>
                             <th>Quantity</th>
+                            <th>Unit</th>
+                            <th>Pack size</th>
                             <th>Image</th>
                             <th></th>
                         </tr>
@@ -405,6 +410,8 @@
             <td  style="display:none"><select class="grid-select"><option>Needs</option><option>Wants</option></select></td>
             <td><input type="number" class="grid-input"></td>
             <td><input type="number" class="grid-input"></td>
+            <td><select class="grid-select unit-select"><option value="">—</option><option value="kg">kg</option><option value="l">L</option><option value="unit">unit</option></select></td>
+            <td><input type="number" step="0.001" min="0" class="grid-input pack-input" placeholder="loose"></td>
             <td><label class="file-btn mr-1">
                             <span class="file-text">Choose File</span>
                             <input type="file" accept="image/*" style="display: none;" onchange="updateFileLabel(this)">
@@ -435,6 +442,9 @@
                 fd.append(`products[${i}][category]`, selects[1].value);
                 fd.append(`products[${i}][price]`, price.value || 0);
                 fd.append(`products[${i}][quantity]`, quantity.value || 0);
+                // the shelf label's price per kilo, litre or unit
+                fd.append(`products[${i}][unit]`, r.querySelector('.unit-select')?.value || '');
+                fd.append(`products[${i}][pack_size]`, r.querySelector('.pack-input')?.value || '');
 
                 if (fileInput && fileInput.files.length > 0) {
                     fd.append(`products[${i}][image]`, fileInput.files[0]);
@@ -517,6 +527,17 @@
                 <td>
                     <input  class="grid-input" value="${p.quantity}" disabled>
                 </td>
+                <td>
+                    <select class="grid-select unit-select" disabled>
+                        <option value="" ${!p.unit ? 'selected' : ''}>—</option>
+                        <option value="kg" ${p.unit === 'kg' ? 'selected' : ''}>kg</option>
+                        <option value="l" ${p.unit === 'l' ? 'selected' : ''}>L</option>
+                        <option value="unit" ${p.unit === 'unit' ? 'selected' : ''}>unit</option>
+                    </select>
+                </td>
+                <td>
+                    <input type="number" step="0.001" min="0" class="grid-input pack-input" value="${p.pack_size ?? ''}" placeholder="loose" disabled>
+                </td>
 
                 <td>
                     ${p.image ? `
@@ -586,6 +607,9 @@
             fd.append('category', selects[1].value);
             fd.append('price', priceInput.value);
             fd.append('quantity', quantityInput.value);
+            // the shelf label's price per kilo, litre or unit
+            fd.append('unit', r.querySelector('.unit-select')?.value || '');
+            fd.append('pack_size', r.querySelector('.pack-input')?.value || '');
 
             if (fileInput && fileInput.files.length > 0) {
                 fd.append('image', fileInput.files[0]);

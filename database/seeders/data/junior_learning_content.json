@@ -1,0 +1,2563 @@
+{
+ "level": "Junior",
+ "login_months": [
+  {
+   "month": 1,
+   "theme": "Setting up your money",
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Where is the safest place to keep your money?",
+     "options": [
+      "Under your bed",
+      "In a bank account",
+      "In your coat pocket"
+     ],
+     "correct": 1,
+     "note": "Citizen Activation Step 2: opening a current account at Universal Bank."
+    },
+    {
+     "type": "mcq",
+     "question": "On payday, City Hall sends your salary straight into your bank account. What is this called?",
+     "options": [
+      "A direct deposit",
+      "A bill",
+      "A gift"
+     ],
+     "correct": 0,
+     "note": "Citizen Activation Step 3 (salary setup): direct deposit = money in."
+    },
+    {
+     "type": "true_false",
+     "question": "Auto-debit takes money out of your account to pay your bills.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Citizen Activation Step 4 (bills): auto-debit = money out."
+    },
+    {
+     "type": "mcq",
+     "question": "Your bills are paid from your account automatically every month. What is this called?",
+     "options": [
+      "A direct deposit",
+      "A savings goal",
+      "An auto-debit"
+     ],
+     "correct": 2,
+     "note": "Citizen Activation Step 4: School Fees and the other bills on auto-debit."
+    },
+    {
+     "type": "mcq",
+     "question": "Your first monthly bank statement has arrived. What is it?",
+     "options": [
+      "A shopping list",
+      "A list of the money that came in and went out",
+      "A letter from your school"
+     ],
+     "correct": 1,
+     "note": "The first monthly statement students receive."
+    },
+    {
+     "type": "true_false",
+     "question": "A direct deposit takes money out of your account.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "The usual mix-up: direct deposit is money in."
+    },
+    {
+     "type": "mcq",
+     "question": "Your bank statement says your balance is 100 zeds. What does that mean?",
+     "options": [
+      "You have 100 zeds in your account right now",
+      "You spent 100 zeds today",
+      "You must pay 100 zeds"
+     ],
+     "correct": 0,
+     "note": "Reading the balance on the first statement."
+    },
+    {
+     "type": "mcq",
+     "question": "Every month, part of your salary moves into your Emergency Fund Account. What is that money for?",
+     "options": [
+      "Sweets after school",
+      "The latest video game",
+      "Surprises, like fixing a broken bike"
+     ],
+     "correct": 2,
+     "note": "The Emergency Fund Account opened in month 1."
+    },
+    {
+     "type": "mcq",
+     "question": "Your salary arrives in one of your Universal Bank accounts. Which one?",
+     "options": [
+      "Your Emergency Fund Account",
+      "A friend's account",
+      "Your current account"
+     ],
+     "correct": 2,
+     "note": "The current account opened in Citizen Activation receives the salary."
+    },
+    {
+     "type": "true_false",
+     "question": "Every month, 20% of your salary moves into your Emergency Fund Account automatically.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "The automatic 20% transfer set up in month 1."
+    }
+   ]
+  },
+  {
+   "month": 2,
+   "theme": "What is a budget?",
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Making a budget means…",
+     "options": [
+      "Spending all your money at once",
+      "Planning how you will use your money",
+      "Asking the bank for more money"
+     ],
+     "correct": 1,
+     "note": "What a budget is: a plan for your money."
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these is a need?",
+     "options": [
+      "Food for dinner",
+      "A toy car",
+      "A cinema ticket"
+     ],
+     "correct": 0,
+     "note": "Needs, Wants & Savings Match."
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these is a want?",
+     "options": [
+      "A warm winter coat",
+      "Water to drink",
+      "A new football"
+     ],
+     "correct": 2,
+     "note": "Needs, Wants & Savings Match."
+    },
+    {
+     "type": "true_false",
+     "question": "A budget can include money for fun things too.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "A budget has room for wants."
+    },
+    {
+     "type": "mcq",
+     "question": "In the Needs, Wants & Savings Match, where does a comic book go?",
+     "options": [
+      "Needs",
+      "Wants",
+      "Savings"
+     ],
+     "correct": 1,
+     "note": "Needs, Wants & Savings Match: a want."
+    },
+    {
+     "type": "mcq",
+     "question": "You put aside 10 zeds for a new bike. In the Needs, Wants & Savings Match, where does that money go?",
+     "options": [
+      "Needs",
+      "Wants",
+      "Savings"
+     ],
+     "correct": 2,
+     "note": "Needs, Wants & Savings Match: savings."
+    },
+    {
+     "type": "true_false",
+     "question": "Food and water are wants.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Food and water are needs."
+    },
+    {
+     "type": "mcq",
+     "question": "You have 20 zeds of pocket money. You buy a book for 10 zeds and a snack for 5 zeds. How much is left?",
+     "options": [
+      "5 zeds",
+      "15 zeds",
+      "10 zeds"
+     ],
+     "correct": 0,
+     "note": "A first mini budget, with pocket money."
+    },
+    {
+     "type": "mcq",
+     "question": "What should come first in your budget?",
+     "options": [
+      "Needs, like food",
+      "Wants, like toys",
+      "Whatever you see first in the shop"
+     ],
+     "correct": 0,
+     "note": "Needs before wants."
+    },
+    {
+     "type": "true_false",
+     "question": "Saving is part of a good budget.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Savings: the third box of the Match and of every budget."
+    }
+   ]
+  },
+  {
+   "month": 3,
+   "theme": "Income and expenses",
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Which of these is income?",
+     "options": [
+      "Buying a comic",
+      "Pocket money from your parents",
+      "Paying for the bus"
+     ],
+     "correct": 1,
+     "note": "Income is money you receive."
+    },
+    {
+     "type": "mcq",
+     "question": "You pay 5 zeds for a sandwich at the Supermarket. On your bank statement, this is…",
+     "options": [
+      "Money coming in",
+      "Money going out",
+      "Money saved"
+     ],
+     "correct": 1,
+     "note": "Spending Activity at the Supermarket; reading the statement."
+    },
+    {
+     "type": "true_false",
+     "question": "Pocket money is a kind of income.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": ""
+    },
+    {
+     "type": "mcq",
+     "question": "You get 30 zeds of pocket money and 20 zeds as a birthday present. What is your total income?",
+     "options": [
+      "50 zeds",
+      "10 zeds",
+      "30 zeds"
+     ],
+     "correct": 0,
+     "note": "FinHero Task 2 — Budget Calculations, simpler: adding up income."
+    },
+    {
+     "type": "mcq",
+     "question": "Your income is 100 zeds and you spend 80 zeds. How much is left?",
+     "options": [
+      "180 zeds",
+      "80 zeds",
+      "20 zeds"
+     ],
+     "correct": 2,
+     "note": "FinHero Task 2, simpler: what is left over."
+    },
+    {
+     "type": "true_false",
+     "question": "Buying a bus ticket is income.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "It is an expense."
+    },
+    {
+     "type": "mcq",
+     "question": "You earn 100 zeds and spend 120 zeds. What happened?",
+     "options": [
+      "You saved 20 zeds",
+      "You spent exactly what you earned",
+      "You spent more than you earned"
+     ],
+     "correct": 2,
+     "note": "A deficit, without the word."
+    },
+    {
+     "type": "mcq",
+     "question": "Why is it useful to write down everything you buy?",
+     "options": [
+      "To see where your money goes",
+      "To make things cheaper",
+      "To get more pocket money"
+     ],
+     "correct": 0,
+     "note": "The spending tracker in the Spending Activity."
+    },
+    {
+     "type": "mcq",
+     "question": "To have money left to save, your income must be…",
+     "options": [
+      "Smaller than your expenses",
+      "The same as your expenses",
+      "Bigger than your expenses"
+     ],
+     "correct": 2,
+     "note": "A surplus, without the word."
+    },
+    {
+     "type": "true_false",
+     "question": "A 2-zed snack every school day for 5 days costs 10 zeds.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Small purchases add up (5 × 2 = 10)."
+    }
+   ]
+  },
+  {
+   "month": 4,
+   "theme": "Saving",
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "You get 10 zeds and put 4 zeds in your piggy bank. What are you doing with the 4 zeds?",
+     "options": [
+      "Spending them",
+      "Saving them",
+      "Giving them away"
+     ],
+     "correct": 1,
+     "note": "What saving means."
+    },
+    {
+     "type": "mcq",
+     "question": "You want a bike that costs 100 zeds. You save 10 zeds every week. How many weeks will it take?",
+     "options": [
+      "5 weeks",
+      "100 weeks",
+      "10 weeks"
+     ],
+     "correct": 2,
+     "note": "Setting a personal savings goal: how long it takes."
+    },
+    {
+     "type": "true_false",
+     "question": "If you save 1 zed every day, you will have 30 zeds after 30 days.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Small amounts add up."
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these is a savings goal?",
+     "options": [
+      "Saving 30 zeds for a birthday present for your sister",
+      "Buying sweets every day",
+      "Spending all your pocket money at once"
+     ],
+     "correct": 0,
+     "note": "Setting a personal savings goal."
+    },
+    {
+     "type": "mcq",
+     "question": "Your savings goal is a school trip that costs 60 zeds. You already have 40 zeds. How much more do you need?",
+     "options": [
+      "100 zeds",
+      "20 zeds",
+      "40 zeds"
+     ],
+     "correct": 1,
+     "note": "Savings goal calculation."
+    },
+    {
+     "type": "true_false",
+     "question": "Once money is in your savings, you can never use it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Savings are for later, not for never."
+    },
+    {
+     "type": "mcq",
+     "question": "Your Emergency Fund Account grows every payday. Why?",
+     "options": [
+      "The bank doubles it every month",
+      "Your bills are paid from it",
+      "Part of your salary goes into it automatically"
+     ],
+     "correct": 2,
+     "note": "The 20% transfer into the Emergency Fund Account every payday."
+    },
+    {
+     "type": "mcq",
+     "question": "When is the best time to put money into savings?",
+     "options": [
+      "As soon as you get your money",
+      "When everything else is spent",
+      "Only on your birthday"
+     ],
+     "correct": 0,
+     "note": "“Pay yourself first”, the idea behind the automatic Emergency Fund transfer, without the jargon."
+    },
+    {
+     "type": "mcq",
+     "question": "Which helps you reach a savings goal faster?",
+     "options": [
+      "Saving less each week",
+      "Stopping saving for a while",
+      "Saving a bit more each week"
+     ],
+     "correct": 2,
+     "note": ""
+    },
+    {
+     "type": "true_false",
+     "question": "You need a lot of money to start saving.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Common misconception: you can start with a little."
+    }
+   ]
+  },
+  {
+   "month": 5,
+   "theme": "Emergency fund and the 50-30-20 rule",
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Which of these is a money emergency?",
+     "options": [
+      "A new video game comes out",
+      "Your glasses break and must be fixed",
+      "Your friend has a birthday party"
+     ],
+     "correct": 1,
+     "note": "An emergency is unexpected, necessary and urgent."
+    },
+    {
+     "type": "mcq",
+     "question": "Why is it good to have an emergency fund?",
+     "options": [
+      "You can buy more toys",
+      "You never have to pay bills",
+      "You can pay for surprises without borrowing"
+     ],
+     "correct": 2,
+     "note": "Emergency Fund Account."
+    },
+    {
+     "type": "true_false",
+     "question": "An emergency fund is money you spend on treats.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": ""
+    },
+    {
+     "type": "mcq",
+     "question": "The 50-30-20 rule splits your money into three parts. What are they?",
+     "options": [
+      "Needs, wants and savings",
+      "Food, toys and games",
+      "Bills, presents and sweets"
+     ],
+     "correct": 0,
+     "note": "FinHero Task 3 — 50/30/20 Rule."
+    },
+    {
+     "type": "mcq",
+     "question": "In the 50-30-20 rule, which part gets 20%?",
+     "options": [
+      "Needs",
+      "Savings",
+      "Wants"
+     ],
+     "correct": 1,
+     "note": "The 20% is the part Zedville moves into the Emergency Fund Account."
+    },
+    {
+     "type": "mcq",
+     "question": "Imagine you have 100 zeds. With the 50-30-20 rule, how much goes to wants?",
+     "options": [
+      "20 zeds",
+      "50 zeds",
+      "30 zeds"
+     ],
+     "correct": 2,
+     "note": "FinHero Task 3 with 100 zeds."
+    },
+    {
+     "type": "true_false",
+     "question": "In the 50-30-20 rule, half of your money goes to needs.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "50% = half."
+    },
+    {
+     "type": "mcq",
+     "question": "You get 10 zeds of pocket money. With the 50-30-20 rule, how much do you save?",
+     "options": [
+      "2 zeds",
+      "5 zeds",
+      "3 zeds"
+     ],
+     "correct": 0,
+     "note": "20% of 10 zeds."
+    },
+    {
+     "type": "mcq",
+     "question": "You used 20 zeds from your emergency fund to fix your bike. What should you do next?",
+     "options": [
+      "Spend the rest too",
+      "Save to fill it up again",
+      "Forget about it"
+     ],
+     "correct": 1,
+     "note": "Build the fund back up after using it."
+    },
+    {
+     "type": "true_false",
+     "question": "You can build an emergency fund by saving a little every month.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "How the Emergency Fund Account grows."
+    }
+   ]
+  },
+  {
+   "month": 6,
+   "theme": "Interest",
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "The bank pays you a little extra money for keeping your savings there. What is this extra money called?",
+     "options": [
+      "A bill",
+      "Interest",
+      "A fine"
+     ],
+     "correct": 1,
+     "note": "What interest is."
+    },
+    {
+     "type": "mcq",
+     "question": "You save 100 zeds. The bank pays 10% interest a year. How much interest do you get in one year?",
+     "options": [
+      "10 zeds",
+      "1 zed",
+      "100 zeds"
+     ],
+     "correct": 0,
+     "note": "Simple interest on 100 zeds."
+    },
+    {
+     "type": "true_false",
+     "question": "Interest on your savings is money you pay to the bank.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "The bank pays you."
+    },
+    {
+     "type": "mcq",
+     "question": "Your Emergency Fund Account pays 2% interest a year. About how much interest do 100 zeds earn there in one year?",
+     "options": [
+      "20 zeds",
+      "200 zeds",
+      "2 zeds"
+     ],
+     "correct": 2,
+     "note": "The Emergency Fund Account's real rate (2% per year)."
+    },
+    {
+     "type": "mcq",
+     "question": "You keep 100 zeds in your Money Market Account at 4% a year. About how much will you have after one year?",
+     "options": [
+      "140 zeds",
+      "104 zeds",
+      "400 zeds"
+     ],
+     "correct": 1,
+     "note": "The Money Market Account's real rate (4% per year)."
+    },
+    {
+     "type": "true_false",
+     "question": "Money kept under your bed earns interest.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Only money saved in the bank earns interest."
+    },
+    {
+     "type": "mcq",
+     "question": "If you keep your savings in the bank for 2 years instead of 1, what happens to your interest?",
+     "options": [
+      "You get more interest",
+      "You get less interest",
+      "You get no interest"
+     ],
+     "correct": 0,
+     "note": "Time: the longer you save, the more interest."
+    },
+    {
+     "type": "mcq",
+     "question": "If you save more money, what happens to your interest?",
+     "options": [
+      "It gets smaller",
+      "It stays at zero",
+      "It gets bigger"
+     ],
+     "correct": 2,
+     "note": "Principal: more savings, more interest."
+    },
+    {
+     "type": "mcq",
+     "question": "You save 50 zeds and get 5 zeds of interest. How much do you have now?",
+     "options": [
+      "45 zeds",
+      "5 zeds",
+      "55 zeds"
+     ],
+     "correct": 2,
+     "note": "Savings + interest."
+    },
+    {
+     "type": "true_false",
+     "question": "At Universal Bank, the Money Market Account pays more interest than the Emergency Fund Account.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "4% vs 2% per year."
+    }
+   ]
+  },
+  {
+   "month": 7,
+   "theme": "Paying bills",
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "When you pay a bill on the Pay Bills page, who starts the payment?",
+     "options": [
+      "The bank",
+      "You do",
+      "The company"
+     ],
+     "correct": 1,
+     "note": "Pay Bills page: a manual payment is started by you."
+    },
+    {
+     "type": "mcq",
+     "question": "Paying a bill late can cost you…",
+     "options": [
+      "Nothing at all",
+      "Extra money, called a late fee",
+      "A smaller bill next month"
+     ],
+     "correct": 1,
+     "note": "Late fees."
+    },
+    {
+     "type": "true_false",
+     "question": "With auto-debit, you must remember to pay the bill yourself every month.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Auto-debit pays automatically."
+    },
+    {
+     "type": "mcq",
+     "question": "You have 30 zeds in your account. Can you buy a 50-zed jacket with your debit card?",
+     "options": [
+      "Yes — the card adds the missing money",
+      "Yes — the shop pays the rest",
+      "No — you only have 30 zeds"
+     ],
+     "correct": 2,
+     "note": "Debit payments at the Supermarket and City Mall: you can only spend what you have."
+    },
+    {
+     "type": "mcq",
+     "question": "Who can you tell your PIN to?",
+     "options": [
+      "Nobody",
+      "Your best friend",
+      "Anyone who asks nicely"
+     ],
+     "correct": 0,
+     "note": "The bank's card page: “Keep your PIN secret: never give it to anyone, not even a friend.”"
+    },
+    {
+     "type": "true_false",
+     "question": "If your statement shows a payment you didn't make, you should tell the bank.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Checking the monthly statement."
+    },
+    {
+     "type": "mcq",
+     "question": "Your internet bill is the same every month. What is an easy way to pay it on time?",
+     "options": [
+      "Pay it once a year",
+      "Wait for a reminder letter",
+      "Set up an auto-debit"
+     ],
+     "correct": 2,
+     "note": "Auto-debit authorisations."
+    },
+    {
+     "type": "mcq",
+     "question": "Checking your bank statement every month helps you…",
+     "options": [
+      "Find mistakes",
+      "Earn interest",
+      "Get a bigger salary"
+     ],
+     "correct": 0,
+     "note": "Checking (reconciling) the monthly statement."
+    },
+    {
+     "type": "mcq",
+     "question": "You have 60 zeds in your account. You pay for a 10-zed book with your debit card. How much is left?",
+     "options": [
+      "70 zeds",
+      "50 zeds",
+      "60 zeds"
+     ],
+     "correct": 1,
+     "note": "A debit payment comes straight out of your account."
+    },
+    {
+     "type": "true_false",
+     "question": "Every payment you make shows up on your bank statement.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "The statement lists every payment."
+    }
+   ]
+  },
+  {
+   "month": 8,
+   "theme": "Fixed and variable expenses",
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Your swimming lessons cost 20 zeds every month, always the same. What kind of expense is that?",
+     "options": [
+      "Variable",
+      "Fixed",
+      "Savings"
+     ],
+     "correct": 1,
+     "note": "A fixed expense."
+    },
+    {
+     "type": "mcq",
+     "question": "You spend 3 zeds on snacks one week and 8 zeds the next. What kind of expense is that?",
+     "options": [
+      "Fixed",
+      "Savings",
+      "Variable"
+     ],
+     "correct": 2,
+     "note": "A variable expense."
+    },
+    {
+     "type": "true_false",
+     "question": "A variable expense can change from month to month.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": ""
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these is a fixed expense?",
+     "options": [
+      "A monthly bus pass that always costs the same",
+      "Ice creams in summer",
+      "Presents for friends"
+     ],
+     "correct": 0,
+     "note": ""
+    },
+    {
+     "type": "mcq",
+     "question": "Your football club costs 10 zeds every month. How much is that for 3 months?",
+     "options": [
+      "13 zeds",
+      "30 zeds",
+      "10 zeds"
+     ],
+     "correct": 1,
+     "note": "Fixed expenses are easy to plan ahead."
+    },
+    {
+     "type": "true_false",
+     "question": "Your School Fees are a variable expense.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "They are the same every month (fixed, on auto-debit): reviewing which bills are on auto-debit."
+    },
+    {
+     "type": "mcq",
+     "question": "Your snacks cost 2, 4 and 6 zeds in three weeks. How much did you spend in total?",
+     "options": [
+      "6 zeds",
+      "24 zeds",
+      "12 zeds"
+     ],
+     "correct": 2,
+     "note": "Adding up a variable expense."
+    },
+    {
+     "type": "mcq",
+     "question": "You want to save 10 zeds more this month. What could you spend less on?",
+     "options": [
+      "Sweets and snacks",
+      "Your School Fees",
+      "Your bus pass to school"
+     ],
+     "correct": 0,
+     "note": "Variable expenses are the easiest to cut."
+    },
+    {
+     "type": "mcq",
+     "question": "You planned to spend 20 zeds on snacks, but you spent 30 zeds. What happened?",
+     "options": [
+      "You saved 10 zeds",
+      "You spent 10 zeds more than you planned",
+      "You spent exactly what you planned"
+     ],
+     "correct": 1,
+     "note": "FinHero Task 4 — Budget Reality Check: the plan against real spending."
+    },
+    {
+     "type": "true_false",
+     "question": "It is a good idea to compare what you really spent with what you planned.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "FinHero Task 4 — Budget Reality Check."
+    }
+   ]
+  },
+  {
+   "month": 9,
+   "theme": "The story of money and real or fake banknotes",
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Long ago, before coins and banknotes, how did people often get the things they needed?",
+     "options": [
+      "They paid by card",
+      "They swapped things",
+      "They paid with a phone"
+     ],
+     "correct": 1,
+     "note": "Money Factory: The story of money (swapping and shells)."
+    },
+    {
+     "type": "mcq",
+     "question": "You have apples and you want bread. If you swap, who do you need to find?",
+     "options": [
+      "Someone with a bank card",
+      "Anyone at all",
+      "A baker who wants apples"
+     ],
+     "correct": 2,
+     "note": "The story of money: why swapping is hard."
+    },
+    {
+     "type": "true_false",
+     "question": "Money has always been made of paper.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "The story of money: shells, coins, paper, cards, phones."
+    },
+    {
+     "type": "mcq",
+     "question": "Which came first in the story of money?",
+     "options": [
+      "Coins",
+      "Paying by card",
+      "Paying with a phone"
+     ],
+     "correct": 0,
+     "note": "The story of money: putting the cards in order."
+    },
+    {
+     "type": "mcq",
+     "question": "Why did people start using paper money?",
+     "options": [
+      "Paper was worth more than gold",
+      "It was lighter than carrying lots of coins",
+      "Coins had not been invented yet"
+     ],
+     "correct": 1,
+     "note": "The story of money: paper money, first used in China."
+    },
+    {
+     "type": "mcq",
+     "question": "Money is useful because…",
+     "options": [
+      "Everyone accepts it in exchange for things",
+      "It is always made of gold",
+      "Only adults can use it"
+     ],
+     "correct": 0,
+     "note": "Money Factory: “What is money?”"
+    },
+    {
+     "type": "true_false",
+     "question": "Real banknotes have raised print that you can feel with your finger.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Real or fake banknote?: feel."
+    },
+    {
+     "type": "mcq",
+     "question": "To check if a banknote is real: feel it, look at it against the light and…",
+     "options": [
+      "Smell it",
+      "Fold it",
+      "Tilt it"
+     ],
+     "correct": 2,
+     "note": "Real or fake banknote?: the European Central Bank's three checks, feel, look, tilt."
+    },
+    {
+     "type": "mcq",
+     "question": "You hold a real banknote up to the light. What appears?",
+     "options": [
+      "Nothing at all",
+      "A hidden picture called a watermark",
+      "A QR code"
+     ],
+     "correct": 1,
+     "note": "Real or fake banknote?: look against the light (the watermark)."
+    },
+    {
+     "type": "true_false",
+     "question": "If you think a banknote is fake, the best thing is to spend it quickly.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "Real or fake banknote?: take it to a bank or the police, never pass it on."
+    }
+   ]
+  },
+  {
+   "month": 10,
+   "theme": "Money in other countries, and giving",
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What is the money of Japan called?",
+     "options": [
+      "The euro",
+      "The yen",
+      "The dollar"
+     ],
+     "correct": 1,
+     "note": "The currency exchange board; How much is it in other currencies?"
+    },
+    {
+     "type": "mcq",
+     "question": "Before a trip abroad, where can you change your zeds into another currency?",
+     "options": [
+      "At an exchange office",
+      "At the Supermarket",
+      "At the Sports Center"
+     ],
+     "correct": 0,
+     "note": "Exchange money for a trip (in Zedville, the Money Factory's currency exchange)."
+    },
+    {
+     "type": "true_false",
+     "question": "Spain, France and Germany all use the same money: the euro.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Currencies: the euro."
+    },
+    {
+     "type": "mcq",
+     "question": "One zed is worth about 150 Japanese yen. An ice cream costs 3 zeds. About how much is that in yen?",
+     "options": [
+      "45 yen",
+      "4,500 yen",
+      "450 yen"
+     ],
+     "correct": 2,
+     "note": "How much is it in other currencies?: the ice cream (3 zeds) at the board's rate (1 Ƶ ≈ 149 yen)."
+    },
+    {
+     "type": "mcq",
+     "question": "The Money Factory charges a 2% commission to change money. How much commission do you pay to change 100 zeds?",
+     "options": [
+      "2 zeds",
+      "20 zeds",
+      "200 zeds"
+     ],
+     "correct": 0,
+     "note": "Exchange money for a trip: the 2% commission."
+    },
+    {
+     "type": "mcq",
+     "question": "Every month, the bank sends part of your salary to a charity for you, automatically. What is this called?",
+     "options": [
+      "A loan",
+      "A standing order",
+      "A direct deposit"
+     ],
+     "correct": 1,
+     "note": "Monthly Donation: the standing order to the charity, set up in the bank."
+    },
+    {
+     "type": "true_false",
+     "question": "A standing order sends money only once.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 1,
+     "note": "A standing order repeats every month."
+    },
+    {
+     "type": "mcq",
+     "question": "In Zedville you give 4% to 6% of your salary to a charity. Giving 5% means giving 5 zeds out of every…",
+     "options": [
+      "10 zeds",
+      "5 zeds",
+      "100 zeds"
+     ],
+     "correct": 2,
+     "note": "Monthly Donation: 4–6% of the salary."
+    },
+    {
+     "type": "mcq",
+     "question": "What is a charity?",
+     "options": [
+      "A group that uses its money to help others",
+      "A shop that sells toys",
+      "A bank that lends money"
+     ],
+     "correct": 0,
+     "note": "The charities' letters: “We are a charity, a non-profit organisation”."
+    },
+    {
+     "type": "true_false",
+     "question": "After each donation, the charity sends you a thank-you letter.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "correct": 0,
+     "note": "Monthly Donation: a thank-you letter every month (a shelter animal or a child writes)."
+    }
+   ]
+  }
+ ],
+ "library_modules": [
+  {
+   "key": "lib_junior_1",
+   "title": "Your First Bank Account",
+   "icon": "🏦",
+   "month": 1,
+   "lesson": [
+    {
+     "title": "Safer Than a Box at Home",
+     "lines": [
+      "A bank account is safer than a box at home. In Zedville, yours is at Universal Bank.",
+      "• A box can be lost or stolen, and your money with it",
+      "• The bank keeps a record of every zed that comes in and goes out",
+      "• You can pay by card and send money to a friend",
+      "Your everyday account is your current account: your salary goes in, and your bills and card payments come out."
+     ]
+    },
+    {
+     "title": "Your Salary and Your Card",
+     "lines": [
+      "On the 6th, Zedville City Hall sends your salary straight into your current account. This is called a direct deposit.",
+      "Your debit card pays from the same account, so you can only spend what is there.",
+      "Example: you have 50 zeds and pay 20 by card: 30 zeds are left.",
+      "Your card has a PIN: a secret code of 4 digits. Never give it to anyone, not even a friend.",
+      "• Learn it by heart. Don't write it on the card or keep it next to it",
+      "• Cover the keypad when you type it",
+      "• Think someone saw it? Change it in the bank, under Card & details"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Why is a bank account safer than a box at home?",
+     "options": [
+      "The bank doubles your money every month",
+      "A box can be lost or stolen, and your money with it",
+      "The bank pays for your shopping with its own money",
+      "Money in the bank can never be spent"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Where does Zedville City Hall send your salary on the 6th?",
+     "options": [
+      "Straight into your current account",
+      "In cash, to your home",
+      "Into a classmate's account",
+      "To the Supermarket, for your shopping"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "What is a direct deposit?",
+     "options": [
+      "Money you take out of the bank",
+      "A bill that is paid by itself",
+      "Money sent straight into your account, like your salary",
+      "A secret code for your card"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "You have 80 zeds in your current account and pay 30 zeds with your debit card. How much is left?",
+     "options": [
+      "110 zeds",
+      "30 zeds",
+      "80 zeds",
+      "50 zeds"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "You have 40 zeds in your account and want a 60-zed jacket. Can you pay for it with your debit card?",
+     "options": [
+      "Yes: the card adds the missing zeds",
+      "No: you only have 40 zeds, so 20 zeds are missing",
+      "Yes: the shop pays the rest",
+      "No: 100 zeds are missing"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "What can you do with your bank account?",
+     "options": [
+      "Spend more than you have",
+      "Get money you haven't earned",
+      "Make your money double every month",
+      "Pay by card and send money to a friend"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "A friend asks for your PIN to buy snacks for you both. What do you do?",
+     "options": [
+      "Give it: friends can know it",
+      "Write it on a note for them",
+      "Say no: your PIN is only for you",
+      "Give it, but only this time"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "What is the safest way to remember your PIN?",
+     "options": [
+      "Learn it by heart",
+      "Write it on the card",
+      "Keep it on a note next to the card",
+      "Tell a friend, so they can remind you"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "You think someone saw you type your PIN. What should you do?",
+     "options": [
+      "Nothing: it's only 4 digits",
+      "Write it on the card so you remember it",
+      "Ask them to keep it a secret",
+      "Change it in the bank, under Card & details"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "Your account has 30 zeds. Your grandmother sends you 20 zeds for your birthday. How much is in your account now?",
+     "options": [
+      "10 zeds",
+      "20 zeds",
+      "50 zeds",
+      "30 zeds"
+     ],
+     "correct": 2
+    }
+   ]
+  },
+  {
+   "key": "lib_junior_2",
+   "title": "Plan Before You Spend",
+   "icon": "📋",
+   "month": 2,
+   "lesson": [
+    {
+     "title": "A Plan for Your Money",
+     "lines": [
+      "A budget is a plan for your money. You make it before you spend, not after.",
+      "It shows what comes in and where it will go:",
+      "• Needs — what you must have, like food, your home and the bus to school",
+      "• Wants — what is nice to have, like the cinema or a new game",
+      "• Savings — money you keep for later",
+      "Plan your needs first, then your savings. A good plan has room for some fun too."
+     ]
+    },
+    {
+     "title": "A Simple Monthly Plan",
+     "lines": [
+      "Example: Mia gets 50 zeds a month. She plans 20 zeds for the bus, 10 zeds to save, 15 zeds for the cinema and 5 zeds for snacks.",
+      "20 + 10 + 15 + 5 = 50: her plan uses all her money, and not a zed more.",
+      "Does your plan add up to more than comes in? Change it before you spend: cut some wants.",
+      "In Zedville, your rent and school fees are needs. Your plan of the month is a want: check what is left in your current account before you choose it."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What is a budget?",
+     "options": [
+      "A list of what you bought last month",
+      "A plan for your money, made before you spend",
+      "Money the bank lends you",
+      "A box for your savings"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these goes in the needs part of your plan?",
+     "options": [
+      "A cinema ticket",
+      "A new game",
+      "The bus to school",
+      "Sweets"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these goes in the wants part of your plan?",
+     "options": [
+      "Lunch at school",
+      "A concert ticket",
+      "Your rent",
+      "Your electricity bill"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "When you make your plan, what comes first?",
+     "options": [
+      "Wants, like a new game",
+      "Whatever is on sale",
+      "Needs, like food and the bus to school",
+      "Treats for the weekend"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Tom gets 60 zeds a month. He plans 25 zeds for the bus, 15 zeds to save and 12 zeds for the cinema. How much is left for other wants?",
+     "options": [
+      "8 zeds",
+      "23 zeds",
+      "52 zeds",
+      "20 zeds"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Ana gets 50 zeds. Her plan: 25 zeds for needs, 10 zeds to save and 20 zeds for wants. Does it fit?",
+     "options": [
+      "Yes: it adds up to 50 zeds",
+      "No: it adds up to 55 zeds, 5 zeds more than she gets",
+      "Yes: 5 zeds are left over",
+      "No: it adds up to 65 zeds"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Your plan adds up to 70 zeds, but only 60 zeds come in. What should you do?",
+     "options": [
+      "Nothing: it will work out",
+      "Spend the 60 zeds and see what happens",
+      "Take 10 zeds from your needs, like the bus",
+      "Spend 10 zeds less on wants before you start"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "Is there room for fun in a budget?",
+     "options": [
+      "No: a budget is only for needs",
+      "No: all the money must be saved",
+      "Only if you have a lot of money",
+      "Yes: a good plan has some money for wants"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "In Zedville, which of these is a want?",
+     "options": [
+      "The plan of the month you choose",
+      "Your rent",
+      "Your school fees",
+      "Your water bill"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Before you choose your plan of the month, what should you check?",
+     "options": [
+      "What is left in your current account",
+      "What your friends chose",
+      "Which plan costs the most",
+      "Nothing: the plan is free"
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "key": "lib_junior_3",
+   "title": "Money In, Money Out",
+   "icon": "🔄",
+   "month": 3,
+   "lesson": [
+    {
+     "title": "What Comes In, What Goes Out",
+     "lines": [
+      "Income is money that comes in, like your salary in Zedville, pocket money or a birthday present.",
+      "Expenses are money that goes out, like bills, food, the bus or the cinema.",
+      "What is left = income − expenses.",
+      "Example: 100 zeds come in and you spend 80 zeds: 100 − 80 = 20 zeds are left.",
+      "Spend more than comes in, and you are spending money you don't have.",
+      "To have money left to save, spend less than comes in."
+     ]
+    },
+    {
+     "title": "Keep Track",
+     "lines": [
+      "Small buys add up: a 3-zed juice every school day costs 5 × 3 = 15 zeds a week.",
+      "Write down what you buy, and you will see where your money goes.",
+      "Your bank statement keeps track for you. It lists:",
+      "• Money in — like your salary",
+      "• Money out — like your bills and card payments",
+      "• Balance — what is in your account after each movement",
+      "In Zedville, it's in the bank's Statements tab. Check it every month, and if you see a payment you didn't make, tell the bank."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Which of these is money coming in?",
+     "options": [
+      "Paying for the bus",
+      "20 zeds your aunt gives you for your birthday",
+      "Buying a comic",
+      "Your electricity bill"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these is an expense?",
+     "options": [
+      "Your salary",
+      "Your pocket money",
+      "15 zeds for walking a neighbour's dog",
+      "4 zeds for a sandwich"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "You get 40 zeds of pocket money and earn 15 zeds walking a dog. What is your income this month?",
+     "options": [
+      "25 zeds",
+      "55 zeds",
+      "40 zeds",
+      "15 zeds"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Your income is 50 zeds and your expenses are 35 zeds. How much is left?",
+     "options": [
+      "15 zeds",
+      "85 zeds",
+      "35 zeds",
+      "25 zeds"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Ana's income was 60 zeds and her expenses were 75 zeds. What happened?",
+     "options": [
+      "She saved 15 zeds",
+      "She spent exactly what came in",
+      "She spent 15 zeds more than came in",
+      "She has 135 zeds left"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "You buy a 2-zed snack every school day. How much do you spend in 10 school days?",
+     "options": [
+      "12 zeds",
+      "5 zeds",
+      "20 zeds",
+      "10 zeds"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "What does writing down what you buy help you see?",
+     "options": [
+      "Where your money goes",
+      "Which shops are open",
+      "How much your friends spend",
+      "What next year's prices will be"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "What does your bank statement show?",
+     "options": [
+      "Only the money you saved",
+      "The prices at the Supermarket",
+      "Your plan for next month",
+      "The money in, the money out and your balance"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "Your statement shows a 12-zed payment at a shop you've never been to. What should you do?",
+     "options": [
+      "Nothing: banks never make mistakes",
+      "Tell the bank",
+      "Pay it again",
+      "Throw the statement away"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Where can you see your bank statement in Zedville?",
+     "options": [
+      "At the Supermarket",
+      "On your debit card",
+      "In the City Hall's letters",
+      "In the bank's Statements tab"
+     ],
+     "correct": 3
+    }
+   ]
+  },
+  {
+   "key": "lib_junior_4",
+   "title": "Saving, Little by Little",
+   "icon": "💰",
+   "month": 4,
+   "lesson": [
+    {
+     "title": "Keep Some for Later",
+     "lines": [
+      "Saving means keeping part of your money for later.",
+      "• For something bigger — like a bike or a school trip",
+      "• For surprises — like a broken phone",
+      "You don't need a lot to start: 1 zed a day is 30 zeds after 30 days.",
+      "Save first, as soon as the money arrives, not with what is left at the end.",
+      "In Zedville, this happens by itself: on payday, 20% of your salary moves to your Emergency Fund."
+     ]
+    },
+    {
+     "title": "Your Savings Goal",
+     "lines": [
+      "A savings goal says what you are saving for and what it costs.",
+      "How long will it take? Price ÷ what you save each week.",
+      "Example: a 100-zed bike, saving 10 zeds a week: 100 ÷ 10 = 10 weeks.",
+      "Already saved some? Take it off first: a 60-zed trip with 40 zeds saved leaves 20 zeds to go.",
+      "Save a bit more each week, and you get there sooner.",
+      "Savings are for later, not for never: once you reach your goal, spend them on it.",
+      "Try it: pick a goal and work out how many weeks you need."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What does saving mean?",
+     "options": [
+      "Keeping part of your money for later",
+      "Spending all your money at once",
+      "Giving your money away",
+      "Borrowing money from a friend"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "A scooter costs 120 zeds. You save 20 zeds a week. How many weeks will it take?",
+     "options": [
+      "100 weeks",
+      "6 weeks",
+      "12 weeks",
+      "140 weeks"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Your goal is a 50-zed game. You already have 30 zeds. How much more do you need?",
+     "options": [
+      "80 zeds",
+      "30 zeds",
+      "20 zeds",
+      "50 zeds"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "You save 5 zeds every week. How much have you saved after 8 weeks?",
+     "options": [
+      "40 zeds",
+      "13 zeds",
+      "35 zeds",
+      "80 zeds"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "You get your pocket money. When is the best moment to put your savings aside?",
+     "options": [
+      "At the end of the month, if anything is left",
+      "Only when you see something you want",
+      "Never: you might need it all",
+      "Right away, before you spend anything"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "How does your Emergency Fund grow in Zedville?",
+     "options": [
+      "The bank doubles it every month",
+      "Your bills are paid into it",
+      "On payday, 20% of your salary moves into it by itself",
+      "You must fill it by hand every day"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Which savings goal says what you want and what it costs?",
+     "options": [
+      "Saving some money one day",
+      "Saving 40 zeds for a football",
+      "Saving a lot, soon",
+      "Saving for something nice"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "You want to reach your goal sooner. What can you do?",
+     "options": [
+      "Save less each week",
+      "Stop saving for a while",
+      "Spend your savings on snacks",
+      "Save a bit more each week"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "You have reached your goal. Can you use your savings?",
+     "options": [
+      "No: savings can never be spent",
+      "Only on your birthday",
+      "Yes: savings are for later, not for never",
+      "Only the bank can use them"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Do you need a lot of money to start saving?",
+     "options": [
+      "Yes: at least 100 zeds",
+      "No: even 1 zed a day is 30 zeds after 30 days",
+      "Yes: only adults can save",
+      "Yes: you need a full piggy bank first"
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "key": "lib_junior_5",
+   "title": "The Emergency Fund and the 50/30/20 Rule",
+   "icon": "☔",
+   "month": 5,
+   "lesson": [
+    {
+     "title": "Ready for Surprises",
+     "lines": [
+      "An emergency is a cost you didn't expect, for something you need, that can't wait.",
+      "Example: your glasses break, and you need them to see the board.",
+      "A new game or a party is not an emergency: you can plan for those.",
+      "An emergency fund is money kept for these surprises. With it, you can pay without borrowing.",
+      "Yours fills up by itself: 20% of your salary goes into your Emergency Fund every payday.",
+      "Used some? Save to fill it up again."
+     ]
+    },
+    {
+     "title": "The 50/30/20 Rule, Made Easy",
+     "lines": [
+      "A simple way to share out your money:",
+      "• 50% for needs — half, for what you must pay, like your home and food",
+      "• 30% for wants — what you would like, like the cinema or a game",
+      "• 20% for savings — for later and for surprises",
+      "With 100 zeds: 50 for needs, 30 for wants and 20 for savings. 50 + 30 + 20 = 100.",
+      "With 200 zeds, everything doubles: 100, 60 and 40.",
+      "Look at “This month” in the bank's Overview: it shows what went to needs, wants and savings."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "Which of these is an emergency?",
+     "options": [
+      "A new video game comes out",
+      "Your school shoes split and you need new ones",
+      "Your friend's party next month",
+      "A sale at the City Mall"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Why is it good to have an emergency fund?",
+     "options": [
+      "You can buy more treats",
+      "You never have to pay bills",
+      "You can pay for surprises without borrowing",
+      "The bank pays for your emergencies"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "You paid for new glasses with your emergency fund. What should you do next?",
+     "options": [
+      "Spend the rest on treats",
+      "Save to fill it up again",
+      "Close the fund",
+      "Nothing: an empty fund is fine"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "You have 200 zeds. With the 50/30/20 rule, how much is for needs?",
+     "options": [
+      "50 zeds",
+      "60 zeds",
+      "100 zeds",
+      "40 zeds"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Lucas has 200 zeds. With the 50/30/20 rule, how much does he save?",
+     "options": [
+      "40 zeds",
+      "20 zeds",
+      "60 zeds",
+      "100 zeds"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Nora has 100 zeds and spends 45 zeds on wants. What does the 50/30/20 rule say?",
+     "options": [
+      "That's fine: wants can be any amount",
+      "She saved too much",
+      "She spent 45 zeds more than the rule says",
+      "She spent 15 zeds more on wants than the rule says"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "With the 50/30/20 rule, which part pays for your rent?",
+     "options": [
+      "Needs: 50%",
+      "Wants: 30%",
+      "Savings: 20%",
+      "Your Emergency Fund"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "In the 50/30/20 rule, what does 50% mean?",
+     "options": [
+      "Half of your money goes to wants",
+      "50 zeds always go to needs",
+      "Half of your money goes to needs",
+      "Half of your money goes to savings"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "In Zedville, where does the 20% for savings go?",
+     "options": [
+      "To your plan of the month",
+      "To your Emergency Fund, by itself, every payday",
+      "To the City Hall",
+      "To a friend's account"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "What is an emergency fund for?",
+     "options": [
+      "Treats after school",
+      "A new game you've wanted for months",
+      "Your plan of the month",
+      "Surprises that can't wait"
+     ],
+     "correct": 3
+    }
+   ]
+  },
+  {
+   "key": "lib_junior_6",
+   "title": "Your Savings Earn Interest",
+   "icon": "🪴",
+   "month": 6,
+   "lesson": [
+    {
+     "title": "What Is Interest?",
+     "lines": [
+      "Interest is extra money that a bank pays you for keeping your savings there.",
+      "Why? The bank lends money to other people, and they pay it interest for borrowing.",
+      "The interest rate tells you how much you earn in one year:",
+      "• 4% a year — 4 zeds for every 100 zeds you keep there for a whole year",
+      "Example: at 4%, 300 zeds earn 3 × 4 = 12 zeds in a year, so they grow to 312 zeds.",
+      "Save more, or keep it there longer, and you earn more."
+     ]
+    },
+    {
+     "title": "Interest at Universal Bank",
+     "lines": [
+      "Your two savings accounts earn interest:",
+      "• Emergency Fund — 2% a year, for surprises",
+      "• Money Market Account — 4% a year, for money you won't need for a long time",
+      "The bank pays your interest every month, on the 1st, for the month before.",
+      "Money in your current account or under your bed earns no interest.",
+      "From the 26th, once your month's tasks are done, move money you don't need to your Money Market Account.",
+      "Leave it there: taking money out costs a 2% fee, and that month it earns no interest."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What is interest on your savings?",
+     "options": [
+      "Extra money the bank pays you for keeping your savings there",
+      "A fee you pay the bank to keep your money safe",
+      "The money you put into your savings account",
+      "Money the City Hall adds to your salary"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "A bank pays 4% a year. You keep 200 zeds there for one year. How much interest do you earn?",
+     "options": [
+      "4 zeds",
+      "208 zeds",
+      "8 zeds",
+      "80 zeds"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "You put 500 zeds in a savings account that pays 2% a year. How much do you have after one year?",
+     "options": [
+      "502 zeds",
+      "510 zeds",
+      "10 zeds",
+      "600 zeds"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Suppose a bank pays 5% a year. Ana keeps 100 zeds there for one year, and Ben keeps 300 zeds. How much more interest does Ben earn?",
+     "options": [
+      "15 zeds",
+      "200 zeds",
+      "5 zeds",
+      "10 zeds"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "Someone borrows money from a bank. Who pays the interest?",
+     "options": [
+      "The bank, to the person who borrows",
+      "The person who borrows, to the bank",
+      "Nobody: loans have no interest",
+      "The City Hall"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "How often does Universal Bank pay interest on your savings?",
+     "options": [
+      "Every month, on the 1st",
+      "Once a year, at the end of the year",
+      "Only when you take your money out",
+      "On the 6th, with your salary"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these earns interest in Zedville?",
+     "options": [
+      "Money in your current account",
+      "Coins in your piggy bank",
+      "Money in your Emergency Fund",
+      "Cash under your bed"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Leo has 80 zeds that he won't need for a long time. Where will they earn the most interest?",
+     "options": [
+      "In his Emergency Fund",
+      "In his current account",
+      "In a box under his bed",
+      "In his Money Market Account"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "From which day can you move money into your Money Market Account?",
+     "options": [
+      "From the 26th, once the month's tasks are done",
+      "Only on the 1st, when interest is paid",
+      "From the 6th, as soon as your salary arrives",
+      "Any day, even before your bills are paid"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "What happens if you take money out of your Money Market Account?",
+     "options": [
+      "Nothing: taking money out is free",
+      "You pay a 2% fee, and that month it earns no interest",
+      "The account closes and you lose your money",
+      "It earns double interest that month"
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "key": "lib_junior_7",
+   "title": "Bills: What They Say and When to Pay",
+   "icon": "📬",
+   "month": 7,
+   "lesson": [
+    {
+     "title": "Reading a Bill",
+     "lines": [
+      "A bill asks you to pay for a service, like electricity, water or the internet.",
+      "Every bill shows:",
+      "• Who sends it — the company you must pay",
+      "• What it's for — the service, and which month",
+      "• The amount — how much you must pay",
+      "• The due date — the last day to pay",
+      "In real life, paying after the due date can cost extra: a late fee."
+     ]
+    },
+    {
+     "title": "Your Bills in Zedville",
+     "lines": [
+      "Your bills come on the 7th, the day after your salary:",
+      "• School Fees — 1,000 zeds",
+      "• Rent — 580 zeds",
+      "• Electricity, water and internet — about 110 to 170 zeds, a bit different each month",
+      "Example: 1,000 + 580 + 75 + 45 + 20 = 1,720 zeds of bills in one month.",
+      "They are paid automatically from your current account: you set up these auto-debits in your Citizen Activation.",
+      "Not enough money in your account? The bank tries again every day until there is.",
+      "You can also pay a bill yourself: in Pay & transfer, choose “Pay a bill”.",
+      "After the 7th, check “Bills this month” in the bank's Overview: it shows which bills are paid."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What is a bill?",
+     "options": [
+      "A paper that shows what you have just paid at a shop",
+      "A paper that asks you to pay for a service, like electricity or water",
+      "A list of all the money that came in and went out of your account",
+      "A paper that shows how much salary you earned"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "What is the due date on a bill?",
+     "options": [
+      "The day the bill was written",
+      "The day you start using the service",
+      "The first day you are allowed to pay",
+      "The last day to pay it"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "Your water bill is 40 zeds and your electricity bill is 70 zeds. How much are the two together?",
+     "options": [
+      "110 zeds",
+      "30 zeds",
+      "11 zeds",
+      "2,800 zeds"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "In real life, what can happen if you pay a bill after its due date?",
+     "options": [
+      "The bill gets cheaper",
+      "Nothing: the date doesn't matter",
+      "You may have to pay extra: a late fee",
+      "The company pays it for you"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "On which day do your bills come in Zedville?",
+     "options": [
+      "On the 7th, the day after your salary",
+      "On the 6th, together with your salary",
+      "On the 26th, near the end of the month",
+      "On the 1st, with your interest"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "How are your bills paid in Zedville?",
+     "options": [
+      "From your Emergency Fund",
+      "Automatically from your current account, by auto-debit",
+      "In cash at the City Hall",
+      "By hand: you must pay each one yourself every month"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Three of your bills are School Fees (1,000 zeds), rent (580 zeds) and internet (20 zeds). How much are they together?",
+     "options": [
+      "1,580 zeds",
+      "2,600 zeds",
+      "600 zeds",
+      "1,600 zeds"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "You have 150 zeds in your current account. Your water bill is 45 zeds and your internet bill is 20 zeds. How much is left after both are paid?",
+     "options": [
+      "215 zeds",
+      "105 zeds",
+      "85 zeds",
+      "130 zeds"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "On the 8th, “Bills this month” shows that your water bill isn't paid yet: there wasn't enough money in your account. What happens next?",
+     "options": [
+      "The bill is cancelled, so you never pay it",
+      "The bank tries again every day until there is enough",
+      "Your Emergency Fund pays it",
+      "The bank pays it for you as a present"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "You want to pay a bill yourself in the bank. Where do you do it?",
+     "options": [
+      "In Pay & transfer, under “Pay a bill”",
+      "In the Statements tab",
+      "In the Pay slip tab",
+      "In the Card & details tab"
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "key": "lib_junior_8",
+   "title": "Fixed or Variable? Your Month's Expenses",
+   "icon": "📅",
+   "month": 8,
+   "lesson": [
+    {
+     "title": "Two Kinds of Expenses",
+     "lines": [
+      "Some of the money you spend is the same every month, and some changes.",
+      "• Fixed expenses — the same amount every month, like rent or a club you pay monthly",
+      "• Variable expenses — they change from month to month, like snacks, outings or presents",
+      "Fixed expenses are easy to plan: you know the amount before the month starts.",
+      "For a variable one, look at what you spent before and plan about the same.",
+      "Example: snacks cost you 8, 12 and 10 zeds in three months. That's 30 zeds, and 30 ÷ 3 = 10: plan about 10 zeds a month."
+     ]
+    },
+    {
+     "title": "Your Month in Zedville",
+     "lines": [
+      "On your bank statement you can find both kinds:",
+      "• Fixed — School Fees 1,000 zeds, rent 580 zeds and internet 20 zeds: 1,600 zeds every month",
+      "• Variable — electricity (60 to 90 zeds), water (30 to 60 zeds) and the plan of the month you choose (240 to 530 zeds)",
+      "To save more, cut a variable expense: you can't change your rent, but you can choose a cheaper plan or buy fewer snacks."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What is a fixed expense?",
+     "options": [
+      "One that changes every month",
+      "One you pay only once",
+      "One that costs the same every month",
+      "One that is always a want"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Which of your Zedville expenses is variable?",
+     "options": [
+      "Your electricity bill",
+      "Your rent",
+      "Your School Fees",
+      "Your internet bill"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these is a fixed expense?",
+     "options": [
+      "Ice creams on hot days",
+      "Birthday presents for friends",
+      "Bus tickets on rainy days",
+      "A dance class that costs 12 zeds every month"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "A music class costs 15 zeds a month. How much does it cost in 6 months?",
+     "options": [
+      "21 zeds",
+      "90 zeds",
+      "60 zeds",
+      "75 zeds"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Your snacks cost 6, 10 and 8 zeds in three months. About how much should you plan for next month?",
+     "options": [
+      "24 zeds",
+      "10 zeds",
+      "8 zeds",
+      "6 zeds"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Your electricity bill was 65 zeds in March and 90 zeds in April. How much more did you pay in April?",
+     "options": [
+      "155 zeds",
+      "35 zeds",
+      "90 zeds",
+      "25 zeds"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "You want to save 20 zeds more this month. Which expense can you cut?",
+     "options": [
+      "Snacks and outings",
+      "Your rent",
+      "Your School Fees",
+      "The 20% that goes to your Emergency Fund"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "You choose a plan of the month that costs 300 zeds instead of one that costs 450 zeds. How much less do you spend?",
+     "options": [
+      "750 zeds",
+      "150 zeds",
+      "300 zeds",
+      "250 zeds"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Why are fixed expenses easy to plan?",
+     "options": [
+      "They are always small",
+      "You never have to pay them",
+      "You know the amount before the month starts",
+      "They change every month"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "How can you plan a variable expense, like presents?",
+     "options": [
+      "Look at what you spent before and plan about the same",
+      "Plan nothing: it changes anyway",
+      "Plan the same amount as your rent",
+      "Spend it all at the start of the month"
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "key": "lib_junior_9",
+   "title": "How Money Began, and How to Spot a Fake",
+   "icon": "🪙",
+   "month": 9,
+   "lesson": [
+    {
+     "title": "From Swapping to Banknotes",
+     "lines": [
+      "Long ago there was no money: people swapped things. This is called barter.",
+      "Example: 1 fish for 3 apples means 2 fish for 6 apples.",
+      "But barter is hard: if you have fish and want shoes, you must find a shoemaker who wants fish.",
+      "So people started using money, which everyone accepts:",
+      "• Coins — first made about 2,600 years ago in Lydia (today's Turkey)",
+      "• Paper money — first used in China about 1,000 years ago, much lighter than coins",
+      "• Today — cards, phones and money in bank accounts",
+      "In Zedland, the Central Bank decides how much money there should be; the Money Factory prints the notes."
+     ]
+    },
+    {
+     "title": "Real or Fake? Feel, Look, Tilt",
+     "lines": [
+      "A fake banknote is worth nothing. Check it in three steps:",
+      "• Feel — the print is raised: you feel short lines on the edges",
+      "• Look — against the light you see a hidden picture, the watermark, and a dark line",
+      "• Tilt — the silver stripe shows the note's value, and the number changes colour",
+      "Think it's fake? Don't pass it on: take it to a bank or the police.",
+      "Practise with “Real or fake banknote?”, a game at the Money Factory."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What is barter?",
+     "options": [
+      "Paying with coins",
+      "Paying by card",
+      "Keeping money in a bank",
+      "Swapping things without using money"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "At a market with no money, 1 fish swaps for 3 apples. How many apples do you need to get 4 fish?",
+     "options": [
+      "7 apples",
+      "12 apples",
+      "4 apples",
+      "3 apples"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Mia has eggs and wants a book. Why could barter be hard for her?",
+     "options": [
+      "She must find someone with a book who wants eggs",
+      "Eggs are worth nothing",
+      "Books can't be swapped",
+      "She needs a bank card first"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Why did people start using money instead of barter?",
+     "options": [
+      "It is always made of gold",
+      "Swapping was against the law",
+      "Everyone accepts it, so you can buy from anyone",
+      "Only adults were allowed to swap"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "The first coins were made about 2,600 years ago, and the first paper money about 1,000 years ago. About how many years came between them?",
+     "options": [
+      "3,600 years",
+      "1,600 years",
+      "2,600 years",
+      "1,000 years"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "Where and when was paper money first used?",
+     "options": [
+      "In Lydia, about 2,600 years ago",
+      "In Zedland, at the Money Factory",
+      "In Europe, about 100 years ago",
+      "In China, about 1,000 years ago"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "Who decides how much money there should be in Zedland?",
+     "options": [
+      "The Central Bank of Zedland",
+      "The Money Factory, which prints the notes",
+      "Universal Bank, where you have your account",
+      "Zedville City Hall"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "You tilt a real banknote. What do you see?",
+     "options": [
+      "Nothing changes: the stripe and the number stay the same",
+      "The pictures disappear, and the paper turns white",
+      "The silver stripe shows the value, and the number changes colour",
+      "A QR code with the owner's name appears"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "A shop gives you a banknote as change. It feels smooth, and against the light you see no watermark. What do you do?",
+     "options": [
+      "Spend it quickly somewhere else",
+      "Take it to a bank or the police",
+      "Give it to a friend",
+      "Keep it and say nothing"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "You have a fake 20-zed note and two real 10-zed notes. How much real money do you have?",
+     "options": [
+      "40 zeds",
+      "30 zeds",
+      "10 zeds",
+      "20 zeds"
+     ],
+     "correct": 3
+    }
+   ]
+  },
+  {
+   "key": "lib_junior_10",
+   "title": "Money Around the World, and Giving",
+   "icon": "💱",
+   "month": 10,
+   "lesson": [
+    {
+     "title": "Changing Money for a Trip",
+     "lines": [
+      "Each country has its own money, its currency: Japan has the yen, the United States the dollar.",
+      "Spain, France, Germany and many other European countries share the euro.",
+      "The exchange rate tells you what 1 zed is worth in another currency.",
+      "Suppose 1 zed = 150 yen: then 4 zeds = 4 × 150 = 600 yen.",
+      "Changing money costs a commission: at the Money Factory, 2% on top of what you change.",
+      "Example: changing 100 zeds takes 100 + 2 = 102 zeds from your current account."
+     ]
+    },
+    {
+     "title": "Giving Every Month",
+     "lines": [
+      "A charity uses the money it gets to help others, like animals or children.",
+      "In Zedville you give 4% to 6% of your salary by standing order: the bank sends it every month.",
+      "Example: 5% means 5 zeds of every 100, so 5% of your salary is about 198 zeds.",
+      "You can move it to another charity, but not cancel it, and each month a thank-you letter arrives.",
+      "Choose safely: take a charity's name and account number from the Donation Center, never from an unexpected message.",
+      "In real life too, look a charity up yourself before you give."
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "type": "mcq",
+     "question": "What is a currency?",
+     "options": [
+      "A place where you change money",
+      "The money a country uses, like the yen or the euro",
+      "The fee you pay to change money",
+      "A kind of bank card"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "You're visiting a pen friend in Tokyo. Into which currency do you change your zeds?",
+     "options": [
+      "Into euros",
+      "Into US dollars",
+      "Into Japanese yen",
+      "Into Swiss francs"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "What does the exchange rate tell you?",
+     "options": [
+      "What 1 zed is worth in another currency",
+      "How much commission you pay",
+      "Which country uses which currency",
+      "How much money you may take on a trip"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "Suppose 1 zed = 150 yen. How many yen do you get for 6 zeds?",
+     "options": [
+      "156 yen",
+      "25 yen",
+      "9,000 yen",
+      "900 yen"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "The Money Factory's commission is 2%. How much commission do you pay to change 50 zeds?",
+     "options": [
+      "1 zed",
+      "2 zeds",
+      "10 zeds",
+      "25 zeds"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "mcq",
+     "question": "You change 150 zeds at the Money Factory, with its 2% commission. How much leaves your current account?",
+     "options": [
+      "150 zeds",
+      "152 zeds",
+      "153 zeds",
+      "147 zeds"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "Which of these is a charity?",
+     "options": [
+      "A pet shop that sells dog food",
+      "A bank that lends money",
+      "A company that makes phones",
+      "An animal shelter that uses donations to care for abandoned pets"
+     ],
+     "correct": 3
+    },
+    {
+     "type": "mcq",
+     "question": "You give 5% of your money to a charity. How much is that out of 200 zeds?",
+     "options": [
+      "5 zeds",
+      "10 zeds",
+      "40 zeds",
+      "195 zeds"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "mcq",
+     "question": "How does your monthly donation work in Zedville?",
+     "options": [
+      "You send it only once, at the start of the school year",
+      "You can cancel it in the bank whenever you like",
+      "A standing order sends it every month, and you can move it to another charity",
+      "The charity takes it from your Emergency Fund each month"
+     ],
+     "correct": 2
+    },
+    {
+     "type": "mcq",
+     "question": "A message you didn't expect says: “Help our animals! Send 20 zeds to this account.” What do you do?",
+     "options": [
+      "Don't send anything: use the charity's details from the Donation Center",
+      "Send the money quickly: the animals need help",
+      "Send the money if the message looks friendly",
+      "Send the money, then share the message with your friends"
+     ],
+     "correct": 0
+    }
+   ]
+  }
+ ]
+}

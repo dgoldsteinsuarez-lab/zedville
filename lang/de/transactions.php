@@ -34,6 +34,9 @@ return [
         'Saver bonus: welcome to the Intermediate' => 'Sparprämie: Willkommen im Intermediate',
         'Saver bonus: the quarter' => 'Sparprämie des Quartals',
         'Health insurance premium' => 'Krankenversicherungsbeitrag',
+        // the Intermediate's youth tax (App\Services\YouthTax)
+        'Youth tax withheld' => 'Jugendsteuer (einbehalten)',
+        'Tax refund' => 'Steuererstattung',
         'Unexpected expense: broken arm' => 'Unerwartete Ausgabe: gebrochener Arm',
         'Unexpected expense: dental filling' => 'Unerwartete Ausgabe: Zahnfüllung',
         'Unexpected expense: washing machine' => 'Unerwartete Ausgabe: Waschmaschine',

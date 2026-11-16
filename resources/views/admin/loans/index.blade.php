@@ -8,7 +8,8 @@
 <div class="container-fluid">
     <h2 class="mb-2">Loans</h2>
     <p class="text-muted">
-        Personal loans from the Intermediate on: {{ $rules['min'] }} to {{ $rules['max'] }} Ƶ over {{ implode(', ', $rules['terms']) }} months
+        In the Intermediate, only a simple 6-month loan to pay an emergency or a fraud's loss (from "Sort out your unexpected
+        expense"). From the Advance on (Level features), students also ask for personal loans: {{ $rules['min'] }} to {{ $rules['max'] }} Ƶ over {{ implode(', ', $rules['terms']) }} months
         at {{ $rules['tae'] }} % APR, equal instalments taken on the 7th with the bills. The bank only lends while all of a student's
         instalments stay within {{ $rules['share'] }} % of the salary; {{ $rules['cancel'] }} days to change their mind; an instalment
         not paid in its month is late, and {{ $rules['late'] }} late ones in {{ $rules['block'] }} months stop new loans for

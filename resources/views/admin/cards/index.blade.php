@@ -8,8 +8,8 @@
 <div class="container-fluid">
     <h2 class="mb-2">Credit Cards</h2>
     <p class="text-muted">
-        From the Intermediate on, students can ask for a credit card in the bank's Credit card tab and pay with it in the City
-        Mall and the spending activities' shops. Limit {{ number_format($rules['limit'], 2) }} Ƶ. Each month's purchases make a
+        From the Advance on (Level features: it can be switched on for another level), students can ask for a credit card in
+        the bank's Credit card tab and pay with it in the City Mall and the spending activities' shops. Limit {{ number_format($rules['limit'], 2) }} Ƶ. Each month's purchases make a
         statement, paid on the 7th with the bills as the student chose: all of it (free), the minimum ({{ $rules['min'] }} %, at
         least {{ number_format($rules['floor'], 2) }} Ƶ) or a fixed amount; what is deferred pays {{ $rules['tae'] }} % APR. A statement
         not paid by the end of its month is taken anyway, into overdraft. Nothing to do here.

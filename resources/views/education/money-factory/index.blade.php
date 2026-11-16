@@ -251,7 +251,7 @@
                         <template x-if="journey.questions.length">
                             <div class="zm-quiz">
                                 <template x-for="(q, qi) in journey.questions" :key="qi">
-                                    <fieldset class="zm-q" :class="result && (result.right[qi] ? 'is-right' : 'is-wrong')">
+                                    <fieldset class="zm-q" :class="result && (result.right[qi] ? 'is-right' : 'is-wrong')" :disabled="allRight()">
                                         <legend x-text="(qi + 1) + '. ' + q.text"></legend>
                                         <template x-for="(option, oi) in q.options" :key="oi">
                                             <label class="zm-opt"><input type="radio" :name="'zmq' + qi" :value="oi" x-model.number="answers[qi]"> <span x-text="option"></span></label>
@@ -261,9 +261,11 @@
                                 </template>
                                 <p class="zm-done" x-show="result && result.done" x-cloak x-text="result && result.message"></p>
                                 <p class="zm-error" x-show="result && !result.done && result.message" x-cloak x-text="result && result.message"></p>
-                                <button type="button" class="zm-btn" style="width:auto;padding:10px 22px" @click="check()" :disabled="checking || answers.some((a) => a === null)">
+                                <button type="button" class="zm-btn" style="width:auto;padding:10px 22px" @click="check()" :disabled="checking || answers.some((a) => a === null)" x-show="!allRight()">
                                     <span x-show="!checking">{{ __('money_tasks.check') }}</span><span x-show="checking">{{ __('money_tasks.checking') }}</span>
                                 </button>
+                                {{-- all right: Finish, back to the page the student came from (Daniel, 2026-11-10) --}}
+                                <div x-show="allRight()" x-cloak>@include('partials.finish', ['to' => $finishTo])</div>
                             </div>
                         </template>
                     </div>
@@ -308,6 +310,7 @@
             result: null,
             error: '',
             done: cfg.done,
+            allRight() { return !!this.result && !this.result.right.includes(false); },
             scan(serial) {
                 this.error = '';
                 this.result = null;

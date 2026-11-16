@@ -41,9 +41,16 @@ class CreditCardService
     public const LINE_PAYMENT = 'Credit card payment';
     public const LINE_INTEREST = 'Credit card interest';
 
+    /** From the Advance by default (App\Support\LevelFeatures 'credit_card'; the lighter Intermediate, 2026-11-09). */
     public static function offered(?User $user): bool
     {
-        return Level::saver($user);
+        return Level::saver($user) && \App\Support\LevelFeatures::on('credit_card', $user);
+    }
+
+    /** The Card tab: whoever may open one, or has one (to keep paying it). */
+    public static function tab(?User $user): bool
+    {
+        return self::offered($user) || ($user && Level::saver($user) && self::card($user->id) !== null);
     }
 
     public static function card(int $userId): ?CreditCard

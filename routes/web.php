@@ -65,6 +65,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/cart/clear', [CartController::class, 'clear'])->name('cart.clear');
     Route::post('/order/place', [OrderController::class, 'placeOrder'])->name('order.place');
     Route::post('/order/placeActivity', [OrderController::class, 'placeOrder'])->name('order.place');
+    // the receipt after paying (2026-11-15: "tique después de comprar")
+    Route::get('/orders/{order}/receipt', [OrderController::class, 'receipt'])->whereNumber('order')->name('order.receipt');
 
     // Substitute Goods activity - Engagement badge, not FinHero (2026-10-19)
     Route::get('/profile/basket/state', [\App\Http\Controllers\BasketController::class, 'state'])->name('basket.state');
@@ -195,6 +197,10 @@ Route::middleware(['auth'])->group(function () {
         ->where('task', 'task-[0-9]+')->name('finhero.quiz.answers')->middleware('throttle:30,1');
     // The Intermediate's price rise, as the Zedville Statistics Office tells it (App\Services\PriceRise)
     Route::get('/prices', [\App\Http\Controllers\Student\PriceIndexController::class, 'index'])->name('prices.index');
+    // the Tax Office, every level; the Intermediate's youth tax (App\Services\YouthTax)
+    Route::get('/tax-office', [\App\Http\Controllers\Student\TaxOfficeController::class, 'index'])->name('tax-office.index');
+    // the Vocational Training Centre, a building of the Education Hub (2026-11-15)
+    Route::get('/vocational-training', [\App\Http\Controllers\Student\VocationalTrainingController::class, 'index'])->name('vocational.index');
     // Zed Directo, the Intermediate's second bank from its third month (App\Services\ZedDirecto)
     Route::get('/zed-directo', [\App\Http\Controllers\ZedDirectoController::class, 'index'])->name('zeddirecto.index');
     Route::post('/zed-directo/open', [\App\Http\Controllers\ZedDirectoController::class, 'open'])->name('zeddirecto.open')->middleware('throttle:20,1');
@@ -213,6 +219,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/secure-check/{token}', [\App\Http\Controllers\FraudController::class, 'verify'])->name('fraud.verify')->middleware('throttle:20,1');
 
     // Library activity reading/quiz page (Daniel, 2026-10-21: "5. do it")
+    // every level's Library, the student's own first (2026-11-09)
+    Route::get('/finhero/library', [FinheroStudentController::class, 'libraryIndex'])->name('library.index');
     Route::get('/finhero/library/{key}', [FinheroStudentController::class, 'libraryPage'])
         ->name('library.page');
     Route::post('/finhero/library/{key}/submit', [FinheroStudentController::class, 'submitLibrary'])

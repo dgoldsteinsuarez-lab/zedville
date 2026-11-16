@@ -9,10 +9,11 @@
         <h1 class="d-flex align-items-center gap-2 theme-text-dark fw-500 fs-16 mab-20">Emergencies @include('admin.partials.level-badge')</h1>
     </div>
     <p class="text-muted mab-15">
-        Three unexpected expenses a school year, one a term. Each comes the first time the student logs in that month from the
+        Two unexpected expenses a school year by default (the lighter Intermediate, 2026-11-09). Each comes the first time the student logs in that month from the
         7th (after the salary and the bills), or on the month's last day if they don't, with a letter and "Sort out your
         unexpected expense" on the department's board: 30 days to pay it with their Emergency Fund, part fund and part current
-        account, the current account or a loan, seeing what each costs in all; then two short questions. A health one costs
+        account, the current account or a loan (one simple 6-month loan where the level doesn't ask the bank for loans:
+        Level features), seeing what each costs in all; then two short questions. A health one costs
         what their insurance leaves them. Not paid in 30 days, it is taken from the current account, into overdraft if need be,
         with no fine. The months count from the student's start in the level (Intermediate setup): scenario A brings a fund
         from the Rookie, B starts one, so theirs come later.

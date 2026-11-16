@@ -583,6 +583,7 @@
     <h1 class="text-xl font-bold whitespace-nowrap">
         {{ __('finhero.task2.heading') }}
     </h1>
+    @include('finhero._pisa-level')
 </div>
  <!-- ─── Loading screen ───────────────────────────────────────── -->
   <div id="loading-screen" class="screen">

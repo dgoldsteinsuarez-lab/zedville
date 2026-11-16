@@ -129,12 +129,15 @@ class FinheroAdminController extends Controller
 
         [$classes, $grades] = $this->classesAndGrades();
 
-        // the level's modules and those for every level (finhero_library_modules.levels)
+        // the level's modules and those for every level (finhero_library_modules.levels); the other
+        // levels' can be assigned too, under "Other levels" (Daniel, 2026-11-15: "la biblioteca para
+        // cada nivel, con la opción de elegir también las otras bibliotecas")
         $libraryModules = \App\Support\AdminLevel::scope(\App\Models\FinheroLibraryModule::query())->orderBy('sort_order')->get();
+        $otherLibraryModules = \App\Models\FinheroLibraryModule::whereNotIn('id', $libraryModules->pluck('id'))->orderBy('sort_order')->get();
 
         $type = 'library';
 
-        return view('admin.finhero.activities', compact('activities', 'type', 'classes', 'grades', 'libraryModules'));
+        return view('admin.finhero.activities', compact('activities', 'type', 'classes', 'grades', 'libraryModules', 'otherLibraryModules'));
     }
     /**
      * POST /admin/finhero/activities — register a new activity
@@ -834,7 +837,7 @@ class FinheroAdminController extends Controller
     public function studentBadgeHistory(int $studentId): JsonResponse
     {
         abort_unless(auth()->user()->canManageStudent($studentId), 403);
-        $academicYear = $this->calculator->getAcademicYear(now()->month, now()->year);
+        $academicYear = $this->calculator->getAcademicYear(now()->month, now()->year, $studentId);
 
         $records = FinheroBadgeRecord::where('student_id', $studentId)
             ->where('academic_year', $academicYear)

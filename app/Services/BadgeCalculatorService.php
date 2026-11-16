@@ -71,11 +71,11 @@ class BadgeCalculatorService
      */
     public function calculateAllStudentsForMonth(int $month, int $year): void
     {
-        $academicYear = $this->getAcademicYear($month, $year);
         $students     = $this->getAllActiveStudents();
 
+        // each student's own school year (their school's first month)
         foreach ($students as $student) {
-            $this->calculateForStudent($student->id, $month, $year, $academicYear);
+            $this->calculateForStudent($student->id, $month, $year);
         }
     }
 
@@ -85,7 +85,7 @@ class BadgeCalculatorService
      */
     public function calculateForStudent(int $studentId, int $month, int $year, ?string $academicYear = null): StudentBadgeRecord
     {
-        $academicYear = $academicYear ?? $this->getAcademicYear($month, $year);
+        $academicYear = $academicYear ?? $this->getAcademicYear($month, $year, $studentId);
 
         // --- Gather raw data ---
         $requiredAssigned  = $this->getRequiredAssigned($studentId, $month, $year);

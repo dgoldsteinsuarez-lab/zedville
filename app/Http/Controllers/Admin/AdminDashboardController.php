@@ -15,7 +15,6 @@ use App\Models\SchoolDomain;
 use App\Models\LoginQuestion;
 use App\Models\LoginOption;
 use App\Models\Month;
-use App\Models\SchoolMonthSetting;
 
 class AdminDashboardController extends Controller
 {
@@ -479,11 +478,23 @@ public function updateschoolDomain(Request $request, $id)
 
     return redirect()->back()->with('success', 'School domain updated successfully!');
 }
+/** The Admin calendar: the students' month, week and day, with every class (Daniel, 2026-11-10). */
 public function calendar()
 {
-    $activitiesTypes = DB::table('activitiesType')->get();
-    $activities = DB::table('activities')->get();
-    return view('admin.calendar.calendar', compact('activitiesTypes', 'activities'));
+    return view('admin.calendar.calendar', [
+        'calendar' => [
+            'locale' => substr(app()->getLocale(), 0, 2),
+            'today' => \Carbon\Carbon::now('Europe/Berlin')->toDateString(),
+            'activities' => \App\Support\AdminCalendar::activities(),
+            'classes' => \App\Support\AdminCalendar::classes(),
+        ],
+    ]);
+}
+
+/** The calendar's activities again, after one is added, changed or deleted. */
+public function calendarActivities()
+{
+    return response()->json(\App\Support\AdminCalendar::activities());
 }
 /*public function class_list()
 {
@@ -677,35 +688,6 @@ public function loginQuestionDestroy(Request $request, $id)
 
     return redirect()->back()->with('success', 'Login Question Deleted successfully!');
 }
-public function school_month_settings(){
-     $schools = SchoolDomain::leftJoin('school_month_settings as sms', 'sms.school_id', '=', 'school_domains.id')
-        ->select(
-            'school_domains.id',
-            'school_domains.school_name',
-            'sms.start_month'
-        )
-        ->get();
-
-    return view('admin.loginQuestion.school-month-settings', compact('schools'));
-}
-public function bulkSaveSMS(Request $request)
-{
-    $data = $request->data; // array
-
-    foreach ($data as $item) {
-
-        SchoolMonthSetting::updateOrCreate(
-            ['school_id' => $item['school_id']],
-            ['start_month' => $item['start_month']]
-        );
-    }
-
-    return response()->json([
-        'status' => true,
-        'message' => 'All months saved successfully!'
-    ]);
-}
-
 /**
  * Super Admin: update base monthly salary setting
  */

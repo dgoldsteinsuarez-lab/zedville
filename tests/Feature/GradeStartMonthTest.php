@@ -85,16 +85,16 @@ class GradeStartMonthTest extends TestCase
 
         $page = route('admin.grades.general-information', $grade) . '#start-month';
         $this->actingAs($admin)->put(route('admin.grades.start-month', $grade), ['start_month' => 11])->assertRedirect($page)
-            ->assertSessionHas('start_month_saved', 'Grade 11 starts in November. November is Month 1 for Grade 11.');
+            ->assertSessionHas('start_month_saved', 'Grade 11 starts in November. November is Month 1 for Grade 11. Grade 11’s school year ends in October; the tax return is in August.');
         $this->assertSame(11, $grade->fresh()->start_month);
 
         $this->actingAs($admin)->put(route('admin.grades.start-month', $grade), ['start_month' => ''])->assertRedirect($page)
-            ->assertSessionHas('start_month_saved', 'Grade 11 follows the school’s start month. November is Month 3 for Grade 11.');
+            ->assertSessionHas('start_month_saved', 'Grade 11 follows the school’s start month. November is Month 3 for Grade 11. Grade 11’s school year ends in August; the tax return is in June.');
         $this->assertNull($grade->fresh()->start_month);
 
         // and the school's, for every Grade without its own
         $this->actingAs($admin)->put(route('admin.grades.school-start-month', $grade), ['school_start_month' => 10])->assertRedirect($page)
-            ->assertSessionHas('start_month_saved', 'The school starts in October. November is Month 2 for Grade 11.');
+            ->assertSessionHas('start_month_saved', 'The school starts in October. November is Month 2 for Grade 11. Grade 11’s school year ends in September; the tax return is in July.');
         $this->assertSame(10, SchoolMonthSetting::schoolStartMonth(1));
 
         $this->actingAs($admin)->put(route('admin.grades.start-month', $grade), ['start_month' => 13])->assertSessionHasErrors('start_month');

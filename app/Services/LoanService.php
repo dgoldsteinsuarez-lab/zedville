@@ -41,6 +41,22 @@ class LoanService
     public const LINE_CANCEL = 'Personal loan returned';
     public const LINE_PAYOFF = 'Personal loan paid off';
 
+    /**
+     * Asking for a loan in the Loans tab (App\Support\LevelFeatures 'loan_requests', from the
+     * Advance by default): in the Intermediate the bank lends only to pay an emergency or a
+     * fraud's loss (EmergencyService), "un crédito sencillo" (Daniel, 2026-11-09).
+     */
+    public static function requests(?User $user): bool
+    {
+        return self::offered($user) && \App\Support\LevelFeatures::on('loan_requests', $user);
+    }
+
+    /** The Loans tab: whoever may ask for one, or has had one. */
+    public static function tab(?User $user): bool
+    {
+        return self::requests($user) || ($user && self::offered($user) && Loan::where('user_id', $user->id)->exists());
+    }
+
     /** Loans are for the Intermediate and the levels after it. */
     public static function offered(?User $user): bool
     {

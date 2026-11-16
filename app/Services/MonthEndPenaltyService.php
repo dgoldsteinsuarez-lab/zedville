@@ -13,8 +13,10 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * The month-end fine for not doing the plan of the month (Daniel, 2026-11-07).
- * The month's spending activities take a student to 90-94% of the salary; one
- * who never chooses the plan of the month (Spending 4) would keep that money.
+ * The month's spending activities take a student to about 85-93% of the salary
+ * (2026-11-15: the plan costs a third, "quiero penalizar a los que no hacen nada
+ * con ese gasto o multa hasta casi el 99% del sueldo"); one who never chooses
+ * the plan of the month (Spending 4) would keep that money.
  * So on the last day the City Hall fines them: the fine of any Required
  * activity not done (Admin > Bank > Activity Fines), raised until the month's
  * spending is 99% of the salary - "la multa asciende hasta llegar en total a

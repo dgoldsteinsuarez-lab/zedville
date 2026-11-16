@@ -97,6 +97,8 @@ class BankStatementService
                 'out' => $credit ? null : (float) $row->amount,
                 'balance' => (float) $row->balance,
                 'memo' => is_array($row->meta) ? ($row->meta['memo'] ?? null) : null,
+                // a purchase's receipt ("Supermarket (Order #12)", OrderController::receipt)
+                'receipt' => preg_match('/\(Order #(\d+)\)/', (string) $row->description, $order) ? route('order.receipt', $order[1]) : null,
             ];
         })->all();
 

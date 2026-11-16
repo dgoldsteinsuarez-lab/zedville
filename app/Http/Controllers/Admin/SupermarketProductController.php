@@ -75,6 +75,9 @@ class SupermarketProductController extends Controller
             'products.*.category' => 'required|string',
             'products.*.price' => 'required|numeric',
             'products.*.quantity' => 'required|numeric',
+            // the shelf label's price per kilo, litre or unit (App\Support\UnitPrice)
+            'products.*.unit' => 'nullable|in:' . implode(',', \App\Support\UnitPrice::UNITS),
+            'products.*.pack_size' => 'nullable|numeric|min:0.001',
             'products.*.image' => 'nullable|image|max:2048',
         ]);
 
@@ -100,6 +103,8 @@ class SupermarketProductController extends Controller
                     'category' => $item['category'],
                     'price' => $item['price'],
                     'quantity' => $item['quantity'],
+                    'unit' => ($item['unit'] ?? null) ?: null,
+                    'pack_size' => ($item['unit'] ?? null) && ($item['pack_size'] ?? null) ? $item['pack_size'] : null,
                     'image' => $imageName,
                 ]);
             }
@@ -131,6 +136,10 @@ class SupermarketProductController extends Controller
 
     public function supermarketUpdate(Request $request, $id)
     {
+        $request->validate([
+            'unit' => 'nullable|in:' . implode(',', \App\Support\UnitPrice::UNITS),
+            'pack_size' => 'nullable|numeric|min:0.001',
+        ]);
         $sid = session('selected_school');
 
         $product = Supermarket::findOrFail($id);
@@ -140,6 +149,9 @@ class SupermarketProductController extends Controller
         $product->category = $request->category;
         $product->price = $request->price;
         $product->quantity = $request->quantity;
+        // the shelf label's price per kilo, litre or unit; no pack: sold loose (App\Support\UnitPrice)
+        $product->unit = $request->input('unit') ?: null;
+        $product->pack_size = $product->unit && $request->filled('pack_size') ? $request->input('pack_size') : null;
         if ($sid) {
             $product->sid = $sid;
         }

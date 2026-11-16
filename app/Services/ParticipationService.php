@@ -66,7 +66,7 @@ class ParticipationService
             'points_earned' => 1,
             'month'         => $month,
             'year'          => $year,
-            'academic_year' => $this->academicYear($month, $year),
+            'academic_year' => $this->academicYear($month, $year, $studentId),
             'earned_at'     => $now,
         ]);
 
@@ -148,10 +148,10 @@ class ParticipationService
     }
 
 
-    private function academicYear(int $month, int $year): string
+    /** The school year a month is in: the student's school's (App\Support\SchoolYear). */
+    private function academicYear(int $month, int $year, int $studentId): string
     {
-        $startMonth = config('zedville.academic_year_start_month', 4);
-        return $month >= $startMonth ? "{$year}-" . ($year+1) : ($year-1) . "-{$year}";
+        return \App\Support\SchoolYear::labelFor($studentId, $month, $year);
     }
 
     /**
@@ -200,7 +200,7 @@ class ParticipationService
             'points_earned' => isset($config->points) ? (int) $config->points : 1,
             'month'         => $month,
             'year'          => $year,
-            'academic_year' => $this->academicYear($month, $year),
+            'academic_year' => $this->academicYear($month, $year, $studentId),
             'earned_at'     => now(),
         ]);
 

@@ -9,7 +9,8 @@ class SchoolMonthSetting extends Model
 
     protected $fillable = [
         'school_id',
-        'start_month'
+        'start_month',
+        'end_month',
     ];
 
     /**
@@ -36,6 +37,17 @@ class SchoolMonthSetting extends Model
 
         $start = self::where('school_id', $schoolId)->value('start_month');
         return $start === null ? null : (int) $start;
+    }
+
+    /** The school's last month (1-12), the final exam's (App\Support\SchoolYear), or null if not set. */
+    public static function schoolEndMonth($schoolId): ?int
+    {
+        if ($schoolId === null) {
+            return null;
+        }
+
+        $end = self::where('school_id', $schoolId)->value('end_month');
+        return $end === null ? null : (int) $end;
     }
 
     /**

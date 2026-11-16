@@ -50,7 +50,8 @@ class BadgeAdminController extends Controller
         abort_unless(auth()->user()->canManageStudent($studentId), 403);
         $currentAcademicYear = $this->calculator->getAcademicYear(
             now()->month,
-            now()->year
+            now()->year,
+            $studentId
         );
 
         $records = StudentBadgeRecord::where('student_id', $studentId)
@@ -287,7 +288,7 @@ class BadgeAdminController extends Controller
         $year  = $validated['year'];
 
         if (!empty($validated['student_id'])) {
-            $academicYear = $this->calculator->getAcademicYear($month, $year);
+            $academicYear = $this->calculator->getAcademicYear($month, $year, (int) $validated['student_id']);
             $this->calculator->calculateForStudent($validated['student_id'], $month, $year, $academicYear);
             $message = "Recalculated badge for student {$validated['student_id']} for {$month}/{$year}.";
         } else {

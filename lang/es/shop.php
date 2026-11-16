@@ -123,4 +123,32 @@ return [
         'also_unavailable' => 'Ese artículo tampoco está disponible ahora.',
         'not_in_diet' => 'Ese artículo no forma parte del catálogo de tu dieta.',
     ],
+
+    // Las etiquetas del supermercado: el precio por unidad de medida (Real Decreto 3423/2000)
+    'unit' => [
+        'hint' => 'Junto a cada precio verás el precio por kilo, por litro o por unidad: úsalo para comparar productos de distinto tamaño.',
+        'per' => ['kg' => '/kg', 'l' => '/L', 'unit' => '/ud.'],
+        'short' => ['kg' => 'kg', 'l' => 'L'],
+        'loose' => ['kg' => 'Precio por kilo', 'l' => 'Precio por litro', 'unit' => 'Precio por unidad'],
+        'units' => '{1} :n unidad|[2,*] :n unidades',
+    ],
+
+    // El tique después de pagar
+    'receipt' => [
+        'title' => 'Tique de compra',
+        'see' => 'Ver el tique',
+        'link' => 'Tique',
+        'number' => 'Tique n.º :n',
+        'item' => 'Artículo',
+        'amount' => 'Importe',
+        'total' => 'Total',
+        'paid_debit' => 'Pagado con tarjeta de débito ···· :last4',
+        'paid_credit' => 'Pagado con tarjeta de crédito',
+        'thanks' => '¡Gracias por su compra!',
+        'keep' => 'Guarda el tique: demuestra lo que has pagado, lo necesitas para devolver algo y te sirve para comprobar tu extracto bancario.',
+        'print' => 'Imprimir',
+        'vat' => 'IVA incluido (:rate)',
+        'vat_base' => 'Base imponible',
+        'vat_note' => 'En Zedville los precios ya incluyen el IVA (:rate), el impuesto sobre lo que compras. La tienda se lo paga a Hacienda. En la vida real, el tipo depende del país y del producto.',
+    ],
 ];

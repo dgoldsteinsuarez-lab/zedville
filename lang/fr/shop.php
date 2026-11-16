@@ -123,4 +123,32 @@ return [
         'also_unavailable' => "Cet article est lui aussi indisponible pour le moment.",
         'not_in_diet' => "Cet article ne fait pas partie du catalogue de ton régime.",
     ],
+
+    // Les étiquettes du supermarché : le prix à l'unité de mesure (arrêté du 16 novembre 1999)
+    'unit' => [
+        'hint' => "À côté de chaque prix, tu vois le prix au kilo, au litre ou à la pièce : il te sert à comparer des produits de tailles différentes.",
+        'per' => ['kg' => '/kg', 'l' => '/L', 'unit' => '/pièce'],
+        'short' => ['kg' => 'kg', 'l' => 'L'],
+        'loose' => ['kg' => 'Prix au kilo', 'l' => 'Prix au litre', 'unit' => 'Prix à la pièce'],
+        'units' => '{1} :n pièce|[2,*] :n pièces',
+    ],
+
+    // Le ticket de caisse après le paiement
+    'receipt' => [
+        'title' => 'Ticket de caisse',
+        'see' => 'Voir le ticket de caisse',
+        'link' => 'Ticket',
+        'number' => 'Ticket n° :n',
+        'item' => 'Article',
+        'amount' => 'Montant',
+        'total' => 'Total',
+        'paid_debit' => 'Payé par carte de débit ···· :last4',
+        'paid_credit' => 'Payé par carte de crédit',
+        'thanks' => 'Merci de votre visite !',
+        'keep' => "Garde ton ticket de caisse : il prouve ce que tu as payé, il te faut pour rendre un article et il te sert à vérifier ton relevé de compte.",
+        'print' => 'Imprimer',
+        'vat' => 'TVA incluse (:rate)',
+        'vat_base' => 'Total HT',
+        'vat_note' => 'À Zedville, les prix incluent déjà la TVA (:rate), la taxe sur ce que tu achètes. Le magasin la reverse au Centre des impôts. Dans la vraie vie, le taux dépend du pays et du produit.',
+    ],
 ];

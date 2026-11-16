@@ -36,7 +36,14 @@ class SetStudentLocale
 {
     public function handle(Request $request, Closure $next)
     {
-        $user = Auth::user();
+        self::apply(Auth::user());
+
+        return $next($request);
+    }
+
+    /** Also for a request that never reached its page (App\Exceptions\Handler, the expired form). */
+    public static function apply($user): void
+    {
         $beginnerTexts = false;
         $hybrid = false;
 
@@ -63,7 +70,5 @@ class SetStudentLocale
         if ($loader instanceof BeginnerTranslationLoader && $loader->useBeginnerTexts($beginnerTexts)) {
             $translator->setLoaded([]);
         }
-
-        return $next($request);
     }
 }

@@ -98,9 +98,27 @@ return [
     | files, all agreeing on the same values). Confirmed canonical values:
     | Rent 300, School Fees 1000.
     |
+    | Rent 580 since 2026-11-15 (Daniel: "mi idea era que rookie fueran 50%
+    | e Intermedio una subida ... subimos el alquiler"): with it a Rookie's
+    | needs - the bills and the survey's groceries, lunch and transport - are
+    | about half the salary, and the Intermediate's go above that.
+    |
     */
-    'rent' => 300,
+    'rent' => 580,
     'school_fees' => 1000,
+
+    /*
+    |--------------------------------------------------------------------------
+    | VAT
+    |--------------------------------------------------------------------------
+    |
+    | Zedville's VAT, already included in every shop price. The receipt shows
+    | how much of the total it is (Daniel, 2026-11-16: "sí" to VAT on the
+    | receipt). 10 %, like the invoice of FinHero task 20; real countries
+    | have several rates, and food usually pays less.
+    |
+    */
+    'vat' => 0.10,
 
     /*
     |--------------------------------------------------------------------------

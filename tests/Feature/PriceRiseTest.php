@@ -111,7 +111,7 @@ class PriceRiseTest extends TestCase
         $this->survey($student);
         app(BankController::class)->ensureMonthlyBills($student);
 
-        $this->assertSame(309.0, $this->paid($student, 'Rent'));
+        $this->assertSame(597.4, $this->paid($student, 'Rent'));   // 580 + 3 %
         $this->assertSame(1050.0, $this->paid($student, 'School Fees'));
         $this->assertSame(20.0, $this->paid($student, 'Internet'));
         $electricity = $this->paid($student, 'Utility - Electricity');
@@ -124,7 +124,7 @@ class PriceRiseTest extends TestCase
         $rookie = $this->student('Rookie');
         $this->survey($rookie);
         app(BankController::class)->ensureMonthlyBills($rookie);
-        $this->assertSame(300.0, $this->paid($rookie, 'Rent'));
+        $this->assertSame(580.0, $this->paid($rookie, 'Rent'));
         $this->assertSame(30.0, $this->paid($rookie, 'Grocery – %'));
     }
 

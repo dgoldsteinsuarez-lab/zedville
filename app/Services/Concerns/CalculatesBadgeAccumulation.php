@@ -16,15 +16,18 @@ use Illuminate\Support\Facades\DB;
  */
 trait CalculatesBadgeAccumulation
 {
-    public function getAcademicYear(int $month, int $year): string
+    /**
+     * "2026-2027": the school year a month is in - the student's school's year
+     * when there is a student (each school has its own first month, Daniel
+     * 2026-11-09; App\Support\SchoolYear), else config academic_year_start_month.
+     */
+    public function getAcademicYear(int $month, int $year, ?int $studentId = null): string
     {
-        $academicStartMonth = config('zedville.academic_year_start_month', 4);
-
-        if ($month >= $academicStartMonth) {
-            return $year . '-' . ($year + 1);
+        if ($studentId) {
+            return \App\Support\SchoolYear::labelFor($studentId, $month, $year);
         }
 
-        return ($year - 1) . '-' . $year;
+        return \App\Support\SchoolYear::label((int) config('zedville.academic_year_start_month', 4), $month, $year);
     }
 
     private function getAllActiveStudents()

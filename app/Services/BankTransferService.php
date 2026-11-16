@@ -51,9 +51,8 @@ class BankTransferService
     ];
 
     /**
-     * Not spending for the month-end penalty (95% of the salary) and the Money
-     * Market's 91%: money moved
-     * between accounts or people, and an admin's corrections. The monthly 20% to
+     * Not spending for the month-end fine (up to 99% of the salary, MonthEndPenaltyService):
+     * money moved between accounts or people, and an admin's corrections. The monthly 20% to
      * the Emergency Fund ('Savings') does count: it is the budget's savings part.
      */
     public const NOT_SPENDING = ['Penalty', 'Fund Transfer', 'Own Transfer', 'Reversal', 'Admin Adjustment'];
@@ -140,26 +139,20 @@ class BankTransferService
     /**
      * Why money can't go into the Money Market account yet (a flash.* key), or null:
      * from the 26th, with the month's tasks done - the plan of the month and every
-     * Required activity - and 91% of the salary spent (Daniel, 2026-11-04: "solo
-     * puede pasar el dinero a Money Market si ha finalizado las tareas y está en
-     * un gasto superior al 91% de su sueldo en ese mes"). Money there can't be
-     * taken by the month-end penalty, so nobody hides it there first. From the
-     * Intermediate on, saving as much as possible is the point: the tasks are
-     * enough, without the 91% (Daniel, 2026-11-08).
+     * Required activity (Daniel, 2026-11-04: "solo puede pasar el dinero a Money
+     * Market si ha finalizado las tareas"). Money there can't be taken by the
+     * month-end fine, so nobody hides it there first. It also asked for 91% of
+     * the salary spent; from the Intermediate on the tasks were enough (2026-11-08),
+     * and since the plan of the month costs a third (2026-11-15) at every level:
+     * whoever does it all spends about 85-93% and may save the rest.
      */
     public function moneyMarketLock(User $user): ?string
     {
         if ((int) now()->format('j') < 26) {
             return 'mm_locked_day';
         }
-        if (WantsPlanService::needsChoice($user) || app(ActivityFineService::class)->pending($user)->isNotEmpty()) {
-            return 'mm_locked_tasks';
-        }
-        if (\App\Support\Level::saver($user)) {
-            return null;
-        }
 
-        return self::spentThisMonth($user->id) < MonthEndPenaltyService::salary() * 0.91 ? 'mm_locked_spend' : null;
+        return WantsPlanService::needsChoice($user) || app(ActivityFineService::class)->pending($user)->isNotEmpty() ? 'mm_locked_tasks' : null;
     }
 
     /**

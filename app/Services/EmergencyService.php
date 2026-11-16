@@ -59,8 +59,11 @@ class EmergencyService
     /** The kind that isn't an emergency but a fraud's loss. */
     public const FRAUD = 'fraud';
 
-    /** The student's months in the level, by scenario (IntermediateClassService). */
-    public const MONTHS = ['A' => [3, 6, 9], 'B' => [5, 7, 9]];
+    /**
+     * The student's months in the level, by scenario (IntermediateClassService): two a year
+     * (the lighter Intermediate, Daniel 2026-11-09; it was three), away from the frauds' months.
+     */
+    public const MONTHS = ['A' => [3, 6], 'B' => [5, 8]];
 
     public const DAYS = 30;
 
@@ -69,6 +72,14 @@ class EmergencyService
 
     /** The loan terms offered to pay one (LoanService::TERMS, the shorter ones). */
     public const LOAN_TERMS = [6, 12];
+
+    /** In a level without loan requests (the Intermediate), one simple loan: "un crédito sencillo" (Daniel, 2026-11-09). */
+    public const SIMPLE_LOAN_TERMS = [6];
+
+    public static function loanTerms(User $user): array
+    {
+        return LoanService::requests($user) ? self::LOAN_TERMS : self::SIMPLE_LOAN_TERMS;
+    }
 
     /** What the student may answer to "what would you do differently?" (insurance: only for a health one). */
     public const CHANGES = ['save_more', 'insurance', 'compare', 'nothing'];
@@ -224,7 +235,7 @@ class EmergencyService
             $options['current'] = ['total' => $amount, 'current' => $amount] + $none;
         }
         $loan = max((float) LoanService::MIN, ceil($amount));
-        foreach (self::LOAN_TERMS as $months) {
+        foreach (self::loanTerms($user) as $months) {
             if (LoanService::refusal($user, $loan, $months) === null) {
                 $quote = LoanService::quote($loan, $months);
                 $options['loan_' . $months] = ['total' => round($amount + $quote['interest'], 2), 'loan' => $loan, 'months' => $months,

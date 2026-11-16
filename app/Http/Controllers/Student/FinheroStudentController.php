@@ -31,7 +31,7 @@ class FinheroStudentController extends Controller
     {
         // TODO: confirm how to get the logged-in student ID
         $studentId = Auth::id();
-        $academicYear = $this->calculator->getAcademicYear(now()->month, now()->year);
+        $academicYear = $this->calculator->getAcademicYear(now()->month, now()->year, (int) Auth::id());
 
         $records = FinheroBadgeRecord::where('student_id', $studentId)
             ->where('academic_year', $academicYear)
@@ -91,7 +91,8 @@ class FinheroStudentController extends Controller
 
         $academicYear = $this->calculator->getAcademicYear(
             $now->month,
-            $now->year
+            $now->year,
+            (int) Auth::id()
         );
 
         // Get the activity from the database.
@@ -302,7 +303,7 @@ class FinheroStudentController extends Controller
             'student_id' => Auth::id(),
             'month' => $now->month,
             'year' => $now->year,
-            'academic_year' => $this->calculator->getAcademicYear($now->month, $now->year),
+            'academic_year' => $this->calculator->getAcademicYear($now->month, $now->year, (int) Auth::id()),
             'source_type' => 'task',
             'source_key' => $sourceKey,
             'points_earned' => $points,
@@ -313,15 +314,39 @@ class FinheroStudentController extends Controller
     }
 
     /**
-     * GET /finhero/library/{key} - an assigned Library module: its lesson,
-     * then its quiz. The lesson and questions belong to the module
-     * (finhero_library_modules), shared by every class it's assigned to.
+     * GET /finhero/library - every level's Library (Daniel, 2026-11-09: "la
+     * librería también es diferente para los niveles ... y todas se pueden
+     * ver"): the student's own level first, then the others; a module
+     * assigned to their class earns points, any other is practice.
+     */
+    public function libraryIndex()
+    {
+        $user = Auth::user();
+        $ownLevel = optional(optional(optional($user->gradeRelation)->grade)->level)->id;
+        $modules = FinheroLibraryModule::orderBy('sort_order')->get();
+        $levels = \App\Models\GradeLevel::orderBy('sort_order')->get()
+            ->sortBy(fn ($level) => (int) $level->id === (int) $ownLevel ? -1 : (int) $level->sort_order)->values();
+
+        $shelf = fn ($level, $list) => ['level' => $level, 'own' => $level && (int) $level->id === (int) $ownLevel,
+            'modules' => $list->values()->map(fn ($m) => ['module' => $m, 'assigned' => (bool) $this->libraryActivityForStudent($m->module_key)])];
+        // each level's own modules (finhero_library_modules.levels), then those for every level
+        $shelves = $levels->map(fn ($level) => $shelf($level, $modules->filter(fn ($m) => $m->levels && in_array((int) $level->id, array_map('intval', $m->levels), true))))
+            ->push($shelf(null, $modules->filter(fn ($m) => !$m->levels)))
+            ->filter(fn ($s) => $s['modules']->isNotEmpty())->values();
+
+        return view('finhero.library-index', compact('shelves'));
+    }
+
+    /**
+     * GET /finhero/library/{key} - a Library module: its lesson, then its
+     * quiz. The lesson and questions belong to the module
+     * (finhero_library_modules), shared by every class it's assigned to; one
+     * not assigned to the student's class is practice, without points.
      */
     public function libraryPage($key)
     {
         $activityKey = str_replace('-', '_', $key);
         $activity = $this->libraryActivityForStudent($activityKey);
-        abort_unless($activity, 404);
 
         $module = FinheroLibraryModule::where('module_key', $activityKey)->firstOrFail();
         $questions = $module->questions()->with('options')->get();
@@ -349,8 +374,8 @@ class FinheroStudentController extends Controller
     public function submitLibrary(Request $request, $key)
     {
         $activityKey = str_replace('-', '_', $key);
+        // not assigned to the class: practice - graded, no points, nothing completed
         $activity = $this->libraryActivityForStudent($activityKey);
-        abort_unless($activity, 404);
 
         $user = Auth::user();
         $module = FinheroLibraryModule::where('module_key', $activityKey)->firstOrFail();
@@ -376,7 +401,7 @@ class FinheroStudentController extends Controller
         $completed = $total > 0 && $answered === $total;
         $pointsEarned = 0;
 
-        $firstAttempt = !DB::table('finhero_student_points')
+        $firstAttempt = $activity && !DB::table('finhero_student_points')
             ->where('student_id', $user->id)
             ->where('source_type', 'library')
             ->where('source_key', (string) $module->id)
@@ -388,14 +413,15 @@ class FinheroStudentController extends Controller
             app(FinheroPointService::class)->addPoints($user->id, 'library', (string) $module->id, $pointsEarned);
         }
 
-        if ($completed) {
+        if ($completed && $activity) {
             // Its own prefix: Library and Task keys overlap (both use task_1...),
             // and the blackboard hides finished activities by this value.
             app(\App\Services\ActivityCompletionService::class)
                 ->complete($user->id, 'library_' . $activity->activity_key, 'library-' . $activity->activity_name);
         }
 
-        $score = ['correct' => $correct, 'total' => $total, 'completed' => $completed, 'points' => $pointsEarned, 'first_attempt' => $firstAttempt];
+        $score = ['correct' => $correct, 'total' => $total, 'completed' => $completed, 'points' => $pointsEarned, 'first_attempt' => $firstAttempt,
+            'assigned' => (bool) $activity];
 
         if ($request->expectsJson()) {
             return response()->json($score);
@@ -469,7 +495,7 @@ class FinheroStudentController extends Controller
                     'student_id' => $studentId,
                     'month' => $now->month,
                     'year' => $now->year,
-                    'academic_year' => $this->calculator->getAcademicYear($now->month, $now->year),
+                    'academic_year' => $this->calculator->getAcademicYear($now->month, $now->year, (int) Auth::id()),
                     'source_type' => 'task',
                     'source_key' => $sourceKey,
                     'points_earned' => $pointsToAward,
@@ -520,7 +546,8 @@ class FinheroStudentController extends Controller
             'year' => $now->year,
             'academic_year' => $this->calculator->getAcademicYear(
                 $now->month,
-                $now->year
+                $now->year,
+                (int) Auth::id()
             ),
             'source_type' => 'task',
             'source_key' => $sourceKey,

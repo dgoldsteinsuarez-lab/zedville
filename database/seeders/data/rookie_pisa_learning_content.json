@@ -1,0 +1,1007 @@
+{
+  "level": "Rookie",
+  "login_months": [
+    {
+      "month": 9,
+      "theme": "Shopping and pay",
+      "activities": [
+        "Review before the end-of-year PISA exam: unit prices, sales, receipts and pay",
+        "FinHero Task 19 — Which is cheaper?",
+        "FinHero Task 20 — Receipts and invoices",
+        "FinHero Task 21 — Sales and discounts",
+        "FinHero Task 22 — Gross and net pay",
+        "Supermarket: the price per kilo, litre or unit next to each price on the shelf labels",
+        "Supermarket: the receipt after paying (each item, quantity × price, the total, the date and the card used)",
+        "Bank, Pay slip tab: the gross pay, what is withheld (nothing for the Rookie) and the net pay"
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "A 200 g bar of chocolate costs 1.30 zeds. What is its price per kilo? (1 kg = 1,000 g)",
+          "options": [
+            "2.60 zeds per kilo",
+            "0.26 zeds per kilo",
+            "6.50 zeds per kilo",
+            "13.00 zeds per kilo"
+          ],
+          "correct": 2,
+          "note": "FinHero Task 19 — Which is cheaper? (grams and kilos, price ÷ amount) and the Supermarket's shelf labels, which show the price per kilo, litre or unit next to each price: 1,000 g ÷ 200 g = 5, and 5 × 1.30 = 6.50."
+        },
+        {
+          "type": "mcq",
+          "question": "Milk: one 1-litre carton costs 1.20 zeds, and a pack of 6 of these cartons costs 6.60 zeds. Which is cheaper per litre?",
+          "options": [
+            "The pack: 1.10 zeds a litre",
+            "The single carton: 1.20 zeds a litre",
+            "The single carton, because it costs less",
+            "They cost the same per litre"
+          ],
+          "correct": 0,
+          "note": "FinHero Task 19 — Which is cheaper?: compare the price of one litre, not the price of the pack (6.60 ÷ 6 = 1.10)."
+        },
+        {
+          "type": "mcq",
+          "question": "At the Zedville pool, one entry costs 3.50 zeds and a monthly pass costs 25.00 zeds. You will swim 8 times this month. Which is cheaper?",
+          "options": [
+            "Single entries, because one entry costs only 3.50 zeds",
+            "Single entries: 24.00 zeds in all",
+            "They cost the same",
+            "The monthly pass: 25.00 zeds instead of 28.00"
+          ],
+          "correct": 3,
+          "note": "FinHero Task 19 — Which is cheaper? (tickets and passes: work out what each costs for the times you will really use it): 8 × 3.50 = 28.00 zeds, more than the 25.00-zed pass."
+        },
+        {
+          "type": "mcq",
+          "question": "A music app costs 5.00 zeds a month, or 50.00 zeds a year paid at once. You will use it all year. Which is cheaper?",
+          "options": [
+            "Paying every month, because 5.00 is less than 50.00",
+            "The yearly price: 50.00 zeds instead of 60.00",
+            "Paying every month: 45.00 zeds less",
+            "They cost the same"
+          ],
+          "correct": 1,
+          "note": "FinHero Task 19 — Which is cheaper? (memberships: compare the totals for the time you will use them): 12 × 5.00 = 60.00 zeds against 50.00."
+        },
+        {
+          "type": "mcq",
+          "question": "In the sale, a hoodie that costs 35.00 zeds has 20% off. What is the sale price?",
+          "options": [
+            "28.00 zeds",
+            "15.00 zeds",
+            "7.00 zeds",
+            "42.00 zeds"
+          ],
+          "correct": 0,
+          "note": "FinHero Task 21 — Sales and discounts: 10% of 35.00 is 3.50, so 20% is 7.00, and the sale price is 35.00 − 7.00 = 28.00."
+        },
+        {
+          "type": "true_false",
+          "question": "On a 30-zed cap, 10% off saves you more than 5 zeds off.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "FinHero Task 21 — Sales and discounts: compare the final prices, not the numbers on the signs. 10% of 30 is 3 zeds, so the cap costs 27 zeds against 25."
+        },
+        {
+          "type": "mcq",
+          "question": "Tins of tuna cost 1.20 zeds each, with a “3 for 2” offer: take 3, pay for 2. How much do 3 tins cost, and what does each one really cost?",
+          "options": [
+            "3.60 zeds: 1.20 zeds a tin",
+            "1.20 zeds: 0.40 zeds a tin",
+            "2.40 zeds: 0.80 zeds a tin",
+            "2.40 zeds: 1.20 zeds a tin"
+          ],
+          "correct": 2,
+          "note": "FinHero Task 21 — Sales and discounts (offers on several items: add up what you pay and divide by the number of items): 2 × 1.20 = 2.40, and 2.40 ÷ 3 = 0.80."
+        },
+        {
+          "type": "true_false",
+          "question": "Your Supermarket receipt says “3 × bread roll 0.35 = 1.05”, but you only took 2 rolls. You were charged 0.35 zeds too much.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "The Supermarket's receipt (each item, quantity × price, the total) and FinHero Task 20 — Receipts and invoices: check every line. 2 rolls cost 0.70, not 1.05."
+        },
+        {
+          "type": "true_false",
+          "question": "A pay slip shows a gross pay of 1,500 zeds and 225 zeds of deductions. The net pay, which reaches the bank account, is 1,275 zeds.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "FinHero Task 22 — Gross and net pay, the Library module “Your Pay: Gross and Net” (month 3) and the bank's Pay slip tab: net pay = gross pay − deductions (1,500 − 225 = 1,275)."
+        },
+        {
+          "type": "mcq",
+          "question": "You babysit for 3 hours on Friday and 4 hours on Saturday, for 6.00 zeds an hour. How much do you earn?",
+          "options": [
+            "18.00 zeds",
+            "42.00 zeds",
+            "24.00 zeds",
+            "13.00 zeds"
+          ],
+          "correct": 1,
+          "note": "FinHero Task 22 — Gross and net pay and the Library module “Your Pay: Gross and Net” (pay = hours × pay per hour): (3 + 4) × 6.00 = 42.00."
+        }
+      ]
+    },
+    {
+      "month": 10,
+      "theme": "Statements, contracts, giving and goals",
+      "activities": [
+        "Review before the end-of-year PISA exam: statements, contracts, safe giving and savings goals",
+        "FinHero Task 23 — Contracts and safe giving",
+        "FinHero Task 24 — Read your bank statement",
+        "FinHero Task 25 — Reach your savings goal",
+        "Bank, Statements tab: money in, money out and the balance",
+        "Donation Center: the monthly donation, a standing order of 4–6% of the salary to one of the city's charities, set up in the bank"
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Your statement shows an opening balance of 460.00 zeds, money in of 3,952.40 zeds and money out of 1,300.00 zeds. What is the closing balance?",
+          "options": [
+            "2,652.40 zeds",
+            "3,112.40 zeds",
+            "4,412.40 zeds",
+            "5,712.40 zeds"
+          ],
+          "correct": 1,
+          "note": "FinHero Task 24 — Read your bank statement and the bank's Statements tab: opening balance + money in − money out = closing balance (460.00 + 3,952.40 − 1,300.00 = 3,112.40)."
+        },
+        {
+          "type": "mcq",
+          "question": "Many banks charge fees. Which line of a bank statement is a fee?",
+          "options": [
+            "“Monthly salary +3,952.40”",
+            "“Interest +1.25”",
+            "“Transfer to Nina −20.00”",
+            "“Account fee −3.00”"
+          ],
+          "correct": 3,
+          "note": "FinHero Task 24 — Read your bank statement: a fee is money the bank takes for a service, on a line of its own. Universal Bank charges no account fee; many real banks do."
+        },
+        {
+          "type": "true_false",
+          "question": "On your statement, an “Interest” line in the money-in column is money the bank paid you.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "FinHero Task 24 — Read your bank statement: interest in the money-in column is paid to you; in Zedville the Emergency Fund and the Money Market Account earn interest."
+        },
+        {
+          "type": "mcq",
+          "question": "You join a climbing wall for 17 zeds a month, with a minimum term of 12 months. After 4 months you stop going. How much must you still pay?",
+          "options": [
+            "136 zeds: 8 more months × 17",
+            "0 zeds: you stopped going",
+            "68 zeds: 4 months × 17",
+            "204 zeds: 12 months × 17"
+          ],
+          "correct": 0,
+          "note": "FinHero Task 23 — Contracts and safe giving: whoever signs must keep the contract until it ends, even if they stop using it (12 − 4 = 8 months, 8 × 17 = 136)."
+        },
+        {
+          "type": "mcq",
+          "question": "An app advert says “First month: 1 zed!”. The small print says it costs 6 zeds a month from the second month, and you must keep it for 12 months. What do those 12 months cost?",
+          "options": [
+            "1 zed",
+            "12 zeds",
+            "67 zeds",
+            "72 zeds"
+          ],
+          "correct": 2,
+          "note": "FinHero Task 23 — Contracts and safe giving (what a contract costs in all) and the PISA practice “The Sticker Pack Offer” (read the small print): 1 + 11 × 6 = 67."
+        },
+        {
+          "type": "true_false",
+          "question": "If someone in the street says they are collecting for a charity, it is safe to give them cash.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "FinHero Task 23 — Contracts and safe giving: give only through the charity's official website or bank account, which you look up yourself."
+        },
+        {
+          "type": "mcq",
+          "question": "How does your monthly donation reach your charity in Zedville?",
+          "options": [
+            "In cash, to a collector who comes to your door every month",
+            "By telling your card number to the charity when it calls",
+            "By a standing order to the charity's account, which you find in the Donation Center",
+            "The charity takes any amount it wants from your account"
+          ],
+          "correct": 2,
+          "note": "The Monthly Donation (DonationService): a standing order of 4–6% of the salary, set up in the bank; each charity's name and account number are in the Donation Center."
+        },
+        {
+          "type": "mcq",
+          "question": "A tablet costs 330 zeds. You have 90 zeds and can save 50 zeds a month. How many more months do you need?",
+          "options": [
+            "5 months",
+            "4 months",
+            "7 months",
+            "6 months"
+          ],
+          "correct": 0,
+          "note": "FinHero Task 25 — Reach your savings goal and the Library module “Saving for a Goal” (month 4): (330 − 90) ÷ 50 = 4.8, rounded up to 5 months."
+        },
+        {
+          "type": "mcq",
+          "question": "A summer camp costs 250 zeds and is in 4 months. You already have 30 zeds. How much must you save each month to have the money in time?",
+          "options": [
+            "62.50 zeds a month",
+            "55 zeds a month",
+            "220 zeds a month",
+            "70 zeds a month"
+          ],
+          "correct": 1,
+          "note": "FinHero Task 25 — Reach your savings goal and the Library module “Saving for a Goal” (month 4): (250 − 30) ÷ 4 = 55."
+        },
+        {
+          "type": "true_false",
+          "question": "The safest way to give is to a registered charity, through its official website or its bank account.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "FinHero Task 23 — Contracts and safe giving: give through the charity's official website or a transfer to the account shown there; the Donation Center lists the city's charities."
+        }
+      ]
+    }
+  ],
+  "library_modules": [
+    {
+      "key": "lib_rookie_1",
+      "title": "Your Pay: Gross and Net",
+      "icon": "💵",
+      "month": 3,
+      "lesson": [
+        {
+          "title": "Gross and Net Pay",
+          "lines": [
+            "Gross pay is what you earn before anything is taken off.",
+            "Deductions are taken off your gross pay before it reaches you. In real life, the main ones are:",
+            "• Income tax — a tax on what you earn, which pays for public services",
+            "• Social contributions — money for pensions and for people who are ill or out of work",
+            "Net pay is what is left: the money that reaches your bank account.",
+            "Net pay = gross pay − deductions",
+            "Example: a gross pay of 1,400 zeds with 210 zeds of deductions leaves a net pay of 1,190 zeds."
+          ]
+        },
+        {
+          "title": "Your Pay in Zedville",
+          "lines": [
+            "Your salary is 3,952.40 zeds a month, paid on the 6th into your current account at Universal Bank.",
+            "In the Rookie level your salary has no deductions: your gross pay and your net pay are both 3,952.40 zeds.",
+            "From the Intermediate level, 2% of your salary is withheld on payday for the Tax Office: the youth tax.",
+            "Your 20% Emergency Fund transfer is not a deduction: it is your own money, moved to your savings right after your salary arrives.",
+            "A pay slip shows your gross pay, what is taken off and your net pay.",
+            "You can see yours in the bank, in the Pay slip tab.",
+            "Check it every month: the net pay is the money that reached your current account."
+          ]
+        },
+        {
+          "title": "Paid by the Hour, the Week or the Month",
+          "lines": [
+            "Many jobs pay by the hour: pay = hours worked × pay per hour.",
+            "Example: 14 hours at 9.50 zeds an hour = 133.00 zeds.",
+            "Some jobs pay every week, others every month.",
+            "To compare them, work out the pay for a whole year: weekly pay × 52, monthly pay × 12.",
+            "Example: 300 zeds a week = 15,600 zeds a year, and 1,250 zeds a month = 15,000 zeds a year. The weekly job pays more.",
+            "Careful: a month is a little more than 4 weeks. 300 zeds a week is about 1,300 zeds a month, not 1,200."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "What is gross pay?",
+          "options": [
+            "What reaches your bank account",
+            "What you earn before anything is taken off",
+            "The tax taken off your pay",
+            "What is left after you pay your bills"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "In real life, which two deductions are often taken off pay?",
+          "options": [
+            "Income tax and social contributions",
+            "Your rent and your school fees",
+            "Your gross pay and your net pay",
+            "Interest and your Emergency Fund transfer"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "A pay slip shows a gross pay of 2,300 zeds and 345 zeds of deductions. What is the net pay?",
+          "options": [
+            "2,645 zeds",
+            "345 zeds",
+            "1,955 zeds",
+            "2,300 zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "In the Rookie level, how much of your 3,952.40-zed salary reaches your current account on payday?",
+          "options": [
+            "3,952.40 zeds minus the 2% youth tax",
+            "Only 80% of it: the 20% for your Emergency Fund is taken off first",
+            "Half of it: the bank keeps the rest",
+            "All of it: 3,952.40 zeds, because it has no deductions"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "A job pays 8.50 zeds an hour. How much do you earn for 7 hours?",
+          "options": [
+            "15.50 zeds",
+            "59.50 zeds",
+            "56.50 zeds",
+            "5.95 zeds"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Job A pays 280 zeds a week. Job B pays 1,160 zeds a month. Which pays more in a year?",
+          "options": [
+            "Job A: 14,560 zeds a year, against 13,920",
+            "Job B, because 1,160 is more than 4 × 280",
+            "Job B: 13,920 zeds a year, against 13,440",
+            "They pay the same"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "What does a pay slip show?",
+          "options": [
+            "What you bought at the Supermarket this month",
+            "The interest your savings earned",
+            "Your bills and when they are paid",
+            "Your gross pay, what is taken off and your net pay"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "true_false",
+          "question": "In Zedville, you can see your pay slip in the bank, in the Pay slip tab.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "The 20% that moves to your Emergency Fund right after payday is a deduction from your pay.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "From the Intermediate level, the youth tax withholds 2% of your salary on payday.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "key": "lib_rookie_2",
+      "title": "Saving for a Goal",
+      "icon": "🏁",
+      "month": 4,
+      "lesson": [
+        {
+          "title": "Set Your Goal",
+          "lines": [
+            "A savings goal has three parts:",
+            "• What — the thing you want, like a bike, a guitar or a trip",
+            "• How much — its price",
+            "• By when — the date you want to have it",
+            "Then work out what is missing: missing = price − what you have already saved.",
+            "Example: a guitar costs 430 zeds and you have 100 zeds, so 430 − 100 = 330 zeds are missing."
+          ]
+        },
+        {
+          "title": "How Long, or How Much a Month?",
+          "lines": [
+            "How many months: what is missing ÷ what you save each month.",
+            "If it doesn't divide exactly, round up: you need one more month.",
+            "Example: 330 zeds missing at 60 zeds a month: 330 ÷ 60 = 5.5, so 6 months.",
+            "How much a month: what is missing ÷ the months until your date.",
+            "Example: to have the 330 zeds in 3 months, save 330 ÷ 3 = 110 zeds a month.",
+            "Too much? Give yourself more time, choose a cheaper goal or spend less on wants."
+          ]
+        },
+        {
+          "title": "Interest and Your Emergency Fund",
+          "lines": [
+            "Money in a savings account earns interest, but only a little: it helps, but it doesn't do the work for you.",
+            "Example: at 4% a year you earn 4 zeds for every 100 zeds, so 300 zeds earn about 12 zeds in a year.",
+            "Most of your goal comes from what you save each month.",
+            "Keep your Emergency Fund apart from your goal: it is for surprises, like a broken phone.",
+            "If you spend it on your goal, a surprise could force you to borrow.",
+            "So save for your goal on top of your 20% Emergency Fund transfer."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "A savings goal has three parts. Which goal has all three?",
+          "options": [
+            "Concert tickets, by June",
+            "90 zeds, by June",
+            "Concert tickets, 90 zeds, by June",
+            "Concert tickets, 90 zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "A tent costs 190 zeds and you have saved 55 zeds. How much is missing?",
+          "options": [
+            "135 zeds",
+            "245 zeds",
+            "55 zeds",
+            "145 zeds"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "A camera costs 290 zeds. You have 80 zeds and save 40 zeds a month. How many months do you need?",
+          "options": [
+            "5 months",
+            "8 months",
+            "7 months",
+            "6 months"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "You want a 275-zed skateboard in 5 months. You have 50 zeds. How much must you save each month?",
+          "options": [
+            "55 zeds a month",
+            "45 zeds a month",
+            "225 zeds a month",
+            "65 zeds a month"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "You keep 400 zeds for a year in a savings account that pays 4% a year. About how much interest do you earn?",
+          "options": [
+            "About 4 zeds",
+            "About 160 zeds",
+            "About 16 zeds",
+            "About 416 zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Your goal is a new phone. Why shouldn't you use your Emergency Fund to buy it?",
+          "options": [
+            "It is for surprises: without it, a surprise could force you to borrow",
+            "Money in the Emergency Fund can never be spent",
+            "The Emergency Fund is only for paying your bills",
+            "The Emergency Fund earns more interest than any other account"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "To reach your goal on time you would need to save 150 zeds a month, but you can only save 100. What can you do?",
+          "options": [
+            "Borrow the missing money every month",
+            "Use your Emergency Fund for the rest",
+            "Stop saving: the goal is impossible",
+            "Give yourself more time, or choose a cheaper goal"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "true_false",
+          "question": "If the months don't come out exact, you round down.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "Saving for a longer time means you need to save less each month.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "The interest on your savings will do most of the work to reach your goal.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "key": "lib_rookie_3",
+      "title": "Unit Prices and Sales",
+      "icon": "🏷️",
+      "month": 5,
+      "lesson": [
+        {
+          "title": "Compare the Same Amount",
+          "lines": [
+            "To see which pack is cheaper, compare the price of the same amount: one kilo, one litre or one item.",
+            "• Unit price — the price of one kilo, one litre or one item. At the Supermarket, it is on each shelf label, next to the price.",
+            "• Price per kilo — the price ÷ the number of kilos",
+            "• Grams — 1 kg = 1,000 g. For 500 g, double the price to get the price per kilo; for 250 g, multiply it by 4.",
+            "• Loose fruit and meat — you pay the price per kilo × the kilos you take",
+            "Example: pasta. A 500 g pack for 0.90 zeds is 1.80 zeds a kilo; a 2 kg bag for 3.20 zeds is 3.20 ÷ 2 = 1.60 zeds a kilo. The bag is cheaper per kilo."
+          ]
+        },
+        {
+          "title": "When Bigger Isn't Better",
+          "lines": [
+            "Cheaper per kilo is a bargain only if you use it all.",
+            "• Waste — food that goes bad before you eat it is money thrown away",
+            "• Too much — if you won't finish a big pack, the small one can cost you less",
+            "Example: a baguette costs 1.50 zeds, and a pack of 3 costs 3.30 zeds (1.10 each). If you eat only one before the others go stale, you paid 1.80 zeds more.",
+            "• Pass or single tickets — count how often you will really go: single price × times, then compare with the pass",
+            "• Monthly or yearly — a yearly plan is cheaper per month, but you pay for all 12 months, even the ones you don't use"
+          ]
+        },
+        {
+          "title": "Sales and Offers",
+          "lines": [
+            "• % off — 25% off a 36-zed hoodie is 9 zeds off: you pay 27 zeds",
+            "• A fixed amount off — “5 zeds off” takes 5 zeds off the price",
+            "• 3 for 2 — you take 3 and pay for 2: one is free, so each one costs a third less",
+            "Final price = price − discount. Compare the final prices, not the numbers on the signs.",
+            "A discount on a discount doesn't simply add up: 20% off and then 10% off is not 30% off.",
+            "Example: 100 zeds − 20% = 80 zeds. Then 10% of 80 is 8: you pay 72 zeds, which is 28% off.",
+            "A sale saves you money only if you needed the thing anyway."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "A 250 g pack of cheese costs 2.50 zeds. What is its price per kilo?",
+          "options": [
+            "5.00 zeds",
+            "10.00 zeds",
+            "2.50 zeds",
+            "25.00 zeds"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Cereal: a 500 g box costs 2.30 zeds and a 1 kg box costs 4.10 zeds. Which is cheaper per kilo?",
+          "options": [
+            "The 1 kg box: 4.10 zeds a kilo",
+            "The 500 g box: 4.60 zeds a kilo",
+            "The 500 g box, because it costs less",
+            "Both cost the same per kilo"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "The pool sells a monthly pass for 24 zeds, or single tickets at 4 zeds each. Iris will swim 5 times this month. Which is cheaper for her?",
+          "options": [
+            "The monthly pass: 24 zeds",
+            "They cost the same",
+            "Single tickets: 20 zeds in all",
+            "Single tickets: 4 zeds in all"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "A music app costs 8 zeds a month, or 72 zeds for a year paid at once. Lena will use it for 6 months. Which is cheaper for her?",
+          "options": [
+            "The yearly plan: 72 zeds",
+            "They cost the same",
+            "The yearly plan: 6 zeds a month",
+            "Paying monthly: 48 zeds"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "You have two coupons for jeans that cost 45 zeds: “20% off” or “10 zeds off”. Which one saves you more?",
+          "options": [
+            "“20% off”, because 20 is more than 10",
+            "“10 zeds off”: you pay 35 zeds, not 36",
+            "Both coupons save the same",
+            "“20% off”: you pay 25 zeds"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Juice cartons cost 1.20 zeds each, and the sign says “3 for 2”. You take 3. How much do you pay in all?",
+          "options": [
+            "2.40 zeds",
+            "3.60 zeds",
+            "1.20 zeds",
+            "0.80 zeds"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "A guitar costs 200 zeds. It has 20% off, and at the till you get another 10% off the new price. How much do you pay?",
+          "options": [
+            "160 zeds",
+            "140 zeds",
+            "144 zeds",
+            "180 zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "true_false",
+          "question": "The price per kilo lets you compare packs of different sizes.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "A big pack that is cheaper per kilo is always the best buy, even if you throw part of it away.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "20% off and then another 10% off the new price is the same as 30% off.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "key": "lib_rookie_4",
+      "title": "Receipts, Invoices and Your Statement",
+      "icon": "🧾",
+      "month": 7,
+      "lesson": [
+        {
+          "title": "Your Receipt",
+          "lines": [
+            "A receipt shows what you have just paid. You get one after you pay at the Supermarket.",
+            "• Shop and date — where and when you bought",
+            "• Items — each one with its quantity × price",
+            "• Total — what you paid for everything",
+            "• How you paid — by card or in cash; in cash, your change = what you gave − the total",
+            "Example: 2 cartons of milk × 0.95 = 1.90 zeds and 3 kg of potatoes × 0.70 = 2.10 zeds. Total: 4.00 zeds. If you pay with a 10-zed note, your change is 6.00 zeds.",
+            "Keep it: you need it to return or change something, and to check your statement."
+          ]
+        },
+        {
+          "title": "Invoices",
+          "lines": [
+            "An invoice asks you to pay for something you bought or a service you got. It shows:",
+            "• Who — the seller, and the customer who has to pay",
+            "• What — each item or service, with its quantity and price",
+            "• Invoice number — it tells this invoice apart from all others; give it when you pay",
+            "• Due date — the last day to pay; paying late can cost you a late fee",
+            "Check every line of a receipt or an invoice: an item charged twice or a wrong quantity makes the total wrong.",
+            "Example: an invoice says 3 T-shirts × 7.00 = 21.00 zeds, but you got 2. It should say 14.00 zeds: ask the seller to correct it."
+          ]
+        },
+        {
+          "title": "Your Bank Statement",
+          "lines": [
+            "Your bank statement lists every movement of the month. You find it in the bank's Statements tab.",
+            "• Money in — your salary, interest and money sent to you",
+            "• Money out — card payments, bills, transfers and fees",
+            "• Interest — money the bank pays you on your savings",
+            "• Fee — money a bank charges for a service; many banks charge for the account or for transfers",
+            "Opening balance + money in − money out = closing balance",
+            "Check it every month: match each card payment with its receipt, and ask the bank about any line you don't recognise."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Your receipt says: “Tomatoes 1.5 kg × 2.20”. How much did the tomatoes cost?",
+          "options": [
+            "2.20 zeds",
+            "3.70 zeds",
+            "3.30 zeds",
+            "1.47 zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Your shopping costs 7.40 zeds and you pay with a 10-zed note. How much change should you get?",
+          "options": [
+            "3.60 zeds",
+            "2.60 zeds",
+            "7.40 zeds",
+            "17.40 zeds"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Why does a seller send you an invoice?",
+          "options": [
+            "To ask you to pay for what you bought",
+            "To show what you have already paid",
+            "To give you money back for a return",
+            "To tell you about new products"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "An invoice dated 10 March says “Pay by 24 March”. By when must you pay it?",
+          "options": [
+            "By 10 March",
+            "By the end of March",
+            "Whenever you like",
+            "By 24 March"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "An invoice charges 4 notebooks × 2.50 = 10.00 zeds, but the parcel had only 3. What should the right amount be?",
+          "options": [
+            "10.00 zeds",
+            "7.50 zeds",
+            "2.50 zeds",
+            "12.50 zeds"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Your opening balance is 150 zeds. During the month, 300 zeds come in and 220 zeds go out. What is your closing balance?",
+          "options": [
+            "80 zeds",
+            "670 zeds",
+            "230 zeds",
+            "70 zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Your statement has the line “Interest +1.60”. What is it?",
+          "options": [
+            "A fee the bank takes from your account",
+            "A card payment at the Supermarket",
+            "Money you sent to a friend's account",
+            "Money the bank pays you on your savings"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "true_false",
+          "question": "You need your receipt to return or change something you bought.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "A receipt asks you to pay; an invoice shows what you have already paid.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "If your receipt shows an item twice but you bought only one, you should ask the shop to correct it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "key": "lib_rookie_5",
+      "title": "Contracts and Safe Giving",
+      "icon": "📝",
+      "month": 7,
+      "lesson": [
+        {
+          "title": "A Contract Binds Both Sides",
+          "lines": [
+            "A contract is an agreement that binds both sides: each one must do what it promised.",
+            "• The company — gives you the service, like a phone line or gym classes",
+            "• You — pay the agreed price on time, even in the months you don't use it",
+            "In real life, many phone and gym contracts also have:",
+            "• Minimum term — the shortest time you must keep the contract, for example 12 months",
+            "• Early termination fee — what you pay if you end it before the minimum term is over"
+          ]
+        },
+        {
+          "title": "Before You Sign, and After",
+          "lines": [
+            "Read the whole contract before you sign, the small print too: the real costs are often there.",
+            "Ask about anything you don't understand, and keep a copy of what you signed.",
+            "• Total cost — the monthly price × the months, plus anything you pay at the start",
+            "Example: 10 zeds a month for 12 months is 120 zeds. With 15 zeds to join, the first year costs 135 zeds.",
+            "• Free trial — many turn into paid subscriptions if you don't cancel in time",
+            "To cancel a subscription, follow the steps the contract gives, often online. Deleting the app doesn't cancel it.",
+            "Then check your statement: the payments should stop."
+          ]
+        },
+        {
+          "title": "Giving Safely",
+          "lines": [
+            "Giving to a charity helps others. Make sure your money reaches a real one.",
+            "• Registered charities — look them up yourself on an official register or on the charity's own website",
+            "• Never give cash to a stranger who collects for a charity: say no and look it up yourself",
+            "• Never pay through a link in a message you didn't expect",
+            "In Zedville, you give with a standing order of 4% to 6% of your salary. Each charity's name and account number are in the Donation Center.",
+            "You set it up in the bank. It can't be cancelled, only moved to another charity, and it ends with the school year."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "A contract binds both sides. What does that mean?",
+          "options": [
+            "Only the company must do what it promised",
+            "You pay, and the company gives the service",
+            "Only you must do what you promised",
+            "Either side can stop whenever it likes"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "What is the minimum term of a contract?",
+          "options": [
+            "The lowest price the company can charge you",
+            "The last day to pay the monthly bill",
+            "The shortest time you must keep the contract",
+            "A free month at the start of the contract"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "A dance school costs 13 zeds a month, with a 12-month minimum term and 25 zeds to join. What does the first year cost?",
+          "options": [
+            "156 zeds",
+            "38 zeds",
+            "325 zeds",
+            "181 zeds"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Sami's gym contract has 4 months left at 12 zeds a month. Ending it now costs a 40-zed fee, and he won't go any more. Which costs him less?",
+          "options": [
+            "Ending it now: 40 zeds instead of 48",
+            "Keeping it: only 12 zeds a month",
+            "They cost the same",
+            "Ending it now: it costs nothing"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "An app offers: “First month free, then 7 zeds a month.” You only want the free month. What should you do?",
+          "options": [
+            "Nothing: a free trial never costs anything",
+            "Delete the app when the month is over",
+            "Cancel before the free month ends",
+            "Pay for the first month to be safe"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "A message from a number you don't know says: “Help the flood victims! Donate here:” with a link. What should you do?",
+          "options": [
+            "Press the link: it's for a good cause",
+            "Don't press it: look the charity up yourself",
+            "Forward it so your friends can give too",
+            "Reply and ask for their bank details"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "How does your monthly donation work in Zedville?",
+          "options": [
+            "A standing order of 4% to 6% of your salary",
+            "Cash you take to the Donation Center",
+            "A card payment you choose each month",
+            "A standing order of 1% of your salary"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "Deleting an app from your phone also cancels its subscription.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "Once you have signed a contract, you don't need to keep a copy.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "If you want to help another charity, you can move your Zedville donation to it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        }
+      ]
+    }
+  ]
+}

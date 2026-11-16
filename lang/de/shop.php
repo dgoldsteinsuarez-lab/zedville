@@ -123,4 +123,32 @@ return [
         'also_unavailable' => 'Dieser Artikel ist gerade auch nicht verfügbar.',
         'not_in_diet' => 'Dieser Artikel gehört nicht zum Katalog deiner Ernährungsweise.',
     ],
+
+    // Die Preisschilder im Supermarkt: der Grundpreis (Preisangabenverordnung § 4)
+    'unit' => [
+        'hint' => 'Neben jedem Preis steht der Grundpreis pro Kilogramm, Liter oder Stück: Damit kannst du Produkte in verschiedenen Größen vergleichen.',
+        'per' => ['kg' => '/kg', 'l' => '/L', 'unit' => '/Stück'],
+        'short' => ['kg' => 'kg', 'l' => 'L'],
+        'loose' => ['kg' => 'Preis pro Kilogramm', 'l' => 'Preis pro Liter', 'unit' => 'Preis pro Stück'],
+        'units' => ':n Stück',
+    ],
+
+    // Der Kassenbon nach dem Bezahlen
+    'receipt' => [
+        'title' => 'Kassenbon',
+        'see' => 'Kassenbon ansehen',
+        'link' => 'Bon',
+        'number' => 'Bon-Nr. :n',
+        'item' => 'Artikel',
+        'amount' => 'Betrag',
+        'total' => 'Summe',
+        'paid_debit' => 'Bezahlt mit Debitkarte ···· :last4',
+        'paid_credit' => 'Bezahlt mit Kreditkarte',
+        'thanks' => 'Vielen Dank für Ihren Einkauf!',
+        'keep' => 'Heb deinen Kassenbon auf: Er zeigt, was du bezahlt hast, du brauchst ihn für einen Umtausch, und du kannst damit deinen Kontoauszug prüfen.',
+        'print' => 'Drucken',
+        'vat' => 'Enthaltene MwSt. (:rate)',
+        'vat_base' => 'Summe ohne MwSt.',
+        'vat_note' => 'In Zedville ist die Mehrwertsteuer (:rate), die Steuer auf das, was du kaufst, schon im Preis enthalten. Der Laden führt sie an das Finanzamt ab. Im echten Leben hängt der Steuersatz vom Land und vom Produkt ab.',
+    ],
 ];

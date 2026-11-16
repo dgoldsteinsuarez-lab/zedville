@@ -76,4 +76,8 @@ return [
         'correct_answer_was' => "La bonne réponse était :",
         'done' => "Terminé",
     ],
+
+    // a form sent from an expired page (App\Exceptions\Handler::pageExpired); "reload" for the page's scripts
+    'page_expired' => "La page avait expiré : rien n'a été enregistré. Réessaie.",
+    'page_expired_reload' => "La page avait expiré : rien n'a été enregistré. Recharge la page et réessaie.",
 ];

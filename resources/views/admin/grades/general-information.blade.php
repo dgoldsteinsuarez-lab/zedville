@@ -88,12 +88,23 @@
 
     {{-- Daniel, 2026-10-31: "i should be able to choose the month that a grade starts, because it can be
          independent from the school" - the Grade's own Month 1, else the school's. --}}
+    {{-- 2026-11-09: also the year's last month (the final exam's) and the tax return's, "unos dos o tres meses
+         antes de finalizar el curso escolar" (App\Support\SchoolYear). --}}
+    @php
+        $monthName = fn ($m) => date('F', mktime(0, 0, 0, $m, 1));
+        $schoolEnd = \App\Models\SchoolMonthSetting::schoolEndMonth($grade->sid);
+        $yearEnd = \App\Support\SchoolYear::endMonth($grade);
+        $taxMonth = \App\Support\SchoolYear::taxMonth($grade);
+        $autoTax = ($yearEnd - 1 - \App\Support\SchoolYear::TAX_BEFORE_END + 12) % 12 + 1;
+    @endphp
     <div class="card mb-4" id="start-month">
-        <div class="card-header"><strong>Start month</strong></div>
+        <div class="card-header"><strong>School year: start month, last month and tax return</strong></div>
         <div class="card-body">
             <p class="text-muted small">
                 The month that is Month 1 for {{ $grade->name }}: it decides which month's Log In Questions and Monthly
                 Questions its students get. A Grade can start in a different month from the rest of the school.
+                The last month is the month of the final exam; the tax return (from the Intermediate on) comes two
+                months before it unless you choose another month.
             </p>
             @if (session('start_month_saved'))
                 <div class="alert alert-success py-2">{{ session('start_month_saved') }}</div>
@@ -103,11 +114,25 @@
                     @csrf
                     @method('PUT')
                     <label class="form-label" for="grade-start-month">{{ $grade->name }} starts in</label>
+                    <select name="start_month" id="grade-start-month" class="form-control mb-2">
+                        <option value="">Same as the school{{ $schoolStart ? ' (' . $monthName($schoolStart) . ')' : '' }}</option>
+                        @for ($i = 1; $i <= 12; $i++)
+                            <option value="{{ $i }}" @selected($grade->start_month === $i)>{{ $monthName($i) }}</option>
+                        @endfor
+                    </select>
+                    <label class="form-label" for="grade-end-month">Its last month (final exam)</label>
+                    <select name="end_month" id="grade-end-month" class="form-control mb-2">
+                        <option value="">Same as the school ({{ $schoolEnd ? $monthName($schoolEnd) : 'the month before the start' }})</option>
+                        @for ($i = 1; $i <= 12; $i++)
+                            <option value="{{ $i }}" @selected($grade->end_month === $i)>{{ $monthName($i) }}</option>
+                        @endfor
+                    </select>
+                    <label class="form-label" for="grade-tax-month">Tax return</label>
                     <div class="d-flex gap-2">
-                        <select name="start_month" id="grade-start-month" class="form-control">
-                            <option value="">Same as the school{{ $schoolStart ? ' (' . date('F', mktime(0, 0, 0, $schoolStart, 1)) . ')' : '' }}</option>
+                        <select name="tax_month" id="grade-tax-month" class="form-control">
+                            <option value="">Two months before the last ({{ $monthName($autoTax) }})</option>
                             @for ($i = 1; $i <= 12; $i++)
-                                <option value="{{ $i }}" @selected($grade->start_month === $i)>{{ date('F', mktime(0, 0, 0, $i, 1)) }}</option>
+                                <option value="{{ $i }}" @selected($grade->tax_month === $i)>{{ $monthName($i) }}</option>
                             @endfor
                         </select>
                         <button type="submit" class="btn btn-sm btn-primary text-nowrap">Save for this Grade</button>
@@ -118,22 +143,33 @@
                         @else
                             No start month yet, for this Grade or the school.
                         @endif
+                        The school year ends in <strong>{{ $monthName($yearEnd) }}</strong>; the tax return is in <strong>{{ $monthName($taxMonth) }}</strong>.
                     </div>
                 </form>
                 <form method="POST" action="{{ route('admin.grades.school-start-month', $grade->id) }}" class="col-md-6">
                     @csrf
                     @method('PUT')
                     <label class="form-label" for="school-start-month">The school starts in</label>
+                    <select name="school_start_month" id="school-start-month" class="form-control mb-2" required>
+                        <option value="">Select month</option>
+                        @for ($i = 1; $i <= 12; $i++)
+                            <option value="{{ $i }}" @selected($schoolStart === $i)>{{ $monthName($i) }}</option>
+                        @endfor
+                    </select>
+                    <label class="form-label" for="school-end-month">The school's last month (final exam)</label>
                     <div class="d-flex gap-2">
-                        <select name="school_start_month" id="school-start-month" class="form-control" required>
-                            <option value="">Select month</option>
+                        <select name="school_end_month" id="school-end-month" class="form-control">
+                            <option value="">The month before the start (a whole year)</option>
                             @for ($i = 1; $i <= 12; $i++)
-                                <option value="{{ $i }}" @selected($schoolStart === $i)>{{ date('F', mktime(0, 0, 0, $i, 1)) }}</option>
+                                <option value="{{ $i }}" @selected($schoolEnd === $i)>{{ $monthName($i) }}</option>
                             @endfor
                         </select>
                         <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">Save for the school</button>
                     </div>
-                    <div class="form-text">For every Grade in {{ $school->school_name ?? 'the school' }} without its own start month.</div>
+                    <div class="form-text">
+                        For every Grade in {{ $school->school_name ?? 'the school' }} without its own months.
+                        All the Grades at once: <a href="{{ route('admin.school-month-settings') }}">School Month Settings</a>.
+                    </div>
                 </form>
             </div>
         </div>

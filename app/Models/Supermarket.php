@@ -20,6 +20,9 @@ class Supermarket extends Model
         'category',
         'price',
         'quantity',
+        // the shelf label's unit price (App\Support\UnitPrice): kg, l or unit, and how much a pack holds (null: sold loose)
+        'unit',
+        'pack_size',
         'image',
     ];
 }

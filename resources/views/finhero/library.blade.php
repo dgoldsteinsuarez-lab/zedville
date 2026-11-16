@@ -9,9 +9,14 @@
      2026-10-26). The result comes from FinheroStudentController::
      submitLibrary() through a redirect, so a reload never resubmits. --}}
 @section('content')
+<style>
+    .zl-all { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 700; color: #016950; }
+    .zl-all-note { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: #5E7069; }
+</style>
 @php
     $total = $questions->count();
-    $pageKey = str_replace('_', '-', $activity->activity_key);
+    // a module not assigned to the class is practice (FinheroStudentController::libraryPage)
+    $pageKey = str_replace('_', '-', $activity->activity_key ?? $module->module_key);
 @endphp
 {{-- Back in its own column on the left, so the lesson starts at the top of
      the page instead of under it (Daniel, 2026-10-28: "maximize the space ...
@@ -21,6 +26,11 @@
 <div class="zl-back">
     @include('partials.page-back', ['fallback' => route('education.educational_finance_department'), 'label' => __('layout.back'),
         'buttonClass' => 'zvBackBtn inline-flex items-center gap-2 py-2 px-4 text-sm font-semibold'])
+    {{-- every level's Library (2026-11-09) --}}
+    <a href="{{ route('library.index') }}" class="zl-all">{{ __('finhero.library.all_title') }}</a>
+    @unless ($activity)
+        <p class="zl-all-note">{{ __('finhero.library.practice_tag') }}</p>
+    @endunless
 </div>
 <div class="zl-wrap">
     <div class="zl-card" id="zlCard">
@@ -53,7 +63,7 @@
                     @if ($result['first_attempt'])
                         ⭐ {{ trans_choice('finhero.library.earned', $result['points'], ['points' => $result['points']]) }}
                     @else
-                        {{ __('finhero.library.practice') }}
+                        {{ __(($result['assigned'] ?? true) ? 'finhero.library.practice' : 'finhero.library.not_assigned') }}
                     @endif
                 </p>
 

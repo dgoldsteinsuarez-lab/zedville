@@ -19,10 +19,12 @@ class LoanController extends Controller
     public function index()
     {
         $user = auth()->user();
-        abort_unless(LoanService::offered($user), 404);
+        abort_unless(LoanService::tab($user), 404);
 
         return view('bank.loans', [
             'user' => $user,
+            // the Intermediate: no requests here, only the loans taken to pay an emergency
+            'requests' => LoanService::requests($user),
             'loans' => Loan::where('user_id', $user->id)->with('instalments')->orderByDesc('id')->get(),
             'load' => LoanService::monthlyLoad($user->id),
             'maxLoad' => LoanService::maxLoad($user->id),
@@ -33,6 +35,7 @@ class LoanController extends Controller
 
     public function store(Request $request)
     {
+        abort_unless(LoanService::requests(auth()->user()), 404);
         $data = $request->validate([
             'amount' => 'required|numeric|min:' . LoanService::MIN . '|max:' . LoanService::MAX,
             'months' => 'required|integer|in:' . implode(',', LoanService::TERMS),

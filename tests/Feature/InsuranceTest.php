@@ -33,6 +33,17 @@ class InsuranceTest extends TestCase
 {
     use RefreshDatabase;
 
+    /**
+     * Since 2026-11-09 choosing the health plan starts in the Advance (App\Support\LevelFeatures); these tests
+     * keep the Intermediate's months with it switched on, as Admin > Intermediate > Level
+     * features can (LighterIntermediateTest: the Intermediate without it).
+     */
+    protected function setUp(): void
+    {
+        parent::setUp();
+        \App\Support\LevelFeatures::save(GradeLevel::where('name', 'Intermediate')->first(), ['insurance_choice', 'youth_tax']);
+    }
+
     private function setDay(string $date): void
     {
         Carbon::setTestNow(Carbon::parse($date . ' 10:00:00', 'Europe/Berlin'));

@@ -81,4 +81,8 @@ return [
         'correct_answer_was' => 'The correct answer was:',
         'done' => 'Done',
     ],
+
+    // a form sent from an expired page (App\Exceptions\Handler::pageExpired); "reload" for the page's scripts
+    'page_expired' => 'The page had expired, so nothing was saved. Please try again.',
+    'page_expired_reload' => 'The page had expired, so nothing was saved. Reload the page and try again.',
 ];

@@ -14,6 +14,7 @@ use App\Services\Finhero\Inflation\MySalary;
 use App\Services\Finhero\Inflation\RealInterest;
 use App\Services\Finhero\Inflation\WhatRose;
 use App\Services\Finhero\Insurance\ChoosePlan;
+use App\Services\Finhero\Tax\DirectOrIndirect;
 use App\Services\MoneyFactory\Activities;
 use App\Models\User;
 
@@ -26,11 +27,14 @@ use App\Models\User;
  * after, what my salary is worth, what is left to save, the real interest)
  * and Task 14, the macro chart behind it, where the student moves the line;
  * Task 15, the health insurance: work out the cases, then choose a plan;
- * Task 16, two loans compared; Task 17, the student's own Money Market growing.
+ * Task 16, two loans compared; Task 17, the student's own Money Market growing;
+ * Task 18, the two kinds of taxes, with the Intermediate's youth tax.
  * Each student gets their own numbers; a task is done when every answer is
  * right (and, with a finish() of its own, when that says so). The questions
  * use the Money Factory's format (MoneyFactory\Activities::choice); 'lang' is
- * the file of the task's texts.
+ * the file of the task's texts, 'text' where they are when the task has a
+ * file of its own. From Task 19, what the PISA questions ask (Finhero\Pisa,
+ * 2026-11-15): each question with its PISA level and picture, help at the end.
  */
 class QuizTasks
 {
@@ -47,6 +51,21 @@ class QuizTasks
         'task_15' => ['class' => ChoosePlan::class, 'key' => 'choose', 'icon' => '🩺', 'lang' => 'insurance'],
         'task_16' => ['class' => CompareLoans::class, 'key' => 'compare', 'icon' => '🔍', 'lang' => 'credit'],
         'task_17' => ['class' => YourMoneyGrows::class, 'key' => 'grows', 'icon' => '🌱', 'lang' => 'compound'],
+        'task_18' => ['class' => DirectOrIndirect::class, 'key' => 'kinds', 'icon' => '🏛️', 'lang' => 'tax'],
+        'task_19' => ['class' => Pisa\ComparePrices::class, 'key' => 'prices', 'icon' => '🏷️', 'lang' => 'pisa_prices', 'text' => 'pisa_prices'],
+        'task_20' => ['class' => Pisa\ReceiptsAndInvoices::class, 'key' => 'receipts', 'icon' => '🧾', 'lang' => 'pisa_receipts', 'text' => 'pisa_receipts'],
+        'task_21' => ['class' => Pisa\Discounts::class, 'key' => 'sales', 'icon' => '🛍️', 'lang' => 'pisa_sales', 'text' => 'pisa_sales'],
+        'task_22' => ['class' => Pisa\GrossAndNet::class, 'key' => 'pay', 'icon' => '💼', 'lang' => 'pisa_pay', 'text' => 'pisa_pay'],
+        'task_23' => ['class' => Pisa\ContractsAndGiving::class, 'key' => 'contracts', 'icon' => '✍️', 'lang' => 'pisa_contracts', 'text' => 'pisa_contracts'],
+        'task_24' => ['class' => Pisa\ReadTheStatement::class, 'key' => 'statement', 'icon' => '📄', 'lang' => 'pisa_statement', 'text' => 'pisa_statement'],
+        'task_25' => ['class' => Pisa\SavingsGoal::class, 'key' => 'goals', 'icon' => '🎯', 'lang' => 'pisa_goals', 'text' => 'pisa_goals'],
+        'task_26' => ['class' => Pisa\InsuranceExcess::class, 'key' => 'excess', 'icon' => '🛵', 'lang' => 'pisa_excess', 'text' => 'pisa_excess'],
+        'task_27' => ['class' => Pisa\LoanTerms::class, 'key' => 'loanterm', 'icon' => '📆', 'lang' => 'pisa_loanterm', 'text' => 'pisa_loanterm'],
+        'task_28' => ['class' => Pisa\TaxBands::class, 'key' => 'bands', 'icon' => '📶', 'lang' => 'pisa_bands', 'text' => 'pisa_bands'],
+        'task_29' => ['class' => Pisa\ShopSafelyOnline::class, 'key' => 'online', 'icon' => '🔒', 'lang' => 'pisa_online', 'text' => 'pisa_online'],
+        'task_30' => ['class' => Pisa\WhatIsAShare::class, 'key' => 'shares', 'icon' => '📊', 'lang' => 'pisa_shares', 'text' => 'pisa_shares'],
+        // the Junior's 50/30/20, made easy (2026-11-15): the same engine as the PISA tasks
+        'task_31' => ['class' => Pisa\EasyBudgetRule::class, 'key' => 'jars', 'icon' => '🫙', 'lang' => 'pisa_jars', 'text' => 'pisa_jars'],
     ];
 
     public static function has(string $activityKey): bool

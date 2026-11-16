@@ -10,7 +10,7 @@
     $digits = fn ($n) => preg_replace('/\D/', '', (string) $n);
     $others = $donation ? $charities->reject(fn ($c) => $digits($c->account_number) === $digits($donation->account_number))->values() : collect();
     $adding = old('for') === 'donation';
-    $yearEnd = $date(\App\Services\DonationService::yearEnd(now()));
+    $yearEnd = $date(\App\Services\DonationService::yearEnd(now(), auth()->user()));
     $lastCharity = $lastDonation ? $charities->first(fn ($c) => $digits($c->account_number) === $digits($lastDonation->account_number)) : null;
 @endphp
 <div class="zb-grid" style="grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); align-items:start">

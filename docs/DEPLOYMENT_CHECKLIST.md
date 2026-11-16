@@ -40,9 +40,42 @@ phpMyAdmin -> `login_questions`. If it already has the OLD Rookie questions, del
 Log In Questions), otherwise students get old and new versions side by side. Then load the content:
 
     php artisan db:seed --class=RookieLearningContentSeeder --force
+    php artisan db:seed --class=LevelLearningContentSeeder --force
 
-It only adds questions that aren't there yet, so running it twice is safe. Without it, the Library pop-up and
-the Library activity dropdown are empty.
+The second one loads the Junior's and the Intermediate's Log In questions and the Intermediate's Library
+(2026-11-09). Since 2026-11-15 it also loads the PISA topics: the Rookie's Log In questions for months 9-10
+and 5 Rookie Library modules, 3 more Intermediate questions in months 1, 3, 5, 6, 7 and 9, and the
+Intermediate's modules 9-14. Both only add questions that aren't there yet, so running them twice is safe.
+Without them, the Library pop-up and the Library activity dropdown are empty. Later on 2026-11-15 it also got
+the Advance's and the Advance Economist's Log In questions (100 each) and the first Libraries of the Junior
+(lib_junior_1-10), the Advance (lib_advance_1-9) and the Advance Economist (lib_economist_1-9).
+
+**Final exam for each level (2026-11-16):**
+
+    php artisan db:seed --class=LevelFinalExamSeeder --force
+
+It adds one real exam, switched on, to each level's Exams category: the Junior's, the Rookie's, the
+Intermediate's, the Advance's and the Advance Economist's, 15 questions each. Running it twice is safe. Students
+see it in Academy > Exams, but can only take it once a tutor opens it for their class on the exam day
+(Admin -> Exam results -> Open for a class).
+
+**Plan of the month at a third (2026-11-15):** migration `2026_11_15_220000_plan_of_the_month_from_six_percent`
+divides every Low and High plan (Junior and Rookie) by 3: Low 240-300 Ƶ, High 370-530 Ƶ, and rescales the
+prices inside each description in every language. It changes every Low/High plan on the live site, also one an
+admin edited; the Intermediate's plans are not touched. `migrate:rollback` triples them again (to tens).
+
+**Plans true to real prices (2026-11-16):** migration `2026_11_16_100000_plans_of_the_month_true_to_real_prices`
+must run after the one above. It rewrites what 57 plans buy (Low, High and the Intermediate's), at Spanish
+prices with 1 Ƶ ≈ 1 €, in every language; each plan keeps its cost. A plan whose name or cost an admin changed
+is left alone. "Ski week in Hayek Peaks" and "Diving certificate on Samuelson Island" become new plans ("Ski
+weekend in Hayek Peaks", "First dives on Samuelson Island"); the old two stay inactive in Admin -> (level) ->
+Spending 4 so past bank lines keep their translated names. Leave them inactive. `migrate:rollback` doesn't
+bring back the old texts.
+
+**Supermarket unit prices (2026-11-15):** migration `2026_11_15_210000_add_unit_prices_to_supermarkets` adds
+`supermarkets.unit` and `pack_size` and fills them for the catalog's product names (Chicken, Rice, Milk...).
+A product added on the live site under another name gets no "price per kilo" label until someone sets its
+Unit and Pack size in Admin -> Supermarket; nothing else changes for it.
 
 Then clear caches:
 

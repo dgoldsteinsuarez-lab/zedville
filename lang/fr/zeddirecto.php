@@ -45,6 +45,8 @@ return [
     'no_movements' => 'Pas encore d\'opérations.',
     'card_title' => 'Zed Directo, une autre banque de la ville',
     'card_text' => 'Un compte d\'épargne à :savings et un dépôt de 6 mois qui rapporte la hausse des prix plus 3 % (cette année, :deposit). Compare avant de choisir où épargner.',
+    // without the deposit (the Intermediate: App\Support\LevelFeatures 'zd_deposit' off)
+    'card_text_simple' => 'Un compte d\'épargne à :savings par an, plus que ton compte à terme. Compare avant de choisir où épargner.',
     'card_link' => 'Aller chez Zed Directo',
     'card_have' => 'Tu as :amount chez Zed Directo.',
 ];

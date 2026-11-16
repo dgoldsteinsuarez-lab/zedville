@@ -82,15 +82,17 @@ class CalendarEventController extends Controller
     $eventData = [
         'sid'             => $sid, 
         'title'           => $data['title'],
-        'activitys'       => $data['activitys'],
-        'activityType'    => $data['activityType'],
+        'activitys'       => $data['activitys'] ?? null,
+        'activityType'    => $data['activityType'] ?? null,
         'start'           => $data['start'],
         'end'             => $data['end'],
         'description'     => $data['description'] ?? null,
         'backgroundColor' => $data['backgroundColor'] ?? null,
         'borderColor'     => $data['borderColor'] ?? null,
         'classId'         => $data['class'] ?? null,          // map class → classId
-        'position'        => $data['position'] ?? null,
+        // only a notice: nobody can complete what is added here, so it never counts
+        // as required or optional (App\Services\CalendarSync, 2026-11-15)
+        'position'        => null,
         'repeatActivity'  => $data['repeat_activity'] ?? false, // map repeat_activity → repeatActivity
     ];
 
@@ -135,20 +137,29 @@ class CalendarEventController extends Controller
         'repeat_activity' => 'nullable|boolean',          // incoming key
     ]);
 
+    // A notice stays one. Another screen's activity keeps its name and class (its
+    // screen finds it by them), and its new days and position reach that screen
+    // too (App\Services\CalendarSync, 2026-11-15).
+    $notice = \App\Services\CalendarSync::isNotice($event);
+    $position = $notice ? null : (in_array($data['position'] ?? null, ['required', 'optional'], true) ? $data['position'] : $event->position);
+
     // Map JSON keys to DB columns
     $eventData = [
-        'title'           => $data['title'],
+        'title'           => $notice ? $data['title'] : $event->title,
         'start'           => $data['start'],
         'end'             => $data['end'],
         'description'     => $data['description'] ?? null,
         'backgroundColor' => $data['backgroundColor'] ?? null,
         'borderColor'     => $data['borderColor'] ?? null,
-        'classId'         => $data['class'] ?? $event->classId,             // keep old if null
-        'position'        => $data['position'] ?? $event->position,
+        'classId'         => $notice ? ($data['class'] ?? $event->classId) : $event->classId,
+        'position'        => $position,
         'repeatActivity'  => $data['repeat_activity'] ?? $event->repeatActivity,
     ];
 
     $event->update($eventData);
+    if (!$notice && $position) {
+        \App\Services\CalendarSync::updated($event, $position, Carbon::parse($data['start']), Carbon::parse($data['end']));
+    }
 
     return response()->json($event);
 }
@@ -162,7 +173,9 @@ class CalendarEventController extends Controller
         return back()->with('error', 'Confirmation code does not match.');
     }
         $event = CalendarEvent::findOrFail($id);
-        $event->delete();
+        // off its screen too: for a whole grade's, from every class of it (CalendarSync)
+        \App\Services\CalendarSync::deleted($event);
+        CalendarEvent::where('id', $event->id)->delete();
 
         return response()->json([
             'message' => 'Event deleted successfully'

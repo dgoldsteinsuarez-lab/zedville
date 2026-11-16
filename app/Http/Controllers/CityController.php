@@ -81,7 +81,8 @@ class CityController extends Controller
      * Every building, in the division whose render shows it. A building
      * without a page yet ('route' => null) shows as "Coming soon". Buildings
      * from the "City and Map" doc that no render shows yet are listed under
-     * Future Developments. NPO buildings open their donation page.
+     * Future Developments. The NPOs' buildings are only pins on the map, and
+     * they open the Donation Center (doors(), npoRoute()).
      */
     public static function buildings(): array
     {
@@ -122,6 +123,8 @@ class CityController extends Controller
             ['key' => 'fire-station', 'name' => 'Fire Station', 'district' => 'civic-plaza', 'route' => null],
             ['key' => 'central-park', 'name' => 'Central Park', 'district' => 'civic-plaza', 'route' => null],
             ['key' => 'post-office', 'name' => 'Post Office (City Mailbox)', 'district' => 'civic-plaza', 'route' => route('profile.mailbox')],
+            // the Tax Office, for every level (Daniel, 2026-11-09: "Hacienda informativa"); no spot on the renders yet
+            ['key' => 'tax-office', 'name' => 'Tax Office', 'district' => 'civic-plaza', 'route' => route('tax-office.index')],
 
             // 6. Residential Quarter
             ['key' => 'student-houses', 'name' => "Students' Houses", 'district' => 'residential-quarter', 'route' => null],
@@ -134,6 +137,8 @@ class CityController extends Controller
 
             // 8. Education Hub
             ['key' => 'school', 'name' => 'School', 'district' => 'education-hub', 'route' => null],
+            // vocational training, the other road at 16 (Daniel, 2026-11-15); no spot on the renders yet
+            ['key' => 'vocational-school', 'name' => 'Vocational Training Centre', 'district' => 'education-hub', 'route' => route('vocational.index')],
             ['key' => 'aqua-park', 'name' => 'Aqua Park', 'district' => 'education-hub', 'route' => null],
             ['key' => 'bus-station', 'name' => 'Bus Station', 'district' => 'education-hub', 'route' => null],
 
@@ -149,10 +154,20 @@ class CityController extends Controller
     }
 
     /**
+     * The buildings the city's lists show. The NPOs are only in the Donation
+     * Center (2026-11-15: "all NPOs should only be in Donations Center"): the
+     * city doesn't list them; their pins on the map open the Donation Center
+     * (Daniel, 2026-11-16).
+     */
+    private static function doors(): \Illuminate\Support\Collection
+    {
+        return collect(self::buildings())->reject(fn ($b) => $b['npo'] ?? false);
+    }
+
+    /**
      * Clickable buildings on a city image ('overview' or the district key):
      * buildings with a page of their own and a drawn 'spots' area (left, top,
-     * width, height in % of that image). An NPO switched off has no page, so
-     * it isn't clickable either.
+     * width, height in % of that image). The NPOs' heart pins are among them.
      */
     public static function buildingSpots(string $view): array
     {
@@ -173,18 +188,18 @@ class CityController extends Controller
     {
         $districts = collect(self::districts())->keyBy('key');
 
-        return collect(self::buildings())
+        return self::doors()
             ->filter(fn ($b) => $b['route'])
             ->map(fn ($b) => $b + ['district_name' => $districts[$b['district']]['name'], 'district_number' => $districts[$b['district']]['number']])
             ->values()
             ->all();
     }
 
-    /** An NPO building opens its donation page - only while that NPO is switched on. */
+    /** An NPO building opens its card in the Donation Center - only while that NPO is switched on. */
     private static function npoRoute(string $slug): ?string
     {
         return \App\Models\Npo::where('slug', $slug)->where('status', 1)->exists()
-            ? route('education.npos.donate', $slug)
+            ? route('education.npos') . '#npo-' . $slug
             : null;
     }
 
@@ -258,7 +273,7 @@ class CityController extends Controller
         }
 
         $user = Auth::user();
-        $buildings = collect(self::buildings())->where('district', $district)->values()->all();
+        $buildings = self::doors()->where('district', $district)->values()->all();
 
         $streets = $district === 'residential-quarter'
             ? Street::orderBy('sort_order')->get()

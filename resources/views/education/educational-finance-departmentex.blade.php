@@ -307,6 +307,8 @@
                   <path d="M17 7L7 17M7 7l10 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
                 </svg>
               </button>
+              {{-- every level's Library, the student's own first (2026-11-09: "todas se pueden ver") --}}
+              <a href="{{ route('library.index') }}" class="lib-all">{{ __('efd.library.see_all') }}</a>
               <div id="libraryModalapp"></div>
 
 
@@ -1240,6 +1242,11 @@
       transition: background .15s, color .15s, transform .15s;
     }
     .lib-close:hover, .lib-close:focus-visible { background: #00A47D; color: #fff; border-color: #00A47D; transform: scale(1.05); outline: none; }
+    .lib-all {
+      position: fixed; top: 20px; right: 74px; z-index: 60; padding: 8px 14px; border-radius: 999px;
+      background: #fff; color: #016950; border: 1px solid #D2DDDB; font-weight: 700; font-size: 14px; text-decoration: none;
+    }
+    .lib-all:hover, .lib-all:focus-visible { background: #00A47D; color: #fff; border-color: #00A47D; outline: none; }
 
     #libraryModalapp .lib-wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px 48px; }
 

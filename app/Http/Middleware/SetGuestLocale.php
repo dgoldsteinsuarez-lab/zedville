@@ -19,15 +19,21 @@ class SetGuestLocale
     public function handle(Request $request, Closure $next)
     {
         if (!Auth::check()) {
-            $languages = array_keys(config('zedville.languages'));
-
-            if (in_array($request->query('lang'), $languages, true)) {
-                $request->session()->put('guest_locale', $request->query('lang'));
-            }
-
-            App::setLocale($request->session()->get('guest_locale') ?? $request->getPreferredLanguage($languages) ?? config('app.locale'));
+            self::apply($request);
         }
 
         return $next($request);
+    }
+
+    /** Also for a request that never reached its page (App\Exceptions\Handler, the expired form). */
+    public static function apply(Request $request): void
+    {
+        $languages = array_keys(config('zedville.languages'));
+
+        if (in_array($request->query('lang'), $languages, true)) {
+            $request->session()->put('guest_locale', $request->query('lang'));
+        }
+
+        App::setLocale($request->session()->get('guest_locale') ?? $request->getPreferredLanguage($languages) ?? config('app.locale'));
     }
 }

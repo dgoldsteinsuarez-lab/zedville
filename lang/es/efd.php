@@ -141,6 +141,7 @@ return [
 
     'library' => [
         'back_to_department' => 'Volver al Departamento',
+        'see_all' => 'Todas las bibliotecas',
         'close' => 'Cerrar',
         'level_named' => 'Nivel :level',
         'shelf' => 'Biblioteca',

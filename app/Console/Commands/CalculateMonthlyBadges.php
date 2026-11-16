@@ -78,7 +78,7 @@ class CalculateMonthlyBadges extends Command
         // Single student mode
         if ($studentId = $this->option('student')) {
             $this->info("Calculating for student ID: {$studentId}");
-            $academicYear = $this->calculator->getAcademicYear($month, $year);
+            $academicYear = $this->calculator->getAcademicYear($month, $year, (int) $studentId);
             $record = $this->calculator->calculateForStudent((int) $studentId, $month, $year, $academicYear);
             $this->info("Done. Monthly badge: {$record->monthly_badge} | Accumulated: {$record->accumulated_badge}");
             return Command::SUCCESS;

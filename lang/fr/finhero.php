@@ -232,6 +232,22 @@ return [
         'right_answer' => "La bonne réponse : :answer",
         'not_answered' => "Pas de réponse",
         'try_again' => "Réessayer",
+        // every level's Library (FinheroStudentController::libraryIndex, 2026-11-09)
+        'all_title' => 'Toutes les bibliothèques',
+        'all_intro' => 'Chaque niveau a sa bibliothèque, et tu peux toutes les lire. Les modules donnés à ta classe rapportent des points ; les autres servent à t\'entraîner.',
+        'every_level' => 'Pour tous les niveaux',
+        'your_level' => 'Ton niveau',
+        'assigned' => 'Rapporte des points',
+        'practice_tag' => 'Entraînement',
+        'not_assigned' => 'Ce module n\'est pas donné à ta classe : c\'était un entraînement, sans points.',
+        'none' => 'Il n\'y a pas encore de modules dans la bibliothèque.',
+        'levels' => [
+            'Junior' => 'Junior',
+            'Rookie' => 'Rookie',
+            'Intermediate' => 'Intermédiaire',
+            'Advance' => 'Avancé',
+            'Advance Economist' => 'Advance Economist',
+        ],
     ],
 
     'badge' => [

@@ -32,7 +32,7 @@
                     <thead><tr><th scope="col">{{ __('zeddirecto.col_where') }}</th><th scope="col" class="zd-num">{{ __('zeddirecto.col_rate') }}</th><th scope="col" class="zd-num">{{ __('zeddirecto.col_real') }}</th><th scope="col">{{ __('zeddirecto.col_when') }}</th></tr></thead>
                     <tbody>
                         {{-- the cuenta remunerada: a month with money taken out earns nothing (its contract) --}}
-                        @foreach ([['row_mm', $rates['mm'], 'when_mm'], ['row_savings', $rates['savings'], 'when_any'], ['row_deposit', $rates['deposit'], 'when_end']] as [$row, $rate, $when])
+                        @foreach (array_filter([['row_mm', $rates['mm'], 'when_mm'], ['row_savings', $rates['savings'], 'when_any'], $withDeposit ? ['row_deposit', $rates['deposit'], 'when_end'] : null]) as [$row, $rate, $when])
                             <tr>
                                 <td>{{ __('zeddirecto.' . $row) }}</td>
                                 <td class="zd-num">{{ $pct($rate) }}</td>
@@ -70,6 +70,7 @@
                 @endunless
             </section>
 
+            @if ($withDeposit)
             <section class="zd-card" aria-labelledby="zd-deposit">
                 <h2 id="zd-deposit">{{ __('zeddirecto.deposit_title') }}</h2>
                 <p>{{ __('zeddirecto.deposit_text', ['rate' => $pct($rates['deposit'])]) }}</p>
@@ -89,6 +90,7 @@
                     </form>
                 @endif
             </section>
+            @endif
         </div>
 
         <section class="zd-card" aria-labelledby="zd-movements">

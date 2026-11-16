@@ -23,6 +23,9 @@ return [
     'card_plan' => ':plan · :premium par mois, avec les factures',
     'card_terms' => 'Franchise :deductible · ticket modérateur :copay',
     'card_auto' => 'C\'est la mairie qui t\'a donné cette formule. Tu peux encore choisir la tienne.',
+    // the Intermediate (App\Support\LevelFeatures 'insurance_choice' off): no deductible or co-payment on show
+    'card_terms_simple' => 'Si une maladie ou un accident coûte cher, l\'assurance en paie une partie ; les petites dépenses, c\'est toi qui les paies.',
+    'card_auto_simple' => 'C\'est la mairie qui t\'a donné cette formule. Au niveau Avancé, tu choisiras la tienne.',
     'card_choose' => 'Choisir mon assurance',
     'card_see' => 'Voir les formules',
 

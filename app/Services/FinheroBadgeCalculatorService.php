@@ -31,12 +31,12 @@ class FinheroBadgeCalculatorService
 
     public function calculateAllStudentsForMonth(int $month, int $year): void
     {
-        $academicYear = $this->getAcademicYear($month, $year);
         $settings     = $this->getMonthlySettings($month, $year);
         $students     = $this->getAllActiveStudents();
 
+        // each student's own school year (their school's first month)
         foreach ($students as $student) {
-            $this->calculateForStudent($student->id, $month, $year, $academicYear, $settings);
+            $this->calculateForStudent($student->id, $month, $year, null, $settings);
         }
     }
 
@@ -47,7 +47,7 @@ class FinheroBadgeCalculatorService
         ?string $academicYear = null,
         ?object $settings = null
     ): FinheroBadgeRecord {
-        $academicYear = $academicYear ?? $this->getAcademicYear($month, $year);
+        $academicYear = $academicYear ?? $this->getAcademicYear($month, $year, $studentId);
         $settings     = $settings     ?? $this->getMonthlySettings($month, $year);
 
         // ── Gather points ──────────────────────────────────────────

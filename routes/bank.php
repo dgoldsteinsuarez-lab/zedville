@@ -35,6 +35,8 @@ Route::post('/store-pay-bill', [BankController::class, 'store_pay_bill'])->name(
 //Route::post('/pay-bills', [BankController::class, 'storepaybill'])->name('bank.storepaybill');
 
 Route::get('/statements', [BankController::class, 'bank_statements'])->name('bank_statements');
+// the pay slip: gross pay, what is withheld, net pay (2026-11-15: "nómina en el banco")
+Route::get('/payslip', [\App\Http\Controllers\PayslipController::class, 'index'])->name('payslip');
 Route::get('/view-statements/{year}/{month}', [BankController::class, 'viewStatement'])->name('viewStatement');
 Route::get('/help', [BankController::class, 'help'])->name('help');
 Route::get('/manage-payee', [BankController::class, 'manage_payee'])->name('manage_payee');

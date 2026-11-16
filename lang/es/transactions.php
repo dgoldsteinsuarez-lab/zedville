@@ -34,6 +34,9 @@ return [
         'Saver bonus: welcome to the Intermediate' => 'Premio al ahorro: bienvenida al Intermedio',
         'Saver bonus: the quarter' => 'Premio al ahorro del trimestre',
         'Health insurance premium' => 'Prima del seguro médico',
+        // the Intermediate's youth tax (App\Services\YouthTax)
+        'Youth tax withheld' => 'Impuesto joven (retención)',
+        'Tax refund' => 'Devolución de Hacienda',
         'Unexpected expense: broken arm' => 'Imprevisto: brazo roto',
         'Unexpected expense: dental filling' => 'Imprevisto: empaste',
         'Unexpected expense: washing machine' => 'Imprevisto: lavadora',

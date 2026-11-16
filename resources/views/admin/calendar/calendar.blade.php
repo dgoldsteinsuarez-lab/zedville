@@ -2,1267 +2,747 @@
 
 @section('title', 'Calendar')
 
-@section('content')
+{{-- a page of the menu: without the Back button, the month gets its height --}}
+@section('no_page_back', true)
+
+{{-- The Admin calendar (Daniel, 2026-11-10: "Apply the new calendar in Admin as well"): the
+     students' month, week and day (calendar/index.blade.php, option A) with every class of the
+     school. An activity given to several classes is one entry with a dot in each class's colour;
+     the class buttons above are the colours' key and show one class only. Adding, seeing,
+     changing and deleting work as before (/api/admin/calendar-events), with the last day the
+     students see - the calendar stores the day after it. An activity another Admin screen puts on
+     the calendar keeps its name and class here: its screen finds it by them. The data come from
+     App\Support\AdminCalendar. --}}
 
 @push('styles')
-<link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css' rel='stylesheet' />
+@include('calendar._styles')
 <style>
-:root {
-    --primary-color: #6b7280;
-    --primary-dark: #4b5563;
-}
+[x-cloak] { display: none !important; }
+.zvcal-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.zvcal--admin .zvcal-legend { min-height: 20px; }
+.zvcal-notice { margin-left: 12px; color: var(--zc-req); font-weight: 700; }
 
-.calendar-container {
-    /* background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    padding: 20px; */
-}
+/* the classes: their colours' key, and which to show */
+.zvcal-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: none; }
+.zvcal-chipbtn { height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--zc-line); background: #fff; color: var(--zc-ink); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.zvcal-chipbtn:hover { background: var(--zc-head); }
+.zvcal-chipbtn[aria-pressed="true"] { background: var(--zc-ink); border-color: var(--zc-ink); color: #fff; }
+.zvcal-dot { width: 10px; height: 10px; border-radius: 99px; flex: none; display: inline-block; }
+.zvcal-chipbtn .zvcal-dot { box-shadow: 0 0 0 1.5px #fff; }
+.zvcal-addbtn { height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--zc-opt); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.zvcal-addbtn:hover { background: var(--zc-req); }
+.zvcal-addbtn:disabled { opacity: .6; cursor: default; }
 
-.fc {
-    font-family: 'Arial', sans-serif;
-}
+/* month: a + on each day adds an activity that starts on it */
+.zvcal-add { flex: none; width: 22px; height: 22px; padding: 0; border-radius: 6px; border: 1px solid var(--zc-line); background: #fff; color: var(--zc-req); font-size: 15px; font-weight: 800; line-height: 1; display: grid; place-items: center; cursor: pointer; opacity: 0; }
+.zvcal-cell:hover .zvcal-add, .zvcal-add:focus-visible { opacity: 1; }
+@media (hover: none) { .zvcal-add { opacity: 1; } }
+/* buttons here, links in the students' one: the Admin theme's button line height cuts the letters' tails */
+.zvcal--admin button.zvcal-pill, .zvcal--admin button.zvcal-wbar { border: 0; width: 100%; text-align: left; cursor: pointer; line-height: 1.4; }
+.zvcal-dots { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.zvcal-pill .zvcal-dot, .zvcal-wbar .zvcal-dot { width: 8px; height: 8px; box-shadow: 0 0 0 1.5px #fff; }
+.zvcal-dots b { font-size: 11px; font-weight: 800; margin-left: 1px; }
 
-.fc-button-primary {
-    background-color: var(--primary-color) !important;
-    border-color: var(--primary-color) !important;
-}
+/* day */
+.zvcal--admin .zvcal-open { grid-row: span 3; }
+.zvcal--admin button.zvcal-open { border: 0; cursor: pointer; }
+.zvcal-classes { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.zvcal-classchip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 99px; background: var(--zc-head); font-size: 12px; font-weight: 600; color: #33443E; }
+.zvcal-dayside .zvcal-addbtn { flex: none; width: 100%; }
+.zvcal--admin button.zvcal-soon { width: 100%; text-align: left; background: #fff; color: inherit; cursor: pointer; }
+.zvcal--admin button.zvcal-soon:hover { background: var(--zc-head); }
 
-.fc-button-primary:hover {
-    background-color: var(--primary-dark) !important;
-    border-color: var(--primary-dark) !important;
-}
-
-.fc-button-primary:not(:disabled).fc-button-active {
-    background-color: var(--primary-dark) !important;
-}
-
-.fc-event {
-    cursor: pointer;
-    border: none;
-    padding: 2px 4px;
-    border-radius: 4px;
-    position: relative;
-}
-
-.fc-event::before {
-    content: '';
-    position: absolute;
-    left: 4px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: inherit;
-    border: 2px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 0 3px rgba(0,0,0,0.3);
-}
-
-.fc-event .fc-event-title {
-    padding-left: 16px;
-}
-
-/* Modal Styles */
-.modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 9999;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal-overlay.show {
-    display: flex;
-}
-
-.modal-content {
-    background: #fff;
-    border-radius: 12px;
-    width: 90%;
-    max-width: 500px;
-    max-height: 90vh;
-    overflow-y: auto;
-}
-
-.modal-header {
-    padding: 20px;
-    border-bottom: 1px solid #e5e7eb;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.modal-header h3 {
-    margin: 0;
-    font-size: 20px;
-}
-
-.modal-body {
-    padding: 20px;
-}
-
-.form-group {
-    margin-bottom: 16px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: 600;
-    color: #333;
-}
-
-.form-control {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    font-size: 14px;
-}
-
-.form-control:focus {
-    outline: none;
-    border-color: var(--primary-color);
-}
-
-.btn {
-    padding: 10px 20px;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 14px;
-}
-
-.btn-primary {
-    background: var(--primary-color);
-    color: #fff;
-}
-
-.btn-primary:hover {
-    background: var(--primary-dark);
-}
-
-.btn-secondary {
-    background: #6b7280;
-    color: #fff;
-}
-
-.btn-secondary:hover {
-    background: #4b5563;
-}
-
-.btn-danger {
-    background: #ef4444;
-    color: #fff;
-}
-
-.btn-danger:hover {
-    background: #dc2626;
-}
-
-.close-btn {
-    background: none;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    color: #6b7280;
-    padding: 0;
-    width: 30px;
-    height: 30px;
-}
-
-.modal-footer {
-    padding: 15px 20px;
-    border-top: 1px solid #e5e7eb;
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-}
-
-.event-detail {
-    margin-bottom: 12px;
-}
-
-.event-detail strong {
-    display: block;
-    margin-bottom: 4px;
-    color: #6b7280;
-    font-size: 12px;
-    text-transform: uppercase;
-}
-
-/* Class Filter Styles */
-.form-group.checkbox-group {
-    display: flex;
-    align-items: center;
-    margin-bottom: 16px;
-}
-
-.form-group.checkbox-group input[type="checkbox"] {
-    width: auto;
-    margin-right: 8px;
-    cursor: pointer;
-}
-
-.form-group.checkbox-group label {
-    margin-bottom: 0;
-    cursor: pointer;
-}
-
-/* Hide the placeholder button while it's being replaced with dropdown */
-.fc-classFilter-button {
-    display: none !important;
+/* the window of an activity, and adding or changing one */
+.zvcal-modal { position: fixed; inset: 0; z-index: 2000; background: rgba(15, 42, 34, .45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.zvcal-box { width: 100%; max-width: 540px; max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box; background: #fff; border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, .22); padding: 20px 22px; color: var(--zc-ink); font-family: Manrope, system-ui, sans-serif; }
+.zvcal-box-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.zvcal-box h3 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.3; }
+.zvcal-close { flex: none; width: 36px; height: 36px; border: 0; border-radius: 8px; background: var(--zc-head); color: var(--zc-ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.zvcal-facts { margin: 14px 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; font-size: 14px; }
+.zvcal-facts > div { display: contents; }
+.zvcal-facts dt { color: var(--zc-muted); font-weight: 600; }
+.zvcal-facts dd { margin: 0; overflow-wrap: anywhere; }
+.zvcal-box h4 { margin: 16px 0 4px; font-size: 14px; font-weight: 800; }
+.zvcal-classrow { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--zc-line-soft); font-size: 14px; }
+.zvcal-classname { flex: 1; min-width: 0; font-weight: 600; }
+.zvcal-small { height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--zc-line); background: #fff; color: var(--zc-req); font-size: 13px; font-weight: 700; cursor: pointer; }
+.zvcal-small:hover { background: var(--zc-head); }
+.zvcal-small.is-danger { color: #B42318; border-color: #F5C2C2; }
+.zvcal-small.is-danger:hover { background: #FDECEC; }
+.zvcal-confirm { margin: 0 0 8px; padding: 10px 12px; border-radius: 10px; background: #FDECEC; font-size: 13px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.zvcal-confirm p { margin: 0; flex-basis: 100%; }
+.zvcal-confirm input { width: 110px; height: 36px; box-sizing: border-box; padding: 0 10px; border: 1px solid #F5C2C2; border-radius: 8px; font: inherit; font-size: 14px; }
+.zvcal-confirm .zvcal-small.is-danger { background: #B42318; border-color: #B42318; color: #fff; }
+.zvcal-notebox { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: var(--zc-today-bg); color: #7C2D12; font-size: 13px; line-height: 1.45; }
+.zvcal-form label, .zvcal-form .zvcal-label { display: block; margin: 12px 0 4px; font-size: 13px; font-weight: 700; color: var(--zc-ink); }
+.zvcal-form input[type="text"], .zvcal-form input[type="date"], .zvcal-form select, .zvcal-form textarea { width: 100%; height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--zc-line); border-radius: 10px; background: #fff; color: var(--zc-ink); font: inherit; font-size: 14px; }
+.zvcal-form input[readonly], .zvcal-form select:disabled { background: var(--zc-head); color: var(--zc-muted); }
+.zvcal-form textarea { height: auto; padding: 10px 12px; }
+.zvcal-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.zvcal-radios { display: flex; gap: 18px; }
+.zvcal-form .zvcal-radios label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 600; font-size: 14px; }
+.zvcal-error { margin: 10px 0 0; color: #B42318; font-size: 13px; font-weight: 600; }
+.zvcal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.zvcal-screens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.zvcal-screens a { text-decoration: none; }
+@media (max-width: 760px) {
+    /* a phone: the days' activities as dots, as the students' one; adding from the button above */
+    .zvcal--admin button.zvcal-pill { width: 10px; }
+    .zvcal-add { display: none; }
+    .zvcal-two { grid-template-columns: 1fr; }
 }
 </style>
 @endpush
 
-<div class="adminHeading">
-    <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">Calendar</h1>
-</div>
+@section('content')
+<div class="zvcal zvcal--admin" x-data="zvAdminCalendar(window.zvAdminCalendarConfig)" @keydown.escape.window="escape()">
+    <h1 class="zvcal-sr">Calendar</h1>
 
-<div class="row">
-    <div class="col-12">
-        <div class="calendar-container">
-            <div id="calendar"></div>
-            <div id="classColorLegend" class="d-flex flex-wrap align-items-center gap-3 mt-3"></div>
+    <div class="zvcal-bar">
+        <div class="zvcal-nav">
+            <button type="button" class="zvcal-btn is-icon" @click="move(-1)" :aria-label="T.previous[view]" :title="T.previous[view]">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="zvcal-btn is-icon" @click="move(1)" :aria-label="T.next[view]" :title="T.next[view]">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="zvcal-btn" @click="goToday()">{{ __('calendar.today') }}</button>
+        </div>
+        <h2 class="zvcal-heading" x-text="heading" aria-live="polite"></h2>
+        <div class="zvcal-nav">
+            <div class="zvcal-views" role="group" aria-label="View">
+                @foreach (['month', 'week', 'day'] as $name)
+                    <button type="button" @click="setView('{{ $name }}')" :aria-pressed="view === '{{ $name }}' ? 'true' : 'false'">{{ __('calendar.' . $name) }}</button>
+                @endforeach
+            </div>
+            <button type="button" class="zvcal-addbtn" @click="openAdd()">+ Add activity</button>
         </div>
     </div>
-</div>
 
-<!-- Add/Edit Activity Modal -->
-<div class="modal-overlay" id="eventModal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h3 id="modalTitle">Add Activity</h3>
-            <button class="close-btn" onclick="closeModal()">&times;</button>
+    <div class="zvcal-chips" role="group" aria-label="Classes">
+        <button type="button" class="zvcal-chipbtn" @click="setClass('all')" :aria-pressed="cls === 'all' ? 'true' : 'false'">All classes</button>
+        @foreach ($calendar['classes'] as $class)
+            <button type="button" class="zvcal-chipbtn" @click="setClass({{ $class['id'] }})" :aria-pressed="cls === {{ $class['id'] }} ? 'true' : 'false'">
+                <i class="zvcal-dot" style="background: {{ $class['color'] }}" aria-hidden="true"></i>{{ $class['name'] }}
+            </button>
+        @endforeach
+    </div>
+
+    <div class="zvcal-legend">
+        <span><i class="zvcal-key is-req"></i>{{ __('calendar.required_one') }}</span>
+        <span><i class="zvcal-key is-opt"></i>{{ __('calendar.optional_one') }}</span>
+        <span><i class="zvcal-key is-today"></i>{{ __('calendar.today') }}</span>
+        <span class="zvcal-hint" x-show="view === 'month'">{{ __('calendar.hint_month') }}, as the students see it</span>
+        <span class="zvcal-hint" x-show="view === 'week'" x-cloak>{{ __('calendar.hint_week') }}</span>
+        <span class="zvcal-notice" role="status" aria-live="polite" x-text="notice"></span>
+    </div>
+
+    {{-- Month: each activity on its last day, as the students see it --}}
+    <div class="zvcal-frame" x-show="view === 'month'" x-cloak x-ref="monthFrame">
+        <div class="zvcal-names">
+            <template x-for="name in weekNames" :key="name"><div x-text="name"></div></template>
         </div>
-        <div class="modal-body">
-            <form id="eventForm">
-                <input type="hidden" id="eventId">
-                
-                <div class="form-group">
-                    <label for="eventTitle">Activity Title *</label>
-                    <input type="text" id="eventTitle" class="form-control" required>
-                </div>
+        <template x-for="week in monthWeeks" :key="week.key">
+            <div class="zvcal-row">
+                <template x-for="day in week.days" :key="day.date">
+                    <div class="zvcal-cell" :class="{ 'is-out': day.out, 'is-today': day.today }">
+                        <div class="zvcal-top">
+                            <button type="button" class="zvcal-add" @click="openAdd(day.date)" :aria-label="say(T.add_on, { date: dayLabel(day.date) })" :title="say(T.add_on, { date: dayLabel(day.date) })">+</button>
+                            <button type="button" class="zvcal-more" x-show="day.more" @click="openDay(day.date)" x-text="say(T.more, { count: day.more })"></button>
+                            <button type="button" class="zvcal-num" @click="openDay(day.date)" :aria-label="dayLabel(day.date)">
+                                <span class="zvcal-n" x-text="day.num"></span>
+                            </button>
+                        </div>
+                        <template x-for="group in day.shown" :key="group.key">
+                            <button type="button" class="zvcal-pill" :class="group.required ? 'is-req' : 'is-opt'" :title="tip(group)" :aria-label="tip(group)" @click="openDetails(group)">
+                                <span class="zvcal-dots" aria-hidden="true">
+                                    <template x-for="row in group.rows.slice(0, 3)" :key="row.id"><i class="zvcal-dot" :style="'background: ' + row.color"></i></template>
+                                    <b x-show="group.rows.length > 3" x-text="'+' + (group.rows.length - 3)"></b>
+                                </span>
+                                <span x-text="group.title"></span>
+                            </button>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
 
-                <div class="form-group">
-                    <label for="activitys">Activity *</label>
-                    <select id="activitys" class="form-control" required>
-                        <option value="">Select Activity</option>
-                        @foreach($activitiesTypes as $type)
-                        <option value="{{ $type->id }}">{{ $type->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="activityType">Activity Type *</label>
-                    <select id="activityType" class="form-control" required>
-                        <option value="">Select Activity Type</option>
-                        @foreach($activities as $act)
-                        <option value="{{ $act->id }}">{{ $act->title }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="eventClass">Class *</label>
-                    <select id="eventClass" class="form-control" required>
-                        <option value="">Select Class</option>
-                        <option value="Class 1">Class 1</option>
-                        <option value="Class 2">Class 2</option>
-                        <option value="Class 3">Class 3</option>
-                        <option value="Class 4">Class 4</option>
-                        <option value="Class 5">Class 5</option>
-                        <option value="Class 6">Class 6</option>
-                        <option value="Class 7">Class 7</option>
-                        <option value="Class 8">Class 8</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="eventPosition">Position *</label>
-                    <select id="eventPosition" class="form-control" required>
-                        <option value="">Select Position</option>
-                        <option value="Require">Require</option>
-                        <option value="Optional">Optional</option>
-                    </select>
-                </div>
-
-                <div class="form-group checkbox-group" style="display:none">
-                    <input type="checkbox" id="repeatActivity" checked />
-                    <label for="repeatActivity">Repeat activity Monthly</label>
-                </div>
-
-                <div class="form-group">
-                    <label for="eventStart">Start Date *</label>
-                    <input type="date" id="eventStart" class="form-control" required>
-                </div>
-
-                <div class="form-group" id="endDateGroup" style="display: none;">
-                    <label for="eventEnd">End Date *</label>
-                    <input type="date" id="eventEnd" class="form-control">
-                </div>
-
-                <div class="form-group">
-                    <label for="eventDescription">Description</label>
-                    <textarea id="eventDescription" class="form-control" rows="3"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="eventColor">Color</label>
-                    <input type="color" id="eventColor" class="form-control" value="#6b7280">
-                </div>
-            </form>
+    {{-- Week: one bar per activity across the days it runs, and what starts or ends each day --}}
+    <div class="zvcal-frame" x-show="view === 'week'" x-cloak>
+        <div class="zvcal-weekhead">
+            <template x-for="day in weekDays" :key="day.date">
+                <button type="button" class="zvcal-wday" :class="{ 'is-today': day.today }" @click="openDay(day.date)" :aria-label="dayLabel(day.date)">
+                    <span class="zvcal-wname" x-text="day.name"></span>
+                    <span class="zvcal-wnum" x-text="day.num"></span>
+                </button>
+            </template>
         </div>
-        <div class="modal-footer">
-            <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
-            <button class="btn btn-primary" onclick="saveEventAPI()">Save Activity</button>
+        <div class="zvcal-bars">
+            <template x-for="bar in weekBars" :key="bar.key">
+                <div class="zvcal-barcell" :style="'grid-column: ' + bar.col + '; grid-row: ' + bar.row">
+                    <button type="button" class="zvcal-wbar" :class="bar.group.required ? 'is-req' : 'is-opt'" :title="tip(bar.group)" :aria-label="tip(bar.group)" @click="openDetails(bar.group)">
+                        <span class="zvcal-dots" aria-hidden="true">
+                            <template x-for="row in bar.group.rows.slice(0, 3)" :key="row.id"><i class="zvcal-dot" :style="'background: ' + row.color"></i></template>
+                            <b x-show="bar.group.rows.length > 3" x-text="'+' + (bar.group.rows.length - 3)"></b>
+                        </span>
+                        <span class="zvcal-wbar-title" x-text="bar.group.title"></span>
+                        <span class="zvcal-wbar-tail" x-text="bar.tail"></span>
+                    </button>
+                </div>
+            </template>
+            <p class="zvcal-empty" x-show="!weekBars.length">{{ __('calendar.nothing_week') }}</p>
+        </div>
+        <div class="zvcal-notes">
+            <template x-for="day in weekDays" :key="'notes-' + day.date">
+                <div class="zvcal-notecol" :class="{ 'is-empty': !day.notes.length }">
+                    <div class="zvcal-notedate" x-text="dayLabel(day.date)"></div>
+                    <template x-for="note in day.notes" :key="note.key">
+                        <div class="zvcal-note"><strong x-text="note.head"></strong><br><span x-text="note.text"></span></div>
+                    </template>
+                </div>
+            </template>
         </div>
     </div>
-</div>
 
-<!-- View Activity Modal -->
-<div class="modal-overlay" id="viewModal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h3>Activity Details</h3>
-            <button class="close-btn" onclick="closeViewModal()">&times;</button>
+    {{-- Day: what runs that day, for which classes, and what comes next --}}
+    <div class="zvcal-dayview" x-show="view === 'day'" x-cloak>
+        <div class="zvcal-daymain">
+            <h3 class="zvcal-sub">On this day <span x-text="'· ' + dayRunning.length"></span></h3>
+            <template x-for="group in dayRunning" :key="group.key">
+                <div class="zvcal-card">
+                    <div class="zvcal-card-top">
+                        <span class="zvcal-card-title" x-text="group.title" :title="group.title"></span>
+                        <span class="zvcal-chip" :class="group.required ? 'is-req' : 'is-opt'" x-text="group.required ? T.required_one : T.optional_one"></span>
+                    </div>
+                    <button type="button" class="zvcal-open" @click="openDetails(group)">Details</button>
+                    <div class="zvcal-classes">
+                        <template x-for="row in group.rows" :key="row.id">
+                            <span class="zvcal-classchip"><i class="zvcal-dot" :style="'background: ' + row.color" aria-hidden="true"></i><span x-text="row.class || T.no_class"></span></span>
+                        </template>
+                    </div>
+                    <div class="zvcal-card-time">
+                        <div class="zvcal-track" aria-hidden="true"><div :style="'width: ' + group.used + '%'"></div></div>
+                        <strong x-text="group.left"></strong>
+                        <span class="zvcal-last" x-text="group.lastText"></span>
+                    </div>
+                </div>
+            </template>
+            <p class="zvcal-empty" x-show="!dayRunning.length">No activity on this day.</p>
         </div>
-        <div class="modal-body" id="eventDetails">
-        </div>
-        <div class="modal-footer">
-            <button class="btn btn-danger" onclick="deleteEventAPI()">Delete</button>
-            <button class="btn btn-primary" onclick="editEvent()">Edit</button>
-            <button class="btn btn-secondary" onclick="closeViewModal()">Close</button>
+
+        {{-- a div, not an aside: the layouts may style asides --}}
+        <div class="zvcal-dayside">
+            <button type="button" class="zvcal-addbtn" @click="openAdd(cursor)">+ Add an activity on this day</button>
+            <h3 class="zvcal-sub">{{ __('calendar.coming_up') }}</h3>
+            <template x-for="group in daySoon" :key="group.key">
+                <button type="button" class="zvcal-soon" @click="openDetails(group)">
+                    <div class="zvcal-soon-title" x-text="group.title"></div>
+                    <div class="zvcal-soon-when" x-text="group.when"></div>
+                </button>
+            </template>
+            <p class="zvcal-empty" x-show="!daySoon.length">{{ __('calendar.nothing_soon') }}</p>
         </div>
     </div>
-</div>
 
+    {{-- An activity: its days, where it comes from, and each class's to change or delete --}}
+    <div class="zvcal-modal" x-show="showDetails" x-cloak @click.self="closeDetails()">
+        <div class="zvcal-box" role="dialog" aria-modal="true" aria-labelledby="zvcal-details-title">
+            <div class="zvcal-box-head">
+                <h3 id="zvcal-details-title" x-text="details.title"></h3>
+                <button type="button" class="zvcal-close" @click="closeDetails()" aria-label="Close" x-ref="detailsClose">&times;</button>
+            </div>
+            <span class="zvcal-chip" :class="details.required ? 'is-req' : 'is-opt'" x-text="details.notice ? T.notice : (details.required ? T.required_one : T.optional_one)"></span>
+            <dl class="zvcal-facts">
+                <div><dt>First day</dt><dd x-text="longDate(details.start)"></dd></div>
+                <div><dt>{{ __('calendar.last_day') }}</dt><dd x-text="longDate(details.last) + ' · ' + daysText(details)"></dd></div>
+                <div><dt>Added from</dt><dd x-text="T.sources[details.source]"></dd></div>
+                <div x-show="details.description"><dt>Description</dt><dd x-text="details.description"></dd></div>
+            </dl>
+            <p class="zvcal-notebox" x-show="details.source !== 'calendar'" x-text="say(T.source_note, { source: T.sources[details.source] })"></p>
+            <p class="zvcal-notebox" x-show="details.grade" x-text="say(T.grade_note, { grade: details.grade })"></p>
+            <p class="zvcal-notebox" x-show="details.notice" x-text="T.notice_note"></p>
+            <h4>Classes</h4>
+            <template x-for="row in details.rows" :key="row.id">
+                <div>
+                    <div class="zvcal-classrow">
+                        <i class="zvcal-dot" :style="'background: ' + row.color" aria-hidden="true"></i>
+                        <span class="zvcal-classname" x-text="row.class || T.no_class"></span>
+                        <button type="button" class="zvcal-small" @click="openEdit(row)" :aria-label="'Edit: ' + (row.class || T.no_class)">Edit</button>
+                        <button type="button" class="zvcal-small is-danger" @click="askRemove(row)" :aria-label="'Delete: ' + (row.class || T.no_class)">Delete</button>
+                    </div>
+                    <form class="zvcal-confirm" x-show="removeId === row.id" @submit.prevent="remove(row)">
+                        <p x-text="say(row.grade ? T.type_code_grade : T.type_code, { code: removeCode, name: row.class || T.no_class, grade: row.grade })"></p>
+                        <input type="text" inputmode="numeric" autocomplete="off" x-model="typed" aria-label="Code"
+                               x-effect="if (removeId === row.id) $nextTick(() => $el.focus())">
+                        <button type="submit" class="zvcal-small is-danger" :disabled="busy">Delete</button>
+                        <button type="button" class="zvcal-small" @click="removeId = null; error = ''">Cancel</button>
+                    </form>
+                </div>
+            </template>
+            <p class="zvcal-error" x-show="error" x-text="error" role="alert"></p>
+        </div>
+    </div>
+
+    {{-- «+ Add activity»: an activity is assigned on its own screen, so the screen and the calendar
+         always say the same (CalendarSync, 2026-11-15); here, only a notice --}}
+    <div class="zvcal-modal" x-show="showChooser" x-cloak @click.self="showChooser = false">
+        <div class="zvcal-box" role="dialog" aria-modal="true" aria-labelledby="zvcal-choose-title">
+            <div class="zvcal-box-head">
+                <h3 id="zvcal-choose-title" x-text="T.choose_title"></h3>
+                <button type="button" class="zvcal-close" @click="showChooser = false" aria-label="Close">&times;</button>
+            </div>
+            <p class="zvcal-notebox" x-text="T.choose_lead"></p>
+            <label for="zvcal-c-class">Class</label>
+            <select id="zvcal-c-class" x-model.number="chooser.class_id" x-ref="chooserClass">
+                <option value="">Choose a class</option>
+                @foreach ($calendar['classes'] as $class)
+                    <option value="{{ $class['id'] }}">{{ $class['name'] }}</option>
+                @endforeach
+            </select>
+            <div class="zvcal-screens" x-show="chooser.class_id">
+                <template x-for="screen in config.screens" :key="screen[0]">
+                    <a class="zvcal-small" :href="screenUrl(screen[1])" x-text="screen[0]"></a>
+                </template>
+            </div>
+            <div class="zvcal-actions">
+                <button type="button" class="zvcal-small" @click="openNotice()" x-text="T.notice_button"></button>
+            </div>
+        </div>
+    </div>
+
+    {{-- A notice, or changing an activity's days --}}
+    <div class="zvcal-modal" x-show="showForm" x-cloak @click.self="closeForm()">
+        <form class="zvcal-box zvcal-form" role="dialog" aria-modal="true" aria-labelledby="zvcal-form-title" @submit.prevent="save()" novalidate>
+            <div class="zvcal-box-head">
+                <h3 id="zvcal-form-title" x-text="form.locked ? 'Change activity' : (form.id ? 'Change notice' : 'Add a notice')"></h3>
+                <button type="button" class="zvcal-close" @click="closeForm()" aria-label="Close">&times;</button>
+            </div>
+            <p class="zvcal-notebox" x-show="form.locked" x-text="say(T.locked_note, { source: T.sources[form.source] })"></p>
+            <p class="zvcal-notebox" x-show="form.grade" x-text="say(T.grade_note, { grade: form.grade })"></p>
+            <p class="zvcal-notebox" x-show="!form.locked" x-text="T.notice_note"></p>
+
+            <label for="zvcal-f-title">Title</label>
+            <input id="zvcal-f-title" type="text" maxlength="255" x-model="form.title" :readonly="form.locked" x-ref="formTitle">
+
+            <label for="zvcal-f-class">Class</label>
+            <select id="zvcal-f-class" x-model.number="form.class_id" :disabled="form.locked">
+                <option value="">Choose a class</option>
+                @foreach ($calendar['classes'] as $class)
+                    <option value="{{ $class['id'] }}">{{ $class['name'] }}</option>
+                @endforeach
+            </select>
+
+            <span class="zvcal-label" x-show="form.locked">For the students</span>
+            <div class="zvcal-radios" x-show="form.locked">
+                <label><input type="radio" name="zvcal-f-position" value="required" x-model="form.position"> {{ __('calendar.required_one') }}</label>
+                <label><input type="radio" name="zvcal-f-position" value="optional" x-model="form.position"> {{ __('calendar.optional_one') }}</label>
+            </div>
+
+            <div class="zvcal-two">
+                <div>
+                    <label for="zvcal-f-start">First day</label>
+                    <input id="zvcal-f-start" type="date" x-model="form.start">
+                </div>
+                <div>
+                    <label for="zvcal-f-last">{{ __('calendar.last_day') }}</label>
+                    <input id="zvcal-f-last" type="date" x-model="form.last" :min="form.start">
+                </div>
+            </div>
+
+            <label for="zvcal-f-description">Description</label>
+            <textarea id="zvcal-f-description" rows="3" x-model="form.description"></textarea>
+
+            <p class="zvcal-error" x-show="error" x-text="error" role="alert"></p>
+            <div class="zvcal-actions">
+                <button type="button" class="zvcal-small" @click="closeForm()">Cancel</button>
+                <button type="submit" class="zvcal-addbtn" :disabled="busy" x-text="busy ? 'Saving…' : 'Save'"></button>
+            </div>
+        </form>
+    </div>
+</div>
 @endsection
 
 @push('scripts')
-<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@php
+    // the students' words where they are the same (Admin isn't translated: English)
+    $texts = __('calendar');
+    $texts['days_left'] = str_replace('99', ':count', trans_choice('efd.days_left', 99));
+    $texts['last_day_today'] = __('efd.last_day');
+    $texts = [
+        'add_on' => 'Add an activity starting :date',
+        'no_class' => 'No class',
+        'one_day' => '1 day',
+        'n_days' => ':count days',
+        'type_code' => 'To delete it for :name, type :code',
+        'sources' => [
+            'calendar' => 'Calendar',
+            'task' => 'FinHero > Activities',
+            'library' => 'FinHero > Library',
+            'exam' => 'Academy > Real exam',
+            'easy' => 'Easy activities',
+            'screen' => 'its own Admin screen',
+        ],
+        'source_note' => 'It comes from :source. Changing its days or whether it is required here changes it there too, and deleting it here takes it off there.',
+        'locked_note' => 'Its name and class come from :source, which finds it by them. Its days and whether it is required change here and there at once.',
+        'grade_note' => 'It is set for the whole grade :grade: changing or deleting it reaches every class of it.',
+        'type_code_grade' => 'To delete it for every class of :grade, type :code',
+        'notice' => 'Notice',
+        'notice_note' => 'A notice shows on the class calendar, but it is not an activity: nobody completes it, and it never counts for badges or fines.',
+        'choose_title' => 'What do you want to add?',
+        'choose_lead' => 'Activities are assigned on their own screen, so that screen and the calendar always say the same. Choose the class to see its level\'s screens.',
+        'notice_button' => '+ A notice (not an activity)',
+        'need_title' => 'Write a title.',
+        'need_class' => 'Choose a class.',
+        'need_days' => 'Choose the first and the last day.',
+        'last_before_first' => 'The last day can\'t be before the first one.',
+        'not_saved' => 'It could not be saved. Try again.',
+        'not_deleted' => 'It could not be deleted. Try again.',
+        'wrong_code' => 'That isn\'t the code.',
+        'added' => 'Notice added.',
+        'saved' => 'Activity changed.',
+        'deleted' => 'Activity deleted.',
+    ] + $texts;
+@endphp
 <script>
+window.zvAdminCalendarConfig = {{ \Illuminate\Support\Js::from($calendar + [
+    'texts' => $texts,
+    'api' => url('/api/admin/calendar-events'),
+    'reload' => route('admin.calendar.activities'),
+    // the screens an activity is assigned on, as the menu by level lists them (layouts/partials/admin-level-menu)
+    'screens' => [
+        ['FinHero tasks', url('admin/finhero/activities')],
+        ['Library', url('admin/finhero/task-activities')],
+        ['Spending activities', url('admin/education/spending-activity')],
+        ['Emergency Fund', url('admin/education/emergency-fund-account')],
+        ['Monthly Donation', route('admin.education.donation')],
+        ['Substitute goods', route('admin.engagement.substitute-goods')],
+        ['Transfer money to a friend', route('admin.engagement.easy-activities')],
+        ['Money Factory', route('admin.money-factory')],
+        ['Language activities (hybrid)', route('admin.hybrid.activities')],
+    ],
+]) }};
 
-let calendar;
-let currentEvent = null;
-let events = [];
-let currentClass = 'all'; // Default to show all classes
-let classList = []; // Store classes from API
+function zvAdminCalendar(config) {
+    const DAY = 86400000;
+    // dates are 'YYYY-MM-DD', worked out at midnight UTC so no clock change moves them
+    const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+    const iso = (d) => d.toISOString().slice(0, 10);
+    const add = (d, n) => new Date(d.getTime() + n * DAY);
+    const between = (a, b) => Math.round((parse(b) - parse(a)) / DAY);
+    const fmt = (d, options) => new Intl.DateTimeFormat(config.locale, Object.assign({ timeZone: 'UTC' }, options)).format(typeof d === 'string' ? parse(d) : d);
+    const capital = (s) => s.charAt(0).toLocaleUpperCase(config.locale) + s.slice(1);
+    const csrf = () => document.querySelector('meta[name="csrf-token"]').content;
+    const T = config.texts;
+    // the windows keep an activity in them even while closed, so nothing they show is ever missing
+    const blank = () => ({ id: null, title: '', stored: '', locked: false, source: 'calendar', class_id: '', position: 'required',
+        notice: false, grade: null, required: true, start: config.today, last: config.today, description: '', rows: [] });
 
-// API Configuration
-const API_BASE_URL = '{{ url('/api/admin/calendar-events') }}';
-const CLASS_LIST_API_URL = '{{ url('/admin/class-list') }}';
+    return {
+        T,
+        view: 'month',
+        today: config.today,
+        cursor: config.today,
+        rows: config.activities,
+        classes: config.classes,
+        cls: 'all',
+        height: 600,
+        frame: 0,
+        narrow: false,
+        details: blank(),
+        showDetails: false,
+        form: blank(),
+        showForm: false,
+        // «+ Add activity»: the class, then its level's screens (or a notice)
+        showChooser: false,
+        chooser: { date: null, class_id: '' },
+        screens: config.screens,
+        removeId: null,
+        removeCode: '',
+        typed: '',
+        busy: false,
+        error: '',
+        notice: '',
+        noticeTimer: null,
 
-// Clear any old localStorage data from previous implementation
-localStorage.removeItem('calendarEvents');
-
-// Fetch Classes from API
-async function fetchClasses() {
-    try {
-        const response = await fetch(CLASS_LIST_API_URL, {
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content
-            }
-        });
-
-        if (!response.ok) {
-            throw new Error('Failed to load classes');
-        }
-
-        const result = await response.json();
-        classList = result.data || result;
-        populateClassDropdowns();
-    } catch (error) {
-        console.error('Error fetching classes:', error);
-        // Fallback to default classes if API fails
-        classList = [
-            { id: 1, name: 'Class 1' },
-            { id: 2, name: 'Class 2' },
-            { id: 3, name: 'Class 3' },
-            { id: 4, name: 'Class 4' },
-            { id: 5, name: 'Class 5' },
-            { id: 6, name: 'Class 6' },
-            { id: 7, name: 'Class 7' },
-            { id: 8, name: 'Class 8' }
-        ];
-        populateClassDropdowns();
-    }
-}
-
-// Populate class dropdowns with fetched data
-function populateClassDropdowns() {
-    // Populate event form class dropdown
-    const eventClassSelect = document.getElementById('eventClass');
-    if (eventClassSelect) {
-        eventClassSelect.innerHTML = '<option value="">Select Class</option>';
-        classList.forEach(cls => {
-            const option = document.createElement('option');
-            option.value = cls.id;
-            option.textContent = cls.name;
-            eventClassSelect.appendChild(option);
-        });
-    }
-
-    renderClassColorLegend();
-}
-
-// Mirrors App\Support\ClassColor::hex() on the backend - keep in sync, so
-// the legend's swatches always match the colors events are actually
-// saved with (Daniel, 2026-10-21: "I cannot see which grade it is... give
-// colours to grades, but you need to sign it somewhere").
-const CLASS_COLOR_PALETTE = [
-    '#0053f9', '#e5484d', '#12b76a', '#f59e0b',
-    '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16',
-    '#f97316', '#6366f1',
-];
-
-function classColorHex(classId) {
-    return CLASS_COLOR_PALETTE[classId % CLASS_COLOR_PALETTE.length];
-}
-
-function renderClassColorLegend() {
-    const legend = document.getElementById('classColorLegend');
-    if (!legend) return;
-
-    legend.innerHTML = classList.map(cls => `
-        <div class="d-flex align-items-center gap-2" style="font-size:13px;">
-            <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background-color:${classColorHex(cls.id)};"></span>
-            <span>${cls.name}</span>
-        </div>
-    `).join('');
-}
-
-// Load events from localStorage or dummy data (NOT USED - Using API instead)
-// function loadEvents() {
-//     const stored = localStorage.getItem('calendarEvents');
-//     if (stored) {
-//         events = JSON.parse(stored);
-//     } else {
-//         // Load dummy data on first load
-//         events = dummyEvents;
-//         saveEvents();
-//     }
-//     return events;
-// }
-
-// Save events to localStorage (NOT USED - Using API instead)
-// function saveEvents() {
-//     localStorage.setItem('calendarEvents', JSON.stringify(events));
-// }
-
-// Initialize Calendar
-document.addEventListener('DOMContentLoaded', async function() {
-    // Fetch classes first
-    await fetchClasses();
-    
-    const calendarEl = document.getElementById('calendar');
-    
-    // Add event listener for repeat activity checkbox
-    document.getElementById('repeatActivity').addEventListener('change', function() {
-        const endDateGroup = document.getElementById('endDateGroup');
-        const endDateInput = document.getElementById('eventEnd');
-        if (this.checked) {
-            endDateGroup.style.display = 'block';
-            endDateInput.required = true;
-        } else {
-            endDateGroup.style.display = 'block';
-            endDateInput.required = false;
-            endDateInput.value = '';
-        }
-    });
-    
-    calendar = new FullCalendar.Calendar(calendarEl, {
-        initialView: 'dayGridMonth',
-        headerToolbar: {
-            left: 'prev,next today classFilter',
-            center: 'title',
-            right: 'dayGridMonth,timeGridWeek,timeGridDay'
-        },
-        customButtons: {
-            classFilter: {
-                text: '',
-            }
-        },
-        editable: true,
-        selectable: true,
-        selectMirror: true,
-        dayMaxEvents: true,
-        
-        // Load events from API
-        events: async function (info, successCallback, failureCallback) {
+        init() {
             try {
-                const url = currentClass === 'all' 
-                    ? API_BASE_URL 
-                    : `${API_BASE_URL}?class=${encodeURIComponent(currentClass)}`;
-                    
-                const response = await fetch(url, {
-                    headers: {
-                        'X-CSRF-TOKEN': document
-                            .querySelector('meta[name="csrf-token"]')
-                            ?.content
-                    }
-                });
+                const view = localStorage.getItem('zvcal.admin.view');
+                if (['month', 'week', 'day'].includes(view)) this.view = view;
+                const cls = Number(localStorage.getItem('zvcal.admin.class'));
+                if (this.classes.some((c) => c.id === cls)) this.cls = cls;
+            } catch (e) {}
+            this.$nextTick(() => this.fit());
+            window.addEventListener('resize', () => this.fit());
+        },
+        // the whole calendar on the screen, without scrolling, as the students' one
+        fit() {
+            this.height = Math.max(560, window.innerHeight - this.$root.getBoundingClientRect().top - 24);
+            this.$root.style.height = this.height + 'px';
+            this.narrow = window.innerWidth <= 760;
+            this.$nextTick(() => { if (this.$refs.monthFrame.clientHeight) this.frame = this.$refs.monthFrame.clientHeight; });
+        },
+        say(text, values) {
+            return Object.keys(values).reduce((t, k) => t.split(':' + k).join(values[k]), text);
+        },
+        setView(view) {
+            this.view = view;
+            try { localStorage.setItem('zvcal.admin.view', view); } catch (e) {}
+            this.$nextTick(() => this.fit());
+        },
+        setClass(id) {
+            this.cls = id;
+            try { localStorage.setItem('zvcal.admin.class', String(id)); } catch (e) {}
+        },
+        move(step) {
+            const c = parse(this.cursor);
+            this.cursor = this.view === 'month'
+                ? iso(new Date(Date.UTC(c.getUTCFullYear(), c.getUTCMonth() + step, 1)))
+                : iso(add(c, step * (this.view === 'week' ? 7 : 1)));
+        },
+        goToday() { this.cursor = this.today; },
+        openDay(date) { this.cursor = date; this.setView('day'); },
+        dayLabel(date) { return capital(fmt(date, { weekday: 'long', day: 'numeric', month: 'long' })); },
+        longDate(date) { return capital(fmt(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })); },
+        daysText(group) {
+            const days = between(group.start, group.last) + 1;
+            return days === 1 ? T.one_day : this.say(T.n_days, { count: days });
+        },
+        tip(group) { return group.title + ' · ' + group.rows.map((r) => r.class || T.no_class).join(', '); },
+        colorOf(id) { const c = this.classes.find((c) => c.id === Number(id)); return c ? c.color : '#6b7280'; },
 
-                if (!response.ok) {
-                    throw new Error('Failed to load events');
+        // an activity given to several classes on the same days is one entry, with its classes
+        get groups() {
+            const rows = this.cls === 'all' ? this.rows : this.rows.filter((r) => r.class_id === this.cls);
+            const groups = new Map();
+            rows.forEach((r) => {
+                const key = [r.stored, r.start, r.last, r.required ? 1 : 0].join('|');
+                if (!groups.has(key)) {
+                    groups.set(key, { key, title: r.title, stored: r.stored, source: r.source, required: r.required, notice: r.notice, grade: r.grade,
+                        start: r.start, last: r.last, description: r.description, rows: [] });
                 }
-
-                const data = await response.json();
-                successCallback(data);
-            } catch (error) {
-                console.error('Error fetching events:', error);
-                failureCallback(error);
-            }
-        },
-        
-        // Apply custom styling after event is mounted
-        eventDidMount: function(info) {
-            const color = info.event.backgroundColor || '#6b7280';
-            const textColor = getContrastColor(color);
-            
-            // Apply background color and text color
-            info.el.style.backgroundColor = color;
-            info.el.style.borderColor = color;
-            
-            // Set text color for better contrast
-            const titleEl = info.el.querySelector('.fc-event-title, .fc-event-main, .fc-list-event-title');
-            if (titleEl) {
-                titleEl.style.color = textColor;
-            }
-            
-            // Also set color for all text elements within the event
-            info.el.style.color = textColor;
-        },
-
-        // Click on empty date to add event
-        select: function(info) {
-            openModal(info.startStr, info.endStr);
-            calendar.unselect();
-        },
-        
-        // Click on event to view
-        eventClick: function(info) {
-            currentEvent = info.event;
-            showEventDetails(info.event);
-        },
-        
-        // Drag and drop to reschedule
-        eventDrop: function(info) {
-            updateEventTime(info.event);
-        },
-        
-        // Resize event
-        eventResize: function(info) {
-            updateEventTime(info.event);
-        }
-    });
-    
-    calendar.render();
-    
-    // Add class filter dropdown to toolbar after today button
-    setTimeout(() => {
-        const filterButton = document.querySelector('.fc-classFilter-button');
-        if (filterButton) {
-            const select = document.createElement('select');
-            select.id = 'classFilter';
-            select.className = 'fc-button fc-button-primary';
-            select.style.height = 'auto';
-            select.style.padding = '6px 10px';
-            select.style.fontSize = '14px';
-            select.style.setProperty('background-color', '#fff', 'important');
-            select.style.setProperty('color', '#333', 'important');
-            select.style.setProperty('border', '1px solid #d1d5db', 'important');
-            select.style.borderRadius = '4px';
-            select.style.cursor = 'pointer';
-            
-            // Build options from fetched class list
-            let optionsHTML = '<option value="all">All Classes</option>';
-            classList.forEach(cls => {
-                const className = cls.name;
-                optionsHTML += `<option value="${cls.id}">${className}</option>`;
+                groups.get(key).rows.push(r);
             });
-            select.innerHTML = optionsHTML;
-            
-            select.addEventListener('change', function() {
-                currentClass = this.value;
-                calendar.refetchEvents();
-            });
-            
-            // Replace the button with the dropdown
-            filterButton.style.display = 'inline-block';
-            filterButton.parentNode.replaceChild(select, filterButton);
-        }
-    }, 50);
-});
+            const byName = (a, b) => String(a.class || '').localeCompare(String(b.class || ''), undefined, { numeric: true });
+            return [...groups.values()].map((g) => Object.assign(g, { rows: g.rows.sort(byName) }));
+        },
 
-// Open Add/Edit Modal
-function openModal(start = null, end = null) {
-    document.getElementById('modalTitle').textContent = 'Add Activity';
-    document.getElementById('eventForm').reset();
-    document.getElementById('eventId').value = '';
-    
-    // Hide end date field by default
-    document.getElementById('endDateGroup').style.display = 'block';
-    document.getElementById('eventEnd').required = false;
-    
-    if (start) {
-        // Extract just the date part from the ISO string
-        const startDate = new Date(start);
-        const dateStr = startDate.toISOString().split('T')[0];
-        document.getElementById('eventStart').value = dateStr;
-    }
-    
-    document.getElementById('eventModal').classList.add('show');
-}
+        get heading() {
+            if (this.view === 'month') return capital(fmt(this.cursor, { month: 'long', year: 'numeric' }));
+            if (this.view === 'day') return this.longDate(this.cursor);
+            const f = new Intl.DateTimeFormat(config.locale, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+            const from = this.weekStart, to = add(this.weekStart, 6);
+            return f.formatRange ? f.formatRange(from, to) : f.format(from) + ' – ' + f.format(to);
+        },
 
-// Close Modal
-function closeModal() {
-    document.getElementById('eventModal').classList.remove('show');
-}
-
-// Save Event (Local) - NOT USED, using API version instead
-// function saveEvent() {
-//     const id = document.getElementById('eventId').value;
-//     const title = document.getElementById('eventTitle').value.trim();
-//     const start = document.getElementById('eventStart').value;
-//     const end = document.getElementById('eventEnd').value;
-//     const description = document.getElementById('eventDescription').value.trim();
-//     const color = document.getElementById('eventColor').value;
-//     
-//     if (!title || !start || !end) {
-//         alert('Please fill in all required fields');
-//         return;
-//     }
-//     
-//     if (new Date(end) < new Date(start)) {
-//         alert('End date must be after start date');
-//         return;
-//     }
-//     
-//     const eventData = {
-//         id: id || Date.now().toString(),
-//         title: title,
-//         start: start,
-//         end: end,
-//         description: description,
-//         backgroundColor: color,
-//         borderColor: color
-//     };
-//     
-//     if (id) {
-//         // Update existing event
-//         const index = events.findIndex(e => e.id === id);
-//         if (index !== -1) {
-//             events[index] = eventData;
-//             const calEvent = calendar.getEventById(id);
-//             if (calEvent) {
-//                 calEvent.setProp('title', title);
-//                 calEvent.setStart(start);
-//                 calEvent.setEnd(end);
-//                 calEvent.setProp('backgroundColor', color);
-//                 calEvent.setProp('borderColor', color);
-//                 calEvent.setExtendedProp('description', description);
-//             }
-//         }
-//     } else {
-//         // Add new event
-//         events.push(eventData);
-//         calendar.addEvent(eventData);
-//     }
-//     
-//     saveEvents();
-//     closeModal();
-// }
-
-// Save Activity with API - ACTIVE VERSION
-async function saveEventAPI() {
-    const id = document.getElementById('eventId').value;
-    const title = document.getElementById('eventTitle').value.trim();
-    const activitys = document.getElementById('activitys').value;
-    const activityType = document.getElementById('activityType').value;
-    const eventClass = document.getElementById('eventClass').value;
-    const position = document.getElementById('eventPosition').value;
-    const repeatActivity = document.getElementById('repeatActivity').checked;
-    const start = document.getElementById('eventStart').value;
-    const end = document.getElementById('eventEnd').value;
-    const description = document.getElementById('eventDescription').value.trim();
-    const color = document.getElementById('eventColor').value;
-    
-    if (!title || !eventClass || !position || !start) {
-        alert('Please fill in all required fields');
-        return;
-    }
-
-    if (repeatActivity && !end) {
-        alert('End date is required when repeat activity is checked');
-        return;
-    }
-
-    if (repeatActivity && new Date(end) < new Date(start)) {
-        alert('End date must be after start date');
-        return;
-    }
-
-    // Validate maximum 12 activities for repeat activity
-    if (repeatActivity) {
-        const startDate = new Date(start);
-        const endDate = new Date(end);
-        let monthCount = 0;
-        let currentDate = new Date(startDate);
-        
-        while (currentDate <= endDate) {
-            monthCount++;
-            currentDate.setMonth(currentDate.getMonth() + 1);
-        }
-        
-        if (monthCount > 12) {
-            alert('Maximum 12 activities can be created. Please select an end date within 12 months from start date.');
-            return;
-        }
-    }
-
-    try {
-        if (id) {
-            // UPDATE - Single update for existing activity
-            const eventData = {
-                title,
-                activitys,
-                activityType,
-                class: eventClass,
-                position,
-                repeat_activity: false,
-                start: start,
-                end: end,
-                description,
-                backgroundColor: color,
-                borderColor: color
-            };
-
-            const response = await fetch(`${API_BASE_URL}/${id}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                },
-                body: JSON.stringify(eventData)
-            });
-
-            if (!response.ok) throw new Error('Failed to save activity');
-
-            calendar.refetchEvents();
-            closeModal();
-            alert('Activity updated successfully!');
-        } else {
-            // CREATE - Multiple creates if repeat activity is checked
-            if (repeatActivity) {
-                // Generate all monthly dates between start and end
-                const startDate = new Date(start);
-                const endDate = new Date(end);
-                const dates = [];
-
-                let currentDate = new Date(startDate);
-                while (currentDate <= endDate) {
-                    dates.push(new Date(currentDate));
-                    // Move to next month, same day
-                    currentDate.setMonth(currentDate.getMonth() + 1);
+        // weeks start on Monday, as in Spanish, French and German schools
+        get weekNames() {
+            const monday = parse('2026-11-02');
+            return [0, 1, 2, 3, 4, 5, 6].map((i) => fmt(add(monday, i), { weekday: 'short' }));
+        },
+        get monthWeeks() {
+            const groups = this.groups;
+            const c = parse(this.cursor);
+            const month = c.getUTCMonth();
+            let day = new Date(Date.UTC(c.getUTCFullYear(), month, 1));
+            day = add(day, -((day.getUTCDay() + 6) % 7));
+            const weeks = [];
+            do {
+                const days = [];
+                for (let i = 0; i < 7; i++, day = add(day, 1)) {
+                    const date = iso(day);
+                    const out = day.getUTCMonth() !== month;
+                    // the other months' days only show their number, as in the students' one
+                    days.push({ date, num: day.getUTCDate(), out, today: date === this.today,
+                        due: out ? [] : groups.filter((g) => g.last === date) });
                 }
+                weeks.push({ key: days[0].date, days });
+            } while (day.getUTCMonth() === month);
 
-                // Create activity for each month
-                let successCount = 0;
-                let failCount = 0;
-                //New End date add
-                const originalStart = new Date(start);
-                const originalEnd = new Date(end);
+            // as many 20px pills as fit under the day's number; the rest behind "+N" beside it
+            const rows = (this.frame || this.height - 190) - 28;
+            const fits = this.narrow ? Infinity : Math.max(0, Math.floor((rows / weeks.length - 1 - 36) / 23));
+            weeks.forEach((week) => week.days.forEach((d) => {
+                d.shown = d.due.slice(0, fits);
+                d.more = d.due.length - d.shown.length;
+            }));
 
-                // Calculate difference in days
-                const diffTime = originalEnd - originalStart;
-                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                //New End date add
-                for (const date of dates) {
-                    const newStart = new Date(date);
-                    const newEnd = new Date(date);
-                    newEnd.setDate(newEnd.getDate() + diffDays);
-                    //const dateStr = date.toISOString().split('T')[0];
-                    const eventData = {
-                        title,
-                        activitys,
-                        activityType,
-                        class: eventClass,
-                        position,
-                        repeat_activity: false,
-                        //start: dateStr,
-                        //end: dateStr,
-                         start: newStart.toISOString().split('T')[0],
-                         end: newEnd.toISOString().split('T')[0],
-                        description,
-                        backgroundColor: color,
-                        borderColor: color
+            return weeks;
+        },
+
+        get weekStart() {
+            const c = parse(this.cursor);
+            return add(c, -((c.getUTCDay() + 6) % 7));
+        },
+        get weekDays() {
+            const groups = this.groups;
+            return [0, 1, 2, 3, 4, 5, 6].map((i) => {
+                const d = add(this.weekStart, i);
+                const date = iso(d);
+                return { date, name: fmt(d, { weekday: 'short' }), num: d.getUTCDate(), today: date === this.today, notes: this.notes(groups, date) };
+            });
+        },
+        get weekBars() {
+            const first = iso(this.weekStart), last = iso(add(this.weekStart, 6));
+            return this.groups
+                .filter((g) => g.start <= last && g.last >= first)
+                .sort((a, b) => a.start.localeCompare(b.start) || a.last.localeCompare(b.last) || a.title.localeCompare(b.title))
+                .map((g, n) => {
+                    const from = g.start < first ? 0 : between(first, g.start);
+                    const to = g.last > last ? 6 : between(first, g.last);
+                    return {
+                        key: g.key, group: g, row: n + 1, col: (from + 1) + ' / ' + (to + 2),
+                        tail: g.last > last
+                            ? this.say(T.until, { date: fmt(g.last, { day: 'numeric', month: 'short' }) })
+                            : fmt(g.last, { weekday: 'short', day: 'numeric' }),
                     };
-
-                    try {
-                        const response = await fetch(API_BASE_URL, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                            },
-                            body: JSON.stringify(eventData)
-                        });
-
-                        if (response.ok) {
-                            successCount++;
-                        } else {
-                            failCount++;
-                        }
-                    } catch (error) {
-                        console.error('Error saving activity for date:', dateStr, error);
-                        failCount++;
-                    }
-                }
-
-                calendar.refetchEvents();
-                closeModal();
-                
-                if (failCount === 0) {
-                    alert(`${successCount} activities created successfully!`);
-                } else {
-                    alert(`${successCount} activities created, ${failCount} failed. Please check and try again.`);
-                }
-            } else {
-                // Single activity creation
-                const eventData = {
-                    title,
-                    activitys,
-                    activityType,
-                    class: eventClass,
-                    position,
-                    repeat_activity: false,
-                    start: start,
-                    end: end,
-                    description,
-                    backgroundColor: color,
-                    borderColor: color
-                };
-
-                const response = await fetch(API_BASE_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                    },
-                    body: JSON.stringify(eventData)
                 });
+        },
+        notes(groups, date) {
+            const notes = [];
+            const starting = groups.filter((g) => g.start === date);
+            if (starting.length) notes.push({ key: 'new', head: T.new, text: starting.map((g) => g.title).join(', ') });
+            const ending = groups.filter((g) => g.last === date);
+            if (ending.length) notes.push({ key: 'last', head: T.last_day, text: ending.map((g) => g.title).join(', ') });
+            return notes;
+        },
 
-                if (!response.ok) throw new Error('Failed to save activity');
+        get dayRunning() {
+            const date = this.cursor;
+            return this.groups
+                .filter((g) => g.start <= date && date <= g.last)
+                .sort((a, b) => a.last.localeCompare(b.last) || a.title.localeCompare(b.title))
+                .map((g) => {
+                    // the days left, that day included, as on the students' board (App\Support\Deadline)
+                    const left = between(date, g.last) + 1;
+                    return Object.assign({}, g, {
+                        used: Math.round(100 * between(g.start, date) / (between(g.start, g.last) + 1)),
+                        left: left === 1
+                            ? (date === this.today ? T.last_day_today : T.last_day)
+                            : this.say(T.days_left, { count: left }),
+                        lastText: this.say(T.last_day_on, { date: fmt(g.last, { day: 'numeric', month: 'short' }) }),
+                    });
+                });
+        },
+        get daySoon() {
+            return this.groups
+                .filter((g) => g.start > this.cursor)
+                .sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title))
+                .slice(0, 4)
+                .map((g) => Object.assign({}, g, {
+                    when: this.say(T.starts_on, { date: fmt(g.start, { day: 'numeric', month: 'long' }) }) + ' · '
+                        + (g.required ? T.required_one : T.optional_one) + ' · ' + g.rows.map((r) => r.class || T.no_class).join(', '),
+                }));
+        },
 
-                calendar.refetchEvents();
-                closeModal();
-                alert('Activity saved successfully!');
-            }
-        }
-    } catch (error) {
-        console.error('Error saving activity:', error);
-        alert('Failed to save activity. Please try again.');
-    }
-}
+        escape() {
+            if (this.showForm) this.closeForm();
+            else if (this.showDetails) this.closeDetails();
+        },
+        openDetails(group) {
+            this.details = group;
+            this.removeId = null;
+            this.error = '';
+            this.showDetails = true;
+            this.$nextTick(() => this.$refs.detailsClose.focus());
+        },
+        closeDetails() { this.showDetails = false; this.removeId = null; this.error = ''; },
+        // a new activity: from the day chosen (or the one on screen) to the end of its month
+        // «+ Add activity»: activities are assigned on their own screen, so both always say the same
+        // (App\Services\CalendarSync); the calendar only adds notices
+        openAdd(date) {
+            this.closeDetails();
+            this.chooser = { date: date || this.cursor, class_id: this.cls === 'all' ? '' : this.cls };
+            this.showChooser = true;
+            this.$nextTick(() => this.$refs.chooserClass.focus());
+        },
+        // a screen of the chosen class's level, as the menu opens it
+        screenUrl(url) {
+            const cls = this.classes.find((c) => c.id === Number(this.chooser.class_id));
+            return url + (url.includes('?') ? '&' : '?') + 'level=' + (cls ? cls.level : '');
+        },
+        // a notice: from the day chosen (or the one on screen) to the end of its month
+        openNotice() {
+            const first = this.chooser.date || this.cursor;
+            const d = parse(first);
+            this.showChooser = false;
+            this.form = Object.assign(blank(), { class_id: this.chooser.class_id, start: first, notice: true,
+                last: iso(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0))) });
+            this.showForm = true;
+            this.$nextTick(() => this.$refs.formTitle.focus());
+        },
+        openEdit(row) {
+            this.closeDetails();
+            this.form = Object.assign(blank(), { id: row.id, title: row.source === 'calendar' ? row.stored : row.title, stored: row.stored,
+                locked: row.source !== 'calendar', source: row.source, class_id: row.class_id || '', notice: row.notice, grade: row.grade,
+                position: row.required ? 'required' : 'optional', start: row.start, last: row.last, description: row.description || '' });
+            this.showForm = true;
+            this.$nextTick(() => this.$refs.formTitle.focus());
+        },
+        closeForm() { this.showForm = false; this.error = ''; },
+        save() {
+            const f = this.form;
+            if (!f.locked && !f.title.trim()) { this.error = T.need_title; return; }
+            if (!f.class_id) { this.error = T.need_class; return; }
+            if (!f.start || !f.last) { this.error = T.need_days; return; }
+            if (f.last < f.start) { this.error = T.last_before_first; return; }
 
-// Show Activity Details
-function showEventDetails(event) {
-
-    // ✅ NO manipulation needed anymore
-    let displayEnd = event.end || event.start;
-
-    const details = `
-        <div class="event-detail">
-            <strong>Title</strong>
-            <div>${event.title}</div>
-        </div>
-
-        ${event.extendedProps.class ? `
-            <div class="event-detail">
-                <strong>Class</strong>
-                <div>${event.extendedProps.class}</div>
-            </div>
-        ` : ''}
-
-        ${event.extendedProps.position ? `
-            <div class="event-detail">
-                <strong>Position</strong>
-                <div>${event.extendedProps.position}</div>
-            </div>
-        ` : ''}
-
-        <div class="event-detail">
-            <strong>Start Date</strong>
-            <div>${formatDate(event.start)}</div>
-        </div>
-
-        <div class="event-detail">
-            <strong>End Date</strong>
-            <div>${formatDate(displayEnd)}</div>
-        </div>
-
-        ${event.extendedProps.description ? `
-            <div class="event-detail">
-                <strong>Description</strong>
-                <div>${event.extendedProps.description}</div>
-            </div>
-        ` : ''}
-    `;
-    
-    document.getElementById('eventDetails').innerHTML = details;
-    document.getElementById('viewModal').classList.add('show');
-}
-
-// Close View Modal
-function closeViewModal() {
-    document.getElementById('viewModal').classList.remove('show');
-    currentEvent = null;
-}
-
-// Edit Activity
-/*function editEvent() {
-    if (!currentEvent) return;
-    
-    // Store event data before closing modal
-    const eventToEdit = {
-        id: currentEvent.id,
-        title: currentEvent.title,
-        activitys: currentEvent.extendedProps.activitys || '',
-        activityType: currentEvent.extendedProps.activityType || '',
-        class: currentEvent.extendedProps.class || '',
-        position: currentEvent.extendedProps.position || '',
-        repeat_activity: currentEvent.extendedProps.repeat_activity || false,
-        start: currentEvent.start,
-        end: currentEvent.end || currentEvent.start,
-        description: currentEvent.extendedProps.description || '',
-        backgroundColor: currentEvent.backgroundColor || '#00c4b4'
-    };
-    
-    closeViewModal();
-    
-    // Use stored data to populate form
-    document.getElementById('modalTitle').textContent = 'Edit Activity';
-    document.getElementById('eventId').value = eventToEdit.id;
-    document.getElementById('eventTitle').value = eventToEdit.title;
-    //document.getElementById('activitys').value = eventToEdit.activitys;
-    //document.getElementById('activityType').value = eventToEdit.activityType;
-    setSelectValue('activitys', eventToEdit.activitys);
-    setSelectValue('activityType', eventToEdit.activityType);
-    //document.getElementById('eventClass').value = eventToEdit.class;
-    setSelectValue('eventClass', eventToEdit.eventClass);
-    document.getElementById('eventPosition').value = eventToEdit.position;
-    document.getElementById('repeatActivity').checked = eventToEdit.repeat_activity;
-    
-    // Show/hide end date based on repeat activity
-    const endDateGroup = document.getElementById('endDateGroup');
-    const endDateInput = document.getElementById('eventEnd');
-    if (eventToEdit.repeat_activity) {
-        endDateGroup.style.display = 'block';
-        endDateInput.required = true;
-    } else {
-        endDateGroup.style.display = 'block';
-        endDateInput.required = false;
-    }
-    
-    document.getElementById('eventStart').value = formatDateOnly(eventToEdit.start);
-    document.getElementById('eventEnd').value = formatDateOnly(eventToEdit.end);
-    document.getElementById('eventDescription').value = eventToEdit.description;
-    document.getElementById('eventColor').value = eventToEdit.backgroundColor;
-    
-    document.getElementById('eventModal').classList.add('show');
-    //console.log(eventToEdit.activitys, eventToEdit.activityType);
-}*/
-function editEvent() {
-    if (!currentEvent) return;
-
-    // ✅ Fix end date properly
-    let eventEnd = currentEvent.end;
-
-    // If end is null OR same-day event → use start
-    if (!eventEnd) {
-        eventEnd = currentEvent.start;
-    } else {
-        // ✅ Fix FullCalendar exclusive end date issue
-        eventEnd = new Date(eventEnd);
-        //eventEnd.setDate(eventEnd.getDate() - 1);
-        eventEnd.setDate(eventEnd.getDate());
-    }
-
-    const eventToEdit = {
-        id: currentEvent.id,
-        title: currentEvent.title,
-        activitys: currentEvent.extendedProps.activitys || '',
-        activityType: currentEvent.extendedProps.activityType || '',
-        class: currentEvent.extendedProps.classId || currentEvent.extendedProps.class || '',
-        position: currentEvent.extendedProps.position || '',
-        repeat_activity: currentEvent.extendedProps.repeat_activity || false,
-        start: currentEvent.start,
-        end: eventEnd,
-        description: currentEvent.extendedProps.description || '',
-        backgroundColor: currentEvent.backgroundColor || '#00c4b4',
-        
-    };
-console.log(currentEvent.extendedProps);
-    closeViewModal();
-
-    // Populate form
-    document.getElementById('modalTitle').textContent = 'Edit Activity';
-    document.getElementById('eventId').value = eventToEdit.id;
-    document.getElementById('eventTitle').value = eventToEdit.title;
-
-    setSelectValue('activitys', eventToEdit.activitys);
-    setSelectValue('activityType', eventToEdit.activityType);
-
-    // ✅ FIXED HERE
-    //setSelectValue('eventClass', eventToEdit.class);
-    setSelectValue('eventClass', eventToEdit.class?.toString());
-
-    document.getElementById('eventPosition').value = eventToEdit.position;
-    //document.getElementById('repeatActivity').checked = eventToEdit.repeat_activity;
-    document.getElementById('repeatActivity').checked = eventToEdit.repeat_activity == 1 || eventToEdit.repeat_activity === true;
-
-    const endDateGroup = document.getElementById('endDateGroup');
-    const endDateInput = document.getElementById('eventEnd');
-
-    // ✅ Always show end date (better UX)
-    endDateGroup.style.display = 'block';
-    endDateInput.required = false;
-
-    document.getElementById('eventStart').value = formatDateOnly(eventToEdit.start);
-    document.getElementById('eventEnd').value = formatDateOnly(eventToEdit.end);
-
-    document.getElementById('eventDescription').value = eventToEdit.description;
-    document.getElementById('eventColor').value = eventToEdit.backgroundColor;
-
-    document.getElementById('eventModal').classList.add('show');
-}
-function setSelectValue(selectId, value) {
-    const select = document.getElementById(selectId);
-    if (!select) return;
-
-    value = value ? value.toString() : "";
-
-    Array.from(select.options).forEach(option => {
-        option.selected = (option.value === value);
-    });
-}
-
-// Delete Event (Local) - NOT USED
-// function deleteEvent() {
-//     if (!currentEvent) return;
-//     
-//     if (!confirm('Are you sure you want to delete this event?')) return;
-//     
-//     events = events.filter(e => e.id !== currentEvent.id);
-//     saveEvents();
-//     currentEvent.remove();
-//     closeViewModal();
-// }
-
-// Delete Activity with API
-/*async function deleteEventAPI() {
-    if (!currentEvent) return;
-
-    if (!confirm('Are you sure you want to delete this activity?')) return;
-
-    try {
-        const response = await fetch(`${API_BASE_URL}/${currentEvent.id}`, {
-            method: 'DELETE',
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-            }
-        });
-
-        if (!response.ok) throw new Error('Failed to delete activity');
-
-        calendar.refetchEvents();
-        closeViewModal();
-        alert('Activity deleted successfully!');
-    } catch (error) {
-        console.error('Error deleting activity:', error);
-        alert('Failed to delete activity. Please try again.');
-    }
-}*/
-async function deleteEventAPI() {
-    if (!currentEvent) return;
-
-    // Close the details modal first
-    closeViewModal();
-
-    const deleteCode = Math.floor(1000 + Math.random() * 9000);
-
-    const { value: enteredCode } = await Swal.fire({
-        title: 'Delete Activity?',
-        html: `
-            <p>Enter this code to confirm deletion:</p>
-            <h2 style="color:red">${deleteCode}</h2>
-        `,
-        input: 'text',
-        inputPlaceholder: 'Enter confirmation code',
-        showCancelButton: true,
-        confirmButtonText: 'Delete',
-        cancelButtonText: 'Cancel',
-        allowOutsideClick: false,
-        inputValidator: (value) => {
-            if (!value) {
-                return 'Please enter the confirmation code';
-            }
-
-            if (value != deleteCode) {
-                return 'Confirmation code does not match';
-            }
-        }
-    });
-
-    if (!enteredCode || enteredCode != deleteCode) {
-        return;
-    }
-
-    try {
-        const response = await fetch(`${API_BASE_URL}/${currentEvent.id}`, {
-            method: 'DELETE',
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-            }
-        });
-
-        if (!response.ok) throw new Error('Failed to delete activity');
-
-        calendar.refetchEvents();
-
-        Swal.fire({
-            icon: 'success',
-            title: 'Deleted!',
-            text: 'Activity deleted successfully.',
-            timer: 2000,
-            showConfirmButton: false
-        });
-
-    } catch (error) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Error',
-            text: 'Failed to delete activity.'
-        });
-    }
-}
-// Update Event Time (after drag/resize) - Use API
-function updateEventTime(event) {
-    updateEventTimeAPI(event);
-}
-
-// Update Activity Time with API
-async function updateEventTimeAPI(event) {
-    try {
-        const response = await fetch(`${API_BASE_URL}/${event.id}`, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document
-                    .querySelector('meta[name="csrf-token"]')
-                    ?.content
-            },
-            body: JSON.stringify({
-                title: event.title,
-                class: event.extendedProps?.class || '',
-                position: event.extendedProps?.position || '',
-                repeat_activity: event.extendedProps?.repeat_activity || false,
-                start: event.start.toISOString().split('T')[0],
-                end: event.end
-                    ? event.end.toISOString().split('T')[0]
-                    : event.start.toISOString().split('T')[0],
-                description: event.extendedProps?.description || '',
-                backgroundColor: event.backgroundColor,
-                borderColor: event.borderColor
+            const color = this.colorOf(f.class_id);
+            this.busy = true;
+            this.error = '';
+            fetch(f.id ? config.api + '/' + f.id : config.api, {
+                method: f.id ? 'PUT' : 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf() },
+                body: JSON.stringify({
+                    title: f.locked ? f.stored : f.title.trim(),
+                    activitys: null,
+                    activityType: null,
+                    class: String(f.class_id),
+                    position: f.position,
+                    repeat_activity: false,
+                    start: f.start,
+                    // the calendar keeps the day after the last one
+                    end: iso(add(parse(f.last), 1)),
+                    description: f.description,
+                    backgroundColor: color,
+                    borderColor: color,
+                }),
             })
-        });
-
-        if (!response.ok) {
-            throw new Error('Failed to update activity');
-        }
-
-        console.log('Activity updated successfully');
-    } catch (error) {
-        console.error('Error updating activity:', error);
-        alert('Failed to update activity time. Please try again.');
-
-        // ⛔ revert drag/resize if API fails
-        event.revert();
-    }
+                .then((r) => { if (!r.ok) throw new Error(r.status); return this.reload(); })
+                .then(() => { this.closeForm(); this.flash(f.id ? T.saved : T.added); })
+                .catch(() => { this.error = T.not_saved; })
+                .finally(() => { this.busy = false; });
+        },
+        // deleting asks for a code, as it always did
+        askRemove(row) {
+            this.error = '';
+            this.typed = '';
+            this.removeCode = String(Math.floor(1000 + Math.random() * 9000));
+            this.removeId = row.id;
+        },
+        remove(row) {
+            if (this.typed.trim() !== this.removeCode) { this.error = T.wrong_code; return; }
+            this.busy = true;
+            this.error = '';
+            fetch(config.api + '/' + row.id, { method: 'DELETE', headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf() } })
+                .then((r) => { if (!r.ok) throw new Error(r.status); return this.reload(); })
+                .then(() => { this.closeDetails(); this.flash(T.deleted); })
+                .catch(() => { this.error = T.not_deleted; })
+                .finally(() => { this.busy = false; });
+        },
+        reload() {
+            return fetch(config.reload, { headers: { 'Accept': 'application/json' } })
+                .then((r) => (r.ok ? r.json() : Promise.reject(r)))
+                .then((rows) => { this.rows = rows; });
+        },
+        flash(text) {
+            this.notice = text;
+            clearTimeout(this.noticeTimer);
+            this.noticeTimer = setTimeout(() => { this.notice = ''; }, 4000);
+        },
+    };
 }
-
-// Format date for date input (YYYY-MM-DD)
-function formatDateOnly(date) {
-    const d = new Date(date);
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
-}
-
-// Format date for datetime-local input
-function formatDateTimeLocal(date) {
-    const d = new Date(date);
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    const hours = String(d.getHours()).padStart(2, '0');
-    const minutes = String(d.getMinutes()).padStart(2, '0');
-    return `${year}-${month}-${day}T${hours}:${minutes}`;
-}
-
-// Format date for display
-function formatDate(date) {
-    if (!date) return '';
-    const d = new Date(date);
-    return d.toLocaleString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric'
-    });
-}
-
-// Format date for display with time
-function formatDateTime(date) {
-    if (!date) return '';
-    const d = new Date(date);
-    return d.toLocaleString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-    });
-}
-
-// Get contrast color for text based on background
-function getContrastColor(hexColor) {
-    // Convert hex to RGB
-    const r = parseInt(hexColor.substr(1, 2), 16);
-    const g = parseInt(hexColor.substr(3, 2), 16);
-    const b = parseInt(hexColor.substr(5, 2), 16);
-    
-    // Calculate luminance
-    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    
-    // Return white for dark backgrounds, black for light backgrounds
-    return luminance > 0.5 ? '#000000' : '#ffffff';
-}
-
-// Close modals on outside click
-document.getElementById('eventModal').addEventListener('click', function(e) {
-    if (e.target === this) closeModal();
-});
-
-document.getElementById('viewModal').addEventListener('click', function(e) {
-    if (e.target === this) closeViewModal();
-});
 </script>
+{{-- the Admin layout doesn't load Alpine; the students' layout loads this same one --}}
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 @endpush

@@ -101,6 +101,13 @@
         transform: translateY(-2px);
     }
 
+    /* The NPO whose heart pin was clicked on the city map (CityController::npoRoute) */
+    .npo-card:target {
+        outline: 3px solid #E0523A;
+        outline-offset: 2px;
+        scroll-margin-top: 90px;
+    }
+
     /* ── Grid card ── */
     .grid-view .npo-card {
         display: flex;
@@ -309,8 +316,7 @@
 <!-- NPO Cards -->
 <div id="npo-grid" class="list-view">
 @foreach($npos as $npo)
-<!-- Card 1: Animal Shelter -->
-    <div class="npo-card">
+    <div class="npo-card" id="npo-{{ $npo->slug }}">
         <img src="{{ asset('public/uploads/npos/'.$npo->image) }}" class="card-img" alt="{{ ct('activities', $npo->name) }}">
         <div class="card-body">
             <span class="npo-badge">{{ ct('activities', $npo->category) }}</span>

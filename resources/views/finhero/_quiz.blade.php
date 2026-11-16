@@ -4,26 +4,44 @@
      why (not to hybrid classes); all right, the Task is done. Needs $activityKey (task_6...).
      A question with 'chart' => 'shift' (Task 14) draws supply and demand: the option picked moves its line
      and the chart shows where the prices go. finhero/quiz/<key>-after, if there is one, comes once the answers
-     are right (Task 15: choosing the health insurance plan, check({ plan }) - 'choose' keeps the finish away). --}}
+     are right (Task 15: choosing the health insurance plan, check({ plan }) - 'choose' keeps the finish away).
+     2026-11-15 (Daniel: "añadir a las actividades viejas y nuevas el nivel correspondiente de PISA ... con ayuda
+     al final, con las imágenes correspondientes"): the task's PISA levels under its title, a question's own level
+     and picture ('pisa', 'image': the PISA tasks, Finhero\Pisa\*), the task's picture (public/images/finhero/<key>/
+     scene.*, App\Support\FinheroPicture) and the help at the end, opened when an answer isn't right - not in
+     hybrid classes, which inform and don't explain. --}}
 @php
-    $quizKey = \App\Services\Finhero\QuizTasks::ALL[$activityKey]['key'];
-    // the topic's texts: compound.php or inflation.php
-    $quizText = \App\Services\Finhero\QuizTasks::ALL[$activityKey]['lang'] . '.' . $quizKey;
+    $quizTask = \App\Services\Finhero\QuizTasks::ALL[$activityKey];
+    $quizKey = $quizTask['key'];
+    // the topic's texts: compound.php, inflation.php... or the task's own file (pisa_prices.php)
+    $quizText = $quizTask['text'] ?? $quizTask['lang'] . '.' . $quizKey;
     $stage = \App\Services\Finhero\QuizTasks::stage($activityKey, (int) auth()->id());
     $questions = \App\Services\Finhero\QuizTasks::forPage(\App\Services\Finhero\QuizTasks::questions($activityKey, (int) auth()->id()));
+    $scene = $stage['scene'] ?? \App\Support\FinheroPicture::url($quizKey, 'scene');
+    $help = \App\Support\Hybrid::on() ? [] : ($stage['help'] ?? []);
 @endphp
 <div class="zq">
-    <h1 class="zq-title"><span aria-hidden="true">{{ \App\Services\Finhero\QuizTasks::ALL[$activityKey]['icon'] }}</span> {{ __($quizText . '.title') }}</h1>
+    <h1 class="zq-title"><span aria-hidden="true">{{ $quizTask['icon'] }}</span> {{ __($quizText . '.title') }}</h1>
+    <p class="zq-level">@include('finhero._pisa-level')</p>
 
     <section class="zq-card"><p style="margin:0">{{ __($quizText . '.' . ($stage['intro_key'] ?? 'intro'), $stage['intro'] ?? []) }}</p></section>
 
+    @if ($scene)
+        <img class="zq-scene" src="{{ $scene }}" alt="">
+    @endif
+
     @includeIf('finhero.quiz.' . $quizKey)
 
-    <section class="zq-card" aria-labelledby="zq-questions" x-data="zqQuiz(@js(['url' => route('finhero.quiz.answers', str_replace('_', '-', $activityKey)), 'questions' => $questions, 'error' => __('quiz.error'), 'chart' => $stage['chart'] ?? null]))">
+    <section class="zq-card" aria-labelledby="zq-questions" x-data="zqQuiz(@js(['url' => route('finhero.quiz.answers', str_replace('_', '-', $activityKey)), 'questions' => $questions, 'error' => __('quiz.error'), 'chart' => $stage['chart'] ?? null, 'pisa' => __('quiz.pisa')]))">
         <h2 id="zq-questions">{{ __('quiz.questions') }}</h2>
         <template x-for="(q, qi) in cfg.questions" :key="qi">
             <fieldset class="zq-q" :class="result && (result.right[qi] ? 'is-right' : 'is-wrong')">
-                <legend x-text="(qi + 1) + '. ' + q.text"></legend>
+                <legend><span class="zq-qpisa" x-show="q.pisa" x-text="cfg.pisa.replace(':level', q.pisa)"></span><span x-text="(qi + 1) + '. ' + q.text"></span></legend>
+                {{-- the picture once: a question with the one before's points back up to it --}}
+                <template x-if="q.image && (qi === 0 || cfg.questions[qi - 1].image !== q.image)">
+                    <img class="zq-img" :src="q.image" :alt="q.alt">
+                </template>
+                <p class="zq-same" x-show="q.image && qi > 0 && cfg.questions[qi - 1].image === q.image">↑ {{ __('quiz.same_picture') }}</p>
                 <template x-if="q.chart === 'shift'">
                     {{-- supply (blue) and demand (orange); the one the option moves leaves its old place dashed --}}
                     <svg class="zq-shift" viewBox="0 0 320 226" role="img" :aria-label="cfg.chart.title + ': ' + meet(qi).p">
@@ -60,6 +78,16 @@
         @includeIf('finhero.quiz.' . $quizKey . '-after')
         <button type="button" class="themeBtn" @click="check()" x-bind:disabled="busy" x-show="!(result && result.done)">{{ __('quiz.check') }}</button>
         <div x-show="result && result.done && !result.choose" x-cloak>@include('partials.finish')</div>
+        @if ($help)
+            <details class="zq-help" x-ref="help">
+                <summary>{{ __('quiz.help') }}</summary>
+                <ol>
+                    @foreach ($help as $line)
+                        <li>{{ $line }}</li>
+                    @endforeach
+                </ol>
+            </details>
+        @endif
     </section>
 </div>
 
@@ -90,6 +118,16 @@
     .zq-why { margin: 4px 0 0; font-size: 14px; color: #0B7A55; }
     .zq-msg { font-weight: 700; color: #8E1F25; }
     .zq-msg.is-done { color: #0B7A55; }
+    /* the PISA levels, the pictures and the help (2026-11-15) */
+    .zq-level { margin: -8px 0 14px; }
+    .zq-qpisa { display: block; width: max-content; margin-bottom: 4px; padding: 2px 9px; border-radius: 999px; background: #E7F6F1; color: #0B5E47; font-size: 13px; font-weight: 700; }
+    .zq-scene { display: block; width: 100%; height: auto; margin: 0 0 16px; border-radius: 16px; }
+    .zq-img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 0 10px; border-radius: 12px; }
+    .zq-same { margin: 0 0 8px; font-size: 14px; color: #5E7069; }
+    .zq-help { margin-top: 16px; padding: 12px 16px; border: 1px solid #D2DDDB; border-radius: 12px; background: #F7FAF9; }
+    .zq-help summary { font-weight: 700; cursor: pointer; }
+    .zq-help ol { margin: 10px 0 0; padding-left: 22px; list-style: decimal; }
+    .zq-help li { margin-bottom: 6px; }
     /* Task 14's supply and demand */
     .zq-shift { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 0 10px; }
     .zq-axis { stroke: #4F625B; stroke-width: 1.5; }
@@ -138,6 +176,8 @@
                     if (!response.ok) throw new Error(response.status);
                     this.result = await response.json();
                     this.message = this.result.message;
+                    // an answer that isn't right yet opens the help at the end
+                    if (!this.result.done && this.$refs.help) this.$refs.help.open = true;
                 } catch (e) {
                     this.message = cfg.error;
                 }

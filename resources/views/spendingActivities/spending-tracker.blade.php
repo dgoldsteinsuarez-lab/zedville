@@ -857,6 +857,7 @@
 @endsection
 
 @push('scripts')
+    @include('partials.receipt-link')
     <script>
         // Texts in the student's language (lang/<language>/shop.php).
         const T = @json(__('shop'));
@@ -1228,7 +1229,7 @@
                     }
                     // paid with the credit card: what is left on it (partials/pay-with)
                     document.getElementById('deliveryMessage').innerHTML = ((window.zvPaidWith && zvPaidWith(res)) || t(T.payment_done, { amount: res.total_text, balance: res.balance_text }))
-                        + (res.list_message ? '<br><strong>' + res.list_message + '</strong>' : '');
+                        + (res.list_message ? '<br><strong>' + res.list_message + '</strong>' : '') + zvReceiptLink(res);
                     document.getElementById('overlay').classList.add('show');
                     resetCart();
                 })

@@ -37,6 +37,9 @@ return [
         'Saver bonus: welcome to the Intermediate' => 'Saver bonus: welcome to the Intermediate',
         'Saver bonus: the quarter' => 'Saver bonus: the quarter\'s',
         'Health insurance premium' => 'Health insurance premium',
+        // the Intermediate's youth tax (App\Services\YouthTax)
+        'Youth tax withheld' => 'Youth tax withheld',
+        'Tax refund' => 'Tax refund',
         'Unexpected expense: broken arm' => 'Unexpected expense: broken arm',
         'Unexpected expense: dental filling' => 'Unexpected expense: dental filling',
         'Unexpected expense: washing machine' => 'Unexpected expense: washing machine',

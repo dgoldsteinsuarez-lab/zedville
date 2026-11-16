@@ -14,6 +14,7 @@
 <div class="zb-page">
     @include('bank.partials.nav')
 
+    @if ($requests)
     <div class="zb-grid zb-grid--2">
         <section class="zb-card" aria-labelledby="zl-terms">
             <h2 id="zl-terms">{{ __('loans.facts_title') }}</h2>
@@ -58,6 +59,13 @@
             </form>
         </section>
     </div>
+    @else
+        {{-- the Intermediate: a simple loan only to pay an emergency or a fraud (LevelFeatures 'loan_requests' off) --}}
+        <section class="zb-card" aria-labelledby="zl-simple">
+            <h2 id="zl-simple">{{ __('loans.simple_title') }}</h2>
+            <p class="zb-muted">{{ __('loans.simple_text') }}</p>
+        </section>
+    @endif
 
     <section class="zb-card" aria-labelledby="zl-yours" style="margin-top:16px">
         <h2 id="zl-yours">{{ __('loans.yours') }}</h2>

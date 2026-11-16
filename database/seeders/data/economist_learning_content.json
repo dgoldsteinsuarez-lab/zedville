@@ -1,0 +1,2583 @@
+{
+  "level": "Advance Economist",
+  "login_months": [
+    {
+      "month": 1,
+      "theme": "Markets: supply and demand",
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Which of these shifts the demand curve for cinema tickets to the left?",
+          "options": [
+            "Cinema tickets themselves get dearer",
+            "Popcorn at the cinema gets much cheaper",
+            "Watching films at home gets cheaper",
+            "People in Zedville start earning more"
+          ],
+          "correct": 2,
+          "note": "Shifts in demand: a cheaper substitute shifts demand to the left; a change in the ticket's own price is a movement along the curve."
+        },
+        {
+          "type": "mcq",
+          "question": "Coffee gets much dearer in Zedville. What happens in the market for tea, a substitute?",
+          "options": [
+            "Its demand shifts to the right, so its price tends to rise",
+            "Its demand shifts to the left, so its price tends to fall",
+            "Nothing: they are two different markets",
+            "Its supply shifts to the right, so its price falls"
+          ],
+          "correct": 0,
+          "note": "Substitutes: when one good gets dearer, demand for its substitute rises (coffee and tea)."
+        },
+        {
+          "type": "mcq",
+          "question": "When incomes fall in a crisis, families eat out less and buy more of the cheapest pasta. In economics, the cheapest pasta is…",
+          "options": [
+            "A normal good: people buy more of it when incomes rise",
+            "An inferior good: people buy more of it when incomes fall",
+            "A luxury good: people buy it only when they are rich",
+            "A public good: everyone can use it for free"
+          ],
+          "correct": 1,
+          "note": "Demand and income: an inferior good is bought more when incomes fall; a normal good, when they rise."
+        },
+        {
+          "type": "mcq",
+          "question": "New machines let Zedville's furniture workshops make chairs at a lower cost. What happens in the market for chairs?",
+          "options": [
+            "Demand shifts to the right: the price rises",
+            "Supply shifts to the left: the price rises and fewer chairs are sold",
+            "Nothing changes until people want more chairs",
+            "Supply shifts to the right: the price falls and more chairs are sold"
+          ],
+          "correct": 3,
+          "note": "Shifts in supply: lower production costs (better technology) shift supply to the right."
+        },
+        {
+          "type": "mcq",
+          "question": "What is a market's equilibrium price?",
+          "options": [
+            "The price at which quantity demanded equals quantity supplied",
+            "The highest price that any buyer in the market is willing to pay",
+            "The price that the City Hall sets for each product in the city",
+            "The price that gives sellers the biggest possible profit"
+          ],
+          "correct": 0,
+          "note": "Market equilibrium: quantity demanded equals quantity supplied."
+        },
+        {
+          "type": "mcq",
+          "question": "Tickets for a concert in Zedville's park cost 30 zeds. At that price 5,000 fans want a ticket, but there are only 2,000. What is this?",
+          "options": [
+            "A surplus of 3,000 tickets",
+            "The market is in equilibrium",
+            "A shortage of 3,000 tickets",
+            "A shortage of 7,000 tickets"
+          ],
+          "correct": 2,
+          "note": "Shortage (excess demand): below the equilibrium price, quantity demanded exceeds quantity supplied (5,000 − 2,000)."
+        },
+        {
+          "type": "mcq",
+          "question": "At 2 zeds a kilo, 900 kilos of tomatoes are offered for sale each week, but people only want to buy 600. What will tend to happen?",
+          "options": [
+            "A shortage of 300 kilos pushes the price up",
+            "A surplus of 300 kilos pushes the price down",
+            "A surplus of 300 kilos pushes the price up",
+            "Nothing: the market is in equilibrium"
+          ],
+          "correct": 1,
+          "note": "Surplus (excess supply): above the equilibrium price, sellers cut prices to sell what is left (900 − 600)."
+        },
+        {
+          "type": "mcq",
+          "question": "Over the same six months, more people in Zedville want electric bikes and new factories start making them. What can we say for sure?",
+          "options": [
+            "The price rises and fewer bikes are sold than before",
+            "The price falls and fewer bikes are sold than before",
+            "Nothing changes, because the two effects cancel out",
+            "More bikes are sold; the price may go up or down"
+          ],
+          "correct": 3,
+          "note": "Both curves shift to the right: the quantity rises for sure; the price depends on which shift is bigger."
+        },
+        {
+          "type": "true_false",
+          "question": "If people expect phones to get dearer next month, the demand for phones can rise today.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "Shifts in demand: expectations about future prices."
+        },
+        {
+          "type": "true_false",
+          "question": "When the price of a good rises, its supply curve shifts to the right.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "Movement along the supply curve: a higher price raises the quantity supplied; the curve only shifts when costs, technology or the number of sellers change."
+        }
+      ]
+    },
+    {
+      "month": 2,
+      "theme": "Prices and elasticity",
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "What does the price elasticity of demand measure?",
+          "options": [
+            "How fast prices rise across the whole economy every year",
+            "How much the quantity demanded reacts to a change in price",
+            "How much profit a seller makes on every single unit it sells",
+            "How many sellers are competing with each other in a market"
+          ],
+          "correct": 1,
+          "note": "Price elasticity of demand (PED): how strongly the quantity demanded responds to a change in price."
+        },
+        {
+          "type": "mcq",
+          "question": "Electricity in Zedville went up 15%, but families used almost the same amount. What does this say about the demand for electricity?",
+          "options": [
+            "It is price elastic: people cut back a lot",
+            "Its curve shifted to the left",
+            "It is price inelastic: the quantity hardly changes",
+            "It is perfectly elastic: nobody buys at the new price"
+          ],
+          "correct": 2,
+          "note": "Price-inelastic demand: a necessity with few substitutes (electricity, up 15% in the Statistics Office's chart)."
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these usually has the most price-elastic demand?",
+          "options": [
+            "Bread",
+            "Petrol",
+            "Medicine for a long-term illness",
+            "A holiday trip abroad"
+          ],
+          "correct": 3,
+          "note": "What makes demand elastic: luxuries that can wait and have many substitutes are elastic; necessities are inelastic."
+        },
+        {
+          "type": "mcq",
+          "question": "Taxi fares in Zedville go up 10%, and the number of rides falls 25%. What is the price elasticity of demand (ignoring the minus sign), and what does it mean?",
+          "options": [
+            "2.5: demand is elastic",
+            "0.4: demand is inelastic",
+            "2.5: demand is inelastic",
+            "0.4: demand is elastic"
+          ],
+          "correct": 0,
+          "note": "PED = % change in quantity demanded ÷ % change in price = 25 ÷ 10 = 2.5; above 1, demand is elastic."
+        },
+        {
+          "type": "mcq",
+          "question": "Zedville's bakeries raise the price of a loaf from 2 to 2.20 zeds, and people buy 950 loaves a day instead of 1,000. What happens to the bakeries' revenue?",
+          "options": [
+            "It falls from 2,000 to 1,900 zeds a day",
+            "It rises from 2,000 to 2,200 zeds a day",
+            "It stays at 2,000 zeds a day",
+            "It rises from 2,000 to 2,090 zeds a day"
+          ],
+          "correct": 3,
+          "note": "Total revenue = price × quantity: 2.20 × 950 = 2,090. With inelastic demand, a price rise raises revenue."
+        },
+        {
+          "type": "mcq",
+          "question": "Olive oil got much dearer after the drought, yet the olive groves couldn't produce much more within six months. Why?",
+          "options": [
+            "New trees take years to bear fruit: short-run supply is inelastic",
+            "The growers don't want to earn any more money from the higher price",
+            "Demand for olive oil is perfectly elastic, so nobody buys it now",
+            "The City Hall decides how much oil the olive groves may produce"
+          ],
+          "correct": 0,
+          "note": "Price elasticity of supply (PES): low in the short run when production takes a long time to expand."
+        },
+        {
+          "type": "mcq",
+          "question": "Petrol gets 20% dearer. Why do people usually cut back on petrol more after five years than in the first six months?",
+          "options": [
+            "Petrol stations close down over the years, so it is harder to buy",
+            "In time they switch to buses, bikes or cars that use less fuel",
+            "The price of petrol always goes back down by itself after a while",
+            "After a few years people simply forget about the price rise"
+          ],
+          "correct": 1,
+          "note": "Time and PED: demand becomes more elastic in the long run, as people find substitutes."
+        },
+        {
+          "type": "mcq",
+          "question": "Demand for bread in general is price inelastic. Yet if just one bakery raises its prices, it can lose many customers. Why?",
+          "options": [
+            "Bread is a luxury good",
+            "People stop eating bread altogether",
+            "The other bakeries' bread is a close substitute",
+            "That bakery's supply curve shifts to the right"
+          ],
+          "correct": 2,
+          "note": "Substitutes and PED: demand for one seller's product is far more elastic than demand for the product as a whole."
+        },
+        {
+          "type": "true_false",
+          "question": "Goods that take only a tiny share of your income, like salt, tend to have price-inelastic demand.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "What makes demand inelastic: the good takes a small share of income."
+        },
+        {
+          "type": "true_false",
+          "question": "Raising its prices always increases a shop's revenue.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "PED and revenue: a price rise raises revenue only if demand is inelastic; if demand is elastic, revenue falls."
+        }
+      ]
+    },
+    {
+      "month": 3,
+      "theme": "Market failure: externalities and public goods",
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "A factory pours waste into the river, and people downstream can no longer fish or swim there. What is this, in economics?",
+          "options": [
+            "A positive externality: a benefit for people outside the deal",
+            "A public good: something everyone can use",
+            "A shortage: buyers want more than is sold",
+            "A negative externality: a cost for people outside the deal"
+          ],
+          "correct": 3,
+          "note": "Negative externality of production: a cost borne by third parties."
+        },
+        {
+          "type": "mcq",
+          "question": "Why does a factory that pollutes a river usually produce more than is best for society?",
+          "options": [
+            "The harm isn't in its costs, so its prices are too low",
+            "People dislike its products, so it must cut its prices",
+            "It pays too much in taxes, so it has to sell a lot more",
+            "Demand for its products is price elastic, so it sells more"
+          ],
+          "correct": 0,
+          "note": "Negative externality: the factory's private cost is below the cost to society, so the market overproduces."
+        },
+        {
+          "type": "mcq",
+          "question": "Zedville has no public health care, so families pay for their own flu vaccines. A vaccine also protects the people around you. What does economics predict?",
+          "options": [
+            "Too many people get vaccinated, because vaccines are so cheap",
+            "Too few get vaccinated: each person weighs only their own benefit",
+            "Exactly the right number of people get vaccinated, as in any market",
+            "Nobody gets vaccinated, because vaccines are a public good"
+          ],
+          "correct": 1,
+          "note": "Positive externality of consumption: without help, the market under-consumes (vaccines; Zedville has no public health care)."
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these is a public good?",
+          "options": [
+            "A bus ticket",
+            "A meal at a restaurant",
+            "The street lights in your street",
+            "A place at a school that charges fees"
+          ],
+          "correct": 2,
+          "note": "Public goods: non-rival and non-excludable (street lights, paid for with Zedville's taxes)."
+        },
+        {
+          "type": "mcq",
+          "question": "What does it mean that a street light is non-excludable?",
+          "options": [
+            "Its light gets weaker when more and more people use it",
+            "Only people who pay their taxes are able to see its light",
+            "It can be switched off at any time by the City Hall",
+            "Nobody can be kept from its light, even without paying"
+          ],
+          "correct": 3,
+          "note": "Non-excludability: people who don't pay can't be kept from benefiting."
+        },
+        {
+          "type": "mcq",
+          "question": "Why are Zedville's police and street lights paid for with taxes instead of being sold by private firms?",
+          "options": [
+            "Non-payers benefit too, so few would pay: the free-rider problem",
+            "They cost nothing to provide, so nobody could charge for them",
+            "Only rich people use them, and they pay the most taxes",
+            "Private firms can't make lamps or train police officers"
+          ],
+          "correct": 0,
+          "note": "The free-rider problem: why public goods are paid for with taxes (Zedville: police, firefighters, street lights)."
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose the City Hall wants a factory to stop polluting the river so much. Which policy makes the factory pay for the harm it causes?",
+          "options": [
+            "A subsidy for every unit of goods it produces",
+            "A tax on each tonne of waste it pours out",
+            "A maximum price for everything it sells",
+            "Free electricity for the factory's machines"
+          ],
+          "correct": 1,
+          "note": "Correcting a negative externality: a tax on the harm itself (a Pigouvian tax)."
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these is a negative externality of consumption?",
+          "options": [
+            "A factory that pours waste into the river every day",
+            "Someone on your street planting a beautiful garden",
+            "Car journeys that cause jams and fumes for others",
+            "A family paying school fees every month"
+          ],
+          "correct": 2,
+          "note": "Externalities of consumption against production: here the harm comes from using a good (driving)."
+        },
+        {
+          "type": "true_false",
+          "question": "When one more person walks down a lit street, there is less light for everyone else.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "Non-rivalry: one person's use doesn't reduce what is left for others."
+        },
+        {
+          "type": "true_false",
+          "question": "Education creates a positive externality: when more people are well educated, everyone else benefits too.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "Positive externality: education also benefits third parties (more skills, more ideas)."
+        }
+      ]
+    },
+    {
+      "month": 4,
+      "theme": "Government intervention: taxes, subsidies, maximum and minimum prices",
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Suppose an indirect tax of 1 zed is put on every sugary drink sold in Zedville. What happens to the supply curve of sugary drinks?",
+          "options": [
+            "It shifts to the right: more drinks are offered at every price",
+            "It shifts down by 1 zed: drinks get cheaper for everyone",
+            "It shifts up by 1 zed: each drink costs 1 zed more to sell",
+            "It stays where it is: taxes don't affect supply at all"
+          ],
+          "correct": 2,
+          "note": "Indirect tax: a tax per unit shifts the supply curve up by the amount of the tax."
+        },
+        {
+          "type": "mcq",
+          "question": "A sugary drink cost 2 zeds. After a new tax of 1 zed per drink, it costs 2.70 zeds. Who really pays the tax?",
+          "options": [
+            "Customers pay all of it, because the price rose",
+            "Customers pay 0.70 zeds and shops 0.30 zeds",
+            "Customers pay 0.30 zeds and shops 0.70 zeds",
+            "Shops pay all of it, because they hand it to the Tax Office"
+          ],
+          "correct": 1,
+          "note": "Tax incidence: buyers pay the rise in price (0.70); sellers keep 1.70 instead of 2 (0.30)."
+        },
+        {
+          "type": "mcq",
+          "question": "Demand for petrol is very price inelastic. If petrol is taxed, who ends up paying most of the tax?",
+          "options": [
+            "Drivers, because they keep buying almost the same amount",
+            "Petrol stations, because they can't raise their prices",
+            "Nobody: the price of petrol stays the same",
+            "Petrol stations and drivers, exactly half each"
+          ],
+          "correct": 0,
+          "note": "Tax incidence and PED: the more inelastic the demand, the bigger the share of the tax that buyers pay."
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose the City Hall paid bus companies 0.50 zeds for every ticket sold, to cut traffic and fumes. What would usually happen?",
+          "options": [
+            "Tickets would get dearer and fewer people would take the bus",
+            "Nothing, because the money goes to the companies, not to passengers",
+            "The demand for buses would shift to the left",
+            "Supply would shift to the right: cheaper tickets and more passengers"
+          ],
+          "correct": 3,
+          "note": "Subsidy: it shifts supply to the right, lowering the price and raising the quantity; used for positive externalities."
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose the City Hall set a maximum rent for flats, below the market rent. What is the most likely result?",
+          "options": [
+            "More people want to rent than there are flats: a shortage",
+            "Many flats stay empty because nobody wants them: a surplus",
+            "Rents rise even faster than they did before the cap",
+            "Many more flats are built, so that more can be rented out"
+          ],
+          "correct": 0,
+          "note": "Maximum price (price ceiling) below equilibrium: a shortage (a rent cap)."
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose the City Hall set a maximum rent below the market rent. Who would gain from it?",
+          "options": [
+            "Flat owners, who earn more rent",
+            "Everyone looking for a flat, who now finds one quickly",
+            "People who already rent a flat, who pay less",
+            "The Tax Office, which collects more"
+          ],
+          "correct": 2,
+          "note": "Maximum price: who wins (tenants who already have a flat pay less) and who loses (those still looking, and flat owners)."
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose Zedland's government set a minimum wage for young people, above the market wage. In the supply and demand model, what can happen?",
+          "options": [
+            "Firms want to hire many more young people than they did before",
+            "More young people want jobs than firms offer: unemployment",
+            "Young people's wages fall below what they earned before",
+            "There are not enough young people to fill all the jobs"
+          ],
+          "correct": 1,
+          "note": "Minimum price in the labour market: in the basic model, a minimum wage above the market wage causes an excess supply of labour (unemployment)."
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose Zedland's government guaranteed dairy farms a minimum price for milk, above the equilibrium price. What would happen?",
+          "options": [
+            "There would be a shortage of milk in the shops",
+            "Milk would get cheaper in the shops for every family",
+            "Farms would produce less milk than before the guarantee",
+            "Farms would make more milk than people buy: a surplus"
+          ],
+          "correct": 3,
+          "note": "Minimum price (price floor) above equilibrium: a surplus, which the government often has to buy up."
+        },
+        {
+          "type": "true_false",
+          "question": "A maximum price set above the equilibrium price causes a shortage.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "A maximum price above equilibrium doesn't bind: the market price stays where it is."
+        },
+        {
+          "type": "true_false",
+          "question": "With a minimum wage above the market wage, the workers who keep their jobs earn more.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "Minimum wage: who wins (those who keep their jobs earn more) and who can lose (those who don't find one)."
+        }
+      ]
+    },
+    {
+      "month": 5,
+      "theme": "The economy's goals: growth, jobs and stable prices",
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "What does a country's GDP measure?",
+          "options": [
+            "The total amount of money its government collects in taxes each year",
+            "How much new money its central bank prints each year",
+            "How fast the prices of its goods and services rise",
+            "The value of the final goods and services it produces in a year"
+          ],
+          "correct": 3,
+          "note": "GDP (gross domestic product): the value of the final goods and services produced in a country in a period."
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland's GDP in zeds (nominal GDP) grew 7% this year, and prices rose 5% on average. About how much did real GDP grow?",
+          "options": [
+            "About 12%",
+            "About 2%",
+            "About 7%",
+            "About 35%"
+          ],
+          "correct": 1,
+          "note": "Real against nominal GDP: real growth ≈ nominal growth − inflation (7% − 5% ≈ 2%)."
+        },
+        {
+          "type": "mcq",
+          "question": "In Zedville, 38,000 people have a job and 2,000 have none but are looking for one. What is the unemployment rate?",
+          "options": [
+            "2%",
+            "5.3%",
+            "5%",
+            "20%"
+          ],
+          "correct": 2,
+          "note": "Unemployment rate = unemployed ÷ labour force (employed + unemployed) = 2,000 ÷ 40,000 = 5%."
+        },
+        {
+          "type": "mcq",
+          "question": "A factory in Zedville replaces much of its workforce with machines, and the new jobs in the city need skills those people don't have. What type of unemployment is this?",
+          "options": [
+            "Structural: people's skills no longer match the jobs on offer",
+            "Frictional: people are just between two jobs for a short time",
+            "Seasonal: the work is only needed at certain times of year",
+            "Cyclical: the whole economy is in a recession"
+          ],
+          "correct": 0,
+          "note": "Types of unemployment: structural (skills no longer match the jobs, often after new technology), frictional, seasonal and cyclical."
+        },
+        {
+          "type": "mcq",
+          "question": "The Statistics Office's price index rose from 100 to 105 this year. If next year it goes from 105 to 110.25, what will next year's inflation be?",
+          "options": [
+            "5.25%",
+            "10%",
+            "10.25%",
+            "5%"
+          ],
+          "correct": 3,
+          "note": "Inflation from a price index: (110.25 − 105) ÷ 105 = 5%; each year is compared with the year before."
+        },
+        {
+          "type": "mcq",
+          "question": "When real GDP falls for six months in a row (two quarters), what do economists usually call it?",
+          "options": [
+            "A recession",
+            "A period of deflation",
+            "A boom",
+            "Full employment"
+          ],
+          "correct": 0,
+          "note": "Recession: a common rule of thumb is two quarters in a row of falling real GDP."
+        },
+        {
+          "type": "mcq",
+          "question": "The economy is booming: almost everyone who wants a job has one, and firms compete hard for workers. What often happens to prices?",
+          "options": [
+            "They fall quickly, because shops sell so much more",
+            "They stay exactly the same, because jobs don't affect prices",
+            "Inflation tends to rise, as wages and spending go up",
+            "Only the price of houses changes, and nothing else"
+          ],
+          "correct": 2,
+          "note": "Trade-off between jobs and stable prices: very low unemployment can push inflation up."
+        },
+        {
+          "type": "mcq",
+          "question": "Gas gets much dearer around the world. In Zedland, prices rise fast and, at the same time, firms cut jobs. What is this mix called?",
+          "options": [
+            "Deflation: prices falling across the whole economy",
+            "Stagflation: high inflation and rising unemployment together",
+            "A boom: fast growth and lots of new jobs",
+            "Disinflation: prices still rising, but more slowly than before"
+          ],
+          "correct": 1,
+          "note": "Stagflation: a supply shock such as dearer energy can push inflation and unemployment up at the same time, so the goals clash."
+        },
+        {
+          "type": "true_false",
+          "question": "If inflation falls from 5% to 2%, prices are going down.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "Disinflation, not deflation: prices still rise, only more slowly."
+        },
+        {
+          "type": "true_false",
+          "question": "Faster economic growth can come with more pollution, a cost that GDP doesn't count.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "Limits of GDP and a growth trade-off: the cost of pollution isn't subtracted from GDP."
+        }
+      ]
+    },
+    {
+      "month": 6,
+      "theme": "Monetary policy: the central bank and interest rates",
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Which of these is an example of monetary policy?",
+          "options": [
+            "Zedland's government cuts income tax for everyone",
+            "Universal Bank opens a new branch in Financial Square",
+            "The Central Bank of Zedland raises interest rates",
+            "The City Hall builds a new park with its taxes"
+          ],
+          "correct": 2,
+          "note": "Monetary policy: the central bank's decisions on interest rates and the amount of money; taxes and public spending are fiscal policy (month 7)."
+        },
+        {
+          "type": "mcq",
+          "question": "Prices in Zedville rose 5%, and after the central bank's rise your Money Market Account pays 6%. Why does it matter that the rate is now above inflation?",
+          "options": [
+            "It doesn't: only the rate itself counts, not the price rise",
+            "Because prices then stop rising at once, in the same month",
+            "Because banks are never allowed to pay more than inflation",
+            "The real interest rate is now positive: saving pays and borrowing costs"
+          ],
+          "correct": 3,
+          "note": "Real interest rate and the policy stance: a rate above inflation (6% > 5%) gives a positive real rate (about 1%), which rewards saving and makes borrowing dearer in real terms."
+        },
+        {
+          "type": "mcq",
+          "question": "A family in Zedville owes 100,000 zeds on a home loan with a variable interest rate. After the central bank's rate rise, their rate goes up by 1 percentage point. About how much more interest will they pay in a year?",
+          "options": [
+            "About 10 zeds",
+            "About 100 zeds",
+            "About 1,000 zeds",
+            "About 10,000 zeds"
+          ],
+          "correct": 2,
+          "note": "Monetary policy and loans: variable-rate loans follow the central bank (1% of 100,000 = about 1,000 zeds a year)."
+        },
+        {
+          "type": "mcq",
+          "question": "A bike company in Zedland was going to borrow to build a new factory. Then the central bank raised interest rates. What is the company now more likely to do?",
+          "options": [
+            "Put the factory off, because the loan now costs more",
+            "Build a bigger factory, because rates are higher",
+            "Borrow more, because saving pays more",
+            "Nothing different: interest rates don't matter to companies"
+          ],
+          "correct": 0,
+          "note": "Monetary policy and investment: dearer loans make companies put off new factories and machines."
+        },
+        {
+          "type": "mcq",
+          "question": "A change in interest rates takes about one to two years to have its biggest effect on prices. In this level each school month is six months in Zedville. When should you expect that effect?",
+          "options": [
+            "The next day",
+            "About 2 to 4 school months later",
+            "The next school month",
+            "Only after 10 school years"
+          ],
+          "correct": 1,
+          "note": "Time lags: monetary policy takes about 1–2 years to work fully, that is 2 to 4 turns of six months in the Advance Economist."
+        },
+        {
+          "type": "mcq",
+          "question": "When the central bank raised its rate, your Money Market Account went from 5% to 6%. Why do banks' rates follow the central bank's?",
+          "options": [
+            "The Tax Office orders every bank to change its rates",
+            "By chance: banks' rates and the central bank's rate aren't linked",
+            "Because banks want fewer customers when prices rise",
+            "The central bank's rate is what banks pay to borrow from it, so they pass changes on"
+          ],
+          "correct": 3,
+          "note": "Transmission: the base (policy) rate is what banks pay to borrow from the central bank, so their own savings and loan rates follow it (Money Market 5% → 6%)."
+        },
+        {
+          "type": "mcq",
+          "question": "The central bank says in public that it wants prices to rise about 2% a year. Why does announcing the target help?",
+          "options": [
+            "If people expect about 2%, wage and price rises stay close to it",
+            "It obliges every shop by law to raise its prices exactly 2%",
+            "It lets the central bank keep its decisions secret",
+            "It means interest rates can never change again"
+          ],
+          "correct": 0,
+          "note": "Inflation targeting and expectations: a credible public target of about 2% (like the European Central Bank's) anchors what people expect, so wages and prices follow it."
+        },
+        {
+          "type": "mcq",
+          "question": "In a deep crisis, the central bank's rate is already close to 0% and spending is still falling. What else can it do?",
+          "options": [
+            "Raise its rate to 10% at once, so that people trust the Zed more",
+            "Create money to buy bonds (quantitative easing), lowering long-term rates",
+            "Print money and hand it to the government to pay its bills",
+            "Nothing more: a central bank can only move its own interest rate"
+          ],
+          "correct": 1,
+          "note": "Quantitative easing: with rates near zero, the central bank creates money to buy bonds and lower long-term rates; paying the government's bills with new money is something else (forbidden in the euro area)."
+        },
+        {
+          "type": "true_false",
+          "question": "Your Money Market Account's rate went from 5% to 6%. That is a rise of 1 percentage point.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "Percentage points: from 5% to 6% is +1 percentage point (the rate itself rose by a fifth, 20%)."
+        },
+        {
+          "type": "true_false",
+          "question": "A rise in interest rates only affects people who have a loan.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "Transmission: a rate rise also reaches savers, spending, companies' investment and the exchange rate."
+        }
+      ]
+    },
+    {
+      "month": 7,
+      "theme": "Fiscal policy: the government budget",
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Which of these is an example of fiscal policy?",
+          "options": [
+            "The Central Bank of Zedland raises interest rates",
+            "A shop puts its prices up",
+            "Universal Bank pays more interest on savings",
+            "Zedland's government cuts income tax and spends more on roads"
+          ],
+          "correct": 3,
+          "note": "Fiscal policy: the government's decisions on taxes and public spending (interest rates are the central bank's monetary policy)."
+        },
+        {
+          "type": "mcq",
+          "question": "What is the difference between the budget deficit and the public debt?",
+          "options": [
+            "They are two names for the same thing",
+            "The deficit is one year's gap; the debt is everything the government owes",
+            "The debt is one year's gap; the deficit is everything the government owes",
+            "The deficit is owed to the central bank; the debt is owed to other countries"
+          ],
+          "correct": 1,
+          "note": "Deficit (one year's gap between spending and taxes) and public debt (everything owed: the deficits built up over the years)."
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland's government spends 120 million zeds a year and collects 100 million in taxes. If the gap stays the same for the five Zedville years of this school year, how much does its debt grow (leaving interest aside)?",
+          "options": [
+            "20 million zeds",
+            "Nothing: a deficit doesn't change the debt",
+            "100 million zeds",
+            "600 million zeds"
+          ],
+          "correct": 2,
+          "note": "Deficits add up to debt: 20 million a year (the Money Factory's budget, 120 − 100) × 5 years = 100 million, plus interest in real life."
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland is in a recession: companies are selling less and unemployment is rising. Which budget helps most in the short term?",
+          "options": [
+            "Spend more or cut taxes, even if the deficit grows for a while",
+            "Raise taxes so the budget is balanced again at once",
+            "Cut spending on everything, so the debt doesn't grow",
+            "Change nothing and wait for the economy to recover by itself"
+          ],
+          "correct": 0,
+          "note": "Expansionary fiscal policy in a recession: more spending or lower taxes raise demand; the deficit grows for a while."
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland's economy is booming: shops are full and prices are rising fast. Which budget fits best?",
+          "options": [
+            "Cut taxes so people can spend even more",
+            "Spend much more on new roads and buildings straight away",
+            "Print money so the government can pay for new projects",
+            "Spend less or raise taxes, and use the extra to pay off debt"
+          ],
+          "correct": 3,
+          "note": "Contractionary fiscal policy in a boom: less spending or higher taxes cool demand, and the surplus pays off debt."
+        },
+        {
+          "type": "mcq",
+          "question": "If Zedland's public debt were 400 million zeds and it paid 3% interest a year on it, how much interest would the government pay each year?",
+          "options": [
+            "3 million zeds",
+            "12 million zeds",
+            "1.2 million zeds",
+            "120 million zeds"
+          ],
+          "correct": 1,
+          "note": "Interest on the public debt: 3% of 400 million = 12 million a year that can't go to other spending (opportunity cost)."
+        },
+        {
+          "type": "mcq",
+          "question": "The government spends 10 million zeds on a new bridge. The builders spend part of their wages in shops, and the shops spend part of what they earn. What is this chain called?",
+          "options": [
+            "Inflation",
+            "Comparative advantage",
+            "The multiplier effect",
+            "A tariff"
+          ],
+          "correct": 2,
+          "note": "The multiplier effect: one person's spending is another's income, so demand grows by more than the first 10 million."
+        },
+        {
+          "type": "mcq",
+          "question": "In a recession people earn and spend less, so the government collects less tax and, in many countries, pays more unemployment benefit, without any new law. What are these called?",
+          "options": [
+            "Automatic stabilisers",
+            "Tariffs",
+            "Interest rate cuts",
+            "Subsidies"
+          ],
+          "correct": 0,
+          "note": "Automatic stabilisers: taxes fall and benefits rise by themselves in a recession (and the opposite in a boom)."
+        },
+        {
+          "type": "true_false",
+          "question": "In a boom, people earn and spend more, so the government's tax revenue usually falls.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "Automatic stabilisers in a boom: tax revenue rises by itself, which cools spending."
+        },
+        {
+          "type": "true_false",
+          "question": "The same debt is easier to carry for a country whose GDP (everything it produces in a year) is growing.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "Debt compared with GDP: a growing economy collects more taxes, so the same debt weighs less."
+        }
+      ]
+    },
+    {
+      "month": 8,
+      "theme": "Trade and exchange rates",
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Why do countries trade with each other?",
+          "options": [
+            "Only to get rid of what they can't sell at home",
+            "Because trade only helps the country that sells, never the one that buys",
+            "Each can specialise in what it makes best and buy the rest, so both can have more",
+            "Because every country must buy what its neighbours make"
+          ],
+          "correct": 2,
+          "note": "Gains from trade: specialisation lets both countries end up with more."
+        },
+        {
+          "type": "mcq",
+          "question": "In a day, a worker in Zedland can make 4 bikes or 2 tables. A worker in a neighbouring country can make 1 bike or 1 table. Which country has the comparative advantage in tables?",
+          "options": [
+            "Zedland, because it can make more bikes and more tables",
+            "The neighbouring country: a table costs it 1 bike, and Zedland 2 bikes",
+            "Neither: Zedland is better at making everything",
+            "Both equally: each can make at least 1 table a day"
+          ],
+          "correct": 1,
+          "note": "Comparative advantage = the lower opportunity cost: Zedland is better at both (absolute advantage) but gains by making bikes and buying tables."
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland puts a 20% tariff on imported cheese. A kilo of cheese costs 50 zeds when it arrives from abroad. What does it cost in Zedland if the whole tariff goes into the price?",
+          "options": [
+            "60 zeds",
+            "50.20 zeds",
+            "40 zeds",
+            "70 zeds"
+          ],
+          "correct": 0,
+          "note": "A tariff is a tax on imports: 20% of 50 = 10 zeds more."
+        },
+        {
+          "type": "mcq",
+          "question": "Who gains and who loses from Zedland's tariff on imported cheese?",
+          "options": [
+            "Shoppers in Zedland gain; Zedland's cheese makers lose",
+            "Everyone in Zedland gains",
+            "Nobody: tariffs change nothing",
+            "Zedland's cheese makers gain; shoppers in Zedland pay more"
+          ],
+          "correct": 3,
+          "note": "Effects of a tariff: domestic producers (and the government's revenue) gain; consumers pay more."
+        },
+        {
+          "type": "mcq",
+          "question": "A bike made in Zedland costs 1,000 zeds. At 0.85 euros per zed, it costs 850 euros abroad. If the Zed rose to 0.90 euros, what would it cost abroad?",
+          "options": [
+            "800 euros: cheaper abroad, so Zedland may sell more",
+            "900 euros: dearer abroad, so Zedland may sell fewer",
+            "850 euros: the price abroad doesn't change",
+            "900 euros: dearer abroad, so Zedland will sell more"
+          ],
+          "correct": 1,
+          "note": "A stronger currency makes exports dearer abroad: 1,000 zeds × 0.90 = 900 euros instead of 850 (the Zed is worth 0.85 euro on the Money Factory's board, CurrencyExchangeService)."
+        },
+        {
+          "type": "mcq",
+          "question": "If in a year Zedland sold 80 million zeds of goods abroad and bought 95 million zeds of goods from abroad, what would its trade balance be?",
+          "options": [
+            "A surplus of 15 million zeds",
+            "A surplus of 175 million zeds",
+            "A deficit of 15 million zeds",
+            "A deficit of 95 million zeds"
+          ],
+          "correct": 2,
+          "note": "Trade balance = exports − imports: 80 − 95 = a trade deficit of 15 million zeds."
+        },
+        {
+          "type": "mcq",
+          "question": "The Zed gets stronger against other currencies. Who in Zedland is most likely to gain?",
+          "options": [
+            "Families who buy imported goods or travel abroad",
+            "Bike factories that sell most of their bikes abroad",
+            "Hotels in Zedville that host tourists from abroad",
+            "Farms that compete with cheaper food from abroad"
+          ],
+          "correct": 0,
+          "note": "Winners and losers of a stronger currency: importers and travellers gain; exporters, tourism and firms that compete with imports lose."
+        },
+        {
+          "type": "mcq",
+          "question": "Economists sometimes compare the price of the same fast-food burger in different countries to judge whether a currency is cheap or dear. Why is this only a rough guide?",
+          "options": [
+            "Because the same burger is made with the same recipe in every country",
+            "Because all the prices have to be changed into one currency first",
+            "Because exchange rates never change from one year to the next",
+            "Prices also depend on local wages, rents and taxes, and burgers aren't traded"
+          ],
+          "correct": 3,
+          "note": "The burger-index idea from the Money Factory (purchasing power parity) and its limits: local costs and taxes differ, and burgers aren't traded."
+        },
+        {
+          "type": "true_false",
+          "question": "A country that is worse than its neighbours at making everything can't gain from trade.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "Comparative advantage: even with no absolute advantage, a country gains by specialising where its opportunity cost is lowest."
+        },
+        {
+          "type": "true_false",
+          "question": "When one country puts tariffs on another country's goods, the other country sometimes answers with tariffs of its own.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "Retaliation: tariffs often bring tariffs back (a trade war)."
+        }
+      ]
+    },
+    {
+      "month": 9,
+      "theme": "Development and inequality",
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "The Human Development Index (HDI) measures development with more than income. What does it combine?",
+          "options": [
+            "Income, exports and the value of the currency (exchange rate)",
+            "Prices, interest rates and the taxes people pay",
+            "Population, land area and the number of factories",
+            "Income, health (how long people live) and education (years at school)"
+          ],
+          "correct": 3,
+          "note": "Development beyond income: the HDI combines income per person, life expectancy and years of schooling."
+        },
+        {
+          "type": "mcq",
+          "question": "A country produces 50 billion zeds a year and has 5 million people. What is its GDP per person?",
+          "options": [
+            "10 zeds",
+            "1,000 zeds",
+            "10,000 zeds",
+            "100,000 zeds"
+          ],
+          "correct": 2,
+          "note": "GDP per person (per capita) = GDP ÷ population: 50,000 million ÷ 5 million = 10,000 zeds."
+        },
+        {
+          "type": "mcq",
+          "question": "Inequality is often measured with the Gini coefficient, from 0 to 1. What does a Gini of 0 mean?",
+          "options": [
+            "Everyone has exactly the same income",
+            "One person has all the income",
+            "Nobody has any income",
+            "The country has no debt"
+          ],
+          "correct": 0,
+          "note": "Gini coefficient: 0 = perfect equality, 1 = one person has all the income."
+        },
+        {
+          "type": "mcq",
+          "question": "Jordan earns 2,000 zeds a month and pays 100 zeds in income tax. Charlie earns 6,000 zeds and pays 1,200 zeds. What kind of tax is this?",
+          "options": [
+            "Regressive: the person who earns less pays a bigger share",
+            "Progressive: the person who earns more pays a bigger share",
+            "Proportional: both pay the same share of their income",
+            "Fixed: both pay the same number of zeds"
+          ],
+          "correct": 1,
+          "note": "Progressive tax: the share of income paid rises with income (5% for Jordan, 20% for Charlie)."
+        },
+        {
+          "type": "mcq",
+          "question": "How can a government use taxes and transfers to reduce inequality?",
+          "options": [
+            "Charge everyone the same amount of tax, whatever they earn",
+            "Raise VAT on basic food, which everyone buys",
+            "Tax high incomes more and pay benefits to people on low incomes",
+            "Cut taxes only for the highest incomes, to encourage work"
+          ],
+          "correct": 2,
+          "note": "Redistribution: progressive taxes plus transfers (benefits, pensions) make incomes after tax less unequal; VAT on basic food is regressive."
+        },
+        {
+          "type": "mcq",
+          "question": "In Zedville, families pay school fees. Why can this make inequality last from one generation to the next?",
+          "options": [
+            "Because fees make everyone earn the same",
+            "Children from poorer families may get less education, and later earn less",
+            "Because richer families pay no fees",
+            "It can't: education has nothing to do with what people earn"
+          ],
+          "correct": 1,
+          "note": "Education (human capital) and inequality across generations: in Zedville families pay school fees."
+        },
+        {
+          "type": "mcq",
+          "question": "What is microcredit?",
+          "options": [
+            "Small loans for people on low incomes, often to start a small business",
+            "A loan so big that only governments can get it",
+            "Money from the government that never has to be paid back",
+            "A credit card with no spending limit and no interest"
+          ],
+          "correct": 0,
+          "note": "Microcredit: small loans for people who can't get a normal bank loan, to start or grow a small business."
+        },
+        {
+          "type": "mcq",
+          "question": "What does a fair-trade label on coffee or chocolate usually promise?",
+          "options": [
+            "The product is always the cheapest of its kind in the shop",
+            "The product pays no VAT, so the shop can sell it for less",
+            "The product was grown and packed in a rich country",
+            "The farmers get a minimum price and better working conditions"
+          ],
+          "correct": 3,
+          "note": "Fair trade: a minimum price, an extra premium and labour standards for the producers."
+        },
+        {
+          "type": "true_false",
+          "question": "A country's GDP can grow while most of its people get no richer.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "Growth is not the same as development: if the gains go to a few, most incomes may not rise."
+        },
+        {
+          "type": "true_false",
+          "question": "If every income in a country doubled, inequality would fall.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "Inequality compares shares: if every income doubles, the shares (and the Gini) stay the same."
+        }
+      ]
+    },
+    {
+      "month": 10,
+      "theme": "Review of the year",
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Zedland removes its tariff on imported cheese. What usually happens in Zedland's cheese market?",
+          "options": [
+            "Demand for cheese falls, so its price rises",
+            "Less cheese is offered for sale, so its price rises",
+            "More cheap cheese comes in: supply rises, the price falls and people buy more",
+            "Nothing changes: tariffs only affect the government's budget"
+          ],
+          "correct": 2,
+          "note": "Review of months 1 and 8: removing a tariff increases supply in the home market, so the price falls and more is bought."
+        },
+        {
+          "type": "mcq",
+          "question": "The Zed gets weaker, so Zedland's bikes get cheaper abroad. When will Zedland sell many more bikes?",
+          "options": [
+            "When demand for its bikes abroad is price inelastic",
+            "When demand for its bikes abroad is price elastic",
+            "Only if Zedland raises the price of its bikes in zeds",
+            "Never: prices don't matter to buyers abroad"
+          ],
+          "correct": 1,
+          "note": "Review of months 2 and 8: a cheaper currency raises export sales a lot only if foreign demand is price elastic."
+        },
+        {
+          "type": "mcq",
+          "question": "To limit pollution, Zedland gives factories permits to pollute that they can buy and sell. What can a factory that pollutes less than its permits allow do?",
+          "options": [
+            "Sell its spare permits to other factories and earn money",
+            "Nothing: spare permits are lost",
+            "Pollute twice as much the next year for free",
+            "Ask the central bank for more permits"
+          ],
+          "correct": 0,
+          "note": "Review of month 3: tradable pollution permits cap total pollution and reward the firms that cut it (another answer to a negative externality, besides a tax)."
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland pays its bike factories a subsidy for every bike they sell abroad. Why do other countries often complain?",
+          "options": [
+            "Zedland's bikes become dearer abroad, so they lose customers",
+            "The subsidies make Zedland buy more of their bikes",
+            "They have to pay part of the subsidy to Zedland's government",
+            "Zedland's bikes become artificially cheap, which hurts their own bike makers"
+          ],
+          "correct": 3,
+          "note": "Review of months 4 and 8: an export subsidy lowers the price abroad, a form of protectionism that can bring retaliation."
+        },
+        {
+          "type": "mcq",
+          "question": "Imagine gas gets much dearer: prices rise fast while companies sell less and unemployment rises. Why is this hard for the central bank?",
+          "options": [
+            "Because cutting rates would bring inflation and unemployment down together",
+            "It isn't hard: the central bank only looks at unemployment",
+            "Raising rates fights inflation but can push unemployment up even more",
+            "Because a central bank can't change rates when gas gets dearer"
+          ],
+          "correct": 2,
+          "note": "Review of months 5 and 6: a supply shock (cost-push inflation, as when gas got dearer in Zedville) raises prices and unemployment together, so monetary policy faces a hard trade-off."
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland is in a recession and prices are hardly rising. Which pair of policies would both help the economy recover?",
+          "options": [
+            "Cut interest rates, and spend more or cut taxes",
+            "Raise interest rates, and raise taxes",
+            "Raise interest rates, and cut spending",
+            "Cut interest rates, but raise taxes"
+          ],
+          "correct": 0,
+          "note": "Review of months 6 and 7: expansionary monetary and fiscal policy pulling the same way."
+        },
+        {
+          "type": "mcq",
+          "question": "When the central bank raises interest rates, the Zed often gets stronger. How does that also help bring inflation down?",
+          "options": [
+            "Exports get cheaper abroad",
+            "Goods from abroad cost fewer zeds",
+            "More tourists come to Zedville",
+            "Goods from abroad cost more zeds"
+          ],
+          "correct": 1,
+          "note": "Review of months 6 and 8: the exchange-rate channel. A stronger Zed makes imports cheaper."
+        },
+        {
+          "type": "mcq",
+          "question": "Why do economists call spending on education and health an investment in long-term growth?",
+          "options": [
+            "Because it always pays for itself within a year",
+            "Because it lowers interest rates",
+            "Because it reduces what the country buys from abroad",
+            "Healthier, better-trained workers can produce more"
+          ],
+          "correct": 3,
+          "note": "Review of month 9: human capital raises productivity and long-term growth."
+        },
+        {
+          "type": "true_false",
+          "question": "If a country's GDP grows 3% in a year and its population also grows 3%, its GDP per person stays about the same.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "Review of months 5 and 9: GDP per person = GDP ÷ population, so it only rises if GDP grows faster than the population."
+        },
+        {
+          "type": "true_false",
+          "question": "Interest rates are decided by the government, and taxes and public spending by the central bank.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "Review of months 6 and 7: monetary policy belongs to the central bank, fiscal policy to the government."
+        }
+      ]
+    }
+  ],
+  "library_modules": [
+    {
+      "key": "lib_economist_1",
+      "title": "Demand, Supply and the Market Price",
+      "icon": "🤝",
+      "month": 1,
+      "lesson": [
+        {
+          "title": "Demand and Supply",
+          "lines": [
+            "Demand is how much people are willing and able to buy at each price in a given period, other things being equal; supply, how much firms are willing and able to sell.",
+            "• Law of demand — when the price rises, the quantity demanded falls: the demand curve slopes down",
+            "• Law of supply — when the price rises, the quantity supplied rises: the supply curve slopes up"
+          ]
+        },
+        {
+          "title": "Moving Along or Shifting?",
+          "lines": [
+            "A change in the good's own price is a movement along its curve: the quantity demanded or supplied changes; the curve stays put.",
+            "Anything else that changes shifts the whole curve: right means more at every price, left means less.",
+            "• Demand shifts with incomes, tastes, expectations, the number of buyers and related prices: a dearer substitute or a cheaper complement raises it (tea when coffee gets dearer; games when consoles get cheaper)",
+            "• Normal goods sell more when incomes rise; inferior goods, like the cheapest pasta, sell more when incomes fall",
+            "• Supply shifts with costs (wages, materials, energy), technology, the number of firms and the weather"
+          ]
+        },
+        {
+          "title": "Equilibrium, Shortage and Surplus",
+          "lines": [
+            "At the equilibrium price, the quantity demanded equals the quantity supplied: the market clears.",
+            "• Below it — a shortage (excess demand): quantity demanded − quantity supplied. Buyers bid the price up",
+            "• Above it — a surplus (excess supply): quantity supplied − quantity demanded. Sellers cut prices to sell the rest",
+            "Example: smoothies. At 3 zeds, 700 are wanted a day but 400 offered: a shortage of 300. At 5 zeds, 300 wanted, 600 offered: a surplus of 300. At 4 zeds, 500 and 500: equilibrium.",
+            "If both curves shift, one result is certain, the other depends on which shift is bigger: more demand and less supply always raise the price.",
+            "In practice: when prices make the news, ask which curve moved and which way. Zedville's drought cut the olive harvest: supply shifted left, and olive oil rose 20%."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "What does the law of demand say?",
+          "options": [
+            "When the price of a good rises, the quantity demanded falls, other things being equal",
+            "When the price of a good rises, firms want to sell more of it",
+            "When the demand for a good rises, its price falls",
+            "When incomes rise, people buy less of every good"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these causes a movement along the demand curve for pizza, not a shift of the curve?",
+          "options": [
+            "A rise in the incomes of people who buy pizza",
+            "A fall in the price of burgers, a substitute",
+            "An advert that makes pizza more popular",
+            "A fall in the price of pizza itself"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Game consoles get much cheaper. What happens to the demand for video games, a complement?",
+          "options": [
+            "It shifts to the left: people spend their money on consoles instead",
+            "It shifts to the right: more games are wanted at every price",
+            "Nothing: only the price of consoles has changed",
+            "The supply of games shifts to the right instead"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Bakers' wages and the price of flour go up. What happens in the market for bread?",
+          "options": [
+            "Demand shifts to the left: people buy less bread",
+            "Supply shifts to the right: the price falls and more bread is sold",
+            "Supply shifts to the left: the price rises and less bread is sold",
+            "Nothing shifts: it is a movement along the supply curve"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Incomes in Zedville rise, and people take the bus less because more of them buy cars. For them, bus rides are…",
+          "options": [
+            "A normal good",
+            "An inferior good",
+            "A luxury good",
+            "A complement to cars"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "At 6 zeds a ticket, 1,500 people want to see the school play, but the hall has only 1,200 seats. What is this?",
+          "options": [
+            "A surplus of 300 seats",
+            "A shortage of 2,700 seats",
+            "Equilibrium: all 1,200 seats are sold",
+            "A shortage of 300 seats"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "At 4 zeds a kilo, farms offer 12,000 kilos of strawberries a week, but shoppers want only 9,500. What is the result, and what tends to happen to the price?",
+          "options": [
+            "A surplus of 2,500 kilos: the price tends to fall",
+            "A shortage of 2,500 kilos: the price tends to rise",
+            "A surplus of 2,500 kilos: the price tends to rise",
+            "A surplus of 21,500 kilos: the price tends to fall"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Sandwiches at a market: at 2 zeds, 900 are wanted a day and 300 offered; at 3 zeds, 700 and 500; at 4 zeds, 600 and 600; at 5 zeds, 500 and 700. What is the equilibrium price?",
+          "options": [
+            "2 zeds, where the most sandwiches are wanted",
+            "3 zeds, where the shortage is 200",
+            "4 zeds, where 600 are wanted and 600 offered",
+            "5 zeds, where the most sandwiches are offered"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "A heatwave makes more people want ice cream, and at the same time the milk used to make it gets dearer. What can we say for sure?",
+          "options": [
+            "The price rises and more ice cream is sold",
+            "The price falls and less ice cream is sold",
+            "The price rises; the quantity sold may go up or down",
+            "Nothing changes: the two effects cancel out"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Your class sells lemonade at the school fair for 1 zed a cup. It runs out in ten minutes, and a queue is still waiting. What does this suggest?",
+          "options": [
+            "The price was above equilibrium: there was a surplus",
+            "The price was below equilibrium: there was a shortage",
+            "The market was in equilibrium, because everything was sold",
+            "Demand for lemonade is falling"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "key": "lib_economist_2",
+      "title": "Elasticity of Demand and Supply",
+      "icon": "🧮",
+      "month": 2,
+      "lesson": [
+        {
+          "title": "Price Elasticity of Demand",
+          "lines": [
+            "Price elasticity of demand (PED) measures how strongly the quantity demanded reacts to a price change:",
+            "PED = % change in quantity demanded ÷ % change in price",
+            "PED is negative, because price and quantity move in opposite directions; it is often quoted without the minus sign:",
+            "• Elastic — above 1: the quantity changes by a bigger % than the price",
+            "• Inelastic — below 1: the quantity changes by a smaller %",
+            "• Unit elastic — exactly 1: both change by the same %",
+            "Example: concert tickets up 20%, sales down 30%: PED = −30 ÷ 20 = −1.5, elastic.",
+            "Turned round: % change in quantity demanded = PED × % change in price."
+          ]
+        },
+        {
+          "title": "Elasticity and Total Revenue",
+          "lines": [
+            "Demand is more elastic with close substitutes, for luxuries, for goods that take a big share of income, and in the long run.",
+            "Total revenue = price × quantity sold",
+            "• Inelastic demand — a price rise increases revenue; a price cut reduces it",
+            "• Elastic demand — a price rise reduces revenue; a price cut increases it",
+            "• Unit elastic demand — revenue stays about the same",
+            "Example: 1,000 bus tickets a day at 2 zeds bring in 2,000 zeds; 900 tickets (−10%) at 2.50 zeds (+25%) bring in 2,250. PED = −10 ÷ 25 = −0.4: inelastic, so revenue rises."
+          ]
+        },
+        {
+          "title": "Income Elasticity and Supply",
+          "lines": [
+            "Income elasticity of demand (YED) = % change in quantity demanded ÷ % change in income; its sign matters:",
+            "• Normal good — YED above 0: a necessity between 0 and 1, a luxury above 1",
+            "• Inferior good — YED below 0: bought less as incomes rise",
+            "Price elasticity of supply (PES) = % change in quantity supplied ÷ % change in price: positive, and higher when firms can raise output fast (spare machines, stocks, time).",
+            "In practice: selling at the school fair? If buyers can easily go to the next stall, a higher price may bring in less."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "How is the price elasticity of demand worked out?",
+          "options": [
+            "% change in price ÷ % change in quantity demanded",
+            "Change in quantity demanded ÷ change in price, in units and zeds",
+            "% change in quantity demanded ÷ % change in income",
+            "% change in quantity demanded ÷ % change in price"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "A cinema raises its ticket price from 8 to 10 zeds, and the tickets it sells fall from 2,000 to 1,800 a week. What is the PED?",
+          "options": [
+            "−0.4: demand is inelastic",
+            "−0.4: demand is elastic",
+            "−2.5: demand is elastic",
+            "−2.5: demand is inelastic"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "A gym charges 30 zeds a month and has 200 members. It raises the fee to 36 zeds and keeps 150 members. What happens to its revenue?",
+          "options": [
+            "It rises from 6,000 to 7,200 zeds a month",
+            "It falls from 6,000 to 4,500 zeds a month",
+            "It falls from 6,000 to 5,400 zeds a month",
+            "It stays at 6,000 zeds a month"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "The PED for tickets to Zedville's water park is −1.5. If the price rises 10%, what happens to the number of tickets sold?",
+          "options": [
+            "It falls about 6.7%",
+            "It falls 15%",
+            "It falls 1.5%",
+            "It rises 15%"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these is likely to have the most price-elastic demand?",
+          "options": [
+            "A new car",
+            "A box of matches",
+            "Tap water at home",
+            "Toothpaste"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "When incomes in Zedland rise 10%, sales of the cheapest instant noodles fall 5%. What is their income elasticity, and what kind of good are they?",
+          "options": [
+            "0.5: a normal good, a necessity",
+            "−2: an inferior good",
+            "−0.5: an inferior good",
+            "2: a luxury good"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these firms is likely to have the most price-elastic supply?",
+          "options": [
+            "An olive farm whose new trees take years to bear fruit",
+            "A football club whose stadium is already full",
+            "A hotel with no free rooms and no space to build more",
+            "A T-shirt printer with spare machines and a full stockroom"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Demand for a firm's product is price inelastic. The firm wants more revenue. What should it do?",
+          "options": [
+            "Cut the price: sales rise by a bigger % than the price falls",
+            "Raise the price: sales fall by a smaller % than the price rises",
+            "Cut the price: more customers always bring more revenue",
+            "Keep the price: with inelastic demand, revenue can't change"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "A shop cuts its prices by 10% and sells 10% more. About what happens to its revenue?",
+          "options": [
+            "It stays about the same: demand is unit elastic",
+            "It rises 10%, because the shop sells more",
+            "It falls 10%, because prices are lower",
+            "It rises 20%: the two changes add up"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "At the school fair, five stalls sell almost the same cupcakes. Yours raises its price by 20%. What is most likely?",
+          "options": [
+            "Buyers pay 20% more, so your revenue rises 20%",
+            "Nothing changes: cupcakes are a necessity",
+            "Many buyers go to the other stalls, and your revenue falls",
+            "The other stalls have to raise their prices too"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "key": "lib_economist_3",
+      "title": "Market Failure: Externalities and Public Goods",
+      "icon": "🏭",
+      "month": 3,
+      "lesson": [
+        {
+          "title": "Costs and Benefits Outside the Deal",
+          "lines": [
+            "A market fails when it produces too much or too little of something, compared with what is best for society.",
+            "An externality is a cost or a benefit for third parties: people outside the deal, who are not paid for the harm or don't pay for the benefit.",
+            "• Social cost = private cost + external cost",
+            "• Social benefit = private benefit + external benefit",
+            "Example: a tonne of paper costs the mill 300 zeds to make, and its waste does 60 zeds of harm downstream. The social cost is 360 zeds a tonne."
+          ]
+        },
+        {
+          "title": "Four Kinds of Externality",
+          "lines": [
+            "• Negative, in production — a factory's smoke or waste: social cost is above private cost, so the market produces too much, too cheaply",
+            "• Negative, in consumption — car fumes, loud music, smoking: users ignore the harm to others, so they consume too much",
+            "• Positive, in production — a firm trains workers who later work elsewhere; a farm's bees pollinate the orchards next door. Too little is produced",
+            "• Positive, in consumption — vaccines, education: social benefit is above private benefit, so too little is bought",
+            "The fix: put the external cost into the price, for example with a tax per unit equal to the harm it does; subsidise the benefit; or set rules."
+          ]
+        },
+        {
+          "title": "Public Goods and Free Riders",
+          "lines": [
+            "A public good is:",
+            "• Non-excludable — nobody can be kept from using it, even without paying",
+            "• Non-rival — one person's use leaves no less for anyone else",
+            "Street lights, flood defences and a town's fireworks are examples. Non-payers benefit anyway, so few would pay: the free-rider problem. A firm can't make money selling such goods, so the market provides too little or none, and governments pay for them with taxes.",
+            "In practice: Zedville's taxes pay for street lights, police and firefighters. When a price looks low, ask who else pays for it; when something seems worth more than its price, ask who else gains."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "What is an externality?",
+          "options": [
+            "A tax that the government adds to a price",
+            "A good that a country buys from abroad",
+            "A cost or benefit for people outside a deal, left out of its price",
+            "The extra profit a firm makes when its price rises"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Making a tonne of steel costs a mill 500 zeds. Its smoke does 120 zeds of harm to the town. What is the social cost of a tonne?",
+          "options": [
+            "620 zeds",
+            "500 zeds",
+            "380 zeds",
+            "120 zeds"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "A flu vaccine gives the person who gets it a benefit worth 40 zeds, and it protects others too: an external benefit worth 25 zeds. What is its social benefit?",
+          "options": [
+            "40 zeds",
+            "15 zeds",
+            "25 zeds",
+            "65 zeds"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these is a positive externality of production?",
+          "options": [
+            "A factory's smoke dirties the washing hung out nearby",
+            "A beekeeper's bees pollinate the orchards next door",
+            "A neighbour's loud music keeps you awake",
+            "Your flu vaccine also protects your classmates"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Left to itself, Zedland's market for plastic bags sells 50,000 a week. If their price included the harm they do as litter, people would buy 30,000. What does this show?",
+          "options": [
+            "20,000 bags too few: a positive externality",
+            "80,000 bags too many: a negative externality",
+            "20,000 bags too many: a negative externality",
+            "A shortage of 20,000 bags"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these is both non-excludable and non-rival?",
+          "options": [
+            "A flood wall that protects the whole town",
+            "A seat on a crowded bus",
+            "A football match on a pay TV channel",
+            "A slice of pizza"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "When one more ship uses a lighthouse's light, the other ships don't get any less of it. Which feature of a public good is this?",
+          "options": [
+            "Non-excludable",
+            "Non-rival",
+            "Rival: each user takes some of it",
+            "Excess supply"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "A fireworks show over Zedville's park would cost 8,000 zeds. 4,000 people would enjoy it, each by 5 zeds' worth, and anyone in town can watch it. Why might no firm put it on?",
+          "options": [
+            "It is worth only 5 zeds, far less than it costs",
+            "It is worth 20,000 zeds, so a firm could easily sell 4,000 tickets",
+            "Fireworks are rival: each person's view uses some of them up",
+            "It is worth 20,000 zeds to the town, but people can watch without paying"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland's government wants more people to get flu vaccines, which also protect others. Which policy fits best?",
+          "options": [
+            "A subsidy that makes each vaccine cheaper",
+            "A tax on each vaccine sold",
+            "A limit on the number of vaccines each family may buy",
+            "Nothing: the market already buys the right amount"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Each car journey into the town centre causes 3 zeds of harm to others in jams and fumes. Suppose Zedland wanted drivers to pay for it. What charge per journey would do that?",
+          "options": [
+            "Nothing: drivers already pay for their petrol",
+            "A charge so high that nobody drives into the centre",
+            "3 zeds a journey: the harm each journey does to others",
+            "1.50 zeds: drivers and others share the harm"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "key": "lib_economist_4",
+      "title": "Taxes, Subsidies and Price Controls",
+      "icon": "🎛️",
+      "month": 4,
+      "lesson": [
+        {
+          "title": "Indirect Taxes: Who Really Pays?",
+          "lines": [
+            "An indirect tax is a tax on spending, paid by the seller to the Tax Office: a fixed amount per unit (a specific tax) or a percentage of the price (ad valorem, like VAT).",
+            "A tax of 1 zed per unit shifts the supply curve up by 1 zed, the extra cost of selling each unit: the price rises and less is sold.",
+            "But the price usually rises by less than the tax, because at a higher price fewer people buy. How the tax is shared is its incidence:",
+            "• Buyers pay the rise in the price",
+            "• Sellers pay the rest: the tax − the rise in the price",
+            "Example: a juice cost 2.00 zeds; with a tax of 0.50 zeds it costs 2.40. Buyers pay 0.40 and sellers 0.10: they now keep 1.90 instead of 2.00.",
+            "Whoever reacts less pays more: the more inelastic the demand, the bigger the buyers' share. Tax revenue = tax per unit × units sold."
+          ]
+        },
+        {
+          "title": "Subsidies: the Opposite of a Tax",
+          "lines": [
+            "A subsidy is a payment from the government to producers for each unit. It shifts supply down by the subsidy: the price falls and more is sold. It suits goods with positive externalities, like public transport.",
+            "Cost to the government = subsidy per unit × units sold."
+          ]
+        },
+        {
+          "title": "Maximum and Minimum Prices",
+          "lines": [
+            "• Maximum price (price ceiling) — set below the equilibrium to make something cheaper, like a rent cap. Quantity demanded exceeds quantity supplied: a shortage, with queues and black markets",
+            "• Minimum price (price floor) — set above the equilibrium to help producers, like a guaranteed price for milk. Quantity supplied exceeds quantity demanded: a surplus, which the government often buys (cost = surplus × price)",
+            "A minimum wage is a minimum price for labour. A ceiling above the equilibrium, or a floor below it, changes nothing.",
+            "In practice: when a tax or a price cap makes the news, ask who pays, who gains, and whether a shortage or surplus follows."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "A sandwich cost 4.00 zeds. After a tax of 0.60 zeds per sandwich, it costs 4.45 zeds. How is the tax shared?",
+          "options": [
+            "Buyers pay all 0.60 zeds",
+            "Buyers pay 0.45 zeds and sellers 0.15 zeds",
+            "Buyers pay 0.15 zeds and sellers 0.45 zeds",
+            "Buyers pay 0.45 zeds and sellers 0.60 zeds"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "A tax of 0.50 zeds a can is put on sugary drinks, and sales fall from 10,000 to 8,000 cans a week. How much tax is collected each week?",
+          "options": [
+            "4,000 zeds",
+            "5,000 zeds",
+            "1,000 zeds",
+            "40,000 zeds"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose the City Hall pays a subsidy of 0.40 zeds for each bus ride, and rides go up to 25,000 a week. How much does the subsidy cost each week?",
+          "options": [
+            "1,000 zeds",
+            "62,500 zeds",
+            "10,000 zeds",
+            "100,000 zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose a rent cap of 400 zeds a month is set for student flats. At that rent, 1,800 students want a flat but owners offer only 1,200. What is the result?",
+          "options": [
+            "A surplus of 600 flats",
+            "A shortage of 3,000 flats",
+            "Every student finds a flat, at a lower rent",
+            "A shortage of 600 flats"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose Zedland's government guarantees dairy farms 0.80 zeds a litre. At that price they produce 900,000 litres a week, and people buy 750,000. The government buys what is left. What does that cost each week?",
+          "options": [
+            "120,000 zeds",
+            "150,000 zeds",
+            "600,000 zeds",
+            "720,000 zeds"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these is a specific tax?",
+          "options": [
+            "VAT of 10% on the price of a phone",
+            "A tax on the income you earn",
+            "A tax on a firm's profits",
+            "0.20 zeds on every litre of petrol"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "After a tax of 1 zed per unit, why does the price usually rise by less than 1 zed?",
+          "options": [
+            "The Tax Office gives part of the tax back to buyers",
+            "Some buyers stop buying, so sellers take on part of the tax",
+            "Sellers are not allowed to raise their prices",
+            "Demand shifts to the right after every tax"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose the City Hall caps the price of tickets for a big concert at 20 zeds, below the market price. What often happens?",
+          "options": [
+            "Many tickets stay unsold: a surplus",
+            "Everyone who wants a ticket gets one at 20 zeds",
+            "Tickets sell out fast, and some are resold for more on a black market",
+            "The concert's organisers sell more tickets than before"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Demand for a good is very price elastic. If the good is taxed, who pays most of the tax?",
+          "options": [
+            "The sellers: buyers would switch away if the price rose much",
+            "The buyers: they always pay the whole tax",
+            "Nobody: the government collects it, so it costs no one anything",
+            "Buyers and sellers, exactly half each"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose Zedland's government set a minimum price for milk below the equilibrium price. What would happen?",
+          "options": [
+            "A surplus of milk, which the government must buy",
+            "A shortage of milk in the shops",
+            "Nothing: the market price is already above it",
+            "Milk would get cheaper for every family"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "key": "lib_economist_5",
+      "title": "The Economy's Goals: Growth, Jobs and Stable Prices",
+      "icon": "🧭",
+      "month": 5,
+      "lesson": [
+        {
+          "title": "Growth: Real and Nominal GDP",
+          "lines": [
+            "GDP (gross domestic product) is the value of the final goods and services a country produces in a period, usually a year.",
+            "Only final goods count, to avoid counting twice: a bakery's flour is already in the price of its bread.",
+            "• Nominal GDP — measured at each year's own prices",
+            "• Real GDP — adjusted for inflation: the change in what is really produced",
+            "Growth is the rise in real GDP: real growth ≈ nominal growth − inflation. Nominal GDP up 6% with prices up 4% is about 2% real growth."
+          ]
+        },
+        {
+          "title": "Jobs: the Unemployment Rate",
+          "lines": [
+            "The unemployed have no job, are looking for one and could start. Labour force = employed + unemployed; students and retirees not looking for work are outside it.",
+            "Unemployment rate = unemployed ÷ labour force × 100",
+            "• Frictional — between jobs for a short time",
+            "• Seasonal — work needed only at certain times of the year",
+            "• Structural — skills no longer match the jobs on offer, often after new technology",
+            "• Cyclical — not enough spending in the economy, as in a recession"
+          ]
+        },
+        {
+          "title": "Stable Prices: the CPI and the 2% Target",
+          "lines": [
+            "Inflation is a lasting rise in the average price level. The consumer price index (CPI) tracks the cost of a basket of what households buy, weighted by their spending.",
+            "• CPI = the basket's cost ÷ its cost in the base year × 100",
+            "• Inflation rate = (CPI this year − CPI last year) ÷ CPI last year × 100",
+            "Example: the CPI goes from 120 to 126: 6 ÷ 120 = 5% inflation.",
+            "Many central banks, like the European Central Bank, aim for about 2% a year: low enough for stable prices, with a margin above zero against deflation, when falling prices make people wait to buy.",
+            "In practice: to keep buying the same, your pay must rise as fast as the CPI. When Zedville's prices rose 5% and the salary didn't, it bought about 5% less."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "In Zedland, 46,000 people have a job, 4,000 have none but are looking for one, and 20,000 are students or retired people who are not looking. What is the unemployment rate?",
+          "options": [
+            "8.7%",
+            "5.7%",
+            "8%",
+            "34.3%"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "The CPI was 150 last year and is 156 this year. What is this year's inflation rate?",
+          "options": [
+            "6%",
+            "4%",
+            "3.8%",
+            "56%"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland's nominal GDP grew 3% this year, while prices rose 5%. What happened to real GDP?",
+          "options": [
+            "It fell, by about 2%",
+            "It grew about 8%",
+            "It grew 3%, like nominal GDP",
+            "It grew about 2%"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "A basket of goods cost 400 zeds in the base year, when the CPI was 100. Today the same basket costs 430 zeds. What is the CPI today?",
+          "options": [
+            "430",
+            "130",
+            "93",
+            "107.5"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these is an example of cyclical unemployment?",
+          "options": [
+            "A ski instructor has no work every summer",
+            "A nurse who has just moved town is applying for jobs",
+            "Cashiers replaced by self-service tills lack the skills the new jobs need",
+            "Shop staff across Zedland lose their jobs because people spend less in a recession"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "A farm sells wheat to a mill for 100 zeds, the mill sells the flour to a bakery for 250 zeds, and the bakery sells the bread to shoppers for 600 zeds. How much do they add to GDP?",
+          "options": [
+            "600 zeds: the value of the final good, the bread",
+            "950 zeds: everything that was sold",
+            "100 zeds: only the farm produced something new",
+            "350 zeds: the wheat and the flour"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Why do economists measure growth with real GDP rather than nominal GDP?",
+          "options": [
+            "Nominal GDP leaves out all services",
+            "Nominal GDP can rise just because prices rise",
+            "Real GDP also counts the goods bought from abroad",
+            "Real GDP is always the bigger of the two"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Why do many central banks aim for inflation of about 2%, not 0%?",
+          "options": [
+            "Prices must rise 2% a year to pay for the central bank",
+            "With 2% inflation, everyone's savings grow 2% a year",
+            "A small rise keeps a margin against deflation, which makes people wait to buy",
+            "The higher the inflation, the richer the country"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Prices in Zedville rise 5%, and your salary is 3,952.40 zeds. About what salary would you need to buy the same as before?",
+          "options": [
+            "About 4,150 zeds",
+            "About 3,755 zeds",
+            "About 3,957 zeds",
+            "3,952.40 zeds: the same salary buys the same"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these people counts as unemployed?",
+          "options": [
+            "Leo, 17, a full-time student who is not looking for work",
+            "Ana, 30, who lost her job and is applying for new ones",
+            "Rosa, 68, who has retired",
+            "Tom, who works 10 hours a week in a café"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "key": "lib_economist_6",
+      "title": "Monetary Policy and Interest Rates",
+      "icon": "🎯",
+      "month": 6,
+      "lesson": [
+        {
+          "title": "The Central Bank's Main Tool",
+          "lines": [
+            "Monetary policy is how the central bank uses interest rates to keep prices stable. The Central Bank of Zedland, like the European Central Bank, aims for inflation of about 2% a year.",
+            "Its main tool is the policy rate: what commercial banks pay to borrow from it. Banks pass its changes on to loans and savings: that is why your Money Market Account went from 5% to 6%.",
+            "• Contractionary (tight) policy — raising the rate, to cool spending and inflation",
+            "• Expansionary (loose) policy — cutting the rate, to help spending and jobs in a recession",
+            "Taxes and public spending are fiscal policy: the government's job, not the central bank's."
+          ]
+        },
+        {
+          "title": "How a Rate Rise Cools the Economy",
+          "lines": [
+            "When the rate rises:",
+            "• Borrowing costs more — families and firms put off buying homes, cars and new factories",
+            "• Saving pays more — people save more and spend less now",
+            "• Variable-rate loans cost more — instalments go up, leaving less to spend",
+            "• The Zed tends to get stronger — saving in Zedland pays more, so investors want zeds, and imports get cheaper",
+            "Total spending (aggregate demand) and prices grow more slowly; the cost is slower growth and, for a while, more unemployment.",
+            "Example: on a 60,000-zed variable-rate loan, a rise of 1 percentage point costs 600 zeds more interest a year."
+          ]
+        },
+        {
+          "title": "Lags, Real Rates and Rates Near Zero",
+          "lines": [
+            "• Time lags — the biggest effect on prices comes after 1 to 2 years: 2 to 4 school months in this level",
+            "• Percentage points — from 2% to 3% is a rise of 1 percentage point, but the rate itself is 50% higher (1 ÷ 2)",
+            "• Real interest rate ≈ nominal rate − inflation — with 5% inflation, a 3% rate is about −2%: borrowing is still cheap",
+            "• Quantitative easing (QE) — with the rate near 0%, the central bank creates money to buy bonds from banks and investors, never straight from the government: long-term rates fall and borrowing gets cheaper",
+            "In Zedville: after each rate change, compare your savings rate with inflation: the difference is what your money really earns."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "What is the central bank's policy rate?",
+          "options": [
+            "The interest rate Universal Bank pays on your current account",
+            "How fast prices rise in a year",
+            "The interest rate at which commercial banks borrow from the central bank",
+            "The tax rate the government charges on interest"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Inflation in Zedland reaches 6%, far above the central bank's 2% target. What will the Central Bank of Zedland usually do?",
+          "options": [
+            "Cut its policy rate, so that people spend more",
+            "Raise income tax, so that people spend less",
+            "Leave its rate alone: inflation always falls by itself",
+            "Raise its policy rate: contractionary monetary policy"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "The central bank raises its policy rate. What is most likely to happen?",
+          "options": [
+            "Firms put off building new factories, because loans cost more",
+            "Imports get dearer, because the Zed gets weaker",
+            "Instalments on variable-rate loans go down",
+            "Banks cut the rates they pay on savings"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "A family owes 80,000 zeds on a home loan with a variable rate. The rate rises from 3% to 4.5%. How much more interest do they pay in a year?",
+          "options": [
+            "120 zeds",
+            "1,200 zeds",
+            "2,400 zeds",
+            "3,600 zeds"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "The policy rate goes from 4% to 5%, a rise of 1 percentage point. By what percentage of the old rate has it risen?",
+          "options": [
+            "1%",
+            "5%",
+            "20%",
+            "25%"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Inflation in Zedland is 7% and the policy rate is 4%. What is the real interest rate, roughly, and what does it mean?",
+          "options": [
+            "About −3%: in real terms, borrowing is still cheap",
+            "About +3%: in real terms, borrowing is dear",
+            "About +11%: borrowing is very dear",
+            "4%: only the rate the bank shows counts"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "The Central Bank of Zedland raises its rate in school month 3. In this level, when should its biggest effect on prices show?",
+          "options": [
+            "In school month 3, straight away",
+            "In school month 4, the very next one",
+            "Around school months 5 to 7",
+            "Around school months 15 to 27"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "With quantitative easing, the central bank creates money to buy bonds from banks and investors. How does this help in a deep recession?",
+          "options": [
+            "The government gets new money to pay its bills",
+            "Long-term interest rates fall, so borrowing gets cheaper",
+            "The Zed gets stronger, so imports cost fewer zeds",
+            "Banks are no longer allowed to charge interest"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "When the Central Bank of Zedland raises its rate, the Zed often gets stronger. Why?",
+          "options": [
+            "Saving in Zedland pays more, so investors want more zeds",
+            "Prices in Zedland rise faster",
+            "The Money Factory prints more banknotes",
+            "Zedland buys more goods from abroad"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Your Money Market Account pays 6% and prices rise 5% a year. Suppose the central bank then cuts its rate and the account pays 4%. What happens to your real interest?",
+          "options": [
+            "It falls from 6% to 4%: inflation doesn't matter",
+            "It goes from about +11% to about +9%",
+            "It stays the same: only the central bank's rate changed",
+            "It goes from about +1% to about −1%"
+          ],
+          "correct": 3
+        }
+      ]
+    },
+    {
+      "key": "lib_economist_7",
+      "title": "Fiscal Policy: The Government's Budget",
+      "icon": "🏗️",
+      "month": 7,
+      "lesson": [
+        {
+          "title": "Deficit, Surplus and Debt",
+          "lines": [
+            "Fiscal policy is the government's use of public spending and taxes to steer the economy. Each year it compares them:",
+            "• Budget deficit — spending is bigger than tax revenue; the government borrows the gap by selling bonds",
+            "• Budget surplus — tax revenue is bigger than spending",
+            "• Public debt — everything the government owes: past deficits not yet paid back",
+            "Example: Zedland's government spends 120 million zeds a year and collects 100 million: a 20-million deficit, so the debt grows 20 million a year, plus interest.",
+            "Debt is compared with GDP: 300 million zeds of debt and a GDP of 1,200 million make 25% of GDP."
+          ]
+        },
+        {
+          "title": "Expansionary or Contractionary?",
+          "lines": [
+            "• Expansionary — more spending or lower taxes, to raise demand in a recession; the deficit grows for a while",
+            "• Contractionary — less spending or higher taxes, to cool demand and inflation in a boom; a surplus can pay off debt",
+            "Automatic stabilisers need no new law: in a recession, income tax revenue falls and unemployment benefits rise by themselves, propping up spending; in a boom, the opposite.",
+            "Time lags: new roads or tax laws take months to agree and start, and may come after the recession."
+          ]
+        },
+        {
+          "title": "The Multiplier",
+          "lines": [
+            "One person's spending is another's income. If the government spends 10 million zeds on a bridge, the builders spend part of their wages, the shops part of what they earn, and so on.",
+            "• MPC (marginal propensity to consume) — the share of each extra zed of income that is spent again in the country",
+            "• Multiplier = 1 ÷ (1 − MPC), and the change in GDP = multiplier × the new spending",
+            "Example: an MPC of 0.75 gives a multiplier of 1 ÷ 0.25 = 4, so the 10 million raise GDP by 40 million in this simple model.",
+            "What isn't spent again leaks out: saved, paid in tax or spent on imports. The bigger the leaks, the smaller the multiplier.",
+            "Real life: in a government's budget, look at the deficit, the debt as a share of GDP and the yearly interest bill."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Which of these is contractionary fiscal policy?",
+          "options": [
+            "The Central Bank of Zedland raises its policy rate",
+            "Zedland's government cuts income tax and builds new roads",
+            "Zedland's government raises taxes and cuts its spending",
+            "Zed Directo raises the rate on its savings account"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "What is the public debt?",
+          "options": [
+            "Everything the government owes: past deficits not yet paid back",
+            "The gap between spending and tax revenue in one year",
+            "The money the central bank creates each year",
+            "What Zedland buys from abroad minus what it sells abroad"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland's public debt is 300 million zeds. For the next three years, the government spends 120 million a year and collects 100 million. Leaving interest aside, what will the debt be?",
+          "options": [
+            "320 million zeds",
+            "300 million zeds",
+            "660 million zeds",
+            "360 million zeds"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose Zedland's public debt is 450 million zeds and its GDP is 1,500 million zeds. What is the debt as a share of GDP?",
+          "options": [
+            "3%",
+            "30%",
+            "333%",
+            "0.3%"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland is in a recession: firms are cutting jobs and shops are selling less. Which fiscal policy fits best?",
+          "options": [
+            "Raise taxes, so that the budget balances again at once",
+            "Spend more or cut taxes for a while, even if the deficit grows",
+            "Cut spending on everything, so that the debt stops growing",
+            "Raise the policy rate, so that prices stop rising"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Which of these is an automatic stabiliser?",
+          "options": [
+            "A new law to build a bridge",
+            "A cut in the central bank's policy rate",
+            "A tariff on imported cheese",
+            "Income tax revenue that falls by itself when incomes fall"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "In Zedland, 0.6 of each extra zed of income is spent again in the country (MPC = 0.6). What is the multiplier?",
+          "options": [
+            "2.5",
+            "0.4",
+            "1.67",
+            "1.6"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "With a multiplier of 2.5, the government spends 8 million zeds more on new schools. In the simple model, by how much does GDP rise in the end?",
+          "options": [
+            "8 million zeds",
+            "3.2 million zeds",
+            "20 million zeds",
+            "10.5 million zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Why is the multiplier smaller when people save more or buy more imports?",
+          "options": [
+            "Less of each extra zed is spent again in the country",
+            "Saving and imports make taxes rise",
+            "The central bank must then raise its rate",
+            "Imports are counted twice in GDP"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "In a recession, the government plans a new hospital, but the building work can only start two years later. What is the risk?",
+          "options": [
+            "There is no risk: extra spending helps whenever it comes",
+            "The central bank will have to pay for the hospital",
+            "Tax revenue will fall because of the hospital",
+            "By then the recession may be over, and the extra spending may push prices up"
+          ],
+          "correct": 3
+        }
+      ]
+    },
+    {
+      "key": "lib_economist_8",
+      "title": "Trade, Tariffs and Exchange Rates",
+      "icon": "🚢",
+      "month": 8,
+      "lesson": [
+        {
+          "title": "Comparative Advantage",
+          "lines": [
+            "• Absolute advantage — a country produces more of a good than another with the same resources",
+            "• Comparative advantage — it produces a good at a lower opportunity cost, giving up less of the other good",
+            "Example: in a day, a worker in Zedland produces 4 bikes or 8 kilos of cheese; one in a neighbouring country, 1 bike or 4 kilos.",
+            "Zedland is better at both, but a bike costs it 2 kilos of cheese and the neighbour 4: Zedland has the comparative advantage in bikes, the neighbour in cheese (a kilo costs it a quarter of a bike, Zedland half).",
+            "If each specialises and they trade at a price between the two costs, like 1 bike for 3 kilos, both end up with more."
+          ]
+        },
+        {
+          "title": "Tariffs: Who Gains, Who Loses",
+          "lines": [
+            "A tariff is a tax on imports. A 25% tariff makes a 40-zed imported shirt cost 50 zeds, if all of it goes into the price.",
+            "• Domestic producers and the government gain — more sales at a higher price, and the tariff revenue",
+            "• Consumers and foreign producers lose — consumers pay more and buy less; foreign firms sell less",
+            "Overall the country usually loses: less efficient firms are protected, and other countries may answer with tariffs of their own."
+          ]
+        },
+        {
+          "title": "Exchange Rates: Who Gains?",
+          "lines": [
+            "An exchange rate is the price of one currency in another. Suppose 1 zed = 1.20 US dollars.",
+            "• Appreciation — the Zed buys more, say 1.50 dollars: imports get cheaper and exports dearer abroad",
+            "• Depreciation — the Zed buys less, say 1 dollar: imports get dearer and exports cheaper abroad",
+            "Zeds into dollars: multiply by the rate; dollars into zeds: divide. A 600-zed bike costs 720 dollars at 1.20, but 900 at 1.50; a 60-dollar game costs 50 zeds at 1.20, but 40 at 1.50.",
+            "A strong Zed helps importers and travellers and keeps inflation down, but hurts exporters and tourism; a weak one, the opposite.",
+            "Before a trip abroad, check the Money Factory's exchange rates: the stronger the Zed, the more you get."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "What is comparative advantage?",
+          "options": [
+            "Producing more of a good than another country with the same resources",
+            "Selling a good abroad for more than at home",
+            "Having more workers and factories than other countries",
+            "Producing a good at a lower opportunity cost than another country"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "In a day, a worker in Zedland can produce 10 kilos of apples or 5 jackets; a worker in a neighbouring country, 6 kilos of apples or 1 jacket. What is the opportunity cost of 1 jacket in Zedland?",
+          "options": [
+            "2 kilos of apples",
+            "0.5 kilos of apples",
+            "6 kilos of apples",
+            "10 kilos of apples"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "With the same numbers, which country has the comparative advantage in apples?",
+          "options": [
+            "Zedland: it produces more apples a day, 10 kilos against 6",
+            "Neither: Zedland is better at both goods",
+            "The neighbour: a kilo costs it a sixth of a jacket, and Zedland half a jacket",
+            "Both: each produces at least 6 kilos a day"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland specialises in jackets and its neighbour in apples. At which price do both countries gain from trading?",
+          "options": [
+            "1 jacket for 1 kilo of apples",
+            "1 jacket for 4 kilos of apples",
+            "1 jacket for 7 kilos of apples",
+            "1 jacket for 12 kilos of apples"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland puts a 15% tariff on imported phones. A phone costs 300 zeds when it arrives. If the whole tariff goes into the price, what does it cost in the shops?",
+          "options": [
+            "315 zeds",
+            "255 zeds",
+            "450 zeds",
+            "345 zeds"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland puts a tariff on imported phones. Who loses?",
+          "options": [
+            "Shoppers in Zedland, who pay more and buy fewer phones",
+            "Zedland's phone makers, who now face less competition",
+            "Zedland's government, which collects the tariff",
+            "Nobody: only prices abroad change"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose 1 zed = 1.20 dollars, and then the Zed appreciates to 1.50 dollars. What happens to the price abroad of a 200-zed jacket made in Zedland?",
+          "options": [
+            "It falls from 240 to 192 dollars",
+            "It stays at 240 dollars: its price is set in zeds",
+            "It rises from 240 to 300 dollars",
+            "It falls from 166.67 to 133.33 dollars"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Suppose 1 zed = 1.25 dollars. A game costs 50 dollars on a foreign website. How many zeds is that?",
+          "options": [
+            "62.50 zeds",
+            "40 zeds",
+            "48.75 zeds",
+            "51.25 zeds"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "The Zed depreciates against other currencies. Who in Zedland is most likely to gain?",
+          "options": [
+            "Families planning a holiday abroad",
+            "Shops that sell imported phones",
+            "Students who buy games on foreign websites",
+            "Bike factories that sell most of their bikes abroad"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "The Zed appreciates. What happens to Zedland's imports and exports?",
+          "options": [
+            "Imports get dearer in zeds; exports get cheaper abroad",
+            "Imports get cheaper in zeds; exports get dearer abroad",
+            "Nothing changes until shops change their prices in zeds",
+            "Exports get cheaper abroad, so Zedland sells more"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "key": "lib_economist_9",
+      "title": "Development and Inequality",
+      "icon": "🌍",
+      "month": 9,
+      "lesson": [
+        {
+          "title": "Growth Is Not Development",
+          "lines": [
+            "Economic growth is a rise in real GDP. Economic development is a rise in well-being: health, education, income and freedom of choice.",
+            "• GDP per capita = GDP ÷ population: 60 billion zeds and 4 million people give 15,000 zeds per person",
+            "• Its growth ≈ GDP growth − population growth, so it rises only if GDP grows faster than the population",
+            "• Human Development Index (HDI) — combines health (life expectancy), education (years of schooling) and income per person, on a scale from 0 to 1",
+            "Two countries with the same GDP per capita can have very different HDIs if people in one live longer or study longer."
+          ]
+        },
+        {
+          "title": "Measuring Inequality",
+          "lines": [
+            "The Lorenz curve shows what share of all income the poorest 10%, 20%, 30%… of people get. With equal incomes, it would be the diagonal: the line of equality.",
+            "The more the curve sags below that line, the more unequal incomes are.",
+            "• Gini coefficient = the area between the line of equality and the curve ÷ the whole area under the line: from 0 (everyone earns the same) to 1 (one person has all the income)",
+            "Example: an area of 0.2 between the line and the curve, out of 0.5 under the line, gives a Gini of 0.2 ÷ 0.5 = 0.4."
+          ]
+        },
+        {
+          "title": "Reducing Inequality and Poverty",
+          "lines": [
+            "• Progressive tax — the share of income paid rises with income, like income tax in bands",
+            "• Regressive tax — it takes a bigger share of low incomes; VAT often does, as poorer families spend more of what they earn",
+            "• Transfers — money the government pays to people, like unemployment benefits and pensions",
+            "Progressive taxes and transfers move the Lorenz curve towards the line of equality, so the Gini falls.",
+            "Microfinance banks, like the village bank on Yunus Island, lend small amounts (microcredit) to people normal banks turn away, often to start a business.",
+            "Real life: compare countries with GDP per capita, the HDI and the Gini together: each tells part of the story."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "What is the difference between economic growth and economic development?",
+          "options": [
+            "Growth is for rich countries; development is for poor ones",
+            "Growth is a rise in real GDP; development is a rise in well-being, such as health and education",
+            "They are two names for the same thing",
+            "Growth is a rise in prices; development is a rise in exports"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "A country's GDP is 36 billion zeds and it has 3 million people. What is its GDP per capita?",
+          "options": [
+            "1,200 zeds",
+            "120,000 zeds",
+            "12,000 zeds",
+            "108 billion zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Country A has a higher GDP per capita than Country B, but a lower HDI. What can explain this?",
+          "options": [
+            "People in B live longer or spend more years at school",
+            "B produces more goods and services in total",
+            "A's HDI must be wrong: income decides everything",
+            "A has fewer people than B"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Zedland's real GDP grows 2% in a year, while its population grows 3%. What happens to its GDP per capita?",
+          "options": [
+            "It rises by about 5%",
+            "It rises by about 2%",
+            "It stays about the same",
+            "It falls by about 1%"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "On a Lorenz curve diagram, what does the line of equality show?",
+          "options": [
+            "One person has all the income",
+            "The poorest half of the people earn nothing",
+            "Every income is taxed at the same rate",
+            "Everyone earns the same: the poorest 20% get 20% of all income"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "On a Lorenz diagram, the area between the line of equality and the Lorenz curve is 0.15, and the whole area under the line of equality is 0.5. What is the Gini coefficient?",
+          "options": [
+            "0.3",
+            "0.15",
+            "0.35",
+            "3.33"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "Ana earns 1,000 zeds a month, spends all of it and pays 100 zeds of VAT. Ben earns 4,000 zeds, spends 2,000 and pays 200 zeds of VAT. What does this show?",
+          "options": [
+            "VAT is progressive: Ben pays twice as many zeds",
+            "VAT takes 10% of Ana's income and 5% of Ben's: here it is regressive",
+            "VAT takes 10% of both: it is proportional",
+            "VAT is a direct tax: it depends on what each one earns"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "After taxes and transfers, Zedland's Gini falls from 0.45 to 0.30. What does this mean?",
+          "options": [
+            "Incomes became more unequal",
+            "Zedland's GDP fell by a third",
+            "Incomes became less unequal: the Lorenz curve moved towards the line of equality",
+            "Everyone now pays the same tax"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "What does a microfinance bank, like the village bank on Yunus Island, usually do?",
+          "options": [
+            "It gives money that never has to be paid back",
+            "It lends small amounts to people normal banks turn away, often to start a business",
+            "It lends large sums to governments",
+            "It only keeps the savings of rich families"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Which policy is most likely to raise a country's HDI, not just its GDP?",
+          "options": [
+            "A tariff on imported phones",
+            "A rise in the central bank's policy rate",
+            "Spending more on health care and schools",
+            "Cutting taxes only for the highest incomes"
+          ],
+          "correct": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1163 @@
+{
+  "level": "Intermediate",
+  "login_months": [
+    {
+      "month": 1,
+      "theme": "Saving, health insurance, donating and your first tax",
+      "activities": [
+        "Choose the share of the salary (0–50%) that goes to the Emergency Fund on payday (SaverService)",
+        "Basic health insurance from the City Hall: 30 zeds a month, with the bills (InsuranceService)",
+        "Monthly Donation: a standing order of 4–6% of the salary to a charity (DonationService)",
+        "Spending 4: choose the plan of the month",
+        "Youth tax: 2% of the salary withheld on payday for the Tax Office (YouthTax)",
+        "FinHero Task 18 — Direct or indirect? Taxes",
+        "FinHero Task 5 — How much have I saved? (every month)"
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "If your gross pay were 3,500 zeds and 2% were withheld for the youth tax, what would your net pay be?",
+          "options": [
+            "3,570 zeds",
+            "3,430 zeds",
+            "3,500 zeds",
+            "2,800 zeds"
+          ],
+          "correct": 1,
+          "note": "Bank, Pay slip tab (PayslipController): net pay = gross pay − the youth tax withheld (2%); Library “Your Pay Slip” (lib_int_9). 2% of 3,500 = 70; 3,500 − 70 = 3,430."
+        },
+        {
+          "type": "mcq",
+          "question": "Your pay slip shows your gross pay and your net pay. Why is your net pay smaller?",
+          "options": [
+            "Because your bills were paid from it",
+            "Because your Emergency Fund share was taken off",
+            "Because your monthly donation was taken off",
+            "Because the youth tax was withheld from it"
+          ],
+          "correct": 3,
+          "note": "Bank, Pay slip tab: in the Intermediate the youth tax is the only deduction; the bills, the donation and the Emergency Fund share leave the current account after payday (bank_ui.payslip.fund_note: “your own saving, not a deduction”)."
+        },
+        {
+          "type": "true_false",
+          "question": "Your gross pay is the money that reaches your current account.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "Bank, Pay slip tab and FinHero Task 22 — Gross and net pay: gross pay is before anything is taken off; net pay is what reaches the current account."
+        }
+      ]
+    },
+    {
+      "month": 3,
+      "theme": "Better interest and compound interest",
+      "activities": [
+        "Zed Directo, a second bank, opens: a savings account at 7% a year (letter zed-directo-open, page /zed-directo)",
+        "The central bank raises rates: the Money Market Account goes from 5% to 6% (letter rates-up)",
+        "Taking money out of the Money Market: a 2% fee (at most the interest earned) and no interest that month",
+        "FinHero Task 7 — Who will have more?",
+        "FinHero Task 17 — Your money grows (with the student's own Money Market balance)",
+        "First unexpected expense for students who started with savings (scenario A)"
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Some companies pay part of their profit to the people who own their shares. What is this payment called?",
+          "options": [
+            "A dividend",
+            "Interest",
+            "A tax refund",
+            "A premium"
+          ],
+          "correct": 0,
+          "note": "Library “What Is a Share?” (lib_int_10): the dividend, part of the profit paid to the shareholders."
+        },
+        {
+          "type": "mcq",
+          "question": "You buy 8 shares at 12 zeds each. Later the price falls, and you sell them all at 9 zeds each. What is the result?",
+          "options": [
+            "A gain of 24 zeds",
+            "A loss of 3 zeds",
+            "A loss of 24 zeds",
+            "A loss of 72 zeds"
+          ],
+          "correct": 2,
+          "note": "Library “What Is a Share?” (lib_int_10) and FinHero Task 30 — What is a share?: gain or loss = (selling price − buying price) × number of shares: (9 − 12) × 8 = −24."
+        },
+        {
+          "type": "true_false",
+          "question": "If a share's price went up last year, it will go up again this year.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "Library “What Is a Share?” and FinHero Task 30: a share's price can fall as well as rise; past rises don't promise future ones."
+        }
+      ]
+    },
+    {
+      "month": 5,
+      "theme": "Unexpected expenses",
+      "activities": [
+        "Unexpected expenses (EmergencyService): broken arm 800, filling 250, washing machine 450, phone 300, bike 200, family trip 600 zeds",
+        "Page “Sort out your unexpected expense”: the Emergency Fund (the rest from the current account), the current account, or a simple 6-month loan",
+        "30 days to pay; unpaid, it is taken from the current account, even into overdraft (15% a year plus 8 zeds a month)",
+        "First unexpected expense for students who started with no savings (scenario B)"
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "With the Basic plan you pay the first 500 zeds of a health problem (the excess), then 30% of the rest (the co-payment). How much do you pay for a 2,000-zed hospital bill?",
+          "options": [
+            "500 zeds",
+            "1,100 zeds",
+            "1,050 zeds",
+            "950 zeds"
+          ],
+          "correct": 3,
+          "note": "FinHero Task 26 — Insurance and the excess: the Basic plan's 500-zed excess and 30% co-payment (InsuranceService::PLANS, studentPart): 500 + 30% of 1,500 = 950; the insurance pays 1,050."
+        },
+        {
+          "type": "mcq",
+          "question": "A doctor's bill is 120 zeds. With the Basic plan, the excess is 500 zeds. How much does the insurance pay?",
+          "options": [
+            "Nothing: you pay all 120 zeds",
+            "84 zeds: 70% of the bill",
+            "36 zeds: 30% of the bill",
+            "120 zeds: all of it"
+          ],
+          "correct": 0,
+          "note": "FinHero Task 26: a cost below the excess is all the student's (InsuranceService::studentPart); the bank's insurance card: “small costs you pay yourself”."
+        },
+        {
+          "type": "true_false",
+          "question": "The 30 zeds you pay every month for the Basic plan are its premium, not its excess.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "Health insurance: the premium, 30 zeds a month with the bills, against the excess paid on each health problem (FinHero Task 26)."
+        }
+      ]
+    },
+    {
+      "month": 6,
+      "theme": "What each way of paying really costs",
+      "activities": [
+        "Second unexpected expense for students who started with savings (scenario A)",
+        "Page “Sort out your unexpected expense”: the total of each way of paying; “What did it really cost you?” and “What would you do differently next time?”",
+        "Why the Emergency Fund is the cheapest way",
+        "FinHero Task 5 — How much have I saved?"
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "For a 3,200-zed loan at 8% a year, a bank offers 12 instalments of 277.95 zeds (3,335.40 zeds in all) or 24 instalments of 144.32 zeds (3,463.68 zeds in all). How much more does the 24-month loan cost?",
+          "options": [
+            "133.63 zeds",
+            "263.68 zeds",
+            "128.28 zeds",
+            "135.40 zeds"
+          ],
+          "correct": 2,
+          "note": "FinHero Task 27 — Longer loan, more interest: compare the totals, not the instalments (LoanService::quote at 8% TAE: 3,463.68 − 3,335.40 = 128.28)."
+        },
+        {
+          "type": "mcq",
+          "question": "Marc's loan costs 10% a year. Another bank offers him 6%, but his bank charges a fee if he pays the loan back early. What should he do before switching?",
+          "options": [
+            "Switch at once: a lower rate always saves money",
+            "Add the fee to the new loan's cost and compare the totals",
+            "Compare only the two monthly instalments",
+            "Stay: switching loans never saves money"
+          ],
+          "correct": 1,
+          "note": "FinHero Task 27: switching to another loan — count every fee, like the early-repayment fee, and compare the total cost of staying and of switching."
+        },
+        {
+          "type": "true_false",
+          "question": "A loan with smaller monthly instalments always costs less in all.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1,
+          "note": "FinHero Task 27: a longer term means smaller instalments but more interest in all."
+        }
+      ]
+    },
+    {
+      "month": 7,
+      "theme": "Frauds II: the fake email",
+      "activities": [
+        "A fake email in the mailbox pretends to be the Education Finance Department, from “educacion-financiera@zedvi11e.zv” (ones instead of l's), with a link to a fake page (FraudService)",
+        "Check the sender, never type your details from a link, report it as fraud",
+        "Falling for it costs 5–25% of the salary, covered with the Emergency Fund or a loan within 30 days (letter fraud-loss)",
+        "Saver bonus of the quarter",
+        "FinHero Task 5 — How much have I saved?"
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "A shop's web address starts with https and shows a padlock. What does that tell you?",
+          "options": [
+            "The connection is encrypted, but the shop could still be fake",
+            "The shop is honest and safe to buy from",
+            "Universal Bank has checked that the shop is real",
+            "The shop's prices are the lowest online"
+          ],
+          "correct": 0,
+          "note": "FinHero Task 29 — Shop safely online: https and the padlock mean an encrypted connection, not an honest shop."
+        },
+        {
+          "type": "mcq",
+          "question": "A music app offers a free first month. The small print says: “Then 8 zeds a month until you cancel.” If you never cancel, how much do you pay in the first year?",
+          "options": [
+            "Nothing: it was a free trial",
+            "8 zeds",
+            "96 zeds",
+            "88 zeds"
+          ],
+          "correct": 3,
+          "note": "FinHero Task 29: read the small print; a free trial turns into a paid subscription (11 paid months × 8 zeds = 88)."
+        },
+        {
+          "type": "true_false",
+          "question": "A fake shop can use a web address that looks almost like a real shop's, with just one letter changed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "FinHero Task 29 and this month's fake email (“zedvi11e”): check the real web address before you pay."
+        }
+      ]
+    },
+    {
+      "month": 9,
+      "theme": "The automatic tax return",
+      "activities": [
+        "The Tax Office does each student's tax return automatically, two or three months before the end of the school year (YouthTax)",
+        "It adds up the youth tax withheld (2% every payday) and works out the real youth tax for young people (1.5% of the year's income)",
+        "It gives back the difference: the refund",
+        "Withholding is a payment in advance",
+        "FinHero Task 5 — How much have I saved?"
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Imagine an income tax where the first 6,000 zeds of a year's income are tax-free and the rest is taxed at 15%. Eva earns 26,000 zeds in a year. How much tax does she pay?",
+          "options": [
+            "3,900 zeds",
+            "3,000 zeds",
+            "900 zeds",
+            "20,000 zeds"
+          ],
+          "correct": 1,
+          "note": "FinHero Task 28 — Income tax in bands: the first band is tax-free (made-up bands, not Zedville's adult tax): 15% of 20,000 = 3,000."
+        },
+        {
+          "type": "mcq",
+          "question": "Imagine an income tax in bands: 0% up to 6,000 zeds, 15% from 6,000 to 30,000 zeds and 30% above 30,000 zeds. Hugo earns 40,000 zeds. Which part of his income is taxed at 30%?",
+          "options": [
+            "All of his 40,000 zeds",
+            "The 34,000 zeds above the tax-free part",
+            "Only the 10,000 zeds above 30,000 zeds",
+            "The 24,000 zeds between 6,000 and 30,000 zeds"
+          ],
+          "correct": 2,
+          "note": "FinHero Task 28: each rate applies only to the part of the income inside its band."
+        },
+        {
+          "type": "true_false",
+          "question": "With income tax in bands, a pay rise never leaves you with less money after tax.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0,
+          "note": "FinHero Task 28: a raise is taxed only at the rate of its band, so you always keep part of it."
+        }
+      ]
+    }
+  ],
+  "library_modules": [
+    {
+      "key": "lib_int_9",
+      "title": "Your Pay Slip",
+      "icon": "📃",
+      "month": 1,
+      "lesson": [
+        {
+          "title": "What a Pay Slip Shows",
+          "lines": [
+            "Each time you are paid, your employer gives you a pay slip. It shows how your pay was worked out.",
+            "• Gross pay — what you earn before anything is taken off",
+            "• Deductions — what is withheld from your gross pay",
+            "• Net pay — what is left: the money that reaches your account",
+            "Net pay = gross pay − deductions.",
+            "In real life, the main deductions are income tax and social contributions, which pay for pensions, for example.",
+            "Example: gross pay 2,500 zeds − income tax 300 zeds − social contributions 150 zeds = net pay 2,050 zeds."
+          ]
+        },
+        {
+          "title": "Your Pay Slip in Zedville",
+          "lines": [
+            "In the bank, the Pay slip tab shows your pay slip for each month:",
+            "• Employer and pay date — Zedville City Hall pays you on the 6th",
+            "• Gross pay — your salary of 3,952.40 zeds, plus any bonus",
+            "• Deductions — in the Intermediate, the youth tax: 2% of your salary",
+            "• Net pay — what reached your current account",
+            "Example: if your salary were 3,000 zeds, 60 zeds would be withheld and your net pay would be 2,940 zeds.",
+            "The share you send to your Emergency Fund isn't a deduction: it's your own saving, moved after payday."
+          ]
+        },
+        {
+          "title": "A Payment in Advance",
+          "lines": [
+            "The tax withheld from your pay is a payment in advance.",
+            "Once a year, the tax return works out your real tax and compares it with what was withheld:",
+            "• More withheld than your real tax? You get the difference back: a refund",
+            "• Less withheld? You pay what is missing",
+            "Example: 900 zeds withheld and a real tax of 750 zeds: you get 150 zeds back.",
+            "In Zedville, the Tax Office does your return by itself, and you get a refund: your youth tax is only 1.5%."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "What does a pay slip show?",
+          "options": [
+            "How your pay was worked out: gross pay, deductions and net pay",
+            "Every payment that went in and out of your account",
+            "How much interest your savings earned",
+            "The bills you have to pay next month"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "What is gross pay?",
+          "options": [
+            "What reaches your account after the deductions",
+            "The tax withheld from your pay",
+            "What you earn before anything is taken off",
+            "What is left after you pay your bills"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Your gross pay is 4,500 zeds and 90 zeds are withheld. What is your net pay?",
+          "options": [
+            "4,590 zeds",
+            "4,410 zeds",
+            "4,500 zeds",
+            "90 zeds"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Who is your employer in Zedville, the one who pays your salary?",
+          "options": [
+            "Universal Bank",
+            "The Tax Office",
+            "Zed Directo",
+            "Zedville City Hall"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "On which day are you paid in Zedville?",
+          "options": [
+            "On the 6th of each month",
+            "On the 1st of each month",
+            "On the 7th, with the bills",
+            "On the 26th of each month"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "A pay slip shows: gross pay 2,000 zeds, income tax 220 zeds, social contributions 130 zeds. What is the net pay?",
+          "options": [
+            "2,350 zeds",
+            "1,780 zeds",
+            "1,650 zeds",
+            "1,870 zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "During the year, 700 zeds of tax were withheld from Alex's pay, but Alex's real tax is 900 zeds. What does the tax return say?",
+          "options": [
+            "Alex gets 200 zeds back",
+            "Alex must pay 200 zeds more",
+            "Nothing: what was withheld is Alex's tax",
+            "Alex gets 700 zeds back"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "Net pay is the money that reaches your current account.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "The share you send to your Emergency Fund on payday is a deduction on your pay slip.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "In real life, income tax and social contributions are taken off the gross pay.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "key": "lib_int_10",
+      "title": "What Is a Share?",
+      "icon": "📈",
+      "month": 3,
+      "lesson": [
+        {
+          "title": "A Small Part of a Company",
+          "lines": [
+            "A share is a small piece of a company. Whoever owns shares is a shareholder, one of the company's owners.",
+            "Companies sell shares to raise money to grow: to open new shops, buy machines or make new products.",
+            "Shares are bought and sold on the stock market, and their price changes every day.",
+            "The price goes up when people expect the company to do well, and down when they expect it to do badly.",
+            "• Dividend — part of the company's profit, paid to its shareholders. Not every company pays one.",
+            "Example: a dividend of 0.50 zeds a share gives you 20 zeds if you have 40 shares."
+          ]
+        },
+        {
+          "title": "Gain or Loss",
+          "lines": [
+            "You make a gain or a loss only when you sell your shares. Until then, it is only on paper.",
+            "Gain or loss = (selling price − buying price) × number of shares.",
+            "Example: you buy 5 shares at 16 zeds and sell them at 21 zeds: (21 − 16) × 5 = 25 zeds of gain.",
+            "If you sell them at 13 zeds instead: (13 − 16) × 5 = −15, a loss of 15 zeds.",
+            "A price that went up can also go down: past rises don't promise future ones."
+          ]
+        },
+        {
+          "title": "Risk, and How to Spread It",
+          "lines": [
+            "A share can fall a lot: you can lose part of the money you put in, or even all of it.",
+            "In a savings account, the money you put in doesn't go down.",
+            "Spread the risk: buy shares of several companies from different sectors. Don't put all your eggs in one basket.",
+            "• Investment fund — it puts the money of many people into shares of many companies, so the risk is spread",
+            "Money you'll need soon doesn't go into shares: keep it in your savings.",
+            "In the Intermediate you don't buy shares yet: investing comes later."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "What is a shareholder?",
+          "options": [
+            "Someone who lends money to a company",
+            "One of the owners of a company",
+            "Someone who works at the stock market",
+            "Someone who buys the company's products"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Why do companies sell shares?",
+          "options": [
+            "To raise money to grow",
+            "To pay their taxes",
+            "To lend money to their customers",
+            "To lower their prices"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "What is a dividend?",
+          "options": [
+            "The interest a bank pays on your savings",
+            "A fee you pay when you buy shares",
+            "The price of one share",
+            "Part of a company's profit, paid to its shareholders"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Why might a company's share price go up?",
+          "options": [
+            "Its price went up last year, so it must go up again",
+            "The company has paid all its taxes",
+            "People expect the company to do well",
+            "The company has sold more shares"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "You buy 7 shares at 10 zeds and sell them at 13 zeds. What is your gain?",
+          "options": [
+            "21 zeds",
+            "3 zeds",
+            "91 zeds",
+            "70 zeds"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "What does an investment fund do?",
+          "options": [
+            "It promises that you will never lose money",
+            "It puts the money of many people into shares of many companies",
+            "It pays a fixed interest rate, like a savings account",
+            "It buys shares of only one company"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Rosa has 200 zeds that she will need in two months. Is it wise to put them into shares?",
+          "options": [
+            "Yes: shares always go up in two months",
+            "Yes: she can't lose money in two months",
+            "No: the price could be down just when she needs the money",
+            "No: shares must be kept for at least a year"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "true_false",
+          "question": "You make a gain or a loss on shares only when you sell them.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "The money you put into shares can't go down, just like the money in a savings account.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "Buying shares of only one company is a good way to spread the risk.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "key": "lib_int_11",
+      "title": "Insurance: Excess and Co-payment",
+      "icon": "🩹",
+      "month": 5,
+      "lesson": [
+        {
+          "title": "Three Words to Know",
+          "lines": [
+            "Three words tell you what an insurance policy really costs you:",
+            "• Premium — the price of the insurance, paid every month even if nothing happens",
+            "• Excess — the first part of each bill, which you pay yourself (it's also called the deductible)",
+            "• Co-payment — after the excess, the share of the rest that you still pay",
+            "Your Basic plan has a 30-zed premium a month, a 500-zed excess for each health problem and a 30% co-payment."
+          ]
+        },
+        {
+          "title": "Who Pays What?",
+          "lines": [
+            "So for each health problem you pay the first 500 zeds and 30% of the rest. The insurance pays everything else.",
+            "Example: a 250-zed filling is less than the excess, so you pay all 250 zeds and the insurance pays nothing.",
+            "Example: an appendicitis operation costs 4,000 zeds. You pay 500 + 30% of 3,500 = 1,550 zeds; the insurance pays 2,450.",
+            "The premium is not part of this: you pay it every month anyway."
+          ]
+        },
+        {
+          "title": "Cheaper Premium, Bigger Excess",
+          "lines": [
+            "From the Advance you can choose the Complete plan: 80 zeds a month, no excess, and you pay 10% of every bill.",
+            "For the 4,000-zed operation you'd pay only 400 zeds, but the premium is 50 zeds more every month.",
+            "Why is Basic cheaper? With a big excess you pay the small bills yourself, so the insurer expects to pay less.",
+            "Basic covers the dentist only after a 3-month waiting period. Emergencies are always covered.",
+            "With a big excess, keep enough in your Emergency Fund to pay it."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "What is the premium of an insurance policy?",
+          "options": [
+            "The part of each bill you pay first",
+            "The price of the insurance, paid even if nothing happens",
+            "The money the insurer pays you each month",
+            "Your share of the rest of the bill"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "With the Basic plan, a doctor's bill of 350 zeds arrives. How much does the insurance pay?",
+          "options": [
+            "350 zeds: all of it",
+            "105 zeds: 30% of it",
+            "245 zeds: 70% of it",
+            "Nothing: the bill is less than the excess"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "With the Basic plan, you break your leg and the bill is 1,200 zeds. How much do you pay?",
+          "options": [
+            "710 zeds",
+            "360 zeds",
+            "500 zeds",
+            "860 zeds"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "A hospital bill is 2,000 zeds. With the Basic plan, how much does the insurance pay?",
+          "options": [
+            "1,500 zeds",
+            "1,400 zeds",
+            "1,050 zeds",
+            "950 zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Why does a plan with a big excess usually have a cheaper premium?",
+          "options": [
+            "Because its clients never get ill",
+            "Because it pays nothing for big bills",
+            "Because the insurer earns more from it",
+            "Because you pay more of each bill yourself"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "In a year with no health problems, how much more do you pay with the Complete plan than with the Basic plan?",
+          "options": [
+            "600 zeds",
+            "50 zeds",
+            "960 zeds",
+            "360 zeds"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "You've had the Basic plan for 2 months and need dental work that costs 700 zeds. It isn't an emergency. How much do you pay?",
+          "options": [
+            "560 zeds",
+            "All 700 zeds",
+            "500 zeds",
+            "210 zeds"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "If a bill is less than the excess, you pay all of it yourself.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "A bigger excess makes the premium more expensive.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "The Complete plan has no excess, but you still pay 10% of every bill.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "key": "lib_int_12",
+      "title": "Loans: Term, Instalment and Total Interest",
+      "icon": "⏳",
+      "month": 6,
+      "lesson": [
+        {
+          "title": "Shorter or Longer?",
+          "lines": [
+            "From the Advance you can choose the term: 6, 12 or 24 months, always at 8% a year.",
+            "• Total paid back — the instalment × the number of months",
+            "• Interest — the total paid back − the amount you borrowed",
+            "Example: 3,200 zeds over 12 months is 277.95 zeds a month: 3,335.40 in all, so 135.40 of interest.",
+            "Over 24 months it's 144.32 zeds a month: 3,463.68 in all, so 263.68 of interest.",
+            "The instalment is about half, but you pay interest for longer: almost twice as much."
+          ]
+        },
+        {
+          "title": "Paying Early and Switching",
+          "lines": [
+            "In Zedville you can pay a loan off at any time: you pay the capital you still owe, and no more interest.",
+            "Example: after 12 of those 24 instalments you owe 1,661.53 zeds. The 12 still to come would cost 1,731.84, so you save 70.31.",
+            "In real life, a bank can charge a fee for paying a loan back early: read the contract.",
+            "Switching to a cheaper loan? Add up the new interest and every fee, like the old bank's fee for paying early.",
+            "Example: staying costs 200 zeds of interest. Switching costs 150 plus a 30-zed fee: 180. You save 20."
+          ]
+        },
+        {
+          "title": "Can You Pay It Every Month?",
+          "lines": [
+            "A smaller instalment isn't a cheaper loan: compare the totals.",
+            "Choose the shortest term whose instalment you can pay every month without problems.",
+            "Universal Bank checks it: all your instalments together can be at most 20% of your salary, about 790 zeds a month.",
+            "Example: if a loan already takes 300 zeds a month, a new instalment can be at most about 490 zeds."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "You borrow 1,700 zeds over 12 months at 8% a year. Each instalment is 147.66 zeds. How much interest do you pay in all?",
+          "options": [
+            "136.00 zeds",
+            "1,771.92 zeds",
+            "71.92 zeds",
+            "147.66 zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "A bank offers the same loan over 12 or 24 months, at the same rate. What happens with 24 months?",
+          "options": [
+            "A smaller instalment, but more interest in all",
+            "A smaller instalment, and less interest in all",
+            "A bigger instalment, but less interest in all",
+            "The same interest, because the rate is the same"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "To borrow 3,200 zeds, the instalment is 277.95 zeds over 12 months or 144.32 over 24 months. How much more interest do you pay over 24 months?",
+          "options": [
+            "263.68 zeds",
+            "133.63 zeds",
+            "3,463.68 zeds",
+            "128.28 zeds"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "You can pay at most 300 zeds a month. For 2,400 zeds, the instalment is 409.06 over 6 months, 208.46 over 12 and 108.24 over 24. Which term is best?",
+          "options": [
+            "6 months: it has the least interest",
+            "24 months: it has the smallest instalment",
+            "12 months: it fits and costs less than 24",
+            "Any of them: they all cost the same"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "In Zedville, why does paying a loan off early save you money?",
+          "options": [
+            "The bank gives back the interest already paid",
+            "You pay the capital you owe, and no more interest",
+            "Your next instalments get smaller",
+            "The bank adds a bonus for paying early"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Keeping your loan costs 120 zeds more in interest. A new loan would cost 80 zeds in interest, but your bank charges 50 zeds for paying early. What should you do?",
+          "options": [
+            "Switch: you save 40 zeds",
+            "Switch: you save 90 zeds",
+            "Switch: a lower rate always saves money",
+            "Keep it: switching costs 10 zeds more"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Your salary is 3,952.40 zeds and a loan already takes 250 zeds a month. About how big can a new instalment be at Universal Bank?",
+          "options": [
+            "About 540 zeds",
+            "About 790 zeds",
+            "About 1,040 zeds",
+            "About 250 zeds"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "A smaller instalment always means a cheaper loan.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "At the same rate, a 6-month loan costs less interest than a 24-month loan of the same amount.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "In real life, a bank can charge a fee for paying a loan back early.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        }
+      ]
+    },
+    {
+      "key": "lib_int_13",
+      "title": "Shopping Safely Online",
+      "icon": "🛍️",
+      "month": 7,
+      "lesson": [
+        {
+          "title": "Is the Shop Real?",
+          "lines": [
+            "A padlock and “https” in the address bar mean the connection is secure: what you type travels encrypted.",
+            "But fake shops can have a padlock too. Before you buy, check:",
+            "• The address — a fake copy looks almost the same, like “zedvi11e” instead of “zedville”",
+            "• Reviews — on other websites, not only on the shop's own page",
+            "• Contact details — a company name, an address, and a phone number or email",
+            "A price far below everyone else's is another warning sign."
+          ]
+        },
+        {
+          "title": "Pay the Safe Way",
+          "lines": [
+            "Never pay by bank transfer to a seller you don't know: the money is very hard to get back.",
+            "Type your card details only on the shop's payment page, never in an email or a chat.",
+            "A free trial often turns into a paid subscription: cancel before it renews.",
+            "Example: a free 30-day trial, then 9.99 zeds a month. Forget to cancel, and the next 12 months cost you 119.88 zeds.",
+            "SMS subscriptions keep charging you until you text STOP.",
+            "Got a paid SMS you never asked for? Don't reply: call your phone company.",
+            "Read the small print first: the real price, how often you pay and how to cancel."
+          ]
+        },
+        {
+          "title": "After You Buy",
+          "lines": [
+            "In the EU you can change your mind about most things you buy online within 14 days, without giving a reason.",
+            "Example: your trainers arrive on the 3rd. You have until the 17th to tell the shop you're sending them back.",
+            "Some things can't be returned, like made-to-measure clothes or fresh food.",
+            "Keep the receipt or the confirmation email: it proves what you bought, what you paid and when."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "A shop's page shows a padlock and “https”. What does that tell you?",
+          "options": [
+            "The shop is honest",
+            "The connection is secure, not that the shop is honest",
+            "The shop has the lowest prices",
+            "Your bank has checked the shop"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "You want to shop at “zedvilleshop.zv”, but a link takes you to “zedvi11eshop.zv”. What is it?",
+          "options": [
+            "Probably a fake copy: it has 1 instead of l",
+            "The same shop with a new address",
+            "The shop's safe payment page",
+            "A safe page, if it has a padlock"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "A shop you don't know asks you to pay by bank transfer. Why is that risky?",
+          "options": [
+            "Transfers take longer than cards",
+            "The shop can see your balance",
+            "If the shop is fake, the money is hard to get back",
+            "Transfers only work in your country"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Where is it safe to type your card details?",
+          "options": [
+            "In a reply to the shop's email",
+            "In a chat with the seller",
+            "In a text message to the shop",
+            "On the shop's payment page, with https"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "A music app has a free 30-day trial, then costs 7.99 zeds a month. You forget to cancel. What do you pay in the 6 months after the trial?",
+          "options": [
+            "Nothing: it was free",
+            "7.99 zeds",
+            "95.88 zeds",
+            "47.94 zeds"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "You buy a jacket from an online shop in the EU. It arrives on the 5th. Until when can you tell the shop you're sending it back?",
+          "options": [
+            "Until the 12th",
+            "Until the 19th",
+            "Until the 6th",
+            "Never: online sales are final"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "Why should you keep the confirmation email of an online order?",
+          "options": [
+            "It proves what you bought, what you paid and when",
+            "It gives you a discount next time",
+            "The shop needs it to send the parcel",
+            "It gives you more than 14 days"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "Fake shops can't have a padlock in the address bar.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "An SMS subscription keeps charging you until you text STOP.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "To return something you bought online in the EU, you must explain what's wrong with it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "key": "lib_int_14",
+      "title": "Income Tax in Bands",
+      "icon": "📊",
+      "month": 9,
+      "lesson": [
+        {
+          "title": "Flat or Progressive?",
+          "lines": [
+            "Zedville's youth tax is a flat tax: one rate for everyone, 1.5% of your income.",
+            "Real income tax is usually progressive: the more you earn, the bigger the share you pay.",
+            "It works in bands: each rate applies only to the part of your income inside its band.",
+            "So if you earn more, only the zeds above a band's limit pay the higher rate, never all your income."
+          ]
+        },
+        {
+          "title": "Working It Out",
+          "lines": [
+            "Example with made-up bands: the first 1,000 zeds at 0%, the next 2,000 at 10%, and the rest at 20%.",
+            "Lia earns 4,000 zeds. Her income splits like this:",
+            "• The first 1,000 zeds — 0%: 0 zeds",
+            "• The next 2,000 (from 1,000 to 3,000) — 10%: 200 zeds",
+            "• The last 1,000 (above 3,000) — 20%: 200 zeds",
+            "Her tax: 0 + 200 + 200 = 400 zeds, not 20% of everything (800 zeds)."
+          ]
+        },
+        {
+          "title": "Average Rate, Top Rate and Pay Rises",
+          "lines": [
+            "• Average rate — all the tax ÷ all the income: for Lia, 400 ÷ 4,000 = 10%",
+            "• Top rate — the rate of the highest band you reach: for Lia, 20% (also called the marginal rate)",
+            "The average rate is lower than the top rate, because the first zeds pay less.",
+            "A pay rise pays only the rate of the band it falls in, so you always keep part of it: earning more never leaves you with less.",
+            "Example: if Lia earns 500 zeds more, her tax goes up by 20% of 500 = 100 zeds. She keeps 400.",
+            "The tax return works out the real tax and compares it with what was withheld: you get the difference back, or pay what's missing."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "question": "Why is Zedville's youth tax a flat tax?",
+          "options": [
+            "Everyone pays the same rate: 1.5% of their income",
+            "Everyone pays the same amount in zeds",
+            "The rate goes up as your income goes up",
+            "It's included in prices, like VAT"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "With the lesson's bands (0% up to 1,000 zeds, 10% from 1,000 to 3,000 and 20% above), Hugo earns 2,500 zeds. How much tax does he pay?",
+          "options": [
+            "250 zeds",
+            "150 zeds",
+            "500 zeds",
+            "200 zeds"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "mcq",
+          "question": "With the same bands, Eva earns 5,000 zeds. How much tax does she pay?",
+          "options": [
+            "1,000 zeds",
+            "400 zeds",
+            "600 zeds",
+            "800 zeds"
+          ],
+          "correct": 2
+        },
+        {
+          "type": "mcq",
+          "question": "Eva earns 5,000 zeds and pays 600 zeds of tax. What is her average tax rate?",
+          "options": [
+            "20%",
+            "10%",
+            "30%",
+            "12%"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Eva's top rate is 20%, but her average rate is lower. Why?",
+          "options": [
+            "Because her first zeds pay 0% and 10%",
+            "Because the 20% is only taken in some months",
+            "Because part of her tax is always refunded",
+            "Because the Tax Office rounds her tax down"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "mcq",
+          "question": "With the same bands, Hugo's income goes up by 500 zeds, from 2,500 to 3,000. How much more tax does he pay?",
+          "options": [
+            "100 zeds",
+            "200 zeds",
+            "300 zeds",
+            "50 zeds"
+          ],
+          "correct": 3
+        },
+        {
+          "type": "mcq",
+          "question": "Noah's real tax for the year is 1,800 zeds, and 2,100 zeds were withheld from his pay. What does his tax return say?",
+          "options": [
+            "He pays 300 zeds more",
+            "He gets 300 zeds back",
+            "He gets 2,100 zeds back",
+            "He pays 1,800 zeds more"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "With income tax in bands, a pay rise can leave you with less money than before.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        },
+        {
+          "type": "true_false",
+          "question": "In a tax in bands, each rate applies only to the part of the income inside its band.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 0
+        },
+        {
+          "type": "true_false",
+          "question": "Your average tax rate is higher than your top rate.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correct": 1
+        }
+      ]
+    }
+  ]
+}

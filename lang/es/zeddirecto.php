@@ -45,6 +45,8 @@ return [
     'no_movements' => 'Todavía no hay movimientos.',
     'card_title' => 'Zed Directo, otro banco de la ciudad',
     'card_text' => 'Cuenta de ahorro al :savings y depósito a 6 meses que paga lo que suben los precios más un 3 % (este año, un :deposit). Compara antes de elegir dónde ahorrar.',
+    // without the deposit (the Intermediate: App\Support\LevelFeatures 'zd_deposit' off)
+    'card_text_simple' => 'Una cuenta de ahorro al :savings al año, más que tu cuenta remunerada. Compara antes de elegir dónde ahorrar.',
     'card_link' => 'Ir a Zed Directo',
     'card_have' => 'Tienes :amount en Zed Directo.',
 ];

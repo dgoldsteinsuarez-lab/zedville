@@ -14,6 +14,11 @@
         period. Every period needs a reason and an end date, and it appears in the student's history.
         Only Tutors, School Admins and Admins can turn it on - students can't.
     </p>
+    <p class="text-muted">
+        A period can be any length, half a month too (e.g. the December holidays, 21 December to 7 January): every month
+        it touches has no month-end fine and gets its "Autopilot" line, and a Required activity that runs while a student
+        is on Autopilot is never fined.
+    </p>
 
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>

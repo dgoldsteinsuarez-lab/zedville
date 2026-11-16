@@ -130,10 +130,20 @@ class AcademyController extends Controller
             }
         }
 
-        $questions = $item->questions()->with('options')->get()->map(function ($question) {
+        // Online each student gets the options in their own order, a new one for each
+        // try (Daniel, 2026-11-15: "para que no salga siempre B u otros alumnos lo vean");
+        // the printed exam keeps one order for everyone, for its answer key.
+        $student = Auth::id();
+        $try = CurriculumAttempt::where('item_id', $item->id)->where('student_id', $student)->count();
+
+        $questions = $item->questions()->with('options')->get()->map(function ($question) use ($student, $try) {
             // Never expose is_correct to the client - grading happens
             // server-side only, on submit() below.
             $question->options->makeHidden('is_correct');
+            if ($question->options->count() > 2) {   // a true/false stays in its order
+                $question->setRelation('options', $question->options
+                    ->sortBy(fn ($option) => hash('crc32b', $student . '.' . $try . '.' . $option->id))->values());
+            }
 
             return $question;
         });

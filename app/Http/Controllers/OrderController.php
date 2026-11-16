@@ -24,6 +24,52 @@ class OrderController extends Controller
         return $catalogTable === 'supermarkets' ? ['Needs', 'Supermarket'] : ['Wants', 'City Mall'];
     }
 
+    /**
+     * GET /orders/{order}/receipt - a paid order's receipt (Daniel, 2026-11-15:
+     * "tique después de comprar", for PISA's receipts): the shop, the date, each
+     * item with its quantity × price - at the Supermarket with the price per
+     * kilo, litre or unit (App\Support\UnitPrice) -, the total and the card it
+     * was paid with. Only its buyer sees it; the bank statement links it too.
+     */
+    public function receipt(int $order)
+    {
+        $order = DB::table('orders')->where('id', $order)->where('user_id', Auth::id())->first();
+        abort_unless($order, 404);
+
+        $items = DB::table('order_items')->where('order_id', $order->id)->orderBy('id')->get();
+        $units = DB::table('supermarkets')->whereIn('id', $items->where('catalog', 'supermarkets')->pluck('product_id')->filter()->all())
+            ->get(['id', 'unit', 'pack_size'])->keyBy('id');
+
+        $lines = $items->map(function ($item) use ($units) {
+            $product = $item->catalog === 'supermarkets' ? $units->get($item->product_id) : null;
+            $label = $product ? \App\Support\UnitPrice::label($product->unit, $product->pack_size, (float) $item->price) : null;
+
+            return [
+                'name' => \App\Support\ContentTranslations::get('products', $item->name),
+                // "2 kg × 7,72 Ƶ/kg", or "2 × 3,00 Ƶ" and the pack's "250 g · 12,00 Ƶ/kg"
+                'qty' => ($label['qty'] ?? null) ? $item->qty . ' ' . $label['qty'] : (string) $item->qty,
+                'price' => $label['price'] ?? zeds($item->price),
+                'pack' => $label && !$label['qty'] && (float) $product->pack_size > 0 ? $label['note'] : null,
+                'amount' => zeds($item->subtotal),
+            ];
+        });
+
+        $byCard = DB::table('card_movements')->where('order_id', $order->id)->exists();
+        $cardNumber = (string) DB::table('bank_accounts')->where('student_id', $order->user_id)->value('card_number');
+
+        // the prices include the VAT: the part of the total it is, and the rest
+        $rate = (float) config('zedville.vat');
+        $vat = round((float) $order->total * $rate / (1 + $rate), 2);
+
+        return view('orders.receipt', [
+            'order' => $order,
+            'shop' => ($items->first()->catalog ?? null) === 'supermarkets' ? __('shop.supermarket') : __('city.buildings.city-mall'),
+            'lines' => $lines,
+            'paid' => $byCard ? __('shop.receipt.paid_credit') : __('shop.receipt.paid_debit', ['last4' => substr($cardNumber, -4)]),
+            'vat' => ['rate' => \App\Support\Money::percent($rate), 'amount' => zeds($vat), 'base' => zeds((float) $order->total - $vat)],
+        ]);
+    }
+
     public function placeOrder(Request $request)
     {
         $request->validate([
@@ -237,6 +283,8 @@ class OrderController extends Controller
                 'status' => true,
                 'message' => __('shop.server.order_placed'),
                 'order_id' => $orderId,
+                // the receipt, linked under the payment message (partials/receipt-link)
+                'receipt_url' => route('order.receipt', $orderId),
                 'balance' => $runningBalance,
                 'total' => $serverTotal,
                 // written like the bank writes money, in the student's language

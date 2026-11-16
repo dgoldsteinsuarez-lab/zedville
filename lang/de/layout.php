@@ -76,4 +76,8 @@ return [
         'correct_answer_was' => 'Die richtige Antwort war:',
         'done' => 'Fertig',
     ],
+
+    // a form sent from an expired page (App\Exceptions\Handler::pageExpired); "reload" for the page's scripts
+    'page_expired' => 'Die Seite war abgelaufen, deshalb wurde nichts gespeichert. Versuch es bitte noch einmal.',
+    'page_expired_reload' => 'Die Seite war abgelaufen, deshalb wurde nichts gespeichert. Lade die Seite neu und versuch es noch einmal.',
 ];

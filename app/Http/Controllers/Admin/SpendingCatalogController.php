@@ -165,10 +165,10 @@ class SpendingCatalogController extends Controller
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ]);
 
-        // a High Spending 4 plan is more than 20% of the salary on its own (Daniel, 2026-10-31)
+        // a High Spending 4 plan is more than 6% of the salary on its own (Daniel, 2026-10-31: 20%; 2026-11-15: 6%)
         $high = WantsPlanService::HIGH_MIN * WantsPlanService::salary();
         if ($data['kind'] === 'high' && round($data['cost'] * (int) $data['times_per_month'], 2) <= round($high, 2)) {
-            $this->fail('cost', 'A High Spending 4 plan must cost more than 20% of the salary in the month (more than Ƶ ' . number_format($high, 2) . ').');
+            $this->fail('cost', 'A High Spending 4 plan must cost more than ' . round(WantsPlanService::HIGH_MIN * 100) . '% of the salary in the month (more than Ƶ ' . number_format($high, 2) . ').');
         }
 
         $translations = [];

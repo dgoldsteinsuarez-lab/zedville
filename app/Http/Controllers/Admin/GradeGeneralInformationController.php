@@ -66,24 +66,43 @@ class GradeGeneralInformationController extends Controller
     public function updateStartMonth(Request $request, $id)
     {
         $grade = $this->grade($id);
-        $request->validate(['start_month' => 'nullable|integer|between:1,12']);
+        $request->validate([
+            'start_month' => 'nullable|integer|between:1,12',
+            // its last month (the final exam's) and the tax return's (App\Support\SchoolYear, 2026-11-09)
+            'end_month' => 'nullable|integer|between:1,12',
+            'tax_month' => 'nullable|integer|between:1,12',
+        ]);
 
-        $grade->update(['start_month' => $request->filled('start_month') ? (int) $request->start_month : null]);
+        $month = fn ($key) => $request->filled($key) ? (int) $request->input($key) : null;
+        $grade->update(['start_month' => $month('start_month'), 'end_month' => $month('end_month'), 'tax_month' => $month('tax_month')]);
 
         return $this->backToStartMonth($grade, $grade->start_month
             ? $grade->name . ' starts in ' . date('F', mktime(0, 0, 0, $grade->start_month, 1)) . '.'
             : $grade->name . ' follows the school’s start month.');
     }
 
-    /** The school's start month, for every Grade there without its own. */
+    /** The school's start month - and last month - for every Grade there without its own. */
     public function updateSchoolStartMonth(Request $request, $id)
     {
         $grade = $this->grade($id);
-        $request->validate(['school_start_month' => 'required|integer|between:1,12']);
+        $request->validate([
+            'school_start_month' => 'required|integer|between:1,12',
+            'school_end_month' => 'nullable|integer|between:1,12',
+        ]);
 
-        SchoolMonthSetting::updateOrCreate(['school_id' => $grade->sid], ['start_month' => (int) $request->school_start_month]);
+        SchoolMonthSetting::updateOrCreate(['school_id' => $grade->sid], [
+            'start_month' => (int) $request->school_start_month,
+            'end_month' => $request->filled('school_end_month') ? (int) $request->school_end_month : null,
+        ]);
 
-        return $this->backToStartMonth($grade, 'The school starts in ' . date('F', mktime(0, 0, 0, (int) $request->school_start_month, 1)) . '.');
+        return $this->backToStartMonth($grade->fresh(), 'The school starts in ' . date('F', mktime(0, 0, 0, (int) $request->school_start_month, 1)) . '.');
+    }
+
+    /** "Its school year ends in March; the tax return is in January." */
+    private function yearText(Grade $grade): string
+    {
+        return $grade->name . '’s school year ends in ' . date('F', mktime(0, 0, 0, \App\Support\SchoolYear::endMonth($grade), 1))
+            . '; the tax return is in ' . date('F', mktime(0, 0, 0, \App\Support\SchoolYear::taxMonth($grade), 1)) . '.';
     }
 
     /**
@@ -128,6 +147,6 @@ class GradeGeneralInformationController extends Controller
         $month = SchoolMonthSetting::progressionMonth(SchoolMonthSetting::startMonthForGrade($grade));
 
         return redirect(route('admin.grades.general-information', $grade->id) . '#start-month')
-            ->with('start_month_saved', $saved . ($month ? ' ' . now()->format('F') . ' is Month ' . $month . ' for ' . $grade->name . '.' : ''));
+            ->with('start_month_saved', $saved . ($month ? ' ' . now()->format('F') . ' is Month ' . $month . ' for ' . $grade->name . '.' : '') . ' ' . $this->yearText($grade));
     }
 }

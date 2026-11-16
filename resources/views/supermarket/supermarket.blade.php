@@ -317,6 +317,21 @@
                 font-weight: 700;
                 font-size: 13px;
                 color: #016950;
+                white-space: nowrap;
+            }
+
+            /* the shelf label's small print: the pack and the price per kilo, litre or unit */
+            .item-unit {
+                display: block;
+                font-size: 12px;
+                color: #5C5C5C;
+                margin-top: 2px;
+            }
+
+            .zv-unit-hint {
+                font-size: 13px;
+                color: #5C5C5C;
+                margin: 0 0 10px;
             }
 
             .item-controls {
@@ -798,6 +813,9 @@
                                     </div>
                                 </div>
 
+                                @unless (\App\Support\Hybrid::on())
+                                    <p class="zv-unit-hint">{{ __('shop.unit.hint') }}</p>
+                                @endunless
                                 <div class="items-container list-view" id="itemsContainer">
                                 </div>
                             </div>
@@ -963,10 +981,16 @@
         $storeItems = [];
 
         foreach ($products as $p) {
+            // the shelf label: the price per kilo, litre or unit (App\Support\UnitPrice)
+            $label = \App\Support\UnitPrice::label($p->unit, $p->pack_size, (float) $p->price);
             $storeItems[] = [
                 'id' => $p->id,
                 'name' => \App\Support\ContentTranslations::get('products', $p->product_name),
                 'price' => $p->price,
+                'price_text' => $label['price'] ?? zeds($p->price),
+                'unit_note' => $label['note'] ?? '',
+                // sold loose by the kilo: the cart counts kilos
+                'qty_unit' => $label['qty'] ?? null,
                 'image' => \App\Support\ProductImage::url($p, 'supermarket'),
                 'quantity' => 0,
                 'type' => 'debit',           // extra data
@@ -976,6 +1000,7 @@
     @endphp
 @endsection
 @push('scripts')
+    @include('partials.receipt-link')
     <script>
         // Texts in the student's language (lang/<language>/shop.php).
         const T = @json(__('shop'));
@@ -1086,10 +1111,13 @@
                                 <img src="${item.image}"
                                     alt="${item.name}"
                                     style="width:40px;height:40px;object-fit:cover;border-radius:6px;">
-                                <span class="item-name">${item.name}</span>
+                                <span>
+                                    <span class="item-name">${item.name}</span>
+                                    ${item.unit_note ? `<span class="item-unit">${item.unit_note}</span>` : ''}
+                                </span>
                             </div>
                             <div class="item-right" style="display:flex; align-items:center;">
-                                <span class="item-price">${item.price} Z</span>
+                                <span class="item-price">${item.price_text}</span>
                                 <div class="item-controls">
                                     <button class="btn-mini btn-minus" onclick="removeltem(${item.id})">-</button>
                                     <span class="qty-badge" id="qty-${item.id}">${item.quantity}</span>
@@ -1104,7 +1132,8 @@
                             alt="${item.name}"
                             style="width:100%;height:auto;object-fit:cover;border-radius:6px;">
                             <div class="item-name">${item.name}</div>
-                            <div class="item-price">${item.price} Z</div>
+                            <div class="item-price">${item.price_text}</div>
+                            ${item.unit_note ? `<div class="item-unit">${item.unit_note}</div>` : ''}
                             <div class="item-controls" style="justify-content:center; margin-top:10px;">
                                 <button class="btn-mini btn-minus" onclick="removeltem(${item.id})">-</button>
                                 <span class="qty-badge" id="qty-${item.id}">${item.quantity}</span>
@@ -1186,7 +1215,7 @@
 
                                 <div class="cart-item-text">
                                     <span class="cart-item-name">${item.name}</span>
-                                    <span class="cart-item-sub">${t(T.qty, { n: item.quantity })}</span>
+                                    <span class="cart-item-sub">${item.qty_unit ? item.quantity + ' ' + item.qty_unit : t(T.qty, { n: item.quantity })}</span>
                                 </div>
                             </div>
                             <div class="cart-item-actions">
@@ -1277,7 +1306,8 @@
                         return;
                     }
 
-                    document.getElementById('deliveryMessage').innerHTML = t(T.payment_done, { amount: totalSpent, balance: res.balance });
+                    document.getElementById('deliveryMessage').innerHTML = t(T.payment_done, { amount: totalSpent, balance: res.balance })
+                        + zvReceiptLink(res);
 
                     document.getElementById('overlay').classList.add('show');
 

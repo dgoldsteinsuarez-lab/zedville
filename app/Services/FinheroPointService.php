@@ -30,10 +30,8 @@ class FinheroPointService
         // month/year, not necessarily $now, so a backfilled past month
         // still lands in the right academic year.
         if (!$academicYear) {
-            $startMonth = config('zedville.academic_year_start_month', 4);
-            $academicYear = ($month >= $startMonth)
-                ? $year . '-' . ($year + 1)
-                : ($year - 1) . '-' . $year;
+            // the student's school year (each school has its own first month: App\Support\SchoolYear)
+            $academicYear = \App\Support\SchoolYear::labelFor($studentId, $month, $year);
         }
         // ✅ CHECK: already inserted today?
         $alreadyExists = DB::table('finhero_student_points')
