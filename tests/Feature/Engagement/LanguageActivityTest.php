@@ -47,9 +47,10 @@ class LanguageActivityTest extends TestCase
         EasyActivity::create(['type' => 'word_match', 'title' => 'Shop words', 'language' => 'fr', 'content' => ['pairs' => [['le pain', 'bread'], ['le lait', 'milk'], ['le prix', 'price']]]]);
 
         $this->actingAs($admin)->get(route('admin.engagement.easy-activities'))->assertOk()
-            ->assertSee('Engagement: Transfer money to a friend')
+            // the bank's section: transfers, the gift and "Who charged me this?" (2026-11-16)
+            ->assertSee('Engagement: Bank activities')
             ->assertSee('Transfer money to a friend')->assertDontSee('Shop words')
-            ->assertSee('<span class="navTxt">Transfer money to a friend</span>', false) // the menu
+            ->assertSee('<span class="navTxt">Bank activities</span>', false) // the menu
             ->assertDontSee('Easy Activity')
             ->assertSee('Language activities (hybrid)'); // in each level of the menu by level (2026-11-02)
 

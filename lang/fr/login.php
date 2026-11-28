@@ -37,7 +37,7 @@ return [
                 'points' => [
                     "Son premier salaire, avec son bulletin de paie, et son compte à la banque de la ville.",
                     "Une première idée de la règle 50/30/20 : besoins, envies et épargne.",
-                    "Dépenser pour ses envies avec un budget, envoyer de l'argent à un camarade et faire un don chaque mois à une association.",
+                    "Dépenser pour ses envies avec un budget, envoyer de l'argent à un camarade, repérer sur son relevé les opérations qui n'auraient pas dû y être et faire un don chaque mois à une association.",
                     "Des activités courtes et concrètes pour comprendre l'argent.",
                 ],
             ],

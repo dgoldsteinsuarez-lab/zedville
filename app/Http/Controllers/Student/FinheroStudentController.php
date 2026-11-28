@@ -206,11 +206,16 @@ class FinheroStudentController extends Controller
      */
     private function assignedActivityForStudent(string $type, string $activityKey)
     {
+        return $this->assignedActivities($type)->where('activity_key', $activityKey)->first();
+    }
+
+    /** The current student's assignments of one type (task or library), scoped as above. */
+    private function assignedActivities(string $type)
+    {
         $user = Auth::user();
         $userGradeId = DB::table('classes')->where('id', $user->grade)->value('grade_id');
 
         return DB::table('finhero_activity_registry')
-            ->where('activity_key', $activityKey)
             ->where('type', $type)
             ->where('sid', $user->sid)
             ->where('is_active', 1)
@@ -219,8 +224,7 @@ class FinheroStudentController extends Controller
                 if ($userGradeId) {
                     $q->orWhere('grade_id', $userGradeId);
                 }
-            })
-            ->first();
+            });
     }
 
     private function libraryActivityForStudent(string $activityKey)
@@ -316,25 +320,64 @@ class FinheroStudentController extends Controller
     /**
      * GET /finhero/library - every level's Library (Daniel, 2026-11-09: "la
      * librería también es diferente para los niveles ... y todas se pueden
-     * ver"): the student's own level first, then the others; a module
-     * assigned to their class earns points, any other is practice.
+     * ver"), in chunks (2026-11-16: "you feel overwhelmed by all the lessons
+     * ... present this in chunks, so that it's manageable"):
+     * - what is for the student now: assigned to their class and not done yet,
+     *   or else their level's module of this month, as practice;
+     * - one level at a time, their own first, its modules in blocks of months
+     *   with this month's block open.
+     * A module assigned to their class earns points, any other is practice.
      */
     public function libraryIndex()
     {
         $user = Auth::user();
         $ownLevel = optional(optional(optional($user->gradeRelation)->grade)->level)->id;
-        $modules = FinheroLibraryModule::orderBy('sort_order')->get();
+        $modules = FinheroLibraryModule::orderBy('sort_order')->orderBy('id')->get();
+        $assigned = $this->assignedActivities('library')->pluck('activity_key')->all();
+        $startMonth = \App\Support\SchoolYear::startMonthFor($user);
+        $month = \App\Support\SchoolYear::courseMonth($startMonth, now());
+        // done this school year (a completion is recorded for an assigned module)
+        $done = DB::table('activity_completions')->where('student_id', $user->id)
+            ->whereIn('activity_type', $modules->map(fn ($m) => 'library_' . $m->module_key))
+            ->where('completed_at', '>=', \App\Support\SchoolYear::startOfYear($startMonth, now()))
+            ->pluck('activity_type')->map(fn ($type) => substr($type, strlen('library_')))->all();
+
+        $row = fn ($m) => ['module' => $m, 'assigned' => in_array($m->module_key, $assigned, true), 'done' => in_array($m->module_key, $done, true)];
         $levels = \App\Models\GradeLevel::orderBy('sort_order')->get()
             ->sortBy(fn ($level) => (int) $level->id === (int) $ownLevel ? -1 : (int) $level->sort_order)->values();
-
-        $shelf = fn ($level, $list) => ['level' => $level, 'own' => $level && (int) $level->id === (int) $ownLevel,
-            'modules' => $list->values()->map(fn ($m) => ['module' => $m, 'assigned' => (bool) $this->libraryActivityForStudent($m->module_key)])];
         // each level's own modules (finhero_library_modules.levels), then those for every level
-        $shelves = $levels->map(fn ($level) => $shelf($level, $modules->filter(fn ($m) => $m->levels && in_array((int) $level->id, array_map('intval', $m->levels), true))))
-            ->push($shelf(null, $modules->filter(fn ($m) => !$m->levels)))
-            ->filter(fn ($s) => $s['modules']->isNotEmpty())->values();
+        $shelves = $levels->map(fn ($level) => ['level' => $level, 'own' => (int) $level->id === (int) $ownLevel,
+                'rows' => $modules->filter(fn ($m) => $m->levels && in_array((int) $level->id, array_map('intval', $m->levels), true))->map($row)->values()])
+            ->push(['level' => null, 'own' => false, 'rows' => $modules->filter(fn ($m) => !$m->levels)->map($row)->values()])
+            ->filter(fn ($shelf) => $shelf['rows']->isNotEmpty())->values()
+            ->map(fn ($shelf) => $shelf + ['blocks' => self::libraryBlocks($shelf['rows'], $month)]);
 
-        return view('finhero.library-index', compact('shelves'));
+        $forYou = $modules->map($row)->filter(fn ($r) => $r['assigned'] && !$r['done'])->values();
+        $own = $shelves->firstWhere('own', true);
+        $thisMonth = $forYou->isEmpty() && $own
+            ? $own['rows']->filter(fn ($r) => (int) $r['module']->sort_order === $month)->values()
+            : collect();
+
+        return view('finhero.library-index', compact('shelves', 'forYou', 'thisMonth'));
+    }
+
+    /** A level's modules in blocks of months - 1 to 3, 4 to 6, 7 to 10 - with this month's block open. */
+    private static function libraryBlocks(\Illuminate\Support\Collection $rows, int $month): array
+    {
+        $monthOf = fn ($r) => min(10, max(1, (int) $r['module']->sort_order));
+        $blocks = [];
+        foreach ([[1, 3], [4, 6], [7, 10]] as [$from, $to]) {
+            $in = $rows->filter(fn ($r) => $monthOf($r) >= $from && $monthOf($r) <= $to)->values();
+            if ($in->isNotEmpty()) {
+                $blocks[] = ['from' => $from, 'to' => $to, 'rows' => $in, 'open' => $month >= $from && $month <= $to];
+            }
+        }
+        // the holidays (months 11 and 12): the last block
+        if ($blocks && !in_array(true, array_column($blocks, 'open'), true)) {
+            $blocks[count($blocks) - 1]['open'] = true;
+        }
+
+        return $blocks;
     }
 
     /**

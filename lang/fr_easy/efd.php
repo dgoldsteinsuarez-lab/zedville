@@ -57,9 +57,4 @@ return [
     'need_more_6' => "<strong>Il te manque :amount ZEDS</strong> pour avoir 6 mois d'épargne.",
     'consider_saving' => "Essaie d'épargner <strong>:range ZEDS chaque mois</strong>. Comme ça, tu as 3 mois d'épargne en :months mois.",
 
-    'library' => [
-        'subtitle' => "Apprends à connaître l'argent à ton rythme",
-        'practice_only' => "C'est seulement un entraînement. Ta classe n'a pas encore ce module, donc tu ne gagnes pas de points.",
-        'saved_practice' => "Enregistré. Tu gagnes des points FinHero seulement la première fois. Cette fois, c'était un entraînement.",
-    ],
 ];

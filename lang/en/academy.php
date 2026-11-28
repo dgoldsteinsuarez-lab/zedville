@@ -25,7 +25,7 @@ return [
     'question_removed' => '(question removed)',
     'no_questions_yet' => 'This item has no questions yet - check back soon.',
     'stimulus_title' => 'Information for these questions',
-    'question_count_ready' => '{1} :count question - ready when you are.|[2,*] :count questions - ready when you are.',
+    'question_count_ready' => '{1} :count question. Start when you are ready.|[2,*] :count questions. Start when you are ready.',
     'start' => 'Start',
     'question' => 'Question',
     'previous' => 'Previous',

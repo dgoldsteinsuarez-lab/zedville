@@ -9,6 +9,9 @@ Route::get('/', [BankController::class, 'index'])->name('index');
 Route::post('/', [BankController::class, 'store'])->name('store');
 Route::get('/my-account', [BankController::class, 'my_account'])->name('my_account');
 Route::get('/transfer', [BankController::class, 'transfer'])->name('transfer');
+// the bank's activities on the Money Factory's engine (2026-11-16: "Who charged me this?")
+Route::get('/activities/{slug}', [\App\Http\Controllers\MoneyFactoryController::class, 'activity'])->name('activity');
+Route::post('/activities/{slug}/answers', [\App\Http\Controllers\MoneyFactoryController::class, 'activityAnswers'])->name('activity.answers');
 Route::post('/transfer', [BankController::class, 'transfer_store'])->name('transfer_store');
 Route::post('/beneficiary', [BankController::class, 'beneficiary_store'])->name('beneficiary_store');
 Route::post('/beneficiary/{beneficiary}/delete', [BankController::class, 'beneficiary_delete'])->name('beneficiary_delete');

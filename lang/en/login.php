@@ -41,7 +41,7 @@ return [
                 'points' => [
                     'Their first salary, with its payslip, and an account at the city bank.',
                     'A first look at the 50/30/20 rule: needs, wants and savings.',
-                    'Spending on wants within a budget, sending money to a classmate and giving to a charity every month.',
+                    'Spending on wants within a budget, sending money to a classmate, checking the statement for wrong charges and giving to a charity every month.',
                     'Short activities that show how money works.',
                 ],
             ],

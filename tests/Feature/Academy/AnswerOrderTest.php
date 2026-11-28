@@ -90,7 +90,8 @@ class AnswerOrderTest extends TestCase
         $this->assertSame([3, 3, 3, 3], array_values($letters));
         $practice = array_count_values(array_merge(...array_map(fn ($unit) => array_column($unit['questions'], 'correct'), $content['practice'])));
         $this->assertCount(4, $practice);
-        $this->assertLessThanOrEqual(30, max($practice));
+        // no letter far above a quarter of them (2026-11-16: 14 more activities, 152 questions)
+        $this->assertLessThanOrEqual(intdiv(array_sum($practice), 4) + 6, max($practice));
     }
 
     public function test_the_pisa_questions_already_loaded_take_the_new_order(): void

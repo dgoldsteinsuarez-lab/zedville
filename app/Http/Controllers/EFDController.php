@@ -305,58 +305,13 @@ class EFDController extends Controller
             ->whereMonth('completed_at', now()->month)
             ->pluck('activity_type')
             ->toArray();
-        $libraryModalModules = $this->libraryModalModules($libraryActivities->pluck('activity_key')->all(), $completedActivities);
         // Easy activities (Engagement) running for the class, not done yet.
         $easyActivities = app(\App\Services\EasyActivityService::class)->forStudent($user)->reject(fn ($activity) => $activity->done);
-        // The Library's level badge: the student's real Level (Rookie,
-        // Intermediate...), same lookup as the Academy heading.
-        $libraryLevel = optional(optional(optional($user->gradeRelation)->grade)->level)->name;
         // what a Required activity not done in time costs (App\Services\ActivityFineService)
         $fineAmount = \App\Models\ActivityFineSetting::current()->amount;
-        return view('education.educational-finance-departmentex', compact('posters', 'mbaPosition', 'emmfundPosition', 'emergency', 'donationPosition','bankAccount', 'emmsavingsAmount', 'emergencyFundInterest', 'emmengercyfundtransactions', 'isBankAccountOpen', 'hbaPosition', 'lbaPosition', 'taskActivities', 'libraryActivities', 'libraryModalModules', 'completedActivities', 'libraryLevel', 'easyActivities', 'efGoals', 'fineAmount'));
-    }
-
-    /**
-     * The Library pop-up's data, in the shape the old hardcoded
-     * public/asset/front/js/modules.js had, plus question/option ids so
-     * "Check Answers" can send the answers to the server, and whether the
-     * module is assigned to this student (only assigned modules earn
-     * points), and whether it was already completed this month. The pop-up
-     * writes these strings into innerHTML, so every piece of text is
-     * HTML-escaped here.
-     */
-    private function libraryModalModules(array $assignedKeys, array $completedActivities = []): array
-    {
-        $subtopic = fn (array $section) => [
-            'title' => e(ct('library', $section['title'] ?? '')),
-            'text' => array_map(fn ($line) => e(ct('library', $line)), $section['lines'] ?? []),
-        ];
-
-        return \App\Models\FinheroLibraryModule::with('questions.options')
-            ->orderBy('sort_order')
-            ->get()
-            ->map(fn ($module) => [
-                'id' => $module->id,
-                'activity_key' => $module->module_key,
-                'assigned' => in_array($module->module_key, $assignedKeys, true),
-                'done' => in_array('library_' . $module->module_key, $completedActivities, true),
-                'title' => e(ct('library', $module->title)),
-                'icon' => \App\Support\ModuleIcon::html($module->icon), // an emoji, escaped, or a drawn icon
-                'color' => 'from-emerald-400 to-teal-500',
-                'content' => [
-                    'subtopic1' => $subtopic($module->lesson[0] ?? []),
-                    'subtopic2' => $subtopic($module->lesson[1] ?? []),
-                    'questions' => $module->questions->map(fn ($question) => [
-                        'qid' => $question->id,
-                        'q' => e(ct('library', $question->question_text)),
-                        'options' => $question->options->map(fn ($option) => e(ct('library', $option->option_text)))->values()->all(),
-                        'option_ids' => $question->options->pluck('id')->values()->all(),
-                        'correct' => $question->options->search(fn ($option) => $option->is_correct),
-                    ])->values()->all(),
-                ],
-            ])
-            ->values()
-            ->all();
+        // The Library on the picture opens the Library page, in chunks (Daniel, 2026-11-16: the
+        // pop-up with every level's modules in one list was overwhelming).
+        return view('education.educational-finance-departmentex', compact('posters', 'mbaPosition', 'emmfundPosition', 'emergency', 'donationPosition','bankAccount', 'emmsavingsAmount', 'emergencyFundInterest', 'emmengercyfundtransactions', 'isBankAccountOpen', 'hbaPosition', 'lbaPosition', 'taskActivities', 'libraryActivities', 'completedActivities', 'easyActivities', 'efGoals', 'fineAmount'));
     }
     /**
      * Daniel, 2026-10-21: "the Match Needs and Wants, is the one called

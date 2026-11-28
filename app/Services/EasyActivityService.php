@@ -22,10 +22,11 @@ class EasyActivityService
 
     /**
      * A student sent money to a classmate's account (BankTransferService):
-     * finishes their class's running "transfer money to a friend" activities
-     * when the amount is at least the activity's minimum and they wrote a
-     * reference (Daniel, 2026-10-29: "the student needs to also write
-     * something in Asunto").
+     * finishes their class's running "transfer money to a friend" and "send
+     * the gift" activities when the amount is at least the activity's minimum
+     * and they wrote a reference (Daniel, 2026-10-29: "the student needs to
+     * also write something in Asunto"). The bank only sends the money when
+     * the name matches the account number, so a gift that arrives got that right.
      */
     public function transferMade(User $sender, int $recipientId, float $amount, ?string $memo = null): void
     {
@@ -33,7 +34,8 @@ class EasyActivityService
             return;
         }
 
-        foreach (EasyActivity::runningFor($sender->grade, 'bank_transfer') as $activity) {
+        $running = collect(EasyActivity::TRANSFERS)->flatMap(fn ($type) => EasyActivity::runningFor($sender->grade, $type));
+        foreach ($running as $activity) {
             if ($activity->min_amount && round($amount, 2) < round($activity->min_amount, 2)) {
                 continue;
             }
@@ -143,7 +145,7 @@ class EasyActivityService
     }
 
     /** The student's running easy activities, each with `done`. */
-    public function forStudent(?User $user, ?string $type = null): Collection
+    public function forStudent(?User $user, string|array|null $type = null): Collection
     {
         if (!$user) {
             return collect();

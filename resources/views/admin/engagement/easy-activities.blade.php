@@ -5,15 +5,17 @@
     // the Money Factory's section: exchange activities (made here) and its built-in activities (assigned here)
     $isExchange = $section === 'money_factory';
     $type = array_key_first($types);
+    // the types an admin writes here (the built-in ones are only assigned)
+    $creatable = array_diff_key($types, array_flip(\App\Models\EasyActivity::BUILT_IN));
     $currencies = array_keys(\App\Services\CurrencyExchangeService::ECB_RATES);
 @endphp
 
-@section('title', $isLanguage ? 'Language Activities' : ($isExchange ? 'Money Factory' : 'Transfer money to a friend'))
+@section('title', $isLanguage ? 'Language Activities' : ($isExchange ? 'Money Factory' : 'Bank activities'))
 
 @section('content')
 <div class="container-fluid">
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-        <h2 class="mb-0">{{ $isLanguage ? 'Hybrid Classes: Language Activities' : ($isExchange ? 'Money Factory activities' : 'Engagement: Transfer money to a friend') }}</h2>
+        <h2 class="mb-0">{{ $isLanguage ? 'Hybrid Classes: Language Activities' : ($isExchange ? 'Money Factory activities' : 'Engagement: Bank activities') }}</h2>
         <div class="d-flex gap-2 align-items-center">
             @include('admin.partials.level-badge')
             @include('components.school-badge')
@@ -87,20 +89,43 @@
                     <li>It's done when the money reaches a <strong>classmate's</strong> account (students can only send money within their class) with a reference written, and at least the minimum amount if you set one. Transfers between their own accounts don't count.</li>
                     <li>Students only see it while it runs for their class: in the bank, on the calendar, on their home page and on the Education department board.</li>
                 </ul>
+                <p class="mb-1 mt-3"><strong>Send the gift</strong> (Bank: send a gift to a classmate) - made here, like a transfer</p>
+                <ul class="mb-0" style="list-style:disc; padding-left:22px">
+                    <li>The same transfer as a classmate's birthday gift. Its steps explain the bank's name check: the bank only sends the money when the name matches the account number (in the EU, banks check this before every transfer since 9 October 2025), so it never reaches the wrong person.</li>
+                    <li>It's done the same way: the gift reaches a classmate with a message in the reference, and at least the minimum amount if you set one.</li>
+                </ul>
+                <p class="mb-1 mt-3"><strong>Who charged me this?</strong> (built in) - assign it below</p>
+                <ul class="mb-0" style="list-style:disc; padding-left:22px">
+                    <li>A page in the bank with a month's statement and three charges that shouldn't be there: a purchase charged twice, a subscription never taken out and a card payment in a city the student wasn't in. Four questions: find each one, then what to do first.</li>
+                    <li>It's done when all the answers are right. Shown in Spanish, French and German too; hybrid classes see the questions without the explanations. For the Junior and the Rookie; you can change that in "Change this activity".</li>
+                </ul>
             @endif
         </div>
     </div>
 
     <div class="card mb-4">
-        <div class="card-header"><strong>{{ $isLanguage ? 'Create a word match' : ($isExchange ? 'Create an exchange activity' : 'Create a transfer activity') }}</strong></div>
+        <div class="card-header"><strong>{{ $isLanguage ? 'Create a word match' : ($isExchange ? 'Create an exchange activity' : 'Create a bank activity') }}</strong></div>
         <div class="card-body">
             <form method="POST" action="{{ route('admin.engagement.easy-activities.store') }}">
                 @csrf
-                <input type="hidden" name="type" value="{{ $type }}">
                 <div class="row g-3">
+                    @if (count($creatable) > 1)
+                        {{-- a transfer to a friend or a gift: the title follows the type until the admin writes their own --}}
+                        <div class="col-md-4">
+                            <label class="form-label" for="ea-type">What the students do</label>
+                            <select id="ea-type" name="type" class="form-control"
+                                    onchange="var t = document.getElementById('ea-title'), d = this.selectedOptions[0].dataset.title; if (!t.value || t.dataset.auto === '1') { t.value = d; t.dataset.auto = '1'; }">
+                                @foreach ($creatable as $key => $info)
+                                    <option value="{{ $key }}" data-title="{{ $info['title'] }}" @selected(old('type', $type) === $key)>{{ $info['admin'] }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    @else
+                        <input type="hidden" name="type" value="{{ $type }}">
+                    @endif
                     <div class="col-md-5">
                         <label class="form-label" for="ea-title">Title</label>
-                        <input id="ea-title" name="title" class="form-control" maxlength="120" required
+                        <input id="ea-title" name="title" class="form-control" maxlength="120" required data-auto="1" oninput="this.dataset.auto = '0'"
                                value="{{ old('title', $activities->contains('title', $types[$type]['title']) ? '' : $types[$type]['title']) }}">
                         <div class="form-text">
                             @if ($isLanguage)
@@ -171,7 +196,7 @@
                     <span class="text-muted small">· {{ \App\Models\EasyActivity::LANGUAGES[$activity->language] ?? $activity->language }} · {{ count($activity->pairs()) }} words</span>
                 @elseif ($activity->type === 'currency_exchange')
                     <span class="text-muted small">· Ƶ {{ number_format($activity->min_amount, 2) }} into {{ $activity->currency() }}</span>
-                @elseif (!$isExchange)
+                @elseif (in_array($activity->type, \App\Models\EasyActivity::TRANSFERS, true))
                     <span class="text-muted small">· {{ $activity->min_amount ? 'at least Ƶ ' . number_format($activity->min_amount, 2) : 'any amount' }}</span>
                 @endif
                 <span class="badge bg-light text-dark border">{{ $activity->sid ? 'This school only' : 'All schools' }}</span>

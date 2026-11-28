@@ -3,7 +3,7 @@
 // Messages affichés après une action (banque, prélèvement automatique, épargne, supermarché).
 return [
     'bank_created' => 'Compte bancaire créé avec succès !',
-    'no_beneficiary' => 'Aucun compte ne correspond à ce numéro et à ce nom. Vérifie-les avec ton ami ou ton amie.',
+    'no_beneficiary' => 'Le nom et le numéro de compte ne correspondent pas. La banque les vérifie avant d\'envoyer l\'argent, pour qu\'il n\'arrive jamais chez la mauvaise personne : vérifie-les avec ton ami ou ton amie.',
     'recipient_not_found' => 'Destinataire introuvable.',
     'insufficient_balance' => 'Solde insuffisant.',
     'transfer_done' => 'Virement effectué avec succès !',

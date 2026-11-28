@@ -127,7 +127,8 @@ class ContentTranslationsTest extends TestCase
     public function test_every_pisa_picture_is_translated(): void
     {
         $pictures = array_filter(glob(database_path('seeders/data/pisa_graphics/pisa_*.svg')), fn ($f) => substr_count(basename($f), '.') === 1);
-        $this->assertCount(22, $pictures);
+        // 22, and 14 more with the PISA practice added on 2026-11-16
+        $this->assertCount(36, $pictures);
 
         foreach ($pictures as $picture) {
             preg_match_all('/<text\b[^>]*>(.*?)<\/text>/s', file_get_contents($picture), $english);
@@ -135,7 +136,8 @@ class ContentTranslationsTest extends TestCase
                 $copy = substr($picture, 0, -4) . ".{$locale}.svg";
                 $this->assertFileExists($copy);
                 preg_match_all('/<text\b[^>]*\/>|<text\b[^>]*>.*?<\/text>/s', file_get_contents($copy), $translated);
-                $this->assertCount(count($english[0]), $translated[0], basename($copy) . ': same number of texts');
+                // every text there; a longer translation may take one more line (2026-11-16)
+                $this->assertGreaterThanOrEqual(count($english[0]), count($translated[0]), basename($copy) . ': no text missing');
             }
         }
     }

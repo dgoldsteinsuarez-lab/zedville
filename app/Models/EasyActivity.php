@@ -10,7 +10,10 @@ use Illuminate\Support\Facades\DB;
  * An easy activity (2026-10-29): a short task that counts for the Engagement
  * badge. Its type says what the student does and how the app sees it's done
  * (App\Services\EasyActivityService). Three admin sections make them:
- *   - Engagement > Easy Activity: Transfer money to a friend (bank_transfer);
+ *   - Engagement > Bank activities: Transfer money to a friend (bank_transfer),
+ *     Send the gift (bank_gift) and the built-in Who charged me this?
+ *     (bank_charges: three wrong charges on a statement - Daniel, 2026-11-16,
+ *     "haz las de Junior");
  *   - Money Factory (currency_exchange: change Zeds into another currency for a
  *     reason; mf_*: the Money Factory's activities, e.g. where a banknote has
  *     been - 2026-11-02), each for the levels it is for (`levels`);
@@ -26,6 +29,16 @@ class EasyActivity extends Model
         'bank_transfer' => [
             'admin' => 'Bank: transfer money to another student',
             'title' => 'Transfer money to a friend',
+        ],
+        // the same transfer, as a birthday gift: the steps are about the name check (Verification of Payee)
+        'bank_gift' => [
+            'admin' => 'Bank: send a gift to a classmate (the bank checks the name against the account number)',
+            'title' => 'Send the gift',
+        ],
+        'bank_charges' => [
+            'admin' => 'Bank: who charged me this? (three wrong charges on a statement)',
+            'title' => 'Who charged me this?',
+            'about' => 'A statement for the month with three charges that shouldn\'t be there: a purchase charged twice, a subscription the student never took out and a card payment in a city they weren\'t in. The student finds each one and says what to do first (block the card and tell the bank). Opens in the bank.',
         ],
         'word_match' => [
             'admin' => 'Language: match the words with their English meaning',
@@ -85,13 +98,16 @@ class EasyActivity extends Model
 
     /** The admin sections and the types each one makes. */
     public const SECTIONS = [
-        'transfer' => ['bank_transfer'],
+        'transfer' => ['bank_transfer', 'bank_gift', 'bank_charges'],
         'language' => ['word_match'],
         'money_factory' => ['currency_exchange', 'mf_journey', 'mf_fake', 'mf_history', 'mf_prices', 'mf_roundtrip', 'mf_bigmac', 'mf_headlines', 'mf_central_bank', 'mf_print_or_cut'],
     ];
 
-    /** Built-in Money Factory activities: one each, made by a migration - admins assign them, they don't write them. */
-    public const BUILT_IN = ['mf_journey', 'mf_fake', 'mf_history', 'mf_prices', 'mf_roundtrip', 'mf_bigmac', 'mf_headlines', 'mf_central_bank', 'mf_print_or_cut'];
+    /** Built-in activities: one each, made by a migration - admins assign them, they don't write them. */
+    public const BUILT_IN = ['mf_journey', 'mf_fake', 'mf_history', 'mf_prices', 'mf_roundtrip', 'mf_bigmac', 'mf_headlines', 'mf_central_bank', 'mf_print_or_cut', 'bank_charges'];
+
+    /** The transfers that count: to a friend, or a gift (App\Services\EasyActivityService::transferMade). */
+    public const TRANSFERS = ['bank_transfer', 'bank_gift'];
 
     /** Languages a word match can teach (the class languages besides English). */
     public const LANGUAGES = ['es' => 'Spanish', 'fr' => 'French', 'de' => 'German'];
@@ -150,7 +166,9 @@ class EasyActivity extends Model
     public function studentUrl(): string
     {
         return match ($this->type) {
-            'bank_transfer' => route('bank.transfer', ['to' => 'friend']),
+            'bank_transfer', 'bank_gift' => route('bank.transfer', ['to' => 'friend']),
+            // a built-in activity on the Money Factory's engine that lives in the bank
+            'bank_charges' => route('bank.activity', \App\Services\MoneyFactory\Activities::ALL[$this->type]['slug']),
             'word_match' => route('easy.words', $this),
             'currency_exchange' => route('education.money-factory', ['task' => $this->id]) . '#exchange',
             'mf_journey' => route('education.money-factory', ['task' => $this->id]) . '#tracker',
@@ -168,6 +186,16 @@ class EasyActivity extends Model
                     ? __('engagement.easy_transfer_step2_min', ['amount' => zeds($this->min_amount)])
                     : __('engagement.easy_transfer_step2'),
                 __('engagement.easy_transfer_step3'),
+            ],
+            // the gift: the name and the account number must match, or the bank keeps the money
+            'bank_gift' => [
+                $this->min_amount ? __('engagement.easy_gift_step1', ['amount' => zeds($this->min_amount)]) : __('engagement.easy_gift_step1_any'),
+                __('engagement.easy_gift_step2'),
+                __('engagement.easy_gift_step3'),
+            ],
+            'bank_charges' => [
+                __('money_tasks.charges.task'),
+                __('money_tasks.charges.task_go'),
             ],
             'word_match' => array_values(array_filter([
                 __('engagement.words_intro'),
@@ -220,7 +248,7 @@ class EasyActivity extends Model
      * The easy activities running today for a class, each with `position`
      * (required/optional) and `from`/`until` from its assignment.
      */
-    public static function runningFor(?int $classId, ?string $type = null): Collection
+    public static function runningFor(?int $classId, string|array|null $type = null): Collection
     {
         if (!$classId) {
             return collect();
@@ -234,7 +262,7 @@ class EasyActivity extends Model
             ->get();
 
         $activities = self::whereIn('id', $assignments->map(fn ($row) => self::idFromKey($row->activity_key))->filter())
-            ->when($type, fn ($q) => $q->where('type', $type))
+            ->when($type, fn ($q) => $q->whereIn('type', (array) $type))
             ->get()
             ->keyBy('id');
 

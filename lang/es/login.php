@@ -37,7 +37,7 @@ return [
                 'points' => [
                     'Su primer sueldo, con su nómina, y su cuenta en el banco de la ciudad.',
                     'Una primera idea de la regla 50/30/20: necesidades, deseos y ahorro.',
-                    'Gasta en sus deseos con un presupuesto, envía dinero a un compañero y dona cada mes a una ONG.',
+                    'Gasta en sus deseos con un presupuesto, envía dinero a un compañero, revisa su extracto en busca de cargos que no deberían estar y dona cada mes a una ONG.',
                     'Actividades cortas e ilustrativas sobre el dinero.',
                 ],
             ],

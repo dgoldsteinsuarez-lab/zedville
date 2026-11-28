@@ -3,7 +3,7 @@
 // Mensajes que aparecen después de una acción (banco, domiciliaciones, ahorro, supermercado).
 return [
     'bank_created' => '¡Cuenta bancaria creada correctamente!',
-    'no_beneficiary' => 'No encontramos ninguna cuenta con este número y este nombre. Compruébalos con tu amigo o amiga.',
+    'no_beneficiary' => 'El nombre y el número de cuenta no coinciden. El banco los comprueba antes de enviar el dinero, para que nunca llegue a quien no es: compruébalos con tu amigo o amiga.',
     'recipient_not_found' => 'No se encontró al destinatario.',
     'insufficient_balance' => 'Saldo insuficiente.',
     'transfer_done' => '¡Transferencia realizada correctamente!',

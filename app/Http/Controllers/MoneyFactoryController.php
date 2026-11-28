@@ -210,8 +210,13 @@ class MoneyFactoryController extends Controller
         $type = Activities::typeOfSlug($slug) ?? abort(404);
         $user = $request->user();
         $activity = Activities::ALL[$type];
+        // the bank's activity on this engine has its page in the bank, the others at the Money Factory
+        $inBank = ($activity['place'] ?? null) === 'bank';
+        abort_unless($inBank === $request->routeIs('bank.*'), 404);
 
         return view('education.money-factory.activity', [
+            'back' => $inBank ? [route('bank.index'), __('money_tasks.back_to_bank')] : [route('education.money-factory'), __('money.back_to_factory')],
+            'answersUrl' => route($inBank ? 'bank.activity.answers' : 'education.money-factory.activity.answers', $slug),
             'type' => $type,
             'key' => $activity['key'],
             'slug' => $slug,
@@ -223,7 +228,7 @@ class MoneyFactoryController extends Controller
             'questions' => Activities::forPage(Activities::questions($type, (int) $user->id)),
             'hybrid' => Hybrid::on(),
             'ownCounts' => $this->ownCounts($request),
-            'finishTo' => CameFrom::url($request, route('education.money-factory')),
+            'finishTo' => CameFrom::url($request, $inBank ? route('bank.index') : route('education.money-factory')),
         ]);
     }
 
@@ -242,6 +247,8 @@ class MoneyFactoryController extends Controller
     public function activityAnswers(Request $request, EasyActivityService $easy, string $slug)
     {
         $type = Activities::typeOfSlug($slug) ?? abort(404);
+        $inBank = (Activities::ALL[$type]['place'] ?? null) === 'bank';
+        abort_unless($inBank === $request->routeIs('bank.*'), 404);
         $data = $request->validate(['answers' => ['required', 'array']]);
         $result = $easy->quizAnswered($request->user(), $type, $data['answers']);
         $wrong = count(array_filter($result['right'], fn ($ok) => !$ok));

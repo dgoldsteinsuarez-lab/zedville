@@ -11,7 +11,8 @@
 @include('education.money-factory._styles')
 <div class="zm">
     <div class="zm-page-head">
-        <a class="zm-crumb" href="{{ route('education.money-factory') }}">← {{ __('money.back_to_factory') }}</a>
+        {{-- back to the Money Factory, or to the bank for the bank's activity --}}
+        <a class="zm-crumb" href="{{ $back[0] }}">← {{ $back[1] }}</a>
     </div>
     <div class="zm-page-head">
         <h1><span aria-hidden="true">{{ $icon }}</span> {{ $title }}</h1>
@@ -35,7 +36,7 @@
     @includeIf('education.money-factory.activities.' . $key)
 
     <section class="zm-card" aria-labelledby="zm-questions" x-data="zmQuiz(@js([
-        'url' => route('education.money-factory.activity.answers', $slug),
+        'url' => $answersUrl,
         'questions' => $questions,
         't' => ['error' => __('money.error'), 'right' => __('money_tasks.right'), 'not_right' => __('money_tasks.not_right')],
     ]))">

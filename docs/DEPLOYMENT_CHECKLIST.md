@@ -46,7 +46,7 @@ The second one loads the Junior's and the Intermediate's Log In questions and th
 (2026-11-09). Since 2026-11-15 it also loads the PISA topics: the Rookie's Log In questions for months 9-10
 and 5 Rookie Library modules, 3 more Intermediate questions in months 1, 3, 5, 6, 7 and 9, and the
 Intermediate's modules 9-14. Both only add questions that aren't there yet, so running them twice is safe.
-Without them, the Library pop-up and the Library activity dropdown are empty. Later on 2026-11-15 it also got
+Without them, the Library and the Library activity dropdown are empty. Later on 2026-11-15 it also got
 the Advance's and the Advance Economist's Log In questions (100 each) and the first Libraries of the Junior
 (lib_junior_1-10), the Advance (lib_advance_1-9) and the Advance Economist (lib_economist_1-9).
 
@@ -58,6 +58,17 @@ It adds one real exam, switched on, to each level's Exams category: the Junior's
 Intermediate's, the Advance's and the Advance Economist's, 15 questions each. Running it twice is safe. Students
 see it in Academy > Exams, but can only take it once a tutor opens it for their class on the exam day
 (Admin -> Exam results -> Open for a class).
+
+**More PISA practice (2026-11-16):**
+
+    php artisan db:seed --class=PisaPracticeContentSeeder --force
+
+It adds the 14 new activities (42 in all) and copies their pictures to public/uploads/curriculum. Activities
+already there, and what admins changed in them, are left as they are, so running it twice is safe.
+
+**The Junior's bank activities (2026-11-16):** migration `2026_11_16_200000_add_who_charged_me_activity` adds the
+built-in activity "Who charged me this?" for the Junior and the Rookie. Admins assign it, and create "Send the
+gift" activities, in Admin -> Engagement -> Bank activities.
 
 **Plan of the month at a third (2026-11-15):** migration `2026_11_15_220000_plan_of_the_month_from_six_percent`
 divides every Low and High plan (Junior and Rookie) by 3: Low 240-300 Ƶ, High 370-530 Ƶ, and rescales the

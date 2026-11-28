@@ -52,7 +52,7 @@
                     <li class="nav-item {{ $here('admin/finhero/task-activities*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/finhero/task-activities')) }}"><span class="navTxt">Library</span></a></li>
                     <li class="nav-item {{ $here('admin/login-question') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/login-question')) }}"><span class="navTxt">Daily questions</span></a></li>
                     <li class="nav-item {{ $here('admin/engagement/substitute-goods*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.engagement.substitute-goods')) }}"><span class="navTxt">Substitute goods</span></a></li>
-                    <li class="nav-item {{ $here('admin/engagement/easy-activities*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.engagement.easy-activities')) }}"><span class="navTxt">Transfer money to a friend</span></a></li>
+                    <li class="nav-item {{ $here('admin/engagement/easy-activities*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.engagement.easy-activities')) }}"><span class="navTxt">Bank activities</span></a></li>
                     <li class="nav-item {{ $here('admin/money-factory*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.money-factory')) }}"><span class="navTxt">Money Factory</span></a></li>
                     <li class="nav-item {{ $here('admin/hybrid/*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.hybrid.activities')) }}"><span class="navTxt">Language activities (hybrid)</span></a></li>
                     @if($navSuper)

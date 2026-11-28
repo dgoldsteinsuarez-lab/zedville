@@ -47,4 +47,10 @@ return [
     'words_counted' => 'Cela compte pour ton badge Participation.',
     'words_already' => 'Tu as déjà fait cette activité. Tu peux rejouer pour t’entraîner.',
     'words_practice' => 'Cette activité n’est pas en cours pour ta classe : tu peux t’entraîner, mais elle ne compte pas.',
+
+    // Send the gift (bank_gift, 2026-11-16)
+    'easy_gift_step1' => 'C\'est l\'anniversaire d\'un ou d\'une camarade de classe : envoie-lui un cadeau d\'au moins :amount depuis ton compte courant.',
+    'easy_gift_step1_any' => 'C\'est l\'anniversaire d\'un ou d\'une camarade de classe : envoie-lui un cadeau depuis ton compte courant.',
+    'easy_gift_step2' => 'Demande-lui son numéro de compte et son nom exactement comme sur le compte (Banque → « Carte et RIB »), et saisis les deux dans « Virements et paiements » → « Envoyer à un ami ou une amie ». La banque vérifie que le nom correspond au numéro de compte : sinon, elle n\'envoie pas l\'argent, pour qu\'il n\'arrive jamais chez la mauvaise personne.',
+    'easy_gift_step3' => 'Dans « Motif », écris un message, comme « Joyeux anniversaire ! », vérifie le récapitulatif et confirme. L\'activité est faite quand le cadeau arrive sur son compte.',
 ];

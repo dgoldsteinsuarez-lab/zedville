@@ -32,6 +32,8 @@ class Activities
         'mf_headlines' => ['key' => 'headlines', 'slug' => 'headlines', 'class' => Headlines::class, 'icon' => '📰', 'advanced' => true],
         'mf_central_bank' => ['key' => 'central_bank', 'slug' => 'central-bank-for-a-day', 'class' => CentralBankDay::class, 'icon' => '🏛️', 'advanced' => true],
         'mf_print_or_cut' => ['key' => 'print_or_cut', 'slug' => 'print-or-cut', 'class' => PrintOrCut::class, 'icon' => '⚖️', 'advanced' => true],
+        // the bank's: the same engine, its page in the bank (2026-11-16)
+        'bank_charges' => ['key' => 'charges', 'slug' => 'who-charged-me', 'class' => WhoChargedMe::class, 'icon' => '🧾', 'advanced' => false, 'place' => 'bank'],
     ];
 
     /** Where each activity's facts come from (shown under its questions). */
@@ -67,6 +69,10 @@ class Activities
             ['European Central Bank – Monetary policy strategy', 'https://www.ecb.europa.eu/mopo/strategy/html/index.en.html'],
             ['European Central Bank – Why do interest rates change?', 'https://www.ecb.europa.eu/ecb-and-you/explainers/html/interest-rates-changes.en.html'],
             ['Treaty on the Functioning of the European Union – Article 123', 'https://eur-lex.europa.eu/eli/treaty/tfeu_2016/art_123/oj'],
+        ],
+        'bank_charges' => [
+            ['Directive (EU) 2015/2366 (PSD2) – Article 73: refunds of unauthorised payments', 'https://eur-lex.europa.eu/eli/dir/2015/2366/oj'],
+            ['Real Decreto-ley 19/2018 de servicios de pago (BOE)', 'https://www.boe.es/buscar/act.php?id=BOE-A-2018-16036'],
         ],
         'mf_print_or_cut' => [
             ['Treaty on the Functioning of the European Union – Article 123', 'https://eur-lex.europa.eu/eli/treaty/tfeu_2016/art_123/oj'],

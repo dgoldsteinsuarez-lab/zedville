@@ -57,9 +57,4 @@ return [
     'need_more_6' => '<strong>Te faltan :amount ZEDS</strong> para tener 6 meses de ahorro.',
     'consider_saving' => 'Intenta ahorrar <strong>:range ZEDS cada mes</strong>. Así tienes 3 meses de ahorro en :months meses.',
 
-    'library' => [
-        'subtitle' => 'Aprende sobre el dinero a tu ritmo',
-        'practice_only' => 'Esto es solo práctica. Tu clase todavía no tiene este módulo, así que no ganas puntos.',
-        'saved_practice' => 'Guardado. Solo ganas puntos FinHero la primera vez. Esta vez fue práctica.',
-    ],
 ];

@@ -68,29 +68,21 @@ class EFDRequiredActivitiesTest extends TestCase
     }
 
     /**
-     * The Library pop-up used to load a hardcoded modules.js; it now gets
-     * the same modules, lessons and questions admins edit. It writes them
-     * into innerHTML, so text must arrive escaped.
+     * The Library on the Department's picture opens the Library page, which shows the modules in
+     * chunks (Daniel, 2026-11-16: the pop-up with every level's modules in one list was overwhelming).
      */
-    public function test_the_library_popup_gets_its_modules_from_the_database_with_text_escaped(): void
+    public function test_the_library_spot_opens_the_library_page(): void
     {
         $level = GradeLevel::first() ?? GradeLevel::create(['name' => 'Rookie', 'sort_order' => 1]);
         $grade = Grade::create(['sid' => 1, 'name' => 'Grade ' . uniqid(), 'grade_level_id' => $level->id]);
         $class = SchoolClass::create(['sid' => 1, 'grade_id' => $grade->id, 'name' => 'Class ' . uniqid()]);
         $student = User::factory()->create(['role' => 4, 'sid' => 1, 'grade' => $class->id]);
 
-        $module = \App\Models\FinheroLibraryModule::create([
-            'id' => 4, 'module_key' => 'task_4', 'title' => 'Emergency Fund', 'icon' => '🛟', 'sort_order' => 5,
-            'lesson' => [['title' => 'What is an Emergency Fund?', 'lines' => ['Money for surprises.']]],
-        ]);
-        \App\Models\FinheroLibraryQuestion::create(['module_id' => $module->id, 'question_text' => 'Is <b>this</b> escaped?', 'sort_order' => 1]);
-
         $response = $this->actingAs($student)->get(route('education.educational_finance_department'));
 
         $response->assertOk();
-        $response->assertSee('const modules =', false);
-        $response->assertSee('Emergency Fund', false);
-        $response->assertDontSee('Is <b>this</b> escaped?', false);
-        $response->assertDontSee('asset/front/js/modules.js', false);
+        $response->assertSee('<a href="' . route('library.index') . '" class="floatingContainer library"', false);
+        $response->assertDontSee('const modules =', false);
+        $response->assertDontSee('libraryModal', false);
     }
 }

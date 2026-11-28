@@ -19,7 +19,7 @@ return [
     'question_removed' => "(question supprimée)",
     'no_questions_yet' => "Cet élément n'a pas encore de questions - reviens bientôt.",
     'stimulus_title' => 'Informations pour ces questions',
-    'question_count_ready' => "{1} :count question - quand tu es prêt.|[2,*] :count questions - quand tu es prêt.",
+    'question_count_ready' => "{1} :count question. Commence quand tu es prêt.|[2,*] :count questions. Commence quand tu es prêt.",
     'start' => "Commencer",
     'question' => "Question",
     'previous' => "Précédent",

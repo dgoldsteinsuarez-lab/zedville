@@ -19,7 +19,7 @@ return [
     'question_removed' => '(Frage entfernt)',
     'no_questions_yet' => 'Hier gibt es noch keine Fragen - schau bald wieder vorbei.',
     'stimulus_title' => 'Informationen zu diesen Fragen',
-    'question_count_ready' => '{1} :count Frage - los geht\'s, wenn du bereit bist.|[2,*] :count Fragen - los geht\'s, wenn du bereit bist.',
+    'question_count_ready' => '{1} :count Frage. Fang an, wenn du bereit bist.|[2,*] :count Fragen. Fang an, wenn du bereit bist.',
     'start' => 'Starten',
     'question' => 'Frage',
     'previous' => 'Zurück',

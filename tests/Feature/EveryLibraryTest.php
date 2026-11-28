@@ -47,8 +47,13 @@ class EveryLibraryTest extends TestCase
         ]);
 
         $this->actingAs($student)->get(route('library.index'))->assertOk()
-            ->assertSeeInOrder([__('finhero.library.levels.Intermediate'), 'Save as much as you can', __('finhero.library.assigned'),
-                'Rookie', 'Introduction to Budget', __('finhero.library.practice_tag')]);
+            // for the student now: given to the class and not done yet
+            // (each module: its month and whether it earns points, over its name)
+            ->assertSeeInOrder([__('finhero.library.for_you'), __('finhero.library.assigned'), 'Save as much as you can',
+                // then one level at a time, their own first
+                __('finhero.library.levels.Intermediate'), __('finhero.library.your_level'), 'Rookie',
+                __('finhero.library.months', ['from' => 1, 'to' => 3]), 'Save as much as you can',
+                __('finhero.library.practice_tag'), 'Introduction to Budget']);
 
         // another level's module: open to read and practise, no points
         $this->actingAs($student)->get(route('library.page', 'task-1'))->assertOk()->assertSee('Introduction to Budget');
@@ -61,5 +66,41 @@ class EveryLibraryTest extends TestCase
         $right = $own->questions()->first()->options()->where('is_correct', true)->value('id');
         $this->actingAs($student)->postJson(route('library.submit', 'lib-int-1'), ['answers' => [$own->questions()->first()->id => $right]])
             ->assertOk()->assertJson(['correct' => 1, 'points' => 1, 'first_attempt' => true, 'assigned' => true]);
+    }
+
+    /**
+     * The Library in chunks (Daniel, 2026-11-16: "you feel overwhelmed by all the lessons ... present
+     * this in chunks"): the level's modules in blocks of months with this month's block open, a module
+     * done this school year ticked, and - with nothing left to do - the level's module of this month.
+     */
+    public function test_the_library_comes_in_chunks(): void
+    {
+        config(['zedville.academic_year_start_month' => 4]);
+        $this->travelTo(\Carbon\Carbon::create(2026, 8, 12, 10)); // the school year's month 5
+        $grade = Grade::create(['sid' => '1', 'name' => 'Grade ' . uniqid(), 'grade_level_id' => GradeLevel::where('name', 'Intermediate')->value('id')]);
+        $class = SchoolClass::create(['sid' => '1', 'name' => 'Class ' . uniqid(), 'grade_id' => $grade->id]);
+        $student = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id]);
+        foreach ([2 => 'Taxes in month two', 5 => 'Insurance in month five', 8 => 'Frauds in month eight'] as $month => $title) {
+            $this->module('lib_int_' . $month, $title, 'Intermediate')->update(['sort_order' => $month]);
+        }
+        // month 2's module was given to the class and done in May
+        DB::table('finhero_activity_registry')->insert([
+            'activity_key' => 'lib_int_2', 'activity_name' => 'Taxes in month two', 'type' => 'library',
+            'sid' => 1, 'cid' => $class->id, 'position' => 'required', 'is_active' => 1, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        DB::table('activity_completions')->insert(['student_id' => $student->id, 'activity_id' => 0, 'activity_type' => 'library_lib_int_2',
+            'completed_at' => '2026-05-20 10:00:00', 'created_at' => now(), 'updated_at' => now()]);
+
+        $page = $this->actingAs($student)->get(route('library.index'))->assertOk();
+        // nothing left to do: this month's module of their level, as practice
+        $page->assertDontSee(__('finhero.library.for_you'))
+            ->assertSeeInOrder([__('finhero.library.this_month'), __('finhero.library.practice_tag'), 'Insurance in month five', __('finhero.library.levels.Intermediate')]);
+        // three blocks, the one with this month open; the done module ticked
+        $page->assertSeeInOrder([
+            'data-months="1-3"', __('finhero.library.months', ['from' => 1, 'to' => 3]), '✓ ' . __('finhero.library.done_tag'), 'Taxes in month two',
+            'data-months="4-6" open', 'Insurance in month five',
+            'data-months="7-10"', 'Frauds in month eight',
+        ], false);
+        $page->assertDontSee('data-months="1-3" open', false)->assertDontSee('data-months="7-10" open', false);
     }
 }

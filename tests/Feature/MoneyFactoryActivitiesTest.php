@@ -62,8 +62,10 @@ class MoneyFactoryActivitiesTest extends TestCase
     {
         $student = $this->student();
         foreach (Activities::ALL as $type => $activity) {
+            // the bank's activity on this engine has its page in the bank (2026-11-16)
+            $route = ($activity['place'] ?? null) === 'bank' ? 'bank.activity' : 'education.money-factory.activity';
             // not on the class calendar, which has no Optional activity this month: done on their own, it counts towards Gold
-            $page = $this->actingAs($student)->get(route('education.money-factory.activity', $activity['slug']))->assertOk()
+            $page = $this->actingAs($student)->get(route($route, $activity['slug']))->assertOk()
                 ->assertSee(EasyActivity::TYPES[$type]['title'])
                 ->assertSee('This activity isn\'t on your class\'s calendar: done on your own, it counts this month towards Gold in your Engagement badge.');
             $questions = $page->viewData('questions');

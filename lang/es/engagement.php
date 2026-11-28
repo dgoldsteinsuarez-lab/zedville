@@ -47,4 +47,10 @@ return [
     'words_counted' => 'Cuenta para tu insignia de Participación.',
     'words_already' => 'Ya has hecho esta actividad. Puedes volver a jugar para practicar.',
     'words_practice' => 'Esta actividad no está activa ahora para tu clase: puedes practicar, pero no cuenta.',
+
+    // Send the gift (bank_gift, 2026-11-16)
+    'easy_gift_step1' => 'Es el cumpleaños de un compañero o compañera de clase: envíale un regalo de al menos :amount desde tu cuenta corriente.',
+    'easy_gift_step1_any' => 'Es el cumpleaños de un compañero o compañera de clase: envíale un regalo desde tu cuenta corriente.',
+    'easy_gift_step2' => 'Pídele su número de cuenta y su nombre tal como aparece en la cuenta (Banco → «Tarjeta y datos») y escribe los dos en «Transferencias y pagos» → «Enviar a un amigo o amiga». El banco comprueba que el nombre coincide con el número de cuenta: si no coincide, no envía el dinero, así nunca llega a quien no es.',
+    'easy_gift_step3' => 'En «Concepto» escribe un mensaje, como «¡Feliz cumpleaños!», revisa el resumen y confirma. La actividad queda hecha cuando el regalo llega a su cuenta.',
 ];

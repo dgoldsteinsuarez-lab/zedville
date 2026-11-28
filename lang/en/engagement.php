@@ -47,4 +47,10 @@ return [
     'words_counted' => 'It counts for your Engagement badge.',
     'words_already' => 'You have already done this activity. You can play again to practise.',
     'words_practice' => 'This activity isn’t running for your class now: you can practise, but it doesn’t count.',
+
+    // Send the gift (bank_gift, 2026-11-16)
+    'easy_gift_step1' => 'It\'s a classmate\'s birthday: send them a gift of at least :amount from your current account.',
+    'easy_gift_step1_any' => 'It\'s a classmate\'s birthday: send them a gift from your current account.',
+    'easy_gift_step2' => 'Ask them for their account number and their name exactly as it is on the account (Bank → Card & details), and type both in Pay & transfer → Send to a friend. The bank checks that the name matches the account number: if it doesn\'t, it won\'t send the money, so it never reaches the wrong person.',
+    'easy_gift_step3' => 'Under Reference write a message, like “Happy birthday!”, check the summary and confirm. It is done when the gift reaches their account.',
 ];

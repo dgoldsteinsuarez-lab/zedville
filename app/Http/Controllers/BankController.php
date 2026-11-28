@@ -86,7 +86,8 @@ class BankController extends Controller
             'saved' => SaverService::savedThisMonth($user->id),
             'fundPercent' => SaverService::fundPercent($user, $bankAccount),
             'bankUserName' => $user->name,
-            'easyActivities' => app(EasyActivityService::class)->forStudent($user, 'bank_transfer'),
+            // every bank activity running for the class: transfers, the gift, "Who charged me this?"
+            'easyActivities' => app(EasyActivityService::class)->forStudent($user, \App\Models\EasyActivity::SECTIONS['transfer']),
         ]);
     }
     public function store(Request $request, StatementGenerator $generator)
@@ -229,7 +230,7 @@ class BankController extends Controller
             'orders' => Transfer::where('user_id', $user->id)->where('status', 'scheduled')->orderBy('next_run_at')->get(),
             'advanced' => BankLevel::advanced($user),
             'mmLock' => $bank->moneyMarketLock($user),
-            'easyActivities' => $to === 'friend' ? app(EasyActivityService::class)->forStudent($user, 'bank_transfer') : collect(),
+            'easyActivities' => $to === 'friend' ? app(EasyActivityService::class)->forStudent($user, \App\Models\EasyActivity::TRANSFERS) : collect(),
         ]);
     }
 

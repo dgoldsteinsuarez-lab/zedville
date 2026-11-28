@@ -105,6 +105,8 @@
                     @if (!empty($module->lesson))
                         {{-- its name, over the lesson when it stays beside the questions --}}
                         <p class="zl-ref-title" aria-hidden="true"><span class="zl-ref-icon">{!! \App\Support\ModuleIcon::html($module->icon) !!}</span>{{ ct('library', $module->title) }}</p>
+                        {{-- charts that explain a section, after it (App\Support\LibraryFigures, Daniel, 2026-11-16) --}}
+                        @php $figures = \App\Support\LibraryFigures::for($module->module_key); @endphp
                         <div class="zl-lesson">
                             @foreach ($module->lesson as $section)
                                 <div class="zl-part">
@@ -121,6 +123,9 @@
                                 @endforeach
                                 @if ($inList)</ul>@endif
                                 </div>
+                                @foreach ($figures[$loop->index] ?? [] as $figure)
+                                    {!! \App\Support\Figure::html($figure) !!}
+                                @endforeach
                             @endforeach
                         </div>
                     @endif
@@ -237,6 +242,19 @@
         .zl-lesson { font-size: 15px; }
     }
     .zl-lesson + .zl-start { margin-top: 10px; padding-top: 12px; border-top: 1px solid #E6ECEA; }
+
+    /* a chart in the lesson (App\Support\Figure): sized in em, so it shrinks with the lesson's text beside the
+       questions (fitLesson) and its 15-unit texts never end up under 12px */
+    .zl-fig { break-inside: avoid; margin: 12px 0 14px; padding: 10px 12px 8px; background: #F7FAF9; border: 1px solid #E6ECEA; border-radius: 12px; }
+    .zl-fig-title { font: 700 1em/1.3 "Manrope", sans-serif; color: #016950; margin: 0 0 4px; }
+    .zl-lesson .zl-fig-legend { list-style: none; margin: 0 0 2px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; color: #3F524B; }
+    .zl-lesson .zl-fig-legend li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+    .zl-fig-key { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
+    .zl-fig-key.is-line { width: 18px; height: 4px; border-radius: 2px; }
+    .zl-fig-scroll { overflow-x: auto; }
+    .zl-fig-svg { display: block; width: 100%; max-width: 30em; min-width: 23.5em; height: auto; margin: 0 auto; }
+    .zl-fig-svg text { font-family: "Open Sans", Arial, sans-serif; }
+    .zl-lesson .zl-fig-note { margin: 4px 0 0; color: #3F524B; }
 
     /* While answering, the lesson stays in view (Daniel, 2026-10-29: "keep the context
        of 1st page on the left side ... make it all fit ... no scrolling up and down.

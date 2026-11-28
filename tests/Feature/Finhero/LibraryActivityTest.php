@@ -229,9 +229,9 @@ class LibraryActivityTest extends TestCase
         $this->actingAs($student)->get(route('library.page', 'task-1'))->assertOk()
             ->assertSee('<span class="zl-icon" aria-hidden="true"><svg class="zv-drawn-icon"', false)
             ->assertDontSee('🐷');
-        // the department's Library pop-up gets it too
-        $this->actingAs($student)->get(route('education.educational_finance_department'))->assertOk()
-            ->assertSee('zv-drawn-icon', false);
+        // the Library's list gets it too
+        $this->actingAs($student)->get(route('library.index'))->assertOk()
+            ->assertSee('<span class="zli-icon" aria-hidden="true"><svg class="zv-drawn-icon"', false);
     }
 
     public function test_module_icons_are_an_escaped_emoji_or_a_drawn_one(): void

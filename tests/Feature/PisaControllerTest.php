@@ -80,7 +80,51 @@ class PisaControllerTest extends TestCase
         $response->assertOk();
         $response->assertSee('Below Level 1');
         $response->assertSee('Level 2');
-        $response->assertSee('1 activity');
+        $response->assertSee(__('pisa.level_done', ['done' => 0, 'total' => 1]));
+    }
+
+    /**
+     * The PISA pages, bigger and friendlier (Daniel, 2026-11-16: "more attractive, more friendly and bigger
+     * ... without losing the practical aspect"): the page counts what the student has done and suggests what
+     * to do next; a level's cards show each activity's length and best try; the results lead on to the next
+     * activity on the path (App\Support\PisaPath).
+     */
+    public function test_the_pisa_path_suggests_what_to_do_next(): void
+    {
+        $student = $this->studentAtLevel('Rookie');
+        $make = function (string $level, string $title, int $questions) {
+            $item = CurriculumItem::create(['category_id' => $this->pisaCategory()->id, 'title' => $title, 'type' => 'quiz', 'sort_order' => 1,
+                'pisa_proficiency_level_id' => PisaProficiencyLevel::where('name', $level)->value('id'), 'is_active' => true]);
+            foreach (range(1, $questions) as $n) {
+                $question = CurriculumQuestion::create(['item_id' => $item->id, 'question_text' => "$title Q$n", 'sort_order' => $n]);
+                CurriculumQuestionOption::create(['question_id' => $question->id, 'option_text' => 'Right', 'is_correct' => true, 'sort_order' => 1]);
+                CurriculumQuestionOption::create(['question_id' => $question->id, 'option_text' => 'Wrong', 'is_correct' => false, 'sort_order' => 2]);
+            }
+
+            return $item;
+        };
+        // made in the other order, so the path follows the levels, not the ids
+        $second = $make('Level 2', 'Phone plans', 1);
+        $first = $make('Level 1', 'Bus fares', 2);
+
+        $this->actingAs($student)->get(route('pisa.index'))->assertOk()
+            ->assertSee(__('pisa.progress_done', ['done' => 0, 'total' => 2]))
+            ->assertSeeInOrder([route('academy.item', $first), __('pisa.start'), __('pisa.next_up'), 'Bus fares']);
+
+        // every answer right: the results lead on to the next activity
+        $answers = $first->questions->mapWithKeys(fn ($q) => [$q->id => $q->options->firstWhere('is_correct', true)->id])->all();
+        $this->actingAs($student)->post(route('academy.item.submit', $first), ['answers' => $answers])->assertOk()
+            ->assertSee(__('pisa.cheer_perfect'))
+            ->assertSeeInOrder([route('academy.item', $second), __('pisa.next_activity'), 'Phone plans']);
+
+        $this->actingAs($student)->get(route('pisa.index'))->assertOk()
+            ->assertSee(__('pisa.progress_done', ['done' => 1, 'total' => 2]))
+            ->assertSee(trans_choice('pisa.progress_perfect', 1, ['count' => 1]))
+            ->assertSeeInOrder([__('pisa.continue'), __('pisa.next_up'), 'Phone plans']);
+        $this->actingAs($student)->get(route('pisa.level', $first->pisaLevel))->assertOk()
+            ->assertSee(trans_choice('pisa.questions_minutes', 2, ['count' => 2, 'minutes' => 3]))
+            ->assertSee(__('pisa.status_perfect'))
+            ->assertSee(route('academy.item', $first) . '?timed=1', false);
     }
 
     /**

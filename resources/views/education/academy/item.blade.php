@@ -28,22 +28,32 @@
                 @else
                 <form action="{{ route('academy.item.submit', $item) }}" method="post">
                     @csrf
-                    <div class="quizeIntroSteps p-10" id="quizeIntroText">
-                        <h2 class="text-xl font-semibold mb-4 text-center">{{ ct('curriculum', $item->title) }}</h2>
+                    <div class="quizeIntroSteps zv-intro" id="quizeIntroText">
+                        @if ($item->pisaLevel)
+                            {{-- a PISA activity says its level, in its level's colour (education/pisa/_styles) --}}
+                            <p class="zv-intro-level zp-l{{ min(6, max(1, (int) $item->pisaLevel->sort_order)) }}">
+                                <span class="zp-badge" aria-hidden="true">{{ \App\Support\PisaPath::badge($item->pisaLevel) }}</span>
+                                PISA · {{ ct('activities', $item->pisaLevel->name) }}
+                            </p>
+                        @endif
+                        <h2 class="zv-intro-title">{{ ct('curriculum', $item->title) }}</h2>
                         @if ($item->image)
-                            <img src="{{ ct_image($item->image) }}" alt="" class="mx-auto mb-4 rounded" style="max-width:100%;max-height:260px;">
+                            <img src="{{ ct_image($item->image) }}" alt="" class="zv-intro-pic">
                         @endif
                         @if ($item->description)
-                            <p class="text-center text-gray-600 mb-4">{{ ct('curriculum', $item->description) }}</p>
+                            <p class="zv-intro-text">{{ ct('curriculum', $item->description) }}</p>
                         @endif
                         @if ($item->is_real_exam)
                             <p class="text-center text-sm font-semibold text-red-700 mb-2">{{ __('exams.real_exam_intro') }}</p>
                         @endif
-                        <div class="introText text-center mt-4">
-                            <p class="mb-2 text-lg">{{ trans_choice('academy.question_count_ready', $questions->count(), ['count' => $questions->count()]) }}</p>
-                        </div>
-                        <div class="tab-nav flex justify-center gap-4 mt-8">
-                            <button type="button" class="themeBtn startQuiz" id="startQuiz">{{ __('academy.start') }}</button>
+                        <p class="zv-intro-meta">
+                            {{ trans_choice('academy.question_count_ready', $questions->count(), ['count' => $questions->count()]) }}
+                            @if (request()->boolean('timed'))
+                                <span class="zv-intro-timed">⏱ {{ __('pisa.timed_hint') }}</span>
+                            @endif
+                        </p>
+                        <div class="tab-nav flex justify-center gap-4 mt-6">
+                            <button type="button" class="themeBtn startQuiz zv-start" id="startQuiz">{{ __('academy.start') }} →</button>
                         </div>
                     </div>
 
@@ -66,15 +76,16 @@
                                 @foreach ($questions as $index => $question)
                                     <div class="singleQuiz @if ($index === 0) active @endif">
                                         <div class="quesHeading p-4 border-b border-color-[#D2DDDB] shadow-sm">
-                                            <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+                                            <div class="flex flex-wrap justify-between items-center gap-4 mb-2">
                                                 <h4 class="text-xl font-semibold">{{ __('academy.question') }} {{ $index + 1 }}</h4>
                                                 <span class="flex items-center gap-3">
                                                     @if (request()->boolean('timed'))
-                                                        <span id="timerDisplay" class="text-sm font-semibold text-red-600">&#9201; 20s</span>
+                                                        <span class="timerDisplay text-sm font-semibold text-red-600">&#9201; 20s</span>
                                                     @endif
                                                     <span class="text-sm font-semibold">{{ $index + 1 }}/{{ $questions->count() }}</span>
                                                 </span>
                                             </div>
+                                            <span class="zv-q-bar" aria-hidden="true"><span style="width: {{ round(($index + 1) / $questions->count() * 100) }}%"></span></span>
                                             <h2 class="questionTitle text-2xl font-semibold">{{ ct('curriculum', $question->question_text) }}</h2>
                                         </div>
                                         @if ($question->image)
@@ -89,7 +100,7 @@
                                             @foreach ($question->options as $option)
                                                 <div class="quizItems">
                                                     <input type="radio" class="hidden" name="answers[{{ $question->id }}]" value="{{ $option->id }}" id="opt{{ $option->id }}">
-                                                    <label for="opt{{ $option->id }}" class="quizLabel">{{ ct('curriculum', $option->option_text) }}</label>
+                                                    <label for="opt{{ $option->id }}" class="quizLabel"><span class="zv-opt-letter" aria-hidden="true">{{ chr(65 + $loop->index) }}</span><span class="zv-opt-text">{{ ct('curriculum', $option->option_text) }}</span></label>
                                                 </div>
                                             @endforeach
                                         </div>
@@ -115,12 +126,32 @@
 @endsection
 
 @push('styles')
+@include('education.pisa._styles')
 <style>
     /* a question with its answers and Next on one screen (Daniel, 2026-10-28: "no
        scrolling up and down"): less white above the card, and a long "information"
        panel scrolls in its own place beside the question instead of the page */
     main:has(#itemCard) { padding-top: 24px; padding-bottom: 16px; }
-    .zv-item-card { max-width: 600px; }
+    .zv-item-card { max-width: 760px; }
+    /* bigger and friendlier (Daniel, 2026-11-16, for PISA): the level, the picture at its own size, the
+       length, a big Start; then a progress bar and answers with their letter */
+    .zv-intro { padding: clamp(20px, 4vw, 36px); text-align: center; }
+    .zv-intro-level { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 4px 14px 4px 4px; border-radius: 999px;
+        background: #F1FAF6; border: 1px solid #B7E3D6; font: 800 15px "Manrope", sans-serif; color: #016950; }
+    .zv-intro-level .zp-badge { width: 34px; height: 34px; border-radius: 999px; font-size: 15px; box-shadow: none; }
+    .zv-intro-title { margin: 0 0 16px; font: 800 clamp(24px, 3vw, 30px)/1.2 "Manrope", sans-serif; color: #0F2A22; }
+    .zv-intro-pic { display: block; max-width: 100%; max-height: 440px; margin: 0 auto 16px; border-radius: 12px; border: 1px solid #E6ECEA; }
+    .zv-intro-text { margin: 0 auto 14px; max-width: 60ch; font-size: 17px; line-height: 1.55; color: #3F524B; }
+    .zv-intro-meta { margin: 0; font-size: 17px; font-weight: 700; color: #0F2A22; }
+    .zv-intro-timed { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #FDECEA; color: #B4232B; font-size: 14px; }
+    .zv-start { min-width: 200px; min-height: 52px; font-size: 17px; }
+    .zv-q-bar { display: block; height: 8px; border-radius: 99px; background: #E6ECEA; overflow: hidden; margin-bottom: 14px; }
+    .zv-q-bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #00A47D, #2BC79F); }
+    #itemCard .quizQuestionSecItem .questionLists .quizItems label { justify-content: flex-start; flex-wrap: nowrap; gap: 12px; min-height: 56px; font-size: 17px; }
+    .zv-opt-letter { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: #F1F4F3; color: #3F524B;
+        font: 800 15px "Manrope", sans-serif; }
+    .zv-opt-text { flex: 1; min-width: 0; }
+    #itemCard .quizItems input:checked + label .zv-opt-letter { background: #00A47D; color: #fff; }
     .zv-item-card.is-answering { max-width: 1120px; }
     .zv-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
     .zv-stimulus {
@@ -154,12 +185,12 @@
             if (!TIMED) return;
             clearInterval(timerInterval);
             var remaining = SECONDS_PER_QUESTION;
-            $("#timerDisplay").text('⏱ ' + remaining + 's');
+            $(".timerDisplay").text('⏱ ' + remaining + 's');
             timerInterval = setInterval(function() {
                 remaining--;
                 if (remaining <= 0) {
                     clearInterval(timerInterval);
-                    $("#timerDisplay").text('⏱ 0s');
+                    $(".timerDisplay").text('⏱ 0s');
                     var next = $(".qs-next:visible");
                     if (next.length) {
                         next.click();
@@ -167,7 +198,7 @@
                         $(".submitBtn:visible").click();
                     }
                 } else {
-                    $("#timerDisplay").text('⏱ ' + remaining + 's');
+                    $(".timerDisplay").text('⏱ ' + remaining + 's');
                 }
             }, 1000);
         }

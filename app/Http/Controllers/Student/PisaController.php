@@ -8,6 +8,7 @@ use App\Models\CurriculumCategory;
 use App\Models\CurriculumItem;
 use App\Models\PisaProficiencyLevel;
 use App\Services\PisaLeaderboardService;
+use App\Support\PisaPath;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -36,19 +37,26 @@ class PisaController extends Controller
         return CurriculumCategory::where('is_pisa_practice', true)->first();
     }
 
-    public function index()
+    /**
+     * The PISA page (Daniel, 2026-11-16: "more attractive, more friendly and bigger ... without losing the
+     * practical aspect"): what PISA is, the student's progress and what to do next, their place this month,
+     * and the levels as a staircase with how much of each they have done.
+     */
+    public function index(PisaLeaderboardService $leaderboardService)
     {
         $levels = PisaProficiencyLevel::orderBy('sort_order')->get();
         $category = $this->studentsPisaCategory();
+        $items = PisaPath::activities();
+        $best = PisaPath::bestAttempts(Auth::id(), $items);
 
-        $itemCounts = $category
-            ? CurriculumItem::where('category_id', $category->id)
-                ->where('is_active', true)
-                ->whereNotNull('pisa_proficiency_level_id')
-                ->selectRaw('pisa_proficiency_level_id, count(*) as c')
-                ->groupBy('pisa_proficiency_level_id')
-                ->pluck('c', 'pisa_proficiency_level_id')
-            : collect();
+        $progress = PisaPath::progress($items, $best);
+        $levelProgress = $levels->mapWithKeys(fn ($level) => [$level->id => PisaPath::progress($items->where('pisa_proficiency_level_id', $level->id), $best)]);
+        $next = PisaPath::suggestion($items, $best);
+
+        $now = now();
+        $ranking = $category ? $leaderboardService->rankingFor($category->id, Auth::user()->sid, $now->month, $now->year) : collect();
+        $rank = $ranking->search(fn ($row) => $row['student']->id === Auth::id());
+        $rank = $rank === false ? null : $rank + 1;
 
         // A real PISA exam covers every level, so it has no level of its own -
         // it is listed on this page once an admin switches it on.
@@ -58,32 +66,23 @@ class PisaController extends Controller
                 ->each(fn (CurriculumItem $item) => $item->best_score = CurriculumAttempt::where('item_id', $item->id)->where('student_id', Auth::id())->first())
             : collect();
 
-        return view('education.pisa.index', compact('levels', 'itemCounts', 'realExams'));
+        return view('education.pisa.index', compact('levels', 'progress', 'levelProgress', 'next', 'rank', 'realExams'));
     }
 
     public function level(PisaProficiencyLevel $pisaLevel)
     {
-        $category = $this->studentsPisaCategory();
-        $studentId = Auth::id();
+        $all = PisaPath::activities();
+        $items = $all->where('pisa_proficiency_level_id', $pisaLevel->id)->values();
+        $best = PisaPath::bestAttempts(Auth::id(), $items);
+        $items->each(fn (CurriculumItem $item) => $item->best_score = $best->get($item->id));
+        $progress = PisaPath::progress($items, $best);
 
-        $items = $category
-            ? CurriculumItem::where('category_id', $category->id)
-                ->where('pisa_proficiency_level_id', $pisaLevel->id)
-                ->where('is_active', true)
-                ->where('is_real_exam', false)
-                ->orderBy('sort_order')
-                ->get()
-                ->map(function (CurriculumItem $item) use ($studentId) {
-                    $item->best_score = CurriculumAttempt::where('item_id', $item->id)
-                        ->where('student_id', $studentId)
-                        ->orderByDesc('score')
-                        ->first();
+        $levels = PisaProficiencyLevel::orderBy('sort_order')->get()->values();
+        $index = $levels->search(fn ($level) => $level->id === $pisaLevel->id);
+        $previous = $index > 0 ? $levels->get($index - 1) : null;
+        $following = $index !== false ? $levels->get($index + 1) : null;
 
-                    return $item;
-                })
-            : collect();
-
-        return view('education.pisa.level', compact('pisaLevel', 'items'));
+        return view('education.pisa.level', compact('pisaLevel', 'items', 'progress', 'previous', 'following'));
     }
 
     /**

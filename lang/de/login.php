@@ -37,7 +37,7 @@ return [
                 'points' => [
                     'Das erste Gehalt mit Gehaltsabrechnung und ein Konto bei der Bank der Stadt.',
                     'Ein erster Blick auf die 50/30/20-Regel: Bedürfnisse, Wünsche und Sparen.',
-                    'Mit einem Budget für Wünsche ausgeben, Geld an jemanden aus der Klasse überweisen und jeden Monat an eine Hilfsorganisation spenden.',
+                    'Mit einem Budget für Wünsche ausgeben, Geld an jemanden aus der Klasse überweisen, den Kontoauszug auf falsche Buchungen prüfen und jeden Monat an eine Hilfsorganisation spenden.',
                     'Kurze, anschauliche Aktivitäten rund ums Geld.',
                 ],
             ],

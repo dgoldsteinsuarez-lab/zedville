@@ -47,4 +47,10 @@ return [
     'words_counted' => 'Das zählt für dein Abzeichen „Beteiligung“.',
     'words_already' => 'Du hast diese Aufgabe schon gemacht. Du kannst zum Üben noch einmal spielen.',
     'words_practice' => 'Diese Aufgabe läuft gerade nicht für deine Klasse: Du kannst üben, aber es zählt nicht.',
+
+    // Send the gift (bank_gift, 2026-11-16)
+    'easy_gift_step1' => 'Eine Mitschülerin oder ein Mitschüler hat Geburtstag: Schick ein Geschenk von mindestens :amount von deinem Girokonto.',
+    'easy_gift_step1_any' => 'Eine Mitschülerin oder ein Mitschüler hat Geburtstag: Schick ein Geschenk von deinem Girokonto.',
+    'easy_gift_step2' => 'Frag nach Kontonummer und Namen genau so, wie er auf dem Konto steht (Bank → „Karte & Kontodaten“), und gib beides unter „Überweisungen & Zahlungen“ → „An einen Freund oder eine Freundin“ ein. Die Bank prüft, ob der Name zur Kontonummer passt: Wenn nicht, schickt sie das Geld nicht, damit es nie bei der falschen Person ankommt.',
+    'easy_gift_step3' => 'Schreib unter „Verwendungszweck“ eine Nachricht, etwa „Alles Gute zum Geburtstag!“, prüf die Zusammenfassung und bestätige. Erledigt ist es, wenn das Geschenk auf dem Konto ankommt.',
 ];

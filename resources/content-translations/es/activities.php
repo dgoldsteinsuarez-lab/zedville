@@ -166,4 +166,8 @@ return [
     'Shop safely online' => 'Compra con seguridad en internet',
     'What is a share?' => '¿Qué es una acción?',
     'The 50/30/20 rule, made easy' => 'La regla 50/30/20, fácil',
+
+    // the Junior's bank activities (2026-11-16)
+    'Who charged me this?' => '¿Quién me ha cobrado esto?',
+    'Send the gift' => 'Envía el regalo',
 ];

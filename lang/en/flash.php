@@ -3,7 +3,7 @@
 // Messages shown after an action (bank, auto-debit, savings, supermarket) - set by the controllers.
 return [
     'bank_created' => 'Bank account created successfully!',
-    'no_beneficiary' => 'We couldn\'t find an account with this number and this name. Check both with your friend.',
+    'no_beneficiary' => 'The name and the account number don\'t match. The bank checks them before sending money, so it never reaches the wrong person: check both with your friend.',
     'recipient_not_found' => 'Recipient user not found.',
     'insufficient_balance' => 'Insufficient balance.',
     'transfer_done' => 'Transfer completed successfully!',

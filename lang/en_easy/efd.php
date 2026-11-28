@@ -57,9 +57,4 @@ return [
     'need_more_6' => '<strong>You need :amount more ZEDS</strong> for 6 months of savings.',
     'consider_saving' => 'Try to save <strong>:range ZEDS every month</strong>. Then you have 3 months of savings in :months months.',
 
-    'library' => [
-        'subtitle' => 'Learn about money at your own speed',
-        'practice_only' => 'This is only practice. Your class does not have this module yet, so you get no points.',
-        'saved_practice' => 'Saved. You get FinHero points only the first time. This time was practice.',
-    ],
 ];

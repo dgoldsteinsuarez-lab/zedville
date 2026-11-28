@@ -14,6 +14,17 @@
     <a href="{{ $backUrl }}" class="zvBackBtn inline-flex items-center gap-2 py-2 px-4 mb-3 text-sm">&larr; {{ $backLabel }}</a>
 </div>
 
+<style>
+    .zv-score-ring { display: block; width: 132px; height: 132px; margin: 6px auto 8px; }
+    .zv-score-ring circle { fill: none; stroke-width: 11; }
+    .zv-score-ring .zv-ring-track { stroke: #E6ECEA; }
+    .zv-score-ring .zv-ring-fill { stroke: #F2B705; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+    .zv-score-ring.is-perfect .zv-ring-fill { stroke: #00A47D; }
+    .zv-score-ring text { fill: #0F2A22; font: 800 32px "Manrope", sans-serif; }
+    .zv-score-ring .zv-ring-of { font-size: 18px; fill: #5E7069; }
+    .zv-cheer { margin: 0 0 22px; text-align: center; font-size: 18px; font-weight: 700; color: #016950; }
+    .zv-next-name { margin: 10px 0 0; text-align: center; font-size: 15px; color: #5E7069; }
+</style>
 <div class="max-w-[640px] mx-auto w-full bg-white border border-color-[#D2DDDB] rounded p-8">
     <h2 class="text-xl font-semibold mb-2 text-center">{{ ct('curriculum', $item->title) }}</h2>
 
@@ -31,7 +42,20 @@
         @if ($item->is_real_exam)
             <p class="text-sm text-gray-500 text-center mb-1">{{ __('exams.your_result') }}</p>
         @endif
-        <p class="text-3xl font-bold text-center mb-6">{{ $attempt->score }} / {{ $attempt->total_questions }}</p>
+        {{-- the mark in a ring, and a word of encouragement for practice (Daniel, 2026-11-16: "more friendly") --}}
+        @php
+            $share = $attempt->total_questions ? $attempt->score / $attempt->total_questions : 0;
+            $circle = 2 * M_PI * 48;
+            $cheer = $share >= 1 ? 'cheer_perfect' : ($share >= 0.5 ? 'cheer_good' : 'cheer_try');
+        @endphp
+        <svg class="zv-score-ring {{ $share >= 1 ? 'is-perfect' : '' }}" viewBox="0 0 120 120" role="img" aria-label="{{ $attempt->score }} / {{ $attempt->total_questions }}">
+            <circle class="zv-ring-track" cx="60" cy="60" r="48"/>
+            <circle class="zv-ring-fill" cx="60" cy="60" r="48" stroke-dasharray="{{ round($circle, 2) }}" stroke-dashoffset="{{ round($circle * (1 - $share), 2) }}"/>
+            <text x="60" y="68" text-anchor="middle">{{ $attempt->score }}<tspan class="zv-ring-of">/{{ $attempt->total_questions }}</tspan></text>
+        </svg>
+        @unless ($item->is_real_exam)
+            <p class="zv-cheer">{{ __('pisa.' . $cheer) }}</p>
+        @endunless
 
         <div class="space-y-4">
             @foreach ($attempt->answers as $answer)
@@ -43,7 +67,7 @@
                     <p class="font-semibold mb-1">{{ ct('curriculum', $question?->question_text) ?? __('academy.question_removed') }}</p>
                     <p class="text-sm mb-0 {{ $answer->is_correct ? 'text-green-700' : 'text-red-600' }}">
                         @if ($answer->is_correct)
-                            {{ __('academy.correct') }}{{ $answer->option ? ' - ' . ct('curriculum', $answer->option->option_text) : '' }}
+                            {{ __('academy.correct') }}{{ $answer->option ? ' · ' . ct('curriculum', $answer->option->option_text) : '' }}
                         @else
                             {{ $answer->option ? __('academy.you_answered') . ': ' . ct('curriculum', $answer->option->option_text) : __('academy.not_answered') }}
                         @endif
@@ -71,12 +95,21 @@
         </div>
     @endif
 
-    <div class="flex justify-center gap-4 mt-6">
+    {{-- PISA practice goes on to the next activity on the path (App\Support\PisaPath) --}}
+    @php $nextActivity = $item->category->is_pisa_practice && !$item->is_real_exam ? \App\Support\PisaPath::after($item) : null; @endphp
+    <div class="flex flex-wrap justify-center gap-4 mt-6">
         @unless ($item->is_real_exam)
             <a href="{{ route('academy.item', $item) }}" class="secondaryBtn">{{ __('academy.try_again') }}</a>
         @endunless
-        @include('partials.finish', ['inline' => true, 'to' => $backUrl])
+        @if ($nextActivity)
+            <a href="{{ route('academy.item', $nextActivity) }}" class="themeBtn">{{ __('pisa.next_activity') }} →</a>
+        @else
+            @include('partials.finish', ['inline' => true, 'to' => $backUrl])
+        @endif
     </div>
+    @if ($nextActivity)
+        <p class="zv-next-name">{{ ct('curriculum', $nextActivity->title) }} · {{ ct('activities', $nextActivity->pisaLevel->name) }}</p>
+    @endif
 
     @if ($item->category->is_pisa_practice)
         <p class="text-xs text-gray-400 text-center mt-6 mb-0">{{ __('exams.disclaimer') }}</p>

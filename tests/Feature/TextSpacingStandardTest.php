@@ -51,8 +51,8 @@ class TextSpacingStandardTest extends TestCase
         $this->assertStringNotContainsString('(100% - 30px) / 4', $survey);
         $this->assertStringNotContainsString('repeat(5, minmax(0, 1fr))', $survey);
 
+        // the Department's Library pop-up is gone (2026-11-16): its Library spot opens the Library page
         $department = File::get(resource_path('views/education/educational-finance-departmentex.blade.php'));
-        $this->assertStringContainsString('#libraryModalapp .lib-options { display: grid; gap: 8px; }', $department);
         $this->assertStringNotContainsString('(100% - 10px) / 2', $department);
     }
 

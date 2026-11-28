@@ -3,7 +3,7 @@
 // Meldungen nach einer Aktion (Bank, automatische Abbuchung, Sparen, Supermarkt).
 return [
     'bank_created' => 'Bankkonto erfolgreich eröffnet!',
-    'no_beneficiary' => 'Wir finden kein Konto mit dieser Nummer und diesem Namen. Prüfe beides mit deinem Freund oder deiner Freundin.',
+    'no_beneficiary' => 'Name und Kontonummer passen nicht zusammen. Die Bank prüft beides, bevor sie Geld schickt, damit es nie bei der falschen Person ankommt: Prüfe beides mit deinem Freund oder deiner Freundin.',
     'recipient_not_found' => 'Empfänger nicht gefunden.',
     'insufficient_balance' => 'Nicht genug Guthaben.',
     'transfer_done' => 'Überweisung erfolgreich ausgeführt!',
