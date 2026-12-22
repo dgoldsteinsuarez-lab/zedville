@@ -735,14 +735,16 @@
         </footer> -->
         <!-- Mood Meater -->
          @php
-            $hasMoodToday = \App\Models\MoodLog::where('user_id', auth()->id())
+            // someone looking as this student (ImpersonateController, read-only) can't answer them: no pop-ups
+            $viewingAs = session()->has('impersonator_id');
+            $hasMoodToday = $viewingAs || \App\Models\MoodLog::where('user_id', auth()->id())
                 ->whereDate('created_at', now()->toDateString())
                 ->exists();
-            $hasQuizToday = \App\Models\LoginQuizAttempt::where('user_id', auth()->id())
+            $hasQuizToday = $viewingAs || \App\Models\LoginQuizAttempt::where('user_id', auth()->id())
                 ->whereDate('created_at', now()->toDateString())
                 ->exists();
             // the plan of the month, after the question of the day (2026-10-31)
-            $wantsPlanBox = \App\Services\WantsPlanService::needsChoice(auth()->user())
+            $wantsPlanBox = !$viewingAs && \App\Services\WantsPlanService::needsChoice(auth()->user())
                 ? \App\Services\WantsPlanService::box(auth()->user())
                 : null;
         @endphp
@@ -1043,7 +1045,7 @@
             @include('partials.wants-plan-popup')
         @endif
         {{-- the Intermediate's fraud call, after all of them (App\Services\FraudService) --}}
-        @if ($fraudCall = \App\Services\FraudService::ringing(auth()->user()))
+        @if (!$viewingAs && ($fraudCall = \App\Services\FraudService::ringing(auth()->user())))
             @include('partials.fraud-call', ['fraud' => $fraudCall, 'moodShown' => !$hasMoodToday, 'quizShown' => !$hasQuizToday, 'planShown' => (bool) $wantsPlanBox])
         @endif
       </div>

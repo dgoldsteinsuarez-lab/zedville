@@ -23,13 +23,15 @@ return [
     'not_assigned' => 'Diese Aktivität hat für deine Klasse noch nicht begonnen - deine Lehrkraft schaltet sie frei.',
     'go_to_my_supermarket' => 'Zu meinem Supermarkt →',
 
-    // Einfache Aufgaben (Admin > Engagement > Easy Activities, 2026-10-29).
-    'easy_tag' => 'Einfache Aufgabe',
-    'easy_required' => 'Pflicht',
-    'easy_optional' => 'Freiwillig',
-    'easy_badge' => 'Zählt für dein Abzeichen „:badge“',
+    // Zedville-Missionen (Admin > Engagement und Money Factory; bis 2026-12-22 „einfache Aufgaben“): die Pflichtmissionen eines Monats stehen zur Wahl.
+    'mission' => 'Zedville-Mission',
+    'missions_choose' => 'Zedville-Mission: Such dir eine aus',
+    'missions_one' => 'Mach die, die dir am besten gefällt: Eine reicht.',
+    'mission_done' => 'Du hast deine Zedville-Mission geschafft!',
+    'missions_more' => 'Weitere Missionen, wenn du magst',
+    'missions_more_text' => 'Jede zählt als freiwillige Aktivität für dein Abzeichen „Beteiligung“.',
+    'missions_more_text_hy' => 'Jede zählt als freiwillige Aktivität.',
     'easy_until' => 'Bis zum :date',
-    'easy_done' => 'Erledigt! Deine Überweisung ist angekommen.',
     'easy_start' => 'Jetzt überweisen',
     'easy_transfer_step1' => 'Frag eine Mitschülerin oder einen Mitschüler nach Kontonummer (oder IBAN) und Namen, wie er auf dem Konto steht. Beides steht unter Bank → „Karte & Kontodaten“.',
     'easy_transfer_step2' => 'Geh zu „Überweisungen & Zahlungen“ → „An einen Freund oder eine Freundin“. Gib die Daten und den Betrag ein und schreib unter „Verwendungszweck“, wofür das Geld ist.',

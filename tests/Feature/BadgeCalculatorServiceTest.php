@@ -126,6 +126,34 @@ class BadgeCalculatorServiceTest extends TestCase
         $this->assertSame(1, $record->required_assigned);
     }
 
+    /** A month's Required missions are one Required activity; each one more counts as Optional (Daniel, 2026-12-22). */
+    public function test_a_months_missions_are_one_required_activity(): void
+    {
+        $student = User::factory()->create(['role' => 4]);
+        $class = \App\Models\SchoolClass::create(['sid' => '1', 'name' => 'Class ' . uniqid()]);
+        $student->forceFill(['grade' => $class->id])->save();
+        $event = fn (string $title) => DB::table('calendar_events')->insertGetId([
+            'title' => $title, 'classId' => $class->id, 'position' => 'required',
+            'start' => now()->startOfMonth(), 'end' => now()->startOfMonth()->addMonth(), 'created_at' => now(), 'updated_at' => now(),
+        ]);
+        $done = fn (int $id) => DB::table('activity_completions')->insert(['student_id' => $student->id, 'activity_id' => $id,
+            'activity_type' => 'easy_' . $id, 'completed_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
+        $counts = function () use ($student) {
+            $record = app(BadgeCalculatorService::class)->calculateForStudent($student->id, now()->month, now()->year);
+
+            return [$record->required_assigned, $record->required_completed, $record->optional_completed];
+        };
+
+        $event('Needs, Wants & Savings Match');
+        [$paris, $tokyo] = [$event('easy-A weekend in Paris'), $event('easy-Visiting a pen friend in Tokyo')];
+        $event('easy-The story of money');
+        $this->assertSame([2, 0, 0], $counts());
+        $done($tokyo);
+        $this->assertSame([2, 1, 0], $counts());
+        $done($paris);
+        $this->assertSame([2, 1, 1], $counts());
+    }
+
     /**
      * Completions store the activity's own key in activity_type (the EFD
      * blackboard hides finished activities by it), so whether one was

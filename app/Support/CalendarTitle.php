@@ -23,6 +23,8 @@ class CalendarTitle
         'Substitute Goods: My Shopping Basket' => 'engagement.substitute_goods_title',
         // not on the calendar: the plan of the month, on its fine (MonthEndPenaltyService)
         'Monthly plan' => 'plans.activity',
+        // a month's missions as one activity, on its fine and the Money Market's list (App\Support\Missions)
+        \App\Models\EasyActivity::MISSION => 'engagement.mission',
         'Monthly Donation' => 'npos.activity',
     ];
 
@@ -42,7 +44,7 @@ class CalendarTitle
 
         foreach (self::PREFIXES as $prefix) {
             if (str_starts_with($title, $prefix)) {
-                // FinHero tasks, Library modules, exams and easy activities, in the student's language.
+                // FinHero tasks, Library modules, exams and missions, in the student's language.
                 $name = substr($title, strlen($prefix));
 
                 return match ($prefix) {
@@ -56,7 +58,7 @@ class CalendarTitle
         return ct('activities', $title);
     }
 
-    /** An event's description as the student sees it: an easy activity's says what to do, in their language. */
+    /** An event's description as the student sees it: a mission's says what to do, in their language. */
     public static function descriptionForStudent(?string $title, ?string $description): ?string
     {
         if (str_starts_with((string) $title, \App\Models\EasyActivity::CALENDAR_PREFIX)) {

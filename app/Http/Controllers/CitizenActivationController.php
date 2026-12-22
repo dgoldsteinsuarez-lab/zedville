@@ -487,7 +487,9 @@ class CitizenActivationController extends Controller
         $bankAccount = BankAccount::where('student_id', $user->id)->first();
         $survey = ConsumerSurvey::where('user_id', $user->id)->latest('id')->first();
 
-        return view('citizen-activation.activation-complete', compact('user', 'bankAccount', 'survey'));
+        $balance = $bankAccount ? \App\Services\BankTransferService::balance($bankAccount, \App\Services\BankTransferService::CURRENT) : 0;
+
+        return view('citizen-activation.activation-complete', compact('user', 'bankAccount', 'survey', 'balance'));
     }
     protected function redirectIfCompleted()
     {

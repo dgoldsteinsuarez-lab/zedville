@@ -170,8 +170,9 @@ class BanknoteJourney
         $rand = new SeededRandom(crc32('questions:' . $serial));
         $n = count($hands);
 
+        // not the ones the tracker shows with the same time ("4 days" and "4 days"): both looked right, and one was marked wrong (2026-12-22)
         $longest = collect($hands)->sortByDesc('hours')->first();
-        $others = collect($rand->shuffle($hands))->reject(fn ($h) => $h['key'] === $longest['key'])->take(3)->all();
+        $others = collect($rand->shuffle($hands))->reject(fn ($h) => self::duration($h['hours']) === self::duration($longest['hours']))->take(3)->all();
 
         $asked = $hands[1];
         $times = [self::duration($asked['hours'])];

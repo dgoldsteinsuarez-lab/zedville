@@ -99,8 +99,16 @@
     .zm-tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .zm-task { border: 1px solid #F3D9A6; border-left: 5px solid #F59E0B; border-radius: 12px; padding: 12px 14px; background: #FFFBF2; }
     .zm-task.is-done { border-color: #A7E3CD; border-left-color: #00A47D; background: #F2FBF7; }
-    .zm-task-tag { margin: 0 0 4px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #9A6400; }
-    .zm-task.is-done .zm-task-tag { color: #017A5C; }
+    .zm-task-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .zm-mission-done { margin: 0; padding: 10px 14px; border-radius: 10px; background: #E2F6EF; color: #014A38; font-weight: 700; }
+    .zm-more-missions { margin-top: 12px; }
+    .zm-more-missions summary { cursor: pointer; font-weight: 700; color: #016950; }
+    .zm-more-missions[open] summary { margin-bottom: 8px; }
+    .zm-guess { display: flex; align-items: center; gap: 10px; }
+    .zm-guess input { flex: 1; min-width: 0; font-size: 20px; font-weight: 700; }
+    .zm-guess-help { margin: 0 0 8px; padding: 10px 12px; border-radius: 10px; background: #FFF7E3; color: #5B3D00; font-size: 15px; line-height: 1.45; }
+    .zm-guess-result { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: #FFF4DE; color: #6B4300; font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .zm-guess-result.is-right { background: #E2F6EF; color: #014A38; }
     .zm-task h3 { margin: 0 0 6px; font: 800 16px/1.3 "Manrope", sans-serif; color: #0F2A22; text-transform: none; }
     .zm-task p { margin: 0 0 8px; font-size: 14px; line-height: 1.45; color: #33443E; }
     .zm-task-goal { font-weight: 700; color: #0F2A22 !important; }

@@ -1,6 +1,6 @@
 # FinHero PISA tasks: the pictures
 
-Tasks 19 to 30 (App\Services\Finhero\Pisa) teach what the PISA financial literacy questions ask. Their pictures were drawn as
+Tasks 19 to 30 and 32 (App\Services\Finhero\Pisa) teach what the PISA financial literacy questions ask. Their pictures were drawn as
 SVG for now (2026-11-15). This list is for whoever makes new ones.
 
 ## How to replace a picture
@@ -18,12 +18,16 @@ SVG for now (2026-11-15). This list is for whoever makes new ones.
 
 - `scene`: shop shelves with packs of every size, and a shopping basket. No words.
 - `apples` (+ `.es`, `.fr`, `.de`): Apples: 1 kg for Ƶ 2.00, 2 kg for Ƶ 3.60
-- `bus` (+ `.es`, `.fr`, `.de`): Zedville buses: Single ticket Ƶ 2.50, 10-ride card Ƶ 21.00, Monthly pass Ƶ 45.00
-- `gym` (+ `.es`, `.fr`, `.de`): ZedFit: Per month Ƶ 30.00, Per year Ƶ 300.00 (paid at once)
 - `juice` (+ `.es`, `.fr`, `.de`): Juice: 1.5 l for Ƶ 2.25, 1 l for Ƶ 1.40
 - `rice` (+ `.es`, `.fr`, `.de`): Rice: 500 g for Ƶ 1.20, 2 kg for Ƶ 4.40
-- `strawberries` (+ `.es`, `.fr`, `.de`): Strawberries: 250 g for Ƶ 1.50, 1 kg for Ƶ 4.00
 - `yogurts` (+ `.es`, `.fr`, `.de`): Yogurts: a pack of 4 for Ƶ 2.00, a pack of 6 for Ƶ 2.70 (added 2026-11-15)
+
+## Task 32, «Which is cheaper? 2»: `passes` (the second half of Task 19, 2026-12-22)
+
+- `scene`: a city bus at its stop, tickets, a membership card and a dumbbell. No words.
+- `bus` (+ `.es`, `.fr`, `.de`): Zedville buses: Single ticket Ƶ 2.50, 10-ride card Ƶ 21.00, Monthly pass Ƶ 45.00
+- `strawberries` (+ `.es`, `.fr`, `.de`): Strawberries: 250 g for Ƶ 1.50, 1 kg for Ƶ 4.00
+- `gym` (+ `.es`, `.fr`, `.de`): ZedFit: Per month Ƶ 30.00, Per year Ƶ 300.00 (paid at once)
 
 ## Task 20, «Receipts and invoices»: `receipts`
 

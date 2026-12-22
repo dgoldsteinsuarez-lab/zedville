@@ -35,6 +35,12 @@
     <div class="card mb-4">
         <div class="card-header"><strong>{{ $isLanguage ? 'Hybrid classes and their activities' : 'What the students do' }}</strong></div>
         <div class="card-body">
+            {{-- one mission a month, the student's choice (Daniel, 2026-12-22) --}}
+            <div class="alert alert-info py-2 mb-3">
+                These are <strong>Zedville missions</strong>. When a class has several <strong>Required</strong> missions ending in the same month
+                (from the bank, the Money Factory or the language activities), each student <strong>chooses one</strong>: one is enough for the badge,
+                and there is only one fine if they do none. Any other they do counts as an optional activity. If everyone has to do a certain one, assign only that one that month.
+            </div>
             @if ($isLanguage)
                 <p class="mb-2">
                     A <strong>hybrid class</strong> is for students who speak little of the class language (Spanish, French or German):
@@ -66,6 +72,7 @@
                 <ul class="mb-2" style="list-style:disc; padding-left:22px">
                     <li>The student reads why they need the money (a school trip to New York, a weekend in Paris...) and how many Zeds to exchange into which currency. No maths: the Money Factory works out the rest.</li>
                     <li><strong>Do it</strong> fills in the exchange; they see the rate, the {{ \App\Services\CurrencyExchangeService::COMMISSION * 100 }}% commission and what they get, and confirm.</li>
+                    <li>Before the exchange they <strong>guess</strong> about how much they will get, with a hint (the rate rounded). Within {{ \App\Http\Controllers\MoneyFactoryController::GUESS_RANGE * 100 }}% it's right and earns 1 extra participation point; one guess per mission.</li>
                     <li>It's done when they exchange at least those Zeds into that currency. The Zeds and the commission leave their current account (two lines on the statement); they get the foreign money in cash.</li>
                     <li>The six ready-made activities are shown in Spanish, French and German too; a title or reason you write yourself is shown in English. Hybrid classes see only the task, not the reason.</li>
                 </ul>

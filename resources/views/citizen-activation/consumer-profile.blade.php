@@ -55,15 +55,12 @@
     .page-shell--survey .step-eyebrow { display: none; } /* the progress bar says which step this is */
     .page-shell--survey .ca-step-title { font-size: 1.2rem; margin-bottom: 2px; }
     .page-shell--survey .step-subtitle { font-size: .88rem; line-height: 1.45; }
-    /* answers one under the other still fit the screen (Daniel, 2026-10-29: "not two
-       columns of the choices"): the subtitle only with the survey's first step - it says
-       the same on every step - and the page's title stands for the survey's own */
-    .page-shell--survey:has(.zvq > section:first-of-type[style*="display: none"]) .step-subtitle { display: none; }
-    .page-shell--survey .zvq-title { display: none; }
-    .page-shell--survey .zvq { padding-bottom: 12px; }
+    /* the page's title stands for the survey's own, and only on its first step: after that
+       the question is the title (Daniel, 2026-12-22) */
+    .page-shell--survey:has(.zvq[data-step]:not([data-step="1"])) .step-header { display: none; }
+    .page-shell--survey .zvq-head { display: none; }
+    .page-shell--survey .zvq { padding: 20px 20px 0; --zvq-chrome: 292px; }
     .page-shell--survey .step-body { padding: 0; }
     .page-shell--survey .survey-options { margin-bottom: 0; }
-    /* "Skip for now" in the middle of the Back / Next row, not on a row of its own */
-    .page-shell--survey .zvq > form { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); margin: 0 !important; }
 </style>
 @endpush

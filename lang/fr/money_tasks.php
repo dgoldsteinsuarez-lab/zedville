@@ -118,7 +118,6 @@ return [
     'not_assigned_own_hy' => 'Pas dans ton calendrier : faite en autonomie, elle compte pour l\'Or.',
     'all_right_own' => 'Tout est juste ! Elle compte pour l\'Or comme activité en autonomie.',
     'all_right_own_hy' => 'Tout est juste : elle compte pour l\'Or !',
-    'your_activities' => 'Tes activités de la Fabrique de monnaie',
     'task_go' => 'Ouvre-la à la Fabrique de monnaie (Place financière) et réponds aux questions.',
     'in' => [
         'USD' => 'en dollars américains', 'EUR' => 'en euros', 'GBP' => 'en livres sterling', 'JPY' => 'en yens japonais',

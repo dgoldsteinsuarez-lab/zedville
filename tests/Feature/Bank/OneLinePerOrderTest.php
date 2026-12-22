@@ -165,6 +165,8 @@ class OneLinePerOrderTest extends TestCase
         // No plan of the month chosen (2026-11-07): one City Hall fine takes the
         // month's spending up to 99% of the salary.
         $user = $this->student(5000);
+        // the month the account was opened has no plan and no fine (2026-12-22): this one is older
+        BankAccount::where('student_id', $user->id)->update(['created_at' => now()->startOfMonth()->subMonth()]);
         $salary = \App\Services\MonthEndPenaltyService::salary();
 
         app(BankController::class)->banks_penalty(app(StatementGenerator::class), $user);

@@ -23,13 +23,15 @@ return [
     'not_assigned' => 'This activity hasn\'t started for your class yet - your teacher will switch it on.',
     'go_to_my_supermarket' => 'Go to my Supermarket →',
 
-    // Easy activities (Admin > Engagement > Easy Activities, 2026-10-29).
-    'easy_tag' => 'Easy activity',
-    'easy_required' => 'Required',
-    'easy_optional' => 'Optional',
-    'easy_badge' => 'Counts for your :badge badge',
+    // Zedville missions (Admin > Engagement and Money Factory; "easy activities" until 2026-12-22): a month's Required ones are a choice.
+    'mission' => 'Zedville mission',
+    'missions_choose' => 'Zedville mission: choose one',
+    'missions_one' => 'Do the one you like best: one is enough.',
+    'mission_done' => 'Your Zedville mission is done!',
+    'missions_more' => 'More missions, if you like',
+    'missions_more_text' => 'Each one counts as an optional activity for your Engagement badge.',
+    'missions_more_text_hy' => 'Each one counts as an optional activity.',
     'easy_until' => 'Until :date',
-    'easy_done' => 'Done! Your transfer arrived.',
     'easy_start' => 'Make the transfer',
     'easy_transfer_step1' => 'Ask a classmate for their account number (or IBAN) and their name as it is on their account. They find both in Bank → Card & details.',
     'easy_transfer_step2' => 'Go to Pay & transfer → Send to a friend. Fill in their details and the amount, and under Reference write what the money is for.',

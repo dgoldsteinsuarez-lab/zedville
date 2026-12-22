@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\BankController;
 use App\Models\BankAccount;
 use App\Models\Transaction1;
 use App\Models\User;
+use App\Services\LedgerService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -86,11 +88,16 @@ class StoreSurveyTest extends TestCase
         $this->assertEquals(165.0, (float) $finalBalance); // 200 - 20 - 10 - 5
     }
 
-    public function test_submitting_a_survey_rejects_insufficient_balance(): void
+    /**
+     * "When finished, the red sentence should not come as it's just the survey" (Daniel, 2026-12-22):
+     * it's saved without the money too, nothing is paid, and the month's bills charge it once there is.
+     */
+    public function test_a_survey_without_the_money_is_saved_and_paid_when_the_salary_comes(): void
     {
+        $this->travelTo(now()->startOfMonth()->addDays(9)->setTime(12, 0));
         $user = $this->makeStudentWithFunds(10);
 
-        $response = $this->actingAs($user)->postJson('/profile/storesurvey', [
+        $this->actingAs($user)->postJson('/profile/storesurvey', [
             'diet' => 'omnivore',
             'groceries' => [['name' => 'Milk', 'total_price' => 20]],
             'basketCost' => 20,
@@ -99,14 +106,14 @@ class StoreSurveyTest extends TestCase
             'activities' => 0,
             'restaurants' => 0,
             'totalCost' => 20,
-        ]);
+        ])->assertOk()->assertJson(['status' => true, 'waiting' => true, 'starts_next_month' => false]);
 
-        $response->assertStatus(422);
-        $response->assertJson(['status' => false]);
+        $this->assertDatabaseHas('consumer_surveys', ['user_id' => $user->id, 'total_cost' => 20]);
+        $this->assertDatabaseMissing('transactions1', ['user_id' => $user->id, 'category' => 'Needs']);
 
-        $this->assertDatabaseMissing('transactions1', [
-            'user_id' => $user->id,
-            'category' => 'Needs',
-        ]);
+        LedgerService::post($user->id, 'credit', 'Income', 3000, 'Monthly Salary', ['sid' => 9601]);
+        app(BankController::class)->ensureMonthlyBills($user);
+        app(BankController::class)->ensureMonthlyBills($user);
+        $this->assertSame([20.0], Transaction1::where('user_id', $user->id)->where('description', 'like', 'Grocery%')->pluck('amount')->map(fn ($a) => (float) $a)->all());
     }
 }

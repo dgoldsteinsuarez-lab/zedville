@@ -22,7 +22,8 @@ use Illuminate\Support\Facades\DB;
  * spending is 99% of the salary - "la multa asciende hasta llegar en total a
  * 99% del salario, incluyendo los 50Z". A letter from the City Hall says why:
  * the salary is to prepare for the future and, like any adult citizen, they
- * have obligations. The first month too. Whoever chose a plan pays nothing,
+ * have obligations. Not in the month the bank account was opened (2026-12-22,
+ * WantsPlanService::isNewCitizen; it was "the first month too"). Whoever chose a plan pays nothing,
  * however much is left ("no quiero que haya castigo si no mueve el dinero").
  *
  * Before (2026-11-03) the bank chose a plan for them and added a penalty up to

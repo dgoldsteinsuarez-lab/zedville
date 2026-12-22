@@ -22,13 +22,4 @@ return [
         'subtitle' => 'Responde una encuesta corta sobre cómo gastas el dinero (tu <span class="term">perfil de consumo</span>). Tus respuestas deciden tus gastos de cada mes en Zedville.',
         'narrative' => 'En la vida real, tu <strong>perfil de consumo</strong> muestra cómo vives: qué comes, cómo viajas y qué haces para divertirte. Tus respuestas deciden tus gastos de cada mes en Zedville. Responde con sinceridad. Así será tu vida con el dinero en la ciudad.',
     ],
-    'complete' => [
-        'subtitle' => 'Tu <span class="term">diario ciudadano</span> de abajo muestra, con palabras fáciles, todo lo que acabas de hacer.',
-        'banner_text' => 'Tu cuenta de Zedville está lista. Tu primer salario en Zeds llega al principio del mes que viene.',
-        'diary_bank' => 'Abriste una <span class="term">cuenta corriente</span> en Universal Bank (n.º de cuenta :account). Una <span class="term">cuenta corriente</span> es una cuenta normal para el dinero de todos los días: recibes dinero y pagas facturas con ella.',
-        'diary_salary' => 'Firmaste una <span class="term">autorización para domiciliar la nómina</span>. Ahora el Ayuntamiento de Zedville envía todo tu salario en Zeds a tu cuenta de Universal Bank el día de pago. Casi todos los trabajadores cobran así. Es más rápido y seguro que un cheque de papel.',
-        'diary_bills' => 'Domiciliaste la cuota escolar (:amount/mes). Un <span class="term">recibo domiciliado</span> significa que el dinero sale solo de tu cuenta cada mes. Recuerda: <strong>nómina domiciliada</strong> = el dinero entra, <strong>recibo domiciliado</strong> = el dinero sale.',
-        'diary_profile' => 'Respondiste la encuesta de <span class="term">perfil de consumo</span>. Tus gastos de cada mes son <strong>:amount</strong>. Los verás cada mes en tu extracto del banco.',
-        'diary_profile_skipped' => 'Todavía no hiciste la encuesta de <span class="term">perfil de consumo</span>. Puedes hacerla más tarde en tu perfil.',
-    ],
 ];

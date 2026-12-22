@@ -83,6 +83,20 @@ class Hybrid
         return $english;
     }
 
+    /**
+     * A text whose values are words too ("Exchange Ƶ 150 into euros"): each side gets them in its own
+     * language. $values receives the language of the side; __() alone would put "en euros" in the English.
+     */
+    public static function text(string $key, callable $values): string
+    {
+        $locale = app()->getLocale();
+        if (!self::on()) {
+            return __($key, $values($locale));
+        }
+
+        return self::mix(__($key, self::without(fn () => $values($locale)), $locale), __($key, $values('en'), 'en'));
+    }
+
     /** A translation that may be a list of texts: each text mixed with its English. */
     public static function mixAny($target, $english)
     {

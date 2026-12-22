@@ -29,12 +29,17 @@ class AdminDashboardController extends Controller
         // (IsAdmin pins it); for Super Admin it's null until they pick one.
         $selectedSchool = null;
         $grades = collect();
+        $user = Auth::user();
+        // A tutor's own classes only (Daniel, 2026-12-22: "salen todas las clases y Jordan solo está en grade 8")
+        $own = $user->isTutor() ? $user->tutoredClasses()->pluck('classes.id') : null;
 
         if (session()->has('selected_school')) {
             $selectedSchool = SchoolDomain::find(session('selected_school'));
 
-            $grades = Grade::with(['level', 'classes.tutors:id,name,nickname', 'classes' => fn ($q) => $q->withCount('students')])
+            $grades = Grade::with(['level', 'classes.tutors:id,name,nickname', 'classes' => fn ($q) => $q
+                    ->when($own, fn ($q) => $q->whereIn('classes.id', $own))->withCount('students')])
                 ->where('sid', session('selected_school'))
+                ->when($own, fn ($q) => $q->whereHas('classes', fn ($q) => $q->whereIn('classes.id', $own)))
                 ->get()
                 ->map(function ($grade) {
                     $grade->tutor_names = $grade->classes->flatMap(fn ($c) => $c->tutors)->pluck('nickname')->filter()->unique()->values();
@@ -44,7 +49,16 @@ class AdminDashboardController extends Controller
                 ->sortBy(fn ($g) => sprintf('%03d-%s', $g->level->sort_order ?? 999, $g->name));
         }
 
-    return view('admin.dashboard', compact('schools', 'selectedSchool', 'grades'));
+        // Whom a School Admin can see Zedville as (ImpersonateController, read-only)
+        $viewTutors = $viewClasses = collect();
+        if ($user->isSchoolAdmin()) {
+            $viewTutors = User::where('role', 3)->where('sid', $user->sid)->orderBy('name')->get(['id', 'name']);
+            $viewClasses = SchoolClass::where('sid', $user->sid)->orderBy('name')->get(['id', 'name'])
+                ->each(fn ($c) => $c->setRelation('students', User::where('role', 4)->where('grade', $c->id)->orderBy('name')->get(['id', 'name'])))
+                ->filter(fn ($c) => $c->students->isNotEmpty())->values();
+        }
+
+        return view('admin.dashboard', compact('schools', 'selectedSchool', 'grades', 'viewTutors', 'viewClasses'));
     }
     public function setSchool(Request $request)
 {

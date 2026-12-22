@@ -134,7 +134,7 @@
                                                         fill="currentColor"></path>
                                                 </svg>
                                             </a>
-                                            @if (auth()->user()->isSuperAdmin())
+                                            @if (auth()->user()->isSuperAdmin() || auth()->user()->isSchoolAdmin())
                                                 <form action="{{ url('admin/impersonate/' . $student->id) }}" method="post" class="me-3 d-inline">
                                                     @csrf
                                                     <button type="submit" class="tableActionBtn border-0 bg-transparent p-0" data-bs-toggle="tooltip"

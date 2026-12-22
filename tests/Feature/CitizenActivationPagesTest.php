@@ -77,12 +77,14 @@ class CitizenActivationPagesTest extends TestCase
             ->assertDontSee('450.11');
     }
 
-    public function test_the_completion_page_shows_the_students_own_spending_snapshot(): void
+    /** Four tiles with the student's own numbers, on one screen (Daniel, 2026-12-22). */
+    public function test_the_completion_page_shows_what_the_month_costs_from_the_survey(): void
     {
         $this->actingAs($this->activatedStudent('en', 250))
             ->get(route('CitizenActivation.activationComplete'))
             ->assertOk()
-            ->assertSee('Ƶ250.00')
+            ->assertSee(zeds(250))
+            ->assertSee('Food, school lunch, getting around and free time, from your survey.')
             ->assertDontSee('You skipped the', false);
     }
 
@@ -91,7 +93,7 @@ class CitizenActivationPagesTest extends TestCase
         $this->actingAs($this->activatedStudent('de'))
             ->get(route('CitizenActivation.activationComplete'))
             ->assertOk()
-            ->assertSee('Bürger-Aktivierung abgeschlossen')
-            ->assertDontSee('Citizen Activation Complete');
+            ->assertSee('Das hast du heute eingerichtet.')
+            ->assertDontSee('This is what you set up today.');
     }
 }

@@ -36,7 +36,8 @@ class PisaTaskContentTest extends TestCase
 
         $this->assertSame($class::SLUG, $task['key']);
         $this->assertSame('pisa_' . $class::SLUG, $task['text']);
-        $this->assertGreaterThanOrEqual(5, count($levels), 'at least five questions');
+        // short tasks (Daniel, 2026-12-22, of the first one: "a bit too long and boring to do all of them at once")
+        $this->assertGreaterThanOrEqual(3, count($levels), 'at least three questions');
         $this->assertSame($levels, collect($levels)->sort()->values()->all(), 'the easier levels first');
         $this->assertEmpty(array_diff($levels, [1, 2, 3, 4, 5]));
         $this->assertGreaterThan(min($levels), max($levels), 'more than one level');

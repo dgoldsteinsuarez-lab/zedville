@@ -49,6 +49,49 @@
     </div>
 @endif
 
+{{-- The School Admin sees Zedville as a tutor or a student of the school does (Daniel, 2026-12-22:
+     "tener acceso a la plataforma de Tutor y Estudiante") - ImpersonateController, read-only. --}}
+@if (auth()->user()->isSchoolAdmin())
+<div class="card mb-4" id="view-as">
+    <div class="card-body">
+        <h5 class="card-title mb-1">See Zedville as a tutor or a student</h5>
+        <p class="text-muted small mb-3">You see exactly what they see. You can look at everything, and nothing you do there is saved. The yellow bar at the top brings you back.</p>
+        <div class="row g-3">
+            @foreach ([['Tutor', $viewTutors->isNotEmpty(), 'No tutors yet.'], ['Student', $viewClasses->isNotEmpty(), 'No students yet.']] as [$who, $any, $none])
+                <div class="col-md-6">
+                    @if ($any)
+                        <form method="POST" action="" onsubmit="this.action = @js(url('admin/impersonate')) + '/' + this.querySelector('select').value" class="d-flex gap-2 align-items-end">
+                            @csrf
+                            <div class="flex-grow-1">
+                                <label class="form-label mb-1" for="view-{{ $who }}">{{ $who }}</label>
+                                <select id="view-{{ $who }}" class="form-select" required>
+                                    @if ($who === 'Tutor')
+                                        @foreach ($viewTutors as $person)
+                                            <option value="{{ $person->id }}">{{ $person->name }}</option>
+                                        @endforeach
+                                    @else
+                                        @foreach ($viewClasses as $class)
+                                            <optgroup label="{{ $class->name }}">
+                                                @foreach ($class->students as $person)
+                                                    <option value="{{ $person->id }}">{{ $person->name }}</option>
+                                                @endforeach
+                                            </optgroup>
+                                        @endforeach
+                                    @endif
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary text-nowrap">Open {{ strtolower($who) }} view</button>
+                        </form>
+                    @else
+                        <p class="text-muted small mb-0">{{ $none }}</p>
+                    @endif
+                </div>
+            @endforeach
+        </div>
+    </div>
+</div>
+@endif
+
 {{-- Autopilot moved here from the main sidebar (Daniel, 2026-10-20: "I dont
      want autopilot to be in such a relevant place... add it inside
      dashboard, as its empty") - still a straight link to the existing,
@@ -111,15 +154,24 @@
                             {{ $grade->tutor_names->implode(', ') ?: 'None assigned' }}
                         </p>
                         <p class="small mb-3"><strong>Students:</strong> {{ $grade->students_count }}</p>
-                        <a href="{{ url('admin/grades/' . $grade->id . '/general-information') }}" class="btn btn-sm btn-primary">
-                            General Information
-                        </a>
+                        @if (auth()->user()->isTutor())
+                            {{-- a tutor has no access to the grade's settings: straight to the class --}}
+                            <a href="{{ url('admin/my-students') . '#class-' . $grade->classes->first()->id }}" class="btn btn-sm btn-primary">My students</a>
+                        @else
+                            <a href="{{ url('admin/grades/' . $grade->id . '/general-information') }}" class="btn btn-sm btn-primary">
+                                General Information
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>
         @empty
             <div class="col-12">
-                <p class="text-muted">No Grades yet for this school. <a href="{{ url('admin/grades') }}">Add one</a>.</p>
+                @if (auth()->user()->isTutor())
+                    <p class="text-muted">You don't have a class yet. Your school admin assigns it to you.</p>
+                @else
+                    <p class="text-muted">No Grades yet for this school. <a href="{{ url('admin/grades') }}">Add one</a>.</p>
+                @endif
             </div>
         @endforelse
     </div>

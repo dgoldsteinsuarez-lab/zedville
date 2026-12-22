@@ -22,13 +22,4 @@ return [
         'subtitle' => 'Réponds à un petit questionnaire sur ta façon de dépenser (ton <span class="term">profil de consommation</span>). Tes réponses décident de tes dépenses de chaque mois à Zedville.',
         'narrative' => 'Dans la vraie vie, ton <strong>profil de consommation</strong> montre comment tu vis : ce que tu manges, comment tu te déplaces et ce que tu fais pour t\'amuser. Tes réponses décident de tes dépenses de chaque mois à Zedville. Réponds honnêtement. Ce sera ta vie avec l\'argent dans la ville.',
     ],
-    'complete' => [
-        'subtitle' => 'Ton <span class="term">journal citoyen</span> ci-dessous montre, avec des mots simples, tout ce que tu viens de faire.',
-        'banner_text' => 'Ton compte Zedville est prêt. Ton premier salaire en Zeds arrive au début du mois prochain.',
-        'diary_bank' => 'Tu as ouvert un <span class="term">compte courant</span> à Universal Bank (n° de compte :account). Un <span class="term">compte courant</span> est un compte normal pour l\'argent de tous les jours : tu reçois de l\'argent et tu paies tes factures avec.',
-        'diary_salary' => 'Tu as signé une <span class="term">autorisation de virement du salaire</span>. Maintenant, la mairie de Zedville envoie tout ton salaire en Zeds sur ton compte Universal Bank le jour de la paie. Presque tous les travailleurs sont payés comme ça. C\'est plus rapide et plus sûr qu\'un chèque papier.',
-        'diary_bills' => 'Tu as activé le <span class="term">prélèvement automatique</span> pour les frais de scolarité (:amount/mois). Le <span class="term">prélèvement automatique</span> veut dire que l\'argent sort tout seul de ton compte chaque mois. Retiens : <strong>virement du salaire</strong> = l\'argent entre, <strong>prélèvement automatique</strong> = l\'argent sort.',
-        'diary_profile' => 'Tu as répondu au questionnaire de <span class="term">profil de consommation</span>. Tes dépenses de chaque mois sont de <strong>:amount</strong>. Tu les verras chaque mois sur ton relevé bancaire.',
-        'diary_profile_skipped' => 'Tu n\'as pas encore fait le questionnaire de <span class="term">profil de consommation</span>. Tu peux le faire plus tard dans ton profil.',
-    ],
 ];

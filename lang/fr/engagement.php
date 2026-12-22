@@ -23,13 +23,15 @@ return [
     'not_assigned' => 'Cette activité n\'a pas encore commencé pour ta classe : ton enseignant l\'activera.',
     'go_to_my_supermarket' => 'Aller à mon supermarché →',
 
-    // Activités faciles (Admin > Engagement > Easy Activities, 2026-10-29).
-    'easy_tag' => 'Activité facile',
-    'easy_required' => 'Obligatoire',
-    'easy_optional' => 'Facultative',
-    'easy_badge' => 'Compte pour ton badge :badge',
+    // Missions Zedville (Admin > Engagement et Money Factory ; « activités faciles » jusqu'au 2026-12-22) : celles d'un mois qui sont obligatoires sont au choix.
+    'mission' => 'Mission Zedville',
+    'missions_choose' => 'Mission Zedville : choisis-en une',
+    'missions_one' => 'Fais celle que tu préfères : une seule suffit.',
+    'mission_done' => 'Tu as accompli ta mission Zedville !',
+    'missions_more' => 'D’autres missions, si tu en as envie',
+    'missions_more_text' => 'Chacune compte comme une activité facultative pour ton badge Participation.',
+    'missions_more_text_hy' => 'Chacune compte comme activité facultative.',
     'easy_until' => 'Jusqu’au :date',
-    'easy_done' => 'C’est fait ! Ton virement est arrivé.',
     'easy_start' => 'Faire le virement',
     'easy_transfer_step1' => 'Demande à un ou une camarade de classe son numéro de compte (ou son IBAN) et son nom tel qu’il figure sur son compte. Les deux se trouvent dans Banque → « Carte et RIB ».',
     'easy_transfer_step2' => 'Va dans « Virements et paiements » → « Envoyer à un ami ou une amie ». Saisis ses coordonnées et le montant, et dans « Motif », écris à quoi sert l’argent.',

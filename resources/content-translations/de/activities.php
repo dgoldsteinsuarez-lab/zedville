@@ -154,6 +154,7 @@ return [
     'Direct or indirect? Taxes' => 'Direkt oder indirekt? Steuern',
     // what the PISA questions ask (App\Services\Finhero\Pisa, 2026-11-15)
     'Which is cheaper?' => 'Was ist günstiger?',
+    'Which is cheaper? 2' => 'Was ist günstiger? 2',
     'Receipts and invoices' => 'Kassenbons und Rechnungen',
     'Sales and discounts' => 'Rabatte und Sonderangebote',
     'Gross and net pay' => 'Brutto- und Nettolohn',

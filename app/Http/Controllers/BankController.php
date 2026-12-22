@@ -86,8 +86,8 @@ class BankController extends Controller
             'saved' => SaverService::savedThisMonth($user->id),
             'fundPercent' => SaverService::fundPercent($user, $bankAccount),
             'bankUserName' => $user->name,
-            // every bank activity running for the class: transfers, the gift, "Who charged me this?"
-            'easyActivities' => app(EasyActivityService::class)->forStudent($user, \App\Models\EasyActivity::SECTIONS['transfer']),
+            // the bank's missions still to do: transfers, the gift, "Who charged me this?"
+            'easyActivities' => app(EasyActivityService::class)->toDo($user, \App\Models\EasyActivity::SECTIONS['transfer']),
         ]);
     }
     public function store(Request $request, StatementGenerator $generator)
@@ -221,7 +221,7 @@ class BankController extends Controller
             'accounts' => $accounts,
             // friends here; the saved charities go with the donation
             'beneficiaries' => $saved->reject(fn ($b) => $charities->contains('id', $b->id))->values(),
-            'charities' => $charities,
+            'charities' => $to === 'donation' ? DonationService::charities() : collect(),
             'donation' => $donation = DonationService::active($user->id),
             // last school year's, to keep or change when it's set up again
             'lastDonation' => $donation ? null : DonationService::last($user->id),
@@ -230,7 +230,7 @@ class BankController extends Controller
             'orders' => Transfer::where('user_id', $user->id)->where('status', 'scheduled')->orderBy('next_run_at')->get(),
             'advanced' => BankLevel::advanced($user),
             'mmLock' => $bank->moneyMarketLock($user),
-            'easyActivities' => $to === 'friend' ? app(EasyActivityService::class)->forStudent($user, \App\Models\EasyActivity::TRANSFERS) : collect(),
+            'easyActivities' => $to === 'friend' ? app(EasyActivityService::class)->toDo($user, \App\Models\EasyActivity::TRANSFERS) : collect(),
         ]);
     }
 
@@ -363,24 +363,8 @@ class BankController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:120',
             'account_number' => 'required|string|max:40',
-            'for' => 'nullable|in:friend,donation',
         ]);
-        $tab = $data['for'] ?? 'friend';
-        $back = fn (string $error) => redirect()->route('bank.transfer', ['to' => $tab])->withInput()->with('error', __('flash.' . $error));
-
-        // a charity, for the monthly donation: its name and account number from the Donation Center
-        if ($tab === 'donation') {
-            $npo = DonationService::npo($data['account_number']);
-            if (!$npo || !DonationService::sameName($data['name'], $npo)) {
-                return $back('not_a_charity');
-            }
-            Beneficiary::firstOrCreate(
-                ['user_id' => auth()->id(), 'account_number' => trim($data['account_number'])],
-                ['name' => trim($data['name']), 'sid' => auth()->user()->sid, 'bank' => 'Charity']
-            );
-
-            return redirect()->route('bank.transfer', ['to' => 'donation'])->with('success', e(__('flash.charity_saved')));
-        }
+        $back = fn (string $error) => redirect()->route('bank.transfer', ['to' => 'friend'])->withInput()->with('error', __('flash.' . $error));
 
         $found = $bank->findAccount($data['account_number']);
         if (!$found || !BankTransferService::sameName($data['name'], $found[0]->student_name)) {
@@ -410,13 +394,13 @@ class BankController extends Controller
     }
 
     /**
-     * Sets up the monthly donation: a standing order to a saved charity, 4-6%
+     * Sets up the monthly donation: a standing order to one of the city's charities, 4-6%
      * of the salary, every month from the first date, no end (DonationService).
      */
     public function donation_store(Request $request, DonationService $donations)
     {
         $data = $request->validate([
-            'beneficiary' => 'required|integer',
+            'npo' => 'required|integer',
             'amount' => 'required|numeric|min:0.01|max:1000000',
             'start_date' => 'required|date|after_or_equal:today',
         ]);
@@ -429,8 +413,7 @@ class BankController extends Controller
         if (!$bankAccount) {
             return redirect()->route('bank.index');
         }
-        $saved = Beneficiary::where('user_id', $user->id)->find($data['beneficiary']);
-        $npo = $saved ? DonationService::npo($saved->account_number) : null;
+        $npo = DonationService::charities()->firstWhere('id', (int) $data['npo']);
         if (!$npo) {
             return $back('not_a_charity');
         }
@@ -440,6 +423,7 @@ class BankController extends Controller
         if (!isset($result['transfer'])) {
             return $back($result['error']);
         }
+        DonationService::remember($user, $npo);
 
         $message = match (true) {
             $first->gt(now()) => __('flash.donation_scheduled', ['date' => $first->locale(app()->getLocale())->isoFormat('LL')]),
@@ -467,18 +451,18 @@ class BankController extends Controller
         return redirect()->route('bank.index')->with('success', e(__('flash.fund_percent_saved', ['percent' => $data['percent']])));
     }
 
-    /** Moves the monthly donation to another saved charity: it can't be cancelled. */
+    /** Moves the monthly donation to another charity: it can't be cancelled. */
     public function donation_change(Request $request, DonationService $donations)
     {
-        $data = $request->validate(['beneficiary' => 'required|integer']);
+        $data = $request->validate(['npo' => 'required|integer']);
         $user = $request->user();
         $donation = DonationService::active($user->id);
-        $saved = Beneficiary::where('user_id', $user->id)->find($data['beneficiary']);
-        $npo = $saved ? DonationService::npo($saved->account_number) : null;
+        $npo = DonationService::charities()->firstWhere('id', (int) $data['npo']);
         if (!$donation || !$npo) {
             return redirect()->route('bank.transfer', ['to' => 'donation'])->with('error', __('flash.not_a_charity'));
         }
         $donations->moveTo($donation, $npo);
+        DonationService::remember($user, $npo);
 
         return redirect()->route('bank.transfer', ['to' => 'donation'])
             ->with('success', e(__('flash.donation_moved', ['name' => ct('activities', $npo->name)])));

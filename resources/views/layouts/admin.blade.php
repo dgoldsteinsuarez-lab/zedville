@@ -66,7 +66,11 @@
                           
                            
                                 <ul class="navbar-nav sidenavigation">
-                                    @php $navSuper = auth()->user()->isSuperAdmin(); $navOrg = $navSuper || auth()->user()->isSchoolAdmin(); @endphp
+                                    {{-- the School Admin has their own, short menu (Daniel, 2026-12-22) --}}
+                                    @if (auth()->user()->isSchoolAdmin())
+                                        @include('layouts.partials.school-admin-menu')
+                                    @else
+                                    @php $navSuper = auth()->user()->isSuperAdmin(); @endphp
                                     <li class="nav-item {{ Route::is('admin.dashboard') ? 'active' : '' }}" data-bs-toggle="tooltip" data-bs-custom-class="sidebarTooltip" data-bs-placement="right" data-bs-title="Dashboard">
                                         <a class="nav-link" href="{{ url('admin/dashboard') }}">
                                             <span class="navIcon">
@@ -76,13 +80,19 @@
                                         </a>
                                     </li>
                                     @if(auth()->user()->isTutor())
-                                    <li class="nav-item {{ request()->is('admin/my-students') ? 'active' : '' }}">
+                                    <li class="nav-item {{ request()->is('admin/my-students*') ? 'active' : '' }}" data-bs-toggle="tooltip" data-bs-custom-class="sidebarTooltip" data-bs-placement="right" data-bs-title="My Students">
                                         <a class="nav-link" href="{{ url('admin/my-students') }}">
+                                            <span class="navIcon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0EA5E9"/><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3"/><path d="M6 19c.5-3.5 3-5 6-5s5.5 1.5 6 5"/></g></svg>
+                                            </span>
                                             <span class="navTxt">My Students</span>
                                         </a>
                                     </li>
-                                    <li class="nav-item {{ request()->is('admin/extensions*') ? 'active' : '' }}">
+                                    <li class="nav-item {{ request()->is('admin/extensions*') ? 'active' : '' }}" data-bs-toggle="tooltip" data-bs-custom-class="sidebarTooltip" data-bs-placement="right" data-bs-title="Extensions">
                                         <a class="nav-link" href="{{ url('admin/extensions') }}">
+                                            <span class="navIcon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#F97316"/><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/></g></svg>
+                                            </span>
                                             <span class="navTxt">Extensions</span>
                                         </a>
                                     </li>
@@ -96,7 +106,7 @@
                                             'admin/school-user*'
                                         );
                                     @endphp
-                                    @if($navOrg)
+                                    @if($navSuper)
                                     <li class="nav-item {{ $usersMenuActive ? 'active' : '' }}" data-bs-toggle="tooltip" data-bs-custom-class="sidebarTooltip" data-bs-placement="right" data-bs-title="Users">
                                         <a class="nav-link" href="#" data-bs-toggle="collapse" data-bs-target="#usernav"  aria-expanded="{{ $usersMenuActive ? 'true' : 'false' }}" aria-controls="sideNavbar">
                                             <span class="navIcon">
@@ -202,7 +212,7 @@
                                     </li>
                                     @endif
                                     @php
-                                        $navBank = $navOrg || auth()->user()->isTutor();
+                                        $navBank = $navSuper || auth()->user()->isTutor();
                                         $usersMenuActive2 = request()->is(
                                             'admin/accounts*',
                                             'admin/ledger*',
@@ -231,7 +241,7 @@
                                         </a>
                                         <div id="citybank" class="collapse {{ $usersMenuActive2 ? 'show' : '' }} collapseNavItems" data-bs-parent="#toggleNavsubnav">
                                             <ul class="subnav">
-                                                @if($navOrg)
+                                                @if($navSuper)
                                                 <li class="nav-item {{ request()->is('admin/accounts') ? 'active' : '' }}">
                                                     <a class="nav-link" href="{{ url('admin/accounts') }}">
                                                         <span class="navTxt">Accounts</span>
@@ -298,7 +308,7 @@
                                     @include('layouts.partials.admin-level-menu')
                                     {{-- What every level shares: the room posters, the curriculum overview and the FinHero points. --}}
                                     @php $sharedMenuActive = request()->is('admin/education/poster*', 'admin/finhero/point-defaults*', 'admin/curriculum'); @endphp
-                                    @if($navOrg)
+                                    @if($navSuper)
                                     <li class="nav-item {{ $sharedMenuActive ? 'active' : '' }}" data-bs-toggle="tooltip" data-bs-custom-class="sidebarTooltip" data-bs-placement="right" data-bs-title="Every level">
                                         <a class="nav-link" href="#" data-bs-toggle="collapse" data-bs-target="#education" aria-expanded="{{ $sharedMenuActive ? 'true' : 'false' }}" aria-controls="sideNavbar">
                                             <span class="navIcon">
@@ -327,7 +337,7 @@
                                             </ul>
                                         </div>
                                     </li>
-                                    {{-- (this @if($navOrg) closes after "Fix for All Schools", like the Education group's did) --}}
+                                    {{-- (this one closes after "Fix for All Schools", like the Education group's did) --}}
                                     @php
                                         $usersMenuActive4 = request()->is(
                                             'admin/education/city-mall*',
@@ -449,6 +459,7 @@
                                             <span class="navTxt">Calendar</span>
                                         </a>
                                     </li>
+                                @endif
                                 </ul>
                             </div>
                             <div class="navbottomSticky w-100">

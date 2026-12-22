@@ -60,15 +60,39 @@ class ImpersonateControllerTest extends TestCase
         $this->assertAuthenticatedAs($tutor);
     }
 
-    public function test_a_non_super_admin_cannot_start_impersonation(): void
+    /** "Tener acceso a la plataforma de Tutor y Estudiante" (Daniel, 2026-12-22): those of their own school. */
+    public function test_a_school_admin_sees_zedville_as_a_tutor_or_a_student_of_their_school(): void
     {
-        $schoolAdmin = User::factory()->create(['role' => 2]);
-        $student = User::factory()->create(['role' => 4]);
+        $schoolAdmin = User::factory()->create(['role' => 2, 'sid' => '7']);
+        foreach ([3 => '/admin/dashboard', 4 => '/dashboard'] as $role => $lands) {
+            $person = User::factory()->create(['role' => $role, 'sid' => '7']);
+            $this->actingAs($schoolAdmin)->post("/admin/impersonate/{$person->id}")->assertRedirect($lands);
+            $this->assertAuthenticatedAs($person);
+            $this->post('/impersonate/stop')->assertRedirect('/admin/dashboard');
+            $this->assertAuthenticatedAs($schoolAdmin);
+        }
+    }
 
-        $response = $this->actingAs($schoolAdmin)->post("/admin/impersonate/{$student->id}");
+    public function test_a_school_admin_sees_nobody_of_another_school_nor_another_admin(): void
+    {
+        $schoolAdmin = User::factory()->create(['role' => 2, 'sid' => '7']);
+        foreach ([['role' => 4, 'sid' => '8'], ['role' => 3, 'sid' => '8'], ['role' => 2, 'sid' => '7'], ['role' => 1, 'sid' => '7']] as $other) {
+            $person = User::factory()->create($other);
+            $this->actingAs($schoolAdmin)->post("/admin/impersonate/{$person->id}")->assertForbidden();
+            $this->assertAuthenticatedAs($schoolAdmin);
+        }
+        // without a school of their own, nobody
+        $lost = User::factory()->create(['role' => 2, 'sid' => null]);
+        $this->actingAs($lost)->post('/admin/impersonate/' . User::factory()->create(['role' => 4, 'sid' => null])->id)->assertForbidden();
+    }
 
-        $response->assertForbidden();
-        $this->assertAuthenticatedAs($schoolAdmin);
+    public function test_a_tutor_cannot_start_impersonation(): void
+    {
+        $tutor = User::factory()->create(['role' => 3, 'sid' => '7']);
+        $student = User::factory()->create(['role' => 4, 'sid' => '7']);
+
+        $this->actingAs($tutor)->post("/admin/impersonate/{$student->id}")->assertForbidden();
+        $this->assertAuthenticatedAs($tutor);
     }
 
     public function test_cannot_impersonate_another_super_admin(): void

@@ -6,11 +6,11 @@
     <div class="adminHeading">
         <h1 class="d-flex align-items-center gap-2 theme-text-dark fw-500 fs-16 mab-20">Monthly Donation @include('admin.partials.level-badge')</h1>
     </div>
-    {{-- Daniel, 2026-11-08: every level, hybrid classes too, learns to give in the bank - a charity saved
-         as a beneficiary and a standing order of 4-6% of the salary that can't be cancelled, only moved
+    {{-- Daniel, 2026-11-08: every level, hybrid classes too, learns to give in the bank: one of
+         the city's charities and a standing order of 4-6% of the salary that can't be cancelled, only moved
          to another charity (App\Services\DonationService). --}}
     <p class="text-muted mab-15">
-        Students save a charity as a beneficiary in the bank (Pay &amp; transfer &gt; Donate to a charity) and set up a
+        Students choose a charity in the bank (Pay &amp; transfer &gt; Donate to a charity) and set up a
         standing order of 4–6% of the salary, every month. It can't be cancelled, only moved to another charity, and each
         payment brings a thank-you letter. The activity is done once the standing order exists; a required one not done in
         time brings the usual City Hall fine. The standing order runs to the end of the school year: assign Monthly Donation

@@ -27,7 +27,7 @@
     ];
 @endphp
 
-<div class="zvq" x-data="surveyWizard(@js([
+<div class="zvq zvq--{{ $context }}" data-step="1" :data-step="step" x-data="surveyWizard(@js([
         'salary' => $surveySalary,
         'options' => $options,
         'texts' => $w,
@@ -38,31 +38,40 @@
         'after' => $context === 'activation' ? route('CitizenActivation.activationComplete') : null,
     ]))">
 
-    {{-- Header (title + progress) and Ms. Rodriguez: on a wide survey one row, her question
-         and then the title over the progress (_styles: .zvq-top) --}}
-    <div class="zvq-top">
-        <div class="zvq-head">
-            <div class="zvq-title">{{ $w['title'] }}</div>
-            <div class="zvq-progress" x-show="step <= 7">
-                <span x-text="t('step_of', { step: step, total: 7 })"></span>
-                <div class="zvq-bar"><div class="zvq-bar-fill" :style="'width:' + Math.round(step / 7 * 100) + '%'"></div></div>
-            </div>
-        </div>
+    {{-- The question itself, big, on its own band (Daniel, 2026-12-22: "it's not well highlighted,
+         as it's the most important part, aside from the answers"), with its subject, who asks it and
+         the progress small above --}}
+    <div class="zvq-head">
+        <div class="zvq-title">{{ $w['title'] }}</div>
+    </div>
 
-        <div class="zvq-guide">
-            <div class="zvq-avatar" aria-hidden="true">👩🏽‍💼</div>
-            <div class="zvq-bubble">
-                <div class="zvq-guide-name">{{ $w['guide_name'] }} <span>· {{ $w['guide_role'] }}</span></div>
-                <p class="zvq-guide-text" x-html="guideText()"></p>
+    <div class="zvq-ask">
+        <div class="zvq-avatar" aria-hidden="true">👩🏽‍💼</div>
+        <div class="zvq-ask-main">
+            <div class="zvq-ask-top">
+                <p class="zvq-ask-topic"><b x-text="topic()">{{ $w['intro_title'] }}</b> <span>{{ $w['guide_name'] }} · {{ $w['guide_role'] }}</span></p>
+                <div class="zvq-progress" x-show="step <= 7">
+                    @if ($context === 'activation')
+                        {{-- Skipping is a quiet link, gone once the survey is saved. The
+                             survey can be done later in Settings. --}}
+                        <form action="{{ route('CitizenActivation.consumerProfile.skip') }}" method="POST" class="zvq-skip">
+                            @csrf
+                            <button type="submit">{{ $w['skip'] }}</button>
+                        </form>
+                    @endif
+                    <span x-text="t('step_of', { step: step, total: 7 })"></span>
+                    <div class="zvq-bar"><div class="zvq-bar-fill" :style="'width:' + Math.round(step / 7 * 100) + '%'"></div></div>
+                </div>
             </div>
+            <h2 class="zvq-ask-q" :class="{ 'is-text': step === 1, 'is-long': step > 1 && guideText().length > 62, 'is-longer': step > 1 && guideText().length > 80 }" x-html="guideText()"></h2>
         </div>
+        <span class="zvq-count" x-show="step === 3" x-cloak :class="{ 'is-done': picked.length === 10 }" x-text="t('picked', { count: picked.length, total: 10 })"></span>
     </div>
 
     <div class="zvq-error" x-show="error" x-text="error" x-cloak></div>
 
     {{-- 1. Welcome --}}
     <section x-show="step === 1">
-        <h2 class="zvq-step-title">{{ $w['intro_title'] }}</h2>
         @if (!$surveyBankOk)
             <div class="zvq-note">
                 <strong>{{ __('surveys.bank_required_title') }}</strong><br>
@@ -81,12 +90,13 @@
 
     {{-- 2. Diet --}}
     <section x-show="step === 2" x-cloak>
-        <h2 class="zvq-step-title">{{ $w['diet_title'] }}</h2>
-        <div class="zvq-options zvq-options-2">
+        <div class="zvq-options" style="--n: {{ count($options['diets']) }}">
             <template x-for="o in opts.diets" :key="o.value">
                 <button type="button" class="zvq-option" :class="{ 'is-on': answers.diet === o.value }" @click="pickDiet(o.value)">
-                    <span class="zvq-option-title" x-text="o.title"></span>
-                    <span class="zvq-option-text" x-text="o.text"></span>
+                    <span class="zvq-option-main">
+                        <span class="zvq-option-title" x-text="o.title"></span>
+                        <span class="zvq-option-text" x-text="o.text"></span>
+                    </span>
                 </button>
             </template>
         </div>
@@ -94,10 +104,6 @@
 
     {{-- 3. Groceries --}}
     <section x-show="step === 3" x-cloak>
-        <div class="zvq-step-row">
-            <h2 class="zvq-step-title">{{ $w['groceries_title'] }}</h2>
-            <span class="zvq-count" :class="{ 'is-done': picked.length === 10 }" x-text="t('picked', { count: picked.length, total: 10 })"></span>
-        </div>
         <p class="zvq-muted" x-show="loadingItems">{{ $w['loading'] }}</p>
         <template x-for="group in groupedItems()" :key="group.key">
             <div class="zvq-group">
@@ -121,10 +127,9 @@
     {{-- 4-7. One choice each --}}
     <template x-for="q in questions" :key="q.key">
         <section x-show="step === q.step" x-cloak>
-            <h2 class="zvq-step-title" x-text="texts[q.key + '_title']"></h2>
-            <div class="zvq-options">
+            <div class="zvq-options" :style="'--n:' + opts[q.key].length">
                 <template x-for="o in opts[q.key]" :key="o.value">
-                    <button type="button" class="zvq-option zvq-option-row" :class="{ 'is-on': answers[q.key] === o.value }" @click="answers[q.key] = o.value">
+                    <button type="button" class="zvq-option" :class="{ 'is-on': answers[q.key] === o.value }" @click="answers[q.key] = o.value">
                         <span class="zvq-option-main">
                             <span class="zvq-option-title" x-text="o.title"></span>
                             <span class="zvq-option-text" x-show="o.text" x-text="o.text"></span>
@@ -141,9 +146,8 @@
 
     {{-- 8. Your consumer profile --}}
     <section x-show="step === 8" x-cloak>
-        <h2 class="zvq-step-title">{{ $w['results_title'] }}</h2>
         <template x-if="result">
-            <div>
+            <div class="zvq-result">
                 <div class="zvq-type">
                     <div class="zvq-type-title" x-text="result.title"></div>
                     <p class="zvq-type-text" x-text="result.text"></p>
@@ -176,29 +180,19 @@
         </template>
     </section>
 
-    {{-- Running total of the month --}}
-    <div class="zvq-footer" x-show="step >= 3 && step <= 7" x-cloak>
-        <div>
-            <div class="zvq-footer-label">{{ $w['footer_month'] }}</div>
-            <div class="zvq-footer-total" x-text="money(totals().total)"></div>
-        </div>
-        <div class="zvq-footer-right">
-            <div class="zvq-footer-pct" x-text="t('footer_salary', { pct: salaryPct() })"></div>
-            <div class="zvq-footer-split">
-                <span class="zvq-tag is-need" x-text="texts.needs + ' ' + money(totals().needs)"></span>
-                <span class="zvq-tag is-want" x-text="texts.wants + ' ' + money(totals().wants)"></span>
-            </div>
-        </div>
-    </div>
-
-    {{-- One pair of buttons --}}
-    <div class="zvq-nav">
+    {{-- One bar, always in sight: Back, the month so far, Next --}}
+    <div class="zvq-dock">
         @if ($context === 'activation')
             <a href="{{ route('CitizenActivation.autoDebit') }}" class="whiteBtn" x-show="step === 1">{{ $w['back'] }}</a>
         @endif
         <button type="button" class="whiteBtn" x-show="step > 1 && step <= 7" @click="go(step - 1)" x-cloak>{{ $w['back'] }}</button>
-        {{-- keeps the next button on the right when there's no Back --}}
-        <span x-show="step === 8 || (step === 1 && {{ $context === 'activation' ? 'false' : 'true' }})"></span>
+        <div class="zvq-month" x-show="step >= 3 && step <= 7" x-cloak>
+            <span class="zvq-month-label">{{ $w['footer_month'] }}</span>
+            <strong class="zvq-month-total" x-text="money(totals().total)"></strong>
+            <span class="zvq-month-pct" x-text="t('footer_salary', { pct: salaryPct() })"></span>
+            <span class="zvq-tag is-need" x-text="texts.needs + ' ' + money(totals().needs)"></span>
+            <span class="zvq-tag is-want" x-text="texts.wants + ' ' + money(totals().wants)"></span>
+        </div>
 
         @if ($surveyBankOk && !($surveyDone && $context !== 'activation'))
             <button type="button" class="themeBtn" x-show="step === 1" :disabled="!promised" @click="go(2)">{{ $w['start'] }}</button>
@@ -211,14 +205,6 @@
         <button type="button" class="themeBtn" x-show="step === 8 && !after" @click="window.location.reload()" x-cloak>{{ $w['done'] }}</button>
     </div>
 
-    @if ($context === 'activation')
-        {{-- Skipping is a quiet link, gone once the survey is saved. The
-             survey can be done later in Settings. --}}
-        <form action="{{ route('CitizenActivation.consumerProfile.skip') }}" method="POST" class="text-center mt-3" x-show="step < 8">
-            @csrf
-            <button type="submit" class="text-sm text-gray-500 underline">{{ $w['skip'] }}</button>
-        </form>
-    @endif
 </div>
 
 @include('surveys._styles')
@@ -252,6 +238,7 @@ function surveyWizard(config) {
         result: null,
         savedMessage: '',
 
+        init() { window.addEventListener('resize', () => this.fit()); },
         t(key, params) {
             let text = this.texts[key] || key;
             Object.keys(params || {}).forEach(name => { text = text.split(':' + name).join(params[name]); });
@@ -259,6 +246,9 @@ function surveyWizard(config) {
         },
         money(amount) {
             return 'Ƶ' + Number(amount || 0).toLocaleString(config.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        },
+        topic() {
+            return this.texts[['intro', 'diet', 'groceries', 'lunch', 'transport', 'activities', 'restaurants', 'results'][this.step - 1] + '_title'];
         },
         guideText() {
             const key = { 1: 'intro_text', 2: 'diet_guide', 3: 'groceries_guide', 4: 'lunch_guide', 5: 'transport_guide', 6: 'activities_guide', 7: 'restaurants_guide' }[this.step];
@@ -349,6 +339,21 @@ function surveyWizard(config) {
             this.step = step;
             if (step === 3) this.loadItems();
             this.$root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            this.fit();
+        },
+        // the answers as tall as the page has room for: if the last ones went under the bar, a little lower
+        // each (never under 36px), so nobody scrolls to choose (2026-12-22)
+        fit() {
+            this.$nextTick(() => {
+                const list = [...this.$root.querySelectorAll('.zvq-options')].find(e => e.offsetParent);
+                const page = this.$root.closest('main');
+                if (!list || !page) return;
+                list.style.removeProperty('--h');
+                const answers = list.querySelectorAll('.zvq-option');
+                list.style.setProperty('--g', answers.length > 6 && page.scrollHeight > page.clientHeight ? '6px' : '10px');
+                const over = page.scrollHeight - page.clientHeight;
+                if (over > 0 && answers.length) list.style.setProperty('--h', Math.max(36, Math.floor(answers[0].offsetHeight - over / answers.length)) + 'px');
+            });
         },
 
         save() {
@@ -383,7 +388,7 @@ function surveyWizard(config) {
                         return;
                     }
                     this.result = data.profile;
-                    this.savedMessage = data.starts_next_month ? data.message : this.texts.results_saved_now;
+                    this.savedMessage = data.starts_next_month ? data.message : (data.waiting ? this.texts.results_saved_waiting : this.texts.results_saved_now);
                     this.go(8);
                 })
                 .catch(() => { this.error = this.texts.try_again; })

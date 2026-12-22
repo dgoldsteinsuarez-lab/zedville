@@ -4,7 +4,9 @@ namespace App\Services;
 
 use App\Models\ActivityFine;
 use App\Models\ActivityFineSetting;
+use App\Models\EasyActivity;
 use App\Models\User;
+use App\Support\Missions;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -23,7 +25,11 @@ use Illuminate\Support\Facades\DB;
  *    once their fund is open - as for the Engagement badge);
  *  - have a tutor's extension still running (Extensions);
  *  - are on an approved Autopilot during the activity;
- *  - joined Zedville after the activity started.
+ *  - joined Zedville after the activity started: opened their bank account then
+ *    (their user may be older - Daniel's Maxi, made in October, opened the
+ *    account on 28 November and was fined for four activities of that month).
+ * A month's Required missions are one choice (App\Support\Missions): one done is
+ * enough, and none done is one fine, after the last day of the last one.
  * Only deadlines from the day fines started (activity_fine_settings) on, and at
  * most two months back: old deadlines are never fined.
  */
@@ -81,14 +87,39 @@ class ActivityFineService
             ->orderBy('end')
             ->orderBy('id')
             ->get()
-            ->groupBy(fn ($event) => $event->classId . '|' . $event->title . '|' . Carbon::parse($event->end)->subDay()->format('Y-m'))
-            ->map(function (Collection $copies) {
-                $event = $copies->sortBy('end')->last();
-                $event->ids = $copies->pluck('id')->all();
-
-                return $event;
-            })
+            ->groupBy(fn ($event) => $event->classId . '|' . $this->nameOf($event) . '|' . Missions::month($event))
+            // a month's missions with those that aren't over yet or ended before $since
+            ->map(fn (Collection $copies) => $this->one(Missions::required($copies->first())
+                ? Missions::of((int) $copies->first()->classId, Missions::month($copies->first())) : $copies))
+            // the student can still do one of them
+            ->filter(fn (object $event) => Carbon::parse($event->end)->lte($now))
             ->values();
+    }
+
+    /** What an event counts as: its own activity, or its month's mission. */
+    private function nameOf(object $event): string
+    {
+        return Missions::required($event) ? EasyActivity::MISSION : $event->title;
+    }
+
+    /**
+     * Several events that count as one activity: the one with the latest
+     * deadline, with the first start and every id (`ids`). Missions carry their
+     * month (`mission`), and the shared name when there was a choice.
+     */
+    private function one(Collection $copies): object
+    {
+        $event = clone $copies->sortBy('end')->last();
+        $event->ids = $copies->pluck('id')->all();
+        $event->mission = Missions::required($event) ? Missions::month($event) : null;
+        if ($event->mission) {
+            $event->start = $copies->min('start');
+            if ($copies->pluck('title')->unique()->count() > 1) {
+                $event->title = EasyActivity::MISSION;
+            }
+        }
+
+        return $event;
     }
 
     /** The class's students who missed it and aren't excused, not fined for it yet. */
@@ -101,7 +132,10 @@ class ActivityFineService
             ->where('grade', $event->classId)
             ->where('created_at', '<=', $start->copy()->endOfDay())
             ->get()
-            ->reject(fn (User $student) => ActivityFine::where('student_id', $student->id)->whereIn('calendar_event_id', $event->ids)->exists())
+            ->reject(fn (User $student) => ActivityFine::where('student_id', $student->id)->whereIn('calendar_event_id', $event->ids)
+                // a mission assigned again keeps its event: last month's fine isn't this month's
+                ->when($event->mission, fn ($q) => $q->where('run_end', '>', Carbon::parse($event->mission . '-01')))->exists())
+            ->reject(fn (User $student) => $this->joinedAfter($student, $start))
             ->reject(fn (User $student) => $this->done($student, $event))
             ->reject(fn (User $student) => $this->extended($student, $event, $now))
             ->reject(fn (User $student) => $this->onAutopilot($student, $start, $end))
@@ -127,13 +161,8 @@ class ActivityFineService
             ->where('start', '<=', $now)
             ->where('end', '>', $now->copy()->startOfMonth())
             ->get()
-            ->groupBy('title')
-            ->map(function (Collection $copies) {
-                $event = $copies->sortBy('end')->last();
-                $event->ids = $copies->pluck('id')->all();
-
-                return $event;
-            })
+            ->groupBy(fn ($event) => $this->nameOf($event) . (Missions::required($event) ? '|' . Missions::month($event) : ''))
+            ->map(fn (Collection $copies) => $this->one($copies))
             ->reject(fn (object $event) => $this->done($student, $event))
             ->values();
     }
@@ -149,10 +178,22 @@ class ActivityFineService
             return true;
         }
 
+        if ($event->mission) {
+            return in_array($event->mission, Missions::doneMonths((int) $student->id), true);
+        }
+
         return DB::table('activity_completions')
             ->where('student_id', $student->id)
             ->whereIn('activity_id', $event->ids)
             ->exists();
+    }
+
+    /** Opened their bank account - the first thing a citizen does - after the activity's first day. */
+    private function joinedAfter(User $student, Carbon $start): bool
+    {
+        $opened = DB::table('bank_accounts')->where('student_id', $student->id)->min('created_at');
+
+        return $opened && Carbon::parse($opened)->gt($start->copy()->endOfDay());
     }
 
     /** A tutor's extension whose last day hasn't passed. */

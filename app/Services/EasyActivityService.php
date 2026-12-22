@@ -9,7 +9,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Easy activities (Engagement Badge) that a student completes by doing
+ * Zedville missions (Engagement Badge) that a student completes by doing
  * something in the city, e.g. "Transfer money to a friend". The completion
  * goes through ActivityCompletionService, so it points at the class's
  * calendar event and counts as required or optional for the badge.
@@ -144,7 +144,26 @@ class EasyActivityService
             ->exists();
     }
 
-    /** The student's running easy activities, each with `done`. */
+    /** Whether the student has done one of a month's Required missions: one is enough (App\Support\Missions). */
+    public function missionDone(User $user, ?string $month = null): bool
+    {
+        return EasyActivity::choiceOf($user->grade, $month ?? now()->format('Y-m'))
+            ->contains(fn ($activity) => $this->isDone((int) $user->id, $activity));
+    }
+
+    /**
+     * The student's missions still to do, for the board and the bank: not the
+     * ones done, nor the Required ones they didn't choose once one is done.
+     */
+    public function toDo(?User $user, string|array|null $type = null): Collection
+    {
+        return $this->forStudent($user, $type)->reject(fn ($activity) => $activity->done || $activity->extra)->values();
+    }
+
+    /**
+     * The student's running missions, each with `done` and `extra`: a Required
+     * one they don't need any more, because they did another one of that month.
+     */
     public function forStudent(?User $user, string|array|null $type = null): Collection
     {
         if (!$user) {
@@ -154,9 +173,13 @@ class EasyActivityService
         // each() stops at a callback returning false: an arrow function here returned
         // the first activity not done yet, so every one after it stayed "not done" and
         // on the board (Daniel, 2026-11-03: "esta actividad la hice ... y no desapareció").
+        $chosen = [];
+
         return EasyActivity::runningFor($user->grade, $type)
-            ->each(function ($activity) use ($user) {
+            ->each(function ($activity) use ($user, &$chosen) {
                 $activity->done = $this->isDone((int) $user->id, $activity);
+                $activity->extra = !$activity->done && $activity->position === 'required'
+                    && ($chosen[$activity->month()] ??= $this->missionDone($user, $activity->month()));
             });
     }
 }

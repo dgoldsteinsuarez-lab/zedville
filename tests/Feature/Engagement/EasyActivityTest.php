@@ -119,29 +119,17 @@ class EasyActivityTest extends TestCase
         $this->assertDatabaseMissing('easy_activities', ['id' => $activity->id]);
     }
 
-    public function test_a_school_admin_works_only_with_their_own_school(): void
+    /** The activity screens are the super admin's (Daniel, 2026-12-22: the school admin only has "lo que el puede cambiar"). */
+    public function test_a_school_admin_has_no_activity_screens(): void
     {
-        $mine = SchoolClass::create(['sid' => 1, 'name' => '9A']);
-        $other = SchoolClass::create(['sid' => 2, 'name' => '7B']);
-        $global = $this->assigned($mine);
-        $otherSchools = EasyActivity::create(['type' => 'bank_transfer', 'title' => 'Other school transfer', 'sid' => 2]);
+        $class = SchoolClass::create(['sid' => 1, 'name' => '9A']);
+        $activity = $this->assigned($class);
         $schoolAdmin = User::factory()->create(['role' => 2, 'sid' => 1]);
 
-        $this->actingAs($schoolAdmin)->get(route('admin.engagement.easy-activities'))->assertOk()
-            ->assertSee('Transfer money to a friend')->assertDontSee('Other school transfer')->assertDontSee('7B');
-
-        $this->actingAs($schoolAdmin)->post(route('admin.engagement.easy-activities.store'), ['type' => 'bank_transfer', 'title' => 'Our class transfer'])->assertRedirect();
-        $this->assertDatabaseHas('easy_activities', ['title' => 'Our class transfer', 'sid' => 1]);
-
-        // they assign the shared one, but only change their own
-        $this->actingAs($schoolAdmin)->put(route('admin.engagement.easy-activities.update', $global->id), ['title' => 'Mine now'])->assertForbidden();
-        $this->actingAs($schoolAdmin)->delete(route('admin.engagement.easy-activities.delete', $global->id))->assertForbidden();
-        $this->actingAs($schoolAdmin)->post(route('admin.engagement.easy-activities.assign', $otherSchools->id), [
-            'cid' => $mine->id, 'position' => 'optional', 'start_date' => now()->toDateString(), 'end_date' => now()->toDateString(),
-        ])->assertNotFound();
-        $this->actingAs($schoolAdmin)->post(route('admin.engagement.easy-activities.assign', $global->id), [
-            'cid' => $other->id, 'position' => 'optional', 'start_date' => now()->toDateString(), 'end_date' => now()->toDateString(),
-        ])->assertSessionHasErrors('cid');
+        $this->actingAs($schoolAdmin)->get(route('admin.engagement.easy-activities'))->assertForbidden();
+        $this->actingAs($schoolAdmin)->post(route('admin.engagement.easy-activities.store'), ['type' => 'bank_transfer', 'title' => 'Our class transfer'])->assertForbidden();
+        $this->actingAs($schoolAdmin)->delete(route('admin.engagement.easy-activities.delete', $activity->id))->assertForbidden();
+        $this->assertDatabaseHas('easy_activities', ['id' => $activity->id]);
     }
 
     public function test_sending_money_to_a_classmate_completes_it_and_counts_for_the_engagement_badge(): void
@@ -191,7 +179,7 @@ class EasyActivityTest extends TestCase
         $this->assertSame(0, $this->completions($ana));
     }
 
-    public function test_the_student_sees_what_to_do_in_the_bank_and_then_that_it_is_done(): void
+    public function test_the_student_sees_what_to_do_in_the_bank_until_it_is_done(): void
     {
         $class = SchoolClass::create(['sid' => 1, 'name' => '9A']);
         [$ana] = $this->student($class);
@@ -199,7 +187,8 @@ class EasyActivityTest extends TestCase
         $this->assigned($class, 'required', 20);
 
         $this->actingAs($ana)->get(route('bank.index'))->assertOk()
-            ->assertSeeInOrder(['Easy activity', 'Required', 'Counts for your Engagement badge', 'Transfer money to a friend',
+            ->assertDontSee('Easy activity')->assertDontSee('Counts for your Engagement badge')
+            ->assertSeeInOrder(['Transfer money to a friend',
                 'Ask a classmate for their account number', 'Send them at least Ƶ 20.00', 'under Reference write what the money is for', 'Check the summary and confirm.', 'Make the transfer']);
         // while it runs, the reference is required on the form
         $this->actingAs($ana)->get(route('bank.transfer', ['to' => 'friend']))->assertSee('Transfer money to a friend')
@@ -209,7 +198,7 @@ class EasyActivityTest extends TestCase
 
         $this->send($ana, $benAccount, $ben, 25)->assertSessionHas('success');
 
-        $this->actingAs($ana)->get(route('bank.index'))->assertSee('Done! Your transfer arrived.')->assertDontSee('Ask a classmate');
+        $this->actingAs($ana)->get(route('bank.index'))->assertDontSee('Transfer money to a friend')->assertDontSee('Ask a classmate');
         $this->actingAs($ana)->get(route('bank.transfer', ['to' => 'friend']))->assertSee('Reference (optional)')
             ->assertDontSee('placeholder="e.g. pizza on Friday" required', false);
     }
@@ -231,7 +220,7 @@ class EasyActivityTest extends TestCase
 
         $this->actingAs($ana)->get(route('education.educational_finance_department'))->assertOk()
             ->assertSee('Haz una transferencia a un amigo o amiga');
-        $this->actingAs($ana)->get(route('bank.index'))->assertSee('Actividad fácil · Obligatoria · Cuenta para tu insignia de Participación');
+        $this->actingAs($ana)->get(route('bank.index'))->assertSee('Haz una transferencia a un amigo o amiga')->assertDontSee('Actividad fácil');
 
         $this->send($ana, $benAccount, $ben, 5)->assertSessionHas('success');
         $this->actingAs($ana)->get(route('education.educational_finance_department'))->assertDontSee('Haz una transferencia a un amigo o amiga');
@@ -240,18 +229,7 @@ class EasyActivityTest extends TestCase
     /** Daniel, 2026-11-03: "esta actividad la hice con mi cuenta uno y no desapareció". */
     public function test_a_done_activity_leaves_the_board_even_after_one_not_done(): void
     {
-        $class = SchoolClass::create(['sid' => '1', 'name' => 'Class ' . uniqid()]);
-        [$student] = $this->student($class);
-        foreach (['mf_journey', 'mf_fake'] as $type) {
-            DB::table('mba_position')->insert(['user_id' => 1, 'activity_key' => EasyActivity::where('type', $type)->firstOrFail()->key(),
-                'sid' => $class->sid, 'cid' => $class->id, 'required' => 1, 'optional' => 0,
-                'start_date' => now()->startOfMonth()->toDateString(), 'end_date' => now()->endOfMonth()->toDateString(),
-                'created_at' => now(), 'updated_at' => now()]);
-        }
-        // the second one on the list is done, the first isn't
-        [$first, $second] = EasyActivity::runningFor($class->id)->values()->all();
-        DB::table('activity_completions')->insert(['student_id' => $student->id, 'activity_id' => 0, 'activity_type' => $second->key(),
-            'completed_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
+        [$student, $first, $second] = $this->twoMissions('optional');
 
         $this->assertSame([$first->key() => false, $second->key() => true],
             app(\App\Services\EasyActivityService::class)->forStudent($student)->mapWithKeys(fn ($activity) => [$activity->key() => $activity->done])->all());
@@ -259,11 +237,52 @@ class EasyActivityTest extends TestCase
             ->assertSee($first->studentTitle())->assertDontSee($second->studentTitle());
     }
 
+    /** Daniel, 2026-12-22: "Debería ser una, en vez de todas, cansa tener que hacer todas". */
+    public function test_of_several_required_missions_the_student_chooses_one(): void
+    {
+        [$student, $first, $second] = $this->twoMissions('required', false);
+        $board = route('education.educational_finance_department');
+        $this->actingAs($student)->get($board)->assertOk()->assertSee('Zedville mission: choose one')->assertDontSee($first->studentTitle());
+        $this->actingAs($student)->get(route('education.money-factory'))->assertSeeInOrder(['Zedville mission: choose one', $first->studentTitle(), $second->studentTitle()]);
+
+        $this->doMission($student, $second);
+        $this->actingAs($student)->get($board)->assertDontSee('Zedville mission')->assertDontSee($first->studentTitle())->assertDontSee($second->studentTitle());
+        // the other one is there if they want more, and counts as an optional one
+        $this->actingAs($student)->get(route('education.money-factory'))
+            ->assertSeeInOrder(['Your Zedville mission is done!', 'More missions, if you like', $first->studentTitle()]);
+    }
+
+    private function doMission(User $student, EasyActivity $mission): void
+    {
+        DB::table('activity_completions')->insert(['student_id' => $student->id, 'activity_id' => 0, 'activity_type' => $mission->key(),
+            'completed_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
+    }
+
+    /** A student whose class has two Money Factory missions this month, the second done: [student, first, second]. */
+    private function twoMissions(string $position, bool $done = true): array
+    {
+        $class = SchoolClass::create(['sid' => '1', 'name' => 'Class ' . uniqid()]);
+        [$student] = $this->student($class);
+        foreach (['mf_journey', 'mf_fake'] as $type) {
+            DB::table('mba_position')->insert(['user_id' => 1, 'activity_key' => EasyActivity::where('type', $type)->firstOrFail()->key(),
+                'sid' => $class->sid, 'cid' => $class->id, 'required' => (int) ($position === 'required'), 'optional' => (int) ($position === 'optional'),
+                'start_date' => now()->startOfMonth()->toDateString(), 'end_date' => now()->endOfMonth()->toDateString(),
+                'created_at' => now(), 'updated_at' => now()]);
+        }
+        // the second one on the list is done, the first isn't
+        [$first, $second] = EasyActivity::runningFor($class->id)->values()->all();
+        if ($done) {
+            $this->doMission($student, $second);
+        }
+
+        return [$student, $first, $second];
+    }
+
     public function test_every_language_has_the_texts(): void
     {
         foreach (['es', 'fr', 'de'] as $locale) {
             app()->setLocale($locale);
-            foreach (['easy_tag', 'easy_required', 'easy_optional', 'easy_badge', 'easy_until', 'easy_done', 'easy_start',
+            foreach (['mission', 'missions_choose', 'missions_one', 'mission_done', 'missions_more', 'missions_more_text', 'easy_until', 'easy_start',
                          'easy_transfer_step1', 'easy_transfer_step2', 'easy_transfer_step2_min', 'easy_transfer_step3'] as $key) {
                 $this->assertNotSame(trans('engagement.' . $key, [], 'en'), __('engagement.' . $key), "$locale: $key");
             }

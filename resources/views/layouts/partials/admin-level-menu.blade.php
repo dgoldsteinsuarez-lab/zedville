@@ -2,7 +2,7 @@
      para cada nivel rookie, intermedio, etc. tendrás que reorganizar el Admin" - he chose a
      menu by level): one group per level, each with every activity screen, opened on that
      level (?level=<id>, App\Support\AdminLevel). Each screen shows that level's activities
-     and assigns to that level's classes. Expects $navOrg and $navSuper from the layout. --}}
+     and assigns to that level's classes. Expects $navSuper from the layout (only the Super Admin sees it since 2026-12-22). --}}
 @php
     $levelPages = ['admin/education/spending-activity*', 'admin/spending/*', 'admin/education/monthly-budget-activity*',
         'admin/education/emergency-fund-account*', 'admin/education/donation*', 'admin/intermediate/*', 'admin/emergencies*', 'admin/level-features*','admin/finhero/activities*', 'admin/finhero/task-activities*', 'admin/login-question',
@@ -11,7 +11,7 @@
     $workingLevel = $onLevelPage ? (int) session(\App\Support\AdminLevel::SESSION) : 0;
     $levelColours = ['#14B8A6', '#22C55E', '#3B82F6', '#8B5CF6', '#334155'];
 @endphp
-@if($navOrg)
+@if($navSuper)
     @foreach (\App\Support\AdminLevel::all()->values() as $i => $level)
         @php
             $open = $workingLevel === (int) $level->id || request()->is('admin/curriculum/levels/' . $level->id . '/*');

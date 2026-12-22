@@ -38,11 +38,14 @@ class ActivityFinesTest extends TestCase
     /** A student of the class since October, with Ƶ $balance on the account. */
     private function student(float $balance = 1000, array $attributes = []): User
     {
-        $user = User::factory()->create($attributes + ['role' => 4, 'sid' => '1', 'grade' => $this->class->id, 'created_at' => '2026-10-01']);
+        // the account is opened the day they join
+        $opened = $attributes['opened'] ?? $attributes['created_at'] ?? '2026-10-01';
+        $user = User::factory()->create(array_diff_key($attributes, ['opened' => 1]) + ['role' => 4, 'sid' => '1', 'grade' => $this->class->id, 'created_at' => '2026-10-01']);
         $account = BankAccount::create([
             'student_id' => $user->id, 'sid' => '1', 'student_name' => $user->name, 'student_email' => $user->email,
             'card_pin' => '1234', 'is_open_emergency_account' => 0, 'is_open_money_market_account' => 0,
         ]);
+        DB::table('bank_accounts')->where('id', $account->id)->update(['created_at' => $opened]);
         if ($balance > 0) {
             Transaction1::create(['user_id' => $user->id, 'sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => '2026-11-01',
                 'description' => 'Opening balance', 'type' => 'credit', 'category' => 'Income', 'amount' => $balance, 'balance' => $balance]);
@@ -112,6 +115,8 @@ class ActivityFinesTest extends TestCase
         DB::table('autopilot_periods')->insert(['sid' => '1', 'student_id' => $away->id, 'start_date' => '2026-11-20', 'end_date' => '2026-12-10',
             'reason' => 'Hospital stay', 'created_by' => 1, 'status' => 'active', 'created_at' => now(), 'updated_at' => now()]);
         $joinedLate = $this->student(1000, ['created_at' => '2026-11-15']);
+        // the user existed in October, but opened the account on the 28th (Daniel's test, 2026-12-22)
+        $openedLate = $this->student(1000, ['opened' => '2026-11-28']);
         $missed = $this->student();
 
         $this->assertSame([$missed->id], $this->fines()->run()->pluck('student.id')->all());
@@ -148,6 +153,46 @@ class ActivityFinesTest extends TestCase
         $this->fines()->run();
         $this->assertSame(1, ActivityFine::where('student_id', $student->id)->count());
         $this->assertSame(950.0, $this->balance($student));
+    }
+
+    /** Daniel, 2026-12-22: "Debería ser una, en vez de todas ... debo poder elegir individualmente cada una". */
+    public function test_of_a_months_missions_one_is_enough_and_none_is_one_fine(): void
+    {
+        $chose = $this->student();
+        $none = $this->student();
+        $this->activity('easy-A weekend in Paris', '2026-11-02', '2026-11-20');
+        $tokyo = $this->activity('easy-Visiting a pen friend in Tokyo');
+        $this->activity('easy-The story of money', '2026-11-10', '2026-11-30', 'optional');
+        DB::table('activity_completions')->insert(['student_id' => $chose->id, 'activity_id' => $tokyo, 'activity_type' => 'easy_8',
+            'completed_at' => '2026-11-12 10:00', 'created_at' => now(), 'updated_at' => now()]);
+
+        // Paris is over on the 21st, but Tokyo can still be done: nobody is fined yet
+        $this->assertCount(0, $this->fines()->run(Carbon::parse('2026-11-21 00:20')));
+        $this->assertSame(['Zedville mission'], $this->fines()->pending($none, Carbon::parse('2026-11-15'))->pluck('title')->all());
+        $this->assertSame([], $this->fines()->pending($chose, Carbon::parse('2026-11-15'))->pluck('title')->all());
+
+        $this->fines()->run();
+        $this->fines()->run();
+        $this->assertSame(0, ActivityFine::where('student_id', $chose->id)->count());
+        $this->assertSame('Zedville mission', ActivityFine::where('student_id', $none->id)->sole()->activity_title);
+        $this->assertSame(950.0, $this->balance($none));
+        app()->setLocale('es');
+        $this->assertStringContainsString('Misión Zedville', TransactionText::forStudent(Transaction1::where('user_id', $none->id)->where('category', 'Fine')->sole()->description));
+    }
+
+    /** A mission given again keeps its calendar event: last month's completion and fine aren't this month's. */
+    public function test_a_mission_given_again_counts_again(): void
+    {
+        $did = $this->student();
+        $missed = $this->student();
+        $id = $this->activity('easy-The story of money');
+        DB::table('activity_completions')->insert(['student_id' => $did->id, 'activity_id' => $id, 'activity_type' => 'easy_13',
+            'completed_at' => '2026-11-12 10:00', 'created_at' => now(), 'updated_at' => now()]);
+        $this->fines()->run();
+        $this->assertSame([$missed->id], ActivityFine::pluck('student_id')->all());
+
+        DB::table('calendar_events')->where('id', $id)->update(['start' => '2026-12-01 00:00:00', 'end' => '2027-01-01 00:00:00']);
+        $this->assertEqualsCanonicalizing([$did->id, $missed->id], $this->fines()->run(Carbon::parse('2027-01-01 00:20'), false)->pluck('student.id')->all());
     }
 
     public function test_the_amount_is_set_by_the_admin_and_a_student_never_goes_below_zero(): void

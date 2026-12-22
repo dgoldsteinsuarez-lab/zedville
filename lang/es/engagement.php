@@ -23,13 +23,15 @@ return [
     'not_assigned' => 'Esta actividad todavía no ha empezado para tu clase: tu profesor o profesora la activará.',
     'go_to_my_supermarket' => 'Ir a mi supermercado →',
 
-    // Actividades fáciles (Admin > Engagement > Easy Activities, 2026-10-29).
-    'easy_tag' => 'Actividad fácil',
-    'easy_required' => 'Obligatoria',
-    'easy_optional' => 'Opcional',
-    'easy_badge' => 'Cuenta para tu insignia de :badge',
+    // Misiones Zedville (Admin > Engagement y Money Factory; «actividades fáciles» hasta el 2026-12-22): las obligatorias de un mes son para elegir una.
+    'mission' => 'Misión Zedville',
+    'missions_choose' => 'Misión Zedville: elige una',
+    'missions_one' => 'Haz la que más te guste: con una basta.',
+    'mission_done' => '¡Has completado tu misión Zedville!',
+    'missions_more' => 'Más misiones, si te apetece',
+    'missions_more_text' => 'Cada una cuenta como actividad opcional para tu insignia de Participación.',
+    'missions_more_text_hy' => 'Cada una cuenta como actividad opcional.',
     'easy_until' => 'Hasta el :date',
-    'easy_done' => '¡Hecho! Tu transferencia ha llegado.',
     'easy_start' => 'Hacer la transferencia',
     'easy_transfer_step1' => 'Pide a un compañero o compañera de clase su número de cuenta (o IBAN) y su nombre tal como aparece en su cuenta. Los dos datos están en Banco → «Tarjeta y datos».',
     'easy_transfer_step2' => 'Ve a «Transferencias y pagos» → «Enviar a un amigo o amiga». Rellena sus datos y el importe, y en «Concepto» escribe para qué es el dinero.',

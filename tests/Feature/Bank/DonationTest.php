@@ -3,7 +3,6 @@
 namespace Tests\Feature\Bank;
 
 use App\Models\BankAccount;
-use App\Models\Beneficiary;
 use App\Models\Donation;
 use App\Models\Mailbox;
 use App\Models\Npo;
@@ -22,7 +21,7 @@ use Tests\TestCase;
 
 /**
  * The monthly donation (Daniel, 2026-11-08): every level learns it in the bank -
- * a charity saved as a beneficiary, then a standing order of 4-6% of the
+ * one of the city's charities, then a standing order of 4-6% of the
  * salary that can't be cancelled, only moved to another charity, with a
  * thank-you letter each month; an activity admins assign like the Emergency Fund.
  */
@@ -54,45 +53,34 @@ class DonationTest extends TestCase
         return $user;
     }
 
-    private function save(User $user, string $name, string $number)
-    {
-        return $this->actingAs($user)->post(route('bank.beneficiary_store'), ['for' => 'donation', 'name' => $name, 'account_number' => $number]);
-    }
-
-    private function charity(User $user, Npo $npo): Beneficiary
-    {
-        $this->save($user, $npo->name, $npo->account_number);
-
-        return Beneficiary::where('user_id', $user->id)->latest('id')->firstOrFail();
-    }
-
     public function test_four_to_six_percent_of_the_salary(): void
     {
         $this->assertSame([158.10, 237.14], DonationService::range());
     }
 
-    public function test_a_charity_is_saved_with_its_name_in_any_language_and_its_account_number(): void
+    /** Daniel, 2026-12-22: "the Bank is not giving me the Info to easy choose". */
+    public function test_the_bank_lists_every_charity_and_the_chosen_one_becomes_a_beneficiary(): void
     {
         $user = $this->student();
+        Npo::where('slug', 'ecofun')->update(['status' => 0]);
+        $page = $this->actingAs($user)->get(route('bank.transfer', ['to' => 'donation']))->assertOk()
+            ->assertSee(__('bank_ui.donation_charity'))->assertSee('1234-5678-9012')->assertSee('5678-9012-3456');
+        $this->assertSame(DonationService::charities()->count(), substr_count($page->getContent(), 'name="npo"'));
+        $page->assertDontSee('EcoFun');
 
-        $this->save($user, 'Animal Shelter', '1234 5678 9012')->assertSessionHas('success');
-        $this->save($user, 'biblioteca local', '567890123456')->assertSessionHas('success');   // its Spanish name
-        $this->save($user, 'Refugio de animales', '0000-0000-0000')->assertSessionHas('error');
-        $this->save($user, 'Some Other Name', '5678-9012-3456')->assertSessionHas('error');
-
-        $this->assertCount(2, DonationService::saved($user->id));
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => 0, 'amount' => 160, 'start_date' => '2026-12-20'])->assertSessionHas('error');
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->library->id, 'amount' => 160, 'start_date' => '2026-12-20'])->assertSessionHas('success');
+        $this->assertSame(['5678-9012-3456'], DonationService::saved($user->id)->pluck('account_number')->all());
     }
 
     public function test_the_donation_is_set_up_paid_now_and_thanked_by_letter(): void
     {
         $user = $this->student();
-        $saved = $this->charity($user, $this->shelter);
-
-        $this->actingAs($user)->post(route('bank.donation_store'), ['beneficiary' => $saved->id, 'amount' => 100, 'start_date' => '2026-12-07'])
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 100, 'start_date' => '2026-12-07'])
             ->assertSessionHas('error');
         $this->assertNull(DonationService::active($user->id));
 
-        $this->actingAs($user)->post(route('bank.donation_store'), ['beneficiary' => $saved->id, 'amount' => 197.62, 'start_date' => '2026-12-07'])
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 197.62, 'start_date' => '2026-12-07'])
             ->assertSessionHas('success');
 
         $order = DonationService::active($user->id);
@@ -114,7 +102,7 @@ class DonationTest extends TestCase
         $this->assertSame('Gracias por tu donación de diciembre de 2026', $letter->subject);
 
         // only one
-        $this->actingAs($user)->post(route('bank.donation_store'), ['beneficiary' => $saved->id, 'amount' => 160, 'start_date' => '2026-12-08'])
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 160, 'start_date' => '2026-12-08'])
             ->assertSessionHas('error');
         $this->assertSame(1, Transfer::where('user_id', $user->id)->where('kind', DonationService::KIND)->count());
     }
@@ -122,8 +110,7 @@ class DonationTest extends TestCase
     public function test_it_goes_every_month_with_a_new_story(): void
     {
         $user = $this->student();
-        $saved = $this->charity($user, $this->shelter);
-        $this->actingAs($user)->post(route('bank.donation_store'), ['beneficiary' => $saved->id, 'amount' => 158.10, 'start_date' => '2026-12-07']);
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 158.10, 'start_date' => '2026-12-07']);
 
         Carbon::setTestNow(Carbon::create(2027, 1, 7, 10, 0, 0, 'Europe/Berlin'));
         LedgerService::post($user->id, 'credit', 'Income', 3952.40, 'Monthly Salary Credit - January 2027', ['sid' => '1']);
@@ -140,8 +127,7 @@ class DonationTest extends TestCase
     public function test_it_runs_to_the_end_of_the_school_year_and_is_set_up_again_the_next(): void
     {
         $user = $this->student();
-        $saved = $this->charity($user, $this->shelter);
-        $this->actingAs($user)->post(route('bank.donation_store'), ['beneficiary' => $saved->id, 'amount' => 200, 'start_date' => '2026-12-07']);
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 200, 'start_date' => '2026-12-07']);
         // the school year starts in April (config academic_year_start_month)
         $this->assertSame('2027-03-31', DonationService::active($user->id)->end_date->toDateString());
 
@@ -156,7 +142,7 @@ class DonationTest extends TestCase
         // last year's, filled in to keep or change
         $this->actingAs($user)->get(route('bank.transfer', ['to' => 'donation']))->assertOk()
             ->assertSee(__('bank_ui.donation_last', ['name' => 'Animal Shelter', 'amount' => zeds(200)]));
-        $this->actingAs($user)->post(route('bank.donation_store'), ['beneficiary' => $saved->id, 'amount' => 200, 'start_date' => '2027-04-07'])
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 200, 'start_date' => '2027-04-07'])
             ->assertSessionHas('success');
         $this->assertSame('2028-03-31', DonationService::active($user->id)->end_date->toDateString());
     }
@@ -164,9 +150,7 @@ class DonationTest extends TestCase
     public function test_without_money_it_waits_for_next_month(): void
     {
         $user = $this->student(100);
-        $saved = $this->charity($user, $this->shelter);
-
-        $this->actingAs($user)->post(route('bank.donation_store'), ['beneficiary' => $saved->id, 'amount' => 158.10, 'start_date' => '2026-12-07'])
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 158.10, 'start_date' => '2026-12-07'])
             ->assertSessionHas('error');
 
         $order = DonationService::active($user->id);
@@ -179,15 +163,13 @@ class DonationTest extends TestCase
     public function test_it_cannot_be_cancelled_only_moved_to_another_charity(): void
     {
         $user = $this->student();
-        $shelter = $this->charity($user, $this->shelter);
-        $library = $this->charity($user, $this->library);
-        $this->actingAs($user)->post(route('bank.donation_store'), ['beneficiary' => $shelter->id, 'amount' => 200, 'start_date' => '2026-12-20']);
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 200, 'start_date' => '2026-12-20']);
         $order = DonationService::active($user->id);
 
         $this->actingAs($user)->post(route('bank.transfer_cancel', $order))->assertSessionHas('error');
         $this->assertSame('scheduled', $order->fresh()->status);
 
-        $this->actingAs($user)->post(route('bank.donation_change'), ['beneficiary' => $library->id])->assertSessionHas('success');
+        $this->actingAs($user)->post(route('bank.donation_change'), ['npo' => $this->library->id])->assertSessionHas('success');
         $this->assertSame('Local Library', $order->fresh()->beneficiary_name);
         $this->assertSame(200.0, (float) $order->fresh()->amount);
     }
@@ -196,10 +178,9 @@ class DonationTest extends TestCase
     {
         $user = $this->student();
         $this->actingAs($user)->get(route('bank.transfer', ['to' => 'donation']))->assertOk()
-            ->assertSee(__('bank_ui.donation_add'))->assertSee(__('bank_ui.donation_saved_empty'));
+            ->assertSee(__('bank_ui.donation_charity'));
 
-        $saved = $this->charity($user, $this->shelter);
-        $this->actingAs($user)->post(route('bank.donation_store'), ['beneficiary' => $saved->id, 'amount' => 160, 'start_date' => '2026-12-20']);
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 160, 'start_date' => '2026-12-20']);
 
         $this->actingAs($user)->get(route('bank.transfer', ['to' => 'donation']))->assertOk()
             ->assertSee(__('bank_ui.donation_yours'))->assertSee(__('bank_ui.donation_lock'));
@@ -237,8 +218,7 @@ class DonationTest extends TestCase
         $pending = fn () => app(ActivityFineService::class)->pending($user->fresh())->pluck('title')->all();
         $this->assertContains(DonationService::ACTIVITY, $pending());
 
-        $saved = $this->charity($user, $this->shelter);
-        $this->actingAs($user)->post(route('bank.donation_store'), ['beneficiary' => $saved->id, 'amount' => 160, 'start_date' => '2026-12-07']);
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 160, 'start_date' => '2026-12-07']);
 
         $this->assertNotContains(DonationService::ACTIVITY, $pending());
     }

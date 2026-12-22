@@ -232,8 +232,9 @@ Route::middleware(['auth'])->group(function () {
 // TODO: replace 'admin' with your actual admin/tutor middleware
 Route::middleware(['auth', 'admin'])->prefix('admin/finhero')->group(function () {
   // Reports (student history, class summary) stay open to the admin tier;
-  // everything that changes data is limited by role below.
-  Route::middleware('role:super_admin,school_admin')->group(function () {
+  // everything that changes data is limited by role below. The activities are the
+  // Super Admin's: the School Admin doesn't decide them (Daniel, 2026-12-22).
+  Route::middleware('role:super_admin')->group(function () {
 
     // Activity Manager - each level's from the Admin menu by level (App\Support\AdminLevel, 2026-11-02)
     Route::middleware('admin.level')->group(function () {

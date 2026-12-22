@@ -57,6 +57,7 @@ class ZedDirectoTest extends TestCase
         $class = SchoolClass::create(['sid' => '1', 'name' => 'Class ' . uniqid(), 'grade_id' => $grade->id, 'intermediate_started_on' => $startedOn]);
         $user = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id, 'created_at' => '2026-03-01']);
         $account = BankAccount::create(['student_id' => $user->id, 'sid' => '1', 'student_name' => $user->name, 'student_email' => $user->email, 'card_pin' => '1234']);
+        $account->forceFill(['created_at' => '2026-03-01'])->save();   // not new: the month's plan is due
         LedgerService::post($user->id, 'credit', 'Income', 3952.40, 'Monthly Salary', ['sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->subDays(4)]);
 
         return $user;

@@ -36,7 +36,7 @@ class PisaTaskPageTest extends TestCase
     {
         $this->actingAs($this->student([], 'es'))->get('/finhero/task-19')->assertOk()
             ->assertSee('¿Cuál sale más barato?')
-            ->assertSee('Niveles PISA 1–4')
+            ->assertSee('Niveles PISA 1–3')
             ->assertSee('images/finhero/prices/scene.svg', false)
             ->assertSee('apples.es.svg', false)
             ->assertSee('Nivel PISA :level', false)
@@ -53,16 +53,34 @@ class PisaTaskPageTest extends TestCase
         [$ana, $ben] = [$this->student(), $this->student()];
         $questions = QuizTasks::questions('task_19', $ana->id);
         $this->assertNotSame(array_column($questions, 'options'), array_column(QuizTasks::questions('task_19', $ben->id), 'options'));
-        $this->assertSame([1, 2, 2, 2, 3, 3, 4], array_column($questions, 'pisa'));
+        $this->assertSame([1, 2, 2, 3], array_column($questions, 'pisa'));
 
         $right = array_column($questions, 'answer');
         $this->actingAs($ana)->postJson(route('finhero.quiz.answers', 'task-19'), ['answers' => $right])->assertOk()
             ->assertJson(['done' => true])->assertJsonPath('why.0', __('pisa_prices.questions')[0]['why']);
 
         $wrong = $right;
-        $wrong[5] = ($wrong[5] + 1) % 4;
+        $wrong[3] = ($wrong[3] + 1) % 4;
         $this->actingAs($ana)->postJson(route('finhero.quiz.answers', 'task-19'), ['answers' => $wrong])->assertOk()
-            ->assertJson(['done' => false])->assertJsonPath('right.5', false)->assertJsonPath('why.5', null);
+            ->assertJson(['done' => false])->assertJsonPath('right.3', false)->assertJsonPath('why.3', null);
+    }
+
+    /**
+     * Daniel, 2026-12-22: "remove the end price, as it's too easy" and "create two Which is cheaper, and just
+     * take half of each": the answers don't say what the student has to work out.
+     */
+    public function test_which_is_cheaper_is_two_short_tasks_without_the_end_prices(): void
+    {
+        $this->actingAs($this->student([], 'es'))->get('/finhero/task-32')->assertOk()
+            ->assertSee('¿Cuál sale más barato? 2')->assertSee('images/finhero/passes/scene.svg', false)->assertSee('bus.es.svg', false)
+            ->assertSee('Compara los totales: el más pequeño es el más barato.');
+
+        $this->assertCount(4, QuizTasks::questions('task_19', 1));
+        $this->assertCount(3, QuizTasks::questions('task_32', 1));
+        $options = collect(__('pisa_prices.questions'))->merge(__('pisa_passes.questions'))->pluck('options')->flatten();
+        foreach (['Ƶ 3.60', 'Ƶ 4.00', 'Ƶ 0.45', 'Ƶ 0.50', 'Ƶ 1.40', 'Ƶ 17.50', 'Ƶ 21.00', 'Ƶ 45.00', 'Ƶ 2.40', 'Ƶ 2.20', 'Ƶ 1.50'] as $price) {
+            $this->assertFalse($options->contains(fn ($option) => str_contains($option, $price)), $price);
+        }
     }
 
     public function test_a_hybrid_class_gets_no_help(): void
@@ -84,7 +102,8 @@ class PisaTaskPageTest extends TestCase
         // and the admin's list of tasks to assign: the PISA tasks in a group of their own, the level's first
         [$own, , $pisa] = FinheroTaskCatalog::forLevel(2);
         $this->assertArrayNotHasKey('task_19', $own);
-        $this->assertSame('Which is cheaper? (month 3) · PISA 1–4', $pisa['task_19'][1]);
+        $this->assertSame('Which is cheaper? (month 3) · PISA 1–3', $pisa['task_19'][1]);
+        $this->assertSame('Which is cheaper? 2 (month 4) · PISA 2–4', $pisa['task_32'][1]);
         $this->assertSame(FinheroTaskCatalog::PISA_TASKS, array_keys($pisa));
         [, , $pisa] = FinheroTaskCatalog::forLevel(3);
         $this->assertSame(['task_22', 'task_26', 'task_27', 'task_28', 'task_29', 'task_30'], array_slice(array_keys($pisa), 0, 6));

@@ -135,6 +135,8 @@ class ParticipationService
             // for practice (bugs.md, 2026-10-20), only the first completion
             // this month earns the point.
             case 'curriculum_item_complete':
+            // The guess before an exchange mission: once per mission per month.
+            case 'exchange_guess':
             // Academy Monthly Questions: once per month's set (or the final
             // review) per month, same as any other Academy practice.
             case 'monthly_questions_complete':

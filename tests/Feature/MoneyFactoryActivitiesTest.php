@@ -174,7 +174,7 @@ class MoneyFactoryActivitiesTest extends TestCase
             ->assertSee('¿Billete auténtico o falso?')->assertSee(route('education.money-factory.activity', 'real-or-fake'), false);
         // and the Money Factory lists it
         $this->actingAs($student)->get(route('education.money-factory'))->assertOk()
-            ->assertSee('Tus actividades de la Fábrica de dinero')->assertSee('¿Billete auténtico o falso?');
+            ->assertSee('Misión Zedville')->assertSee('¿Billete auténtico o falso?');
     }
 
     public function test_an_admin_assigns_them_by_level(): void

@@ -120,7 +120,6 @@ return [
     'not_assigned_own_hy' => 'Not on your class calendar: done on your own, it counts towards Gold.',
     'all_right_own' => 'All right! It counts towards Gold as an activity on your own.',
     'all_right_own_hy' => 'All right: it counts towards Gold!',
-    'your_activities' => 'Your Money Factory activities',
     'task_go' => 'Open it at the Money Factory (Financial Square) and answer the questions.',
     'in' => [
         'USD' => 'in US dollars', 'EUR' => 'in euros', 'GBP' => 'in pounds sterling', 'JPY' => 'in Japanese yen',

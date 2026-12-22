@@ -17,7 +17,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Easy activities in Admin (Daniel, 2026-10-29: "Under easy activities, with
+ * The Zedville missions ("easy activities" until 2026-12-22) in Admin (Daniel, 2026-10-29: "Under easy activities, with
  * Engagement Badge, we can start adding activities in Admin, like this
  * transfer activity", then "Create in Admin a section for these [hybrid]
  * activities, also, the transfer, in a separate admin activity under
@@ -300,7 +300,7 @@ class EasyActivityController extends Controller
             ['classId' => $class->id, 'title' => $activity->calendarTitle()],
             [
                 'sid' => $class->sid,
-                'description' => 'Easy activity: ' . $activity->title,
+                'description' => 'Zedville mission: ' . $activity->title,
                 'position' => $data['position'],
                 'repeatActivity' => '0',
                 'backgroundColor' => ClassColor::hex((int) $class->id),

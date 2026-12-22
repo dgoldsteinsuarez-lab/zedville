@@ -56,6 +56,7 @@ class WantsPlanTest extends TestCase
         $user = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id]);
         $account = BankAccount::create(['student_id' => $user->id, 'sid' => '1', 'student_name' => $user->name, 'student_email' => $user->email,
             'card_pin' => '1234', 'is_open_emergency_account' => 0, 'is_open_money_market_account' => 0]);
+        BankAccount::whereKey($account->id)->update(['created_at' => now()->subMonthNoOverflow()]);   // not a new citizen
         Transaction1::create(['user_id' => $user->id, 'sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->subDay(),
             'description' => 'Opening balance', 'type' => 'credit', 'category' => 'Income', 'amount' => $balance, 'balance' => $balance, 'is_penalty' => false]);
 
@@ -296,9 +297,21 @@ class WantsPlanTest extends TestCase
         $this->assertSame('charged', WantsPlanCharge::value('status'));
     }
 
-    public function test_a_new_citizen_pays_with_the_first_salary(): void
+    /** Daniel, 2026-12-22: "letting the student less options to discover the page ... cutting their wings from start". */
+    public function test_a_new_citizen_has_no_plan_until_the_next_month(): void
     {
-        // chosen while the bank was being set up, before any money (Uno Suarez, 2026-11-02)
+        $student = $this->student($this->classWith('Cosy Winter'));
+        BankAccount::where('student_id', $student->id)->update(['created_at' => now()]);
+
+        $this->assertFalse(WantsPlanService::needsChoice($student));
+        $this->actingAs($student)->postJson(route('wants-plan.choose'), ['plan_id' => WantsPlanService::offers($student)->first()->id])->assertStatus(409);
+
+        Carbon::setTestNow('2026-12-01 08:00');
+        $this->assertTrue(WantsPlanService::needsChoice($student));
+    }
+
+    public function test_a_plan_chosen_before_any_money_is_paid_with_the_first_salary(): void
+    {
         $trip = $this->onlyPlan(800);
         Carbon::setTestNow('2026-11-02 10:00');
         $student = $this->student($this->classWith('Cosy Winter'));

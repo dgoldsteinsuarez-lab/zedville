@@ -305,8 +305,8 @@ class EFDController extends Controller
             ->whereMonth('completed_at', now()->month)
             ->pluck('activity_type')
             ->toArray();
-        // Easy activities (Engagement) running for the class, not done yet.
-        $easyActivities = app(\App\Services\EasyActivityService::class)->forStudent($user)->reject(fn ($activity) => $activity->done);
+        // The class's missions still to do (Engagement): the Required ones leave the board once the student did one of them.
+        $easyActivities = app(\App\Services\EasyActivityService::class)->toDo($user);
         // what a Required activity not done in time costs (App\Services\ActivityFineService)
         $fineAmount = \App\Models\ActivityFineSetting::current()->amount;
         // The Library on the picture opens the Library page, in chunks (Daniel, 2026-11-16: the

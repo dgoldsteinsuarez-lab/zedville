@@ -86,14 +86,29 @@ class WantsPlanService
         return (float) config('zedville.monthly_salary', 3952.40);
     }
 
-    /** Whether the student still has to choose this month - not once fined for not choosing (MonthEndPenaltyService). */
+    /**
+     * Whether the student still has to choose this month - not once fined for not choosing (MonthEndPenaltyService),
+     * nor in the month the bank account was opened (isNewCitizen).
+     */
     public static function needsChoice(?User $user): bool
     {
         return $user && (int) $user->role === 4
+            && !self::isNewCitizen($user)
             && !WantsPlanChoice::where('user_id', $user->id)->where('month', self::month())->exists()
             && BankAccount::where('student_id', $user->id)->exists()
             && WantsPlan::where('is_active', true)->exists()
             && !MonthEndPenaltyService::finedThisMonth($user->id);
+    }
+
+    /**
+     * The month a citizen's bank account was opened has no plan and no fine for it: the first money is to
+     * look around, the supermarket and the mall included (Daniel, 2026-12-22: "letting the student less
+     * options to discover the page ... it's like cutting their wings from start"). The box came up in the
+     * middle of the activation and took Ƶ 260 before the student had seen the city.
+     */
+    public static function isNewCitizen(User $user): bool
+    {
+        return BankAccount::where('student_id', $user->id)->where('created_at', '>=', now()->startOfMonth())->exists();
     }
 
     /** low, high or mid: the Spending 4 the student's class has. */

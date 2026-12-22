@@ -115,7 +115,7 @@
                     <button type="button" @click="setView('{{ $name }}')" :aria-pressed="view === '{{ $name }}' ? 'true' : 'false'">{{ __('calendar.' . $name) }}</button>
                 @endforeach
             </div>
-            <button type="button" class="zvcal-addbtn" @click="openAdd()">+ Add activity</button>
+            <button type="button" class="zvcal-addbtn" @click="openAdd()">+ Add {{ auth()->user()->isSuperAdmin() ? 'activity' : 'notice' }}</button>
         </div>
     </div>
 
@@ -301,7 +301,7 @@
                 @endforeach
             </select>
             <div class="zvcal-screens" x-show="chooser.class_id">
-                <template x-for="screen in config.screens" :key="screen[0]">
+                <template x-for="screen in screens" :key="screen[0]">
                     <a class="zvcal-small" :href="screenUrl(screen[1])" x-text="screen[0]"></a>
                 </template>
             </div>
@@ -380,7 +380,7 @@
             'task' => 'FinHero > Activities',
             'library' => 'FinHero > Library',
             'exam' => 'Academy > Real exam',
-            'easy' => 'Easy activities',
+            'easy' => 'Zedville missions',
             'screen' => 'its own Admin screen',
         ],
         'source_note' => 'It comes from :source. Changing its days or whether it is required here changes it there too, and deleting it here takes it off there.',
@@ -409,8 +409,9 @@ window.zvAdminCalendarConfig = {{ \Illuminate\Support\Js::from($calendar + [
     'texts' => $texts,
     'api' => url('/api/admin/calendar-events'),
     'reload' => route('admin.calendar.activities'),
-    // the screens an activity is assigned on, as the menu by level lists them (layouts/partials/admin-level-menu)
-    'screens' => [
+    // the screens an activity is assigned on, as the menu by level lists them (layouts/partials/admin-level-menu):
+    // the Super Admin's; for a School Admin or a tutor, «+ Add» is a notice straight away (2026-12-22)
+    'screens' => !auth()->user()->isSuperAdmin() ? [] : [
         ['FinHero tasks', url('admin/finhero/activities')],
         ['Library', url('admin/finhero/task-activities')],
         ['Spending activities', url('admin/education/spending-activity')],
@@ -653,6 +654,7 @@ function zvAdminCalendar(config) {
         openAdd(date) {
             this.closeDetails();
             this.chooser = { date: date || this.cursor, class_id: this.cls === 'all' ? '' : this.cls };
+            if (!config.screens.length) return this.openNotice();
             this.showChooser = true;
             this.$nextTick(() => this.$refs.chooserClass.focus());
         },

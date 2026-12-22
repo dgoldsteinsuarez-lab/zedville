@@ -18,8 +18,10 @@ use Illuminate\Support\Facades\DB;
  * logging in as a real user of that role shows its exact real rights with
  * no separate permission layer to build or keep in sync.
  *
- * start() is Super-Admin-only and lives under routes/admin.php's existing
- * role:super_admin group. stop() deliberately does NOT - while
+ * start() is for the Super Admin (anyone) and, since 2026-12-22, the School
+ * Admin (Daniel: "tener acceso a la plataforma de Tutor y Estudiante"): the
+ * tutors and students of their own school only. Read-only for both
+ * (BlockWritesWhileImpersonating). stop() deliberately is NOT in that group - while
  * impersonating a Student, the active session's role genuinely is a
  * Student, so the IsAdmin middleware would 403 it before this controller
  * ever ran. stop() is registered in routes/web.php under plain auth
@@ -30,7 +32,8 @@ class ImpersonateController extends Controller
 {
     public function start(User $user)
     {
-        abort_unless(Auth::user()->isSuperAdmin(), 403);
+        $viewer = Auth::user();
+        abort_unless($viewer->isSuperAdmin() || self::ownSchool($viewer, $user), 403);
         abort_if(session()->has('impersonator_id'), 403, 'Already viewing as someone else - return to your own account first.');
         abort_if($user->isSuperAdmin(), 403, 'Cannot view as another Super Admin.');
 
@@ -48,6 +51,14 @@ class ImpersonateController extends Controller
         Auth::login($user);
 
         return $user->isStudent() ? redirect('/dashboard') : redirect('/admin/dashboard');
+    }
+
+    /** A School Admin looks at the tutors and the students of their own school. */
+    private static function ownSchool(User $viewer, User $user): bool
+    {
+        return $viewer->isSchoolAdmin()
+            && ($user->isTutor() || $user->isStudent())
+            && (string) $viewer->sid !== '' && (string) $user->sid === (string) $viewer->sid;
     }
 
     public function stop()

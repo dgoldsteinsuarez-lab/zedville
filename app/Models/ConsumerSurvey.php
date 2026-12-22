@@ -80,11 +80,15 @@ class ConsumerSurvey extends Model
         return ['type' => $type] + self::needsWants(...$values) + (array) __('surveys.types.' . $type);
     }
 
-    /** The salary the survey compares against: the student's latest one, else the city's base salary. */
+    /**
+     * The salary the survey compares against: the student's latest one, else the city's base
+     * salary. Only a salary line counts: any other income (an opening gift of Ƶ 300) made the
+     * month look like 100% of the salary (Daniel's test, 2026-12-22).
+     */
     public static function salaryFor(int $userId): float
     {
         return (float) (\App\Models\Transaction1::where('user_id', $userId)->where('category', 'Income')->where('type', 'credit')
-            ->latest('id')->value('amount') ?: config('zedville.monthly_salary', 3952.40));
+            ->where('description', 'like', '%Salary%')->latest('id')->value('amount') ?: config('zedville.monthly_salary', 3952.40));
     }
 
     /** First day of the month this survey is for (`survey_month` is "Oct-2026"). */

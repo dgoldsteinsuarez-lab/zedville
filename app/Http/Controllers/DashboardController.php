@@ -66,18 +66,27 @@ class DashboardController extends Controller
                 ->where('student_id', $user->id)
                 ->get(['activity_id', 'completed_at']);
 
-            return CalendarEvent::whereDate('end', '>=', $today)
+            // of a month's Required missions the student does one: none left once it's
+            // done, and one line to choose from before (App\Support\Missions)
+            $missionsDone = \App\Support\Missions::doneMonths((int) $user->id);
+            $choose = fn ($e) => \App\Support\Missions::required($e) ? \App\Support\Missions::month($e) : null;
+
+            $events = CalendarEvent::whereDate('end', '>=', $today)
                 ->when($user->grade, fn ($q) => $q->where('classId', $user->grade))
                 ->orderBy('end')
                 ->get()
+                ->reject(fn ($e) => in_array($choose($e), $missionsDone, true));
+            $several = $events->filter($choose)->unique('title')->countBy($choose)->filter(fn ($n) => $n > 1)->keys();
+
+            return $events
                 ->reject(fn ($e) => $completed->contains(fn ($c) => (int) $c->activity_id === (int) $e->id
                     && (!$e->start || Carbon::parse($c->completed_at)->gte($e->start))))
                 // One line per activity, even if it was put on the calendar twice.
-                ->unique('title')
+                ->unique(fn ($e) => $several->contains($choose($e)) ? 'missions-' . $choose($e) : $e->title)
                 ->take(6)
                 ->map(fn ($e) => [
-                    'title' => \App\Support\CalendarTitle::forStudent($e->title),
-                    'url'   => \App\Support\CalendarLink::forStudent($e->title, $user),
+                    'title' => $several->contains($choose($e)) ? __('engagement.missions_choose') : \App\Support\CalendarTitle::forStudent($e->title),
+                    'url'   => $several->contains($choose($e)) ? \App\Support\Missions::url() : \App\Support\CalendarLink::forStudent($e->title, $user),
                     // The due date is the last day: `end` is stored one day
                     // later for the calendar (it treats end as exclusive).
                     // It used `start`, so a running activity showed "Overdue".

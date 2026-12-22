@@ -22,13 +22,4 @@ return [
         'subtitle' => 'Beantworte eine kurze Umfrage, wie du Geld ausgibst (dein <span class="term">Konsumprofil</span>). Deine Antworten bestimmen deine Kosten pro Monat in Zedville.',
         'narrative' => 'Im echten Leben zeigt dein <strong>Konsumprofil</strong>, wie du lebst: was du isst, wie du unterwegs bist und was du in deiner Freizeit machst. Deine Antworten bestimmen deine Kosten pro Monat in Zedville. Antworte ehrlich. So sieht dann dein Leben mit Geld in der Stadt aus.',
     ],
-    'complete' => [
-        'subtitle' => 'Dein <span class="term">Bürgertagebuch</span> unten zeigt in einfachen Worten alles, was du gerade gemacht hast.',
-        'banner_text' => 'Dein Zedville-Konto ist fertig. Dein erstes Gehalt in Zeds kommt Anfang nächsten Monats.',
-        'diary_bank' => 'Du hast ein <span class="term">Girokonto</span> bei der Universal Bank eröffnet (Konto-Nr. :account). Ein <span class="term">Girokonto</span> ist ein normales Konto für das Geld im Alltag: Du bekommst Geld darauf und bezahlst damit Rechnungen.',
-        'diary_salary' => 'Du hast das <span class="term">Formular für den Gehaltseingang</span> unterschrieben. Jetzt schickt das Rathaus von Zedville am Zahltag dein ganzes Gehalt in Zeds auf dein Konto bei der Universal Bank. Fast alle Beschäftigten bekommen ihren Lohn so. Das ist schneller und sicherer als ein Papierscheck.',
-        'diary_bills' => 'Du hast die <span class="term">Lastschrift</span> für das Schulgeld (:amount/Monat) eingeschaltet. <span class="term">Lastschrift</span> heißt: Das Geld geht jeden Monat von selbst von deinem Konto weg. Merke: <strong>Gehaltseingang</strong> = Geld kommt rein, <strong>Lastschrift</strong> = Geld geht raus.',
-        'diary_profile' => 'Du hast die Umfrage zu deinem <span class="term">Konsumprofil</span> beantwortet. Deine Kosten pro Monat sind <strong>:amount</strong>. Du siehst sie jeden Monat auf deinem Kontoauszug.',
-        'diary_profile_skipped' => 'Du hast die Umfrage zu deinem <span class="term">Konsumprofil</span> noch nicht gemacht. Du kannst sie später in deinem Profil machen.',
-    ],
 ];

@@ -47,8 +47,8 @@ class AuthenticatedSessionController extends Controller
         ]);
 
         // The month-end fine on the LAST DAY of the month, for a student without the
-        // plan of the month - once a month, the first month too (MonthEndPenaltyService
-        // decides; Daniel, 2026-11-07: "el primer mes también debe haber penalización").
+        // plan of the month - once a month, not in the month the bank account was opened
+        // (MonthEndPenaltyService decides; Daniel, 2026-12-22).
         $today = now();
         $isLastDayOfMonth = $today->isSameDay($today->copy()->endOfMonth());
 

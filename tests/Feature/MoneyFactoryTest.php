@@ -141,6 +141,48 @@ class MoneyFactoryTest extends TestCase
         $this->assertSame(1, DB::table('activity_completions')->where('student_id', $student->id)->count());
     }
 
+    /** Daniel, 2026-12-22: "let them write a guess before ... with a short help and a range within it's right and get an extra point". */
+    public function test_a_guess_before_the_exchange_earns_a_point_within_ten_percent(): void
+    {
+        $student = $this->student(300);
+        $task = $this->assign('Pocket money for New York', $student);
+        $real = CurrencyExchangeService::quote('USD', 100)['foreign'];
+        $points = fn (User $of) => DB::table('participation_logs')->where('student_id', $of->id)->where('action_detail', 'exchange_guess')->count();
+        $guess = fn (User $as, $value, ?int $id = null) => $this->actingAs($as)->postJson(route('education.money-factory.guess'), ['task' => $id ?? $task->id, 'guess' => $value]);
+
+        $this->actingAs($student)->get(route('education.money-factory', ['task' => $task->id]))
+            ->assertSee('in US dollars?')->assertSee('Multiply it by 100.')
+            ->assertSee('Up to 10% above or below is right');
+        $guess($student, 'lots')->assertStatus(422);
+        $guess($student, 100, 999999)->assertNotFound();
+
+        $guess($student, $real * 1.09)->assertOk()->assertJson(['right' => true, 'point' => true]);
+        $this->assertSame(1, $points($student));
+        $guess($student, $real)->assertJson(['right' => true, 'point' => false]); // one guess, one point
+        $this->assertSame(1, $points($student));
+
+        // too far: the real amount, no point - and no second try for it
+        $other = $this->student(300);
+        $this->assign('Pocket money for New York', $other);
+        $guess($other, $real * 1.2)->assertJson(['right' => false, 'point' => false]);
+        $guess($other, $real)->assertJson(['right' => true, 'point' => false]);
+        $this->assertSame(0, $points($other));
+    }
+
+    /** Two answers with the same time on the tracker ("4 days") were both offered, and one was marked wrong (2026-12-22). */
+    public function test_the_longest_stop_is_the_only_answer_with_its_time(): void
+    {
+        for ($id = 1; $id <= 400; $id++) {
+            $serial = \App\Services\MoneyFactory\BanknoteJourney::serialFor($id);
+            $shown = collect(\App\Services\MoneyFactory\BanknoteJourney::hands(\App\Services\MoneyFactory\BanknoteJourney::stops($serial)))
+                ->mapWithKeys(fn ($hand) => [\App\Services\MoneyFactory\BanknoteJourney::label($hand) => \App\Services\MoneyFactory\BanknoteJourney::duration($hand['hours'])]);
+            $question = \App\Services\MoneyFactory\BanknoteJourney::questions($serial)[1];
+            $this->assertCount(4, $question['options'], $serial);
+            $times = array_map(fn ($option) => $shown[$option], $question['options']);
+            $this->assertCount(1, array_keys($times, $times[$question['answer']], true), $serial);
+        }
+    }
+
     public function test_the_rate_confirmed_is_the_rate_paid(): void
     {
         $student = $this->student(300);
@@ -302,7 +344,10 @@ class MoneyFactoryTest extends TestCase
             ->assertSee('Decidimos cuánto dinero necesita Zedland.')
             ->assertDontSee(route('education.money-factory.circulation'), false) // the pages apart aren't offered
             ->assertDontSee('Tu familia pasa un fin de semana en París')->assertDontSee('Your family is spending a weekend in Paris')
-            ->assertSee('Cambia 150,00', false);
+            ->assertSee('Cambia 150,00', false)
+            // each side's own words inside the text, the date too
+            ->assertSee('into euros.', false)->assertDontSee('Ƶ por euros.</span> <span class="zv-hy-e" lang="en">Exchange 150,00 Ƶ por', false)
+            ->assertSee('Until November 30, 2026');
     }
 
     public function test_the_spanish_page(): void

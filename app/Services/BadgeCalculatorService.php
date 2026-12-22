@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\StudentBadgeRecord;
 use App\Services\Concerns\CalculatesBadgeAccumulation;
+use App\Support\Missions;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
@@ -302,12 +303,17 @@ class BadgeCalculatorService
             return 0;
         }
 
-        return DB::table('calendar_events')
+        $titles = DB::table('calendar_events')
             ->where('classId', $classId)
             ->where('position', 'required')
             ->whereMonth('start', $month)
             ->whereYear('start', $year)
-            ->count();
+            ->pluck('title');
+
+        // the month's missions are one: the student chooses which (App\Support\Missions)
+        [$missions, $others] = $titles->partition(fn ($title) => Missions::is($title));
+
+        return $others->count() + min(1, $missions->count());
     }
 
     /**
@@ -315,12 +321,16 @@ class BadgeCalculatorService
      */
     private function getRequiredCompleted(int $studentId, int $month, int $year): int
     {
+        // one mission is enough; the others count as Optional (getOptionalCompleted)
+        $missions = $this->missionsCompleted($studentId, $month, $year);
+
         // Completions are recorded against the class's calendar event by
         // ActivityCompletionService - each required event counts once.
         $completedEventIds = DB::table('activity_completions')
             ->join('calendar_events', 'activity_completions.activity_id', '=', 'calendar_events.id')
             ->where('activity_completions.student_id', $studentId)
             ->where('calendar_events.position', 'required')
+            ->where('calendar_events.title', 'not like', \App\Models\EasyActivity::CALENDAR_PREFIX . '%')
             ->whereMonth('activity_completions.completed_at', $month)
             ->whereYear('activity_completions.completed_at', $year)
             ->pluck('calendar_events.id');
@@ -347,7 +357,21 @@ class BadgeCalculatorService
             );
         }
 
-        return $completedEventIds->unique()->count();
+        return $completedEventIds->unique()->count() + min(1, $missions);
+    }
+
+    /** How many of the Required missions a student did in a given month. */
+    private function missionsCompleted(int $studentId, int $month, int $year): int
+    {
+        return DB::table('activity_completions')
+            ->join('calendar_events', 'activity_completions.activity_id', '=', 'calendar_events.id')
+            ->where('activity_completions.student_id', $studentId)
+            ->where('calendar_events.position', 'required')
+            ->where('calendar_events.title', 'like', \App\Models\EasyActivity::CALENDAR_PREFIX . '%')
+            ->whereMonth('activity_completions.completed_at', $month)
+            ->whereYear('activity_completions.completed_at', $year)
+            ->distinct()
+            ->count('calendar_events.id');
     }
 
     /**
@@ -372,7 +396,8 @@ class BadgeCalculatorService
 
     /**
      * Count how many Optional activities a student completed in a given month.
-     * Includes BOTH calendar-assigned optional AND platform optional activities.
+     * Includes BOTH calendar-assigned optional AND platform optional activities,
+     * and each Required mission beyond the one the student needed.
      */
     private function getOptionalCompleted(int $studentId, int $month, int $year): int
     {
@@ -390,7 +415,7 @@ class BadgeCalculatorService
             })
             ->whereMonth('activity_completions.completed_at', $month)
             ->whereYear('activity_completions.completed_at', $year)
-            ->count();
+            ->count() + max(0, $this->missionsCompleted($studentId, $month, $year) - 1);
     }
 
     /**

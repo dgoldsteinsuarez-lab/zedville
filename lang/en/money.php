@@ -90,13 +90,23 @@ return [
     'error_hy' => 'Something went wrong: try again.',
     'history_title' => 'Your exchanges',
 
-    // Exchange tasks (easy activities)
-    'tasks_title' => 'Your tasks here',
+    // Exchange missions, and the guess before the exchange
     'task_go' => 'Go to the Money Factory in Financial Square.',
     'task_text' => 'Exchange :amount :into.',
     'task_do' => 'Do it',
-    'task_done' => 'Done! You exchanged the money.',
-    'task_done_hy' => 'Done: you exchanged the money.',
+    'guess_title' => 'First, your guess',
+    'guess_q' => 'About how much is :amount :in?',
+    'guess_help' => '1 Ƶ is about :rate. Multiply it by :zeds.',
+    'guess_help_hy' => '1 Ƶ ≈ :rate: multiply by :zeds.',
+    'guess_range' => 'Up to :percent above or below is right, and earns you 1 extra participation point.',
+    'guess_range_hy' => 'Up to :percent more or less: +1 point.',
+    'guess_check' => 'Check my guess',
+    'guess_number' => 'Write a number.',
+    'guess_right_point' => 'Right! It is about :foreign. You earn 1 extra participation point.',
+    'guess_right_point_hy' => 'Right, about :foreign: +1 point.',
+    'guess_right' => 'Right! It is about :foreign.',
+    'guess_wrong' => 'Not this time: it is about :foreign. Now exchange the money.',
+    'guess_wrong_hy' => 'Not this time: about :foreign.',
     'into' => [
         'USD' => 'into US dollars',
         'EUR' => 'into euros',

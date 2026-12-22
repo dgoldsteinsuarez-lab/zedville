@@ -83,15 +83,11 @@
 
     /* an easy activity (Engagement) */
     .zb-task { border-left: 5px solid #EC4899; margin-bottom: 16px; }
-    .zb-task.is-done { border-left-color: #00A47D; }
     .zb-task h2 { margin-bottom: 8px; }
-    .zb-task-tag { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #9D174D; }
-    .zb-task.is-done .zb-task-tag { color: #016950; }
     .zb-task-steps { margin: 0 0 10px; padding-left: 22px; list-style: decimal; font-size: 15px; line-height: 1.5; color: #0F2A22; }
     .zb-task-steps li { margin-bottom: 4px; }
     .zb-task-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
     .zb-task-foot .themeBtn { padding: 8px 16px; font-size: 14px; }
-    .zb-task-done { margin: 0; font-weight: 700; color: #017A5C; }
 
     /* statement */
     .zb-sum { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 8px; }

@@ -113,63 +113,28 @@ class ConsumerSurveyController extends Controller
         $chargeNow = $month->isSameMonth(now());
 
         /* ============================
-           2️⃣ Get available balance
+           2️⃣ What this month's profile costs
         ============================ */
-        $latestTxn = Transaction1::where('user_id', $userId)
-            ->latest('id')
-            ->first();
-
-        $availableBalance = $latestTxn ? $latestTxn->balance : 0;
+        $groceryTotal = collect(is_array($request->groceries) ? $request->groceries : [])->sum(fn ($item) => (float) ($item['total_price'] ?? 0));
+        $totalRequired = $groceryTotal + (float) ($request->lunch ?? 0) + (float) ($request->transport ?? 0)
+            + (float) ($request->activities ?? 0) + (float) ($request->restaurants ?? 0);
 
         /* ============================
-           3️⃣ Calculate TOTAL required amount
-        ============================ */
-        $totalRequired = 0;
-
-        // groceries
-        if (is_array($request->groceries)) {
-            foreach ($request->groceries as $item) {
-                $totalRequired += $item['total_price'] ?? 0;
-            }
-        }
-
-        // other expenses
-        $totalRequired += ($request->lunch ?? 0);
-        $totalRequired += ($request->transport ?? 0);
-        $totalRequired += ($request->activities ?? 0);
-        $totalRequired += ($request->restaurants ?? 0);
-
-        /* ============================
-           4️⃣ BLOCK if insufficient balance
-        ============================ */
-        if ($chargeNow && $availableBalance < $totalRequired) {
-            return response()->json([
-                'status' => false,
-                'message' => __('surveys.insufficient_balance', [
-                    'balance' => number_format($availableBalance, 2),
-                    'required' => number_format($totalRequired, 2),
-                ])
-            ], 422);
-        }
-
-        /* ============================
-           5️⃣ Begin DB Transaction
+           3️⃣ Begin DB Transaction
         ============================ */
         DB::beginTransaction();
 
         try {
 
             /* ============================
-               ✅ Authoritative balance re-check under row lock — the check
-               above happened before the transaction opened, so it can't
-               prevent a concurrent spend from racing in between. Re-verify
-               with a locked read and use that value as the running balance.
+               4️⃣ Without the money yet, nothing is paid and the survey is saved all the
+               same: it's a survey (Daniel, 2026-12-22: "when finished, the red sentence
+               should not come as it's just the survey"). The month's bills charge it once
+               there is money (BankController::chargeMonthlyShopping). Locked, so no other
+               spending gets in between.
             ============================ */
-            $availableBalance = BalanceService::lockedBalance($userId);
-
-            if ($chargeNow && $availableBalance < $totalRequired) {
-                throw new \Exception('Insufficient balance');
-            }
+            $waiting = $chargeNow && BalanceService::lockedBalance($userId) < round($totalRequired, 2);
+            $chargeNow = $chargeNow && !$waiting;
 
             /* ============================
                6️⃣ Store survey
@@ -198,14 +163,6 @@ class ConsumerSurveyController extends Controller
             /* ============================
             8️⃣ Store GROCERIES (SINGLE ENTRY)
             ============================ */
-            $groceryTotal = 0;
-
-            if (is_array($request->groceries)) {
-                foreach ($request->groceries as $item) {
-                    $groceryTotal += $item['total_price'] ?? 0;
-                }
-            }
-
             if ($chargeNow && $groceryTotal > 0) {
                 LedgerService::post(
                     $userId,
@@ -258,13 +215,15 @@ class ConsumerSurveyController extends Controller
 
             return response()->json([
                 'status' => true,
-                'message' => $chargeNow
+                'message' => $chargeNow || $waiting
                     ? __('surveys.stored', ['month' => $month->translatedFormat('F Y')])
                     : __('surveys.stored_next', ['month' => $month->translatedFormat('F Y')]),
                 'data' => $survey,
                 // The student's consumer type for the survey's last screen.
                 'profile' => $survey->profile(),
-                'starts_next_month' => !$chargeNow,
+                'starts_next_month' => !$chargeNow && !$waiting,
+                // paid when the salary comes in, not now
+                'waiting' => $waiting,
             ]);
 
         } catch (\Exception $e) {

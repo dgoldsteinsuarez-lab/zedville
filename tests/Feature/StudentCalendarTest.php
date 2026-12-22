@@ -71,6 +71,29 @@ class StudentCalendarTest extends TestCase
         $this->assertFalse($items['Budget Rule']['done']);
     }
 
+    /** Several Required missions of a month are one line to choose from, until one is done (Daniel, 2026-12-22). */
+    public function test_the_months_missions_are_one_line_until_one_is_done(): void
+    {
+        $student = $this->student();
+        $this->event($student, 'easy-A weekend in Paris', '2026-11-02', '2026-11-16');
+        $tokyo = $this->event($student, 'easy-Visiting a pen friend in Tokyo', '2026-11-01', '2026-12-01');
+        $this->event($student, 'easy-The story of money', '2026-11-01', '2026-12-01', 'optional');
+
+        $this->assertEquals([
+            ['title' => 'Zedville mission: choose one', 'required' => true, 'start' => '2026-11-01', 'last' => '2026-11-30',
+                'done' => false, 'done_on' => null, 'url' => route('education.money-factory') . '#missions'],
+        ], array_values(array_filter(StudentCalendar::activities($student), fn ($a) => $a['required'])));
+        $this->assertCount(2, StudentCalendar::activities($student));
+        $this->assertContains('Zedville mission: choose one', array_column($this->actingAs($student)->get(route('dashboard'))->viewData('activities'), 'title'));
+
+        $this->completed($student, $tokyo, '2026-11-03 09:00');
+        $this->assertSame(['The story of money' => false, 'Visiting a pen friend in Tokyo' => true],
+            collect(StudentCalendar::activities($student))->sortBy('title')->pluck('done', 'title')->all());
+        $titles = array_column($this->actingAs($student)->get(route('dashboard'))->viewData('activities'), 'title');
+        $this->assertNotContains('A weekend in Paris', $titles);
+        $this->assertNotContains('Zedville mission: choose one', $titles);
+    }
+
     public function test_only_the_students_own_class_and_nothing_without_a_class(): void
     {
         $student = $this->student();

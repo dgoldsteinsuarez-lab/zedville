@@ -15,9 +15,9 @@ use Illuminate\Support\Collection;
 
 /**
  * The monthly donation (Daniel, 2026-11-08): every student - Junior, Rookie and
- * up, hybrid classes too - saves one of the city's charities as a beneficiary
- * in the bank and sets up a standing order to it ("tienen que aprender a
- * hacerlo en el banco"), of 4-6% of the salary ("yo haría entre 4 y 6% del
+ * up, hybrid classes too - chooses one of the city's charities in the bank and
+ * sets up a standing order to it ("tienen que aprender a hacerlo en el banco"),
+ * of 4-6% of the salary ("yo haría entre 4 y 6% del
  * sueldo"). It can't be cancelled, only moved to another charity, and it runs
  * to the end of the school year: the next one, it's set up again. Each payment
  * brings a thank-you letter: a different animal of the shelter each month, a
@@ -74,30 +74,36 @@ class DonationService
         return $digits === '' ? null : Npo::where('status', 1)->get()->first(fn (Npo $npo) => self::digits($npo->account_number) === $digits);
     }
 
-    /** Whether a typed name is the charity's, in any of the city's languages. */
-    public static function sameName(?string $typed, Npo $npo): bool
+    /**
+     * Every charity that takes donations, to choose from: the bank shows them all with their account
+     * number (Daniel, 2026-12-22: "the Bank is not giving me the Info to easy choose"; before, the
+     * student had to copy a name and a number from the Donation Center first).
+     */
+    public static function charities(): Collection
     {
-        foreach (self::names($npo) as $name) {
-            if (BankTransferService::sameName($typed, $name)) {
-                return true;
-            }
-        }
-
-        return false;
+        return Npo::where('status', 1)->orderBy('sort_order')->orderBy('id')->get()
+            ->filter(fn (Npo $npo) => self::digits($npo->account_number) !== '')->values();
     }
 
-    /** The charity's name in English, es, fr and de (resources/content-translations/<locale>/activities.php). */
-    private static function names(Npo $npo): array
+    /** A charity's picture: the small copy (public/images/npos) of the ones that came with the city, else the upload. */
+    public static function picture(Npo $npo): ?string
     {
-        static $maps = [];
-        $names = [$npo->name, (string) ct('activities', $npo->name)];
-        foreach (['es', 'fr', 'de'] as $locale) {
-            $file = resource_path("content-translations/{$locale}/activities.php");
-            $maps[$locale] ??= is_file($file) ? require $file : [];
-            $names[] = $maps[$locale][trim($npo->name)] ?? null;
-        }
+        $small = 'images/npos/' . pathinfo((string) $npo->image, PATHINFO_FILENAME) . '.jpg';
 
-        return array_values(array_unique(array_filter($names)));
+        return match (true) {
+            !$npo->image => null,
+            is_file(public_path($small)) => asset($small),
+            default => asset('public/uploads/npos/' . $npo->image),
+        };
+    }
+
+    /** The chosen charity goes to the student's beneficiaries, as in a real bank. */
+    public static function remember(User $user, Npo $npo): void
+    {
+        if (!self::saved($user->id)->contains(fn (Beneficiary $b) => self::digits($b->account_number) === self::digits($npo->account_number))) {
+            Beneficiary::create(['user_id' => $user->id, 'account_number' => trim((string) $npo->account_number),
+                'name' => $npo->name, 'sid' => $user->sid, 'bank' => 'Charity']);
+        }
     }
 
     /** The charities the student has saved as beneficiaries. */

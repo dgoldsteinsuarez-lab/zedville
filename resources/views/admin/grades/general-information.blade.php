@@ -29,7 +29,9 @@
             <div class="card h-100">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <strong>School</strong>
-                    <a href="{{ url('admin/school-domain') }}" class="small">Edit school &rarr;</a>
+                    @if (auth()->user()->isSuperAdmin())
+                        <a href="{{ url('admin/school-domain') }}" class="small">Edit school &rarr;</a>
+                    @endif
                 </div>
                 <div class="card-body">
                     <p class="mb-1"><strong>Name:</strong> {{ $school->school_name ?? '—' }}</p>

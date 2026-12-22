@@ -48,6 +48,7 @@ class MonthEndPenaltyTest extends TestCase
         $user = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id, 'created_at' => $createdAt]);
         $account = BankAccount::create(['student_id' => $user->id, 'sid' => '1', 'student_name' => $user->name, 'student_email' => $user->email,
             'card_pin' => '1234', 'is_open_emergency_account' => 0, 'is_open_money_market_account' => 0]);
+        BankAccount::whereKey($account->id)->update(['created_at' => $createdAt]);
         $salary = MonthEndPenaltyService::salary();
         Transaction1::create(['user_id' => $user->id, 'sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->startOfMonth()->addDays(5),
             'description' => 'Monthly Salary Credit - November 2026', 'type' => 'credit', 'category' => 'Income', 'amount' => $salary, 'balance' => $salary, 'is_penalty' => false]);
@@ -124,12 +125,16 @@ class MonthEndPenaltyTest extends TestCase
         $this->assertFalse(WantsPlanService::needsChoice($user));
     }
 
-    public function test_the_first_month_too(): void
+    /** Daniel, 2026-12-22: the first month is to discover the city (it was "the first month too"). */
+    public function test_not_in_the_month_the_bank_account_was_opened(): void
     {
         $newcomer = $this->student([], '2026-11-20');
 
         $this->artisan('penalty:apply --write')->assertSuccessful();
+        $this->assertSame(0, Transaction1::where('user_id', $newcomer->id)->where('category', 'Fine')->count());
 
+        Carbon::setTestNow('2026-12-31 23:50');
+        $this->artisan('penalty:apply --write')->assertSuccessful();
         $this->assertSame(1, Transaction1::where('user_id', $newcomer->id)->where('category', 'Fine')->count());
     }
 

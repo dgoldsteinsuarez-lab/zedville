@@ -20,7 +20,6 @@
     .zw-btn.is-on { border-color: #00A47D; background: #F0FBF7; box-shadow: 0 0 0 3px rgba(0, 164, 125, .15); }
     .zw-btn.is-matched { border-color: #B7E3D6; background: #E2F6EF; color: #016950; cursor: default; }
     .zw-btn.is-wrong { border-color: #E5484D; background: #FDECEC; }
-    .zw-tag { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #9D174D; }
     .zw-note { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; font-size: 15px; }
     .zw-note.is-ok { background: #E2F6EF; color: #016950; font-weight: 700; }
     .zw-note.is-wrong { background: #FFF4DE; color: #7A4F00; }
@@ -29,12 +28,6 @@
 
 <div class="zw" x-data="wordMatch()">
     <div class="tailCard w-full rounded-lg p-6 mb-5">
-        <p class="zw-tag">
-            {{ __('engagement.easy_tag') }}
-            @if ($running)
-                · {{ __('engagement.easy_' . $activity->position) }} · {{ __('engagement.easy_badge', ['badge' => __('badges.engagement')]) }}
-            @endif
-        </p>
         <h1 class="text-xl font-bold mb-2">{{ $activity->studentTitle() }}</h1>
         @foreach ($activity->steps() as $step)
             <p class="text-gray-700 mb-1">{{ $step }}</p>

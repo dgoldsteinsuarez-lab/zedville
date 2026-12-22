@@ -116,12 +116,6 @@ Route::middleware('role:super_admin')->group(function () {
         Route::post('/spending/levels', [\App\Http\Controllers\Admin\SpendingCatalogController::class, 'levelKind'])->name('spending.level-kind');
     });
 
-    // "View as" another role (impersonation) - see ImpersonateController
-    // docblock. stop() is NOT here - it's in routes/web.php under plain
-    // auth, since the session role while impersonating a Student genuinely
-    // isn't admin-tier and this role:super_admin gate would 403 it.
-    Route::post('/impersonate/{user}', [\App\Http\Controllers\Admin\ImpersonateController::class, 'start'])->name('impersonate.start');
-
     // Reverse a transaction / reset a balance (append-only, reason required)
     Route::get('/ledger', [\App\Http\Controllers\Admin\LedgerController::class, 'index'])->name('ledger.index');
     Route::post('/ledger/reverse/{id}', [\App\Http\Controllers\Admin\LedgerController::class, 'reverse'])->name('ledger.reverse');
@@ -242,6 +236,23 @@ Route::middleware('role:super_admin,school_admin')->group(function () {
     //City Bank Account (all-classes dashboard — a Tutor only ever sees their own class elsewhere)
     Route::get('/accounts', [AdminDashboardController::class, 'city_bank_account'])->name('accounts');
 
+    // "View as" a tutor or a student (impersonation, read-only) - see ImpersonateController docblock: the
+    // Super Admin anyone, the School Admin those of their own school (Daniel, 2026-12-22: "tener acceso a la
+    // plataforma de Tutor y Estudiante"). stop() is NOT here - it's in routes/web.php under plain auth, since
+    // the session role while viewing as a student isn't admin-tier and this group would 403 it.
+    Route::post('/impersonate/{user}', [\App\Http\Controllers\Admin\ImpersonateController::class, 'start'])->name('impersonate.start');
+    // the school's months and each Grade's (Daniel, 2026-11-15)
+    Route::get('/login-question/school-month-settings', [\App\Http\Controllers\Admin\SchoolMonthSettingsController::class, 'index'])->name('school-month-settings');
+    Route::put('/login-question/school-month-settings', [\App\Http\Controllers\Admin\SchoolMonthSettingsController::class, 'update'])->name('school-month-settings.update');
+});
+
+// ================================================================
+// Super Admin only — the activities each class gets and what every
+// school shares (posters, shops, charities). The School Admin had these
+// too, but doesn't decide them (Daniel, 2026-12-22: "solo lo que él
+// puede cambiar").
+// ================================================================
+Route::middleware('role:super_admin')->group(function () {
     //Education — curriculum/content configuration
     // The activity screens of the menu by level (App\Support\AdminLevel, 2026-11-02):
     // each works on the level its menu link carries.
@@ -341,9 +352,6 @@ Route::middleware('role:super_admin,school_admin')->group(function () {
     Route::post('/npo/update/{id}', [NpoController::class, 'update_npo']);
     Route::get('/npo/delete/{id}', [NpoController::class, 'delete_npo']);
     //For Login Question (the questions themselves: with the activity screens of the menu by level, above)
-    // the school's months and each Grade's (Daniel, 2026-11-15)
-    Route::get('/login-question/school-month-settings', [\App\Http\Controllers\Admin\SchoolMonthSettingsController::class, 'index'])->name('school-month-settings');
-    Route::put('/login-question/school-month-settings', [\App\Http\Controllers\Admin\SchoolMonthSettingsController::class, 'update'])->name('school-month-settings.update');
 });
 
 

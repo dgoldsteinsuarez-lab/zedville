@@ -42,6 +42,8 @@ class FinheroTaskCatalog
         'task_16' => ['Compare two loans', [4, 5], 'Required'],
         // what the PISA questions ask and Zedville didn't teach (App\Services\Finhero\Pisa, 2026-11-15)
         'task_19' => ['Which is cheaper?', [2], 'month 3'],
+        // its second half: tickets, passes, too big a pack (Daniel, 2026-12-22: "a bit too long and boring to do all of them at once")
+        'task_32' => ['Which is cheaper? 2', [2], 'month 4'],
         'task_20' => ['Receipts and invoices', [2], 'month 7'],
         'task_21' => ['Sales and discounts', [2], 'month 5'],
         'task_22' => ['Gross and net pay', [2, 3], 'month 3'],
@@ -80,7 +82,7 @@ class FinheroTaskCatalog
         'task_16' => [4, 5],
         'task_17' => [3, 4],
         'task_18' => [2, 3],
-        'task_19' => [1, 4],
+        'task_19' => [1, 3],
         'task_20' => [1, 5],
         'task_21' => [1, 4],
         'task_22' => [1, 4],
@@ -93,6 +95,7 @@ class FinheroTaskCatalog
         'task_29' => [2, 5],
         'task_30' => [2, 4],
         'task_31' => [1, 2],
+        'task_32' => [2, 4],
     ];
 
     /** [easiest, hardest], or null. */
@@ -102,7 +105,7 @@ class FinheroTaskCatalog
     }
 
     /** The tasks for what the PISA questions ask (Finhero\Pisa, 2026-11-15): a group of their own in the list. */
-    public const PISA_TASKS = ['task_19', 'task_20', 'task_21', 'task_22', 'task_23', 'task_24', 'task_25', 'task_26', 'task_27', 'task_28', 'task_29', 'task_30'];
+    public const PISA_TASKS = ['task_19', 'task_32', 'task_20', 'task_21', 'task_22', 'task_23', 'task_24', 'task_25', 'task_26', 'task_27', 'task_28', 'task_29', 'task_30'];
 
     /**
      * [own, others, pisa]: each key => [its name (the activity's), its label (with when)], for the

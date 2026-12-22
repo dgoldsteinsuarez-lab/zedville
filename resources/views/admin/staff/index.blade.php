@@ -112,7 +112,7 @@
                                 <td class="text-muted">—</td>
                             @endif
                             <td>
-                                @if (auth()->user()->isSuperAdmin() && !$member->isSuperAdmin())
+                                @if ((auth()->user()->isSuperAdmin() && !$member->isSuperAdmin()) || (auth()->user()->isSchoolAdmin() && $member->isTutor()))
                                     <form method="POST" action="{{ url('admin/impersonate/' . $member->id) }}">
                                         @csrf
                                         <button type="submit" class="btn btn-sm btn-outline-secondary">View as</button>

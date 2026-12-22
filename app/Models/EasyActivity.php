@@ -7,8 +7,10 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * An easy activity (2026-10-29): a short task that counts for the Engagement
- * badge. Its type says what the student does and how the app sees it's done
+ * A Zedville mission (2026-10-29 as "easy activity"; renamed on 2026-12-22,
+ * Daniel: "We need to give another name"): a short task that counts for the
+ * Engagement badge. A month's Required missions are one choice: the student
+ * does one (App\Support\Missions). Its type says what the student does and how the app sees it's done
  * (App\Services\EasyActivityService). Three admin sections make them:
  *   - Engagement > Bank activities: Transfer money to a friend (bank_transfer),
  *     Send the gift (bank_gift) and the built-in Who charged me this?
@@ -112,6 +114,9 @@ class EasyActivity extends Model
     /** Languages a word match can teach (the class languages besides English). */
     public const LANGUAGES = ['es' => 'Spanish', 'fr' => 'French', 'de' => 'German'];
 
+    /** A month's missions as one activity: what a fine or a pending one is called (App\Support\CalendarTitle). */
+    public const MISSION = 'Zedville mission';
+
     /** Calendar titles start with this (see App\Support\CalendarTitle). */
     public const CALENDAR_PREFIX = 'easy-';
 
@@ -176,6 +181,12 @@ class EasyActivity extends Model
         };
     }
 
+    /** The button that starts it: a transfer in the bank, or "Do it". */
+    public function startLabel(): string
+    {
+        return in_array($this->type, self::TRANSFERS, true) ? __('engagement.easy_start') : __('money.task_do');
+    }
+
     /** What the student does, step by step, in their language. */
     public function steps(): array
     {
@@ -230,7 +241,7 @@ class EasyActivity extends Model
     /** "Exchange Ƶ 100.00 into US dollars." */
     public function exchangeTask(): string
     {
-        return __('money.task_text', ['amount' => zeds($this->min_amount), 'into' => __('money.into.' . $this->currency())]);
+        return \App\Support\Hybrid::text('money.task_text', fn ($l) => ['amount' => zeds($this->min_amount), 'into' => __('money.into.' . $this->currency(), [], $l)]);
     }
 
     /** A word match's pairs: [word in the language, English meaning]. */
@@ -245,20 +256,39 @@ class EasyActivity extends Model
     }
 
     /**
-     * The easy activities running today for a class, each with `position`
+     * The missions running today for a class, each with `position`
      * (required/optional) and `from`/`until` from its assignment.
      */
     public static function runningFor(?int $classId, string|array|null $type = null): Collection
+    {
+        return self::assignedTo($classId, $type, fn ($q) => $q
+            ->where(fn ($q) => $q->whereNull('start_date')->orWhereDate('start_date', '<=', today()))
+            ->where(fn ($q) => $q->whereNull('end_date')->orWhereDate('end_date', '>=', today())));
+    }
+
+    /** A class's Required missions whose last day is in a month ("2026-12"): the student does one of them. */
+    public static function choiceOf(?int $classId, string $month): Collection
+    {
+        return self::assignedTo($classId, null, fn ($q) => $q->where('required', 1))
+            ->filter(fn ($activity) => $activity->month() === $month)
+            ->values();
+    }
+
+    /** "2026-12": the month of its last day (one without a last day is this month's). */
+    public function month(): string
+    {
+        return $this->until ? \Carbon\Carbon::parse($this->until)->format('Y-m') : now()->format('Y-m');
+    }
+
+    private static function assignedTo(?int $classId, string|array|null $type, callable $which): Collection
     {
         if (!$classId) {
             return collect();
         }
 
-        $assignments = DB::table('mba_position')
+        $assignments = $which(DB::table('mba_position')
             ->where('cid', $classId)
-            ->where('activity_key', 'like', 'easy\_%')
-            ->where(fn ($q) => $q->whereNull('start_date')->orWhereDate('start_date', '<=', today()))
-            ->where(fn ($q) => $q->whereNull('end_date')->orWhereDate('end_date', '>=', today()))
+            ->where('activity_key', 'like', 'easy\_%'))
             ->get();
 
         $activities = self::whereIn('id', $assignments->map(fn ($row) => self::idFromKey($row->activity_key))->filter())

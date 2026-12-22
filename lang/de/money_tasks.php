@@ -118,7 +118,6 @@ return [
     'not_assigned_own_hy' => 'Nicht in deinem Kalender: Als selbst gewählte Aktivität zählt sie für Gold.',
     'all_right_own' => 'Alles richtig! Sie zählt als selbst gewählte Aktivität für Gold.',
     'all_right_own_hy' => 'Alles richtig: Sie zählt für Gold!',
-    'your_activities' => 'Deine Aktivitäten in der Gelddruckerei',
     'task_go' => 'Öffne sie in der Gelddruckerei (Finanzplatz) und beantworte die Fragen.',
     'in' => [
         'USD' => 'in US-Dollar', 'EUR' => 'in Euro', 'GBP' => 'in Pfund Sterling', 'JPY' => 'in japanischen Yen',

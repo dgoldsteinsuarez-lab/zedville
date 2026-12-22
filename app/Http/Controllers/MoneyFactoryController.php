@@ -5,18 +5,21 @@ namespace App\Http\Controllers;
 use App\Models\BankAccount;
 use App\Models\CurrencyExchange;
 use App\Models\EasyActivity;
+use App\Models\User;
 use App\Services\BadgeCalculatorService;
 use App\Services\CurrencyExchangeService;
 use App\Services\EasyActivityService;
 use App\Services\LedgerService;
 use App\Services\MoneyFactory\Activities;
 use App\Services\MoneyFactory\BanknoteJourney;
+use App\Services\ParticipationService;
 use App\Support\BankLevel;
 use App\Support\CameFrom;
 use App\Support\Hybrid;
 use App\Support\Money;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\Rule;
 
 /**
@@ -36,16 +39,21 @@ class MoneyFactoryController extends Controller
     {
         $user = $request->user();
         $account = BankAccount::where('student_id', $user->id)->first();
+        $missions = $easy->forStudent($user);
+        $exchanges = $missions->where('type', 'currency_exchange')->where('done', false)->values();
 
         return view('education.money-factory.index', [
             'board' => CurrencyExchangeService::board(),
             'hasAccount' => (bool) $account,
             'balance' => $account ? LedgerService::currentBalance($user->id) : 0.0,
-            'tasks' => $easy->forStudent($user, 'currency_exchange'),
+            // the missions to choose from (one is enough), and the ones that are extra: Optional, or left once one is done
+            'choose' => $missions->filter(fn ($m) => !$m->done && !$m->extra && $m->position === 'required')->values(),
+            'more' => $missions->filter(fn ($m) => !$m->done && ($m->extra || $m->position === 'optional'))->values(),
+            'missionDone' => $easy->missionDone($user),
+            'tasks' => $exchanges,
+            'guessed' => $exchanges->filter(fn ($m) => Cache::has(self::guessKey($user, $m)))->pluck('id')->values(),
             'scene' => self::scene(BankLevel::advanced($user), Hybrid::on()),
-            'journeyTask' => $easy->forStudent($user, 'mf_journey')->first(),
-            // the other activities running for the class, each with its own page
-            'activityTasks' => $easy->forStudent($user)->filter(fn ($activity) => isset(Activities::ALL[$activity->type]))->values(),
+            'journeyTask' => $missions->firstWhere('type', 'mf_journey'),
             'serial' => BanknoteJourney::serialFor((int) $user->id),
             'task' => (int) $request->query('task'),
             'history' => CurrencyExchange::where('user_id', $user->id)->latest('id')->limit(5)->get(),
@@ -114,6 +122,42 @@ class MoneyFactoryController extends Controller
         return view('education.money-factory.how-money-enters');
     }
 
+    /** How far a guess can be from the real amount and still be right. */
+    public const GUESS_RANGE = 0.10;
+
+    /** Remembers that a student has made their guess for this month's run of an exchange mission. */
+    private static function guessKey(User $user, EasyActivity $mission): string
+    {
+        return "exchange-guess:{$user->id}:{$mission->id}:" . now()->format('Y-m');
+    }
+
+    /**
+     * The guess before an exchange mission (Daniel, 2026-12-22: "as it's too easy,
+     * let them write a guess before doing the easy task, with a short help and a
+     * range within it's right and get an extra point"): about how much the Zeds
+     * are in the other currency. One guess per mission; within 10 % it earns a
+     * participation point (while the month's 15 aren't full).
+     */
+    public function guess(Request $request, EasyActivityService $easy, ParticipationService $points)
+    {
+        $data = $request->validate(['task' => ['required', 'integer'], 'guess' => ['required', 'numeric', 'min:0']],
+            ['task.*' => __('money.error'), 'guess.*' => __('money.guess_number')]);
+        $user = $request->user();
+        $mission = $easy->forStudent($user, 'currency_exchange')->firstWhere('id', (int) $data['task']) ?? abort(404);
+
+        $real = CurrencyExchangeService::quote($mission->currency(), (float) $mission->min_amount)['foreign'];
+        $right = abs((float) $data['guess'] - $real) <= $real * self::GUESS_RANGE;
+        $first = Cache::add(self::guessKey($user, $mission), true, now()->addMonth());
+        $point = $right && $first && !$mission->done && $points->award((int) $user->id, 'exchange_guess', (string) $mission->id);
+
+        return response()->json([
+            'right' => $right,
+            'point' => $point,
+            'text' => __($right ? ($point ? 'money.guess_right_point' : 'money.guess_right') : 'money.guess_wrong',
+                ['foreign' => self::foreign($real, $mission->currency())]),
+        ]);
+    }
+
     public function exchange(Request $request)
     {
         $range = __('money.amount_range', ['min' => zeds(CurrencyExchangeService::MIN), 'max' => zeds(CurrencyExchangeService::MAX)]);
@@ -133,6 +177,8 @@ class MoneyFactoryController extends Controller
             return response()->json(['message' => __('money.not_enough')], 422);
         }
 
+        $easy = app(EasyActivityService::class);
+
         return response()->json([
             'text' => __('money.done_text', [
                 'foreign' => self::foreign($exchange->foreign_amount, $exchange->currency),
@@ -144,7 +190,8 @@ class MoneyFactoryController extends Controller
                 'zeds' => zeds($exchange->zeds),
                 'foreign' => self::foreign($exchange->foreign_amount, $exchange->currency),
             ],
-            'done' => app(EasyActivityService::class)->forStudent($user, 'currency_exchange')->where('done', true)->pluck('id')->values(),
+            'done' => $easy->forStudent($user, 'currency_exchange')->where('done', true)->pluck('id')->values(),
+            'missionDone' => $easy->missionDone($user),
         ]);
     }
 

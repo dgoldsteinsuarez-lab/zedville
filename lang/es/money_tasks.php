@@ -118,7 +118,6 @@ return [
     'not_assigned_own_hy' => 'No está en tu calendario: hecha por tu cuenta, cuenta para el Oro.',
     'all_right_own' => '¡Todo bien! Cuenta para el Oro como actividad por tu cuenta.',
     'all_right_own_hy' => '¡Todo bien: cuenta para el Oro!',
-    'your_activities' => 'Tus actividades de la Fábrica de dinero',
     'task_go' => 'Ábrela en la Fábrica de dinero (Plaza Financiera) y responde a las preguntas.',
     'in' => [
         'USD' => 'en dólares estadounidenses', 'EUR' => 'en euros', 'GBP' => 'en libras esterlinas', 'JPY' => 'en yenes japoneses',

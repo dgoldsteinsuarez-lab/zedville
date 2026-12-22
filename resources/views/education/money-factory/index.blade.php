@@ -5,9 +5,10 @@
 {{-- The Money Factory (Daniel, 2026-11-02): Zedville, capital of Zedland, prints
      the Zed. First a picture to explore - what money is, why it's printed and how
      a banknote is made open from it (_scene) - then the currency exchange with its
-     live board and the student's exchange tasks; the money supply and too little
+     live board; the money supply and too little
      or too much money are pages apart. A hybrid class is informed, not told why,
-     with short texts. --}}
+     with short texts. The class's missions come before the exchange: the student
+     chooses one, and guesses the amount before an exchange (2026-12-22). --}}
 @section('content')
 @include('education.money-factory._styles')
 @php
@@ -26,7 +27,20 @@
         'now' => $now,
         'locale' => app()->getLocale(),
         'money' => $money,
-        'done' => $tasks->where('done', true)->pluck('id')->values(),
+        // the exchange missions, for the guess before the exchange: about what 1 Ƶ is worth, in two figures
+        'missions' => $tasks->map(fn ($t) => [
+            'id' => $t->id, 'code' => $t->currency(), 'zeds' => (float) $t->min_amount,
+            'question' => \App\Support\Hybrid::text('money.guess_q', fn ($l) => ['amount' => zeds($t->min_amount), 'in' => __('money_tasks.in.' . $t->currency(), [], $l)]),
+            'help' => __('money.guess_help', [
+                'rate' => \App\Support\Money::number($about = round($rate = \App\Services\CurrencyExchangeService::base($t->currency()), 1 - (int) floor(log10($rate))), $about < 1 ? 2 : ($about < 10 ? 1 : 0)) . "\u{00A0}" . $t->currency(),
+                'zeds' => \App\Support\Money::number((float) $t->min_amount, 0),
+            ]),
+        ])->values(),
+        'guessed' => $guessed,
+        'guessUrl' => route('education.money-factory.guess'),
+        'mission' => $picked?->id,
+        'missionDone' => $missionDone,
+        'done' => [],
         'history' => $history->map(fn ($e) => [
             'date' => $e->created_at->locale(app()->getLocale())->isoFormat('D MMM'),
             'zeds' => zeds($e->zeds),
@@ -35,12 +49,13 @@
         't' => [
             'range' => __('money.amount_range', ['min' => zeds(\App\Services\CurrencyExchangeService::MIN), 'max' => zeds(\App\Services\CurrencyExchangeService::MAX)]),
             'not_enough' => __('money.not_enough'),
+            'guess_number' => __('money.guess_number'),
             'error' => __('money.error'),
             'balance' => __('money.balance', ['amount' => ':amount']),
         ],
     ];
 @endphp
-<div class="zm" x-data="moneyFactory(@js($config))" x-init="init()">
+<div class="zm" x-data="moneyFactory(@js($config))" @mission-done="missionDone = missionDone || {{ optional($journeyTask)->position === 'required' ? 'true' : 'false' }}">
 
     <section class="zm-hero zm-hero--text">
         <div>
@@ -58,47 +73,35 @@
     {{-- what money is, why Zedland prints it and how: in the picture (2026-11-02) --}}
     @include('education.money-factory._scene')
 
-    {{-- the class's other Money Factory activities (2026-11-02), each on its own page --}}
-    @if ($activityTasks->isNotEmpty())
-        <section class="zm-card" aria-labelledby="zm-activities">
-            <h2 id="zm-activities"><span class="zm-ico" aria-hidden="true">✏️</span>{{ __('money_tasks.your_activities') }}</h2>
-            <div class="zm-tasks" style="margin-bottom:0">
-                @foreach ($activityTasks as $t)
-                    <article class="zm-task{{ $t->done ? ' is-done' : '' }}">
-                        <p class="zm-task-tag">{{ __('engagement.easy_' . $t->position) }}@if ($t->done) · ✓ {{ __('money_tasks.done') }}@endif</p>
-                        <h3><span aria-hidden="true">{{ \App\Services\MoneyFactory\Activities::ALL[$t->type]['icon'] }}</span> {{ $t->studentTitle() }}</h3>
-                        <a class="zm-btn" href="{{ $t->studentUrl() }}">{{ __('engagement.easy_start') }} →</a>
-                    </article>
-                @endforeach
-            </div>
+    {{-- the class's Zedville missions (Daniel, 2026-12-22: "Debería ser una, en vez de todas"): the
+         student chooses one; done, they leave the page and the rest are only there if they want more --}}
+    @if ($choose->isNotEmpty() || $more->isNotEmpty() || $missionDone)
+        <section class="zm-card" id="missions" aria-labelledby="zm-missions">
+            <h2 id="zm-missions"><span class="zm-ico" aria-hidden="true">🎯</span>{{ __($choose->count() > 1 ? 'engagement.missions_choose' : 'engagement.mission') }}</h2>
+            <p class="zm-mission-done" x-show="missionDone" @unless ($missionDone) x-cloak @endunless>✓ {{ __('engagement.mission_done') }}</p>
+            @if ($choose->isNotEmpty())
+                <div x-show="!missionDone">
+                    @if ($choose->count() > 1)<p>{{ __('engagement.missions_one') }}</p>@endif
+                    <div class="zm-tasks" style="margin-bottom:0">
+                        @foreach ($choose as $t)@include('education.money-factory._mission', ['mission' => $t])@endforeach
+                    </div>
+                </div>
+            @endif
+            @if ($more->isNotEmpty())
+                <details class="zm-more-missions">
+                    <summary>{{ __('engagement.missions_more') }}</summary>
+                    <p>{{ __('engagement.missions_more_text') }}</p>
+                    <div class="zm-tasks" style="margin-bottom:0">
+                        @foreach ($more as $t)@include('education.money-factory._mission', ['mission' => $t])@endforeach
+                    </div>
+                </details>
+            @endif
         </section>
     @endif
 
     <section class="zm-card" id="exchange" aria-labelledby="zm-exchange">
         <h2 id="zm-exchange"><span class="zm-ico" aria-hidden="true">💱</span>{{ __('money.exchange_title') }}</h2>
         <p>{{ __('money.exchange_text') }}</p>
-
-        @if ($tasks->isNotEmpty())
-            <div class="zm-tasks">
-                @foreach ($tasks as $t)
-                    <article class="zm-task" :class="done.includes({{ $t->id }}) && 'is-done'">
-                        <p class="zm-task-tag">{{ __('engagement.easy_tag') }} · {{ __('engagement.easy_' . $t->position) }} · {{ __('engagement.easy_badge', ['badge' => __('badges.engagement')]) }}</p>
-                        <h3>{{ $t->studentTitle() }}</h3>
-                        @if (!$hybrid && !empty($t->content['reason']))
-                            <p>{{ ct('activities', $t->content['reason']) }}</p>
-                        @endif
-                        <p class="zm-task-goal">{{ $t->exchangeTask() }}</p>
-                        <p x-show="done.includes({{ $t->id }})" class="zm-task-goal">✓ {{ __('money.task_done') }}</p>
-                        <div x-show="!done.includes({{ $t->id }})" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-                            <button type="button" class="zm-btn" @click="doTask(@js($t->currency()), {{ (float) $t->min_amount }})">{{ __('money.task_do') }} →</button>
-                            @if ($t->until)
-                                <span class="zm-small">{{ __('engagement.easy_until', ['date' => \Carbon\Carbon::parse($t->until)->locale(app()->getLocale())->isoFormat('LL')]) }}</span>
-                            @endif
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        @endif
 
         <div class="zm-ex-grid">
             <div class="zm-board" aria-labelledby="zm-rates">
@@ -130,10 +133,26 @@
                 @else
                     <div x-show="step === 'done'" x-cloak>
                         <div class="zm-done"><strong>{{ __('money.done_title') }}</strong><span x-text="result"></span></div>
-                        <button type="button" class="zm-btn zm-btn--ghost" @click="step = 'form'">{{ __('money.again') }}</button>
+                        {{-- a mission done: Finish, back to the page the student came from (2026-12-22) --}}
+                        <div x-show="finished">@include('partials.finish', ['to' => $finishTo])</div>
+                        <button type="button" class="zm-btn zm-btn--ghost" @click="step = 'form'; guessResult = null">{{ __('money.again') }}</button>
                     </div>
 
-                    <div x-show="step !== 'done'">
+                    {{-- before an exchange mission: the student's own guess (2026-12-22) --}}
+                    <form x-show="step === 'guess'" x-cloak @submit.prevent="checkGuess()">
+                        <p class="zm-h2" style="font-size:16px">{{ __('money.guess_title') }}</p>
+                        <p class="zm-error" x-show="error" x-text="error"></p>
+                        <div class="zm-field">
+                            <label for="zm-guess" x-text="current() ? current().question : ''"></label>
+                            <div class="zm-guess"><input id="zm-guess" type="number" inputmode="decimal" step="any" min="0" x-model="guess"><b x-text="currency"></b></div>
+                        </div>
+                        <p class="zm-guess-help">💡 <span x-text="current() ? current().help : ''"></span></p>
+                        <p class="zm-small" style="margin:0 0 12px">{{ __('money.guess_range', ['percent' => \App\Services\MoneyFactory\Activities::percent(\App\Http\Controllers\MoneyFactoryController::GUESS_RANGE * 100)]) }}</p>
+                        <button type="submit" class="zm-btn" :disabled="saving">{{ __('money.guess_check') }}</button>
+                    </form>
+
+                    <div x-show="step !== 'done' && step !== 'guess'">
+                        <p class="zm-guess-result" x-show="guessResult" x-cloak :class="guessResult && guessResult.right ? 'is-right' : ''" x-text="guessResult && guessResult.text"></p>
                         <p class="zm-error" x-show="error" x-text="error" x-cloak></p>
                         <div class="zm-field" x-show="step === 'form'">
                             <label for="zm-currency">{{ __('money.currency') }}</label>
@@ -192,12 +211,10 @@
         <h2 id="zm-tracker"><span class="zm-ico" aria-hidden="true">🔎</span>{{ __('money_tasks.journey.title') }}</h2>
         @unless ($hybrid)<p>{{ __('money_tasks.journey.text') }}</p>@endunless
 
-        @if ($journeyTask)
-            <article class="zm-task{{ $journeyTask->done ? ' is-done' : '' }}" style="margin-bottom:14px" :class="done && 'is-done'">
-                <p class="zm-task-tag">{{ __('engagement.easy_tag') }} · {{ __('engagement.easy_' . $journeyTask->position) }} · {{ __('engagement.easy_badge', ['badge' => __('badges.engagement')]) }}</p>
+        @if ($journeyTask && !$journeyTask->done)
+            <article class="zm-task" style="margin-bottom:14px" x-show="!done">
                 <h3>{{ $journeyTask->studentTitle() }}</h3>
                 @foreach ($journeyTask->steps() as $step)<p>{{ $step }}</p>@endforeach
-                <p class="zm-task-goal" x-show="done" @if (!$journeyTask->done) x-cloak @endif>✓ {{ __('money_tasks.done') }}</p>
             </article>
         @endif
 
@@ -333,7 +350,7 @@
                     body: JSON.stringify({ answers: this.answers }),
                 })
                     .then((r) => r.json().then((data) => (r.ok ? data : Promise.reject(data))))
-                    .then((data) => { this.result = data; if (data.done) this.done = true; })
+                    .then((data) => { this.result = data; if (data.done) { this.done = true; this.$dispatch('mission-done'); } })
                     .catch(() => { this.error = cfg.t.error; })
                     .finally(() => { this.checking = false; });
             },
@@ -349,6 +366,12 @@
             amount: cfg.amount,
             balance: cfg.balance,
             done: cfg.done,
+            missionDone: cfg.missionDone,
+            finished: false,
+            mission: cfg.mission,
+            guessed: cfg.guessed,
+            guess: '',
+            guessResult: null,
             history: cfg.history,
             step: 'form',
             saving: false,
@@ -363,6 +386,7 @@
                 setInterval(() => this.tick(), 2500);
                 this.clockTick();
                 setInterval(() => this.clockTick(), 1000);
+                if (this.needsGuess()) this.step = 'guess';
                 if (cfg.scroll) this.$nextTick(() => document.getElementById('zm-form').scrollIntoView({ behavior: 'smooth', block: 'center' }));
             },
             // the same three waves as App\Services\CurrencyExchangeService::rate()
@@ -409,11 +433,36 @@
                 const row = this.row(), factor = Math.pow(10, row.cents);
                 return this.num(Math.round(this.zedsIn * this.shownRate() * factor) / factor, row.cents) + ' ' + row.code;
             },
-            pick(code) { this.currency = code; this.step = 'form'; this.error = ''; },
-            doTask(code, zeds) {
-                this.pick(code);
-                this.amount = zeds;
+            pick(code) { this.currency = code; this.step = 'form'; this.error = ''; this.mission = null; this.guessResult = null; },
+            current() { return cfg.missions.find((m) => m.id === this.mission); },
+            needsGuess() { return !!this.current() && !this.guessed.includes(this.mission); },
+            doTask(id) {
+                const mission = cfg.missions.find((m) => m.id === id);
+                this.pick(mission.code);
+                this.amount = mission.zeds;
+                this.mission = id;
+                this.guess = '';
+                if (this.needsGuess()) this.step = 'guess';
                 document.getElementById('zm-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            },
+            checkGuess() {
+                const guess = parseFloat(String(this.guess).replace(',', '.'));
+                this.error = '';
+                if (isNaN(guess) || guess < 0) { this.error = cfg.t.guess_number; return; }
+                if (this.saving) return;
+                this.saving = true;
+                this.post(cfg.guessUrl, { task: this.mission, guess })
+                    .then((data) => { this.guessResult = data; this.guessed.push(this.mission); this.step = 'form'; })
+                    .catch((data) => { this.error = (data && data.message) || cfg.t.error; })
+                    .finally(() => { this.saving = false; });
+            },
+            post(url, body) {
+                return fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
+                    body: JSON.stringify(body),
+                }).then((r) => r.json().then((data) => (r.ok ? data : Promise.reject(data))));
             },
             review() {
                 this.error = '';
@@ -426,18 +475,14 @@
                 if (this.saving) return;
                 this.saving = true;
                 this.error = '';
-                fetch(cfg.url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
-                    body: JSON.stringify({ currency: this.currency, amount: this.zedsIn, at: this.quoteAt }),
-                })
-                    .then((r) => r.json().then((data) => (r.ok ? data : Promise.reject(data))))
+                this.post(cfg.url, { currency: this.currency, amount: this.zedsIn, at: this.quoteAt })
                     .then((data) => {
                         this.result = data.text;
                         this.balance = data.balance;
                         this.history.unshift(data.line);
+                        this.finished = cfg.missions.some((m) => data.done.includes(m.id) && !this.done.includes(m.id));
                         this.done = data.done;
+                        this.missionDone = data.missionDone;
                         this.step = 'done';
                     })
                     .catch((data) => { this.error = (data && data.message) || cfg.t.error; this.step = 'form'; })

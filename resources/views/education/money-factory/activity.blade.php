@@ -21,7 +21,6 @@
 
     @if ($task)
         <article class="zm-task{{ $task->done ? ' is-done' : '' }}" id="zm-task">
-            <p class="zm-task-tag">{{ __('engagement.easy_tag') }} · {{ __('engagement.easy_' . $task->position) }} · {{ __('engagement.easy_badge', ['badge' => __('badges.engagement')]) }}</p>
             @foreach ($task->steps() as $step)<p>{{ $step }}</p>@endforeach
             <p class="zm-task-goal" @if (!$task->done) style="display:none" @endif data-done>✓ {{ __('money_tasks.done') }}</p>
         </article>

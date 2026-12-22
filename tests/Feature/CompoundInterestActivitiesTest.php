@@ -85,6 +85,11 @@ class CompoundInterestActivitiesTest extends TestCase
         }
         // the student's own rate: in November the Intermediate's Money Market pays 6 % (from its third month)
         $this->assertSame(trans_choice('compound.rule72.a_years', 12, ['n' => 12]), $this->rightOptions('task_8', $student)[3]);   // 72 ÷ 6%
+
+        // Daniel, 2026-12-22: "explain better with an amount like 1000 zed and the result of 2000 zed. And it's compound interest or not?"
+        $this->actingAs($student)->get(route('task.page', ['task' => 'task-8']))->assertOk()
+            ->assertSee('In 24 years, your Ƶ 1,000 become about Ƶ 2,000.')->assertSee('Ƶ 2,033')   // 1,000 × 1.03^24
+            ->assertSee('The rule of 72 is for compound interest')->assertSee('you would have just Ƶ 1,720');
     }
 
     public function test_the_page_keeps_the_answers_on_the_server_and_grades_them(): void

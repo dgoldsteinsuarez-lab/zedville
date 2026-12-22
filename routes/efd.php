@@ -33,6 +33,7 @@ Route::get('/money-factory', [\App\Http\Controllers\MoneyFactoryController::clas
 Route::get('/money-factory/money-supply', [\App\Http\Controllers\MoneyFactoryController::class, 'supply'])->name('money-factory.supply');
 Route::get('/money-factory/too-little-or-too-much', [\App\Http\Controllers\MoneyFactoryController::class, 'circulation'])->name('money-factory.circulation');
 Route::get('/money-factory/how-money-gets-in', [\App\Http\Controllers\MoneyFactoryController::class, 'enter'])->name('money-factory.enter');
+Route::post('/money-factory/guess', [\App\Http\Controllers\MoneyFactoryController::class, 'guess'])->name('money-factory.guess');
 Route::post('/money-factory/exchange', [\App\Http\Controllers\MoneyFactoryController::class, 'exchange'])->name('money-factory.exchange');
 Route::get('/money-factory/tracker', [\App\Http\Controllers\MoneyFactoryController::class, 'tracker'])->name('money-factory.tracker');
 Route::post('/money-factory/tracker/answers', [\App\Http\Controllers\MoneyFactoryController::class, 'trackerAnswers'])->name('money-factory.tracker.answers');

@@ -16,7 +16,7 @@
 @php
     $billerData = $billers->mapWithKeys(fn ($b) => [$b->id => ['name' => $b->name, 'label' => txn_text($b->name), 'number' => $b->account_number, 'amount' => (float) $b->amount]]);
     $fromDefault = old('from_account', $accounts['current']['from']);
-    $memoNeeded = $easyActivities->contains(fn ($activity) => !$activity->done);
+    $memoNeeded = $easyActivities->isNotEmpty();
     $date = fn ($d) => $d->copy()->locale(app()->getLocale())->isoFormat('LL');
     $texts = [
         'send' => __('bank_ui.summary_send', ['amount' => '{amount}', 'name' => '{name}']),

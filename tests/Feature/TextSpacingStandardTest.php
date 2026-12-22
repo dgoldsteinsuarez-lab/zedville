@@ -47,7 +47,8 @@ class TextSpacingStandardTest extends TestCase
         $this->assertStringNotContainsString('minmax(max(240px', $theme);
 
         $survey = File::get(resource_path('views/surveys/_styles.blade.php'));
-        $this->assertStringContainsString('.zvq-options { display: grid; gap: 8px; }', $survey);
+        $this->assertMatchesRegularExpression('/\.zvq-options \{[^}]*display: grid; gap: var\(--g, 10px\); \}/', $survey);
+        $this->assertDoesNotMatchRegularExpression('/\.zvq-options \{[^}]*grid-template-columns/', $survey);
         $this->assertStringNotContainsString('(100% - 30px) / 4', $survey);
         $this->assertStringNotContainsString('repeat(5, minmax(0, 1fr))', $survey);
 

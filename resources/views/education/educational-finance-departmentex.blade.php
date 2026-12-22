@@ -572,16 +572,25 @@
                                 </a>
                               @endif
                             @endforeach
-                            @foreach($easyActivities as $easy)
-                              @if($easy->position == 'required')
+                            {{-- the Zedville missions: several are one choice, and one is enough (Daniel, 2026-12-22: "debo poder elegir individualmente cada una") --}}
+                            @php $missions = $easyActivities->where('position', 'required'); @endphp
+                            @if ($missions->count() > 1)
+                              <a href="{{ \App\Support\Missions::url() }}">
+                                <div class="blackboardFiled">
+                                  <div style="font-size: var(--bb-text); text-align: center;">🎯 {{ __('engagement.missions_choose') }}</div>
+                                  @if ($days = $bbDays($missions->max('until')))<div class="bb-days">{{ $days }}</div>@endif
+                                </div>
+                              </a>
+                            @else
+                              @foreach($missions as $easy)
                                 <a href="{{ $easy->studentUrl() }}">
                                   <div class="blackboardFiled">
                                     <div style="font-size: var(--bb-text); text-align: center;">{{ $easy->studentTitle() }}</div>
                                     @if ($days = $bbDays($easy->until))<div class="bb-days">{{ $days }}</div>@endif
                                   </div>
                                 </a>
-                              @endif
-                            @endforeach
+                              @endforeach
+                            @endif
 
                             <!-- <div class="blackboardFiled"></div>
                                 <div class="blackboardFiled"></div>
@@ -1134,6 +1143,14 @@
   </style>
 @endsection
 @push('scripts')
+  <script>
+    // Back in the browser shows the page as it was, with missions already done still on the board
+    // (Daniel, 2026-12-22: "It did not disappear after finishing them"): load it again.
+    window.addEventListener('pageshow', (e) => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      if (e.persisted || (nav && nav.type === 'back_forward')) location.reload();
+    });
+  </script>
   <script>
     window.citizenName = "{{ auth()->user()->display_name }}";
     // Texts for efd.js (Ms. Rodriguez at the reception) in the student's language.

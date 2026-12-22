@@ -15,10 +15,9 @@ use Illuminate\Console\Command;
  * fine, up to 99% of the salary spent, with its letter
  * (App\Services\MonthEndPenaltyService, Daniel 2026-11-07).
  *
- * Skips: non-students, students who chose a plan and students on approved
- * Autopilot that month (it would punish an approved absence). Accounts created
- * this month too, since 2026-11-07: "el primer mes también debe haber
- * penalización".
+ * Skips: non-students, students who chose a plan, students on approved
+ * Autopilot that month (it would punish an approved absence) and, since
+ * 2026-12-22, bank accounts opened this month (WantsPlanService::isNewCitizen).
  *
  * Only scheduled when config('zedville.auto_penalty') is true (env
  * ZEDVILLE_AUTO_PENALTY). Default is a dry run:
