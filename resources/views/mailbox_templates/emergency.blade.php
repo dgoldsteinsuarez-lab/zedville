@@ -14,7 +14,7 @@
     <p><strong>{{ __('mail.dear', ['name' => $user->display_name]) }}</strong></p>
     <p><strong>{{ __('emergency.kinds.' . $e->kind . '.title') }}.</strong> {{ __('emergency.kinds.' . $e->kind . '.text') }}</p>
     <p>{{ __('mail.emergency.' . (['none' => 'no_insurance', 'waiting' => 'waiting', 'deductible' => 'deductible', 'covered' => 'insured'][$e->cover() ?? ''] ?? 'cost'), $money) }}</p>
-    <p>{{ __('mail.emergency.due', ['date' => $e->due_on->copy()->locale(app()->getLocale())->isoFormat('LL'), 'activity' => __('emergency.title')]) }}</p>
+    <p>{{ \App\Support\Hybrid::text('mail.emergency.due', fn ($l) => ['date' => $e->due_on->copy()->locale($l)->isoFormat('LL'), 'activity' => __('emergency.title', [], $l)]) }}</p>
     @unless (\App\Support\Hybrid::on())
         <p>{{ __('mail.emergency.why') }}</p>
     @endunless

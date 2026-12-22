@@ -4,7 +4,7 @@
 @if ($priceRiseSince)
     <div class="zp-banner" role="note">
         <span aria-hidden="true">📈</span>
-        <span>{{ __('prices.banner', ['month' => $priceRiseSince->copy()->locale(app()->getLocale())->isoFormat('MMMM'), 'index' => \App\Services\PriceRise::pct(\App\Services\PriceRise::INDEX, false)]) }}</span>
+        <span>{{ \App\Support\Hybrid::text('prices.banner', fn ($l) => ['month' => $priceRiseSince->copy()->locale($l)->isoFormat('MMMM'), 'index' => \App\Services\PriceRise::pct(\App\Services\PriceRise::INDEX, false)]) }}</span>
         <a href="{{ route('prices.index') }}">{{ __('prices.banner_link') }}</a>
     </div>
     <style>

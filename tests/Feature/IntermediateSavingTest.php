@@ -123,6 +123,31 @@ class IntermediateSavingTest extends TestCase
         $this->assertNull($bank->moneyMarketLock($rookie));   // nothing spent yet
     }
 
+    /** Daniel, 2026-12-22: Spending 4 is optional from the Intermediate on; what isn't spent is for savings. */
+    public function test_an_intermediate_can_save_the_money_instead_of_a_plan(): void
+    {
+        Carbon::setTestNow(Carbon::create(2026, 12, 27, 10, 0, 0, 'Europe/Berlin'));
+        $user = $this->student();
+        BankAccount::where('student_id', $user->id)->update(['created_at' => '2026-11-10']);
+        $this->assertNull(app(BankTransferService::class)->moneyMarketLock($user));   // the plan isn't one of the tasks here
+
+        $cheapest = zeds(min(array_column(WantsPlanService::box($user)['offers']->all(), 'total')));
+        $this->assertStringContainsString($cheapest, WantsPlanService::box($user)['save']);
+        $this->actingAs($user)->get(route('dashboard'))->assertOk()->assertSee('Choose a plan or save the money.')->assertSee('No plan: I\'ll save');
+
+        $this->postJson(route('wants-plan.later'))->assertStatus(409);
+        $this->postJson(route('wants-plan.save'))->assertOk()
+            ->assertJson(['saved' => "You keep at least {$cheapest}. Move it to your savings in the bank before you spend it on something else."]);
+        $this->assertSame(['save', null], array_values((array) DB::table('wants_plan_choices')->where('user_id', $user->id)->first(['kind', 'wants_plan_id'])));
+
+        // once a month: not asked again until January, nothing charged
+        $this->postJson(route('wants-plan.save'))->assertStatus(409);
+        $this->assertFalse(WantsPlanService::showsBox($user));
+        $this->assertSame(0, DB::table('wants_plan_charges')->where('user_id', $user->id)->count());
+        Carbon::setTestNow(Carbon::create(2027, 1, 2, 10, 0, 0, 'Europe/Berlin'));
+        $this->assertTrue(WantsPlanService::showsBox($user));
+    }
+
     public function test_spending_4_is_the_intermediates_own_plans_about_thirteen_percent(): void
     {
         $class = $this->classAt('Intermediate', 'Beach Day');

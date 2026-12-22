@@ -12,8 +12,22 @@ class WantsPlanController extends Controller
     {
         // one plan, nothing else (Daniel, 2026-10-31: "solo eligen una actividad de Spending 4")
         $data = $request->validate(['plan_id' => ['required', 'integer']]);
-        abort_unless(WantsPlanService::needsChoice($request->user()), 409);
+        abort_unless(WantsPlanService::canChoose($request->user()), 409);
 
         return response()->json(WantsPlanService::choose($request->user(), (int) $data['plan_id']));
+    }
+
+    /** No plan this month, the money is for savings (from the Intermediate on, 2026-12-22). */
+    public function save(Request $request)
+    {
+        return response()->json(WantsPlanService::saveInstead($request->user()));
+    }
+
+    /** Another day: only in the month the bank account was opened (2026-12-22). */
+    public function later(Request $request)
+    {
+        WantsPlanService::postpone($request->user());
+
+        return response()->json(['ok' => true]);
     }
 }

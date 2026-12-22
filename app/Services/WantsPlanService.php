@@ -14,6 +14,7 @@ use App\Models\WantsPlanChoice;
 use App\Support\Hybrid;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -34,7 +35,10 @@ use Illuminate\Support\Facades\DB;
  * the month's shopping from the consumer survey and the monthly donation of
  * 4-6% (DonationService), a student who does it all spends about 85-93% and
  * keeps the rest; one who chooses no plan is fined up to 99%
- * (MonthEndPenaltyService).
+ * (MonthEndPenaltyService) - before the Intermediate. From the Intermediate on
+ * the plan is a choice: whoever takes none saves the money, without a fine
+ * (Daniel, 2026-12-22: "en intermediate, podemos hacer Spending 4 opcional y si
+ * no lo hace, dejarlo para el ahorro").
  *
  * The four come one from each price level of those plans, the same for the
  * whole class, the next four every month. A plan is for the whole month,
@@ -87,28 +91,77 @@ class WantsPlanService
     }
 
     /**
-     * Whether the student still has to choose this month - not once fined for not choosing (MonthEndPenaltyService),
-     * nor in the month the bank account was opened (isNewCitizen).
+     * Whether the student can still choose this month: nothing chosen yet, not fined for it either
+     * (MonthEndPenaltyService), and not on the day the bank account is opened - that day is to look around
+     * the city (Daniel, 2026-12-22: "letting the student less options to discover the page ... it's like
+     * cutting their wings from start"; the box came up in the middle of the activation).
      */
-    public static function needsChoice(?User $user): bool
+    public static function canChoose(?User $user): bool
     {
         return $user && (int) $user->role === 4
-            && !self::isNewCitizen($user)
             && !WantsPlanChoice::where('user_id', $user->id)->where('month', self::month())->exists()
-            && BankAccount::where('student_id', $user->id)->exists()
+            && BankAccount::where('student_id', $user->id)->where('created_at', '<', today())->exists()
             && WantsPlan::where('is_active', true)->exists()
             && !MonthEndPenaltyService::finedThisMonth($user->id);
     }
 
-    /**
-     * The month a citizen's bank account was opened has no plan and no fine for it: the first money is to
-     * look around, the supermarket and the mall included (Daniel, 2026-12-22: "letting the student less
-     * options to discover the page ... it's like cutting their wings from start"). The box came up in the
-     * middle of the activation and took Ƶ 260 before the student had seen the city.
-     */
+    /** Whether the student still has to choose this month: before the Intermediate, where the plan is Required. */
+    public static function needsChoice(?User $user): bool
+    {
+        return self::canChoose($user) && self::isRequired($user);
+    }
+
+    /** From the Intermediate on the plan is optional: the money can be saved instead. */
+    public static function isRequired(User $user): bool
+    {
+        return self::kindFor($user) !== 'mid';
+    }
+
+    /** The month the citizen's bank account was opened: the choice can be left for another day (postpone). */
     public static function isNewCitizen(User $user): bool
     {
         return BankAccount::where('student_id', $user->id)->where('created_at', '>=', now()->startOfMonth())->exists();
+    }
+
+    /** "Choose later": in a new citizen's first month, until the last day, when the fine comes. */
+    public static function canPostpone(User $user): bool
+    {
+        return !now()->isLastOfMonth() && self::needsChoice($user) && self::isNewCitizen($user);
+    }
+
+    /** The box doesn't come back today. */
+    public static function postpone(User $user): void
+    {
+        abort_unless(self::canPostpone($user), 409);
+        Cache::put(self::laterKey($user), true, now()->endOfDay());
+    }
+
+    private static function laterKey(User $user): string
+    {
+        return 'wants-plan-later:' . $user->id . ':' . today()->toDateString();
+    }
+
+    /** Whether the box comes up now. */
+    public static function showsBox(?User $user): bool
+    {
+        return self::canChoose($user) && !Cache::has(self::laterKey($user));
+    }
+
+    /** No plan this month, the money is for savings: from the Intermediate on. */
+    public static function saveInstead(User $user): array
+    {
+        abort_unless(self::canChoose($user) && !self::isRequired($user), 409);
+        $offers = self::offers($user);
+        WantsPlanChoice::firstOrCreate(['user_id' => $user->id, 'month' => self::month()],
+            ['kind' => 'save', 'offered' => $offers->pluck('id')->all(), 'total' => 0]);
+
+        return ['saved' => __('plans.saved_text', ['amount' => zeds(self::cheapest($offers, $user))])];
+    }
+
+    /** What the cheapest of these plans costs this month: the least a student without a plan keeps. */
+    private static function cheapest(Collection $offers, User $user): float
+    {
+        return (float) $offers->map(fn ($p) => self::cost($p, $user) * count(self::schedule($p)))->min();
     }
 
     /** low, high or mid: the Spending 4 the student's class has. */
@@ -259,12 +312,22 @@ class WantsPlanService
         return __(count($days) > 1 ? 'plans.on_days' : 'plans.on_day', ['days' => $list, 'month' => $days[0]->copy()->locale($locale ?? app()->getLocale())->isoFormat('MMMM')], $locale);
     }
 
-    /** What the box shows: the class's kind and its four plans. */
+    /**
+     * What the box shows: the class's kind, its four plans, and what a student without a plan can do -
+     * save the money ('save', from the Intermediate on) or choose another day ('later', a new citizen).
+     */
     public static function box(User $user): array
     {
+        $offers = self::offers($user);
+        $last = now()->endOfMonth();
+
         return [
             'kind' => self::kindFor($user),
-            'offers' => self::offers($user)->map(fn ($p) => self::card($p, $user))->values(),
+            'offers' => $offers->map(fn ($p) => self::card($p, $user))->values(),
+            'save' => self::isRequired($user) ? null : __('plans.save_text', ['amount' => zeds(self::cheapest($offers, $user))]),
+            'later' => self::canPostpone($user)
+                ? Hybrid::text('plans.later_text', fn ($lang) => ['date' => self::dates([$last], $lang)])
+                : null,
         ];
     }
 

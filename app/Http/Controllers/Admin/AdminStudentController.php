@@ -135,24 +135,23 @@ class AdminStudentController extends Controller
         ]);
         $email = $request->email;
         $emailDomain = substr(strrchr($email, "@"), 1); // Gets everything after '@'
-        // Check if domain exists in school_domains
-        $domainExists = \App\Models\SchoolDomain::where('school_domain', $emailDomain)->exists();
-        if (!$domainExists) {
+        // The address decides the school, as when a student registers (2026-12-22: the form's "Schools" list was
+        // ignored whenever a school was selected at the top, and nothing checked that the class was that school's).
+        $school = SchoolDomain::where('school_domain', $emailDomain)->first();
+        $viewer = Auth::user();
+        if (!$school || (!$viewer->isSuperAdmin() && (int) $school->id !== (int) $viewer->sid)) {
             return redirect()->back()
-                ->withErrors(['email' => 'Your school domain is not authorised to register.'])
+                ->withErrors(['email' => $school ? 'This address belongs to another school.' : "No school has the domain @{$emailDomain}. Add it first in School Domain."])
                 ->withInput();
         }
-        //Generate Cityzen ID
-        $year = now()->year;
-        $userCount = User::where('role', '4')->count() + 1;
-        //$userCount = User::count() + 1;
-        $formattedNumber = str_pad($userCount, 4, '0', STR_PAD_LEFT);
-        $cityzenId = "ZV-{$year}-{$formattedNumber}";
-        //Generate Cityzen ID
+        if ($request->grade && !SchoolClass::where('id', $request->grade)->where('sid', (string) $school->id)->exists()) {
+            return redirect()->back()
+                ->withErrors(['grade' => "This class isn't in {$school->school_name}, the school of @{$emailDomain}."])
+                ->withInput();
+        }
+        $cityzenId = User::nextCitizenId();
         $user = User::create([
-            'sid' => session()->has('selected_school')
-                ? session('selected_school')
-                : $request->school,
+            'sid' => $school->id,
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
@@ -166,6 +165,6 @@ class AdminStudentController extends Controller
             'grade' => $request->grade ?: null,
         ]);
         MailboxScheduler::scheduleForEvent('registration', $user->id);
-        return redirect('admin/student')->with('success', 'Student details Created successfully.');
+        return redirect('admin/student')->with('success', "{$user->name} added to {$school->school_name}. Give the student the class code and this password: they finish the account in Register.");
     }
 }

@@ -317,7 +317,7 @@ class BankController extends Controller
         }
 
         $message = $first && $first->gt(now())
-            ? __('flash.transfer_scheduled', ['date' => $first->locale(app()->getLocale())->isoFormat('LL')])
+            ? \App\Support\Hybrid::text('flash.transfer_scheduled', fn ($l) => ['date' => $first->copy()->locale($l)->isoFormat('LL')])
             : __('flash.transfer_done');
         // out of the Money Market: what its early withdrawal fee was
         if (!empty($result['fee'])) {
@@ -426,7 +426,7 @@ class BankController extends Controller
         DonationService::remember($user, $npo);
 
         $message = match (true) {
-            $first->gt(now()) => __('flash.donation_scheduled', ['date' => $first->locale(app()->getLocale())->isoFormat('LL')]),
+            $first->gt(now()) => \App\Support\Hybrid::text('flash.donation_scheduled', fn ($l) => ['date' => $first->copy()->locale($l)->isoFormat('LL')]),
             $result['ok'] => __('flash.donation_paid'),
             default => __('flash.donation_first_failed'),
         };
@@ -525,7 +525,7 @@ class BankController extends Controller
         }
 
         $message = $first && $first->gt(now())
-            ? __('flash.bill_scheduled_on', ['date' => $first->locale(app()->getLocale())->isoFormat('LL')])
+            ? \App\Support\Hybrid::text('flash.bill_scheduled_on', fn ($l) => ['date' => $first->copy()->locale($l)->isoFormat('LL')])
             : __('flash.bill_paid');
 
         return redirect()->route('bank.transfer', ['to' => 'bill'])->with('success', e($message));

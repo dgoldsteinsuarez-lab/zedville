@@ -169,6 +169,20 @@ class User extends Authenticatable
     }
 
     /**
+     * The next free Citizen ID, "ZV-2026-0011". Counting students breaks as soon as one is deleted - it would
+     * hand out an existing ID again - so it keeps going until the ID is unused.
+     */
+    public static function nextCitizenId(): string
+    {
+        $number = self::where('role', 4)->count() + 1;
+        do {
+            $id = 'ZV-' . now()->year . '-' . str_pad((string) $number++, 4, '0', STR_PAD_LEFT);
+        } while (self::where('citizenId', $id)->exists());
+
+        return $id;
+    }
+
+    /**
      * Check if user is Student
      */
     public function isStudent(): bool

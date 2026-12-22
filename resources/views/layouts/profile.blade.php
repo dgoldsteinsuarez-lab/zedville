@@ -743,8 +743,9 @@
             $hasQuizToday = $viewingAs || \App\Models\LoginQuizAttempt::where('user_id', auth()->id())
                 ->whereDate('created_at', now()->toDateString())
                 ->exists();
-            // the plan of the month, after the question of the day (2026-10-31)
-            $wantsPlanBox = !$viewingAs && \App\Services\WantsPlanService::needsChoice(auth()->user())
+            // the plan of the month, after the question of the day (2026-10-31) - never in the middle of the
+            // activation (2026-12-22)
+            $wantsPlanBox = !$viewingAs && !request()->routeIs('CitizenActivation.*') && \App\Services\WantsPlanService::showsBox(auth()->user())
                 ? \App\Services\WantsPlanService::box(auth()->user())
                 : null;
         @endphp

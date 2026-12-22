@@ -92,15 +92,7 @@ class RegisteredUserController extends Controller
                 ->withErrors(['classCode' => 'Invalid class code.'])
                 ->withInput();
         }
-        //Generate Cityzen ID
-        $year = now()->year;
-        // Next free number: counting students breaks as soon as one is deleted, which
-        // would hand out an existing ID again, so keep going until the ID is unused.
-        $userCount = User::where('role', '4')->count() + 1;
-        do {
-            $cityzenId = 'ZV-' . $year . '-' . str_pad($userCount++, 4, '0', STR_PAD_LEFT);
-        } while (User::where('citizenId', $cityzenId)->exists());
-        //Generate Cityzen ID
+        $cityzenId = User::nextCitizenId();
 
         $user = User::create([
             'sid' => $sid,

@@ -12,7 +12,7 @@ return [
     'q1' => 'Qu\'est-ce qui t\'a le plus aidé ce mois-ci ?',
     'q1_options' => [
         'Mettre de l\'argent de côté le jour du salaire',
-        'Choisir un plan du mois pas cher',
+        'Choisir un plan du mois pas cher, ou aucun',
         'Dépenser moins pour le reste',
         'Je n\'ai pas pu épargner ce mois-ci',
     ],
@@ -20,7 +20,7 @@ return [
     'q2_options' => [
         'Mettre un peu plus de côté sur mon livret',
         'Virer de l\'argent sur mon compte à terme',
-        'Choisir un plan moins cher',
+        'Choisir un plan moins cher, ou aucun',
         'Continuer pareil',
     ],
     'choose_both' => 'Choisis une réponse à chaque question.',

@@ -10,7 +10,7 @@ use App\Models\User;
  * and the levels after it save as much as they can instead of sharing the
  * salary 50/30/20 (Daniel, 2026-11-03/08): the share for the Emergency Fund is
  * theirs to choose, the Money Market asks only for the month's tasks, Spending
- * 4 is about 15% of the salary and "How much have I saved?" replaces the Match.
+ * 4 is about 15% of the salary and optional (2026-12-22), and "How much have I saved?" replaces the Match.
  */
 class Level
 {

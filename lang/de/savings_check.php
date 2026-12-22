@@ -12,7 +12,7 @@ return [
     'q1' => 'Was hat dir diesen Monat am meisten geholfen?',
     'q1_options' => [
         'Am Zahltag Geld zur Seite legen',
-        'Einen günstigen Monatsplan wählen',
+        'Einen günstigen Monatsplan oder keinen wählen',
         'Weniger für anderes ausgeben',
         'Diesen Monat konnte ich nichts sparen',
     ],
@@ -20,7 +20,7 @@ return [
     'q2_options' => [
         'Etwas mehr für den Notgroschen zurücklegen',
         'Geld auf mein Geldmarktkonto überweisen',
-        'Einen günstigeren Plan wählen',
+        'Einen günstigeren oder keinen Plan wählen',
         'Alles so lassen',
     ],
     'choose_both' => 'Wähle bei jeder Frage eine Antwort.',

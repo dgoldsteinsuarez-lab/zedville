@@ -47,10 +47,10 @@
                             <option value="{{ $code }}" @selected(old('default_language', 'en') === $code)>{{ $languageName }}</option>
                         @endforeach
                     </select>
-                    <div class="form-check mt-1">
-                        <input type="checkbox" class="form-check-input" style="appearance: auto; -webkit-appearance: checkbox" name="language_mode" value="locked" id="newGradeLocked" @checked(old('language_mode') === 'locked')>
-                        <label class="form-check-label small" for="newGradeLocked">Lock it (students can't switch)</label>
-                    </div>
+                    <select name="language_mode" class="form-control mt-1" aria-label="Can students change the language?">
+                        <option value="free">Students can switch</option>
+                        <option value="locked" @selected(old('language_mode') === 'locked')>Only this language</option>
+                    </select>
                 </div>
                 {{-- Daniel, 2026-10-31: "where can I add a grade with a language for A2/B1
                      level or hybrid here?" - right when the Grade is added, like the language. --}}

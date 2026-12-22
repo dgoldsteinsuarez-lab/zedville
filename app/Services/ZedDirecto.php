@@ -162,7 +162,7 @@ class ZedDirecto
             return 'zd_amount';
         }
         if ($way === 'in' && ($lock = app(BankTransferService::class)->moneyMarketLock($user))) {
-            return $lock === 'mm_locked_day' ? 'zd_locked_day' : 'zd_locked_tasks';
+            return 'zd_' . substr($lock, 3);   // zd_locked_day, zd_locked_tasks or zd_locked_activities
         }
 
         return DB::transaction(function () use ($user, $way, $amount) {

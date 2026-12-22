@@ -138,6 +138,8 @@ Route::get('/login-quiz/today',   [LoginQuizController::class, 'getTodayQuestion
 Route::post('/login-quiz/submit', [LoginQuizController::class, 'submit'])->name('login.quiz.submit')->middleware('auth');
 // the plan of the month, chosen once a month after the question of the day (2026-10-31)
 Route::post('/wants-plan/choose', [\App\Http\Controllers\WantsPlanController::class, 'choose'])->name('wants-plan.choose')->middleware('auth');
+Route::post('/wants-plan/save', [\App\Http\Controllers\WantsPlanController::class, 'save'])->name('wants-plan.save')->middleware('auth');
+Route::post('/wants-plan/later', [\App\Http\Controllers\WantsPlanController::class, 'later'])->name('wants-plan.later')->middleware('auth');
 
 //City Mood & Profile Mood
 Route::get('/city-mood',   [MoodController::class, 'city_mood'])->name('city-mood')->middleware('auth');

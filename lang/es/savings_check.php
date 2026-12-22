@@ -12,7 +12,7 @@ return [
     'q1' => '¿Qué te ha ayudado más este mes?',
     'q1_options' => [
         'Apartar dinero el día del sueldo',
-        'Elegir un plan del mes barato',
+        'Elegir un plan del mes barato, o ninguno',
         'Gastar menos en otras cosas',
         'Este mes no he podido ahorrar',
     ],
@@ -20,7 +20,7 @@ return [
     'q2_options' => [
         'Apartar un poco más para mi fondo',
         'Pasar dinero a mi cuenta remunerada',
-        'Elegir un plan más barato',
+        'Elegir un plan más barato, o ninguno',
         'Seguir igual',
     ],
     'choose_both' => 'Elige una respuesta en cada pregunta.',

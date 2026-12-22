@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\AutopilotPeriod;
 use App\Models\Grade;
 use App\Models\SchoolClass;
+use App\Models\SchoolDomain;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -155,6 +156,32 @@ class AutopilotAndGradeLanguageTest extends TestCase
         // A student in the Tutor's Class now sees French.
         $student = $this->student($myClass);
         $this->actingAs($student)->get(route('profile.edit'))->assertOk()->assertSee('Pilote automatique');
+    }
+
+    /** Daniel, 2026-12-22: "que el tutor pueda elegir si solo quiere un idioma, o si le permite al alumno cambiar de idiomas". */
+    public function test_a_tutor_chooses_one_language_or_lets_the_students_switch(): void
+    {
+        $school = SchoolDomain::create(['school_name' => 'Zedville Academy', 'school_code' => 'ZED1', 'school_domain' => 'zedville-academy.test']);
+        $class = $this->classIn($this->grade($school->id));
+        $tutor = $this->tutorOf($class);
+        $student = $this->student($class);
+        $save = fn (string $mode) => $this->actingAs($tutor)->put(route('admin.tutor.class-language', $class->id),
+            ['default_language' => 'es', 'language_mode' => $mode, 'language_level' => 'standard'])->assertRedirect();
+
+        // on the tutor's Dashboard, with a link to the form in My Students
+        $this->actingAs($tutor)->withSession(['selected_school' => (string) $school->id])->get(url('admin/dashboard'))
+            ->assertOk()->assertSee('Students can switch')->assertSee('admin/my-students#language-' . $class->id, false);
+        $this->get(route('admin.tutor.my-students'))->assertOk()
+            ->assertSee('id="language-' . $class->id . '"', false)->assertSee('Yes, students can switch')->assertSee('No, only this language');
+
+        $save('locked');
+        $this->get(url('admin/dashboard'))->assertOk()->assertSee('Only this language');
+        $this->actingAs($student->fresh())->post(route('language.switch'), ['language' => 'fr'])->assertForbidden();
+        $this->get(route('profile.edit'))->assertOk()->assertSee('Piloto automático')->assertDontSee(route('language.switch'));
+
+        $save('free');
+        $this->actingAs($student->fresh())->post(route('language.switch'), ['language' => 'fr'])->assertRedirect();
+        $this->get(route('profile.edit'))->assertOk()->assertSee('Pilote automatique')->assertSee(route('language.switch'));
     }
 
     public function test_a_new_class_starts_with_its_grade_language_and_the_classes_screen_keeps_it(): void

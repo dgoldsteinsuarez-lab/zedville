@@ -22,7 +22,7 @@
     <p class="zd-note">{{ __('zeddirecto.other_bank') }}</p>
 
     @unless ($open)
-        <section class="zd-card"><p style="margin:0">{{ __('zeddirecto.not_yet', ['month' => $opensOn->copy()->locale(app()->getLocale())->isoFormat('MMMM')]) }}</p></section>
+        <section class="zd-card"><p style="margin:0">{{ \App\Support\Hybrid::text('zeddirecto.not_yet', fn ($l) => ['month' => $opensOn->copy()->locale($l)->isoFormat('MMMM')]) }}</p></section>
     @else
         <section class="zd-card" aria-labelledby="zd-compare">
             <h2 id="zd-compare">{{ __('zeddirecto.compare_title') }}</h2>

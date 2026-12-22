@@ -86,6 +86,7 @@ class Hybrid
     /**
      * A text whose values are words too ("Exchange Ƶ 150 into euros"): each side gets them in its own
      * language. $values receives the language of the side; __() alone would put "en euros" in the English.
+     * Its short version ("<key>_hy") when it has one, as in App\Support\HybridTranslator.
      */
     public static function text(string $key, callable $values): string
     {
@@ -93,6 +94,8 @@ class Hybrid
         if (!self::on()) {
             return __($key, $values($locale));
         }
+
+        $key = app('translator')->has($key . '_hy', 'en') ? $key . '_hy' : $key;
 
         return self::mix(__($key, self::without(fn () => $values($locale)), $locale), __($key, $values('en'), 'en'));
     }

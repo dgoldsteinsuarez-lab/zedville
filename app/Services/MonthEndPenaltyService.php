@@ -22,9 +22,10 @@ use Illuminate\Support\Facades\DB;
  * spending is 99% of the salary - "la multa asciende hasta llegar en total a
  * 99% del salario, incluyendo los 50Z". A letter from the City Hall says why:
  * the salary is to prepare for the future and, like any adult citizen, they
- * have obligations. Not in the month the bank account was opened (2026-12-22,
- * WantsPlanService::isNewCitizen; it was "the first month too"). Whoever chose a plan pays nothing,
+ * have obligations. The first month too. Whoever chose a plan pays nothing,
  * however much is left ("no quiero que haya castigo si no mueve el dinero").
+ * From the Intermediate on the plan is optional, so there is no fine: what
+ * isn't spent is for savings (Daniel, 2026-12-22).
  *
  * Before (2026-11-03) the bank chose a plan for them and added a penalty up to
  * 95% - "en vez de wants ... no se ajustaría a la realidad".
@@ -39,8 +40,8 @@ class MonthEndPenaltyService
 
     /**
      * Fines one student, at most once a month. Returns what was charged, or
-     * null when the student chose a plan, is on Autopilot or has no bank
-     * account.
+     * null when the student chose a plan, needs none (Intermediate on), is on
+     * Autopilot or has no bank account.
      *
      * @return array{fine: float}|null
      */

@@ -297,17 +297,61 @@ class WantsPlanTest extends TestCase
         $this->assertSame('charged', WantsPlanCharge::value('status'));
     }
 
-    /** Daniel, 2026-12-22: "letting the student less options to discover the page ... cutting their wings from start". */
-    public function test_a_new_citizen_has_no_plan_until_the_next_month(): void
+    /**
+     * Daniel, 2026-12-22: "letting the student less options to discover the page ... cutting their wings from
+     * start". The day the bank account is opened nothing is asked; that month the choice can wait for another day.
+     */
+    public function test_a_new_citizen_isnt_asked_on_the_first_day_and_can_leave_it_for_another_day(): void
     {
         $student = $this->student($this->classWith('Cosy Winter'));
         BankAccount::where('student_id', $student->id)->update(['created_at' => now()]);
 
-        $this->assertFalse(WantsPlanService::needsChoice($student));
+        $this->assertFalse(WantsPlanService::showsBox($student));
         $this->actingAs($student)->postJson(route('wants-plan.choose'), ['plan_id' => WantsPlanService::offers($student)->first()->id])->assertStatus(409);
+        $this->postJson(route('wants-plan.later'))->assertStatus(409);
 
-        Carbon::setTestNow('2026-12-01 08:00');
+        Carbon::setTestNow('2026-11-04 08:00');
+        $this->assertTrue(WantsPlanService::showsBox($student));
+        $this->assertSame('You can look around the city first. If you still have no plan on 30 November, the City Hall charges you a high fine.',
+            WantsPlanService::box($student)['later']);
+        $this->assertNull(WantsPlanService::box($student)['save']);
+        $this->get(route('dashboard'))->assertOk()->assertSee('zv-plan-none', false)->assertSee('Choose another day');
+        $this->postJson(route('wants-plan.save'))->assertStatus(409);   // before the Intermediate it is Required
+
+        // an activation left half done isn't interrupted
+        $this->followingRedirects()->get(route('CitizenActivation.consumerProfile'))->assertOk()->assertViewIs('citizen-activation.salary-authorization')->assertDontSee('wantsPlanPopup()', false);
+
+        // not again today, tomorrow yes - and still to be chosen
+        $this->postJson(route('wants-plan.later'))->assertOk();
+        $this->assertFalse(WantsPlanService::showsBox($student));
         $this->assertTrue(WantsPlanService::needsChoice($student));
+        $this->get(route('dashboard'))->assertOk()->assertDontSee('wantsPlanPopup()', false);
+        Carbon::setTestNow('2026-11-05 08:00');
+        $this->assertTrue(WantsPlanService::showsBox($student));
+
+        // on the last day it can't wait, nor in the next months
+        foreach (['2026-11-30 08:00', '2026-12-01 08:00'] as $day) {
+            Carbon::setTestNow($day);
+            $this->assertTrue(WantsPlanService::showsBox($student));
+            $this->assertNull(WantsPlanService::box($student)['later']);
+            $this->postJson(route('wants-plan.later'))->assertStatus(409);
+        }
+    }
+
+    public function test_choose_another_day_in_every_language_and_in_a_hybrid_class(): void
+    {
+        $class = $this->classWith('Cosy Winter');
+        $student = $this->student($class);
+        BankAccount::where('student_id', $student->id)->update(['created_at' => now()->subDay()]);
+
+        foreach (['es' => 'Si el 30 de noviembre sigues sin plan', 'fr' => 'toujours pas de plan le 30 novembre', 'de' => 'Wenn du am 30. November noch keinen Plan hast'] as $lang => $text) {
+            $class->update(['default_language' => $lang, 'language_level' => 'standard']);
+            $this->actingAs($student->fresh())->get(route('dashboard'))->assertOk()->assertSee($text);
+        }
+        $class->update(['default_language' => 'es', 'language_level' => 'hybrid']);
+        $this->actingAs($student->fresh())->get(route('dashboard'))->assertOk()
+            ->assertSee('Sin plan el 30 de noviembre: multa alta del ayuntamiento.')->assertSee('No plan on 30 November: a high City Hall fine.')
+            ->assertSee('Tu plan para noviembre')->assertSee('Your plan for November')->assertDontSee('look around the city first');
     }
 
     public function test_a_plan_chosen_before_any_money_is_paid_with_the_first_salary(): void

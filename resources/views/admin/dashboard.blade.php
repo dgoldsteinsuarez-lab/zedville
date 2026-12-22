@@ -155,6 +155,14 @@
                         </p>
                         <p class="small mb-3"><strong>Students:</strong> {{ $grade->students_count }}</p>
                         @if (auth()->user()->isTutor())
+                            {{-- the language of each of the tutor's classes, theirs to choose (Daniel, 2026-12-22) --}}
+                            @foreach ($grade->classes as $class)
+                                <p class="small mb-2">
+                                    <strong>Language{{ $grade->classes->count() > 1 ? ' of ' . $class->name : '' }}:</strong>
+                                    @include('tutor.partials.class-language', ['class' => $class])
+                                    <a href="{{ url('admin/my-students') . '#language-' . $class->id }}">Change</a>
+                                </p>
+                            @endforeach
                             {{-- a tutor has no access to the grade's settings: straight to the class --}}
                             <a href="{{ url('admin/my-students') . '#class-' . $grade->classes->first()->id }}" class="btn btn-sm btn-primary">My students</a>
                         @else

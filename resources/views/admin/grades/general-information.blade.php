@@ -333,26 +333,8 @@
                             <input type="text" class="form-control" name="classCode" id="editClassCode">
                         </div>
                         <hr>
-                        <div class="mb-3">
-                            <label class="form-label">Default language</label>
-                            <select name="default_language" id="editClassDefaultLanguage" class="form-control">
-                                @foreach (config('zedville.languages') as $code => $languageName)
-                                    <option value="{{ $code }}">{{ $languageName }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="form-check">
-                            <input type="checkbox" class="form-check-input" style="appearance: auto; -webkit-appearance: checkbox" name="language_mode" value="locked" id="editClassLocked">
-                            <label class="form-check-label" for="editClassLocked">Lock to this language (students can't switch)</label>
-                        </div>
-                        <div class="mb-3 mt-3">
-                            <label class="form-label">Language level</label>
-                            <select name="language_level" id="editClassLanguageLevel" class="form-control">
-                                <option value="standard">Standard</option>
-                                <option value="beginner">Beginner (A2/B1 - simpler wording)</option>
-                                <option value="hybrid">Hybrid (English + this language)</option>
-                            </select>
-                        </div>
+                        {{-- filled in by the Edit button's script below --}}
+                        @include('admin.partials.language-fields', ['settings' => [], 'idPrefix' => 'editClass'])
                     </div>
                     <div class="modal-footer justify-content-center">
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -382,9 +364,9 @@ document.querySelectorAll('.edit-class-btn').forEach(function (btn) {
         document.getElementById('editClassForm').action = '{{ url('admin/grade/edit') }}/' + this.dataset.id;
         document.getElementById('editClassName').value = this.dataset.name;
         document.getElementById('editClassCode').value = this.dataset.code;
-        document.getElementById('editClassDefaultLanguage').value = this.dataset.defaultLanguage || 'en';
-        document.getElementById('editClassLocked').checked = this.dataset.languageMode === 'locked';
-        document.getElementById('editClassLanguageLevel').value = this.dataset.languageLevel || 'standard';
+        document.getElementById('editClassLanguage').value = this.dataset.defaultLanguage || 'en';
+        document.getElementById(this.dataset.languageMode === 'locked' ? 'editClassModeLocked' : 'editClassModeFree').checked = true;
+        document.getElementById('editClassLevel').value = this.dataset.languageLevel || 'standard';
     });
 });
 

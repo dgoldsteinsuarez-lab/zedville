@@ -16,8 +16,9 @@ use Illuminate\Console\Command;
  * (App\Services\MonthEndPenaltyService, Daniel 2026-11-07).
  *
  * Skips: non-students, students who chose a plan, students on approved
- * Autopilot that month (it would punish an approved absence) and, since
- * 2026-12-22, bank accounts opened this month (WantsPlanService::isNewCitizen).
+ * Autopilot that month (it would punish an approved absence), the Intermediate
+ * and later levels, where the plan is optional (2026-12-22), and bank accounts
+ * opened today, whose plan can't be chosen yet.
  *
  * Only scheduled when config('zedville.auto_penalty') is true (env
  * ZEDVILLE_AUTO_PENALTY). Default is a dry run:

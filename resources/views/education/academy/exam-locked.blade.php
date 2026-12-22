@@ -44,7 +44,7 @@
         <p class="text-lg font-semibold mb-1">{{ __('exams.not_open_title') }}</p>
         <p class="text-gray-600 mb-0">{{ __('exams.not_open_text') }}</p>
         @if ($session && $session->closed_at === null && $session->exam_date->isFuture())
-            <p class="text-gray-600 mt-2 mb-0">{{ __('exams.opens_on', ['date' => $session->exam_date->locale(app()->getLocale())->isoFormat('LL')]) }}</p>
+            <p class="text-gray-600 mt-2 mb-0">{{ \App\Support\Hybrid::text('exams.opens_on', fn ($l) => ['date' => $session->exam_date->copy()->locale($l)->isoFormat('LL')]) }}</p>
         @endif
     @endif
 </div>

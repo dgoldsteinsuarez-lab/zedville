@@ -13,7 +13,10 @@
         plans that reach it with that activity's budget are offered; or <strong>High Spending 4</strong>, on its own: every plan more than {{ round(\App\Services\WantsPlanService::HIGH_MIN * 100) }}%
         (Ƶ {{ number_format(\App\Services\WantsPlanService::HIGH_MIN * $salary, 2) }}). Classes from the <strong>Intermediate</strong> on have their own plans:
         with the Low Spending activity about {{ round(\App\Services\WantsPlanService::MID_TOTAL * 100) }}% (Ƶ {{ number_format(\App\Services\WantsPlanService::MID_TOTAL * $salary, 2) }}),
-        because they save as much as they can and give 4-6% to a charity.
+        because they save as much as they can and give 4-6% to a charity. There the plan is <strong>optional</strong>: a student can keep the
+        money for savings instead, without a fine. Before the Intermediate it is Required: whoever has no plan on the last day of the month
+        pays the City Hall's fine, up to 99% of the salary. The plans come up from the day after the bank account is opened, and in that
+        first month the student can leave the choice for another day.
         A plan is a Want, paid from the current account; a payment there's no money for waits and is paid as soon as there is -
         at the latest right after the next salary (the student is told when).
     </p>

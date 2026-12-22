@@ -12,7 +12,7 @@ return [
     'q1' => 'What helped you most this month?',
     'q1_options' => [
         'Putting money aside on payday',
-        'Choosing a cheap plan of the month',
+        'Choosing a cheap plan of the month, or none',
         'Spending less on other things',
         'I couldn\'t save this month',
     ],
@@ -20,7 +20,7 @@ return [
     'q2_options' => [
         'Put a bit more aside for my fund',
         'Move money to my Money Market Account',
-        'Choose a cheaper plan',
+        'Choose a cheaper plan, or none',
         'Keep it the same',
     ],
     'choose_both' => 'Choose an answer for each question.',

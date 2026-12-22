@@ -250,27 +250,18 @@
                                                         <label for="email" class="form-label">Email</label>
                                                         <input type="text" class="form-control mb-3" id="email" name="email"
                                                             placeholder="Write your email here">
+                                                        {{-- the address decides the school (AdminStudentController::add_student) --}}
+                                                        <div class="form-text">The address decides the school:
+                                                            {{ $schools->when(!auth()->user()->isSuperAdmin(), fn ($s) => $s->where('id', auth()->user()->sid))->map(fn ($s) => '@' . $s->school_domain . ' (' . $s->school_name . ')')->implode(', ') }}.</div>
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="form-group mab-20">
-                                                        <label for="school" class="form-label">Schools</label>
-                                                        <select class="form-select" id="school" name="school">
-                                                            <option value="">Select School</option>
-                                                            @foreach($schools as $school)
-                                                                <option value="{{ $school->id }}">{{ $school->school_name }}
-                                                                </option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-6">
-                                                    <div class="form-group mab-20">
-                                                        <label for="profession" class="form-label">Grade Level</label>
+                                                        <label for="country" class="form-label">Class</label>
                                                         <select class="form-select" id="country" name="grade">
-                                                            <option value="">Select Grade</option>
+                                                            <option value="">Select Class</option>
                                                             @foreach($grades as $grade)
-                                                                <option value="{{ $grade->id }}" {{ @$student->gradeRelation && @$student->gradeRelation->id == $grade->id ? 'selected' : '' }}>{{ $grade->name }}</option>
+                                                                <option value="{{ $grade->id }}">{{ $grade->name }}</option>
                                                             @endforeach
                                                         </select>
                                                     </div>
@@ -289,13 +280,6 @@
 
 
 
-                                                <div class="col-lg-12">
-                                                    <div class="form-group mab-20">
-                                                        <label for="email" class="form-label">Address</label>
-                                                        <input type="tel" class="form-control mb-3" id=""
-                                                            placeholder="Write your address..">
-                                                    </div>
-                                                </div>
                                                 <div class="col-lg-12">
                                                     <div class="form-group mab-20">
                                                         <label for="addStudentPassword" class="form-label">Password</label>

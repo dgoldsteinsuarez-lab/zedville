@@ -32,6 +32,18 @@ return [
     'catch_up' => 'Die schon vergangenen Samstage werden heute bezahlt.',
     'paid_today_amount' => 'Heute bezahlt: :amount',
     'cost_once' => ':cost diesen Monat',
+    // from the Intermediate on the plan is optional: the money can be saved instead (2026-12-22)
+    'subtitle_free' => 'Was machst du diesen Monat? Wähle einen Plan oder spare das Geld. Ein Plan ist ein Wunsch, also zahlst du ihn von deinem Girokonto.',
+    'save' => 'Kein Plan: Ich spare',
+    'save_text' => 'Du musst keinen Plan wählen. Ohne Plan bleiben dir mindestens :amount zum Sparen.',
+    'save_text_hy' => 'Ohne Plan bleiben dir mindestens :amount zum Sparen.',
+    'saved_title' => 'Diesen Monat kein Plan',
+    'saved_text' => 'Dir bleiben mindestens :amount. Überweise das Geld in der Bank auf eins deiner Sparkonten, bevor du es für etwas anderes ausgibst.',
+    'saved_text_hy' => 'Dir bleiben mindestens :amount: Überweise sie in der Bank auf eins deiner Sparkonten.',
+    // a new citizen's first month: it can wait until the last day (:date "on 31 December")
+    'later' => 'An einem anderen Tag wählen',
+    'later_text' => 'Du kannst dir zuerst die Stadt ansehen. Wenn du :date noch keinen Plan hast, berechnet dir das Rathaus eine hohe Strafgebühr.',
+    'later_text_hy' => 'Ohne Plan :date: hohe Strafgebühr des Rathauses.',
     // the plan of the month as an activity: its fine when it isn't chosen (MonthEndPenaltyService)
     'activity' => 'Monatsplan',
 ];

@@ -138,8 +138,8 @@ class BankTransferService
 
     /**
      * Why money can't go into the Money Market account yet (a flash.* key), or null:
-     * from the 26th, with the month's tasks done - the plan of the month and every
-     * Required activity (Daniel, 2026-11-04: "solo puede pasar el dinero a Money
+     * from the 26th, with the month's tasks done - the plan of the month (before the
+     * Intermediate, where it is optional) and every Required activity (Daniel, 2026-11-04: "solo puede pasar el dinero a Money
      * Market si ha finalizado las tareas"). Money there can't be taken by the
      * month-end fine, so nobody hides it there first. It also asked for 91% of
      * the salary spent; from the Intermediate on the tasks were enough (2026-11-08),
@@ -152,7 +152,14 @@ class BankTransferService
             return 'mm_locked_day';
         }
 
-        return WantsPlanService::needsChoice($user) || app(ActivityFineService::class)->pending($user)->isNotEmpty() ? 'mm_locked_tasks' : null;
+        if (WantsPlanService::needsChoice($user)) {
+            return 'mm_locked_tasks';
+        }
+        if (app(ActivityFineService::class)->pending($user)->isEmpty()) {
+            return null;
+        }
+
+        return WantsPlanService::isRequired($user) ? 'mm_locked_tasks' : 'mm_locked_activities';
     }
 
     /**

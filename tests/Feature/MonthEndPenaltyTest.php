@@ -6,6 +6,8 @@ use App\Models\ActivityFine;
 use App\Models\ActivityFineSetting;
 use App\Models\AutopilotPeriod;
 use App\Models\BankAccount;
+use App\Models\Grade;
+use App\Models\GradeLevel;
 use App\Models\Mailbox;
 use App\Models\SchoolClass;
 use App\Models\Transaction1;
@@ -125,17 +127,29 @@ class MonthEndPenaltyTest extends TestCase
         $this->assertFalse(WantsPlanService::needsChoice($user));
     }
 
-    /** Daniel, 2026-12-22: the first month is to discover the city (it was "the first month too"). */
-    public function test_not_in_the_month_the_bank_account_was_opened(): void
+    /** Daniel, 2026-11-07: "el primer mes también debe haber penalización" - but not on the day the account is opened, when no plan can be chosen yet. */
+    public function test_the_first_month_too_but_not_the_day_the_bank_account_was_opened(): void
     {
         $newcomer = $this->student([], '2026-11-20');
+        $today = $this->student([], '2026-11-30 09:00');
 
-        $this->artisan('penalty:apply --write')->assertSuccessful();
-        $this->assertSame(0, Transaction1::where('user_id', $newcomer->id)->where('category', 'Fine')->count());
-
-        Carbon::setTestNow('2026-12-31 23:50');
         $this->artisan('penalty:apply --write')->assertSuccessful();
         $this->assertSame(1, Transaction1::where('user_id', $newcomer->id)->where('category', 'Fine')->count());
+        $this->assertSame(0, Transaction1::where('user_id', $today->id)->where('category', 'Fine')->count());
+    }
+
+    /** Daniel, 2026-12-22: "en intermediate, podemos hacer Spending 4 opcional y si no lo hace, dejarlo para el ahorro". */
+    public function test_from_the_intermediate_on_the_plan_is_optional_and_there_is_no_fine(): void
+    {
+        foreach (['Rookie' => 1, 'Intermediate' => 0, 'Advance' => 0] as $level => $fines) {
+            $grade = Grade::create(['name' => 'Grade ' . $level, 'sid' => 1, 'grade_level_id' => GradeLevel::where('name', 'like', $level . '%')->orderBy('sort_order')->value('id')]);
+            $user = $this->student(['grade_id' => $grade->id]);
+
+            $this->assertTrue(WantsPlanService::canChoose($user), $level);
+            app(MonthEndPenaltyService::class)->apply($user);
+            $this->assertSame($fines, ActivityFine::where('student_id', $user->id)->count(), $level);
+            $this->assertSame($fines, Mailbox::where('student_id', $user->id)->count(), $level);
+        }
     }
 
     public function test_never_on_autopilot(): void

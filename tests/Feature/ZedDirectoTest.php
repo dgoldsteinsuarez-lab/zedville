@@ -10,16 +10,15 @@ use App\Models\SavingsTransaction;
 use App\Models\SchoolClass;
 use App\Models\Transaction1;
 use App\Models\User;
-use App\Models\WantsPlanChoice;
 use App\Services\Finhero\QuizTasks;
 use App\Services\LedgerService;
 use App\Services\PriceRise;
 use App\Services\SavingsLedger;
-use App\Services\WantsPlanService;
 use App\Services\ZedDirecto;
 use App\Support\Level;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
@@ -108,8 +107,13 @@ class ZedDirectoTest extends TestCase
         // like the Money Market: from the 26th, the month's tasks done
         $this->assertSame('zd_locked_day', $zd->move($student, 'in', 500));
         $this->setDay('2026-06-27');
-        $this->assertSame('zd_locked_tasks', $zd->move($student, 'in', 500));
-        WantsPlanChoice::create(['user_id' => $student->id, 'month' => WantsPlanService::month(), 'kind' => 'plan', 'total' => 0]);
+        // the month's Required activities; the plan of the month is optional here (2026-12-22)
+        $event = DB::table('calendar_events')->insertGetId(['sid' => '1', 'classId' => $student->grade, 'title' => 'Needs, Wants & Savings Match',
+            'position' => 'required', 'start' => '2026-06-02', 'end' => '2026-07-01', 'created_at' => now(), 'updated_at' => now()]);
+        $this->assertSame('zd_locked_activities', $zd->move($student, 'in', 500));
+        $this->assertStringNotContainsString('plan', __('flash.zd_locked_activities'));
+        DB::table('activity_completions')->insert(['student_id' => $student->id, 'activity_id' => $event, 'activity_type' => 'mba',
+            'completed_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
         $this->assertNull($zd->move($student, 'in', 500));
         $this->assertSame('insufficient_balance', $zd->move($student, 'out', 600));
         $this->assertNull($zd->move($student, 'out', 200));

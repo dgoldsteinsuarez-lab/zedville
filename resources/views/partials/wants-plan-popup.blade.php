@@ -5,7 +5,8 @@
      una actividad de Spending 4"). Four plans of the class's Spending 4 -
      Low or High (App\Services\WantsPlanService) - and one is chosen. Opens
      once the mood and the question of the day are done; it can't be closed
-     without a choice.
+     without a choice. Since 2026-12-22 a choice is also: no plan, the money is
+     saved (from the Intermediate on), or another day (a new citizen's first month).
      Expects $wantsPlanBox, $hasMoodToday, $hasQuizToday. --}}
 <div x-data="wantsPlanPopup()" x-init="init()">
     <div x-show="open" x-transition.opacity class="fixed w-full h-full z-100 overflow-y-auto top-0 left-0 overflow-x-hidden themeModal" style="display:none;">
@@ -17,8 +18,8 @@
                         <span class="zv-plan-icon" aria-hidden="true">🎟️</span>
                         <div>
                             <span class="zv-plan-label">{{ match ($wantsPlanBox['kind']) { 'high' => 'High Spending 4', 'mid' => 'Spending 4', default => 'Low Spending 4' } }}</span>
-                            <h4>{{ __('plans.title', ['month' => now()->locale(app()->getLocale())->isoFormat('MMMM')]) }}</h4>
-                            <p>{{ __('plans.subtitle') }}</p>
+                            <h4>{{ \App\Support\Hybrid::text('plans.title', fn ($lang) => ['month' => now()->locale($lang)->isoFormat('MMMM')]) }}</h4>
+                            <p>{{ __($wantsPlanBox['save'] ? 'plans.subtitle_free' : 'plans.subtitle') }}</p>
                         </div>
                     </div>
                     <div class="zv-plan-grid">
@@ -39,11 +40,30 @@
                         @endforeach
                     </div>
 
+                    @if ($wantsPlanBox['save'])
+                        <div class="zv-plan-none">
+                            <p>{{ $wantsPlanBox['save'] }}</p>
+                            <button type="button" :disabled="saving" @click="without(@js(route('wants-plan.save')))">{{ __('plans.save') }}</button>
+                        </div>
+                    @elseif ($wantsPlanBox['later'])
+                        <div class="zv-plan-none">
+                            <p>{{ $wantsPlanBox['later'] }}</p>
+                            <button type="button" :disabled="saving" @click="without(@js(route('wants-plan.later')))">{{ __('plans.later') }}</button>
+                        </div>
+                    @endif
+
                     <p class="zv-plan-error" x-show="error" x-text="error"></p>
                 </div>
 
                 <div x-show="result" class="zv-plan-done">
-                    <template x-if="result">
+                    <template x-if="result && result.saved">
+                        <div>
+                            <div class="zv-plan-done-icon" aria-hidden="true">🐷</div>
+                            <h4>{{ __('plans.saved_title') }}</h4>
+                            <p x-text="result.saved"></p>
+                        </div>
+                    </template>
+                    <template x-if="result && !result.saved">
                         <div>
                             <div class="zv-plan-done-pics"><img :src="result.image" alt=""></div>
                             <h4>{{ __('plans.chosen_title') }}</h4>
@@ -87,6 +107,13 @@
         font-size: 14px; cursor: pointer; }
     .zv-plan-choose:hover { background: #016950; }
     .zv-plan-choose:disabled { opacity: .6; cursor: wait; }
+    .zv-plan-none { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 14px; padding: 10px 14px;
+        border-radius: 12px; background: #EEF9F5; }
+    .zv-plan-none p { margin: 0; font-size: 14px; line-height: 1.45; color: #333; }
+    .zv-plan-none button { flex: none; padding: 9px 20px; border: 1px solid #00A47D; border-radius: 999px; background: #fff; color: #016950;
+        font-weight: 700; font-size: 14px; cursor: pointer; }
+    .zv-plan-none button:hover { background: #00A47D; color: #fff; }
+    .zv-plan-none button:disabled { opacity: .6; cursor: wait; }
     .zv-plan-error { margin: 10px 0 0; color: #B42318; font-size: 13px; }
     .zv-plan-done { max-width: 560px; margin: 0 auto; text-align: center; }
     .zv-plan-done-pics { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
@@ -99,7 +126,7 @@
         border: 1px solid #FED7AA; border-radius: 12px; background: #FFF7ED; color: #7C2D12; line-height: 1.45; text-align: left; }
     .zv-plan-done .zv-plan-choose { margin-top: 10px; max-width: 260px; }
     @media (max-width: 1100px) { .zv-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .zv-plan-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .zv-plan-grid { grid-template-columns: 1fr; } .zv-plan-none { flex-wrap: wrap; } .zv-plan-none button { width: 100%; } }
 </style>
 <script>
     window.wantsPlanPopup = function () {
@@ -121,20 +148,34 @@
                     }
                 }, 300);
             },
-            choose(id) {
+            post(url, body, done) {
                 if (this.saving) return;
-                this.saving = id;
+                this.saving = body.plan_id || true;
                 this.error = '';
-                fetch(@json(route('wants-plan.choose')), {
+                fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json',
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
-                    body: JSON.stringify({ plan_id: id }),
+                    body: JSON.stringify(body),
                 })
                     .then((r) => r.ok ? r.json() : Promise.reject(r))
-                    .then((data) => { this.result = data; })
+                    .then(done)
                     .catch(() => { this.error = this.T.error; })
                     .finally(() => { this.saving = false; });
+            },
+            choose(id) {
+                this.post(@json(route('wants-plan.choose')), { plan_id: id }, (data) => { this.result = data; });
+            },
+            // no plan: the money is saved (what it says next), or another day (just closes)
+            without(url) {
+                this.post(url, {}, (data) => {
+                    if (data.saved) {
+                        this.result = data;
+                    } else {
+                        this.open = false;
+                        window.__planDone = true;
+                    }
+                });
             },
         };
     };

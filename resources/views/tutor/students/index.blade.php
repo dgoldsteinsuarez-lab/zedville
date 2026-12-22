@@ -25,22 +25,13 @@
                 </span>
             </div>
             {{-- The class language starts as the Grade's choice; the Tutor can
-                 change it for this class (Daniel, 2026-10-22). --}}
-            <details class="border-bottom px-3 py-2">
-                <summary class="small">
+                 change it for this class (Daniel, 2026-10-22). The Dashboard's
+                 "Change" opens it (#language-{id}). --}}
+            <details class="border-bottom px-3 py-2" id="language-{{ $class->id }}">
+                <summary>
                     <strong>Language:</strong>
-                    {{ config('zedville.languages')[$class->default_language ?? 'en'] ?? strtoupper($class->default_language ?? 'en') }}
-                    @if (($class->language_mode ?? 'free') === 'locked')
-                        <span class="badge bg-warning text-dark">&#128274; locked</span>
-                    @else
-                        <span class="text-muted">(students can switch)</span>
-                    @endif
-                    @if (($class->language_level ?? 'standard') === 'beginner')
-                        <span class="badge bg-info text-dark">Beginner</span>
-                    @elseif (($class->language_level ?? 'standard') === 'hybrid')
-                        <span class="badge bg-success">Hybrid + English</span>
-                    @endif
-                    <span class="text-primary ms-1">Change</span>
+                    @include('tutor.partials.class-language', ['class' => $class])
+                    <span class="btn btn-sm btn-outline-primary ms-2">Change</span>
                 </summary>
                 <form method="POST" action="{{ route('admin.tutor.class-language', $class->id) }}" class="pt-3" style="max-width: 520px">
                     @csrf
@@ -106,3 +97,13 @@
     @endforelse
 </div>
 @endsection
+
+@push('scripts')
+<script>
+// "Change" next to a class's language on the Dashboard lands here: its form open
+(function () {
+    const language = location.hash.startsWith('#language-') && document.getElementById(location.hash.slice(1));
+    if (language) language.open = true;
+})();
+</script>
+@endpush
