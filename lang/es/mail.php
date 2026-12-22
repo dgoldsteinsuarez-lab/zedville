@@ -75,8 +75,8 @@ return [
     // la carta del ayuntamiento por la multa de fin de mes (App\Services\MonthEndPenaltyService)
     'city-hall-fine' => [
         'subject' => 'Multa del ayuntamiento: tu plan de :month',
-        'what' => 'En :month no elegiste tu plan del mes, así que el ayuntamiento te ha cobrado una multa de :amount.',
-        'what_hy' => 'Multa del ayuntamiento de :amount: no elegiste tu plan de :month.',
+        'what' => 'En :month no elegiste tu plan del mes y gastaste menos del :share de tu sueldo, así que el ayuntamiento te ha cobrado una multa de :amount.',
+        'what_hy' => 'Multa del ayuntamiento de :amount: sin plan de :month y menos del :share gastado.',
         'why' => 'Recibes un sueldo para prepararte para el futuro y, como cualquier ciudadano adulto, tienes obligaciones. Si no las cumples, el ayuntamiento te descuenta de la cuenta lo que no gastaste del sueldo de ese mes, hasta el 99 %.',
         'next' => 'Para que no vuelva a pasar, elige tu plan cada mes: aparece al entrar, después de la Pregunta del día.',
         'next_hy' => 'Elige tu plan cada mes.',

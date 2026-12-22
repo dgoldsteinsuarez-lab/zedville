@@ -159,6 +159,10 @@ return [
     'donation_set' => 'Programmer le don',
     'donation_move_to' => 'À quelle association veux-tu le verser ?',
     'donation_change' => 'Changer d\'association',
+    // the charity the class's automation is about this month (App\Services\DonationService::cause)
+    'donation_cause' => 'L\'association du mois',
+    'donation_invite' => 'L\'association du mois : :name. Tu peux lui verser ton don ou le laisser tel quel.',
+    'donation_invite_hy' => 'Tu peux verser ton don à l\'association du mois : :name.',
     'summary_donate' => 'Tu donnes :amount chaque mois à « :name ».',
     'donation_until' => 'Jusqu\'au :date, la fin de l\'année scolaire. L\'année prochaine, tu le reprogrammes.',
     'donation_last' => 'Ton don de l\'année dernière : « :name », :amount par mois. Tu peux le garder ou le changer.',

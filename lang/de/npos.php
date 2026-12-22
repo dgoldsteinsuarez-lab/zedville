@@ -47,4 +47,5 @@ return [
         'invalid_amount' => 'Bitte gib einen gültigen Spendenbetrag ein.',
     ],
     'activity' => 'Monatliche Spende',
+    'another_charity' => 'Eine andere Organisation für deine Spende',
 ];

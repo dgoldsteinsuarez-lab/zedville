@@ -159,6 +159,10 @@ return [
     'donation_set' => 'Set up the donation',
     'donation_move_to' => 'Which charity do you want to move it to?',
     'donation_change' => 'Switch charity',
+    // the charity the class's automation is about this month (App\Services\DonationService::cause)
+    'donation_cause' => 'This month\'s charity',
+    'donation_invite' => 'This month\'s charity: :name. You can switch your donation to it or leave it as it is.',
+    'donation_invite_hy' => 'You can switch your donation to this month\'s charity: :name.',
     'summary_donate' => 'You give :amount every month to :name.',
     'donation_until' => 'Until :date, the end of the school year. Next school year you set it up again.',
     'donation_last' => 'Your donation last school year: :name, :amount a month. You can keep it or change it.',

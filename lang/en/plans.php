@@ -40,10 +40,6 @@ return [
     'saved_title' => 'No plan this month',
     'saved_text' => 'You keep at least :amount. Move it to your savings in the bank before you spend it on something else.',
     'saved_text_hy' => 'You keep at least :amount: move it to your savings in the bank.',
-    // a new citizen's first month: it can wait until the last day (:date "on 31 December")
-    'later' => 'Choose another day',
-    'later_text' => 'You can look around the city first. If you still have no plan :date, the City Hall charges you a high fine.',
-    'later_text_hy' => 'No plan :date: a high City Hall fine.',
     // the plan of the month as an activity: its fine when it isn't chosen (MonthEndPenaltyService)
     'activity' => 'Monthly plan',
 ];

@@ -128,14 +128,13 @@ class IntermediateSavingTest extends TestCase
     {
         Carbon::setTestNow(Carbon::create(2026, 12, 27, 10, 0, 0, 'Europe/Berlin'));
         $user = $this->student();
-        BankAccount::where('student_id', $user->id)->update(['created_at' => '2026-11-10']);
+        $this->finishActivation($user);
         $this->assertNull(app(BankTransferService::class)->moneyMarketLock($user));   // the plan isn't one of the tasks here
 
         $cheapest = zeds(min(array_column(WantsPlanService::box($user)['offers']->all(), 'total')));
         $this->assertStringContainsString($cheapest, WantsPlanService::box($user)['save']);
         $this->actingAs($user)->get(route('dashboard'))->assertOk()->assertSee('Choose a plan or save the money.')->assertSee('No plan: I\'ll save');
 
-        $this->postJson(route('wants-plan.later'))->assertStatus(409);
         $this->postJson(route('wants-plan.save'))->assertOk()
             ->assertJson(['saved' => "You keep at least {$cheapest}. Move it to your savings in the bank before you spend it on something else."]);
         $this->assertSame(['save', null], array_values((array) DB::table('wants_plan_choices')->where('user_id', $user->id)->first(['kind', 'wants_plan_id'])));

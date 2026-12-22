@@ -5,8 +5,8 @@
      una actividad de Spending 4"). Four plans of the class's Spending 4 -
      Low or High (App\Services\WantsPlanService) - and one is chosen. Opens
      once the mood and the question of the day are done; it can't be closed
-     without a choice. Since 2026-12-22 a choice is also: no plan, the money is
-     saved (from the Intermediate on), or another day (a new citizen's first month).
+     without a choice. From the Intermediate on a choice is also: no plan, the money
+     is saved (2026-12-22). A new citizen gets it once the activation is finished.
      Expects $wantsPlanBox, $hasMoodToday, $hasQuizToday. --}}
 <div x-data="wantsPlanPopup()" x-init="init()">
     <div x-show="open" x-transition.opacity class="fixed w-full h-full z-100 overflow-y-auto top-0 left-0 overflow-x-hidden themeModal" style="display:none;">
@@ -43,12 +43,7 @@
                     @if ($wantsPlanBox['save'])
                         <div class="zv-plan-none">
                             <p>{{ $wantsPlanBox['save'] }}</p>
-                            <button type="button" :disabled="saving" @click="without(@js(route('wants-plan.save')))">{{ __('plans.save') }}</button>
-                        </div>
-                    @elseif ($wantsPlanBox['later'])
-                        <div class="zv-plan-none">
-                            <p>{{ $wantsPlanBox['later'] }}</p>
-                            <button type="button" :disabled="saving" @click="without(@js(route('wants-plan.later')))">{{ __('plans.later') }}</button>
+                            <button type="button" :disabled="saving" @click="save()">{{ __('plans.save') }}</button>
                         </div>
                     @endif
 
@@ -166,16 +161,9 @@
             choose(id) {
                 this.post(@json(route('wants-plan.choose')), { plan_id: id }, (data) => { this.result = data; });
             },
-            // no plan: the money is saved (what it says next), or another day (just closes)
-            without(url) {
-                this.post(url, {}, (data) => {
-                    if (data.saved) {
-                        this.result = data;
-                    } else {
-                        this.open = false;
-                        window.__planDone = true;
-                    }
-                });
+            // no plan: the money is saved (what it says next)
+            save() {
+                this.post(@json(route('wants-plan.save')), {}, (data) => { this.result = data; });
             },
         };
     };

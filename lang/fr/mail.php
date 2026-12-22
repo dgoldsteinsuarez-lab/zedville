@@ -75,8 +75,8 @@ return [
     // la lettre de la mairie pour l'amende de fin de mois (App\Services\MonthEndPenaltyService)
     'city-hall-fine' => [
         'subject' => 'Amende de la mairie : ton plan de :month',
-        'what' => "En :month, tu n'as pas choisi ton plan du mois : la mairie t'a donc infligé une amende de :amount.",
-        'what_hy' => "Amende de la mairie de :amount : tu n'as pas choisi ton plan de :month.",
+        'what' => "En :month, tu n'as pas choisi ton plan du mois et tu as dépensé moins de :share de ton salaire : la mairie t'a donc infligé une amende de :amount.",
+        'what_hy' => "Amende de la mairie de :amount : pas de plan de :month et moins de :share dépensés.",
         'why' => "Tu reçois un salaire pour préparer ton avenir et, comme tout citoyen adulte, tu as des obligations. Si tu ne les respectes pas, la mairie prélève sur ton compte ce que tu n'as pas dépensé du salaire de ce mois, jusqu'à 99 %.",
         'next' => "Pour que cela ne se reproduise pas, choisis ton plan chaque mois : il apparaît quand tu te connectes, après la Question du jour.",
         'next_hy' => 'Choisis ton plan chaque mois.',

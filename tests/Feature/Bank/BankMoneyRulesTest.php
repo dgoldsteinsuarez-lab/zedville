@@ -340,8 +340,8 @@ class BankMoneyRulesTest extends TestCase
         $this->travelTo(now()->endOfMonth()->setTime(12, 0));
         [$a] = $this->student(4000);
         [$b] = $this->student(4000);
-        // the month the account was opened has no plan and no fine (2026-12-22): these are older
-        BankAccount::query()->update(['created_at' => now()->startOfMonth()->subMonth()]);
+        $this->finishActivation($a);
+        $this->finishActivation($b);
         AutopilotPeriod::create(['student_id' => $b->id, 'start_date' => now()->startOfMonth(), 'end_date' => now()->endOfMonth(), 'reason' => 'Ill', 'created_by' => $b->id]);
         $bank = app(\App\Http\Controllers\BankController::class);
         $statements = app(\App\Services\StatementGenerator::class);

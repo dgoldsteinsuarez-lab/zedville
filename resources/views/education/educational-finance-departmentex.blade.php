@@ -651,6 +651,14 @@
                                   <div style="font-size: var(--bb-text); text-align: center;">Engagement Badge Point</div>
                                 </div>
                               </div> -->
+                            @if($donationInvitation)
+                              <a href="{{ route('bank.transfer', ['to' => 'donation']) }}">
+                                <div class="blackboardFiled">
+                                  <div style="font-size: var(--bb-text); text-align: center; ">{{ __('npos.another_charity') }}</div>
+                                  @if ($days = $bbDays(now()->endOfMonth()))<div class="bb-days">{{ $days }}</div>@endif
+                                </div>
+                              </a>
+                            @endif
                             @if(optional($donationPosition)->optional == 1)
                               <a href="{{ route('bank.transfer', ['to' => 'donation']) }}">
                                 <div class="blackboardFiled">

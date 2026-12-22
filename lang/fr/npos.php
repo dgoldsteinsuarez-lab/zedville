@@ -47,4 +47,5 @@ return [
         'invalid_amount' => 'Saisis un montant de don valide.',
     ],
     'activity' => 'Don mensuel',
+    'another_charity' => 'Une autre association pour ton don',
 ];

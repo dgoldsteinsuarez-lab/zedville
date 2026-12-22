@@ -31,6 +31,7 @@ class Transfer extends Model
         'last_run_at',
         'runs',
         'failure',     // the flash.* key of why the last run failed
+        'donation_moved_at', // the last time a monthly donation went to another charity (App\Services\DonationService)
     ];
 
     protected $casts = [
@@ -39,6 +40,7 @@ class Transfer extends Model
         'end_date' => 'datetime',
         'next_run_at' => 'datetime',
         'last_run_at' => 'datetime',
+        'donation_moved_at' => 'datetime',
     ];
 
     public function user()

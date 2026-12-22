@@ -24,6 +24,17 @@ abstract class TestCase extends BaseTestCase
     }
 
     /**
+     * The rest of the activation of a student who has a bank account (CitizenActivationService): the
+     * salary, the bills and the survey. The plan of the month comes, and is fined, only after it.
+     */
+    protected function finishActivation(\App\Models\User $user): void
+    {
+        \App\Models\BankAccount::where('student_id', $user->id)->update(['primary_savings_account_amount' => 3952.40]);
+        \App\Models\AutoDebitRequest::firstOrCreate(['user_id' => $user->id, 'type' => 'Rent'], ['fullname' => $user->name]);
+        \App\Models\ConsumerSurvey::firstOrCreate(['user_id' => $user->id]);
+    }
+
+    /**
      * Points public_path() at a fresh temporary folder for this test, so a
      * test that uploads files doesn't leave them in the real public/uploads
      * and doesn't depend on that folder's permissions. Deleted afterwards.

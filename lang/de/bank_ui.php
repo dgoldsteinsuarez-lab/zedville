@@ -159,8 +159,12 @@ return [
     'donation_set' => 'Dauerauftrag einrichten',
     'donation_move_to' => 'Auf welche Organisation möchtest du sie umstellen?',
     'donation_change' => 'Organisation wechseln',
+    // the charity the class's automation is about this month (App\Services\DonationService::cause)
+    'donation_cause' => 'Organisation des Monats',
+    'donation_invite' => 'Organisation des Monats: :name. Du kannst deine Spende dorthin umstellen oder alles so lassen.',
+    'donation_invite_hy' => 'Du kannst deine Spende auf die Organisation des Monats umstellen: :name.',
     'summary_donate' => 'Du spendest jeden Monat :amount an „:name“.',
-    'donation_until' => 'Bis :date, dem Ende des Schuljahres. Im nächsten Schuljahr richtest du ihn neu ein.',
+    'donation_until' => 'Bis :date, dem Ende des Schuljahres. Im nächsten Schuljahr richtest du die Spende neu ein.',
     'donation_last' => 'Deine Spende im letzten Schuljahr: „:name“, :amount im Monat. Du kannst sie beibehalten oder ändern.',
     'saver_title' => 'Dein Erspartes in diesem Monat',
     'saver_saved' => ':percent deines Gehalts, auf deinem Notgroschen-Konto und deinem Geldmarktkonto.',

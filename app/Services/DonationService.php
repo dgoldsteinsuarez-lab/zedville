@@ -7,6 +7,7 @@ use App\Models\Beneficiary;
 use App\Models\Donation;
 use App\Models\Mailbox;
 use App\Models\Npo;
+use App\Models\SchoolClass;
 use App\Models\Transfer;
 use App\Models\User;
 use App\Support\Hybrid;
@@ -152,7 +153,34 @@ class DonationService
     /** Moves the donation to another charity: the only change it allows. */
     public function moveTo(Transfer $donation, Npo $npo): void
     {
-        $donation->update(['account_number' => trim((string) $npo->account_number), 'beneficiary_name' => $npo->name]);
+        $donation->update(['account_number' => trim((string) $npo->account_number), 'beneficiary_name' => $npo->name, 'donation_moved_at' => now()]);
+    }
+
+    /**
+     * The cause of the month: the charity the class's automation is about this month, another one each
+     * time (Daniel, 2026-12-22: "Donación diferentes, para evitar aburrimiento"). It is only marked among
+     * the others - the student chooses - and null in a month without a donation.
+     */
+    public static function cause(?User $user): ?Npo
+    {
+        $id = $user && $user->grade ? optional(SpendingAutomation::month(SchoolClass::find($user->grade)))->npo_id : null;
+
+        return $id ? self::charities()->firstWhere('id', $id) : null;
+    }
+
+    /**
+     * That charity, for a student whose monthly donation already runs since an earlier month and goes to
+     * another one: they are invited to move it, once a month and never obliged to.
+     */
+    public static function invitation(User $user): ?Npo
+    {
+        if (!($npo = self::cause($user)) || !($donation = self::active($user->id))) {
+            return null;
+        }
+        $month = now()->startOfMonth();
+
+        return $donation->created_at->lt($month) && !($donation->donation_moved_at && $donation->donation_moved_at->gte($month))
+            && self::digits($donation->account_number) !== self::digits($npo->account_number) ? $npo : null;
     }
 
     /**

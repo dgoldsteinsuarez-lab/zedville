@@ -51,7 +51,7 @@ class BankTransferService
     ];
 
     /**
-     * Not spending for the month-end fine (up to 99% of the salary, MonthEndPenaltyService):
+     * Not spending for the month-end fine (none from 91% of the salary, else up to 99%: MonthEndPenaltyService):
      * money moved between accounts or people, and an admin's corrections. The monthly 20% to
      * the Emergency Fund ('Savings') does count: it is the budget's savings part.
      */
@@ -139,7 +139,7 @@ class BankTransferService
     /**
      * Why money can't go into the Money Market account yet (a flash.* key), or null:
      * from the 26th, with the month's tasks done - the plan of the month (before the
-     * Intermediate, where it is optional) and every Required activity (Daniel, 2026-11-04: "solo puede pasar el dinero a Money
+     * Intermediate, where it is optional; or 91% of the salary spent) and every Required activity (Daniel, 2026-11-04: "solo puede pasar el dinero a Money
      * Market si ha finalizado las tareas"). Money there can't be taken by the
      * month-end fine, so nobody hides it there first. It also asked for 91% of
      * the salary spent; from the Intermediate on the tasks were enough (2026-11-08),
@@ -155,11 +155,9 @@ class BankTransferService
         if (WantsPlanService::needsChoice($user)) {
             return 'mm_locked_tasks';
         }
-        if (app(ActivityFineService::class)->pending($user)->isEmpty()) {
-            return null;
-        }
 
-        return WantsPlanService::isRequired($user) ? 'mm_locked_tasks' : 'mm_locked_activities';
+        // the plan is chosen or not needed: only the activities are left
+        return app(ActivityFineService::class)->pending($user)->isEmpty() ? null : 'mm_locked_activities';
     }
 
     /**

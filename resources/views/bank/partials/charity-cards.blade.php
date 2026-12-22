@@ -9,6 +9,7 @@
             @else
                 <span class="zb-npo-pic" aria-hidden="true"></span>
             @endif
+            @if (optional($donationCause)->id === $charity->id)<span class="zb-npo-cause">{{ __('bank_ui.donation_cause') }}</span>@endif
             <span class="zb-npo-text">
                 <b>{{ $npoName($charity) }}</b>
                 <span class="zb-num">{{ trim($charity->account_number) }}</span>

@@ -222,6 +222,8 @@ class EFDController extends Controller
         // the monthly donation (Daniel, 2026-11-08): on the board until the standing order is set up
         $donationPosition = \App\Services\DonationService::active($user->id) ? null : $running(DB::table('mba_position')
             ->where('activity_key', \App\Services\DonationService::KEY)->where('sid', $user->sid)->where('cid', $user->grade)->first());
+        // whoever has it set up: the month's cause, to move it there if they like (2026-12-22)
+        $donationInvitation = \App\Services\DonationService::invitation($user);
         //Check Event Avilable or not
         $today = Carbon::today();
         $hasHBAActivity = DB::table('calendar_events')
@@ -311,7 +313,7 @@ class EFDController extends Controller
         $fineAmount = \App\Models\ActivityFineSetting::current()->amount;
         // The Library on the picture opens the Library page, in chunks (Daniel, 2026-11-16: the
         // pop-up with every level's modules in one list was overwhelming).
-        return view('education.educational-finance-departmentex', compact('posters', 'mbaPosition', 'emmfundPosition', 'emergency', 'donationPosition','bankAccount', 'emmsavingsAmount', 'emergencyFundInterest', 'emmengercyfundtransactions', 'isBankAccountOpen', 'hbaPosition', 'lbaPosition', 'taskActivities', 'libraryActivities', 'completedActivities', 'easyActivities', 'efGoals', 'fineAmount'));
+        return view('education.educational-finance-departmentex', compact('posters', 'mbaPosition', 'emmfundPosition', 'emergency', 'donationPosition', 'donationInvitation', 'bankAccount', 'emmsavingsAmount', 'emergencyFundInterest', 'emmengercyfundtransactions', 'isBankAccountOpen', 'hbaPosition', 'lbaPosition', 'taskActivities', 'libraryActivities', 'completedActivities', 'easyActivities', 'efGoals', 'fineAmount'));
     }
     /**
      * Daniel, 2026-10-21: "the Match Needs and Wants, is the one called

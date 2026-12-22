@@ -16,6 +16,7 @@
         time brings the usual City Hall fine. The standing order runs to the end of the school year: assign Monthly Donation
         again at the start of the next one, and students set it up again (last year's charity and amount are filled in).
     </p>
+    @include('admin.spending._over-91')
     <div class="row">
         <div class="themeCard card card-custom card-stretch gutter-b mab-15">
             <div class="card-body pall-30">

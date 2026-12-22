@@ -92,6 +92,13 @@ class Kernel extends ConsoleKernel
                 ->withoutOverlapping();
         }
 
+        // The month's Spending activity and donation of the automated classes, on the
+        // 1st - and later for a class back from Autopilot (Daniel, 2026-12-22)
+        $schedule->command('automation:apply')
+            ->dailyAt('00:05')
+            ->name('spending-automation')
+            ->withoutOverlapping();
+
         // The fine for each Required activity not done in time, the day after its
         // deadline (Daniel, 2026-11-03). Its amount - 0 turns it off - is set in
         // Admin > Bank > Activity Fines.

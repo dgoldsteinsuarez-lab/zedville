@@ -75,8 +75,8 @@ return [
     // the City Hall's letter for the month-end fine (App\Services\MonthEndPenaltyService)
     'city-hall-fine' => [
         'subject' => 'City Hall fine: your plan for :month',
-        'what' => 'In :month you didn\'t choose your plan of the month, so the City Hall has charged you a fine of :amount.',
-        'what_hy' => 'City Hall fine of :amount: you didn\'t choose your plan for :month.',
+        'what' => 'In :month you didn\'t choose your plan of the month and you spent less than :share of your salary, so the City Hall has charged you a fine of :amount.',
+        'what_hy' => 'City Hall fine of :amount: no plan for :month and under :share spent.',
         'why' => 'You receive a salary to prepare for your future and, like any adult citizen, you have obligations. If you don\'t meet them, the City Hall takes from your account what you didn\'t spend of that month\'s salary, up to 99%.',
         'next' => 'So that it doesn\'t happen again, choose your plan every month: it appears when you log in, after the Daily Quiz.',
         'next_hy' => 'Choose your plan every month.',

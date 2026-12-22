@@ -6,6 +6,7 @@
     <div class="adminHeading">
         <h1 class="d-flex align-items-center gap-2 theme-text-dark fw-500 fs-16 mab-20">Spending Activity @include('admin.partials.level-badge')</h1>
     </div>
+    @include('admin.spending._over-91')
     <div class="row">
         <div class="themeCard card card-custom card-stretch gutter-b mab-15">
             <div class="card-body pall-30">

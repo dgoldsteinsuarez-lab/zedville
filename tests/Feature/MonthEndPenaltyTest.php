@@ -6,6 +6,7 @@ use App\Models\ActivityFine;
 use App\Models\ActivityFineSetting;
 use App\Models\AutopilotPeriod;
 use App\Models\BankAccount;
+use App\Models\ConsumerSurvey;
 use App\Models\Grade;
 use App\Models\GradeLevel;
 use App\Models\Mailbox;
@@ -51,6 +52,7 @@ class MonthEndPenaltyTest extends TestCase
         $account = BankAccount::create(['student_id' => $user->id, 'sid' => '1', 'student_name' => $user->name, 'student_email' => $user->email,
             'card_pin' => '1234', 'is_open_emergency_account' => 0, 'is_open_money_market_account' => 0]);
         BankAccount::whereKey($account->id)->update(['created_at' => $createdAt]);
+        $this->finishActivation($user);
         $salary = MonthEndPenaltyService::salary();
         Transaction1::create(['user_id' => $user->id, 'sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->startOfMonth()->addDays(5),
             'description' => 'Monthly Salary Credit - November 2026', 'type' => 'credit', 'category' => 'Income', 'amount' => $salary, 'balance' => $salary, 'is_penalty' => false]);
@@ -109,10 +111,39 @@ class MonthEndPenaltyTest extends TestCase
 
     public function test_the_fine_is_never_less_than_the_usual_fine(): void
     {
+        // under 91% spent there is always more than Ƶ 50 up to 99%: it only shows with a higher fine in Admin
+        ActivityFineSetting::query()->delete();
+        ActivityFineSetting::create(['amount' => 370, 'active_since' => '2026-10-01']);
         $user = $this->student();
-        LedgerService::post($user->id, 'debit', 'Needs', round(MonthEndPenaltyService::salary() * 0.985, 2), 'Rent', ['sid' => '1']);
+        LedgerService::post($user->id, 'debit', 'Needs', round(MonthEndPenaltyService::salary() * 0.905, 2), 'Rent', ['sid' => '1']);
 
-        $this->assertEquals(['fine' => 50.0], app(MonthEndPenaltyService::class)->apply($user));
+        $this->assertEquals(['fine' => 370.0], app(MonthEndPenaltyService::class)->apply($user));
+    }
+
+    /**
+     * Daniel, 2026-12-22: "si se la ha gastado en compras o donaciones, como podriamos hacer para que no reciba
+     * una multa, ya que ha cubierto el gasto mensual que quiero ... por encima de 91% de su salario".
+     */
+    public function test_whoever_has_spent_91_percent_of_the_salary_needs_no_plan_and_pays_no_fine(): void
+    {
+        $salary = MonthEndPenaltyService::salary();
+        $spend = function (User $user, float $share) use ($salary) {
+            LedgerService::post($user->id, 'debit', 'Needs', round($salary * 0.44, 2), 'Rent', ['sid' => '1']);
+            LedgerService::post($user->id, 'debit', 'Savings', round($salary * 0.20, 2), 'Auto Transfer to Emergency Fund', ['sid' => '1']);
+            LedgerService::post($user->id, 'debit', 'Donation', round($salary * 0.05, 2), 'Donation', ['sid' => '1']);
+            LedgerService::post($user->id, 'debit', 'Needs', ceil($salary * ($share - 0.69) * 100) / 100, 'Purchase at City Mall', ['sid' => '1']);
+        };
+        [$enough, $almost, $moved] = [$this->student(), $this->student(), $this->student()];
+        $spend($enough, 0.911);
+        $spend($almost, 0.905);
+        // money moved to a savings account or sent to a classmate isn't spent
+        LedgerService::post($moved->id, 'debit', 'Own Transfer', round($salary * 0.95, 2), 'Transfer to your Money Market Account', ['sid' => '1']);
+
+        $this->artisan('penalty:apply --write')->expectsOutputToContain($almost->display_name)->doesntExpectOutputToContain($enough->display_name . ':')->assertSuccessful();
+
+        $this->assertSame([0, 1, 1], array_map(fn ($user) => ActivityFine::where('student_id', $user->id)->count(), [$enough, $almost, $moved]));
+        $this->assertSame(0, Mailbox::where('student_id', $enough->id)->count());
+        $this->assertEqualsWithDelta($salary * (0.99 - 0.905), (float) ActivityFine::where('student_id', $almost->id)->value('amount'), 0.05);
     }
 
     public function test_it_is_charged_once_a_month_and_the_plan_is_no_longer_offered(): void
@@ -127,15 +158,20 @@ class MonthEndPenaltyTest extends TestCase
         $this->assertFalse(WantsPlanService::needsChoice($user));
     }
 
-    /** Daniel, 2026-11-07: "el primer mes también debe haber penalización" - but not on the day the account is opened, when no plan can be chosen yet. */
-    public function test_the_first_month_too_but_not_the_day_the_bank_account_was_opened(): void
+    /**
+     * Daniel, 2026-11-07: "el primer mes también debe haber penalización" - but not for whoever hasn't finished
+     * the activation: the plans come after it, so they haven't seen them (2026-12-22).
+     */
+    public function test_the_first_month_too_but_not_with_the_activation_half_done(): void
     {
         $newcomer = $this->student([], '2026-11-20');
-        $today = $this->student([], '2026-11-30 09:00');
+        $halfway = $this->student([], '2026-11-20');
+        ConsumerSurvey::where('user_id', $halfway->id)->delete();
 
         $this->artisan('penalty:apply --write')->assertSuccessful();
         $this->assertSame(1, Transaction1::where('user_id', $newcomer->id)->where('category', 'Fine')->count());
-        $this->assertSame(0, Transaction1::where('user_id', $today->id)->where('category', 'Fine')->count());
+        $this->assertSame(0, Transaction1::where('user_id', $halfway->id)->where('category', 'Fine')->count());
+        $this->assertSame(0, Mailbox::where('student_id', $halfway->id)->count());
     }
 
     /** Daniel, 2026-12-22: "en intermediate, podemos hacer Spending 4 opcional y si no lo hace, dejarlo para el ahorro". */
@@ -183,7 +219,7 @@ class MonthEndPenaltyTest extends TestCase
 
         $this->assertSame('Multa: actividad no hecha – Plan del mes', TransactionText::forStudent('Fine: activity not done - Monthly plan'));
         $this->assertStringStartsWith('Multa del ayuntamiento: tu plan de noviembre', $letter->subject);
-        $this->assertStringContainsString('En noviembre no elegiste tu plan del mes, así que el ayuntamiento te ha cobrado una multa de', $letter->content);
+        $this->assertStringContainsString("En noviembre no elegiste tu plan del mes y gastaste menos del 91\u{00A0}% de tu sueldo, así que el ayuntamiento te ha cobrado una multa de", $letter->content);
         $this->assertStringContainsString('como cualquier ciudadano adulto, tienes obligaciones', $letter->content);
         $this->assertStringContainsString('Ayuntamiento de Zedville', $letter->content);
 
@@ -211,7 +247,7 @@ class MonthEndPenaltyTest extends TestCase
         Carbon::setTestNow('2026-11-26 10:00');
         $this->assertSame('mm_locked_tasks', $bank->moneyMarketLock($user));   // no plan of the month
         $this->chooseAPlan($user);
-        $this->assertSame('mm_locked_tasks', $bank->moneyMarketLock($user));   // a Required activity still to do
+        $this->assertSame('mm_locked_activities', $bank->moneyMarketLock($user));   // a Required activity still to do
 
         DB::table('activity_completions')->insert(['student_id' => $user->id, 'activity_id' => $event, 'activity_type' => 'mba',
             'completed_at' => now(), 'created_at' => now(), 'updated_at' => now()]);

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Activity;
 use App\Models\User;
 use App\Models\WantsPlan;
+use App\Services\SpendingForecast;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -103,7 +104,7 @@ class AdminSpendingCatalogTest extends TestCase
             'activity_id' => Activity::where('title', 'Cosy Winter')->value('id'), 'required' => 1, 'optional' => 0, 'created_at' => now(), 'updated_at' => now()]);
 
         $this->actingAs($admin)->get(route('admin.spending.plans'))->assertOk()
-            ->assertSeeInOrder(['8B', 'Low Spending 4', 'Cosy Winter', '✓'], false)
+            ->assertSeeInOrder(['8B', 'Low Spending 4', 'Cosy Winter', 'about 85%', 'You can add'], false)
             ->assertSee('none assigned');
 
         // every class at Intermediate gets High Spending 4
@@ -113,5 +114,59 @@ class AdminSpendingCatalogTest extends TestCase
 
         $this->actingAs($admin)->post(route('admin.spending.class-kind', $other), ['spending4' => 'high'])->assertRedirect();
         $this->assertSame('high', $other->fresh()->spending4);
+    }
+
+    /** Daniel, 2026-12-22: Admin makes clear how a student gets over 91% of the salary, class by class. */
+    public function test_each_class_shows_how_much_of_the_salary_a_student_spends_and_what_to_add(): void
+    {
+        $admin = $this->admin();
+        $class = \App\Models\SchoolClass::create(['sid' => '1', 'name' => '8B']);
+        $give = fn (string $key, ?string $title, bool $required = true, ?string $end = null) => \Illuminate\Support\Facades\DB::table('mba_position')->insert(['user_id' => $admin->id,
+            'activity_key' => $key, 'sid' => '1', 'cid' => $class->id, 'activity_id' => $title ? Activity::where('title', $title)->value('id') : null,
+            'required' => (int) $required, 'optional' => (int) !$required, 'end_date' => $end, 'created_at' => now(), 'updated_at' => now()]);
+        $salary = \App\Services\MonthEndPenaltyService::salary();
+
+        // bills 1,720 + the fund 790.48 + the usual shopping 415 + the cheapest Low plan 240
+        $month = SpendingForecast::for($class->fresh());
+        $this->assertEqualsWithDelta(1720 + 790.48 + 415 + 240, $month['total'], 0.01);
+        $this->assertFalse($month['reached']);
+        $this->assertSame(['donation', 'plan', 'low', 'high'], array_keys($month['add']));
+        $this->assertEquals([130.0], $month['add']['plan']);
+
+        // last month's activity and an Optional one don't count, a Required donation does
+        $give('lba_position', 'Cosy Winter', true, now()->subMonthNoOverflow()->endOfMonth()->toDateString());
+        $give('hba_position', 'Phone Replacement Gift', false);
+        $give('donation', null);
+        $month = SpendingForecast::for($class->fresh());
+        $this->assertNull($month['low']);
+        $this->assertFalse($month['high']['required']);
+        $this->assertEqualsWithDelta(3165.48 + 158.10, $month['total'], 0.01);
+        $this->assertSame(['plan', 'low', 'high'], array_keys($month['add']));
+
+        // Required: over the 91%
+        \Illuminate\Support\Facades\DB::table('mba_position')->where('activity_key', 'hba_position')->update(['required' => 1, 'optional' => 0]);
+        $month = SpendingForecast::for($class->fresh());
+        $this->assertTrue($month['reached']);
+        $this->assertGreaterThan(0.91, $month['share']);
+        $this->assertSame([], $month['add']);
+
+        $this->actingAs($admin)->get(route('admin.spending.plans'))->assertOk()
+            ->assertSee('How to get a student over 91% of the salary')->assertSee('Ƶ ' . number_format(0.91 * $salary, 2))
+            ->assertSeeInOrder(['8B', 'Phone Replacement Gift', '✓ about 93%'], false)->assertDontSee('without an Emergency Fund yet');
+        $student = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id]);
+        \App\Models\BankAccount::create(['student_id' => $student->id, 'sid' => '1', 'student_name' => $student->name, 'student_email' => $student->email,
+            'card_pin' => '1234', 'is_open_emergency_account' => 0, 'is_open_money_market_account' => 0]);
+        $this->get(route('admin.spending.plans'))->assertOk()->assertSee('1 student without an Emergency Fund yet: Ƶ 790 less');
+        foreach (['admin.spending-activity.index', 'admin.education.donation'] as $page) {
+            $this->get(route($page))->assertOk()->assertSee('counts towards the 91% of the salary');
+        }
+
+        // from the Intermediate on there is no such target
+        $level = \App\Models\GradeLevel::where('sort_order', \App\Support\Level::INTERMEDIATE)->firstOrFail();
+        $grade = \App\Models\Grade::create(['sid' => '1', 'name' => 'Grade 10', 'grade_level_id' => $level->id]);
+        \App\Models\SchoolClass::create(['sid' => '1', 'name' => '10A', 'grade_id' => $grade->id]);
+        $this->get(route('admin.spending.plans', ['level' => $level->id]))->assertOk()->assertDontSee('How to get a student over')
+            ->assertSeeInOrder(['10A', 'Intermediate plans', 'what isn', 'spent is saved'], false);
+        $this->get(route('admin.education.donation'))->assertOk()->assertDontSee('counts towards the 91%');
     }
 }

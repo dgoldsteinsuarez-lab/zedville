@@ -226,6 +226,8 @@ class BankController extends Controller
             // last school year's, to keep or change when it's set up again
             'lastDonation' => $donation ? null : DonationService::last($user->id),
             'donationRange' => DonationService::range(),
+            // the charity the class looks at this month (SpendingAutomation), marked among the others
+            'donationCause' => $to === 'donation' ? DonationService::cause($user) : null,
             'billers' => ManagePayeeBiller::where('status', 1)->orderBy('name')->get(),
             'orders' => Transfer::where('user_id', $user->id)->where('status', 'scheduled')->orderBy('next_run_at')->get(),
             'advanced' => BankLevel::advanced($user),
@@ -1042,9 +1044,8 @@ class BankController extends Controller
 
         // Only a student who never chose the plan of the month pays it: the City
         // Hall's fine, up to 99% of the salary spent, with its letter - at most
-        // once a month, never on Autopilot (App\Services\MonthEndPenaltyService,
-        // Daniel 2026-11-07). It used to charge everyone who had spent less than
-        // 91% of the salary.
+        // once a month, never on Autopilot nor once 91% of the salary is spent
+        // (App\Services\MonthEndPenaltyService, Daniel 2026-11-07 and 2026-12-22).
         $charged = app(\App\Services\MonthEndPenaltyService::class)->apply($user);
 
         if (request()->routeIs('bank.banks_penalty')) {

@@ -23,7 +23,10 @@ use Illuminate\Support\Facades\DB;
  * 99% del salario, incluyendo los 50Z". A letter from the City Hall says why:
  * the salary is to prepare for the future and, like any adult citizen, they
  * have obligations. The first month too. Whoever chose a plan pays nothing,
- * however much is left ("no quiero que haya castigo si no mueve el dinero").
+ * however much is left ("no quiero que haya castigo si no mueve el dinero"),
+ * and neither does a student without one who has already spent 91% of the salary on
+ * bills, purchases, donations... (ENOUGH; Daniel, 2026-12-22: "si se la ha gastado en
+ * compras o donaciones ... ha cubierto el gasto mensual que quiero").
  * From the Intermediate on the plan is optional, so there is no fine: what
  * isn't spent is for savings (Daniel, 2026-12-22).
  *
@@ -35,12 +38,15 @@ class MonthEndPenaltyService
     /** With the fine, the month's spending is this share of the salary. */
     public const SPEND_TO = 0.99;
 
+    /** Whoever has spent this share of the salary in the month needs no plan and pays no fine. */
+    public const ENOUGH = 0.91;
+
     /** The plan of the month as an activity: on its fine and the fines list (App\Support\CalendarTitle). */
     public const ACTIVITY = 'Monthly plan';
 
     /**
      * Fines one student, at most once a month. Returns what was charged, or
-     * null when the student chose a plan, needs none (Intermediate on), is on
+     * null when the student chose a plan, needs none (Intermediate on, or 91% spent), is on
      * Autopilot or has no bank account.
      *
      * @return array{fine: float}|null
@@ -93,6 +99,18 @@ class MonthEndPenaltyService
         return (int) $user->role === 4
             && WantsPlanService::needsChoice($user)
             && !AutopilotPeriod::overlappingMonth(now()->year, now()->month)->where('student_id', $user->id)->exists();
+    }
+
+    /** The share of the salary the student has spent this month (BankTransferService::spentThisMonth). */
+    public static function spentShare(int $userId): float
+    {
+        return BankTransferService::spentThisMonth($userId) / max(1, self::salary());
+    }
+
+    /** Whether the month's spending is already covered without a plan of the month. */
+    public static function spentEnough(int $userId): bool
+    {
+        return round(self::spentShare($userId), 6) >= self::ENOUGH;
     }
 
     /** Whether the student was fined this month for not choosing the plan. */

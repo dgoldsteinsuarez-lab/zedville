@@ -47,4 +47,5 @@ return [
         'invalid_amount' => 'Escribe un importe válido para la donación.',
     ],
     'activity' => 'Donación mensual',
+    'another_charity' => 'Otra ONG para tu donación',
 ];

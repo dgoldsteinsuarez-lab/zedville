@@ -15,7 +15,8 @@ use Illuminate\Console\Command;
  * fine, up to 99% of the salary spent, with its letter
  * (App\Services\MonthEndPenaltyService, Daniel 2026-11-07).
  *
- * Skips: non-students, students who chose a plan, students on approved
+ * Skips: non-students, students who chose a plan or have spent 91% of the
+ * salary on other things (2026-12-22), students on approved
  * Autopilot that month (it would punish an approved absence), the Intermediate
  * and later levels, where the plan is optional (2026-12-22), and bank accounts
  * opened today, whose plan can't be chosen yet.
@@ -48,7 +49,7 @@ class ApplyMonthlyPenalty extends Command
             if (!$penalty->due($student)) {
                 continue;
             }
-            $this->line("  {$student->display_name}: no plan of the month - " . ($write ? 'charging' : 'would be charged'));
+            $this->line("  {$student->display_name}: no plan of the month, less than 91% of the salary spent - " . ($write ? 'charging' : 'would be charged'));
             if ($write) {
                 $bank->banks_penalty($gen, $student);
                 $done++;

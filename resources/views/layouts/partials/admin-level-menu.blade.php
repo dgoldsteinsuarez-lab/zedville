@@ -31,6 +31,10 @@
             </a>
             <div id="levelNav{{ $level->id }}" class="collapse {{ $open ? 'show' : '' }} collapseNavItems" data-bs-parent="#toggleNavsubnav">
                 <ul class="subnav">
+                    @if ((int) $level->sort_order < \App\Support\Level::INTERMEDIATE)
+                        {{-- a class's Spending activity, Spending 4 and donation, month by month (App\Services\SpendingAutomation) --}}
+                        <li class="nav-item {{ $here('admin/spending/automation*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.spending.automation')) }}"><span class="navTxt">Automation</span></a></li>
+                    @endif
                     <li class="nav-item {{ $here('admin/education/spending-activity*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/education/spending-activity')) }}"><span class="navTxt">Spending activities</span></a></li>
                     @if($navSuper)
                         <li class="nav-item {{ $here('admin/spending/shopping-lists*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.spending.lists')) }}"><span class="navTxt">Shopping lists</span></a></li>

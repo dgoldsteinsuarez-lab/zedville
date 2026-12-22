@@ -237,6 +237,10 @@ class MbaPositionController extends Controller
             return back()->with('error', 'Record not found.');
         }
 
+        if ($position->activity_key === \App\Services\DonationService::KEY && ($refusal = \App\Services\SpendingAutomation::refusal((int) $position->cid))) {
+            return back()->with('error', $refusal);
+        }
+
         // Delete calendar event
         DB::table('calendar_events')
             ->where('sid', $position->sid)

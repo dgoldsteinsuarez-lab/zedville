@@ -7,7 +7,10 @@ use App\Models\Activity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Models\SchoolClass;
 use App\Services\ClassActivityAssigner;
+use App\Services\SpendingAutomation;
+use App\Services\SpendingForecast;
 use App\Support\AdminLevel;
 use App\Support\AssignmentScope;
 use App\Support\ClassLabel;
@@ -100,6 +103,14 @@ class SpendingActivityController extends Controller
             if ($classes->isEmpty()) {
                 return back()->with('error', 'There are no classes to assign this to.');
             }
+            // what each one had: many at once replace it (Daniel, 2026-12-22: "que pasa si por error, mi colaborador asigna dos")
+            $had = DB::table('mba_position as mp')->join('activities as a', 'a.id', '=', 'mp.activity_id')
+                ->where('mp.activity_key', $activityKey)->where('mp.activity_id', '!=', $activityId)->whereIn('mp.cid', $classes->pluck('id'))
+                ->where(fn ($q) => $q->whereNull('mp.end_date')->orWhere('mp.end_date', '>=', today()->toDateString()))
+                ->pluck('a.title', 'mp.cid');
+            // an automated class keeps its automation's (SpendingAutomation)
+            $automated = $classes->filter(fn ($class) => SpendingAutomation::automated()->has($class->id));
+            $classes = $classes->reject(fn ($class) => SpendingAutomation::automated()->has($class->id))->values();
             foreach ($classes as $class) {
                 ClassActivityAssigner::assign($class, [
                     'key' => $activityKey, 'activity_id' => $activityId, 'activitys' => true,
@@ -108,7 +119,18 @@ class SpendingActivityController extends Controller
                 ]);
             }
 
-            return back()->with('success', 'Spending Activity assigned to ' . $classes->count() . ' classes.');
+            $replaced = $classes->filter(fn ($class) => $had->has($class->id))->map(fn ($class) => $class->name . ' (' . $had[$class->id] . ')');
+
+            return back()->with($classes->isEmpty() ? 'error' : 'success', 'Spending Activity assigned to ' . $classes->count() . ' classes.'
+                    . ($automated->isNotEmpty() ? ' Not to ' . $automated->pluck('name')->implode(', ') . ': the automation is on.' : ''))
+                ->with('warning', implode(' ', array_filter([
+                    $replaced->isNotEmpty() ? 'It replaced the one they had: ' . $replaced->implode(', ') . '.' : null,
+                    ...$this->tooExpensive($classes->pluck('id')->all()),
+                ])) ?: null);
+        }
+
+        if ($refusal = SpendingAutomation::refusal((int) $cid)) {
+            return back()->with('error', $refusal);
         }
 
         $required = $position === 'required' ? 1 : 0;
@@ -208,7 +230,14 @@ class SpendingActivityController extends Controller
             ]);
         }
 
-        return back()->with('success', 'Spending Activity Position updated successfully!');
+        return back()->with('success', 'Spending Activity Position updated successfully!')
+            ->with('warning', implode(' ', $this->tooExpensive([(int) $cid])) ?: null);
+    }
+
+    /** The classes whose month is now too expensive for some students (SpendingForecast::warning). */
+    private function tooExpensive(array $classIds): array
+    {
+        return SchoolClass::with('grade.level')->whereIn('id', $classIds)->get()->map(fn ($class) => SpendingForecast::warning($class))->filter()->values()->all();
     }
 
     public function destroy($id)
@@ -224,6 +253,10 @@ class SpendingActivityController extends Controller
 
         if (!$position) {
             return back()->with('error', 'Record not found.');
+        }
+
+        if ($refusal = SpendingAutomation::refusal((int) $position->cid)) {
+            return back()->with('error', $refusal);
         }
 
         [, $calendarTitle] = self::ACTIVITIES[$position->activity_key === 'lba_position' ? 'low' : 'high'];

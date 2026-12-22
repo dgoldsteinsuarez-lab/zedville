@@ -47,4 +47,5 @@ return [
         'invalid_amount' => 'Please enter a valid donation amount.',
     ],
     'activity' => 'Monthly donation',
+    'another_charity' => 'Another charity for your donation',
 ];

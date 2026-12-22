@@ -84,15 +84,10 @@ class HighBudgetActivityController extends Controller
 
         $sid = session()->has('selected_school') ? session('selected_school') : null;
 
+        // one a class, whoever gave it: it only looked at the admin's own, so two admins could give two (2026-12-22)
         $duplicate = DB::table('mba_position')
-            ->where('user_id', $userId)
             ->where('activity_key', 'hba_position')
             ->where('cid', $cid)
-            ->when($sid, function ($q) use ($sid) {
-                $q->where('sid', $sid);
-            }, function ($q) {
-                $q->whereNull('sid');
-            })
             ->when($id, function ($q) use ($id) {
                 $q->where('id', '!=', $id);
             })

@@ -8,9 +8,14 @@ use App\Models\GradeLevel;
 use App\Models\SchoolClass;
 use App\Models\WantsPlan;
 use App\Models\WantsPlanChoice;
+use App\Services\DonationService;
+use App\Services\MonthEndPenaltyService;
 use App\Services\ShoppingList;
+use App\Services\SpendingAutomation;
+use App\Services\SpendingForecast;
 use App\Services\WantsPlanService;
 use App\Support\AdminLevel;
+use App\Support\Level;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -126,30 +131,37 @@ class SpendingCatalogController extends Controller
             }
         }
 
-        // every class: its Spending 4, its Low Spending activity, and whether they reach the share of the salary
-        $salary = WantsPlanService::salary();
+        $salary = MonthEndPenaltyService::salary();
         $classes = SchoolClass::with('grade.level')->when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))
             // the level being worked on (the menu by level): its classes only
             ->when(AdminLevel::id(), fn ($q, $level) => $q->whereHas('grade', fn ($g) => $g->where('grade_level_id', $level)))
-            ->orderBy('name')->get()->each(function ($class) use ($plans, $salary) {
-                // mid from the Intermediate on (its own plans, about 15% with the Low activity)
-                $kind = WantsPlanService::kindForClass($class);
-                $minimum = WantsPlanService::minimum($kind, $class->id);
-                $offered = collect(WantsPlanService::levels($kind, $minimum))->flatten();
-                $class->s4_kind = $kind;
-                $class->s4_low = $kind !== 'high' ? WantsPlanService::lowActivity($class->id) : null;
-                $class->s4_cheapest = $offered->min(fn ($p) => $p->monthlyCost());
-                $class->s4_options = $offered->count();
-                $class->s4_total = $kind !== 'high' ? (float) ($class->s4_low->budget ?? 0) + (float) $class->s4_cheapest : (float) $class->s4_cheapest;
-                $class->s4_ok = match ($kind) {
-                    'low' => $class->s4_low && round($class->s4_total, 2) >= round(WantsPlanService::LOW_TOTAL * $salary, 2),
-                    'mid' => $class->s4_low && round($class->s4_total, 2) >= round(WantsPlanService::MID_TOTAL * $salary, 2),
-                    default => $class->s4_cheapest > WantsPlanService::HIGH_MIN * $salary,
-                };
+            ->orderBy('name')->get()->each(function ($class) use ($salary) {
+                $class->s4_kind = WantsPlanService::kindForClass($class);
+                $class->automation = SpendingAutomation::month($class); // its months come from the automation
+                if ($class->s4_kind !== 'mid') {
+                    // before the Intermediate: what a student spends, and whether it is over 91% of the salary
+                    $class->month = SpendingForecast::for($class);
+
+                    return;
+                }
+                // from the Intermediate on: no target, but its own plans are about 13% with the Low activity
+                $class->s4_low = WantsPlanService::lowActivity($class->id);
+                $class->s4_cheapest = SpendingForecast::cheapestPlan($class);
+                $class->s4_total = (float) ($class->s4_low->budget ?? 0) + $class->s4_cheapest;
+                $class->s4_ok = $class->s4_low && round($class->s4_total, 2) >= round(WantsPlanService::MID_TOTAL * $salary, 2);
             });
+        // the parts of a student's month, to explain how to get over the 91% (not on a level where the plan is optional)
+        $guide = optional(AdminLevel::current())->sort_order >= Level::INTERMEDIATE ? null : [
+            'automatic' => SpendingForecast::automatic(),
+            'low' => SpendingForecast::budgets('low'),
+            'high' => SpendingForecast::budgets('high'),
+            'donation' => DonationService::range(),
+            'plans' => collect(['low', 'high'])->mapWithKeys(fn ($kind) => [$kind => collect(WantsPlanService::levels($kind, WantsPlanService::minimum($kind, null)))
+                ->flatten()->map(fn ($plan) => $plan->monthlyCost())->pipe(fn ($costs) => [(float) $costs->min(), (float) $costs->max()])])->all(),
+        ];
         $gradeLevels = GradeLevel::orderBy('sort_order')->get(['id', 'name']);
 
-        return view('admin.spending.plans', compact('plans', 'chosen', 'levels', 'classes', 'gradeLevels', 'salary'));
+        return view('admin.spending.plans', compact('plans', 'chosen', 'levels', 'classes', 'gradeLevels', 'salary', 'guide'));
     }
 
     public function savePlan(Request $request, ?WantsPlan $plan = null)
@@ -203,20 +215,29 @@ class SpendingCatalogController extends Controller
     public function classKind(Request $request, SchoolClass $class)
     {
         $data = $request->validate(['spending4' => ['required', 'in:low,high']]);
+        if ($refusal = SpendingAutomation::refusal($class->id)) {
+            return back()->with('error', $refusal);
+        }
         $class->update(['spending4' => $data['spending4']]);
 
-        return back()->with('success', $class->name . ' now has ' . ucfirst($data['spending4']) . ' Spending 4.');
+        return back()->with('success', $class->name . ' now has ' . ucfirst($data['spending4']) . ' Spending 4.')
+            ->with('warning', SpendingForecast::warning($class));
     }
 
     /** Every class at a curriculum level at once (e.g. Intermediate: High Spending 4). */
     public function levelKind(Request $request)
     {
         $data = $request->validate(['grade_level_id' => ['required', 'integer'], 'spending4' => ['required', 'in:low,high']]);
-        $count = SchoolClass::whereHas('grade', fn ($q) => $q->where('grade_level_id', $data['grade_level_id']))
-            ->when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))
-            ->update(['spending4' => $data['spending4']]);
+        $classes = SchoolClass::with('grade.level')->whereHas('grade', fn ($q) => $q->where('grade_level_id', $data['grade_level_id']))
+            ->when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))->orderBy('name')->get();
+        // an automated class has the Spending 4 of its month (SpendingAutomation)
+        [$automated, $classes] = $classes->partition(fn ($class) => SpendingAutomation::automated()->has($class->id));
+        $classes->each(fn ($class) => $class->update(['spending4' => $data['spending4']]));
+        $count = $classes->count();
 
-        return back()->with('success', $count . ' ' . \Illuminate\Support\Str::plural('class', $count) . ' now have ' . ucfirst($data['spending4']) . ' Spending 4.');
+        return back()->with('success', $count . ' ' . \Illuminate\Support\Str::plural('class', $count) . ' now have ' . ucfirst($data['spending4']) . ' Spending 4.'
+                . ($automated->isNotEmpty() ? ' Not ' . $automated->pluck('name')->implode(', ') . ': the automation is on.' : ''))
+            ->with('warning', $classes->map(fn ($class) => SpendingForecast::warning($class))->filter()->implode(' ') ?: null);
     }
 
     public function togglePlan(WantsPlan $plan)

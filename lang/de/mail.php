@@ -75,8 +75,8 @@ return [
     // der Brief des Rathauses zur Strafgebühr am Monatsende (App\Services\MonthEndPenaltyService)
     'city-hall-fine' => [
         'subject' => 'Strafgebühr des Rathauses: dein Plan für :month',
-        'what' => 'Im :month hast du deinen Monatsplan nicht gewählt, deshalb hat dir das Rathaus eine Strafgebühr von :amount berechnet.',
-        'what_hy' => 'Strafgebühr des Rathauses von :amount: Du hast deinen Plan für :month nicht gewählt.',
+        'what' => 'Im :month hast du deinen Monatsplan nicht gewählt und weniger als :share deines Gehalts ausgegeben, deshalb hat dir das Rathaus eine Strafgebühr von :amount berechnet.',
+        'what_hy' => 'Strafgebühr des Rathauses von :amount: kein Plan für :month und weniger als :share ausgegeben.',
         'why' => 'Du bekommst ein Gehalt, um dich auf deine Zukunft vorzubereiten, und wie jeder Erwachsene hast du Pflichten. Wenn du sie nicht erfüllst, zieht das Rathaus von deinem Konto ab, was du vom Gehalt dieses Monats nicht ausgegeben hast, bis zu 99 %.',
         'next' => 'Damit das nicht wieder passiert, wähle jeden Monat deinen Plan: Er erscheint nach dem Einloggen, nach dem Tagesquiz.',
         'next_hy' => 'Wähle jeden Monat deinen Plan.',

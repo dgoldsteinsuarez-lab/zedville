@@ -14,7 +14,6 @@ use App\Models\WantsPlanChoice;
 use App\Support\Hybrid;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -34,8 +33,8 @@ use Illuminate\Support\Facades\DB;
  * the plans cost a third (2026-11-15): with the bills, the 20% to the fund,
  * the month's shopping from the consumer survey and the monthly donation of
  * 4-6% (DonationService), a student who does it all spends about 85-93% and
- * keeps the rest; one who chooses no plan is fined up to 99%
- * (MonthEndPenaltyService) - before the Intermediate. From the Intermediate on
+ * keeps the rest; one who chooses no plan is fined up to 99%, unless they
+ * have spent 91% on other things (MonthEndPenaltyService) - before the Intermediate. From the Intermediate on
  * the plan is a choice: whoever takes none saves the money, without a fine
  * (Daniel, 2026-12-22: "en intermediate, podemos hacer Spending 4 opcional y si
  * no lo hace, dejarlo para el ahorro").
@@ -92,23 +91,29 @@ class WantsPlanService
 
     /**
      * Whether the student can still choose this month: nothing chosen yet, not fined for it either
-     * (MonthEndPenaltyService), and not on the day the bank account is opened - that day is to look around
-     * the city (Daniel, 2026-12-22: "letting the student less options to discover the page ... it's like
-     * cutting their wings from start"; the box came up in the middle of the activation).
+     * (MonthEndPenaltyService), a class that has a plan this month (a month without one is set in the
+     * automation, SpendingAutomation), and the activation finished. The box came up in the middle of it
+     * (Daniel's test, December 2026); it comes right after it, the same day, because students come once a
+     * month: "si entran una vez, evidentemente, es mejor que lo elijan" (2026-12-22). Whoever hasn't
+     * finished it hasn't seen the box, so there is no fine for them either.
      */
     public static function canChoose(?User $user): bool
     {
         return $user && (int) $user->role === 4
             && !WantsPlanChoice::where('user_id', $user->id)->where('month', self::month())->exists()
-            && BankAccount::where('student_id', $user->id)->where('created_at', '<', today())->exists()
+            && self::kindFor($user) !== 'none'
+            && app(CitizenActivationService::class)->getNextRoute($user) === null
             && WantsPlan::where('is_active', true)->exists()
             && !MonthEndPenaltyService::finedThisMonth($user->id);
     }
 
-    /** Whether the student still has to choose this month: before the Intermediate, where the plan is Required. */
+    /**
+     * Whether the student still has to choose this month: before the Intermediate, where the plan is Required -
+     * unless they have already spent 91% of the salary on other things (MonthEndPenaltyService::ENOUGH).
+     */
     public static function needsChoice(?User $user): bool
     {
-        return self::canChoose($user) && self::isRequired($user);
+        return self::canChoose($user) && self::isRequired($user) && !MonthEndPenaltyService::spentEnough($user->id);
     }
 
     /** From the Intermediate on the plan is optional: the money can be saved instead. */
@@ -117,34 +122,10 @@ class WantsPlanService
         return self::kindFor($user) !== 'mid';
     }
 
-    /** The month the citizen's bank account was opened: the choice can be left for another day (postpone). */
-    public static function isNewCitizen(User $user): bool
-    {
-        return BankAccount::where('student_id', $user->id)->where('created_at', '>=', now()->startOfMonth())->exists();
-    }
-
-    /** "Choose later": in a new citizen's first month, until the last day, when the fine comes. */
-    public static function canPostpone(User $user): bool
-    {
-        return !now()->isLastOfMonth() && self::needsChoice($user) && self::isNewCitizen($user);
-    }
-
-    /** The box doesn't come back today. */
-    public static function postpone(User $user): void
-    {
-        abort_unless(self::canPostpone($user), 409);
-        Cache::put(self::laterKey($user), true, now()->endOfDay());
-    }
-
-    private static function laterKey(User $user): string
-    {
-        return 'wants-plan-later:' . $user->id . ':' . today()->toDateString();
-    }
-
-    /** Whether the box comes up now. */
+    /** Whether the box comes up now: not to whoever has spent the month's money already, before the Intermediate. */
     public static function showsBox(?User $user): bool
     {
-        return self::canChoose($user) && !Cache::has(self::laterKey($user));
+        return self::canChoose($user) && !(self::isRequired($user) && MonthEndPenaltyService::spentEnough($user->id));
     }
 
     /** No plan this month, the money is for savings: from the Intermediate on. */
@@ -164,17 +145,20 @@ class WantsPlanService
         return (float) $offers->map(fn ($p) => self::cost($p, $user) * count(self::schedule($p)))->min();
     }
 
-    /** low, high or mid: the Spending 4 the student's class has. */
+    /** low, high, mid or none: the Spending 4 the student's class has this month. */
     public static function kindFor(User $user): string
     {
         return self::kindForClass($user->grade ? SchoolClass::with('grade.level')->find($user->grade) : null);
     }
 
-    /** mid from the Intermediate on; before it, the class's choice of low or high. */
+    /** mid from the Intermediate on; before it, this month's in the class's automation (none too), else the class's own low or high. */
     public static function kindForClass(?SchoolClass $class): string
     {
         if ((int) optional(optional(optional($class)->grade)->level)->sort_order >= \App\Support\Level::INTERMEDIATE) {
             return 'mid';
+        }
+        if ($month = SpendingAutomation::month($class)) {
+            return $month->spending4;
         }
 
         return optional($class)->spending4 === 'high' ? 'high' : 'low';
@@ -313,21 +297,17 @@ class WantsPlanService
     }
 
     /**
-     * What the box shows: the class's kind, its four plans, and what a student without a plan can do -
-     * save the money ('save', from the Intermediate on) or choose another day ('later', a new citizen).
+     * What the box shows: the class's kind, its four plans and, from the Intermediate on, what a student
+     * without a plan can do: save the money.
      */
     public static function box(User $user): array
     {
         $offers = self::offers($user);
-        $last = now()->endOfMonth();
 
         return [
             'kind' => self::kindFor($user),
             'offers' => $offers->map(fn ($p) => self::card($p, $user))->values(),
             'save' => self::isRequired($user) ? null : __('plans.save_text', ['amount' => zeds(self::cheapest($offers, $user))]),
-            'later' => self::canPostpone($user)
-                ? Hybrid::text('plans.later_text', fn ($lang) => ['date' => self::dates([$last], $lang)])
-                : null,
         ];
     }
 

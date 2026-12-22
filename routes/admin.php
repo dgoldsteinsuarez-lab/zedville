@@ -112,6 +112,12 @@ Route::middleware('role:super_admin')->group(function () {
         Route::post('/spending/plans', [\App\Http\Controllers\Admin\SpendingCatalogController::class, 'savePlan'])->name('spending.plans.store');
         Route::put('/spending/plans/{plan}', [\App\Http\Controllers\Admin\SpendingCatalogController::class, 'savePlan'])->name('spending.plans.update');
         Route::post('/spending/plans/{plan}/toggle', [\App\Http\Controllers\Admin\SpendingCatalogController::class, 'togglePlan'])->name('spending.plans.toggle');
+        // the automation of the monthly spending, Junior and Rookie (App\Services\SpendingAutomation, 2026-12-22)
+        Route::get('/spending/automation', [\App\Http\Controllers\Admin\SpendingAutomationController::class, 'index'])->name('spending.automation');
+        Route::post('/spending/automation', [\App\Http\Controllers\Admin\SpendingAutomationController::class, 'store'])->name('spending.automation.store');
+        Route::put('/spending/automation/{class}', [\App\Http\Controllers\Admin\SpendingAutomationController::class, 'update'])->name('spending.automation.update');
+        Route::post('/spending/automation/{class}/copy', [\App\Http\Controllers\Admin\SpendingAutomationController::class, 'copy'])->name('spending.automation.copy');
+        Route::delete('/spending/automation/{class}', [\App\Http\Controllers\Admin\SpendingAutomationController::class, 'destroy'])->name('spending.automation.off');
         Route::post('/spending/classes/{class}', [\App\Http\Controllers\Admin\SpendingCatalogController::class, 'classKind'])->name('spending.class-kind');
         Route::post('/spending/levels', [\App\Http\Controllers\Admin\SpendingCatalogController::class, 'levelKind'])->name('spending.level-kind');
     });

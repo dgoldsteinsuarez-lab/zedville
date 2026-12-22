@@ -20,13 +20,13 @@ class ClassActivityAssigner
     /**
      * @param object $class    {id, sid}
      * @param array  $activity key, title, description, position (required|optional),
-     *                         start_date, end_date, and optionally activity_id, activitys
+     *                         start_date, end_date, and optionally activity_id, activitys, user_id
      */
     public static function assign(object $class, array $activity): void
     {
         $position = $activity['position'];
         $values = [
-            'user_id' => Auth::id(),
+            'user_id' => $activity['user_id'] ?? Auth::id() ?? 0, // 0: the automation, without an admin
             'sid' => $class->sid,
             'required' => $position === 'required' ? 1 : 0,
             'optional' => $position === 'optional' ? 1 : 0,

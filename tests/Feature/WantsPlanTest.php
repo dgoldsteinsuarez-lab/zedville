@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Http\Controllers\BankController;
 use App\Models\Activity;
 use App\Models\BankAccount;
+use App\Models\ConsumerSurvey;
 use App\Models\SchoolClass;
 use App\Models\Transaction1;
 use App\Models\User;
@@ -12,6 +13,7 @@ use App\Models\WantsPlan;
 use App\Models\WantsPlanCharge;
 use App\Models\WantsPlanChoice;
 use App\Services\LedgerService;
+use App\Services\MonthEndPenaltyService;
 use App\Services\WantsPlanService;
 use App\Support\TransactionText;
 use Carbon\Carbon;
@@ -56,7 +58,7 @@ class WantsPlanTest extends TestCase
         $user = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id]);
         $account = BankAccount::create(['student_id' => $user->id, 'sid' => '1', 'student_name' => $user->name, 'student_email' => $user->email,
             'card_pin' => '1234', 'is_open_emergency_account' => 0, 'is_open_money_market_account' => 0]);
-        BankAccount::whereKey($account->id)->update(['created_at' => now()->subMonthNoOverflow()]);   // not a new citizen
+        $this->finishActivation($user);
         Transaction1::create(['user_id' => $user->id, 'sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->subDay(),
             'description' => 'Opening balance', 'type' => 'credit', 'category' => 'Income', 'amount' => $balance, 'balance' => $balance, 'is_penalty' => false]);
 
@@ -298,60 +300,44 @@ class WantsPlanTest extends TestCase
     }
 
     /**
-     * Daniel, 2026-12-22: "letting the student less options to discover the page ... cutting their wings from
-     * start". The day the bank account is opened nothing is asked; that month the choice can wait for another day.
+     * Daniel, 2026-12-22: "los alumnos entrarán una vez al mes ... si entran una vez, evidentemente, es mejor que lo
+     * elijan". The box comes the first day too, but only once the activation is finished, and can't be left.
      */
-    public function test_a_new_citizen_isnt_asked_on_the_first_day_and_can_leave_it_for_another_day(): void
+    public function test_a_new_citizen_chooses_the_first_day_once_the_activation_is_finished(): void
     {
         $student = $this->student($this->classWith('Cosy Winter'));
         BankAccount::where('student_id', $student->id)->update(['created_at' => now()]);
+        ConsumerSurvey::where('user_id', $student->id)->delete();
 
+        // the survey is still to do: not interrupted, nothing to choose yet
         $this->assertFalse(WantsPlanService::showsBox($student));
         $this->actingAs($student)->postJson(route('wants-plan.choose'), ['plan_id' => WantsPlanService::offers($student)->first()->id])->assertStatus(409);
-        $this->postJson(route('wants-plan.later'))->assertStatus(409);
+        $this->get(route('CitizenActivation.consumerProfile'))->assertOk()->assertDontSee('wantsPlanPopup()', false);
 
-        Carbon::setTestNow('2026-11-04 08:00');
-        $this->assertTrue(WantsPlanService::showsBox($student));
-        $this->assertSame('You can look around the city first. If you still have no plan on 30 November, the City Hall charges you a high fine.',
-            WantsPlanService::box($student)['later']);
-        $this->assertNull(WantsPlanService::box($student)['save']);
-        $this->get(route('dashboard'))->assertOk()->assertSee('zv-plan-none', false)->assertSee('Choose another day');
-        $this->postJson(route('wants-plan.save'))->assertStatus(409);   // before the Intermediate it is Required
-
-        // an activation left half done isn't interrupted
-        $this->followingRedirects()->get(route('CitizenActivation.consumerProfile'))->assertOk()->assertViewIs('citizen-activation.salary-authorization')->assertDontSee('wantsPlanPopup()', false);
-
-        // not again today, tomorrow yes - and still to be chosen
-        $this->postJson(route('wants-plan.later'))->assertOk();
-        $this->assertFalse(WantsPlanService::showsBox($student));
+        // finished, the same day
+        $this->finishActivation($student);
         $this->assertTrue(WantsPlanService::needsChoice($student));
-        $this->get(route('dashboard'))->assertOk()->assertDontSee('wantsPlanPopup()', false);
-        Carbon::setTestNow('2026-11-05 08:00');
-        $this->assertTrue(WantsPlanService::showsBox($student));
+        $this->get(route('dashboard'))->assertOk()->assertSee('wantsPlanPopup()', false)->assertDontSee('<div class="zv-plan-none">', false);
+        $this->postJson(route('wants-plan.save'))->assertStatus(409);   // before the Intermediate it is Required
+        $this->postJson('/wants-plan/later')->assertNotFound();         // and can't wait for another day
 
-        // on the last day it can't wait, nor in the next months
-        foreach (['2026-11-30 08:00', '2026-12-01 08:00'] as $day) {
-            Carbon::setTestNow($day);
-            $this->assertTrue(WantsPlanService::showsBox($student));
-            $this->assertNull(WantsPlanService::box($student)['later']);
-            $this->postJson(route('wants-plan.later'))->assertStatus(409);
-        }
+        $this->postJson(route('wants-plan.choose'), ['plan_id' => WantsPlanService::offers($student)->first()->id])->assertOk();
+        $this->get(route('dashboard'))->assertOk()->assertDontSee('wantsPlanPopup()', false);
     }
 
-    public function test_choose_another_day_in_every_language_and_in_a_hybrid_class(): void
+    /** Daniel, 2026-12-22: whoever has spent 91% of the salary on purchases or donations needs no plan. */
+    public function test_the_box_no_longer_comes_once_91_percent_of_the_salary_is_spent(): void
     {
-        $class = $this->classWith('Cosy Winter');
-        $student = $this->student($class);
-        BankAccount::where('student_id', $student->id)->update(['created_at' => now()->subDay()]);
+        $student = $this->student($this->classWith('Cosy Winter'), 4000);
+        $salary = MonthEndPenaltyService::salary();
+        LedgerService::post($student->id, 'debit', 'Needs', round($salary * 0.90, 2), 'Purchase at City Mall', ['sid' => '1', 'transaction_date' => now()]);
+        $this->assertTrue(WantsPlanService::showsBox($student));
+        $this->assertTrue(WantsPlanService::needsChoice($student));
 
-        foreach (['es' => 'Si el 30 de noviembre sigues sin plan', 'fr' => 'toujours pas de plan le 30 novembre', 'de' => 'Wenn du am 30. November noch keinen Plan hast'] as $lang => $text) {
-            $class->update(['default_language' => $lang, 'language_level' => 'standard']);
-            $this->actingAs($student->fresh())->get(route('dashboard'))->assertOk()->assertSee($text);
-        }
-        $class->update(['default_language' => 'es', 'language_level' => 'hybrid']);
-        $this->actingAs($student->fresh())->get(route('dashboard'))->assertOk()
-            ->assertSee('Sin plan el 30 de noviembre: multa alta del ayuntamiento.')->assertSee('No plan on 30 November: a high City Hall fine.')
-            ->assertSee('Tu plan para noviembre')->assertSee('Your plan for November')->assertDontSee('look around the city first');
+        LedgerService::post($student->id, 'debit', 'Donation', round($salary * 0.01, 2) + 0.01, 'Donation', ['sid' => '1', 'transaction_date' => now()]);
+        $this->assertFalse(WantsPlanService::showsBox($student));
+        $this->assertFalse(WantsPlanService::needsChoice($student));
+        $this->actingAs($student)->get(route('dashboard'))->assertOk()->assertDontSee('wantsPlanPopup()', false);
     }
 
     public function test_a_plan_chosen_before_any_money_is_paid_with_the_first_salary(): void

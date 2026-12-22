@@ -22,12 +22,4 @@ class WantsPlanController extends Controller
     {
         return response()->json(WantsPlanService::saveInstead($request->user()));
     }
-
-    /** Another day: only in the month the bank account was opened (2026-12-22). */
-    public function later(Request $request)
-    {
-        WantsPlanService::postpone($request->user());
-
-        return response()->json(['ok' => true]);
-    }
 }

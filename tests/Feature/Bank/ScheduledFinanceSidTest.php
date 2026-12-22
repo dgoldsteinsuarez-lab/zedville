@@ -122,8 +122,7 @@ class ScheduledFinanceSidTest extends TestCase
         Carbon::setTestNow(Carbon::create(2026, 10, 31, 12, 0, 0, 'Europe/Berlin'));
 
         $student = $this->makeStudent(1003);
-        // the month the account was opened has no plan and no fine (2026-12-22): this one is older
-        BankAccount::where('student_id', $student->id)->update(['created_at' => '2026-09-10']);
+        $this->finishActivation($student);
 
         // Give the student a balance so there is something to apply a penalty against.
         Transaction1::create([
@@ -156,7 +155,7 @@ class ScheduledFinanceSidTest extends TestCase
         Carbon::setTestNow(Carbon::create(2026, 10, 31, 12, 0, 0, 'Europe/Berlin'));
 
         $student = $this->makeStudent(1005);
-        BankAccount::where('student_id', $student->id)->update(['created_at' => '2026-09-10']);
+        $this->finishActivation($student);
 
         // A tiny balance, far less than the penalty the 0%-expenses
         // scenario would otherwise compute (~99% of monthly salary).

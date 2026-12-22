@@ -24,8 +24,9 @@
     .zb-npo:has(input:checked)::after { content: "✓"; position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: grid; place-items: center;
         border-radius: 99px; background: #00A47D; color: #fff; font-weight: 800; }
     .zb-npo img, .zb-npo-pic { width: 100%; height: 96px; object-fit: cover; background: #E2F6EF; }
+    .zb-npo-cause { padding: 6px 12px; background: #FFF7ED; color: #B45309; font: 800 13px/1.3 "Manrope", sans-serif; }
     .zb-npo-text { display: block; padding: 10px 12px 12px; }
-    .zb-npo-text b { display: block; font: 800 15px/1.3 "Manrope", sans-serif; color: #0F2A22; margin-bottom: 2px; }
+    .zb-npo-text b { display: block; overflow-wrap: anywhere; hyphens: auto; font: 800 15px/1.3 "Manrope", sans-serif; color: #0F2A22; margin-bottom: 2px; }
 </style>
 @if ($donation)
     <section class="zb-card" aria-labelledby="zb-don" style="margin-bottom:16px">
@@ -44,6 +45,9 @@
     </section>
     <form method="POST" action="{{ route('bank.donation_change') }}" class="zb-card" x-data="{ npo: '' }">
         @csrf
+        @if ($invited = \App\Services\DonationService::invitation(auth()->user()))
+            <p class="zb-check">{{ __('bank_ui.donation_invite', ['name' => $npoName($invited)]) }}</p>
+        @endif
         @include('bank.partials.charity-cards', ['list' => $others, 'legend' => __('bank_ui.donation_move_to')])
         <button type="submit" class="themeBtn" x-bind:disabled="!npo">{{ __('bank_ui.donation_change') }}</button>
     </form>

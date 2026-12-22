@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Services\ClassActivityAssigner;
 use App\Services\DonationService;
+use App\Services\SpendingAutomation;
 use App\Support\AdminLevel;
 use App\Support\AssignmentScope;
 use App\Support\ClassLabel;
@@ -59,6 +60,15 @@ class DonationPositionController extends Controller
             return back()->with('error', 'There are no classes to assign this to.');
         }
 
+        // an automated class keeps its automation's (SpendingAutomation)
+        $automated = SpendingAutomation::automated();
+        $kept = $classes->filter(fn ($class) => $automated->has($class->id));
+        $classes = $classes->reject(fn ($class) => $automated->has($class->id))->values();
+        if ($classes->isEmpty()) {
+            return back()->with('error', $kept->count() === 1 ? SpendingAutomation::refusal((int) $kept->first()->id)
+                : 'The automation is on for these classes: change their months in Automation.');
+        }
+
         foreach ($classes as $class) {
             ClassActivityAssigner::assign($class, [
                 'key' => DonationService::KEY,
@@ -72,6 +82,7 @@ class DonationPositionController extends Controller
 
         return back()->with('success', $classes->count() === 1
             ? 'Monthly Donation saved for the class.'
-            : 'Monthly Donation assigned to ' . $classes->count() . ' classes.');
+            : 'Monthly Donation assigned to ' . $classes->count() . ' classes.'
+                . ($kept->isNotEmpty() ? ' Not to ' . $kept->count() . ' with the automation on.' : ''));
     }
 }

@@ -40,10 +40,6 @@ return [
     'saved_title' => 'Pas de plan ce mois-ci',
     'saved_text' => 'Tu gardes au moins :amount. Mets cet argent sur ton épargne à la banque avant de le dépenser autrement.',
     'saved_text_hy' => 'Tu gardes au moins :amount : mets cet argent sur ton épargne à la banque.',
-    // a new citizen's first month: it can wait until the last day (:date "on 31 December")
-    'later' => 'Choisir un autre jour',
-    'later_text' => 'Tu peux d\'abord découvrir la ville. Si tu n\'as toujours pas de plan :date, la mairie t\'infligera une amende élevée.',
-    'later_text_hy' => 'Sans plan :date : amende élevée de la mairie.',
     // the plan of the month as an activity: its fine when it isn't chosen (MonthEndPenaltyService)
     'activity' => 'Plan du mois',
 ];

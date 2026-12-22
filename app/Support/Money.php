@@ -27,9 +27,9 @@ class Money
     }
 
     /** Just the number, written the same way - for texts that say "ZEDS" themselves. */
-    public static function number(float|int|string|null $amount, int $decimals = 2): string
+    public static function number(float|int|string|null $amount, int $decimals = 2, ?string $locale = null): string
     {
-        [$decimal, $thousands] = self::STYLES[app()->getLocale()] ?? self::STYLES['en'];
+        [$decimal, $thousands] = self::STYLES[$locale ?? app()->getLocale()] ?? self::STYLES['en'];
 
         return number_format(round((float) $amount, $decimals), $decimals, $decimal, $thousands);
     }
@@ -44,11 +44,12 @@ class Money
         return $before ? $prefix . 'Ƶ ' . $number : $prefix . $number . "\u{00A0}Ƶ";
     }
 
-    /** A rate (0.02) as the student's language writes it: en "2%", es/fr/de "2 %". */
-    public static function percent(float $rate): string
+    /** A rate (0.02) as the student's language (or $locale) writes it: en "2%", es/fr/de "2 %". */
+    public static function percent(float $rate, ?string $locale = null): string
     {
-        $number = rtrim(rtrim(self::number($rate * 100, 1), '0'), '.,');
+        $locale ??= app()->getLocale();
+        $number = rtrim(rtrim(self::number($rate * 100, 1, $locale), '0'), '.,');
 
-        return app()->getLocale() === 'en' ? $number . '%' : $number . "\u{00A0}%";
+        return $locale === 'en' ? $number . '%' : $number . "\u{00A0}%";
     }
 }
