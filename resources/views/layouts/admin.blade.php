@@ -43,6 +43,7 @@
 }
 </style>
     @stack('styles')
+    @include('partials.icons')
 </head>
 <body class="themeAdmin aside-fixed header-fixed">
     <div class="pageLoader" id="pageLoad">

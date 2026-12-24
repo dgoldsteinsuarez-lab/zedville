@@ -45,8 +45,8 @@ class EmailCampaign extends Model
     /**
      * Resolve this campaign's scope into the student user ids it targets.
      * Reuses the same role=4 + sid/grade filtering already used
-     * throughout the admin side (StaffController, ConsumerSurveySummaryService
-     * ::cityBasketTrend, etc.) rather than a new targeting primitive.
+     * throughout the admin side (StaffController, ConsumerSurveySummaryService,
+     * CityBasket, etc.) rather than a new targeting primitive.
      */
     public function resolveRecipientIds(): array
     {

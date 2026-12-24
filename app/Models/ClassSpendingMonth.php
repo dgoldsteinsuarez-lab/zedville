@@ -5,12 +5,15 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
-/** One month of a class's automation: its Spending activity, Spending 4 and donation (App\Services\SpendingAutomation). */
+/**
+ * One month of a class's automation: its Spending activity, Spending 4 and donation (App\Services\SpendingAutomation),
+ * and its other activities, `others`: code => required|optional (App\Services\AutomationActivities).
+ */
 class ClassSpendingMonth extends Model
 {
-    protected $fillable = ['class_id', 'month', 'plan', 'activity_id', 'spending4', 'npo_id', 'applied_at', 'created_by'];
+    protected $fillable = ['class_id', 'month', 'plan', 'activity_id', 'spending4', 'npo_id', 'others', 'applied_at', 'created_by'];
 
-    protected $casts = ['applied_at' => 'datetime', 'plan' => 'integer'];
+    protected $casts = ['applied_at' => 'datetime', 'plan' => 'integer', 'others' => 'array'];
 
     public function schoolClass()
     {

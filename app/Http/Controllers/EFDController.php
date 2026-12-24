@@ -673,7 +673,17 @@ class EFDController extends Controller
         $cityName = CityProposal::current('name', $gradeId) ?? 'Zedville';
         $cityQuote = CityProposal::current('quote', $gradeId);
 
-        return view('education.city-hall.main-hall', compact('cityName', 'cityQuote'));
+        // the same mood as on the City Mood page (Daniel, 2026-12-24)
+        $cityMood = app(\App\Services\CityMood::class)->thisMonth($user);
+
+        // the city's own figures, no longer made-up ones (Daniel, 2026-12-24)
+        $city = app(\App\Services\CityBulletin::class);
+
+        return view('education.city-hall.main-hall', compact('cityName', 'cityQuote', 'cityMood') + [
+            'bulletin' => $city->for($user),
+            'agenda' => $city->agenda($user),
+            'newPosts' => $city->newPosts(),
+        ]);
     }
     public function civic_chamber()
     {

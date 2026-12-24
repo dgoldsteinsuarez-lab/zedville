@@ -138,7 +138,7 @@ class CityMapTest extends TestCase
         $district->assertOk();
         $district->assertSee('href="' . route('education.city-hall') . '"', false);
         // Only this district's buildings are drawn on its render.
-        $this->assertSame(['City Hall'], array_column(\App\Http\Controllers\CityController::buildingSpots('civic-plaza'), 'name'));
+        $this->assertSame(['City Hall', 'Holistonomy'], array_column(\App\Http\Controllers\CityController::buildingSpots('civic-plaza'), 'name'));
     }
 
     public function test_the_npos_are_only_in_the_donation_center(): void

@@ -182,6 +182,17 @@
 
     /* the picture to explore (2026-11-02): places that glow and say their name, windows over the page */
     .zm-hero--text { grid-template-columns: 1fr; }
+    /* the first screen holds the whole picture, with its places beside it (Daniel, 2026-12-24: "one idea should fit in one screen, without scrolling") */
+    @media (min-width: 1000px) {
+        .zm-hero--text { padding: 12px 22px; }
+        .zm-hero--text > div { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 28px; }
+        .zm-hero--text .zm-kicker { margin: 0; } .zm-hero--text h1 { grid-column: 1; margin: 0; font-size: 26px; }
+        .zm-hero--text .zm-lead { grid-column: 2; grid-row: 1 / 3; margin: 0; font-size: 15px; } .zm-hero--text .zm-facts { grid-column: 3; grid-row: 1 / 3; }
+        .zm-scene-box { display: grid; grid-template-columns: clamp(440px, calc((100svh - 268px) * 1.7778), calc(100% - 290px)) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 22px; }
+        .zm-scene-box > .zm-scene { grid-column: 1; grid-row: 1 / 4; align-self: start; }
+        .zm-scene-box > h2, .zm-scene-box > p, .zm-scene-box > .zm-spot-list { grid-column: 2; }
+        .zm-scene-box > .zm-spot-list { flex-direction: column; flex-wrap: nowrap; margin: 0; } .zm-scene-box > .zm-spot-list button { width: 100%; text-align: left; }
+    }
     .zm-scene { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid #D2DDDB; background: #F7FCFA; }
     .zm-scene-art { display: block; width: 100%; height: auto; }
     .zm-spot { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -207,18 +218,33 @@
         color: #016950; font-weight: 700; font-size: 14px; cursor: pointer; }
     .zm-spot-list button:hover { background: #EEF9F5; }
     .zm-pop-back { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(11, 35, 28, .55); }
-    .zm-pop { position: relative; width: min(620px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: 22px 22px 18px; border-radius: 18px; background: #fff;
+    .zm-pop { position: relative; width: min(900px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: 22px 22px 18px; border-radius: 18px; background: #fff;
         box-shadow: 0 24px 60px rgba(0, 0, 0, .3); }
     .zm-pop h2 { display: flex; align-items: center; gap: 8px; margin: 0 36px 12px 0; font: 800 20px/1.3 "Manrope", sans-serif; color: #0F2A22; text-transform: none; }
     .zm-pop p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: #33443E; }
     .zm-pop-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 99px; border: 1px solid #D2DDDB; background: #fff; font-size: 16px; cursor: pointer; }
     .zm-pop-close:hover { background: #EEF3F1; }
+    /* a window told in pictures (2026-12-23): a picture, a few words */
+    .zm-pop .zm-pop-lead { font-size: 17px; }
+    .zm-tells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .zm-tells--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .zm-tell { margin: 0; border-radius: 18px; overflow: hidden; background: #F5F9F8; border: 1px solid #DDE8E4; }
+    .zm-tell img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .zm-tell figcaption { padding: 12px 16px 14px; font-size: 16px; line-height: 1.4; color: #33443E; }
+    .zm-tell strong { display: block; margin-bottom: 2px; font: 800 18px/1.25 "Manrope", sans-serif; color: #0F2A22; }
+    .zm-tell--big figcaption { min-height: 96px; font-size: 17px; } .zm-tell--big strong { font-size: 21px; } .zm-tell--big img { max-height: 54vh; }
+    .zm-pop-go { display: block; width: fit-content; margin: 18px auto 0; padding: 12px 26px; } .zm-pop-go:hover { color: #fff; }
+    .zm-walk { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 14px; }
+    .zm-walk-go { width: 48px; height: 48px; border: 0; border-radius: 99px; background: #00A47D; color: #fff; font-size: 20px; font-weight: 800; cursor: pointer; }
+    .zm-walk-go:hover { background: #016950; } .zm-walk-go:disabled { background: #DDE8E4; color: #8A9A95; cursor: default; }
+    .zm-walk-dots { display: inline-flex; gap: 8px; } .zm-walk-dots button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 99px; background: #C9D6D2; cursor: pointer; } .zm-walk-dots button.is-on { width: 30px; background: #00A47D; }
+    @media (max-width: 640px) { .zm-tells, .zm-tells--3 { grid-template-columns: 1fr; } .zm-tell--big figcaption { min-height: 130px; } }
     .zm-functions { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .zm-functions li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: #F7FAF9; font-size: 15px; line-height: 1.45; color: #33443E; }
     .zm-functions strong { display: block; color: #0F2A22; }
     .zm-functions-ico { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: #EEF9F5; font-size: 20px; }
     .zm-says { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
-    .zm-says-who { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 99px; background: #E0E7FF; font-size: 30px; }
+    .zm-says-who { flex: none; width: 76px; height: 76px; display: grid; place-items: center; border-radius: 99px; background: #E0E7FF; font-size: 34px; object-fit: cover; }
     .zm-says-text { position: relative; margin: 0 !important; padding: 12px 14px; border-radius: 14px; background: #F1F5FF; border: 1px solid #C7D2FE; }
 
     /* the activities' pages (2026-11-02): a headline or situation, figures as chips, why once right */

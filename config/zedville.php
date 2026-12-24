@@ -4,6 +4,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Contact address
+    |--------------------------------------------------------------------------
+    |
+    | The email address on the contact page and in the public pages' footer.
+    | Empty: neither shows one.
+    |
+    */
+    'contact_email' => env('ZEDVILLE_CONTACT_EMAIL'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Academic Year Start Month
     |--------------------------------------------------------------------------
     |

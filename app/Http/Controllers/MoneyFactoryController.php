@@ -17,6 +17,7 @@ use App\Support\BankLevel;
 use App\Support\CameFrom;
 use App\Support\Hybrid;
 use App\Support\Money;
+use App\Support\PlacePicture;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -74,17 +75,19 @@ class MoneyFactoryController extends Controller
      * posibilidad de abrirlo"): where each is on the picture (% across, % down),
      * its icon, and what it opens - a window (what, why, how), a part of the page
      * or a page apart. The pages apart are for the levels that have them, not for
-     * hybrid classes. Each mark sits on a corner of its place, not over it.
+     * hybrid classes. Each mark sits on a corner of its place, not over it. The
+     * numbers fit the picture of 2026-12-22 (tools/pictures, money-factory.js): a
+     * new picture needs them moved.
      */
     private const SPOTS = [
-        'board' => [26, 11, '💱', 'money.exchange_title', '#exchange'],
-        'coin' => [19, 72, '💰', 'money.what_title', 'what'],
-        'factory' => [61, 34, '🏭', 'money.how_title', 'how'],
-        'president' => [90, 60, '👩‍💼', 'money.president', 'why'],
-        'scanner' => [54, 78, '🔎', 'money_tasks.journey.title', '#tracker'],
-        'stall' => [72, 80, '🏷️', 'money.circulation_card', 'circulation'],
-        'truck' => [66, 61, '🚚', 'money.enter_card', 'enter'],
-        'vault' => [96, 79, '🔐', 'money.supply_card', 'supply'],
+        'board' => [29.5, 15, '💱', 'money.exchange_title', '#exchange'],
+        'coin' => [9.5, 45, '💰', 'money.what_title', 'what'],
+        'factory' => [31.5, 39.5, '🏭', 'money.how_title', 'how'],
+        'president' => [71, 45, '👩‍💼', 'money.president', 'why'],
+        'scanner' => [54.5, 75, '🔎', 'money_tasks.journey.title', '#tracker'],
+        'stall' => [96, 86, '🏷️', 'money.circulation_card', 'circulation'],
+        'truck' => [57.5, 47, '🚚', 'money.enter_card', 'enter'],
+        'vault' => [91, 31.5, '🔐', 'money.supply_card', 'supply'],
     ];
 
     /** The picture (public/images/money-factory/scene.*, or the drawing until there is one) and its places. */
@@ -100,10 +103,7 @@ class MoneyFactoryController extends Controller
                 'open' => isset($pages[$open]) ? route('education.money-factory.' . $open) : $open];
         }
 
-        $image = collect(['webp', 'png', 'jpg'])->map(fn ($ext) => 'images/money-factory/scene.' . $ext)
-            ->first(fn ($path) => is_file(public_path($path)));
-
-        return ['spots' => $spots, 'image' => $image ? asset($image) : null];
+        return ['spots' => $spots, 'image' => PlacePicture::url('money-factory')];
     }
 
     public function supply()

@@ -46,7 +46,7 @@ class CitySceneTest extends TestCase
         foreach ([
             '/education/city-mall' => ['aspect-ratio: 3344 / 2093', 'aspect-ratio: 3344 / 2496; top: -11.3712%'],
             '/supermarket' => ['aspect-ratio: 2368 / 1372', 'aspect-ratio: 2368 / 1728; top: -17.2012%'],
-            '/education/city-hall' => ['aspect-ratio: 4096 / 2288', 'aspect-ratio: 4096 / 2288; top: 0%'],
+            '/education/city-hall' => ['aspect-ratio: 2400 / 1341', 'aspect-ratio: 2400 / 1341; top: 0%'] /* whole; its own picture per language since 2026-12-24 */,
         ] as $url => [$scene, $frame]) {
             $this->actingAs($student)->get($url)->assertOk()
                 ->assertSeeInOrder(['class="zs-scene"', $scene, 'class="zs-frame"', $frame, 'class="zs-img"'], false);

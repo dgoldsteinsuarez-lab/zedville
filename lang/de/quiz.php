@@ -12,5 +12,7 @@ return [
     'pisa' => 'PISA-Kompetenzstufe :level',
     'pisa_range' => 'PISA-Kompetenzstufen :from–:to',
     'help' => 'Brauchst du Hilfe?',
-    'same_picture' => 'Dasselbe Bild wie oben',
+    // one question at a time (2026-12-24)
+    'next' => 'Nächste Frage',
+    'back' => 'Vorherige Frage',
 ];

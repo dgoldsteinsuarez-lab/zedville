@@ -57,6 +57,7 @@
             },
         };
     </script>
+    @include('partials.icons')
 </head>
 
 <body>
@@ -143,11 +144,12 @@
                         </li>
                     </ul>
                 </div>
+                @if (config('zedville.contact_email'))
                 <div class="footerNavWidget fwlocation py-6 lg:py-10 md:pl-16">
                     <h4 class="mb-6 text-base font-semibold text-white mb-6 dark:text-white">Contact</h4>
                     <div class="fwlocLists">
                         <div class=" mb-6">
-                            <a href="mailto:info@example.com"
+                            <a href="mailto:{{ config('zedville.contact_email') }}"
                                 class="flex gap-x-2 items-center content text-sm text-white font-normal">
                                 <span class="icon">
                                     <svg width="20" height="22" viewBox="0 0 20 22" fill="none"
@@ -159,11 +161,12 @@
                                             stroke="currentColor" stroke-width="0.8" />
                                     </svg>
                                 </span>
-                                <span class="txt">info@example.com</span>
+                                <span class="txt">{{ config('zedville.contact_email') }}</span>
                             </a>
                         </div>
                     </div>
                 </div>
+                @endif
             </div>
             <div class="footerBottom">
                 <div class="py-6 md:flex md:items-center md:justify-between">

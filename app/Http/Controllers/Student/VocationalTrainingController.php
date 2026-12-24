@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use App\Support\PlacePicture;
 
 /**
  * The Vocational Training Centre (Formación Profesional), a building of the
@@ -17,8 +18,7 @@ class VocationalTrainingController extends Controller
     public function index()
     {
         return view('education.vocational.index', [
-            'image' => collect(['webp', 'png', 'jpg'])->map(fn ($ext) => 'images/vocational/scene.' . $ext)
-                ->first(fn ($path) => is_file(public_path($path))),
+            'image' => PlacePicture::url('vocational'),
         ]);
     }
 }

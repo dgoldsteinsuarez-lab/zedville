@@ -231,7 +231,7 @@ class LibraryActivityTest extends TestCase
             ->assertDontSee('🐷');
         // the Library's list gets it too
         $this->actingAs($student)->get(route('library.index'))->assertOk()
-            ->assertSee('<span class="zli-icon" aria-hidden="true"><svg class="zv-drawn-icon"', false);
+            ->assertSee('<span class="zli-icon"><svg class="zv-drawn-icon"', false);
     }
 
     public function test_module_icons_are_an_escaped_emoji_or_a_drawn_one(): void

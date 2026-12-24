@@ -13,7 +13,7 @@
          2026-10-27), but nothing on top of the map: the name and where you
          live above it, on Back's row, the hint under it. The picture's white
          strip at the bottom (its last 30 rows) is cut off. --}}
-    <x-city-scene class="zs--map zs--flat zv-street-map zv-street-map--top" :image="asset('asset/front/images/city/overview.jpg')" :width="2400" :height="1465" :crop-bottom="30"
+    <x-city-scene class="zs--map zs--flat zv-street-map zv-street-map--top" :image="\App\Http\Controllers\CityController::picture('overview')" :width="2400" :height="1465" :crop-bottom="30"
         :title="__('city.title')" :alt="__('city.map_alt')" :hint="__('city.overview_hint')" :fallback="route('dashboard')" labels-outside
         :subtitle="$myAddress ? __('city.you_live_at', ['number' => $myAddress->house_number, 'street' => $myAddress->street->name]) : null">
             @foreach ($districts as $district)
@@ -32,59 +32,70 @@
         .zv-district:hover, .zv-district:focus { background: rgba(0, 164, 125, .18); border-color: #00A47D; }
     </style>
 
-    <div class="tailCard w-full rounded-lg p-6">
-        <h2 class="text-lg font-bold mb-2">{{ __('city.basket_index') }}</h2>
-        <p class="text-gray-500 mb-4">{{ __('city.basket_index_text') }}</p>
-
-        @if (empty($basketTrend))
-            <p class="text-gray-500">{{ __('city.basket_no_data') }}</p>
-        @else
-            @php $current = $basketTrend[0]; @endphp
-            <div class="flex items-baseline gap-3 mb-4">
-                <span class="text-2xl font-bold">{{ number_format($current['avgBasketCost'], 2) }} Z</span>
-                @if ($current['pctChange'] !== null)
-                    <span class="text-sm font-semibold {{ $current['pctChange'] > 0 ? 'text-red-600' : ($current['pctChange'] < 0 ? 'text-green-600' : 'text-gray-500') }}">
-                        {{ __('city.vs_last_month', ['change' => ($current['pctChange'] > 0 ? '+' : '') . $current['pctChange']]) }}
-                    </span>
-                @endif
-                <span class="text-sm text-gray-500">{{ trans_choice('city.students_count', $current['studentCount']) }}</span>
+    {{-- What a whole month costs one citizen, and how its price has moved (App\Services\CityBasket) --}}
+    <div class="tailCard w-full rounded-lg p-6 zv-basket">
+        <div class="zv-basket-head">
+            <x-icon3d e="🧺" />
+            <div>
+                <h2 class="text-lg font-bold">{{ __('city.basket') }}</h2>
+                <p class="text-gray-500">{{ __('city.basket_text') }}</p>
             </div>
-
-            @if (count($basketTrend) > 1)
-                <table class="w-full text-sm">
-                    <thead>
-                        <tr class="text-left text-gray-500">
-                            <th class="pb-2">{{ __('city.month') }}</th>
-                            <th class="pb-2">{{ __('city.avg_basket_cost') }}</th>
-                            <th class="pb-2">{{ __('city.change') }}</th>
-                            <th class="pb-2">{{ __('city.students') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($basketTrend as $row)
-                            <tr class="border-t border-[#D2DDDB]">
-                                <td class="py-2">{{ \Carbon\Carbon::create($row['year'], $row['month'], 1)->translatedFormat('M Y') }}</td>
-                                <td class="py-2">{{ number_format($row['avgBasketCost'], 2) }} Z</td>
-                                <td class="py-2">
-                                    @if ($row['pctChange'] === null)
-                                        &mdash;
-                                    @else
-                                        {{ $row['pctChange'] > 0 ? '+' : '' }}{{ $row['pctChange'] }}%
-                                    @endif
-                                </td>
-                                <td class="py-2">{{ $row['studentCount'] }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            @endif
+            <p class="zv-basket-price"><b>{{ zeds($basket['now']) }}</b> <span>{{ $basket['students'] ? trans_choice('city.basket_students', $basket['students']) : __('city.basket_typical') }}</span></p>
+        </div>
+        <ul class="zv-basket-parts">
+            @foreach ($basket['parts'] as $part => $amount)
+                <li>
+                    <x-icon3d :e="\App\Services\CityBasket::PARTS[$part][1]" />
+                    <span>{{ __('city.basket_parts.' . $part) }}</span>
+                    <b>{{ zeds($amount) }}</b>
+                    <i style="--w: {{ round($amount / max($basket['parts']) * 100, 1) }}%"></i>
+                </li>
+            @endforeach
+        </ul>
+        @if ($basket['risen'])
+            <div class="zv-basket-rise">
+                <p><span>{{ __('city.basket_before') }}</span><i style="--w: {{ round($basket['before'] / $basket['now'] * 100, 1) }}%"></i><b>{{ zeds($basket['before']) }}</b></p>
+                <p class="now"><span>{{ __('city.basket_now') }}</span><i style="--w: 100%"></i><b>{{ zeds($basket['now']) }}</b></p>
+                <strong>📈 {{ __('city.basket_up', ['pct' => \App\Services\PriceRise::pct($basket['pct'])]) }}</strong>
+            </div>
+        @else
+            <p class="zv-basket-same">{{ __('city.basket_same') }}</p>
         @endif
     </div>
+    <style>
+        .zv-basket-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .zv-basket-head > img { width: 56px; height: 56px; }
+        .zv-basket-head > div { flex: 1 1 260px; }
+        .zv-basket-price { text-align: right; }
+        .zv-basket-price b { display: block; font-size: 28px; line-height: 34px; font-weight: 700; }
+        .zv-basket-price span { font-size: 13px; color: #6B7280; }
+        .zv-basket-parts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 18px 0; }
+        .zv-basket-parts li { display: grid; justify-items: center; gap: 2px; padding: 12px 10px; border-radius: 14px; background: #F3F8F6; text-align: center; font-size: 14px; }
+        .zv-basket-parts img { width: 44px; height: 44px; }
+        .zv-basket-parts b { font-size: 16px; }
+        .zv-basket-parts i, .zv-basket-rise i { display: block; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #00A47D var(--w), #DCE8E4 var(--w)); }
+        .zv-basket-parts i { width: 100%; margin-top: 6px; }
+        .zv-basket-rise { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: center; }
+        .zv-basket-rise p { display: grid; grid-template-columns: 150px 1fr 110px; align-items: center; gap: 12px; font-size: 14px; }
+        .zv-basket-rise p b { text-align: right; }
+        .zv-basket-rise i { height: 14px; background: linear-gradient(90deg, #9DB8B0 var(--w), transparent var(--w)); }
+        .zv-basket-rise .now i { background: #E07A2F; }
+        .zv-basket-rise strong { grid-row: 1 / 3; grid-column: 2; padding: 10px 18px; border-radius: 99px; background: #FDEBDD; color: #9A3F08; font-size: 18px; }
+        .zv-basket-same { padding: 10px 16px; border-radius: 12px; background: #E9F6F1; font-weight: 600; }
+        @media (max-width: 800px) {
+            .zv-basket-parts { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+            .zv-basket-price { text-align: left; }
+            .zv-basket-rise { grid-template-columns: 1fr; }
+            .zv-basket-rise p { grid-template-columns: 1fr auto; }
+            .zv-basket-rise p i { grid-row: 2; grid-column: 1 / 3; }
+            .zv-basket-rise strong { grid-row: auto; grid-column: 1; justify-self: start; }
+        }
+    </style>
 
     {{-- The buildings you can go into, before the districts (Daniel, 2026-11-02). --}}
     @php
         $icons = ['senior-care-home' => '👵', 'bank' => '🏦', 'money-factory' => '🏭', 'city-mall' => '🛍️', 'community-center' => '🤝', 'efd' => '🎓',
-            'library' => '📚', 'supermarket' => '🛒', 'orphanage' => '🧸', 'donation-center' => '🎁', 'city-hall' => '🏛️', 'post-office' => '📮'];
+            'library' => '📚', 'supermarket' => '🛒', 'orphanage' => '🧸', 'donation-center' => '🎁', 'city-hall' => '🏛️', 'post-office' => '📮', 'tax-office' => '🧾', 'vocational-school' => '🛠️', 'holistonomy' => '🌍'];
     @endphp
     <div class="tailCard w-full rounded-lg p-6">
         <h2 class="text-lg font-bold mb-1">{{ __('city.important_buildings') }}</h2>

@@ -11,7 +11,7 @@
 @php $now = $forYou->isNotEmpty() ? $forYou : $thisMonth; @endphp
 <div class="zli" x-data="{ tab: 0, count: {{ $shelves->count() }}, go(n) { this.tab = (n + this.count) % this.count; this.$nextTick(() => this.$refs['tab' + this.tab].focus()); } }">
     <header class="zli-head">
-        <span class="zli-head-icon" aria-hidden="true">📚</span>
+        <x-icon3d e="📚" class="zli-head-icon" />
         <div>
             <h1 class="zli-title">{{ __('finhero.library.all_title') }}</h1>
             <p class="zli-intro">{{ __('finhero.library.all_intro') }}</p>
@@ -71,9 +71,9 @@
 </div>
 
 <style>
-    .zli { max-width: 880px; margin: 0 auto; padding: 8px 4px 24px; color: #0F2A22; }
+    .zli { max-width: 1040px; margin: 0 auto; padding: 8px 4px 24px; color: #0F2A22; }
     .zli-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-    .zli-head-icon { flex: none; width: 60px; height: 60px; border-radius: 16px; background: #E7FBF3; display: grid; place-items: center; font-size: 32px; }
+    .zli-head-icon { flex: none; width: 84px; height: 84px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(15, 42, 34, .18)); }
     .zli-title { font: 800 26px/1.2 "Manrope", sans-serif; margin: 0 0 4px; }
     .zli-intro { margin: 0; font-size: 16px; color: #3F524B; max-width: 62ch; }
 
@@ -101,20 +101,36 @@
     .zli-block[open] summary { border-bottom: 1px solid #E6ECEA; }
     .zli-block .zli-list { padding: 12px 14px 14px; }
 
-    .zli-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
-    .zli-module { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #D2DDDB; border-radius: 12px; background: #fff;
-        color: inherit; text-decoration: none; min-height: 60px; height: 100%; transition: border-color .15s, box-shadow .15s; }
-    .zli-module:hover, .zli-module:focus-visible { border-color: #00A47D; box-shadow: 0 4px 14px rgba(1, 105, 80, .10); outline: none; }
-    .zli-module.is-done { background: #F3FBF8; border-color: #B7E3D6; }
-    .zli-icon { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #E7FBF3; display: grid; place-items: center; font-size: 22px; }
-    .zli-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-    .zli-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .zli-month { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #00A47D; }
-    .zli-name { font-weight: 700; font-size: 15px; line-height: 1.3; }
+    .zli-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 14px; }
+    /* a module is the cover of a book: its picture on a colour, its name under it */
+    .zli-module { position: relative; display: flex; flex-direction: column; border: 1px solid #D2DDDB; border-radius: 16px; background: #fff; overflow: hidden;
+        color: inherit; text-decoration: none; height: 100%; transition: border-color .15s, box-shadow .2s, transform .2s; }
+    .zli-module:hover, .zli-module:focus-visible { border-color: #00A47D; box-shadow: 0 12px 26px rgba(1, 105, 80, .16); transform: translateY(-3px); outline: none; }
+    .zli-module:focus-visible { outline: 3px solid #00A47D; outline-offset: 2px; }
+    .zli-cover { position: relative; display: grid; place-items: center; height: 116px; background: linear-gradient(140deg, var(--a), var(--b)); overflow: hidden; }
+    .zli-cover::before, .zli-cover::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .28); }
+    .zli-cover::before { width: 130px; height: 130px; left: -46px; bottom: -70px; }
+    .zli-cover::after { width: 90px; height: 90px; right: -26px; top: -40px; }
+    .zli-cover[data-c="0"] { --a: #BFF0DF; --b: #7FD9BC; }
+    .zli-cover[data-c="1"] { --a: #FFE7B0; --b: #FFC86B; }
+    .zli-cover[data-c="2"] { --a: #CFE4FF; --b: #8DBDF7; }
+    .zli-cover[data-c="3"] { --a: #FFD5CC; --b: #FFA594; }
+    .zli-cover[data-c="4"] { --a: #E3D9FF; --b: #B7A1F5; }
+    .zli-cover[data-c="5"] { --a: #D9F3B8; --b: #A8D870; }
+    .zli-cover[data-c="6"] { --a: #FFD3E6; --b: #FA9CC4; }
+    .zli-cover[data-c="7"] { --a: #C8F1F7; --b: #7FD3E2; }
+    .zli-icon { position: relative; z-index: 1; font-size: 62px; line-height: 1; display: grid; place-items: center; filter: drop-shadow(0 8px 8px rgba(15, 42, 34, .22)); transition: transform .25s; }
+    .zli-icon img { width: 80px; height: 80px; object-fit: contain; }
+    .zli-module:hover .zli-icon { transform: scale(1.1) rotate(-4deg); }
+    .zli-text { flex: 1; display: flex; flex-direction: column; gap: 5px; padding: 11px 14px 14px; }
+    .zli-month { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #00805F; }
+    .zli-name { font-weight: 700; font-size: 15.5px; line-height: 1.3; text-wrap: balance; }
+    .zli-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
     .zli-tag { flex: none; font-size: 12px; font-weight: 700; color: #5E7069; background: #F1F4F3; border-radius: 999px; padding: 3px 9px; }
-    .zli-tag.is-assigned { color: #8a6d1d; background: #FFF5D4; }
-    .zli-tag.is-done { color: #016950; background: #DDF5EC; }
+    .zli-tag.is-assigned { color: #6F5410; background: #FFF5D4; }
+    .zli-tag.is-done { color: #fff; background: #00805F; }
     .zli-none { font-size: 16px; }
-    @media (prefers-reduced-motion: reduce) { .zli-chevron { transition: none; } }
+    @media (max-width: 520px) { .zli-list { grid-template-columns: repeat(2, 1fr); gap: 10px; } .zli-cover { height: 96px; } .zli-icon { font-size: 50px; } .zli-icon img { width: 64px; height: 64px; } }
+    @media (prefers-reduced-motion: reduce) { .zli-chevron, .zli-module, .zli-icon { transition: none; } .zli-module:hover, .zli-module:hover .zli-icon { transform: none; } }
 </style>
 @endsection

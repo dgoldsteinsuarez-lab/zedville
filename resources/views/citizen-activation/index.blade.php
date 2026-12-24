@@ -73,7 +73,7 @@
         .zw-sub.is-on { opacity: 1; }
 
         /* 2. The Mayor at City Hall */
-        .zw-hall { position: absolute; inset: 0; background: url('{{ asset('asset/front/images/city-hall.png') }}') center 40% / cover; }
+        .zw-hall { position: absolute; inset: 0; background: url('{{ \App\Support\PlacePicture::url('city-hall') }}') center 40% / cover; }
         .zw-hall::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 29, 23, .1) 30%, rgba(11, 29, 23, .85)); }
         .zw-stage { position: relative; min-height: 100vh; display: flex; align-items: flex-end; justify-content: center; gap: 24px; padding: 24px 16px 0; flex-wrap: wrap; }
         .zw-mayor { width: min(300px, 42vw); height: auto; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .35)); animation: zwbob 3s ease-in-out infinite; }
@@ -191,6 +191,7 @@
             .zw-spacer { display: none; }
         }
     </style>
+    @include('partials.icons')
 </head>
 <body>
 <div class="zw-top">

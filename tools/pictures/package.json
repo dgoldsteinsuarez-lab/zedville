@@ -1,0 +1,10 @@
+{
+  "name": "zedville-pictures",
+  "private": true,
+  "description": "Zedville's pictures, made by code (see README.md)",
+  "dependencies": {
+    "three": "0.169.0",
+    "three-gpu-pathtracer": "0.0.23",
+    "three-mesh-bvh": "0.7.8"
+  }
+}

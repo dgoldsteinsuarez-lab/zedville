@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\MoodLog;
+use App\Services\CityMood;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -49,25 +50,7 @@ class MoodController extends Controller
 
     public function getMoodCoordinates($mood)
     {
-        $map = [
-            'furious' => ['energy' => 9, 'pleasantness' => 2],
-            'nervous' => ['energy' => 9, 'pleasantness' => 4],
-            'worried' => ['energy' => 8, 'pleasantness' => 3],
-            'angry' => ['energy' => 8, 'pleasantness' => 2],
-            'lonely' => ['energy' => 3, 'pleasantness' => 2],
-            'sad' => ['energy' => 3, 'pleasantness' => 3],
-            'hopeless' => ['energy' => 2, 'pleasantness' => 1],
-            'disappointed' => ['energy' => 2, 'pleasantness' => 2],
-            'at_ease' => ['energy' => 4, 'pleasantness' => 8],
-            'content' => ['energy' => 3, 'pleasantness' => 8],
-            'ecstatic' => ['energy' => 9, 'pleasantness' => 9],
-            'excited' => ['energy' => 9, 'pleasantness' => 8],
-            'happy' => ['energy' => 8, 'pleasantness' => 9],
-            'serene' => ['energy' => 7, 'pleasantness' => 8],
-            'calm' => ['energy' => 6, 'pleasantness' => 9],
-        ];
-
-        return $map[strtolower($mood)] ?? ['energy' => 5, 'pleasantness' => 5];
+        return ['energy' => CityMood::energy($mood), 'pleasantness' => CityMood::comfort($mood)];
     }
 
     public function city_mood(): View
@@ -126,56 +109,8 @@ class MoodController extends Controller
             'loginCount' => (int) $todayRaw->loginCount,
         ] : null;
 
-        /* ══════════════════════════════════════════════════════════
-           3. CITY MONTHS  — one row per calendar month across ALL
-              users; used in the "City Mood" tab.
-
-              - avgEnergy / avgPleasantness = mean over every log row
-              - daysLogged = distinct calendar days that had at least
-                one log entry
-              - totalLogs  = raw row count
-        ══════════════════════════════════════════════════════════ */
-        $user = Auth::user();
-        $cityMonths = DB::table('mood_logs')
-            ->join('users', 'users.id', '=', 'mood_logs.user_id')
-            ->selectRaw("
-                YEAR(mood_logs.created_at) AS year,
-                MONTH(mood_logs.created_at) AS month,
-                ROUND(AVG(mood_logs.energy),1) AS avgEnergy,
-                ROUND(AVG(mood_logs.pleasantness),1) AS avgPleasantness,
-                COUNT(DISTINCT DATE(mood_logs.created_at)) AS daysLogged,
-                COUNT(*) AS totalLogs
-            ")
-            ->where('users.sid', $user->sid)
-            ->where('users.grade', $user->grade)
-            ->groupByRaw('YEAR(mood_logs.created_at), MONTH(mood_logs.created_at)')
-            ->orderByRaw('YEAR(mood_logs.created_at) DESC, MONTH(mood_logs.created_at) DESC')
-            ->get()
-            ->map(function ($month) use ($user) {
-
-                $dominantMood = DB::table('mood_logs')
-                    ->join('users', 'users.id', '=', 'mood_logs.user_id')
-                    ->select('mood_logs.mood', DB::raw('COUNT(*) as total'))
-                    ->where('users.sid', $user->sid)
-                    ->where('users.grade', $user->grade)
-                    ->whereYear('mood_logs.created_at', $month->year)
-                    ->whereMonth('mood_logs.created_at', $month->month)
-                    ->groupBy('mood_logs.mood')
-                    ->orderByDesc('total')
-                    ->value('mood_logs.mood');
-
-                return [
-                    'year' => (int) $month->year,
-                    'month' => (int) $month->month,
-                    'dominantMood' => $dominantMood,
-                    'avgEnergy' => (float) $month->avgEnergy,
-                    'avgPleasantness' => (float) $month->avgPleasantness,
-                    'daysLogged' => (int) $month->daysLogged,
-                    'totalLogs' => (int) $month->totalLogs,
-                ];
-            })
-            ->values()
-            ->toArray();
+        // 3. CITY MONTHS: the same sums as City Hall and the dashboard
+        $cityMonths = app(CityMood::class)->months(Auth::user());
 
         return compact('myLogs', 'todayMyLog', 'cityMonths');
     }

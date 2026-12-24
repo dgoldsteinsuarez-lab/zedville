@@ -149,7 +149,7 @@
     </style>
   @endpush
 {{-- The whole hall fits the screen, its name on the picture, Back beside it (x-city-scene). --}}
-<x-city-scene :image="asset('asset/front/images/city-hall.png')" :width="4096" :height="2288"
+<x-city-scene :image="\App\Support\PlacePicture::url('city-hall')" :width="2400" :height="1341"
     :title="__('messages.nav_city_hall')" :hint="__('city.scene.hint_city_hall')" :fallback="route('education.city')">
     <a href="{{ route('education.main-hall') }}"
     class="hotspot board" title="{{ __('cityhall.main_hall') }}"></a>

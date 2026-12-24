@@ -146,6 +146,15 @@ return [
         'home' => 'Home',
     ],
 
+    // the contact page (resources/views/cms/contact.blade.php)
+    'contact_page' => [
+        'title' => 'Write to us',
+        'text' => 'Would you like to bring Zedville to your school, or do you have a question? Write to us and we will reply by email.',
+        'button' => 'Write an email',
+        'soon' => 'We will publish our address here very soon.',
+        'student' => 'Are you a student? Ask your tutor first.',
+    ],
+
     // back on the log-in page after sending an expired form (App\Exceptions\Handler::pageExpired)
     'page_expired' => 'The page had expired: the session closes after a while without activity. Please log in again.',
 ];

@@ -1,0 +1,92 @@
+<?php
+
+// "Too little or too much money?" told in pictures (2026-12-23): one short idea per screen;
+// the longer texts of money.php open with "Find out more".
+return [
+    'more' => 'Find out more',
+    'next' => 'Next',
+    'prev' => 'Previous',
+    'close' => 'Close',
+
+    'hook_kicker' => 'A question first',
+    'hook' => 'What if everyone in Zedland woke up with twice as much money?',
+    'hook_rich' => 'We would all be rich',
+    'hook_prices' => 'Prices would go up',
+    'hook_same' => 'Nothing would change',
+    'hook_yes' => 'Exactly! Twice as much money, but the same bread in the shop.',
+    'hook_no' => 'Many people think so! But there is twice as much money and still the same bread in the shop.',
+    // the sum under the picture: more money, the same bread, and the price?
+    'sum_money' => 'Twice the money',
+    'sum_bread' => 'The same bread',
+    'sum_price' => 'And the price?',
+    'sum_double' => 'Twice the price',
+
+    'tap_kicker' => 'Try it',
+    'tap' => 'Print more money and watch the price',
+    'tap_text' => 'The bakery bakes 8 loaves a day, never more. People spend this money on them. What happens to the price?',
+    'tap_text_hy' => 'The bakery always bakes 8 loaves a day.',
+    'tap_money' => 'Money people spend',
+    'tap_loaves' => 'Loaves in the shop',
+    'tap_always' => 'every day',
+    'tap_less' => 'Take money away',
+    'tap_more' => 'Print more money',
+    'tap_say' => [
+        'less' => 'Half the money, the same bread: the price falls. The bakery earns half as much and may have to let workers go.',
+        'same' => 'Just enough money: the price stays the same.',
+        'more' => 'Twice the money, the same bread: the price doubles. Nobody has more bread!',
+        'hyper' => 'Four times the money: the price is four times as high. And there are still only 8 loaves.',
+    ],
+    'bread_price' => 'Price of a loaf of bread',
+
+    'up_kicker' => 'It has a name',
+    'up' => 'Prices go up = inflation',
+    'up_text' => 'When almost all prices rise, that is inflation. The same banknote buys less.',
+    'up_prices' => 'Prices:',
+    'up_buys' => 'With :amount you buy :count loaves',
+    'up_one' => 'Only bread costs more: that isn\'t inflation.',
+    'up_all' => 'Almost everything costs more: that is inflation.',
+
+    'tax_kicker' => 'A hidden bill',
+    'tax' => 'Inflation is like a tax',
+    'tax_text' => 'Nobody sends you a bill, but everyone pays a bit more every time they buy something.',
+    'tax_try' => 'Go shopping! Everything costs 10% more than last year.',
+    'tax_items' => ['bread' => 'Bread', 'bus' => 'Bus pass', 'cinema' => 'Cinema', 'trainers' => 'Trainers', 'shop' => 'Weekly shop', 'phone' => 'Phone'],
+    'tax_extra' => 'What you paid extra',
+    'tax_done' => 'You took home the same things, but you have :amount less.',
+    'tax_more' => 'It isn\'t a real tax: no law sets it. But it takes money from everyone. It hurts most those who spend everything they earn and those who keep their savings in cash. Whoever owes money gains: their debt is worth less.',
+
+    'debt_kicker' => 'Where does it come from?',
+    'debt' => 'Printing money to pay debts',
+    'debt_text' => 'Some governments owe a lot. Instead of using taxes, they print money.',
+    'debt_owes' => 'The government owes :debt. How much bread is that?',
+    'debt_after' => 'The same debt, half the bread. The government wins... and your savings buy half as much too.',
+
+    'germany_kicker' => 'It really happened',
+    'germany' => 'Germany, 1923',
+    'germany_text' => 'Money lost its value so fast that children played with bundles of banknotes.',
+    'germany_bread' => 'One loaf of bread in Berlin',
+    'germany_marks' => 'marks',
+    'germany_dates' => ['aug' => 'August', 'nov' => 'November'],
+
+    'real_kicker' => 'And today?',
+    'real' => 'Prices still go up',
+    'real_text' => 'In the euro area, the goal is 2% a year. In 2022 it was much more.',
+    'real_goal' => 'The goal',
+    'other' => 'More money isn\'t the only reason',
+    'other_text' => 'A war, a drought or a ship stuck in a canal can also push prices up.',
+    'other_link' => 'See how everything is connected',
+
+    // the president's window, and the steps of a banknote
+    'why_worn' => 'Old notes wear out',
+    'why_worn_text' => 'Torn notes are swapped for new ones.',
+    'why_grow' => 'The country grows',
+    'why_grow_text' => 'People make and buy more, so a little more money is needed.',
+    'why_much' => 'But never too much!',
+    'why_much_text' => 'If there is more money than things to buy, prices go up. That is inflation.',
+    'why_much_text_hy' => 'Too much money makes prices go up: inflation.',
+    'why_tax' => 'Inflation is like a tax',
+    'why_tax_text' => 'Everyone pays a bit more every time they buy something.',
+    'why_see' => 'See it happen',
+    'step_back' => 'Previous step',
+    'step_next' => 'Next step',
+];

@@ -146,7 +146,11 @@
     .zv-top-sky { flex: 1; align-self: stretch; position: relative; margin: -8px 16px; min-width: 0; pointer-events: none; }
     .zv-top-sky::after { content: ""; position: absolute; inset: var(--zt-sky-top) 0 0; background: var(--zt-sky); opacity: var(--zt-sky-alpha);
         -webkit-mask: var(--zt-mask) center bottom / 100% 100% no-repeat; mask: var(--zt-mask) center bottom / 100% 100% no-repeat; }
+    /* on a phone there is little room: a piece of it, not the whole city squeezed, and none where not even a house fits */
+    @media (max-width: 767px) { .zv-top-sky { container-type: inline-size; } .zv-top-sky::after { -webkit-mask-size: auto 100%; mask-size: auto 100%; } }
+    @container (max-width: 90px) { .zv-top-sky::after { display: none; } }
     </style>
+    @include('partials.icons')
 </head>
 
 <body>

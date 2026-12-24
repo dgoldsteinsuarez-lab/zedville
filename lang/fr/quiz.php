@@ -12,5 +12,7 @@ return [
     'pisa' => 'Niveau PISA :level',
     'pisa_range' => 'Niveaux PISA :from à :to',
     'help' => 'Besoin d\'aide ?',
-    'same_picture' => 'La même image que plus haut',
+    // one question at a time (2026-12-24)
+    'next' => 'Question suivante',
+    'back' => 'Question précédente',
 ];

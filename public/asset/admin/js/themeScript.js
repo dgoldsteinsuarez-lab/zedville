@@ -14,13 +14,27 @@
         }
     });
 
+    // Closes the open group of the icon bar, which otherwise covers the page. Not with
+    // $(...).collapse(): Bootstrap adds it to the jQuery loaded after this one, so it threw
+    // an error; and only the menu's groups, not the page's own panels.
+    function closeNavGroups() {
+        document.querySelectorAll('.aside-minimize .collapseNavItems.show').forEach(function (group) {
+            group.classList.remove('show');
+            document.querySelectorAll('[href="#' + group.id + '"], [data-bs-target="#' + group.id + '"]').forEach(function (toggle) {
+                toggle.classList.add('collapsed');
+                toggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
     $( document ).ready(function() {
         var getlc=localStorage.getItem('cookContent');
         if(getlc=='yes'){
             $('body').addClass('aside-minimize');
             $('.navToggleBtn').addClass('active');
-        }else{
-            $('.aside-minimize .collapse').collapse('hide');
+        }
+        if (window.innerWidth >= 1200) {
+            closeNavGroups();
         }
     });
     $(window).resize(function() {
@@ -39,7 +53,7 @@
     // that the open menu's submenus open and close with their own toggles
     $(document).click(function(e) {
         if (window.innerWidth >= 1200 && !$(e.target).is('.subnav')) {
-            $('.aside-minimize .collapse').collapse('hide');	    
+            closeNavGroups();
         }
     });
 

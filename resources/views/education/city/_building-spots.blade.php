@@ -14,6 +14,7 @@
        style="left:{{ $left }}%;top:{{ $top }}%;width:{{ $width }}%;height:{{ $height }}%;"
        title="{{ $label }}"
        aria-label="{{ $label }}">
+        @if ($spot['sign'] ?? false)<span class="zv-sign" aria-hidden="true">{{ $spot['name'] }}</span>@endif
         <span class="zv-pin" aria-hidden="true">
             <span class="zv-building-name">
                 @if ($spot['npo'])<b class="zv-npo">{{ __('city.npo_badge') }}</b>@endif
@@ -41,6 +42,12 @@
     .zv-pin svg { display: block; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
     .zv-pin-body { fill: #00A47D; stroke: #fff; stroke-width: 2; }
     .zv-building.is-npo .zv-pin-body { fill: #E0523A; }
+    /* A name that always shows, under the building: Holistonomy's globe, which is not a building one would expect. */
+    .zv-sign { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -30%); white-space: nowrap; pointer-events: none;
+        font-size: clamp(8px, .9cqw, 12px); line-height: 1.2; font-weight: 700; color: #fff; background: #1B6FC2; border: 1px solid #fff; border-radius: 999px; padding: .15em .7em; }
+    .zv-building:hover .zv-sign, .zv-building:focus .zv-sign { opacity: 0; }
+    /* on a phone the map is too small for it: the globe alone */
+    @media (max-width: 560px) { .zv-sign { display: none; } }
     .zv-building-name { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
         font-size: 12px; font-weight: 700; color: #fff; background: #00A47D; border-radius: 999px; padding: 3px 10px;
         box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }

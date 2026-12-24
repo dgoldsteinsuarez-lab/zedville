@@ -6,6 +6,8 @@ use App\Models\Activity;
 use App\Models\AutopilotPeriod;
 use App\Models\BankAccount;
 use App\Models\ClassSpendingMonth;
+use App\Models\EasyActivity;
+use App\Models\FinheroLibraryModule;
 use App\Models\Grade;
 use App\Models\GradeLevel;
 use App\Models\Npo;
@@ -13,10 +15,13 @@ use App\Models\SchoolClass;
 use App\Models\SchoolMonthSetting;
 use App\Models\Transaction1;
 use App\Models\User;
+use App\Services\ActivityCompletionService;
+use App\Services\AutomationActivities;
 use App\Services\DonationService;
 use App\Services\MonthEndPenaltyService;
 use App\Services\SpendingAutomation;
 use App\Services\WantsPlanService;
+use App\Support\Missions;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -60,9 +65,10 @@ class SpendingAutomationTest extends TestCase
         return User::factory()->create(['role' => 1]);
     }
 
+    /** The Spending activity and the donation a class has: its other activities are learning()'s. */
     private function given(SchoolClass $class): array
     {
-        return DB::table('mba_position')->where('cid', $class->id)->whereDate('end_date', '>=', today())->orderBy('activity_key')->get()
+        return DB::table('mba_position')->where('cid', $class->id)->whereIn('activity_key', ['hba_position', 'lba_position', 'donation'])->whereDate('end_date', '>=', today())->orderBy('activity_key')->get()
             ->mapWithKeys(fn ($row) => [$row->activity_key => [Activity::where('id', $row->activity_id)->value('title'), $row->required, $row->start_date, $row->end_date]])->all();
     }
 
@@ -123,7 +129,7 @@ class SpendingAutomationTest extends TestCase
         $this->assertSame(['donation' => [null, 1, '2027-01-01', '2027-01-31']], $this->given($class));
         $this->assertSame('high', WantsPlanService::kindFor($student));
         $this->assertSame('EcoFun', DonationService::cause($student)->name);
-        $event = DB::table('calendar_events')->where('classId', $class->id)->sole();
+        $event = DB::table('calendar_events')->where('classId', $class->id)->where('title', 'Monthly Donation')->sole();
         $this->assertSame(['Monthly Donation', 'required', '2027-01-01 00:00:00', '2027-02-01 00:00:00'], [$event->title, $event->position, $event->start, $event->end]);
 
         // once: the next day there is nothing to give
@@ -156,7 +162,9 @@ class SpendingAutomationTest extends TestCase
 
         $this->post(route('admin.spending.automation.store'), ['cid' => 'level', 'plan' => 1, 'first' => '2026-12'])->assertSessionHas('success');
         $this->assertSame(['donation' => [null, 1, '2026-12-22', '2026-12-31']], $this->given($class));
-        $this->assertSame(['Monthly Donation'], DB::table('calendar_events')->where('classId', $class->id)->pluck('title')->all());
+        $titles = DB::table('calendar_events')->where('classId', $class->id)->pluck('title');
+        $this->assertContains('Monthly Donation', $titles);
+        $this->assertNotContains('Low spending activity', $titles);
 
         // too late in the month: only from the next one
         Carbon::setTestNow('2026-12-27 10:00');
@@ -188,9 +196,9 @@ class SpendingAutomationTest extends TestCase
 
         // the page shows it, and the same months go to the other classes of the level
         $other = $this->classAt('Rookie', '8B');
-        $junior = $this->classAt('Junior', '6A');
+        $junior = $this->classAt('Junior', 'Junior class');
         $rookie = GradeLevel::where('name', 'Rookie')->value('id');
-        $this->get(route('admin.spending.automation', ['level' => $rookie]))->assertOk()->assertSee('Cosy Winter')->assertSee('Off, their activities are given by hand')->assertDontSee('6A');
+        $this->get(route('admin.spending.automation', ['level' => $rookie]))->assertOk()->assertSee('Cosy Winter')->assertSee('Off, their activities are given by hand')->assertDontSee('Junior class'); // not a short name like 6A: the page's random token can have it
         $this->post(route('admin.spending.automation.copy', $class))->assertSessionHas('success', '8B now has the same months as 8A.');
         $this->assertSame(ClassSpendingMonth::where('class_id', $class->id)->pluck('activity_id', 'month')->all(), ClassSpendingMonth::where('class_id', $other->id)->pluck('activity_id', 'month')->all());
         $this->assertSame(0, ClassSpendingMonth::where('class_id', $junior->id)->count());
@@ -226,6 +234,127 @@ class SpendingAutomationTest extends TestCase
         Carbon::setTestNow('2027-02-05 00:05');
         $this->assertCount(1, SpendingAutomation::applyDue());
         $this->assertSame(['lba_position' => ['Birthday Party Budget', 1, '2027-02-05', '2027-02-28']], $this->given($class));
+    }
+
+    /** The class's calendar for the days ahead: title => [position, first day, the day after the last]. */
+    private function learning(SchoolClass $class): array
+    {
+        return DB::table('calendar_events')->where('classId', $class->id)->where('end', '>', now())->whereNotIn('title', ['Monthly Donation', 'Low spending activity', 'Spending budget activity'])
+            ->get()->mapWithKeys(fn ($e) => [$e->title => [$e->position, substr($e->start, 0, 10), substr($e->end, 0, 10)]])->sortKeys()->all();
+    }
+
+    /** The Library and its modules come from the seeders, which the tests don't run. */
+    private function modules(array $modules): void
+    {
+        foreach ($modules as $key => $title) {
+            FinheroLibraryModule::firstOrCreate(['module_key' => $key], ['title' => $title, 'icon' => '📘', 'sort_order' => 1, 'lesson' => []]);
+        }
+    }
+
+    /** "¿pusiste también los módulos que deberían hacer y las otras actividades de FinHero?" (Daniel, 2026-12-23) */
+    public function test_each_month_also_gives_its_library_module_finhero_tasks_and_missions(): void
+    {
+        $this->modules(['task_5' => 'Introduction to Banking', 'task_1' => 'Introduction to Budget']);
+        $class = $this->classAt();
+        $student = $this->student($class);
+        SpendingAutomation::turnOn($class, 1, Carbon::parse('2027-01-01'));
+
+        // month 1: the fund and a transfer; the module is Optional
+        Carbon::setTestNow('2027-01-01 00:05');
+        $this->artisan('automation:apply')->assertSuccessful();
+        $days = ['2027-01-01', '2027-02-01'];
+        $this->assertSame(['Emergency Fund' => ['required', ...$days], 'Substitute Goods: My Shopping Basket' => ['optional', ...$days],
+            'easy-Pocket money for New York' => ['optional', ...$days], 'easy-Transfer money to a friend' => ['required', ...$days],
+            'library-Introduction to Banking' => ['optional', ...$days]], $this->learning($class));
+        $this->assertSame(['Transfer money to a friend'], EasyActivity::choiceOf($class->id, '2027-01')->pluck('title')->all());
+        // on the student's board, and they can do it
+        $this->actingAs($student)->get(route('education.educational_finance_department'))->assertOk()->assertSee('Introduction to Banking');
+        $this->get(route('library.index'))->assertOk()->assertSee(__('finhero.library.for_you'));
+
+        // done in January; what is over stays in January's calendar, for its fines and badges
+        app(ActivityCompletionService::class)->complete($student->id, EasyActivity::where('title', 'Transfer money to a friend')->first()->key(), 'easy-Transfer money to a friend');
+        Carbon::setTestNow('2027-02-01 00:05');
+        $this->artisan('automation:apply')->assertSuccessful();
+        $days = ['2027-02-01', '2027-03-01'];
+        $february = $this->learning($class);
+        $this->assertSame(['required', ...$days], $february['task-Classify Your Salary']);
+        $this->assertSame(['required', ...$days], $february['library-Introduction to Budget']);
+        $this->assertSame(['required', ...$days], $february['Needs, Wants & Savings Match']);
+        $this->assertSame(['optional', ...$days], $february['easy-Transfer money to a friend']);
+        $this->assertArrayNotHasKey('Emergency Fund', $february);
+        $this->assertSame(2, DB::table('calendar_events')->where('classId', $class->id)->where('title', 'easy-Transfer money to a friend')->count());
+        $this->assertSame(['2027-01'], Missions::doneMonths($student->id));
+        $this->assertSame(['required', '2027-02-01', '2027-02-28', (string) $class->id], array_values(array_map('strval', (array) DB::table('finhero_activity_registry')
+            ->where('type', 'task')->where('activity_key', 'task_1')->first(['position', 'start_date', 'end_date', 'cid']))));
+        $this->get(route('task.page', ['task' => 'task-1']))->assertOk();
+        // once a class, however many months it comes back
+        $this->assertSame(1, DB::table('mba_position')->where('cid', $class->id)->where('activity_key', 'substitute_goods')->count());
+    }
+
+    public function test_an_admin_changes_the_other_activities_of_a_month(): void
+    {
+        $this->modules(['task_5' => 'Introduction to Banking']);
+        $class = $this->classAt();
+        $rookie = $class->grade->grade_level_id;
+        $this->actingAs($this->admin())->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 1, 'first' => '2026-12'])->assertSessionHas('success');
+        $friend = EasyActivity::where('title', 'Transfer money to a friend')->first()->key();
+        $this->get(route('admin.spending.automation', ['level' => $rookie]))->assertOk()
+            ->assertSee('name="months[2026-12][others][' . $friend . ']" value="required"', false)
+            ->assertSee('Other activities you gave by hand stay')->assertSee('Read your bank statement')->assertSee('The other activities of each month');
+
+        // two days later: the transfer is Optional, the module goes, a PISA task comes; an unknown one doesn't
+        Carbon::setTestNow('2026-12-24 10:00');
+        $npo = ClassSpendingMonth::where('month', '2026-12')->value('npo_id');
+        $this->put(route('admin.spending.automation.update', $class), ['months' => ['2026-12' => ['activity_id' => '', 'spending4' => 'high', 'npo_id' => $npo, 'others' => [
+            'none' => '', 'emeaccount' => 'required', $friend => 'optional', 'task:task_24' => 'required', 'task:task_99' => 'required']]]])->assertSessionHas('success');
+        $this->assertSame(['Emergency Fund' => ['required', '2026-12-22', '2027-01-01'], 'easy-Transfer money to a friend' => ['optional', '2026-12-22', '2027-01-01'],
+            'task-Read your bank statement' => ['required', '2026-12-24', '2027-01-01']], $this->learning($class));
+        $this->assertSame(0, DB::table('finhero_activity_registry')->where('type', 'library')->count());
+        $this->assertEquals(['emeaccount' => 'required', $friend => 'optional', 'task:task_24' => 'required'], ClassSpendingMonth::where('month', '2026-12')->first()->others);
+
+        // another plan this month takes the place of the first one's
+        $this->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 2, 'first' => '2026-12'])->assertSessionHas('success');
+        $this->assertArrayNotHasKey('task-Read your bank statement', $this->learning($class));
+        $this->assertSame('required', $this->learning($class)['easy-Transfer money to a friend'][0]);
+
+        // nothing at all
+        $this->put(route('admin.spending.automation.update', $class), ['months' => ['2026-12' => ['spending4' => 'high', 'npo_id' => $npo, 'others' => ['none' => '']]]])->assertSessionHas('success');
+        $this->assertSame([], $this->learning($class));
+    }
+
+    /** What the class or its grade has by hand stays: the automation doesn't give it twice. */
+    public function test_what_the_whole_grade_has_already_is_not_given_twice(): void
+    {
+        $class = $this->classAt();
+        $row = ['type' => 'task', 'activity_key' => 'task_1', 'activity_name' => 'Classify Your Salary', 'sid' => 1, 'position' => 'optional', 'is_active' => 1];
+        DB::table('finhero_activity_registry')->insert($row + ['grade_id' => $class->grade_id, 'start_date' => '2027-02-01', 'end_date' => '2027-02-28']);
+        SpendingAutomation::turnOn($class, 1, Carbon::parse('2027-01-01'));
+        Carbon::setTestNow('2027-02-01 00:05');
+        $this->assertCount(1, SpendingAutomation::applyDue());
+        $this->assertSame(1, DB::table('finhero_activity_registry')->where('activity_key', 'task_1')->where('type', 'task')->count());
+    }
+
+    /** Every activity of the plan exists: its tasks, modules and missions, for both levels, and fits in 30 minutes. */
+    public function test_the_months_of_both_levels(): void
+    {
+        foreach ([1 => 'Junior', 2 => 'Rookie'] as $order => $level) {
+            $all = AutomationActivities::flat(AutomationActivities::catalogue($order, GradeLevel::where('name', $level)->value('id')));
+            for ($n = 1; $n <= 10; $n++) {
+                $others = AutomationActivities::month($order, $n);
+                $this->assertContains('required', $others, "$level, month $n");
+                $this->assertGreaterThanOrEqual(3, count(array_keys($others, 'optional', true)), "$level, month $n");
+                $this->assertCount(count(array_filter(array_keys($others), fn ($code) => !str_starts_with($code, 'library:'))),
+                    AutomationActivities::ids(array_filter($others, fn ($code) => !str_starts_with($code, 'library:'), ARRAY_FILTER_USE_KEY)));
+                foreach (array_keys($others) as $code) {
+                    if (str_starts_with($code, 'task:')) {
+                        $this->assertArrayHasKey($code, $all, "$level, month $n");
+                    }
+                }
+                $this->assertLessThanOrEqual(30, AutomationActivities::minutes($all, $others, in_array($n, [2, 4, 6, 8]), $n === 1), "$level, month $n");
+            }
+            $this->assertSame([], AutomationActivities::month($order, 11));
+        }
+        $this->assertSame([], AutomationActivities::month(3, 1));
     }
 
     /** "que pasa si por error, mi colaborador asigna dos High spending?" (Daniel, 2026-12-22) */

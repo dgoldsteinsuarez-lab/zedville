@@ -37,7 +37,7 @@ class PisaTaskPageTest extends TestCase
         $this->actingAs($this->student([], 'es'))->get('/finhero/task-19')->assertOk()
             ->assertSee('¿Cuál sale más barato?')
             ->assertSee('Niveles PISA 1–3')
-            ->assertSee('images/finhero/prices/scene.svg', false)
+            ->assertSee('images/finhero/prices/scene.webp', false)
             ->assertSee('apples.es.svg', false)
             ->assertSee('Nivel PISA :level', false)
             ->assertSee('¿Necesitas ayuda?')
@@ -72,7 +72,7 @@ class PisaTaskPageTest extends TestCase
     public function test_which_is_cheaper_is_two_short_tasks_without_the_end_prices(): void
     {
         $this->actingAs($this->student([], 'es'))->get('/finhero/task-32')->assertOk()
-            ->assertSee('¿Cuál sale más barato? 2')->assertSee('images/finhero/passes/scene.svg', false)->assertSee('bus.es.svg', false)
+            ->assertSee('¿Cuál sale más barato? 2')->assertSee('images/finhero/passes/scene.webp', false)->assertSee('bus.es.svg', false)
             ->assertSee('Compara los totales: el más pequeño es el más barato.');
 
         $this->assertCount(4, QuizTasks::questions('task_19', 1));

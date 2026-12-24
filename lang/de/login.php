@@ -142,6 +142,15 @@ return [
         'home' => 'Startseite',
     ],
 
+    // the contact page (resources/views/cms/contact.blade.php)
+    'contact_page' => [
+        'title' => 'Schreiben Sie uns',
+        'text' => 'Möchten Sie Zedville an Ihre Schule holen oder haben Sie eine Frage? Schreiben Sie uns, wir antworten per E-Mail.',
+        'button' => 'E-Mail schreiben',
+        'soon' => 'Unsere Adresse veröffentlichen wir hier in Kürze.',
+        'student' => 'Bist du Schüler? Frag zuerst deinen Tutor.',
+    ],
+
     // back on the log-in page after sending an expired form (App\Exceptions\Handler::pageExpired)
     'page_expired' => 'Die Seite war abgelaufen: Die Sitzung endet nach einer Weile ohne Aktivität. Melde dich bitte noch einmal an.',
 ];

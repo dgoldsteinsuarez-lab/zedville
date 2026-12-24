@@ -173,6 +173,7 @@ class DashboardController extends Controller
     {
         try {
             $start = Carbon::now()->startOfMonth();
+            $mood = app(\App\Services\CityMood::class);   // the same sums as City Mood and City Hall
 
             $mine = MoodLog::where('user_id', $user->id)
                 ->where('created_at', '>=', $start)
@@ -182,45 +183,24 @@ class DashboardController extends Controller
                 return null;
             }
 
-            $cityQuery = MoodLog::join('users', 'users.id', '=', 'mood_logs.user_id')
-                ->where('mood_logs.created_at', '>=', $start);
-
-            if ($user->sid) {
-                $cityQuery->where('users.sid', $user->sid);
-            }
-            if ($user->grade) {
-                $cityQuery->where('users.grade', $user->grade);
-            }
-
-            $city = $cityQuery->select('mood_logs.*')->get();
-
             return [
-                'my_mood'   => $this->moodLabel($mine),
-                'city_mood' => $this->moodLabel($city->isNotEmpty() ? $city : $mine),
+                'my_mood'   => $this->moodLabel($mood->summary($mine)),
+                'city_mood' => $this->moodLabel($mood->thisMonth($user) ?? $mood->summary($mine)),
             ];
         } catch (\Throwable $e) {
             return null;
         }
     }
 
-    private function moodLabel($logs): array
+    private function moodLabel(array $summary): array
     {
-        $label = $logs->groupBy('mood')->sortByDesc->count()->keys()->first() ?: '—';
-
-        $energyAvg = $logs->avg('energy');
-        $pleasantAvg = $logs->avg('pleasantness');
-
-        $energy = $energyAvg === null ? '' : __($energyAvg >= 3 ? 'dashboard.mood_high_energy' : 'dashboard.mood_low_energy');
-        $comfort = $pleasantAvg === null ? '' : __($pleasantAvg >= 3 ? 'dashboard.mood_comfortable' : 'dashboard.mood_uncomfortable');
-
-        // The mood is stored in English ("excited", "At Ease"); its name comes
-        // from the Mood Meter's own translations (Daniel, 2026-10-25).
-        $moodKey = 'layout.mood.' . str_replace(' ', '_', strtolower((string) $label));
+        $corner = $summary['corner'];
 
         return [
-            'mood'   => strtolower((string) $label),
-            'label'  => \Illuminate\Support\Facades\Lang::has($moodKey) ? __($moodKey) : ucfirst((string) $label),
-            'detail' => trim($energy . ($energy && $comfort ? ' · ' : '') . $comfort, ' ·'),
+            'mood'   => $summary['dominantMood'],
+            'label'  => \App\Services\CityMood::name($summary['dominantMood']),
+            'detail' => $corner === null ? '' : __($corner[0] === 'H' ? 'dashboard.mood_high_energy' : 'dashboard.mood_low_energy')
+                . ' · ' . __($corner[1] === 'C' ? 'dashboard.mood_comfortable' : 'dashboard.mood_uncomfortable'),
         ];
     }
 

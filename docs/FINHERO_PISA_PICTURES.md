@@ -3,6 +3,10 @@
 Tasks 19 to 30 and 32 (App\Services\Finhero\Pisa) teach what the PISA financial literacy questions ask. Their pictures were drawn as
 SVG for now (2026-11-15). This list is for whoever makes new ones.
 
+**Every `scene` is done (2026-12-23)**: tasks 6 to 32 have a 3D picture in `public/images/finhero/<folder>/scene.webp`, with people
+like the City Hall's. They are made by code, in `tools/pictures` (its README says how to change one). What is left is optional: the
+pictures inside the questions, which are drawn as SVG with the exact numbers.
+
 ## How to replace a picture
 
 - Each task has its folder: `public/images/finhero/<folder>/`.

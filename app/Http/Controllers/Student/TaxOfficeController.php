@@ -7,6 +7,7 @@ use App\Models\TaxReturn;
 use App\Models\Transaction1;
 use App\Services\YouthTax;
 use App\Support\Level;
+use App\Support\PlacePicture;
 use App\Support\SchoolYear;
 use Illuminate\Http\Request;
 
@@ -35,8 +36,7 @@ class TaxOfficeController extends Controller
             'figures' => $youth ? YouthTax::figures($user->id) : null,
             'taxMonth' => SchoolYear::monthName(SchoolYear::taxMonthFor($user)),
             'lastReturn' => TaxReturn::where('user_id', $user->id)->latest('filed_at')->first(),
-            'image' => collect(['webp', 'png', 'jpg'])->map(fn ($ext) => 'images/tax-office/scene.' . $ext)
-                ->first(fn ($path) => is_file(public_path($path))),
+            'image' => PlacePicture::url('tax-office'),
         ]);
     }
 }

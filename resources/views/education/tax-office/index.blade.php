@@ -15,18 +15,17 @@
     $pays = ['roads' => '🛣️', 'parks' => '🌳', 'police' => '👮', 'firefighters' => '🚒', 'lighting' => '💡', 'rubbish' => '♻️'];
 @endphp
 <div class="ztx">
-    <p class="ztx-eyebrow"><span aria-hidden="true">🏛️</span> {{ __('tax.name') }}</p>
     <h1 class="ztx-title">{{ __('tax.name') }}</h1>
+    <p class="ztx-lead">{{ __($hybrid ? 'tax.intro_hy' : 'tax.intro') }}</p>
     @if ($image)
-        <img class="ztx-picture" src="{{ asset($image) }}" alt="{{ __('tax.name') }}">
+        <img class="ztx-picture" src="{{ $image }}" alt="{{ __('tax.name') }}">
     @endif
-    <section class="ztx-card"><p style="margin:0">{{ __($hybrid ? 'tax.intro_hy' : 'tax.intro') }}</p></section>
 
     <section class="ztx-card" aria-labelledby="ztx-pays">
         <h2 id="ztx-pays">{{ __('tax.pays_title') }}</h2>
         <ul class="ztx-pays">
             @foreach ($pays as $key => $icon)
-                <li><span aria-hidden="true">{{ $icon }}</span> {{ __('tax.pays.' . $key) }}</li>
+                <li><x-icon3d :e="$icon" /><span>{{ __('tax.pays.' . $key) }}</span></li>
             @endforeach
         </ul>
         @unless ($hybrid)
@@ -80,14 +79,17 @@
 </div>
 
 <style>
-    .ztx { max-width: 820px; margin: 0 auto; padding: 8px 4px 24px; color: #0F2A22; }
-    .ztx-eyebrow { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: #5E7069; text-transform: uppercase; letter-spacing: .04em; }
-    .ztx-title { font: 800 26px/1.25 "Manrope", sans-serif; margin: 0 0 16px; }
-    .ztx-picture { display: block; width: 100%; height: auto; border-radius: 16px; margin: 0 0 16px; }
+    .ztx { max-width: 960px; margin: 0 auto; padding: 8px 4px 24px; color: #0F2A22; }
+    .ztx-lead { margin: 0 0 14px; font-size: 17px; line-height: 1.5; color: #33443E; }
+    .ztx-title { font: 800 26px/1.25 "Manrope", sans-serif; margin: 0 0 4px; }
+    /* the picture and what it shows share the first screen */
+    .ztx-picture { display: block; width: 100%; height: auto; max-height: 34svh; object-fit: cover; object-position: 50% 75%; border-radius: 16px; margin: 0 0 16px; }
     .ztx-card { background: #fff; border: 1px solid #D2DDDB; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; font-size: 16px; line-height: 1.5; }
     .ztx-card h2 { font: 800 18px/1.3 "Manrope", sans-serif; margin: 0 0 12px; }
-    .ztx-pays { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-    .ztx-pays li { padding: 10px 12px; border-radius: 12px; background: #F4F7F6; font-weight: 700; }
+    .ztx-pays { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 760px) { .ztx-pays { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .ztx-pays li { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 12px 8px; border-radius: 12px; background: #F4F7F6; font-weight: 700; font-size: 14px; line-height: 1.3; text-align: center; }
+    .ztx-pays img { width: 44px; height: 44px; }
     .ztx-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .ztx-kind { border-radius: 12px; padding: 12px 14px; border: 2px solid; }
     .ztx-kind h3 { font: 800 16px/1.3 "Manrope", sans-serif; margin: 0 0 6px; }

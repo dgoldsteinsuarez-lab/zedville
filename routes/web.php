@@ -202,6 +202,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/tax-office', [\App\Http\Controllers\Student\TaxOfficeController::class, 'index'])->name('tax-office.index');
     // the Vocational Training Centre, a building of the Education Hub (2026-11-15)
     Route::get('/vocational-training', [\App\Http\Controllers\Student\VocationalTrainingController::class, 'index'])->name('vocational.index');
+    // the economy's domino effect: the globe on the city map (Daniel, 2026-12-23)
+    Route::get('/holistonomy', [\App\Http\Controllers\Student\HolistonomyController::class, 'index'])->name('holistonomy.index');
     // Zed Directo, the Intermediate's second bank from its third month (App\Services\ZedDirecto)
     Route::get('/zed-directo', [\App\Http\Controllers\ZedDirectoController::class, 'index'])->name('zeddirecto.index');
     Route::post('/zed-directo/open', [\App\Http\Controllers\ZedDirectoController::class, 'open'])->name('zeddirecto.open')->middleware('throttle:20,1');

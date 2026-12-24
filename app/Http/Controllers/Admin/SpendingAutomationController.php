@@ -8,6 +8,7 @@ use App\Models\ClassSpendingMonth;
 use App\Models\SchoolClass;
 use App\Models\Transfer;
 use App\Models\User;
+use App\Services\AutomationActivities;
 use App\Services\DonationService;
 use App\Services\SpendingAutomation;
 use App\Services\SpendingForecast;
@@ -23,7 +24,9 @@ use Illuminate\Support\Facades\Auth;
 /**
  * Admin > Junior or Rookie > Automation (Daniel, 2026-12-22): the three plans of
  * the monthly spending, which class has which, and its months, that can be
- * changed one by one (App\Services\SpendingAutomation). Super Admin only.
+ * changed one by one (App\Services\SpendingAutomation) - with the month's Library
+ * module, FinHero tasks and the rest of its activities since 2026-12-24
+ * (App\Services\AutomationActivities). Super Admin only.
  */
 class SpendingAutomationController extends Controller
 {
@@ -49,7 +52,11 @@ class SpendingAutomationController extends Controller
         $plans = collect(SpendingAutomation::PLANS)->map(fn ($plan, $number) => $this->withShares(
             SpendingAutomation::months($number, $year, $start, $end, $levelId), array_sum(SpendingForecast::automatic())));
 
+        $catalogue = AutomationActivities::catalogue((int) optional(AdminLevel::current())->sort_order, $levelId);
+
         return view('admin.spending.automation', [
+            'catalogue' => $catalogue,
+            'all' => AutomationActivities::flat($catalogue),
             'classes' => $classes,
             'plans' => $plans,
             'firsts' => $this->firsts(),
@@ -93,19 +100,27 @@ class SpendingAutomationController extends Controller
             'months.*.activity_id' => ['nullable', 'integer', 'exists:activities,id'],
             'months.*.spending4' => ['required', 'in:none,low,high'],
             'months.*.npo_id' => ['nullable', 'integer', 'exists:npos,id'],
+            'months.*.others' => ['nullable', 'array'], // code => required|optional
+            'months.*.others.*' => ['nullable', 'in:required,optional'],
         ]);
 
+        $known = AutomationActivities::flat(AutomationActivities::catalogue((int) $class->grade->level->sort_order, (int) $class->grade->grade_level_id));
+        $given = SpendingAutomation::given($class);
         $give = false;
         foreach (ClassSpendingMonth::where('class_id', $class->id)->where('month', '>=', now()->format('Y-m'))->get() as $row) {
             if (!$new = $data['months'][$row->month] ?? null) {
                 continue;
             }
             $row->fill(['activity_id' => $new['activity_id'] ?? null, 'spending4' => $new['spending4'], 'npo_id' => $new['npo_id'] ?? null]);
-            $give = $give || ($row->isNow() && $row->isDirty(['activity_id', 'npo_id']));
+            // the form always sends the list, with an empty value when there is nothing in it
+            if (array_key_exists('others', $new)) {
+                $row->others = array_intersect_key(array_filter((array) $new['others']), $known + (array) $row->others);
+            }
+            $give = $give || ($row->isNow() && $row->isDirty(['activity_id', 'npo_id', 'others']));
             $row->save();
         }
         if ($give) {
-            SpendingAutomation::applyNow($class);
+            SpendingAutomation::applyNow($class, $given);
         }
 
         $rows = $this->monthsOf($class, ClassSpendingMonth::with('activity', 'npo')->where('class_id', $class->id)->orderBy('month')->get())
@@ -143,7 +158,7 @@ class SpendingAutomationController extends Controller
         SpendingAutomation::turnOff($class);
 
         return $this->to(collect())->with('success', $class->name . ': the automation is off from ' . now()->startOfMonth()->addMonth()->format('F')
-            . ' on. Give its Spending activity, Spending 4 and Monthly Donation in their own screens.');
+            . ' on. Give its activities, Spending 4 and Monthly Donation in their own screens.');
     }
 
     // ────────────────────────────────────────────────────────────────

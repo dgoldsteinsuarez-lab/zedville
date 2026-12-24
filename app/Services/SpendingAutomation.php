@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Activity;
 use App\Models\AutopilotPeriod;
 use App\Models\ClassSpendingMonth;
+use App\Models\GradeLevel;
 use App\Models\Npo;
 use App\Models\SchoolClass;
 use App\Support\Level;
@@ -30,6 +31,11 @@ use Illuminate\Support\Facades\DB;
  *    monthly donation sets it up; whoever has one is invited to move it.
  *  - Spending 4: High and Low by turns; none in the month of the High
  *    Spending activity, which is a big purchase already.
+ * The rest of the 30 minutes is for the month's other activities - the Library
+ * module, FinHero tasks, the Match, the missions... -, the same in the three plans
+ * (App\Services\AutomationActivities; Daniel, 2026-12-23: "¿pusiste también los
+ * módulos que deberían hacer y las otras actividades de FinHero?").
+ *
  * With the bills, the fund and the shopping of the survey a student spends
  * about 84-91% of the salary: the 91% is a guide, not a target ("podemos ser
  * más flexibles también con lo de 91%"), and never over 100%.
@@ -114,7 +120,7 @@ class SpendingAutomation
      * A plan from a first month to the end of its school year, for a grade (its
      * school year, its final exam) at a level (its activities).
      *
-     * @return Collection<int, array{month: string, activity: ?Activity, spending4: string, npo: ?Npo}>
+     * @return Collection<int, array{month: string, activity: ?Activity, spending4: string, npo: ?Npo, others: array<string, string>}>
      */
     public static function months(int $plan, Carbon $first, int $startMonth, int $endMonth, ?int $levelId = null): Collection
     {
@@ -130,8 +136,9 @@ class SpendingAutomation
         $activities = self::spread(array_map(fn ($n) => $months[$n - 1]->month, $slots), self::activities($plan, $levelId));
         $activities = array_combine($slots, array_pad($activities, count($slots), null));
         $charities = self::charities($plan);
+        $level = (int) optional(GradeLevel::find($levelId))->sort_order ?: Level::INTERMEDIATE - 1; // the Rookie's
 
-        return $months->map(function (Carbon $month, int $i) use ($activities, $charities) {
+        return $months->map(function (Carbon $month, int $i) use ($activities, $charities, $level) {
             $n = $i + 1;
             $activity = $activities[$n] ?? null;
 
@@ -140,6 +147,7 @@ class SpendingAutomation
                 'activity' => $activity,
                 'spending4' => $activity ? ($activity->type === 'high' ? 'none' : 'high') : (self::SPENDING4[$n] ?? 'high'),
                 'npo' => ($cause = array_search($n, self::DONATION_IN, true)) !== false ? ($charities[$cause] ?? null) : null,
+                'others' => AutomationActivities::month($level, $n),
             ];
         });
     }
@@ -208,6 +216,7 @@ class SpendingAutomation
 
         self::replace($class, $first->format('Y-m'), $months->map(fn ($m) => [
             'month' => $m['month'], 'plan' => $plan, 'activity_id' => $m['activity']?->id, 'spending4' => $m['spending4'], 'npo_id' => $m['npo']?->id,
+            'others' => AutomationActivities::ids($m['others']),
         ]), $adminId);
     }
 
@@ -216,19 +225,28 @@ class SpendingAutomation
     {
         $rows = ClassSpendingMonth::where('class_id', $from->id)->where('month', '>=', now()->format('Y-m'))->orderBy('month')->get();
         if ($rows->isNotEmpty()) {
-            self::replace($to, $rows->first()->month, $rows->map(fn ($row) => $row->only(['month', 'plan', 'activity_id', 'spending4', 'npo_id'])), $adminId);
+            self::replace($to, $rows->first()->month, $rows->map(fn ($row) => $row->only(['month', 'plan', 'activity_id', 'spending4', 'npo_id', 'others'])), $adminId);
         }
     }
 
     private static function replace(SchoolClass $class, string $from, Collection $rows, ?int $adminId): void
     {
+        $given = self::given($class);
         DB::transaction(function () use ($class, $from, $rows, $adminId) {
             ClassSpendingMonth::where('class_id', $class->id)->where('month', '>=', $from)->delete();
             foreach ($rows as $row) {
                 ClassSpendingMonth::create($row + ['class_id' => $class->id, 'created_by' => $adminId]);
             }
         });
-        self::applyNow($class);
+        self::applyNow($class, $from <= now()->format('Y-m') ? $given : []);
+    }
+
+    /** The other activities the class has already been given this month: what a change takes away. */
+    public static function given(SchoolClass $class): array
+    {
+        $row = self::month($class);
+
+        return $row && $row->applied_at ? (array) $row->others : [];
     }
 
     /** From next month on, by hand again; what the class has this month stays. */
@@ -246,15 +264,15 @@ class SpendingAutomation
             ->filter(fn (ClassSpendingMonth $row) => self::apply($row))->values();
     }
 
-    /** This month's, right after an admin turned it on or changed it, however few days are left. */
-    public static function applyNow(SchoolClass $class): void
+    /** This month's, right after an admin turned it on or changed it, however few days are left. $given: given() before the change. */
+    public static function applyNow(SchoolClass $class, array $given = []): void
     {
         if ($row = self::month($class)) {
-            self::apply($row->load('schoolClass.grade.level', 'activity'), true);
+            self::apply($row->load('schoolClass.grade.level', 'activity'), true, $given);
         }
     }
 
-    private static function apply(ClassSpendingMonth $row, bool $byAdmin = false): bool
+    private static function apply(ClassSpendingMonth $row, bool $byAdmin = false, array $given = []): bool
     {
         $class = $row->schoolClass;
         if (!self::covers($class)) {
@@ -270,7 +288,7 @@ class SpendingAutomation
             $row->npo_id ? DonationService::KEY : null => [],
         ], fn ($key) => $key !== '', ARRAY_FILTER_USE_KEY);
 
-        DB::transaction(function () use ($row, $class, $wanted, $first, $last) {
+        DB::transaction(function () use ($row, $class, $wanted, $first, $last, $given) {
             foreach (self::PARTS as $key => [$title, $description]) {
                 // changed in the middle of the month: what stays the same keeps its first day
                 if ($row->applied_at && isset($wanted[$key]) && DB::table('mba_position')->where('cid', $class->id)->where('activity_key', $key)
@@ -285,6 +303,13 @@ class SpendingAutomation
                         'user_id' => $row->created_by,
                     ]);
                 }
+            }
+            $others = (array) $row->others;
+            foreach (array_keys(array_diff_key($given, $others)) as $code) {
+                AutomationActivities::take($class, $code);
+            }
+            foreach ($others as $code => $position) {
+                AutomationActivities::give($class, $code, $position, $first, $last, $row->created_by);
             }
             $row->update(['applied_at' => now()]);
         });

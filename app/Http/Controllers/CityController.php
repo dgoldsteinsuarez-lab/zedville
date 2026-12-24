@@ -50,7 +50,15 @@ class CityController extends Controller
     /** The 3D render of one division. */
     public static function districtImage(array $district): string
     {
-        return asset('asset/front/images/city/district-' . $district['number'] . '.jpg');
+        return self::picture('district-' . $district['number']);
+    }
+
+    /** A city picture's address; it changes with the file, so nobody keeps seeing an old map. */
+    public static function picture(string $name): string
+    {
+        $file = "asset/front/images/city/{$name}.jpg";
+
+        return asset($file) . '?v=' . (@filemtime(public_path($file)) ?: 1);
     }
 
     /**
@@ -122,6 +130,9 @@ class CityController extends Controller
             ['key' => 'police-station', 'name' => 'Police Station', 'district' => 'civic-plaza', 'route' => null],
             ['key' => 'fire-station', 'name' => 'Fire Station', 'district' => 'civic-plaza', 'route' => null],
             ['key' => 'central-park', 'name' => 'Central Park', 'district' => 'civic-plaza', 'route' => null],
+            // Holistonomy: the globe in Central Park, part of both pictures (Daniel, 2026-12-24: "integrate better the
+            // globe in the map and add it inside a district"; tools/pictures/map-globe.py). Its name always shows.
+            ['key' => 'holistonomy', 'name' => 'Holistonomy', 'district' => 'civic-plaza', 'route' => route('holistonomy.index'), 'sign' => true, 'spots' => ['overview' => [27.9, 33.4, 4.2, 7], 'district' => [32.8, 19, 11.5, 19.4]]],
             ['key' => 'post-office', 'name' => 'Post Office (City Mailbox)', 'district' => 'civic-plaza', 'route' => route('profile.mailbox')],
             // the Tax Office, for every level (Daniel, 2026-11-09: "Hacienda informativa"); no spot on the renders yet
             ['key' => 'tax-office', 'name' => 'Tax Office', 'district' => 'civic-plaza', 'route' => route('tax-office.index')],
@@ -173,7 +184,7 @@ class CityController extends Controller
     {
         return collect(self::buildings())
             ->filter(fn ($b) => $b['route'] && isset($b['spots']) && ($view === 'overview' || $b['district'] === $view))
-            ->map(fn ($b) => ['name' => $b['name'], 'route' => $b['route'], 'npo' => $b['npo'] ?? false, 'area' => $b['spots'][$view === 'overview' ? 'overview' : 'district']])
+            ->map(fn ($b) => ['name' => $b['name'], 'route' => $b['route'], 'npo' => $b['npo'] ?? false, 'sign' => $b['sign'] ?? false, 'area' => $b['spots'][$view === 'overview' ? 'overview' : 'district']])
             ->values()
             ->all();
     }
@@ -222,15 +233,6 @@ class CityController extends Controller
         $user = Auth::user();
         $myAddress = $this->myAddress($user);
 
-        $basketTrend = \App\Services\ConsumerSurveySummaryService::cityBasketTrend($user);
-        foreach ($basketTrend as $i => &$row) {
-            $prev = $basketTrend[$i + 1]['avgBasketCost'] ?? null;
-            $row['pctChange'] = ($prev && $prev > 0)
-                ? round((($row['avgBasketCost'] - $prev) / $prev) * 100, 1)
-                : null;
-        }
-        unset($row);
-
         // Daniel, 2026-10-20: also reachable directly from the overview,
         // not just from the Residential Quarter district page (which
         // keeps its own copy too - this is an additional entry point, not
@@ -241,7 +243,7 @@ class CityController extends Controller
             'myAddress' => $myAddress,
             'districts' => self::districts(),
             'importantBuildings' => self::importantBuildings(),
-            'basketTrend' => $basketTrend,
+            'basket' => \App\Services\CityBasket::for($user),
             'streets' => $streets,
             'streetLabels' => self::streetLabels('overview'),
             'buildingSpots' => self::buildingSpots('overview'),

@@ -12,7 +12,7 @@ return [
         'parks' => 'Parks',
         'police' => 'Polizei',
         'firefighters' => 'Feuerwehr',
-        'lighting' => 'Straßenbeleuchtung',
+        'lighting' => "Straßen\u{AD}beleuchtung",
         'rubbish' => 'Müllabfuhr',
     ],
     // Zedville has school fees and no public health care (insurance.card_none)

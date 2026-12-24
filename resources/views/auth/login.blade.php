@@ -120,6 +120,7 @@
             .o3-card { position: relative; top: auto; right: auto; width: 100%; margin-top: 18px; padding: 26px 20px 22px; }
         }
     </style>
+    @include('partials.icons')
 </head>
 <body>
 <div class="o3" id="top">

@@ -90,7 +90,7 @@ class CityStreetLabels
             ['Engels Avenue', 58.89, 47.52, -30],
         ],
         5 => [
-            ['Keynes Boulevard', 39.12, 18.69, 30.1],
+            ['Keynes Boulevard', 56.0, 34.9, 30.1],   // clear of Holistonomy's globe
             ['Adam Smith Avenue', 39.05, 59.21, 30.1],
             ['Marshall Street', 14.72, 16.73, -30],
             ['Samuelson Street', 47.63, 52.91, -29.8],

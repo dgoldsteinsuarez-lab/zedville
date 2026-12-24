@@ -703,24 +703,8 @@
             /* ══════════════════════════════════════════════════════════════════
                MOOD DEFINITIONS
             ══════════════════════════════════════════════════════════════════ */
-            const MOODS = [
-                { id: 'furious', label: MOOD_NAMES.furious, q: 'HU', e: 9, p: 2 },
-                { id: 'angry', label: MOOD_NAMES.angry, q: 'HU', e: 8, p: 3 },
-                { id: 'nervous', label: MOOD_NAMES.nervous, q: 'HU', e: 6, p: 3 },
-                { id: 'worried', label: MOOD_NAMES.worried, q: 'HU', e: 6, p: 4 },
-                { id: 'excited', label: MOOD_NAMES.excited, q: 'HC', e: 9, p: 8 },
-                { id: 'ecstatic', label: MOOD_NAMES.ecstatic, q: 'HC', e: 10, p: 9 },
-                { id: 'happy', label: MOOD_NAMES.happy, q: 'HC', e: 7, p: 8 },
-                { id: 'joyful', label: MOOD_NAMES.joyful, q: 'HC', e: 7, p: 7 },
-                { id: 'lonely', label: MOOD_NAMES.lonely, q: 'LU', e: 3, p: 2 },
-                { id: 'sad', label: MOOD_NAMES.sad, q: 'LU', e: 2, p: 3 },
-                { id: 'hopeless', label: MOOD_NAMES.hopeless, q: 'LU', e: 1, p: 1 },
-                { id: 'disappointed', label: MOOD_NAMES.disappointed, q: 'LU', e: 2, p: 2 },
-                { id: 'calm', label: MOOD_NAMES.calm, q: 'LC', e: 4, p: 8 },
-                { id: 'serene', label: MOOD_NAMES.serene, q: 'LC', e: 3, p: 9 },
-                { id: 'at_ease', label: MOOD_NAMES.at_ease, q: 'LC', e: 3, p: 7 },
-                { id: 'content', label: MOOD_NAMES.content, q: 'LC', e: 4, p: 7 },
-            ];
+            // the Mood Meter, the same one the sums use (App\Services\CityMood)
+            const MOODS = {{ \Illuminate\Support\Js::from(\App\Services\CityMood::table()) }};
 
             const QS = {
                 HU: { color: '#dc2626', bg: 'var(--q-HU-bg)', border: 'var(--q-HU-border)', l1: MD_T.high_energy, l2: MD_T.uncomfortable },

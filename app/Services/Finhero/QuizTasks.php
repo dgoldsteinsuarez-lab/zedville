@@ -65,7 +65,7 @@ class QuizTasks
         'task_29' => ['class' => Pisa\ShopSafelyOnline::class, 'key' => 'online', 'icon' => '🔒', 'lang' => 'pisa_online', 'text' => 'pisa_online'],
         'task_30' => ['class' => Pisa\WhatIsAShare::class, 'key' => 'shares', 'icon' => '📊', 'lang' => 'pisa_shares', 'text' => 'pisa_shares'],
         // the Junior's 50/30/20, made easy (2026-11-15): the same engine as the PISA tasks
-        'task_31' => ['class' => Pisa\EasyBudgetRule::class, 'key' => 'jars', 'icon' => '🫙', 'lang' => 'pisa_jars', 'text' => 'pisa_jars'],
+        'task_31' => ['class' => Pisa\EasyBudgetRule::class, 'key' => 'jars', 'icon' => '🍯', 'lang' => 'pisa_jars', 'text' => 'pisa_jars'],
         // the second half of Task 19 (2026-12-22)
         'task_32' => ['class' => Pisa\ComparePasses::class, 'key' => 'passes', 'icon' => '🎫', 'lang' => 'pisa_passes', 'text' => 'pisa_passes'],
     ];

@@ -112,9 +112,15 @@ class ConsumerSurvey extends Model
     /** The survey in effect this month: the latest one for this month or earlier. */
     public static function inEffect(int $userId): ?self
     {
+        return static::pickInEffect(static::where('user_id', $userId)->orderByDesc('id')->get());
+    }
+
+    /** The same among one student's surveys already looked up (App\Services\CityBasket: a whole class). */
+    public static function pickInEffect(\Illuminate\Support\Collection $surveys): ?self
+    {
         $thisMonth = now()->startOfMonth();
 
-        return static::where('user_id', $userId)->orderByDesc('id')->get()
+        return $surveys
             ->filter(fn ($s) => !$s->monthStart() || $s->monthStart()->lte($thisMonth))
             ->sortByDesc(fn ($s) => [optional($s->monthStart())->timestamp ?? 0, $s->id])
             ->first();

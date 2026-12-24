@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:local("Segoe UI")}
+*{box-sizing:border-box;margin:0}
+body{width:1569px;height:452px;overflow:hidden;font-family:"Segoe UI",sans-serif;color:#fff;background:
+ radial-gradient(900px 420px at 24% 0%,#35d6c2 0%,rgba(53,214,194,0) 70%),radial-gradient(900px 480px at 80% 110%,#1c6fb4 0%,rgba(28,111,180,0) 70%),linear-gradient(180deg,#1fa9ad,#2379a8);}
+.w{display:flex;height:100%;align-items:center;padding:0 46px;gap:44px}
+.l{width:430px;flex:none}
+.live{display:inline-flex;align-items:center;gap:10px;background:rgba(6,40,60,.38);border-radius:99px;padding:7px 18px 8px;font-size:22px;font-weight:600}
+.live i{width:14px;height:14px;border-radius:50%;background:#ff5a55;box-shadow:0 0 0 5px rgba(255,90,85,.28)}
+h1{font-size:74px;line-height:1;font-weight:700;margin:20px 0 10px;letter-spacing:-1px;display:flex;align-items:center;gap:16px}
+.z{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe07a,#f5a50f 75%);border:5px solid #ffd55c;display:grid;place-items:center;font-size:42px;color:#a85a00;font-weight:800;box-shadow:0 8px 18px rgba(0,40,60,.3)}
+h2{font-size:36px;font-weight:600;color:#d9fff6}
+.g{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.c{background:rgba(255,255,255,.17);border:2px solid rgba(255,255,255,.32);border-radius:26px;height:330px;padding:26px 14px 18px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.c img{width:138px;height:138px;filter:drop-shadow(0 12px 12px rgba(0,40,70,.32))}
+.c b{font-size:29px;line-height:1.16;font-weight:600;margin:auto 0}
+</style>
+<div class="w"><div class="l"><span class="live"><i></i><span id="live"></span></span><h1><span class="z">Z</span>Zedville</h1><h2 id="hall"></h2></div>
+<div class="g"><div class="c"><img id="i0"><b id="t0"></b></div><div class="c"><img id="i1"><b id="t1"></b></div><div class="c"><img id="i2"><b id="t2"></b></div><div class="c"><img id="i3"><b id="t3"></b></div></div></div>
+<script>
+const T={en:['Live','Main Hall','City economic bulletin','Salaries','City mood','Referendums'],es:['En directo','Sala principal','Boletín económico','Salarios','Ánimo de la ciudad','Referéndums'],fr:['En direct','Salle principale','Bulletin économique','Salaires','Humeur de la ville','Référendums'],de:['Live','Haupthalle','Wirtschafts\u00adbericht','Gehälter','Stimmung der Stadt','Referenden']}[location.hash.slice(1)||'en'];
+live.textContent=T[0];hall.textContent=T[1];
+['1f4f0','1f4b0','1f60a','1f5f3'].forEach((h,k)=>{const im=document.getElementById('i'+k);im.onerror=()=>{document.title='MISSING '+h};im.src=h==='1f4b0'?'zbag.png':'../../../public/images/icons/'+h+'.webp';document.getElementById('t'+k).textContent=T[k+2]});
+</script>

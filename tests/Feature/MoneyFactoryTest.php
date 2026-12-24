@@ -317,14 +317,14 @@ class MoneyFactoryTest extends TestCase
     {
         // Daniel, 2026-11-02: "¿no tienes que añadir también que se imprime dinero para pagar indirectamente las deudas del país?"
         $this->actingAs($this->student())->get(route('education.money-factory.circulation'))->assertOk()
-            ->assertSee('Printing money to pay the debts')
+            ->assertSee('Printing money to pay debts')->assertSee('Instead of using taxes, they print money.')
             ->assertSee('In the euro area this is forbidden (Article 123 of the EU Treaty).')
             ->assertSee('the EU Court of Justice said so in 2018')
-            ->assertSee('Whoever owes wins; whoever saved loses.')
+            ->assertSee('The government wins... and your savings buy half as much too.')
             ->assertSee('164 billion marks')->assertSee('16.4 pfennigs');
 
         $this->actingAs($this->student(300, ['default_language' => 'es']))->get(route('education.money-factory.circulation'))->assertOk()
-            ->assertSee('Imprimir dinero para pagar deudas')->assertSee('Una deuda de 100,00')->assertSee('Gana quien debe; pierde quien ahorró.');
+            ->assertSee('Imprimir dinero para pagar deudas')->assertSee('El Gobierno debe');
 
         // an explanation: not for a hybrid class
         $this->actingAs($this->student(300, ['default_language' => 'es', 'language_level' => 'hybrid']))->get(route('education.money-factory.circulation'))
@@ -348,6 +348,21 @@ class MoneyFactoryTest extends TestCase
             // each side's own words inside the text, the date too
             ->assertSee('into euros.', false)->assertDontSee('Ƶ por euros.</span> <span class="zv-hy-e" lang="en">Exchange 150,00 Ƶ por', false)
             ->assertSee('Until November 30, 2026');
+    }
+
+    public function test_a_diagram_has_one_language_inside_in_a_hybrid_class(): void
+    {
+        $student = $this->student(300, ['default_language' => 'es', 'language_level' => 'hybrid']);
+
+        // HTML inside an <svg> breaks it: the second language stays out of the pictures
+        foreach (['education.money-factory.enter', 'education.money-factory.supply', 'education.money-factory.circulation'] as $route) {
+            $page = $this->actingAs($student)->get(route($route))->assertOk()->getContent();
+            preg_match_all('/<svg\b.*?<\/svg>/s', $page, $pictures);
+            $this->assertNotEmpty($pictures[0]);
+            foreach ($pictures[0] as $picture) {
+                $this->assertDoesNotMatchRegularExpression('/<(i|b|span|small)\b/', $picture, $route);
+            }
+        }
     }
 
     public function test_the_spanish_page(): void

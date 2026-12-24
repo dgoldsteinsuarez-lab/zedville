@@ -206,7 +206,10 @@ class FinheroStudentController extends Controller
      */
     private function assignedActivityForStudent(string $type, string $activityKey)
     {
-        return $this->assignedActivities($type)->where('activity_key', $activityKey)->first();
+        // the one running now, if the class and its grade have it on different days
+        return $this->assignedActivities($type)->where('activity_key', $activityKey)
+            ->orderByRaw('(start_date is null or start_date <= ?) and (end_date is null or end_date >= ?) desc', [today()->toDateString(), today()->toDateString()])
+            ->orderByDesc('id')->first();
     }
 
     /** The current student's assignments of one type (task or library), scoped as above. */
@@ -352,7 +355,10 @@ class FinheroStudentController extends Controller
             ->filter(fn ($shelf) => $shelf['rows']->isNotEmpty())->values()
             ->map(fn ($shelf) => $shelf + ['blocks' => self::libraryBlocks($shelf['rows'], $month)]);
 
-        $forYou = $modules->map($row)->filter(fn ($r) => $r['assigned'] && !$r['done'])->values();
+        // this month's first: with the automation the ones left from other months pile up
+        $running = $this->assignedActivities('library')->get()->filter(fn ($a) => \App\Support\Deadline::running($a->start_date, $a->end_date))->pluck('activity_key');
+        $forYou = $modules->map($row)->filter(fn ($r) => $r['assigned'] && !$r['done'])
+            ->sortBy(fn ($r) => $running->contains($r['module']->module_key) ? 0 : 1)->values();
         $own = $shelves->firstWhere('own', true);
         $thisMonth = $forYou->isEmpty() && $own
             ? $own['rows']->filter(fn ($r) => (int) $r['module']->sort_order === $month)->values()

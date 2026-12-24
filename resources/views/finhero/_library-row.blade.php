@@ -1,8 +1,11 @@
-{{-- One Library module in the Library's lists (finhero/library-index): its month and whether it is done, earns
-     points (assigned to the class) or is practice, over its name. --}}
+{{-- One Library module in the Library's lists (finhero/library-index), as the cover of a book (Daniel, 2026-12-23:
+     "make visuals looks better"): its picture on a colour of its own, then its month, whether it is done, earns
+     points (assigned to the class) or is practice, and its name. --}}
 @php ['module' => $module, 'assigned' => $assigned, 'done' => $done] = $row; @endphp
 <a class="zli-module {{ $done ? 'is-done' : '' }}" href="{{ route('library.page', str_replace('_', '-', $module->module_key)) }}">
-    <span class="zli-icon" aria-hidden="true">{!! \App\Support\ModuleIcon::html($module->icon) !!}</span>
+    <span class="zli-cover" data-c="{{ (int) $module->id % 8 }}" aria-hidden="true">
+        <span class="zli-icon">{!! \App\Support\ModuleIcon::html($module->icon) !!}</span>
+    </span>
     <span class="zli-text">
         <span class="zli-meta">
             <span class="zli-month">{{ __('finhero.library.month', ['n' => min(10, max(1, (int) $module->sort_order))]) }}</span>

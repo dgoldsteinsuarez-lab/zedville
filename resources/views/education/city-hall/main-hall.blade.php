@@ -68,14 +68,15 @@
     .ch-mood-pill {
       display: flex; align-items: center; gap: 7px;
       padding: 6px 14px; border-radius: 20px;
-      background: rgba(59,109,17,0.12); border: 0.5px solid rgba(59,109,17,0.30);
+      background: var(--m-bg, rgba(122,106,80,0.12)); border: 0.5px solid var(--m-line, rgba(122,106,80,0.30));
+      text-decoration: none;
     }
     .mood-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #3B6D11;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--m, #7a6a50);
       animation: moodpulse 3s ease-in-out infinite;
     }
     @keyframes moodpulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
-    .mood-txt { font-size: 12px; font-weight: 500; color: #3B6D11; }
+    .mood-txt { font-size: 12px; font-weight: 500; color: var(--m, #7a6a50); }
     .ch-quote-strip {
       border-top: 0.5px solid var(--gold-border); padding-top: 8px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -135,6 +136,7 @@
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border: 0.5px solid var(--gold-border); border-radius: var(--radius);
       padding: 1rem 1.25rem; box-shadow: var(--shadow); overflow: hidden;
+      display: flex; flex-direction: column;
     }
     .bulletin-header {
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem;
@@ -150,16 +152,19 @@
     @keyframes livepulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
     .live-txt { font-size: 12px; font-weight: 500; color: #A32D2D; letter-spacing: 0.05em; text-transform: uppercase; }
 
-    .bulletin-viewport { height: 162px; position: relative; overflow: hidden; }
-    .bslide { position: absolute; top: 0; left: 0; right: 0; opacity: 0; transition: opacity 0.7s ease; pointer-events: none; }
-    .bslide.active { opacity: 1; pointer-events: auto; }
+    /* the slides share one cell, as tall as the longest one */
+    .bulletin-viewport { display: grid; flex: 1; align-content: center; align-items: start; }
+    .bslide { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0.7s; }
+    .bslide.active { opacity: 1; visibility: visible; }
     .slide-eyebrow { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
-    .slide-headline { font-family: 'Lora', serif; font-size: 14px; font-weight: 500; color: #2c2010; line-height: 1.5; margin-bottom: 8px; }
-    .slide-body { font-size: 12px; color: #6b5a3a; line-height: 1.6; }
-    .stat-row { display: flex; gap: 7px; margin-top: 9px; }
-    .stat-chip { flex: 1; border-radius: 8px; padding: 7px 9px; }
+    .slide-headline { font-family: 'Lora', serif; font-size: 18px; font-weight: 500; color: #2c2010; line-height: 1.4; margin-bottom: 8px; }
+    .slide-body { font-size: 14px; color: #6b5a3a; line-height: 1.5; }
+    .stat-row { display: flex; gap: 8px; margin-top: 14px; }
+    .stat-chip { flex: 1; min-width: 0; border-radius: 8px; padding: 9px 11px; }
     .stat-chip-lbl { font-size: 12px; font-weight: 500; margin-bottom: 2px; }
-    .stat-chip-val { font-size: 15px; font-weight: 500; }
+    .stat-chip-val { font-size: 18px; line-height: 26px; font-weight: 600; }
+    .stat-chip-sub { font-size: 12px; line-height: 16px; color: #6b5a3a; }
+    .slide-note { font-size: 12px; line-height: 16px; color: #7a6a50; margin-top: 8px; }
     .sc-blue   { background: rgba(24,95,165,0.10);  } .sc-blue   .stat-chip-lbl,.sc-blue   .stat-chip-val { color: var(--blue);   }
     .sc-green  { background: rgba(59,109,17,0.10);  } .sc-green  .stat-chip-lbl,.sc-green  .stat-chip-val { color: var(--green);  }
     .sc-amber  { background: rgba(184,134,11,0.10); } .sc-amber  .stat-chip-lbl,.sc-amber  .stat-chip-val { color: var(--gold);   }
@@ -191,10 +196,17 @@
     .quad { border-radius: 8px; padding: 10px 12px; }
     /* name, then the big share, then what it means - one under the other, not run together */
     .quad-name, .quad-pct, .quad-sub { display: block; }
-    .q-hc { background: rgba(59,109,17,0.10);  } .q-hc .quad-name,.q-hc .quad-pct { color: var(--green);  } .q-hc .quad-sub { color: #639922; }
-    .q-hu { background: rgba(184,134,11,0.10); } .q-hu .quad-name,.q-hu .quad-pct { color: var(--gold);   } .q-hu .quad-sub { color: #854F0B; }
-    .q-lc { background: rgba(24,95,165,0.10);  } .q-lc .quad-name,.q-lc .quad-pct { color: var(--blue);   } .q-lc .quad-sub { color: #378ADD; }
-    .q-lu { background: rgba(83,74,183,0.10);  } .q-lu .quad-name,.q-lu .quad-pct { color: var(--purple); } .q-lu .quad-sub { color: #7F77DD; }
+    /* the colours of the Mood Meter, as on the City Mood page */
+    .m-hc { --m: #b45309; --m-bg: rgba(217,119,6,0.12);  --m-line: rgba(217,119,6,0.35); }
+    .m-hu { --m: #b91c1c; --m-bg: rgba(220,38,38,0.09);  --m-line: rgba(220,38,38,0.30); }
+    .m-lc { --m: #0f766e; --m-bg: rgba(26,170,142,0.12); --m-line: rgba(26,170,142,0.35); }
+    .m-lu { --m: #1d4ed8; --m-bg: rgba(37,99,235,0.09);  --m-line: rgba(37,99,235,0.30); }
+    .quad { background: var(--m-bg); color: var(--m); }
+    .quad.none { opacity: 0.75; }
+    .mood-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .mood-top b { display: block; font-size: 20px; line-height: 26px; font-weight: 600; color: var(--m); }
+    .mood-top small { display: block; font-size: 12px; line-height: 16px; color: #7a6a50; }
+    .mood-none { margin: 6px 0 10px; font-size: 14px; line-height: 20px; color: #7a6a50; }
     .quad-name { font-size: 12px; line-height: 16px; font-weight: 600; }
     .quad-pct  { font-size: 20px; line-height: 26px; font-weight: 600; }
     .quad-sub  { font-size: 12px; line-height: 16px; }
@@ -227,6 +239,14 @@
     @media (max-width: 700px) {
       .ch-mid-row, .ch-doors { grid-template-columns: 1fr; }
       .ch-header-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .salary-val { font-size: 15px; white-space: nowrap; }
+      .alert-strip { flex-wrap: wrap; }
+      .alert-txt { flex: 1 1 80%; }
+      .alert-link { margin-left: 17px; }
+      /* a figure per line: three amounts don't fit side by side */
+      .stat-row { flex-direction: column; gap: 6px; }
+      .stat-chip { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 10px; padding: 6px 11px; }
+      .stat-chip-sub { flex-basis: 100%; }
     }
 
     /* ── WELCOME OVERLAY ── */
@@ -333,11 +353,10 @@
           <!-- <div class="ch-city-sub">City Hall · Gran Canaria</div> -->
         </div>
       </div>
-      <!-- IT TEAM: replace mood label with top quadrant from mood_meter table -->
-      <div class="ch-mood-pill">
+      <a href="{{ url('city-mood') }}" class="ch-mood-pill{{ $cityMood ? ' m-' . strtolower($cityMood['corner'] ?? 'lc') : '' }}">
         <div class="mood-dot"></div>
-        <span class="mood-txt">{{ __('cityhall.city_mood_pill') }}</span>
-      </div>
+        <span class="mood-txt">{{ $cityMood ? __('cityhall.city_mood_pill', ['mood' => \App\Services\CityMood::name($cityMood['dominantMood'])]) : __('cityhall.city_mood') }}</span>
+      </a>
     </div>
     <div class="ch-quote-strip">
       <span class="ch-quote-txt">"{{ $cityQuote ?? __('cityhall.default_quote') }}"</span>
@@ -348,125 +367,65 @@
   </div>
 
   <!-- SALARY BANNER -->
-  <!-- IT TEAM: replace salary data from salary_policy table -->
   <div class="salary-bar">
     <span class="salary-lbl">
       <i class="ti ti-report-money" style="font-size:15px;" aria-hidden="true"></i>
-      {{ __('cityhall.salary_policy') }}
+      {{ __('cityhall.current_salary') }}
     </span>
-    <span class="salary-val">{{ __('cityhall.zeds_per_month', ['amount' => number_format(config('zedville.monthly_salary', 3952.40))]) }}</span>
+    <span class="salary-val">{{ __('cityhall.per_month', ['amount' => zeds($bulletin['salary'])]) }}</span>
   </div>
 
-  <!-- ALERT STRIP -->
-  <!-- IT TEAM: build $alerts array from active referendums + petitions tables -->
-  <div class="alert-strip">
-    <div class="alert-dot"></div>
-    <span class="alert-txt">{{ __('cityhall.alert_sample') }}</span>
-    <a href="{{ route('education.civic-chamber') }}" class="alert-link">
-      {{ __('cityhall.see_all') }} <i class="ti ti-arrow-right" style="font-size:12px;" aria-hidden="true"></i>
-    </a>
-  </div>
+  {{-- ALERT STRIP: what waits for the student in the Civic Chamber (App\Services\CityBulletin::agenda) --}}
+  @if ($agenda['count'])
+    @php
+        $alerts = array_filter([
+            $agenda['referendums']->isNotEmpty() ? __('cityhall.alert_referendum', ['title' => \Illuminate\Support\Str::limit($agenda['referendums']->first(), 90)]) : null,
+            $agenda['petitions']->isNotEmpty() ? __('cityhall.alert_petition', ['title' => \Illuminate\Support\Str::limit($agenda['petitions']->first(), 90)]) : null,
+        ]);
+        $more = $agenda['count'] - count($alerts);
+    @endphp
+    <div class="alert-strip">
+      <div class="alert-dot"></div>
+      <span class="alert-txt">{{ implode(' · ', $alerts) }}@if ($more > 0) · {{ __('cityhall.alert_more', ['count' => $more]) }}@endif</span>
+      <a href="{{ route('education.civic-chamber') }}" class="alert-link">
+        {{ __('cityhall.see_all') }} <i class="ti ti-arrow-right" style="font-size:12px;" aria-hidden="true"></i>
+      </a>
+    </div>
+  @endif
 
   <!-- MIDDLE ROW -->
   <div class="ch-mid-row">
 
-    <!-- ECONOMIC BULLETIN -->
-    <div class="bulletin" id="bulletinBox">
-      <div class="bulletin-header">
-        <span class="panel-title">
-          <i class="ti ti-chart-bar" aria-hidden="true"></i>
-          {{ __('cityhall.bulletin') }}
-        </span>
-        <div class="live-badge">
-          <div class="live-dot-red"></div>
-          <span class="live-txt">{{ __('cityhall.live') }}</span>
-        </div>
-      </div>
+    @include('education.city-hall._bulletin')
 
-      <div class="bulletin-viewport">
-        <!-- IT TEAM: replace static slides with DB loop from bulletin_slides table -->
-
-        <div class="bslide active" id="bslide-0">
-          <div class="slide-eyebrow" style="color:#185FA5;">{{ __('cityhall.citizens_economy') }}</div>
-          <!-- IT TEAM: replace 29 with citizen count from users WHERE role='student' -->
-          <div class="slide-headline">{{ __('cityhall.active_citizens', ['count' => 29]) }}</div>
-          <div class="stat-row">
-            <div class="stat-chip sc-blue"><div class="stat-chip-lbl">{{ __('cityhall.total_citizens') }}</div><div class="stat-chip-val">29</div></div>
-            <div class="stat-chip sc-green"><div class="stat-chip-lbl">{{ __('cityhall.city_budget') }}</div><div class="stat-chip-val">53,650 z</div></div>
-            <div class="stat-chip sc-amber"><div class="stat-chip-lbl">{{ __('cityhall.salary_scale') }}</div><div class="stat-chip-val">{{ __('cityhall.scale_b') }}</div></div>
-          </div>
-        </div>
-
-        <div class="bslide" id="bslide-1">
-          <div class="slide-eyebrow" style="color:#3B6D11;">{{ __('cityhall.salaries') }}</div>
-          <div class="slide-headline">{{ __('cityhall.every_citizen_earns', ['amount' => number_format(config('zedville.monthly_salary', 3952.40))]) }}</div>
-          <div class="slide-body">{{ __('cityhall.salary_policy_text') }}</div>
-          <div class="stat-row">
-            <div class="stat-chip sc-green"><div class="stat-chip-lbl">{{ __('cityhall.minimum_salary') }}</div><div class="stat-chip-val">1,500 z</div></div>
-            <div class="stat-chip sc-amber"><div class="stat-chip-lbl">{{ __('cityhall.current_salary') }}</div><div class="stat-chip-val">{{ number_format(config('zedville.monthly_salary', 3952.40)) }} z</div></div>
-          </div>
-        </div>
-
-        <div class="bslide" id="bslide-2">
-          <div class="slide-eyebrow" style="color:#B8860B;">{{ __('cityhall.wealth_inequality') }}</div>
-          <div class="slide-headline">{{ __('cityhall.wealthy_share', ['pct' => 14]) }}</div>
-          <div class="slide-body">{{ __('cityhall.wealthy_text') }}</div>
-          <div class="stat-row">
-            <div class="stat-chip sc-amber"><div class="stat-chip-lbl">{{ __('cityhall.wealthy_citizens') }}</div><div class="stat-chip-val">14%</div></div>
-            <div class="stat-chip sc-purple"><div class="stat-chip-lbl">{{ __('cityhall.wealth_threshold') }}</div><div class="stat-chip-val">5,550 z</div></div>
-          </div>
-        </div>
-
-        <div class="bslide" id="bslide-3">
-          <div class="slide-eyebrow" style="color:#A32D2D;">{{ __('cityhall.city_challenges') }}</div>
-          <div class="slide-headline">{{ __('cityhall.over_spending_count', ['count' => 8]) }}</div>
-          <div class="slide-body">{{ __('cityhall.over_spending_text') }}</div>
-          <div class="stat-row">
-            <div class="stat-chip sc-red"><div class="stat-chip-lbl">{{ __('cityhall.over_spenders') }}</div><div class="stat-chip-val">{{ trans_choice('cityhall.citizens_count', 8) }}</div></div>
-            <div class="stat-chip sc-blue"><div class="stat-chip-lbl">{{ __('cityhall.open_referendums') }}</div><div class="stat-chip-val">1</div></div>
-          </div>
-        </div>
-
-        <div class="bslide" id="bslide-4">
-          <div class="slide-eyebrow" style="color:#0F6E56;">{{ __('cityhall.did_you_know') }}</div>
-          <div class="slide-headline">{{ __('cityhall.no_savings_fact') }}</div>
-          <div class="slide-body">{{ __('cityhall.no_savings_text') }}</div>
-          <div class="stat-row">
-            <div class="stat-chip sc-teal"><div class="stat-chip-lbl">{{ __('cityhall.no_savings') }}</div><div class="stat-chip-val">~30%</div></div>
-            <div class="stat-chip sc-green"><div class="stat-chip-lbl">{{ __('cityhall.with_education') }}</div><div class="stat-chip-val">{{ __('cityhall.up_to', ['pct' => 40]) }}</div></div>
-          </div>
-        </div>
-
-      </div><!-- /bulletin-viewport -->
-
-      <div class="progress-dots" id="bulletinDots">
-        <button class="pdot on" onclick="bulletinGoTo(0)" aria-label="{{ __('cityhall.slide', ['number' => 1]) }}"></button>
-        <button class="pdot" onclick="bulletinGoTo(1)" aria-label="{{ __('cityhall.slide', ['number' => 2]) }}"></button>
-        <button class="pdot" onclick="bulletinGoTo(2)" aria-label="{{ __('cityhall.slide', ['number' => 3]) }}"></button>
-        <button class="pdot" onclick="bulletinGoTo(3)" aria-label="{{ __('cityhall.slide', ['number' => 4]) }}"></button>
-        <button class="pdot" onclick="bulletinGoTo(4)" aria-label="{{ __('cityhall.slide', ['number' => 5]) }}"></button>
-      </div>
-    </div><!-- /bulletin -->
-
-    <!-- CITY MOOD -->
-    <!-- IT TEAM: href → city mood page route -->
+    {{-- CITY MOOD: this month's check-ins of the student's city, the same sums as the City Mood page (App\Services\CityMood) --}}
     <a href="{{ url('city-mood') }}" class="mood-card">
       <div class="mood-card-top">
         <span class="panel-title">
-          <i class="ti ti-heart" style="color:#0F6E56;font-size:15px;" aria-hidden="true"></i> {{ __('cityhall.city_mood_today') }}
+          <i class="ti ti-heart" style="color:#0F6E56;font-size:15px;" aria-hidden="true"></i> {{ __('cityhall.city_mood') }} · {{ \Illuminate\Support\Str::ucfirst(now()->locale(app()->getLocale())->isoFormat('MMMM')) }}
         </span>
-        <span class="mood-see">{{ __('cityhall.full_profile') }} <i class="ti ti-arrow-right" style="font-size:12px;" aria-hidden="true"></i></span>
       </div>
-      <!-- IT TEAM: replace percentages from mood_meter daily averages -->
-      <div class="quadrants">
-        <div class="quad q-hc"><span class="quad-name">{{ __('cityhall.excited_happy') }}</span><span class="quad-pct">41%</span><span class="quad-sub">{{ __('cityhall.high_energy_comfortable') }}</span></div>
-        <div class="quad q-hu"><span class="quad-name">{{ __('cityhall.stressed_anxious') }}</span><span class="quad-pct">18%</span><span class="quad-sub">{{ __('cityhall.high_energy_uncomfortable') }}</span></div>
-        <div class="quad q-lc"><span class="quad-name">{{ __('cityhall.calm_focused') }}</span><span class="quad-pct">31%</span><span class="quad-sub">{{ __('cityhall.low_energy_comfortable') }}</span></div>
-        <div class="quad q-lu"><span class="quad-name">{{ __('cityhall.sad_tired') }}</span><span class="quad-pct">10%</span><span class="quad-sub">{{ __('cityhall.low_energy_uncomfortable') }}</span></div>
-      </div>
+      @if ($cityMood)
+        <div class="mood-top m-{{ strtolower($cityMood['corner'] ?? 'lc') }}">
+          <x-mood-face :mood="$cityMood['dominantMood']" :size="52" />
+          <span>
+            <b>{{ \App\Services\CityMood::name($cityMood['dominantMood']) }}</b>
+            <small>{{ trans_choice('cityhall.mood_checkins', $cityMood['totalLogs']) }} · {{ trans_choice('cityhall.mood_students', $cityMood['students']) }}</small>
+          </span>
+        </div>
+        <div class="quadrants">
+          @foreach (['HC' => ['excited', 'happy', 'high_energy_comfortable'], 'HU' => ['nervous', 'angry', 'high_energy_uncomfortable'], 'LC' => ['calm', 'content', 'low_energy_comfortable'], 'LU' => ['sad', 'lonely', 'low_energy_uncomfortable']] as $corner => [$one, $two, $sub])
+            <div class="quad m-{{ strtolower($corner) }}{{ $cityMood['corners'][$corner] ? '' : ' none' }}">
+              <span class="quad-name">{{ \App\Services\CityMood::name($one) }} · {{ \App\Services\CityMood::name($two) }}</span>
+              <span class="quad-pct">{{ $cityMood['corners'][$corner] }}%</span>
+              <span class="quad-sub">{{ __('cityhall.' . $sub) }}</span>
+            </div>
+          @endforeach
+        </div>
+      @else
+        <p class="mood-none">{{ __('cityhall.mood_none') }}</p>
+      @endif
       <div class="mood-footer">
-        <!-- IT TEAM: replace with count of students who logged today -->
-        <span>{{ __('cityhall.students_logged_today', ['count' => 29]) }}</span>
         <span class="mood-see">{{ __('cityhall.see_city_mood') }} <i class="ti ti-arrow-right" style="font-size:12px;" aria-hidden="true"></i></span>
       </div>
     </a>
@@ -483,8 +442,9 @@
       <div class="door-info">
         <div class="door-name">{{ __('cityhall.civic_chamber') }}</div>
         <div class="door-desc">{{ __('cityhall.civic_chamber_desc') }}</div>
-        <!-- IT TEAM: replace count from referendums + petitions tables -->
-        <span class="door-badge db-blue">{{ __('cityhall.items_need_attention', ['count' => 3]) }}</span>
+        @if ($agenda['count'])
+          <span class="door-badge db-blue">{{ trans_choice('cityhall.items_need_attention', $agenda['count']) }}</span>
+        @endif
       </div>
       <span class="door-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
     </a>
@@ -496,8 +456,9 @@
       <div class="door-info">
         <div class="door-name">{{ __('cityhall.wellbeing_room') }}</div>
         <div class="door-desc">{{ __('cityhall.wellbeing_desc') }}</div>
-        <!-- IT TEAM: replace with count of new wellbeing posts from DB -->
-        <span class="door-badge db-teal">{{ __('cityhall.new_articles', ['count' => 3]) }}</span>
+        @if ($newPosts)
+          <span class="door-badge db-teal">{{ trans_choice('cityhall.new_posts', $newPosts) }}</span>
+        @endif
       </div>
       <span class="door-arrow"><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
     </a>
@@ -561,7 +522,8 @@
 
 <script>
   // ── BULLETIN AUTO-SCROLL ──
-  const BULLETIN_TOTAL = 5; // IT TEAM: set dynamically from DB slide count
+  const BULLETIN_TOTAL = document.querySelectorAll('#bulletinDots .pdot').length;
+  const BULLETIN_PAUSE = 8000; // time to read a slide
   let bulletinCurrent = 0;
 
   function bulletinGoTo(n) {
@@ -572,10 +534,10 @@
     document.querySelectorAll('#bulletinDots .pdot')[bulletinCurrent].classList.add('on');
   }
 
-  let bulletinTimer = setInterval(() => bulletinGoTo((bulletinCurrent + 1) % BULLETIN_TOTAL), 4000);
+  let bulletinTimer = setInterval(() => bulletinGoTo((bulletinCurrent + 1) % BULLETIN_TOTAL), BULLETIN_PAUSE);
   document.getElementById('bulletinBox').addEventListener('mouseenter', () => clearInterval(bulletinTimer));
   document.getElementById('bulletinBox').addEventListener('mouseleave', () => {
-    bulletinTimer = setInterval(() => bulletinGoTo((bulletinCurrent + 1) % BULLETIN_TOTAL), 4000);
+    bulletinTimer = setInterval(() => bulletinGoTo((bulletinCurrent + 1) % BULLETIN_TOTAL), BULLETIN_PAUSE);
   });
 
   // ── WELCOME BUBBLE ──

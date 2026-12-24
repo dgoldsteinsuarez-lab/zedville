@@ -38,37 +38,62 @@
             {{-- the coin: what money is, and its three functions (ECB: medium of exchange, unit of account, store of value) --}}
             <div x-show="open === 'what'">
                 <h2 id="zm-pop-what"><span class="zm-ico" aria-hidden="true">💰</span>{{ __('money.what_title') }}</h2>
-                <p>{{ __('money.functions_intro') }}</p>
-                <ol class="zm-functions">
-                    @foreach (['exchange' => '🛒', 'account' => '🏷️', 'store' => '🐷'] as $function => $icon)
-                        <li><span class="zm-functions-ico" aria-hidden="true">{{ $icon }}</span>
-                            <span><strong>{{ __('money.function_' . $function) }}</strong>{{ __('money.function_' . $function . '_text') }}</span></li>
+                <p class="zm-pop-lead">{{ __('money.functions_intro') }}</p>
+                <div class="zm-tells zm-tells--3">
+                    @foreach (['exchange' => 'swap', 'account' => 'price', 'store' => 'save'] as $function => $view)
+                        <figure class="zm-tell">
+                            <img src="{{ \App\Support\PlacePicture::url('money-factory', $view) }}" alt="" loading="lazy">
+                            <figcaption><strong>{{ __('money.function_' . $function) }}</strong><span>{{ __('money.function_' . $function . '_text') }}</span></figcaption>
+                        </figure>
                     @endforeach
-                </ol>
+                </div>
             </div>
 
-            {{-- the president of the Central Bank: why Zedland prints money --}}
+            {{-- the president of the Central Bank: why Zedland prints money, a picture for each reason (Daniel,
+                 2026-12-23: "similar here: and add that higher price means inflation, and that inflation is like
+                 a tax, because everyone pays a bit more any time they buy") --}}
             <div x-show="open === 'why'">
                 <h2 id="zm-pop-why"><span class="zm-ico" aria-hidden="true">🏛️</span>{{ __('money.why_title') }}</h2>
                 <div class="zm-says">
-                    <span class="zm-says-who" aria-hidden="true">👩‍💼</span>
+                    @if ($face = \App\Support\PlacePicture::url('money-factory', 'president'))
+                        <img class="zm-says-who" src="{{ $face }}" alt="">
+                    @else
+                        <span class="zm-says-who" aria-hidden="true">👩‍💼</span>
+                    @endif
                     <p class="zm-says-text">{{ __('money.president_hello') }} {{ __('money.why_text') }}</p>
                 </div>
-                <ul class="zm-points">
-                    <li><span aria-hidden="true">🔄</span>{{ __('money.why_replace') }}</li>
-                    <li><span aria-hidden="true">📈</span>{{ __('money.why_grow') }}</li>
-                    <li><span aria-hidden="true">⚖️</span>{{ __('money.why_careful') }}</li>
-                </ul>
+                <div class="zm-tells">
+                    @foreach (['worn' => 'worn', 'grow' => 'grow', 'much' => 'much', 'tax' => 'tax'] as $reason => $view)
+                        @continue($hybrid && $reason === 'tax')
+                        <figure class="zm-tell">
+                            <img src="{{ \App\Support\PlacePicture::url('money-factory', $view) }}" alt="" loading="lazy">
+                            <figcaption><strong>{{ __('money_story.why_' . $reason) }}</strong>@unless ($hybrid && $reason !== 'much')<span>{{ __('money_story.why_' . $reason . '_text') }}</span>@endunless</figcaption>
+                        </figure>
+                    @endforeach
+                </div>
+                @unless ($hybrid)
+                    <a class="zm-btn zm-pop-go" href="{{ route('education.money-factory.circulation') }}">{{ __('money_story.why_see') }} →</a>
+                @endunless
             </div>
 
-            {{-- the factory: how a banknote is made --}}
-            <div x-show="open === 'how'">
+            {{-- the factory: how a banknote is made, one step at a time --}}
+            <div x-show="open === 'how'" x-data="{ step: 0, last: 4 }">
                 <h2 id="zm-pop-how"><span class="zm-ico" aria-hidden="true">🏭</span>{{ __('money.how_title') }}</h2>
-                <ol class="zm-steps">
-                    @foreach (['design', 'paper', 'print', 'security', 'check'] as $step)
-                        <li><strong>{{ __('money.step_' . $step) }}</strong><span>{{ __('money.step_' . $step . '_text') }}</span></li>
-                    @endforeach
-                </ol>
+                @foreach (['design' => 'design', 'paper' => 'paper', 'print' => 'print', 'security' => 'light', 'check' => 'cut'] as $step => $view)
+                    <figure class="zm-tell zm-tell--big" x-show="step === {{ $loop->index }}" @unless ($loop->first) x-cloak @endunless>
+                        <img src="{{ \App\Support\PlacePicture::url('money-factory', $view) }}" alt="" loading="lazy">
+                        <figcaption><strong>{{ $loop->iteration }}. {{ __('money.step_' . $step) }}</strong><span>{{ __('money.step_' . $step . '_text') }}</span></figcaption>
+                    </figure>
+                @endforeach
+                <div class="zm-walk">
+                    <button type="button" class="zm-walk-go" @click="step = Math.max(0, step - 1)" :disabled="step === 0" aria-label="{{ __('money_story.step_back') }}">←</button>
+                    <span class="zm-walk-dots">
+                        @for ($i = 0; $i < 5; $i++)
+                            <button type="button" :class="{ 'is-on': step === {{ $i }} }" @click="step = {{ $i }}" aria-label="{{ $i + 1 }}"></button>
+                        @endfor
+                    </span>
+                    <button type="button" class="zm-walk-go" @click="step = Math.min(last, step + 1)" :disabled="step === last" aria-label="{{ __('money_story.step_next') }}">→</button>
+                </div>
             </div>
         </div>
     </div>
