@@ -56,6 +56,18 @@
             'text' => __('cityhall.few_text'),
         ];
     }
+    if ($lastVote) {
+        $slides[] = [
+            'color' => '#5B3FB0', 'title' => __('referendums.last'),
+            'headline' => $lastVote['title'],
+            'chips' => [
+                ['blue', __('cityhall.yes'), $pct($lastVote['yes_pct'])],
+                ['amber', __('cityhall.no'), $pct($lastVote['no_pct'])],
+            ],
+            'text' => trans_choice('cityhall.votes', $lastVote['total']) . ' · ' . match ($lastVote['result']) {
+                'yes' => __('cityhall.yes_won'), 'no' => __('cityhall.no_won'), 'tie' => __('referendums.tie') },
+        ];
+    }
     // checked on 2026-12-24: Eurostat ilc_mdes04 (EU, 2025: 29.2 % of people) and the
     // World Bank's Global Findex 2025 (56 % of adults could reliably get extra money in an emergency)
     $slides[] = [

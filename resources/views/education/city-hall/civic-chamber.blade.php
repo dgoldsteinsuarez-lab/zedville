@@ -31,22 +31,24 @@
             .cc-layout {
                 max-width: 1060px;
                 margin: 0 auto;
-                padding: 2rem 1.5rem 4rem;
+                padding: 0.75rem 1.5rem 3rem;
                 display: flex;
                 flex-direction: column;
-                gap: 1.25rem;
+                gap: 1rem;
             }
 
-            /* HEADER */
+            /* HEADER, with the tabs in it */
             .cc-header {
                 background: var(--glass);
                 border: 0.5px solid var(--gold-border);
                 border-radius: var(--radius);
-                padding: 1.25rem 1.5rem;
+                padding: 0.8rem 1.1rem;
                 box-shadow: var(--shadow);
                 display: flex;
+                flex-wrap: wrap;
                 align-items: center;
                 justify-content: space-between;
+                gap: 10px 20px;
                 animation: fadeUp 0.4s ease both;
             }
 
@@ -57,8 +59,8 @@
             }
 
             .cc-icon {
-                width: 48px;
-                height: 48px;
+                width: 42px;
+                height: 42px;
                 border-radius: 12px;
                 background: var(--blue-light);
                 border: 0.5px solid var(--blue-border);
@@ -77,31 +79,23 @@
             }
 
             .cc-subtitle {
-                font-size: 12px;
+                font-size: 13px;
                 color: #5C5C5C;
                 margin-top: 2px;
             }
 
-
-            /* TABS */
             .cc-tabs {
                 display: flex;
-                gap: 8px;
-                background: var(--glass);
-                border: 0.5px solid var(--gold-border);
-                border-radius: var(--radius);
-                padding: 6px;
-                box-shadow: var(--shadow);
-                animation: fadeUp 0.4s 0.07s ease both;
+                flex-wrap: wrap;
+                gap: 6px;
             }
 
             .cc-tab {
-                flex: 1;
-                padding: 10px 1rem;
+                padding: 10px 16px;
                 border-radius: 10px;
-                border: none;
+                border: 0.5px solid transparent;
                 font-family: 'DM Sans', sans-serif;
-                font-size: 13px;
+                font-size: 15px;
                 font-weight: 500;
                 cursor: pointer;
                 transition: all 0.2s;
@@ -113,39 +107,31 @@
                 color: #5C5C5C;
             }
 
-            .cc-tab.active-ref {
-                background: var(--blue-light);
-                color: var(--blue);
-                border: 0.5px solid var(--blue-border);
+            .cc-tab[aria-selected="true"] {
+                background: var(--tab-light);
+                color: var(--tab);
+                border-color: var(--tab-border);
             }
 
-            .cc-tab.active-pet {
-                background: var(--purple-light);
-                color: var(--purple);
-                border: 0.5px solid var(--purple-border);
-            }
-
-            .cc-tab:not(.active-ref):not(.active-pet):hover {
+            .cc-tab:not([aria-selected="true"]):hover {
                 background: rgba(0, 0, 0, 0.04);
                 color: #222222;
             }
 
-            .tab-count {
-                font-size: 12px;
-                font-weight: 500;
-                padding: 1px 7px;
+            .cc-tab .tab-count {
+                font-size: 13px;
+                font-weight: 600;
+                padding: 1px 8px;
                 border-radius: 8px;
+                background: var(--tab-light);
+                color: var(--tab);
             }
 
-            .tc-blue {
-                background: var(--blue-light);
-                color: var(--blue);
-            }
-
-            .tc-purple {
-                background: var(--purple-light);
-                color: var(--purple);
-            }
+            #tab-referendum { --tab: var(--blue); --tab-light: var(--blue-light); --tab-border: var(--blue-border); }
+            #tab-petition { --tab: var(--purple); --tab-light: var(--purple-light); --tab-border: var(--purple-border); }
+            #section-name .btn-submit { background: var(--gold-light); border-color: var(--gold-border); color: var(--gold); }
+            #section-name .form-input:focus { border-color: var(--gold); }
+            #tab-name { --tab: var(--gold); --tab-light: var(--gold-light); --tab-border: var(--gold-border); }
 
             /* SECTIONS */
             .cc-section {
@@ -165,186 +151,6 @@
                 text-transform: uppercase;
                 letter-spacing: 0.08em;
                 color: #999999;
-            }
-
-            /* REFERENDUM CARD */
-            .ref-card {
-                background: var(--glass);
-                border: 0.5px solid var(--blue-border);
-                border-radius: var(--radius);
-                padding: 1.25rem 1.5rem;
-                box-shadow: var(--shadow);
-            }
-
-            .ref-card.closed {
-                border-color: rgba(0, 0, 0, 0.08);
-                opacity: 0.72;
-            }
-
-            .ref-card-top {
-                display: flex;
-                align-items: flex-start;
-                justify-content: space-between;
-                gap: 12px;
-                margin-bottom: 1rem;
-            }
-
-            .ref-q {
-                font-family: 'Lora', serif;
-                font-size: 16px;
-                font-weight: 500;
-                color: #222222;
-                line-height: 1.55;
-                flex: 1;
-            }
-
-            .ref-status {
-                font-size: 12px;
-                font-weight: 500;
-                padding: 3px 9px;
-                border-radius: 10px;
-                white-space: nowrap;
-                flex-shrink: 0;
-            }
-
-            .rs-open {
-                background: var(--blue-light);
-                color: var(--blue);
-                border: 0.5px solid var(--blue-border);
-            }
-
-            .rs-closed {
-                background: rgba(0, 0, 0, 0.05);
-                color: #5C5C5C;
-            }
-
-            .rs-yes {
-                background: rgba(0, 164, 125, 0.10);
-                color: var(--green);
-            }
-
-            .rs-no {
-                background: rgba(220, 38, 38, 0.10);
-                color: var(--red);
-            }
-
-            .ref-bars {
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-                margin-bottom: 0.85rem;
-            }
-
-            .ref-bar-row {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-            }
-
-            .ref-bar-lbl {
-                font-size: 12px;
-                font-weight: 500;
-                width: 28px;
-                color: #5C5C5C;
-            }
-
-            .ref-bar-track {
-                flex: 1;
-                height: 10px;
-                border-radius: 5px;
-                background: rgba(0, 0, 0, 0.07);
-                overflow: hidden;
-            }
-
-            .ref-bar-fill {
-                height: 100%;
-                border-radius: 5px;
-                transition: width 0.8s cubic-bezier(.4, 0, .2, 1);
-            }
-
-            .fill-yes {
-                background: var(--green);
-            }
-
-            .fill-no {
-                background: var(--red);
-            }
-
-            .ref-bar-pct {
-                font-size: 12px;
-                font-weight: 500;
-                color: #222222;
-                width: 34px;
-                text-align: right;
-            }
-
-            .ref-meta {
-                font-size: 12px;
-                color: #999999;
-                margin-bottom: 0.85rem;
-            }
-
-            .ref-vote-row {
-                display: flex;
-                gap: 8px;
-            }
-
-            .vote-btn {
-                flex: 1;
-                padding: 9px 0;
-                border-radius: var(--radius-sm);
-                font-family: 'DM Sans', sans-serif;
-                font-size: 13px;
-                font-weight: 500;
-                cursor: pointer;
-                transition: all 0.15s;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 6px;
-                border: 0.5px solid;
-            }
-
-            .vote-btn-yes {
-                background: rgba(0, 164, 125, 0.08);
-                border-color: rgba(0, 164, 125, 0.30);
-                color: var(--green);
-            }
-
-            .vote-btn-yes:hover {
-                background: rgba(0, 164, 125, 0.16);
-            }
-
-            .vote-btn-no {
-                background: rgba(220, 38, 38, 0.08);
-                border-color: rgba(220, 38, 38, 0.30);
-                color: var(--red);
-            }
-
-            .vote-btn-no:hover {
-                background: rgba(220, 38, 38, 0.16);
-            }
-
-            .vote-btn:disabled {
-                opacity: 0.45;
-                cursor: not-allowed;
-            }
-
-            .vote-btn:not(:disabled):active {
-                transform: scale(0.98);
-            }
-
-            .voted-msg {
-                font-size: 12px;
-                font-weight: 500;
-                padding: 8px 12px;
-                border-radius: 8px;
-                background: var(--blue-light);
-                border: 0.5px solid var(--blue-border);
-                color: var(--blue);
-                display: flex;
-                align-items: center;
-                gap: 6px;
             }
 
             /* PETITION CARD */
@@ -656,14 +462,21 @@
             }
 
             @media (max-width: 600px) {
-                .cc-header {
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 10px;
+                .cc-layout {
+                    padding: 0.5rem 0 2rem;
                 }
 
-                .ref-vote-row {
-                    flex-direction: column;
+                .cc-tabs {
+                    width: 100%;
+                }
+
+                .cc-tab {
+                    flex: 1;
+                    padding: 9px 8px;
+                }
+
+                .cc-tab i {
+                    display: none;
                 }
             }
         </style>
@@ -672,360 +485,40 @@
     <a href="{{ route('education.city-hall') }}" class="zvBackBtn cc-back inline-flex items-center gap-2 py-2 px-4 text-sm">
         <span aria-hidden="true">&larr;</span> {{ __('cityhall.back_to_city_hall') }}
     </a>
+    <script>
+        // Texts in the student's language (lang/<language>/cityhall.php).
+        const CC_T = {{ \Illuminate\Support\Js::from(__('cityhall.js')) }};
+    </script>
     <div class="cc-layout">
 
         <!-- PAGE HEADER -->
         <div class="cc-header">
             <div class="cc-header-left">
                 <div class="cc-icon"><i class="ti ti-checkup-list" aria-hidden="true"></i></div>
-                <div>
-                    <div class="cc-title">{{ __('cityhall.civic_chamber') }}</div>
-                    <div class="cc-subtitle">{{ __('cityhall.civic_subtitle') }}</div>
-                </div>
+                <div class="cc-title">{{ __('cityhall.civic_chamber') }}</div>
             </div>
-        </div>
-
-        <!-- CITY NAME / QUOTE PROPOSAL -->
-        <div class="cc-header" id="city-proposal-card" style="flex-direction:column; align-items:stretch; gap:10px; {{ $topic ? '' : 'opacity:.9;' }}">
-            <div class="cc-title" style="font-size:15px;">{{ __('cityhall.propose_title') }}</div>
-            <div class="cc-subtitle">{{ __('cityhall.propose_text') }}</div>
-            <div style="display:flex; gap:16px; flex-wrap:wrap;">
-                <form id="city-name-form" style="flex:1; min-width:220px;">
-                    @csrf
-                    <label class="text-sm" style="display:block; margin-bottom:4px;">{{ __('cityhall.city_name') }}</label>
-                    @if ($myCityProposals->has('name'))
-                        <div class="text-sm" style="color:#7A5C00;">{{ __('cityhall.pending', ['value' => $myCityProposals['name']->value]) }}</div>
-                    @else
-                        <div style="display:flex; gap:8px;">
-                            <input type="text" name="value" maxlength="255" required class="form-control" placeholder="{{ __('cityhall.new_city_name') }}">
-                            <button type="submit" class="btn btn-sm btn-primary">{{ __('cityhall.propose') }}</button>
-                        </div>
-                    @endif
-                </form>
-                <form id="city-quote-form" style="flex:1; min-width:220px;">
-                    @csrf
-                    <label class="text-sm" style="display:block; margin-bottom:4px;">{{ __('cityhall.city_quote') }}</label>
-                    @if ($myCityProposals->has('quote'))
-                        <div class="text-sm" style="color:#7A5C00;">{{ __('cityhall.pending', ['value' => $myCityProposals['quote']->value]) }}</div>
-                    @else
-                        <div style="display:flex; gap:8px;">
-                            <input type="text" name="value" maxlength="255" required class="form-control" placeholder="{{ __('cityhall.new_city_quote') }}">
-                            <button type="submit" class="btn btn-sm btn-primary">{{ __('cityhall.propose') }}</button>
-                        </div>
-                    @endif
-                </form>
+            @php $toVote = $openReferendums->reject(fn ($referendum) => $myVotes->has($referendum->id))->count(); @endphp
+            <div class="cc-tabs" role="tablist">
+                @foreach ([
+                    'referendum' => ['checkup-list', __('cityhall.referendums'), $toVote],
+                    'petition' => ['writing', __('cityhall.petitions'), $activePetitions->count()],
+                    'name' => ['signature', __('cityhall.city_name'), 0],
+                ] as $tab => [$tabIcon, $tabName, $waiting])
+                    <button class="cc-tab" id="tab-{{ $tab }}" onclick="switchTab('{{ $tab }}')" role="tab" aria-controls="section-{{ $tab }}" aria-selected="{{ $tab === 'referendum' ? 'true' : 'false' }}">
+                        <i class="ti ti-{{ $tabIcon }}" aria-hidden="true"></i> {{ $tabName }}
+                        @if ($waiting)<span class="tab-count">{{ $waiting }}</span>@endif
+                    </button>
+                @endforeach
             </div>
-            <div id="city-proposal-feedback" class="text-sm"></div>
-        </div>
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const topic = @json($topic);
-                if (topic === 'city-name' || topic === 'city-quote') {
-                    document.getElementById('city-proposal-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-
-                function wireForm(formId, type) {
-                    const form = document.getElementById(formId);
-                    if (!form) return;
-                    form.addEventListener('submit', function (e) {
-                        e.preventDefault();
-                        const value = form.querySelector('input[name="value"]').value;
-                        fetch('{{ route("education.city-proposal.create") }}', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                            },
-                            body: JSON.stringify({ type: type, value: value })
-                        })
-                            .then(r => r.json())
-                            .then(data => {
-                                document.getElementById('city-proposal-feedback').textContent = data.message;
-                                if (data.success) setTimeout(() => location.reload(), 900);
-                            });
-                    });
-                }
-                wireForm('city-name-form', 'name');
-                wireForm('city-quote-form', 'quote');
-            });
-        </script>
-
-        <!-- TABS -->
-        <div class="cc-tabs" role="tablist">
-            <button class="cc-tab active-ref" id="tab-ref" onclick="switchTab('referendum')" role="tab"
-                aria-selected="true">
-                <i class="ti ti-checkup-list" aria-hidden="true"></i> {{ __('cityhall.referendums') }}
-                <span class="tab-count tc-blue">{{ $openReferendums->count() }}</span>
-            </button>
-            <button class="cc-tab" id="tab-pet" onclick="switchTab('petition')" role="tab" aria-selected="false">
-                <i class="ti ti-writing" aria-hidden="true"></i> {{ __('cityhall.petitions') }}
-                <span class="tab-count tc-purple">{{ $activePetitions->count() }}</span>
-            </button>
         </div>
 
         <!-- ═══════════════════ REFERENDUM SECTION ═══════════════════ -->
-        <div class="cc-section visible" id="section-referendum">
-
-            <div class="sec-label">
-                {{ __('cityhall.open_votes') }}
-            </div>
-
-            @forelse($openReferendums as $referendum)
-
-                @php
-
-                    $yesVotes = \App\Models\ReferendumVote::where('referendum_id', $referendum->id)
-                        ->where('vote', 'yes')
-                        ->count();
-
-                    $noVotes = \App\Models\ReferendumVote::where('referendum_id', $referendum->id)
-                        ->where('vote', 'no')
-                        ->count();
-
-                    $totalVotes = $yesVotes + $noVotes;
-
-                    $yesPercent = $totalVotes ? round(($yesVotes / $totalVotes) * 100) : 0;
-
-                    $noPercent = $totalVotes ? round(($noVotes / $totalVotes) * 100) : 0;
-
-                    $alreadyVoted = \App\Models\ReferendumVote::where('referendum_id', $referendum->id)
-                        ->where('student_id', $studentId)
-                        ->exists();
-
-                @endphp
-
-                <div class="ref-card">
-
-                    <div class="ref-card-top">
-
-                        <div class="ref-q">
-
-                            {{ $referendum->question }}
-
-                        </div>
-
-                        <span class="ref-status rs-open">
-                            {{ __('cityhall.open') }}
-                        </span>
-
-                    </div>
-
-                    <div class="ref-bars">
-
-                        <div class="ref-bar-row">
-
-                            <span class="ref-bar-lbl">
-                                {{ __('cityhall.yes') }}
-                            </span>
-
-                            <div class="ref-bar-track">
-
-                                <div class="ref-bar-fill fill-yes" style="width:{{ $yesPercent }}%">
-
-                                </div>
-
-                            </div>
-
-                            <span class="ref-bar-pct">
-
-                                {{ $yesPercent }}%
-
-                            </span>
-
-                        </div>
-
-                        <div class="ref-bar-row">
-
-                            <span class="ref-bar-lbl">
-                                {{ __('cityhall.no') }}
-                            </span>
-
-                            <div class="ref-bar-track">
-
-                                <div class="ref-bar-fill fill-no" style="width:{{ $noPercent }}%">
-
-                                </div>
-
-                            </div>
-
-                            <span class="ref-bar-pct">
-
-                                {{ $noPercent }}%
-
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                    <div class="ref-meta">
-
-                        {{ trans_choice('cityhall.votes', $totalVotes) }}
-                        @if($referendum->end_date)
-                            · {{ __('cityhall.closes', ['date' => \Carbon\Carbon::parse($referendum->end_date)->translatedFormat('d M Y')]) }}
-
-                        @endif
-
-                    </div>
-
-                    @if(!$alreadyVoted)
-
-                        <div class="ref-vote-row">
-
-                            <button class="vote-btn vote-btn-yes" onclick="castVote({{ $referendum->id }},'yes')">
-
-                                <i class="ti ti-thumb-up"></i>
-                                {{ __('cityhall.vote_yes') }}
-
-                            </button>
-
-                            <button class="vote-btn vote-btn-no" onclick="castVote({{ $referendum->id }},'no')">
-
-                                <i class="ti ti-thumb-down"></i>
-                                {{ __('cityhall.vote_no') }}
-
-                            </button>
-
-                        </div>
-
-                    @else
-
-                        <div class="signed-msg">
-
-                            <i class="ti ti-circle-check"></i>
-                            {{ __('cityhall.already_voted') }}
-
-                        </div>
-
-                    @endif
-
-                </div>
-
-            @empty
-
-                <div class="empty-state">
-
-                    <i class="ti ti-checkup-list"></i>
-                    {{ __('cityhall.no_open_referendums') }}
-
-                </div>
-
-            @endforelse
-
-
-            <div class="sec-label mt-4">
-                {{ __('cityhall.past_referendums') }}
-            </div>
-
-            @forelse($closedReferendums as $referendum)
-
-                @php
-
-                    $yesVotes = \App\Models\ReferendumVote::where('referendum_id', $referendum->id)
-                        ->where('vote', 'yes')
-                        ->count();
-
-                    $noVotes = \App\Models\ReferendumVote::where('referendum_id', $referendum->id)
-                        ->where('vote', 'no')
-                        ->count();
-
-                    $totalVotes = $yesVotes + $noVotes;
-
-                    $yesPercent = $totalVotes ? round(($yesVotes / $totalVotes) * 100) : 0;
-
-                    $noPercent = $totalVotes ? round(($noVotes / $totalVotes) * 100) : 0;
-
-                @endphp
-
-                <div class="ref-card closed">
-
-                    <div class="ref-card-top">
-
-                        <div class="ref-q">
-
-                            {{ $referendum->question }}
-
-                        </div>
-
-                        <span class="ref-status {{ $yesVotes >= $noVotes ? 'rs-yes' : 'rs-no' }}">
-
-                            {{ $yesVotes >= $noVotes ? __('cityhall.yes_won') : __('cityhall.no_won') }}
-
-                        </span>
-
-                    </div>
-
-                    <div class="ref-bars">
-
-                        <div class="ref-bar-row">
-
-                            <span class="ref-bar-lbl">
-                                {{ __('cityhall.yes') }}
-                            </span>
-
-                            <div class="ref-bar-track">
-
-                                <div class="ref-bar-fill fill-yes" style="width:{{ $yesPercent }}%">
-
-                                </div>
-
-                            </div>
-
-                            <span class="ref-bar-pct">
-
-                                {{ $yesPercent }}%
-
-                            </span>
-
-                        </div>
-
-                        <div class="ref-bar-row">
-
-                            <span class="ref-bar-lbl">
-                                {{ __('cityhall.no') }}
-                            </span>
-
-                            <div class="ref-bar-track">
-
-                                <div class="ref-bar-fill fill-no" style="width:{{ $noPercent }}%">
-
-                                </div>
-
-                            </div>
-
-                            <span class="ref-bar-pct">
-
-                                {{ $noPercent }}%
-
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                    <div class="ref-meta">
-
-                        {{ trans_choice('cityhall.votes', $totalVotes) }} · {{ __('cityhall.closed') }}
-
-                    </div>
-
-                </div>
-
-            @empty
-
-                <div class="empty-state">
-
-                    <i class="ti ti-history"></i>
-                    {{ __('cityhall.no_past_referendums') }}
-
-                </div>
-
-            @endforelse
-
-        </div><!-- /section-referendum -->
+        <div class="cc-section visible" id="section-referendum" role="tabpanel" aria-labelledby="tab-referendum">
+            @include('education.city-hall._referendums')
+        </div>
 
         <!-- ═══════════════════ PETITION SECTION ═══════════════════ -->
-        <div class="cc-section" id="section-petition">
+        <div class="cc-section" id="section-petition" role="tabpanel" aria-labelledby="tab-petition">
 
             <!-- START PETITION -->
 
@@ -1286,52 +779,83 @@
 
         </div><!-- /section-petition -->
 
+        <!-- ═══════════════════ CITY NAME / QUOTE PROPOSAL ═══════════════════ -->
+        <div class="cc-section" id="section-name" role="tabpanel" aria-labelledby="tab-name">
+        <div class="cc-header" id="city-proposal-card" style="flex-direction:column; align-items:stretch; gap:12px; padding:1.25rem 1.5rem;">
+            <div class="cc-title">{{ __('cityhall.propose_title') }}</div>
+            <div class="cc-subtitle" style="font-size:15px; line-height:1.5;">{{ __('cityhall.propose_text') }}</div>
+            <div style="display:flex; gap:16px; flex-wrap:wrap;">
+                <form id="city-name-form" style="flex:1; min-width:220px;">
+                    @csrf
+                    <label class="text-sm" style="display:block; margin-bottom:4px;">{{ __('cityhall.city_name') }}</label>
+                    @if ($myCityProposals->has('name'))
+                        <div class="text-sm" style="color:#7A5C00;">{{ __('cityhall.pending', ['value' => $myCityProposals['name']->value]) }}</div>
+                    @else
+                        <div style="display:flex; gap:8px;">
+                            <input type="text" name="value" maxlength="255" required class="form-input" placeholder="{{ __('cityhall.new_city_name') }}">
+                            <button type="submit" class="btn-submit" style="flex:none; padding:9px 18px;">{{ __('cityhall.propose') }}</button>
+                        </div>
+                    @endif
+                </form>
+                <form id="city-quote-form" style="flex:1; min-width:220px;">
+                    @csrf
+                    <label class="text-sm" style="display:block; margin-bottom:4px;">{{ __('cityhall.city_quote') }}</label>
+                    @if ($myCityProposals->has('quote'))
+                        <div class="text-sm" style="color:#7A5C00;">{{ __('cityhall.pending', ['value' => $myCityProposals['quote']->value]) }}</div>
+                    @else
+                        <div style="display:flex; gap:8px;">
+                            <input type="text" name="value" maxlength="255" required class="form-input" placeholder="{{ __('cityhall.new_city_quote') }}">
+                            <button type="submit" class="btn-submit" style="flex:none; padding:9px 18px;">{{ __('cityhall.propose') }}</button>
+                        </div>
+                    @endif
+                </form>
+            </div>
+            <div id="city-proposal-feedback" class="text-sm"></div>
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                function wireForm(formId, type) {
+                    const form = document.getElementById(formId);
+                    if (!form) return;
+                    form.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        const value = form.querySelector('input[name="value"]').value;
+                        fetch('{{ route("education.city-proposal.create") }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                            },
+                            body: JSON.stringify({ type: type, value: value })
+                        })
+                            .then(r => r.json())
+                            .then(data => {
+                                document.getElementById('city-proposal-feedback').textContent = data.message;
+                                if (data.success) setTimeout(() => location.reload(), 900);
+                            });
+                    });
+                }
+                wireForm('city-name-form', 'name');
+                wireForm('city-quote-form', 'quote');
+            });
+        </script>
+        </div><!-- /section-name -->
+
     </div><!-- /cc-layout -->
 
     <script>
-        // Texts in the student's language (lang/<language>/cityhall.php).
-        const CC_T = {{ \Illuminate\Support\Js::from(__('cityhall.js')) }};
 
         // ── TAB SWITCHER ──
         function switchTab(tab) {
-            const isRef = tab === 'referendum';
-            document.getElementById('section-referendum').classList.toggle('visible', isRef);
-            document.getElementById('section-petition').classList.toggle('visible', !isRef);
-            document.getElementById('tab-ref').classList.toggle('active-ref', isRef);
-            document.getElementById('tab-pet').classList.toggle('active-pet', !isRef);
-            document.getElementById('tab-ref').setAttribute('aria-selected', isRef);
-            document.getElementById('tab-pet').setAttribute('aria-selected', !isRef);
+            ['referendum', 'petition', 'name'].forEach(function (name) {
+                document.getElementById('section-' + name).classList.toggle('visible', name === tab);
+                document.getElementById('tab-' + name).setAttribute('aria-selected', name === tab);
+            });
         }
 
-        // Auto-switch tab if URL has ?tab=petition
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('tab') === 'petition') switchTab('petition');
-
-        // ── CAST VOTE ──
-        function castVote(referendumId, vote) {
-            if (!confirm(CC_T.vote_confirm.replace(':vote', vote === 'yes' ? CC_T.yes : CC_T.no))) return;
-
-            // IT TEAM: replace URL with Laravel route
-            fetch('/education/referendum/' + referendumId + '/vote', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    // IT TEAM: CSRF token must be in meta tag in Laravel layout
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                },
-                body: JSON.stringify({ vote: vote })
-            })
-                .then(r => r.json())
-                .then(data => {
-                    if (data.success) {
-                        // The page shows the updated result after reloading.
-                        location.reload();
-                    } else {
-                        alert(data.message || CC_T.went_wrong);
-                    }
-                })
-                .catch(() => alert(CC_T.connection_error));
-        }
+        // City Hall's links open their tab (?tab=petition, ?topic=city-name, ?topic=city-quote)
+        if (new URLSearchParams(window.location.search).get('tab') === 'petition') switchTab('petition');
+        @if (in_array($topic, ['city-name', 'city-quote'], true)) switchTab('name'); @endif
 
         // ── SIGN PETITION ──
         function signPetition(petitionId) {

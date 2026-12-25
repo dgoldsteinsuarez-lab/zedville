@@ -99,6 +99,13 @@ class Kernel extends ConsoleKernel
             ->name('spending-automation')
             ->withoutOverlapping();
 
+        // Zedville's referendums: each class's three a year, on the 1st of their month
+        // (Daniel, 2026-12-24; App\Services\CityReferendums)
+        $schedule->call(fn () => \App\Services\CityReferendums::openAll())
+            ->dailyAt('00:10')
+            ->name('city-referendums')
+            ->withoutOverlapping();
+
         // The fine for each Required activity not done in time, the day after its
         // deadline (Daniel, 2026-11-03). Its amount - 0 turns it off - is set in
         // Admin > Bank > Activity Fines.

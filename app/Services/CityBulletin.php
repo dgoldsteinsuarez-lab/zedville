@@ -36,6 +36,9 @@ class CityBulletin
     /** An article or a video is new for this many days. */
     private const NEW_DAYS = 30;
 
+    /** How many days the result of a referendum is told in the bulletin. */
+    private const RESULT_DAYS = 31;
+
     /**
      * @return array{
      *     month: Carbon, citizens: int, with_account: int, enough: bool,
@@ -78,9 +81,9 @@ class CityBulletin
      */
     public function agenda(User $user): array
     {
-        $referendums = Referendum::visibleToStudent($user)->where('status', 'open')
+        $referendums = Referendum::visibleToStudent($user)->openNow()
             ->whereDoesntHave('votes', fn ($votes) => $votes->where('student_id', $user->id))
-            ->orderByDesc('id')->pluck('question');
+            ->orderByDesc('id')->get()->map(fn (Referendum $referendum) => $referendum->isZedvilles() ? $referendum->title() : \Illuminate\Support\Str::limit($referendum->title(), 90));
         $petitions = Petition::inStudentScope($user)->where('status', 'approved')
             ->where('created_at', '>=', now()->subMonths(3))
             ->where('created_by', '!=', $user->id)
@@ -88,6 +91,16 @@ class CityBulletin
             ->orderByDesc('id')->pluck('title');
 
         return ['referendums' => $referendums, 'petitions' => $petitions, 'count' => $referendums->count() + $petitions->count()];
+    }
+
+    /** The last referendum that closed, for a month: its question and its result; null when nobody voted. */
+    public function lastReferendum(User $user): ?array
+    {
+        $last = Referendum::visibleToStudent($user)->over()->has('votes')
+            ->where('end_date', '>=', today()->subDays(self::RESULT_DAYS)->toDateString())->where('end_date', '<=', today()->toDateString())
+            ->orderByDesc('end_date')->orderByDesc('id')->first();
+
+        return $last ? ['title' => $last->title(), 'icon' => \App\Support\ReferendumCatalogue::icon($last->key)] + $last->tally() : null;
     }
 
     /** The Wellbeing Room's articles and videos of the last days. */

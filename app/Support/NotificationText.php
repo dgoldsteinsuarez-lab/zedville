@@ -27,6 +27,10 @@ class NotificationText
         if ($source instanceof Transfer) {
             return self::transfer($source, $notification->type);
         }
+        // never what was voted: the vote is secret (2026-12-24)
+        if ($source instanceof \App\Models\ReferendumVote) {
+            return [__('notifications.vote_title'), __('notifications.vote_body', ['question' => optional($source->referendum)->title()])];
+        }
         if ($source instanceof \App\Models\MoodLog) {
             return [__('notifications.mood_title'), __('notifications.mood_body', ['mood' => self::mood((string) $source->mood)])];
         }

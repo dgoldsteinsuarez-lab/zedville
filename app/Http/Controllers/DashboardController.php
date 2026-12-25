@@ -77,13 +77,14 @@ class DashboardController extends Controller
                 ->get()
                 ->reject(fn ($e) => in_array($choose($e), $missionsDone, true));
             $several = $events->filter($choose)->unique('title')->countBy($choose)->filter(fn ($n) => $n > 1)->keys();
+            $votes = $this->votes($user);
 
             return $events
                 ->reject(fn ($e) => $completed->contains(fn ($c) => (int) $c->activity_id === (int) $e->id
                     && (!$e->start || Carbon::parse($c->completed_at)->gte($e->start))))
                 // One line per activity, even if it was put on the calendar twice.
                 ->unique(fn ($e) => $several->contains($choose($e)) ? 'missions-' . $choose($e) : $e->title)
-                ->take(6)
+                ->take(6 - $votes->count())
                 ->map(fn ($e) => [
                     'title' => $several->contains($choose($e)) ? __('engagement.missions_choose') : \App\Support\CalendarTitle::forStudent($e->title),
                     'url'   => $several->contains($choose($e)) ? \App\Support\Missions::url() : \App\Support\CalendarLink::forStudent($e->title, $user),
@@ -93,10 +94,26 @@ class DashboardController extends Controller
                     'date'  => $e->end ? Carbon::parse($e->end)->subDay()->toDateString() : optional($e->start)->toDateString(),
                 ])
                 ->values()
+                ->concat($votes)
                 ->all();
         } catch (\Throwable $e) {
             return [];
         }
+    }
+
+    /** The referendum the student hasn't voted on: optional, but it would go unseen inside City Hall (2026-12-24). */
+    private function votes($user): \Illuminate\Support\Collection
+    {
+        \App\Services\CityReferendums::openDue($user->gradeRelation);
+
+        return \App\Models\Referendum::visibleToStudent($user)->openNow()
+            ->whereDoesntHave('votes', fn ($q) => $q->where('student_id', $user->id))
+            ->orderByDesc('id')->limit(1)->get()
+            ->map(fn ($referendum) => [
+                'title' => __('cityhall.vote_on', ['question' => $referendum->title()]),
+                'url' => route('education.civic-chamber'),
+                'date' => optional($referendum->end_date)->toDateString(),
+            ])->toBase();
     }
 
     private function bankSummary($user): array

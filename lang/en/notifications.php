@@ -16,6 +16,8 @@ return [
     // mood and badges (2026-10-30)
     'mood_title' => 'Mood saved',
     'mood_body' => 'Your mood for today has been saved: :mood.',
+    'vote_title' => 'Vote saved',
+    'vote_body' => 'Your vote on “:question” is saved. It is secret.',
     'engagement_badge_title' => 'Engagement badge earned',
     'engagement_badge_body' => 'You earned the :badge Engagement badge this month!',
     'finhero_badge_title' => 'FinHero badge earned',

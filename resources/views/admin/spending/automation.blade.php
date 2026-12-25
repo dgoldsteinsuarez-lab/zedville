@@ -41,6 +41,7 @@
         <li><strong>Holidays:</strong> a month the class is on <a href="{{ route('admin.autopilot.index') }}">Autopilot</a> is skipped. If the holidays take only some days, the activities get the days that are left.</li>
         <li><strong>Made for 30 minutes a month.</strong> Of the Spending activity, Spending 4 and the donation, two a month at most, so there is time to learn from the others. A donation goes on by itself once it is set up.</li>
         <li><strong>Nothing is repeated:</strong> the three plans have different Spending activities, so a class can do another plan each year. The other activities are the same in the three.</li>
+        <li><strong>Referendums open by themselves,</strong> three a year, with or without a plan. See them in <a href="{{ route('admin.referendum.index') }}">City Hall &gt; Civic Chamber Referendums</a>.</li>
         <li><strong>Exams are not included:</strong> open them in <a href="{{ route('admin.exam-results.index') }}">Exam Results</a> when you want them.</li>
     </ul>
 

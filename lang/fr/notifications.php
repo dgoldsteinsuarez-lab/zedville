@@ -16,6 +16,8 @@ return [
     // mood and badges (2026-10-30)
     'mood_title' => 'Humeur enregistrée',
     'mood_body' => 'Ton humeur du jour est enregistrée : :mood.',
+    'vote_title' => 'Vote enregistré',
+    'vote_body' => 'Ton vote sur « :question » est enregistré. Il est secret.',
     'engagement_badge_title' => 'Badge Participation obtenu',
     'engagement_badge_body' => 'Ce mois-ci, tu as obtenu le badge Participation de niveau :badge !',
     'finhero_badge_title' => 'Badge FinHero obtenu',

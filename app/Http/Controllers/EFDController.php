@@ -678,11 +678,13 @@ class EFDController extends Controller
 
         // the city's own figures, no longer made-up ones (Daniel, 2026-12-24)
         $city = app(\App\Services\CityBulletin::class);
+        \App\Services\CityReferendums::openDue($user->gradeRelation);
 
         return view('education.city-hall.main-hall', compact('cityName', 'cityQuote', 'cityMood') + [
             'bulletin' => $city->for($user),
             'agenda' => $city->agenda($user),
             'newPosts' => $city->newPosts(),
+            'lastVote' => $city->lastReferendum($user),
         ]);
     }
     public function civic_chamber()
@@ -695,13 +697,23 @@ class EFDController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $openReferendums = Referendum::visibleToStudent(auth()->user())->where('status', 'open')
-            ->orderBy('id', 'DESC')
+        // this month's Zedville referendum, if it's due; the dates open and close them all
+        \App\Services\CityReferendums::openDue(auth()->user()->gradeRelation);
+        $closedReferendums = Referendum::visibleToStudent(auth()->user())->over()
+            ->orderByDesc('end_date')->orderByDesc('id')
             ->get();
-
-        $closedReferendums = Referendum::visibleToStudent(auth()->user())->where('status', 'closed')
-            ->orderBy('id', 'DESC')
+        $openReferendums = Referendum::visibleToStudent(auth()->user())->openNow()
+            ->orderByDesc('id')
             ->get();
+        $myVotes = ReferendumVote::where('student_id', $studentId)
+            ->whereIn('referendum_id', $openReferendums->concat($closedReferendums)->pluck('id'))
+            ->pluck('vote', 'referendum_id');
+        // the ones still to vote on come first
+        $openReferendums = $openReferendums->sortBy(fn ($referendum) => $myVotes->has($referendum->id))->values();
+        // the one whose consequences the student reads: only once they have voted, or it has closed
+        $reading = $openReferendums->filter(fn ($referendum) => $myVotes->has($referendum->id))->concat($closedReferendums)
+            ->first(fn ($referendum) => $referendum->id === (int) request('read') && $referendum->consequences());
+        $nextVote = $openReferendums->isEmpty() ? \App\Services\CityReferendums::next(auth()->user()->gradeRelation) : null;
 
         /*
         |--------------------------------------------------------------------------
@@ -759,6 +771,9 @@ class EFDController extends Controller
                 'studentId',
                 'openReferendums',
                 'closedReferendums',
+                'myVotes',
+                'reading',
+                'nextVote',
                 'activePetitions',
                 'pastPetitions',
                 'topic',
@@ -858,9 +873,9 @@ class EFDController extends Controller
 
         $studentId = $user->id;
 
-        // Must exist, be open, and be visible to this student's school/class.
+        // Must exist, be open today, and be visible to this student's school/class.
         $referendum = Referendum::visibleToStudent($user)
-            ->where('status', 'open')
+            ->openNow()
             ->find($id);
 
         if (!$referendum) {
@@ -881,16 +896,23 @@ class EFDController extends Controller
             ]);
         }
 
-        ReferendumVote::create([
-            'referendum_id' => $id,
-            'student_id' => $studentId,
-            'vote' => $request->vote,
-        ]);
+        try {
+            ReferendumVote::create([
+                'referendum_id' => $id,
+                'student_id' => $studentId,
+                'vote' => $request->vote,
+            ]);
+        } catch (\Illuminate\Database\QueryException $e) {
+            // two clicks at once: the first one counts
+            return response()->json(['success' => false, 'message' => __('cityhall.server.already_voted')]);
+        }
 
         app(\App\Services\ParticipationService::class)->award($studentId, 'voting');
 
+        // what would happen with this vote is read now, not before (Daniel, 2026-12-24)
         return response()->json([
-            'success' => true
+            'success' => true,
+            'url' => route('education.civic-chamber', ['read' => $referendum->id]),
         ]);
     }
 
@@ -954,29 +976,6 @@ class EFDController extends Controller
     }
 
 
-    public function referendumResult($id)
-    {
-        // Results are only readable by people who may see the referendum itself.
-        $viewer = auth()->user();
-        $visible = $viewer->isStudent()
-            ? Referendum::visibleToStudent($viewer)
-            : ($viewer->isSuperAdmin() ? Referendum::query() : Referendum::where('sid', $viewer->sid));
-        abort_unless($visible->where('id', $id)->exists(), 404);
-
-        $yes = ReferendumVote::where('referendum_id', $id)
-            ->where('vote', 'yes')
-            ->count();
-
-        $no = ReferendumVote::where('referendum_id', $id)
-            ->where('vote', 'no')
-            ->count();
-
-        return response()->json([
-            'yes' => $yes,
-            'no' => $no,
-            'total' => $yes + $no,
-        ]);
-    }
     public function well_being_room()
     {
         $featured = WellbeingPost::where('status', 1)

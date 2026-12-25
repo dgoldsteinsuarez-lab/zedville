@@ -57,7 +57,5 @@ Route::post('/referendum/{id}/vote', [EFDController::class, 'castVote'])
    // ->name('petition.sign');
 Route::post('/petition/{id}/sign', [EFDController::class, 'signPetition'])->name('petition.sign');
 
-Route::get('/referendum/result/{id}', [EFDController::class, 'referendumResult'])
-    ->name('referendum.result');
 
 

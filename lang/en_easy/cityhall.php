@@ -7,7 +7,6 @@ return [
     'fact_text' => 'In poorer countries it is more than 4 in 10 adults. An emergency fund is money you save for a day like that.',
     'propose_text' => 'Your Tutor checks it first. Then it can appear in City Hall. You can only have one name idea and one quote idea waiting at a time.',
     'js' => [
-        'vote_confirm' => 'Do you want to vote :vote? You cannot change your vote later.',
         'sign_confirm' => 'Do you want to sign this petition? Nobody will see your name. People only see how many signed.',
     ],
 ];

@@ -379,7 +379,7 @@
   @if ($agenda['count'])
     @php
         $alerts = array_filter([
-            $agenda['referendums']->isNotEmpty() ? __('cityhall.alert_referendum', ['title' => \Illuminate\Support\Str::limit($agenda['referendums']->first(), 90)]) : null,
+            $agenda['referendums']->isNotEmpty() ? __('cityhall.alert_referendum', ['title' => $agenda['referendums']->first()]) : null,
             $agenda['petitions']->isNotEmpty() ? __('cityhall.alert_petition', ['title' => \Illuminate\Support\Str::limit($agenda['petitions']->first(), 90)]) : null,
         ]);
         $more = $agenda['count'] - count($alerts);

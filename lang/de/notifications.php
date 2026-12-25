@@ -16,6 +16,8 @@ return [
     // mood and badges (2026-10-30)
     'mood_title' => 'Stimmung gespeichert',
     'mood_body' => 'Deine Stimmung von heute ist gespeichert: :mood.',
+    'vote_title' => 'Stimme gespeichert',
+    'vote_body' => 'Deine Stimme zu „:question“ ist gespeichert. Sie ist geheim.',
     'engagement_badge_title' => 'Abzeichen „Beteiligung“ erhalten',
     'engagement_badge_body' => 'Diesen Monat hast du das Abzeichen „Beteiligung“ der Stufe :badge erhalten!',
     'finhero_badge_title' => 'FinHero-Abzeichen erhalten',

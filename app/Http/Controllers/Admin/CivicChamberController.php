@@ -5,12 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Referendum;
 use App\Models\Petition;
-use App\Models\ReferendumVote;
 use App\Models\PetitionSignature;
 use Illuminate\Support\Facades\DB;
 
+/** Petitions and the city's name and quote; the referendums are in ReferendumController. */
 class CivicChamberController extends Controller
 {
     /**
@@ -21,29 +20,6 @@ class CivicChamberController extends Controller
      * User::tutoredClasses(), the same source used by the Tutor's student
      * list).
      */
-    /**
-     * Same idea for referendums: Super Admin everything, School Admin their
-     * school, Tutor only referendums attached to their own classes.
-     */
-    private function scopeReferendumsToViewer($query)
-    {
-        $user = Auth::user();
-
-        if ($user->isSuperAdmin()) {
-            return $query;
-        }
-
-        if ($user->isSchoolAdmin()) {
-            return $query->where('sid', $user->sid);
-        }
-
-        if ($user->isTutor()) {
-            return $query->whereIn('class_id', $user->tutoredClasses()->pluck('classes.id'));
-        }
-
-        return $query->whereRaw('1 = 0');
-    }
-
     private function scopePetitionsToViewer($query)
     {
         $user = Auth::user();
@@ -67,190 +43,6 @@ class CivicChamberController extends Controller
     }
 
     /*
-    |--------------------------------------------------------------------------
-    | REFERENDUM LIST
-    |--------------------------------------------------------------------------
-    */
-
-    public function referendumIndex()
-    {
-        $referendums = $this->scopeReferendumsToViewer(Referendum::query())->latest()->paginate(15);
-
-        return view('admin.civic-chamber.referendum.index', compact('referendums'));
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | REFERENDUM CREATE PAGE
-    |--------------------------------------------------------------------------
-    */
-
-    public function referendumCreate()
-    {
-        $tutoredClasses = Auth::user()->isTutor()
-            ? Auth::user()->tutoredClasses()->with('grade')->get()
-            : collect();
-
-        return view('admin.civic-chamber.referendum.create', compact('tutoredClasses'));
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | STORE REFERENDUM
-    |--------------------------------------------------------------------------
-    */
-
-    public function referendumStore(Request $request)
-    {
-
-        $request->validate([
-
-            'question'    => 'required|max:255',
-
-            'description' => 'nullable',
-
-            'status'      => 'required|in:open,closed',
-
-            'start_date'  => 'nullable|date',
-
-            'end_date' => 'nullable|date|after_or_equal:start_date',
-
-            // 'school' = school-wide (admins only), 'grade' = the picked Grade,
-            // 'class' = one specific Class the Tutor is assigned to.
-            'scope'       => 'nullable|in:school,grade,class',
-
-            'scope_id'    => 'nullable|integer',
-
-        ]);
-
-        $user = Auth::user();
-        $classId = null;
-        $gradeId = null;
-
-        if ($user->isTutor()) {
-            // scope_id is always one of the Tutor's own Class ids, chosen from
-            // the picker - never trust it blindly. "grade" scope resolves that
-            // Class's parent Grade instead of using the Class itself.
-            $class = $user->tutoredClasses()->with('grade')->where('classes.id', $request->scope_id)->first()
-                ?? $user->tutoredClasses()->with('grade')->first();
-
-            if ($request->input('scope', 'class') === 'grade') {
-                $gradeId = $class?->grade_id;
-            } else {
-                $classId = $class?->id;
-            }
-        }
-
-        Referendum::create([
-
-            'question'    => $request->question,
-
-            'description' => $request->description,
-
-            'status'      => $request->status,
-
-            'start_date'  => $request->start_date,
-
-            'end_date'    => $request->end_date,
-
-            'created_by'  => Auth::id(),
-
-            'sid'         => $user->sid,
-
-            'class_id'    => $classId,
-
-            'grade_id'    => $gradeId,
-
-        ]);
-
-        return redirect()
-            ->route('admin.referendum.index')
-            ->with('success','Referendum Created Successfully');
-
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | EDIT REFERENDUM
-    |--------------------------------------------------------------------------
-    */
-
-    public function referendumEdit($id)
-    {
-
-        $referendum = $this->scopeReferendumsToViewer(Referendum::query())->findOrFail($id);
-
-        return view(
-            'admin.civic-chamber.referendum.edit',
-            compact('referendum')
-        );
-
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | UPDATE REFERENDUM
-    |--------------------------------------------------------------------------
-    */
-
-    public function referendumUpdate(Request $request, $id)
-    {
-
-        $request->validate([
-
-            'question'    => 'required|max:255',
-
-            'description' => 'nullable',
-
-            'status'      => 'required|in:open,closed',
-
-            'start_date'  => 'nullable|date',
-
-            'end_date'    => 'nullable|date',
-
-        ]);
-
-        $referendum = $this->scopeReferendumsToViewer(Referendum::query())->findOrFail($id);
-
-        $referendum->update([
-
-            'question'    => $request->question,
-
-            'description' => $request->description,
-
-            'status'      => $request->status,
-
-            'start_date'  => $request->start_date,
-
-            'end_date'    => $request->end_date,
-
-        ]);
-
-        return redirect()
-            ->route('admin.referendum.index')
-            ->with('success','Referendum Updated Successfully');
-
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | DELETE REFERENDUM
-    |--------------------------------------------------------------------------
-    */
-
-    public function referendumDestroy($id)
-    {
-
-        $referendum = $this->scopeReferendumsToViewer(Referendum::query())->findOrFail($id);
-
-        ReferendumVote::where('referendum_id', $id)->delete();
-
-        $referendum->delete();
-
-        return back()->with('success','Referendum Deleted Successfully');
-
-    }
-        /*
     |--------------------------------------------------------------------------
     | PETITION LIST
     |--------------------------------------------------------------------------

@@ -15,14 +15,14 @@ class ReferendumVoteNotificationObserver
             return;
         }
 
-        $question = optional($vote->referendum)->question ?? 'the referendum';
+        $question = optional($vote->referendum)->title('en') ?? 'the referendum';
 
         $this->notifications->log(
             (int) $vote->student_id,
             'City Hall',
             'vote_cast',
-            'Vote Recorded',
-            "Your \"{$vote->vote}\" vote on \"{$question}\" has been recorded.",
+            'Vote saved',
+            "Your vote on \"{$question}\" is saved. It is secret.",
             'clipboard-check',
             'blue',
             $vote

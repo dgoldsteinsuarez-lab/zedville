@@ -82,7 +82,7 @@ Route::get('/calendar', [AdminDashboardController::class, 'calendar'])->name('ad
 Route::get('/calendar/activities', [AdminDashboardController::class, 'calendarActivities'])->name('calendar.activities');
 
 // Civic Chamber — viewing only (taking action is restricted further below)
-Route::get('/referendum', [CivicChamberController::class, 'referendumIndex'])->name('referendum.index');
+Route::get('/referendum', [\App\Http\Controllers\Admin\ReferendumController::class, 'index'])->name('referendum.index');
 Route::get('/petition', [CivicChamberController::class, 'petitionIndex'])->name('petition.index');
 Route::get('/petition/show/{id}', [CivicChamberController::class, 'petitionShow'])->name('petition.show');
 
@@ -381,12 +381,17 @@ Route::middleware('role:super_admin,school_admin,tutor')->group(function () {
 });
 
 Route::middleware('role:super_admin,tutor')->group(function () {
-    // Referendum — create/edit/delete (viewing is in the open group above)
-    Route::get('/referendum/create', [CivicChamberController::class, 'referendumCreate'])->name('referendum.create');
-    Route::post('/referendum/store', [CivicChamberController::class, 'referendumStore'])->name('referendum.store');
-    Route::get('/referendum/edit/{id}', [CivicChamberController::class, 'referendumEdit'])->name('referendum.edit');
-    Route::put('/referendum/update/{id}', [CivicChamberController::class, 'referendumUpdate'])->name('referendum.update');
-    Route::delete('/referendum/delete/{id}', [CivicChamberController::class, 'referendumDestroy'])->name('referendum.destroy');
+    // Referendums (viewing is in the open group above): Zedville's - open today, take out, put back - and the
+    // tutor's own (Daniel, 2026-12-24)
+    Route::controller(\App\Http\Controllers\Admin\ReferendumController::class)->prefix('referendum')->name('referendum.')->group(function () {
+        Route::post('/zedville/{class}/{key}/{do}', 'zedville')->where('do', 'open|out|back')->name('zedville');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/store', 'store')->name('store');
+        Route::get('/edit/{id}', 'edit')->name('edit');
+        Route::put('/update/{id}', 'update')->name('update');
+        Route::post('/close/{id}', 'close')->name('close');
+        Route::delete('/delete/{id}', 'destroy')->name('destroy');
+    });
 
     // Petition — moderation actions (viewing is in the open group above)
     Route::post('/petition/update-feedback/{id}', [CivicChamberController::class, 'petitionFeedback'])->name('petition.feedback');

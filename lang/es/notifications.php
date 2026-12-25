@@ -16,6 +16,8 @@ return [
     // mood and badges (2026-10-30)
     'mood_title' => 'Ánimo guardado',
     'mood_body' => 'Hemos guardado tu ánimo de hoy: :mood.',
+    'vote_title' => 'Voto guardado',
+    'vote_body' => 'Hemos guardado tu voto en «:question». Es secreto.',
     'engagement_badge_title' => 'Insignia de Participación conseguida',
     'engagement_badge_body' => '¡Este mes has conseguido la insignia de Participación de nivel :badge!',
     'finhero_badge_title' => 'Insignia FinHero conseguida',

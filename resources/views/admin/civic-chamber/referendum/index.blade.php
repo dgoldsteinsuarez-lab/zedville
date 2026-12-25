@@ -1,233 +1,112 @@
 @extends('layouts.admin')
 
-@section('title','Referendums')
+@section('title', 'Referendums')
 
 @section('content')
+{{-- The city's referendums (Daniel, 2026-12-24; App\Services\CityReferendums): the class's three of the year, that
+     Zedville opens by itself, the three for a second year at the level, and every one that has been held. --}}
+@php
+    use App\Models\Referendum;
+    use App\Support\ReferendumCatalogue;
+    $day = fn ($date) => $date ? $date->format('j F Y') : '—';
+    $result = function ($referendum) {
+        $count = $referendum->tally();
 
+        return match ($count['result']) {
+            'none' => 'Nobody voted',
+            'tie' => 'A tie, ' . $count['total'] . ' votes',
+            default => ucfirst($count['result']) . ' won with ' . $count[$count['result'] . '_pct'] . '% of ' . $count['total'] . ($count['total'] === 1 ? ' vote' : ' votes'),
+        };
+    };
+    $turnout = fn ($referendum) => $referendum->votes()->count() . ' of ' . $referendum->voters()->count() . ' have voted';
+    [$thisYear, $nextYear] = [$plan->where('turn', true), $plan->where('turn', false)];
+@endphp
+<style>
+    .ar-list { padding-left: 20px; list-style: disc; } .ar-list li { margin-bottom: 4px; line-height: 1.5; }
+    .ar-row { display: grid; grid-template-columns: 136px minmax(0, 1fr) 210px auto; gap: 8px 18px; align-items: start; padding: 14px 16px; border-top: 1px solid #E3EAE7; } .ar-row:first-child { border-top: 0; }
+    .ar-row > b { font-size: 15px; line-height: 1.5; } .ar-ask { display: flex; gap: 12px; } .ar-ask > .zi3 { width: 34px; height: 34px; flex: none; font-size: 26px; line-height: 34px; } .ar-ask > div { min-width: 0; flex: 1; }
+    .ar-ask h3 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; text-transform: none; } .ar-small { font-size: 14px; color: #55645F; line-height: 1.45; }
+    .ar-tag { display: inline-block; padding: 2px 10px; border-radius: 99px; background: #ECEFEE; color: #42514C; font-size: 13px; font-weight: 600; line-height: 1.6; } .ar-tag--open { background: #DFF5EC; color: #075E45; } .ar-tag--soon { background: #E0ECFF; color: #1E3A8A; }
+    .ar-do { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; min-width: 170px; } .ar-do form { margin: 0; }
+    .ar-read { margin-top: 6px; } .ar-read summary { cursor: pointer; font-size: 14px; font-weight: 600; color: #0B6B53; } .ar-read dl { margin: 10px 0 0; padding: 12px 16px; border-radius: 10px; background: #F5F9F8; font-size: 14px; line-height: 1.5; } .ar-read dt { font-weight: 700; } .ar-read dd { margin: 0 0 8px; } .ar-read dd:last-child { margin: 0; }
+    .ar-more > summary { cursor: pointer; padding: 12px 16px; border-top: 1px solid #E3EAE7; font-weight: 600; background: #FAFCFB; }
+    @media (max-width: 991px) { .ar-row { grid-template-columns: minmax(0, 1fr); } .ar-do { justify-content: flex-start; } }
+</style>
 <div class="container-fluid">
+    <h2 class="mb-1">Referendums</h2>
+    <p class="text-muted mb-2" style="line-height: 1.5">Zedville asks each class three questions a year. Each one opens by itself on the 1st of its month and closes at the end of it. Students find it on their dashboard, in City Hall and in the Civic Chamber. It is optional and takes 2 or 3 minutes.</p>
+    <ul class="text-muted ar-list mb-4">
+        <li><strong>Before voting,</strong> a student sees only the question and how things are today. <strong>After voting,</strong> what would happen with a Yes and with a No, and a real place that tried it.</li>
+        <li><strong>The result</strong> comes out when it closes, in the Civic Chamber and for a month in City Hall. It changes nothing: no prices, no accounts.</li>
+        <li><strong>The vote is secret.</strong> Here you see how many have voted and, once it has closed, the result. Never who voted what.</li>
+        @if ($canAct)<li><strong>You decide:</strong> take one out, open it another day or ask a question of your own.</li>@endif
+    </ul>
 
-    <div class="row mb-3">
+    @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
 
-        <div class="col-md-6">
-
-            <h3 class="mb-0">
-                Referendums
-            </h3>
-
-            <small class="text-muted">
-                Manage Civic Chamber Referendums
-            </small>
-
+    <div class="card mb-4" id="zedville">
+        <div class="card-header d-flex flex-wrap align-items-center gap-2">
+            <strong class="me-auto">1. Zedville's referendums</strong>
+            @if ($classes->count() > 1)
+                <form method="GET" action="{{ route('admin.referendum.index') }}" class="d-flex align-items-center gap-2">
+                    <label for="ar-class" class="mb-0">Class</label>
+                    <select class="form-select form-select-sm" id="ar-class" name="class" onchange="this.form.submit()">
+                        @foreach ($classes as $one)<option value="{{ $one->id }}" @selected($one->is($class))>{{ $one->label }}</option>@endforeach
+                    </select>
+                </form>
+            @elseif ($class)
+                <span>{{ $class->label }}</span>
+            @endif
         </div>
-
-        <div class="col-md-6 text-end">
-
-            <a href="{{ url('admin/referendum/create') }}"
-               class="btn btn-primary">
-
-                <i class="fa fa-plus"></i>
-
-                Add Referendum
-
-            </a>
-
-        </div>
-
+        @if (!$class)
+            <div class="card-body text-muted">There are no classes yet.</div>
+        @elseif ($plan->isEmpty())
+            <div class="card-body text-muted">This class's Grade has no level yet. Give it one and its referendums will appear here.</div>
+        @else
+            @foreach ($thisYear as $item)@include('admin.civic-chamber.referendum._zedville')@endforeach
+            <details class="ar-more">
+                <summary>For a second year at this level ({{ $nextYear->count() }})</summary>
+                <p class="ar-small px-3 pt-3 mb-0">A class that stays in {{ $class->grade->level->name }} for another year gets these by itself.{{ $canAct ? ' You can also open one now.' : '' }}</p>
+                @foreach ($nextYear as $item)@include('admin.civic-chamber.referendum._zedville')@endforeach
+            </details>
+        @endif
     </div>
 
-    @if(session('success'))
-
-        <div class="alert alert-success">
-
-            {{ session('success') }}
-
+    <div class="card mb-4">
+        <div class="card-header d-flex flex-wrap align-items-center gap-2">
+            <strong class="me-auto">2. All the referendums</strong>
+            @if ($canAct)<a href="{{ route('admin.referendum.create') }}" class="btn btn-primary btn-sm">+ Ask your own question</a>@endif
         </div>
-
-    @endif
-
-    <div class="card">
-
-        <div class="card-body table-responsive">
-
-            <table class="table table-bordered table-striped align-middle">
-
-                <thead class="table-dark">
-
-                    <tr>
-
-                        <th width="60">
-                            ID
-                        </th>
-
-                        <th>
-                            Question
-                        </th>
-
-                        <th width="120">
-                            Status
-                        </th>
-
-                        <th width="120">
-                            Start Date
-                        </th>
-
-                        <th width="120">
-                            End Date
-                        </th>
-
-                        <th width="180">
-                            Created
-                        </th>
-
-                        <th width="180" class="text-center">
-                            Action
-                        </th>
-
-                    </tr>
-
-                </thead>
-
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Question</th><th>Who votes</th><th>Dates</th><th>Votes</th><th></th></tr></thead>
                 <tbody>
-
-                @forelse($referendums as $referendum)
-
-                    <tr>
-
-                        <td>
-
-                            {{ $referendum->id }}
-
-                        </td>
-
-                        <td>
-
-                            <strong>
-
-                                {{ $referendum->question }}
-
-                            </strong>
-
-                            @if($referendum->description)
-
-                                <br>
-
-                                <small class="text-muted">
-
-                                    {{ Str::limit($referendum->description,80) }}
-
-                                </small>
-
-                            @endif
-
-                        </td>
-
-                        <td>
-
-                            @if($referendum->status=='open')
-
-                                <span class="badge bg-success">
-
-                                    Open
-
-                                </span>
-
-                            @else
-
-                                <span class="badge bg-danger">
-
-                                    Closed
-
-                                </span>
-
-                            @endif
-
-                        </td>
-
-                        <td>
-
-                            {{ $referendum->start_date ?? '-' }}
-
-                        </td>
-
-                        <td>
-
-                            {{ $referendum->end_date ?? '-' }}
-
-                        </td>
-
-                        <td>
-
-                            {{ $referendum->created_at->format('d M Y') }}
-
-                            <br>
-
-                            <small class="text-muted">
-
-                                {{ $referendum->created_at->format('h:i A') }}
-
-                            </small>
-
-                        </td>
-
-                        <td class="text-center">
-
-                            <a href="{{ url('admin/referendum/edit/'.$referendum->id) }}"
-                               class="btn btn-warning btn-sm">
-
-                                <i class="fa fa-edit"></i>
-
-                            </a>
-
-                            <form
-                                action="{{ url('admin/referendum/delete/'.$referendum->id) }}"
-                                method="POST"
-                                style="display:inline-block;"
-                                onsubmit="return confirm('Delete this referendum?')">
-
-                                @csrf
-
-                                @method('DELETE')
-
-                                <button class="btn btn-danger btn-sm">
-
-                                    <i class="fa fa-trash"></i>
-
-                                </button>
-
-                            </form>
-
-                        </td>
-
-                    </tr>
-
-                @empty
-
-                    <tr>
-
-                        <td colspan="7" class="text-center">
-
-                            No Referendums Found
-
-                        </td>
-
-                    </tr>
-
-                @endforelse
-
+                    @forelse ($referendums as $referendum)
+                        @php $state = $referendum->state(); @endphp
+                        <tr>
+                            <td style="min-width: 260px"><strong>{{ $referendum->title('en') }}</strong>
+                                <div class="ar-small">{{ $referendum->isZedvilles() ? 'Zedville' : 'Your own question' }}</div></td>
+                            <td>{{ $names[$referendum->id] }}</td>
+                            <td><span @class(['ar-tag', 'ar-tag--open' => $state === Referendum::OPEN, 'ar-tag--soon' => $state === Referendum::SOON])>{{ ucfirst($state) }}</span>
+                                <div class="ar-small">{{ match (true) { $state === Referendum::SOON => 'opens ' . $day($referendum->start_date), $referendum->end_date === null => 'no last day', default => ($state === Referendum::OPEN ? 'until ' : '') . $day($referendum->end_date) } }}</div></td>
+                            <td>{{ $state === Referendum::CLOSED ? $result($referendum) : ($state === Referendum::OPEN ? $turnout($referendum) : '—') }}</td>
+                            <td>
+                                @if ($changes->contains($referendum->id))
+                                    <div class="ar-do">
+                                        @if ($state === Referendum::OPEN)<form method="POST" action="{{ route('admin.referendum.close', $referendum->id) }}" onsubmit="return confirm('Close it now? Students can no longer vote and the result comes out.')">@csrf<button class="btn btn-sm btn-outline-primary">Close now</button></form>@endif
+                                        <a href="{{ route('admin.referendum.edit', $referendum->id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        <form method="POST" action="{{ route('admin.referendum.destroy', $referendum->id) }}" onsubmit="return confirm('Its votes are deleted too. Go on?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">{{ $referendum->isZedvilles() ? 'Take out' : 'Delete' }}</button></form>
+                                    </div>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5" class="text-muted">None has opened yet.</td></tr>
+                    @endforelse
                 </tbody>
-
             </table>
-
-            <div class="mt-3">
-
-                {{ $referendums->links() }}
-
-            </div>
-
         </div>
-
+        @if ($referendums->hasPages())<div class="card-body">{{ $referendums->links() }}</div>@endif
     </div>
-
 </div>
-
 @endsection

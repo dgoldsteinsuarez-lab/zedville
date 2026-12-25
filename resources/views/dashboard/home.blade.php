@@ -45,6 +45,11 @@
                 color: #016950;
             }
 
+            /* on a phone, the mailbox's long line is cut instead of making the page wider than the screen */
+            div:has(> .zv-main) {
+                min-width: 0;
+            }
+
             .zvHome .zv-mailchip {
                 display: inline-flex;
                 align-items: center;
