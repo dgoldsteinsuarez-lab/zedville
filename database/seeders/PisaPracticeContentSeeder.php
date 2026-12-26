@@ -7,6 +7,7 @@ use App\Models\CurriculumItem;
 use App\Models\CurriculumQuestion;
 use App\Models\CurriculumQuestionOption;
 use App\Models\PisaProficiencyLevel;
+use App\Support\PisaRounds;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -84,17 +85,19 @@ class PisaPracticeContentSeeder extends Seeder
                 'description' => $unit['description'],
                 'image' => $unit['image'] ?? null,
                 'type' => 'quiz',
+                'pisa_round' => PisaRounds::ofTitle($unit['title']),
             ]
         );
         $added['activities'] += $item->wasRecentlyCreated ? 1 : 0;
 
-        // An activity that already exists only follows its level and order
+        // An activity that already exists only follows its level, order and round
         // from the file (so a level correction reaches it) - its text,
         // questions and on/off switch stay as edited in the admin panel.
         if (!$item->wasRecentlyCreated) {
             $item->update([
                 'pisa_proficiency_level_id' => $fields['pisa_proficiency_level_id'],
                 'sort_order' => $fields['sort_order'],
+                'pisa_round' => PisaRounds::ofTitle($unit['title']),
             ]);
         }
 

@@ -14,7 +14,10 @@
         <div><h3>{{ $text['q'] }}</h3><div class="ar-small">{{ ReferendumCatalogue::about($key) }}</div>
             <details class="ar-read"><summary>Read it</summary>
                 <dl><dt>On the ballot</dt><dd>Today: {{ $text['now'] }}</dd>
-                    @foreach (['yes' => 'With a Yes', 'no' => 'With a No'] as $vote => $name)<dt>{{ $name }}, after voting</dt><dd>{{ $text[$vote][0] }}<br>What it costs: {{ $text[$vote][1] }}</dd>@endforeach
+                    @foreach (['yes' => 'With a Yes', 'no' => 'With a No'] as $vote => $name)
+                        <dt>{{ $name }}, after voting: the student chooses</dt>
+                        <dd>@foreach (['The good side', 'What it costs'] as $i => $side){{ $side }}: ✓ {{ $text[$vote][$i] }} <span class="ar-not">✗ {{ $text[$vote . '_not'][$i] }}</span>@if (!$i)<br>@endif @endforeach</dd>
+                    @endforeach
                     <dt>In real life: {{ $text['where'] }}</dt><dd>{{ implode(' ', $text['real']) }}<br><a href="{{ $sourceUrl }}" target="_blank" rel="noopener">{{ $sourceName }}</a></dd></dl>
             </details></div></div>
     <div>

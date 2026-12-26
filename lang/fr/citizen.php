@@ -22,6 +22,7 @@ return [
         'address_hint' => 'Ta maison à Zedville, attribuée par la ville.',
         'agree_statements' => 'J\'accepte de recevoir mes relevés de compte par e-mail',
         'agree_terms' => 'J\'accepte les conditions générales',
+        'read_terms' => 'Lis-les d’abord',
         'submit' => 'Envoyer la demande →',
     ],
     'salary' => [

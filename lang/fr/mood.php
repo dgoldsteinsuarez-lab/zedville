@@ -10,6 +10,8 @@ return [
     'past_months' => 'Mois précédents',
     'heading' => 'Humeur de la <span>ville</span>',
     'subheading' => 'Suis ton bien-être émotionnel et comment se sent ta classe chaque mois.',
+    // for someone from the school looking as the student
+    'private' => 'Chaque élève est seul à voir son humeur.',
     'js' => [
         'high_energy' => 'Beaucoup d\'énergie',
         'low_energy' => 'Peu d\'énergie',
@@ -33,6 +35,7 @@ return [
         'avg_comfort' => 'Confort moyen',
         'days_logged_label' => 'Jours notés',
         'no_entries' => 'Aucune humeur notée ce mois-ci pour l\'instant.',
+        'city_waiting' => "L'humeur de ta classe s'affiche quand 5 élèves ont dit comment ils se sentent ce mois-ci.",
         'no_past' => 'Aucune donnée pour les mois précédents.',
         'energy' => 'Énergie',
         'comfort' => 'Confort',

@@ -50,12 +50,14 @@ class BankPagesTest extends TestCase
 
     public function test_the_overview_names_each_account_once_and_says_what_it_is_for(): void
     {
-        [$user] = $this->student();
+        // a salary that covers the bills: the electricity costs another amount each month, and with Ƶ100 it could leave nothing
+        [$user] = $this->student(2, [[3952.40, 'credit', 'Income', 'Opening balance']]);
 
         $this->actingAs($user)->get(route('bank.index'))->assertOk()
             ->assertSeeInOrder(['Overview', 'Pay &amp; transfer', 'Statements', 'Card &amp; details'], false)
             ->assertSeeInOrder(['Current account', 'For everyday spending', 'Emergency Fund', 'Money put aside for surprises', 'Money Market Account', 'Long-term savings'])
-            ->assertSee('Bills this month')->assertSee('Left in your current account')
+            // the month's money in three piggy banks since 2026-12-25 (PiggyBanksTest)
+            ->assertSeeInOrder(['My three piggy banks', 'Saved', 'Spent', 'Donated', 'Still in your account', 'Bills this month'])
             // gone: the savings card that showed the current account, the fake features, the duplicate buttons
             ->assertDontSee('Total Savings')->assertDontSee('Primary Savings Account')->assertDontSee('Freeze Card')
             ->assertDontSee('Add to Wallet')->assertDontSee('Quick Actions');

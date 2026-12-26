@@ -26,20 +26,16 @@
     <link sizes='96x96' href='{{ asset('asset/front/images/favicon.png') }}' rel='icon' type='image/png'>
     <link sizes='16x16' href='{{ asset('asset/front/images/favicon.png') }}' rel='icon' type='image/png'>
     <link sizes='32x32' href='{{ asset('asset/front/images/favicon.png') }}' rel='icon' type='image/png'>
-    <!-- Tailwind CSS via CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.0.4/dist/tailwind.min.css" rel="stylesheet">
+    {{-- Nothing here comes from another company's server: it would get the address of every student (see public/libs) --}}
+    <link href="{{ asset('libs/tailwind/tailwind-2.0.4.min.css') }}" rel="stylesheet">
 
-    <!-- Tailwind Typography plugin via CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/@tailwindcss/typography@0.4.1/dist/typography.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-        rel="stylesheet">
+    <!-- Tailwind Typography plugin -->
+    <link href="{{ asset('libs/tailwind/typography-0.4.1.min.css') }}" rel="stylesheet">
+    @include('partials.fonts', ['of' => ['manrope', 'open-sans']])
 
     <link href="{{ asset('asset/front/css/theme_plugin.css') }}?ver={{ rand(111, 999) }}" rel="stylesheet" />
     <link href="{{ asset('asset/front/css/theme_style.css') }}?ver={{ rand(111, 999) }}" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="{{ asset('libs/tailwind/play-3.4.17.js') }}"></script>
     <script>
         window.tailwind = window.tailwind || {};
         window.tailwind.config = {
@@ -170,12 +166,13 @@
             </div>
             <div class="footerBottom">
                 <div class="py-6 md:flex md:items-center md:justify-between">
-                    <span class="text-sm text-white dark:text-gray-300 sm:text-center">© 2025 Zed Ville. All rights
+                    <span class="text-sm text-white dark:text-gray-300 sm:text-center">© {{ date('Y') }} Zedville. All rights
                         reserved.
                     </span>
                     <div class="text-sm sm:text-center flex gap-4">
-                        <a href="{{ route('privacy-policy') }}">Privacy Policy</a>
-                        <a href="{{ route('terms-conditions') }}">Terms & Conditions</a>
+                        <a href="{{ route('legal.notice') }}">Legal notice</a>
+                        <a href="{{ route('privacy-policy') }}">Privacy</a>
+                        <a href="{{ route('terms-conditions') }}">Terms of use</a>
                         <span>Designed by <a href="#" target="_blank">Nexovah</a></span>
                     </div>
                 </div>

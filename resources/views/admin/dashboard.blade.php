@@ -9,6 +9,14 @@
     </h1>
 </div>
 
+{{-- a school has sent its form (App\Models\SchoolForm; Daniel, 2026-12-25) --}}
+@if (auth()->user()->isSuperAdmin() && ($formsToSetUp = \App\Models\SchoolForm::toSetUp()->latest('sent_at')->get())->isNotEmpty())
+    <div class="alert alert-info mab-15 d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <span><strong>{{ $formsToSetUp->pluck('name')->implode(', ') }}</strong> {{ $formsToSetUp->count() === 1 ? 'has' : 'have' }} answered the school form.</span>
+        <a href="{{ $formsToSetUp->count() === 1 ? route('admin.school-forms.show', $formsToSetUp->first()) : route('admin.school-forms.index') }}" class="btn btn-sm btn-primary">See the answers</a>
+    </div>
+@endif
+
 @if (auth()->user()->isTutor())
     @php
         $tutorActivitiesThisMonth = \Illuminate\Support\Facades\DB::table('activity_completions')
@@ -46,6 +54,13 @@
                 {{ $autopilotOn ? 'Switch to manual' : 'Turn Autopilot back on' }}
             </button>
         </form>
+    </div>
+@endif
+
+@if (auth()->user()->isSchoolAdmin() && \App\Models\LegalDetail::current()->isComplete() && !\App\Models\SchoolContract::signedBy((int) auth()->user()->sid))
+    <div class="alert alert-warning mab-15 d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <span><strong>Your school still has to sign the contract about the students' data.</strong> Whoever may sign for the school does it on the internet, in five minutes.</span>
+        <a href="{{ route('admin.data-protection') }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Read and sign</a>
     </div>
 @endif
 
@@ -120,13 +135,13 @@
 <div class="card mb-4">
     <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-3">
         <div>
-            <h5 class="card-title mb-1">School Month Settings</h5>
+            <h5 class="card-title mb-1">School year and holidays</h5>
             <p class="text-muted small mb-0">
                 Set which calendar month is "Month 1" for the school and for each of its Grades - this determines when
-                that month's Log In Questions appear - and the month of the final exam and of the tax return.
+                that month's Log In Questions appear -, the month of the final exam and of the tax return, and the school's holidays.
             </p>
         </div>
-        <a href="{{ url('admin/login-question/school-month-settings') }}" class="btn btn-sm btn-primary flex-shrink-0">Manage Month Settings</a>
+        <a href="{{ url('admin/login-question/school-month-settings') }}" class="btn btn-sm btn-primary flex-shrink-0">Months and holidays</a>
     </div>
 </div>
 @endif

@@ -95,7 +95,8 @@ class WantsPlanService
      * automation, SpendingAutomation), and the activation finished. The box came up in the middle of it
      * (Daniel's test, December 2026); it comes right after it, the same day, because students come once a
      * month: "si entran una vez, evidentemente, es mejor que lo elijan" (2026-12-22). Whoever hasn't
-     * finished it hasn't seen the box, so there is no fine for them either.
+     * finished it hasn't seen the box, so there is no fine for them either. Nor in a month of the school's
+     * holidays (SchoolCalendar; 2026-12-26).
      */
     public static function canChoose(?User $user): bool
     {
@@ -104,7 +105,8 @@ class WantsPlanService
             && self::kindFor($user) !== 'none'
             && app(CitizenActivationService::class)->getNextRoute($user) === null
             && WantsPlan::where('is_active', true)->exists()
-            && !MonthEndPenaltyService::finedThisMonth($user->id);
+            && !MonthEndPenaltyService::finedThisMonth($user->id)
+            && !SchoolCalendar::monthOff($user->grade ? SchoolClass::with('grade')->find($user->grade) : null, now());
     }
 
     /**

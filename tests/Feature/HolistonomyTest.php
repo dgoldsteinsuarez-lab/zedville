@@ -10,7 +10,8 @@ use Tests\TestCase;
 
 /**
  * Holistonomy, the economy's domino effect (Daniel, 2026-12-23: "Can you put a globe in the city map? and add this
- * activity there?"): 25 chains, in the four languages, each domino with its picture; without the reasons for hybrid classes.
+ * activity there?"): 26 chains, in the four languages, each domino with its picture; without the reasons for hybrid
+ * classes. Since 2026-12-25 it is the first of the Holistonomy games (LearningActivitiesTest).
  */
 class HolistonomyTest extends TestCase
 {
@@ -31,9 +32,9 @@ class HolistonomyTest extends TestCase
         $this->get(route('education.city.district', 'civic-plaza'))->assertOk()->assertSee(route('holistonomy.index'), false);
         $this->get(route('education.city.district', 'future-developments'))->assertOk()->assertDontSee(route('holistonomy.index'), false);
 
-        $page = $this->get(route('holistonomy.index'))->assertOk()->assertSee('Holistonomy')
-            ->assertSee('Everything is connected');
-        $this->assertCount(25, $page->viewData('chains'));
+        $this->get(route('holistonomy.index'))->assertOk()->assertSee('Holistonomy')->assertSee('The domino effect')->assertSee(route('holistonomy.game', 'domino'), false);
+        $page = $this->get(route('holistonomy.game', 'domino'))->assertOk();
+        $this->assertCount(26, $page->viewData('chains'));
         $this->assertSame(5, count($page->viewData('groups')));
     }
 
@@ -43,7 +44,7 @@ class HolistonomyTest extends TestCase
         foreach (['en', 'es', 'fr', 'de'] as $locale) {
             app()->setLocale($locale);
             $chains = Dominoes::all();
-            $this->assertCount(25, $chains);
+            $this->assertCount(26, $chains);
             foreach ($chains as $chain) {
                 $name = $locale . ' ' . $chain['key'];
                 $this->assertNotEmpty($chain['name'], $name);
@@ -76,11 +77,11 @@ class HolistonomyTest extends TestCase
         $why = trans('holistonomy.chains.gas.falls', [], 'es')[1][1];
         $domino = trans('holistonomy.chains.gas.falls', [], 'es')[4][0];
         $json = fn (string $text) => trim(json_encode($text), '"');
-        $spanish = $this->actingAs($this->student(['default_language' => 'es']))->get(route('holistonomy.index'))->assertOk()->getContent();
+        $spanish = $this->actingAs($this->student(['default_language' => 'es']))->get(route('holistonomy.game', 'domino'))->assertOk()->getContent();
         $this->assertStringContainsString($json($why), str_replace('\\\\u', '\\u', $spanish));
 
-        $page = $this->actingAs($this->student(['default_language' => 'es', 'language_level' => 'hybrid', 'name' => '8B']))->get(route('holistonomy.index'))->assertOk()
-            ->assertSee('Holistonomía')->getContent();
+        $page = $this->actingAs($this->student(['default_language' => 'es', 'language_level' => 'hybrid', 'name' => '8B']))->get(route('holistonomy.game', 'domino'))->assertOk()
+            ->assertSee('El efecto dominó')->getContent();
         $page = str_replace('\\\\u', '\\u', $page);
         $this->assertStringContainsString($json($domino), $page);
         $this->assertStringNotContainsString($json($why), $page);

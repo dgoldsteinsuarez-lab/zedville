@@ -1,6 +1,6 @@
 <?php
 
-// Holistonomy (HolistonomyController, App\Support\Dominoes): 25 chains of the economy as dominoes. Each chain has
+// Holistonomy (HolistonomyController, App\Support\Dominoes): 26 chains of the economy as dominoes. Each chain has
 // its name and when it happened, five dominoes and two other endings (what falls | why, in one short sentence), and
 // one that doesn't fall.
 return [
@@ -334,6 +334,21 @@ return [
                 ['Algunos gobiernos ayudan a pagar el pan', 'Gastan más de su presupuesto.'],
             ],
             'stays' => 'La pasta baja de precio',
+        ],
+        'washers' => [
+            'name' => 'Lavadoras', 'when' => 'Estados Unidos, 2018',
+            'falls' => [
+                ['Un impuesto a las lavadoras de fuera', 'Un arancel es un impuesto a lo que llega de otros países.'],
+                ['Las de fuera cuestan más', 'La tienda paga el impuesto y lo suma al precio.'],
+                ['Las de casa también suben', 'Con menos competencia, sus fábricas pueden cobrar más.'],
+                ['Hasta las secadoras suben', 'Se venden junto con las lavadoras.'],
+                ['Cada empleo nuevo sale carísimo', 'Unos 1.800 empleos, y cada uno costó a los compradores unos 815.000 dólares al año.'],
+            ],
+            'also' => [
+                ['Las fábricas contratan a más gente', 'Venden más lavadoras hechas en casa.'],
+                ['El Estado recauda más', 'El impuesto se paga en la frontera.'],
+            ],
+            'stays' => 'Las lavadoras bajan de precio',
         ],
         'copper' => [
             'name' => 'Mina de cobre', 'when' => 'Panamá, noviembre de 2023',

@@ -22,7 +22,6 @@ return [
 
     // Reception (Ms. Rodriguez) and the Posters Room
     'reception_panel' => 'Reception Panel',
-    'door_access_panel' => 'Door Access Panel',
     'back' => 'Back',
     'back_to_posters' => 'Back to the posters',
     'next' => 'Next',

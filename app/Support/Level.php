@@ -15,6 +15,8 @@ use App\Models\User;
 class Level
 {
     public const INTERMEDIATE = 3;
+    public const ADVANCE = 4;
+    public const ADVANCE_ECONOMIST = 5;
 
     private static array $orders = [];
 

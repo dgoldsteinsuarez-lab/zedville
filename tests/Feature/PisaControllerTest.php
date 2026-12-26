@@ -204,6 +204,29 @@ class PisaControllerTest extends TestCase
         $response->assertDontSee($otherSchoolStudent->nickname);
     }
 
+    /** A mark is only for its student: the others see the first three, and nobody sees who comes last. */
+    public function test_the_leaderboard_shows_the_first_three_and_only_your_own_place(): void
+    {
+        $pisaLevel = PisaProficiencyLevel::where('name', 'Level 1')->first();
+        $items = collect(range(1, 5))->map(fn ($i) => CurriculumItem::create([
+            'category_id' => $this->pisaCategory()->id, 'title' => "Scam check $i", 'type' => 'quiz',
+            'pisa_proficiency_level_id' => $pisaLevel->id, 'sort_order' => $i,
+        ]));
+        // the first one has done all five, the last one only one
+        $students = $items->map(function ($item, $i) use ($items) {
+            $student = $this->studentAtLevel('Rookie', sid: 1);
+            $student->update(['nickname' => 'Player' . ($i + 1)]);
+            $items->take(5 - $i)->each(fn ($done) => $this->completeQuiz($student, $done, 1));
+
+            return $student;
+        });
+
+        $this->actingAs($students[3])->get(route('pisa.leaderboard'))->assertOk()
+            ->assertSee('Player1')->assertSee('Player3')->assertSee('Player4')->assertDontSee('Player5')
+            ->assertSee('ranked #4')->assertSee('The average of your school is 3 points.');
+        $this->actingAs($students[0])->get(route('pisa.leaderboard'))->assertOk()->assertDontSee('Player4')->assertDontSee('Player5');
+    }
+
     public function test_the_leaderboard_sums_each_students_best_score_per_item(): void
     {
         $pisaLevel = PisaProficiencyLevel::where('name', 'Level 1')->first();

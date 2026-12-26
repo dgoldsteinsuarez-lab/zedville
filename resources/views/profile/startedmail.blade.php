@@ -4,7 +4,7 @@
         if ($mail) {
         $mailDate = $mail->created_at;
         if ($mailDate->isToday()) {
-            $displayDate = __('mailbox.today', ['date' => $mailDate->isoFormat('LLL')]);
+            $displayDate = \App\Support\Hybrid::text('mailbox.today', fn ($l) => ['date' => $mailDate->copy()->locale($l)->isoFormat('LLL')]);
         } elseif ($mailDate->isYesterday()) {
             $displayDate = __('mailbox.yesterday', ['date' => $mailDate->isoFormat('LLL')]);
         } else {

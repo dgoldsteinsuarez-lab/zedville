@@ -12,6 +12,9 @@ class VerifyCsrfToken extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        //
+        // a school's form, behind its private link: it doesn't use who is logged in (App\Http\Controllers\SchoolFormController)
+        'school-form/*',
+        // the same for the contract it signs (App\Http\Controllers\LegalController)
+        'school-contract/*',
     ];
 }

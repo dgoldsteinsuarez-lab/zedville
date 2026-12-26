@@ -41,7 +41,10 @@ return [
     'mood' => [
         'title' => 'Medidor de ánimo',
         'question' => '¿Cómo te sientes hoy?',
-        'intro' => 'Elegir tu estado de ánimo nos ayuda a entender cómo te sientes, y esta práctica te ayudará a ampliar tu vocabulario emocional y a cuidar tu bienestar emocional.',
+        'intro' => 'Poner nombre a lo que sientes amplía tu vocabulario emocional.',
+        'who_class' => 'Nadie más de tu colegio ve tu respuesta. Tu clase ve porcentajes, a partir de 5 alumnos.',
+        'who_tutor' => 'De tu colegio, solo tus tutores ven tu respuesta. Tu clase ve porcentajes, a partir de 5 alumnos.',
+        'skip' => 'Prefiero no decirlo',
         'furious' => 'Furioso/a',
         'angry' => 'Enfadado/a',
         'nervous' => 'Nervioso/a',

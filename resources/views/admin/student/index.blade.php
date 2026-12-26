@@ -88,7 +88,6 @@
                                 <th>ID</th>
                                 <th>Name</th>
                                 <th>Email</th>
-                                <th>Age</th>
                                 <th>Grade level</th>
                                 <th>Class</th>
                                 <th>Tutor(s)</th>
@@ -102,7 +101,6 @@
                                     <td>{{ $student->citizenId }}</td>
                                     <td>{{ $student->name }}</td>
                                     <td>{{ $student->email }}</td>
-                                    <td>{{ $student->age }}</td>
                                     <td>{{ optional(optional($student->gradeRelation)->level)->name ?? '—' }}</td>
                                     <td>{{ optional($student->gradeRelation)->name ?? ' ' }}</td>
                                     <td>{{ $student->gradeRelation ? ($student->gradeRelation->tutors->pluck('nickname')->filter()->implode(', ') ?: '—') : '—' }}</td>
@@ -146,7 +144,7 @@
                                                     </button>
                                                 </form>
                                             @endif
-                                            <a href="#" class="deleteBtn">
+                                            <a href="{{ url('admin/student/details/' . $student->id) }}#privacy" aria-label="Delete">
                                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip"
                                                     data-bs-placement="top" data-bs-title="Delete">

@@ -22,6 +22,7 @@ return [
         'address_hint' => 'Your home in Zedville, given to you by the city.',
         'agree_statements' => 'I agree to receive account statements via email',
         'agree_terms' => 'I agree to the Terms & Conditions',
+        'read_terms' => 'Read them first',
         'submit' => 'Submit Application →',
     ],
     'salary' => [

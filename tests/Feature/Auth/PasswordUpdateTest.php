@@ -49,4 +49,18 @@ class PasswordUpdateTest extends TestCase
             ->assertSessionHasErrorsIn('updatePassword', 'current_password')
             ->assertRedirect('/profile');
     }
+
+    /**
+     * Daniel, 2026-12-25: "cuál es el propósito de la página Password, no se ve el password": the page says why the
+     * boxes are empty, and a mistake opens its tab with the reason in the student's language.
+     */
+    public function test_the_page_explains_itself_and_says_what_was_wrong(): void
+    {
+        $user = User::factory()->create(['role' => 4, 'sid' => '1', 'preferred_language' => 'es']);
+        $this->actingAs($user)->get('/profile')->assertOk()->assertSee(__('profile.password_intro', [], 'es'))->assertDontSee('********');
+
+        $this->actingAs($user)->from('/profile')->followingRedirects()
+            ->put('/password', ['current_password' => 'wrong-password', 'password' => 'short', 'password_confirmation' => 'other'])
+            ->assertOk()->assertSee('Esa no es tu contraseña actual. Prueba otra vez.')->assertSee("const hashTab = 'tab2'", false);
+    }
 }

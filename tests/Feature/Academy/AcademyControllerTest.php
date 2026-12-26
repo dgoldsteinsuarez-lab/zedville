@@ -79,11 +79,16 @@ class AcademyControllerTest extends TestCase
     public function test_a_student_sees_their_own_level_categories_on_the_academy_index(): void
     {
         $student = $this->studentAtLevel('Intermediate');
+        // only the ones with something in them (Daniel, 2026-12-25)
+        $insurance = CurriculumCategory::where('grade_level_id', GradeLevel::where('name', 'Intermediate')->value('id'))->where('name', 'Insurance')->first();
+        CurriculumItem::where('category_id', $insurance->id)->delete();
+        $this->actingAs($student)->get(route('academy.index'))->assertOk()->assertDontSee(route('academy.category', $insurance), false);
+        CurriculumItem::create(['category_id' => $insurance->id, 'title' => 'The excess', 'type' => 'quiz', 'is_active' => true, 'sort_order' => 1]);
 
         $response = $this->actingAs($student)->get(route('academy.index'));
 
         $response->assertOk();
-        $response->assertSee('Insurance');
+        $response->assertSee('Insurance')->assertSee(route('academy.category', $insurance), false);
         $response->assertDontSee('Voting');
     }
 

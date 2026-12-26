@@ -132,9 +132,19 @@ class ReferendumCatalogue
         return array_slice(self::ITEMS[$key], 2);
     }
 
+    /** Whose question it is, from its text in English (as a class's calendar has it); null for a tutor's own. */
+    public static function keyOf(string $question): ?string
+    {
+        static $keys = null;
+        $keys ??= collect(self::keys())->mapWithKeys(fn ($key) => [self::text($key, 'en')['q'] => $key])->all();
+
+        return $keys[$question] ?? null;
+    }
+
     /**
      * A question's texts in the reader's language - or in $locale -: 'q' the question, 'now' how things are
-     * today, 'yes' and 'no' [what is won, what it costs], 'where' and 'real' the place that tried it.
+     * today, 'yes' and 'no' [what is won, what it costs], 'yes_not' and 'no_not' an option that isn't for each
+     * of them, 'where' and 'real' the place that tried it.
      */
     public static function text(string $key, ?string $locale = null): array
     {

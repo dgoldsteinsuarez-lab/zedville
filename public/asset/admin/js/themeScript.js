@@ -369,6 +369,7 @@
 $(function() {
     var start = moment().subtract(29, 'days');
     var end = moment();
+    if (!$('.rangePicker').length || !$.fn.daterangepicker) return; // no page has one now, and every page stopped here
     var getrangeTxt = '';
     function cb(start, end, getrangeTxt) {
         $('.rangePicker').html(start.format('D MMM YYYY') + ' - ' + end.format('D MMM YYYY'));

@@ -88,6 +88,18 @@ bring back the old texts.
 A product added on the live site under another name gets no "price per kilo" label until someone sets its
 Unit and Pack size in Admin -> Supermarket; nothing else changes for it.
 
+**Everything of 26 December 2026:** twelve migrations, `2026_12_26_100000` to `2026_12_26_300000`, in their order.
+They add tables and columns (referendums as an activity, Holistonomy and Maths progress, PISA rounds, the course
+and minutes of each class, the tutor's language, school forms, Zedville's posters and Wellbeing Room items,
+forgotten passwords, the mailbox, school holidays, contracts and the privacy log) and put real prices in the
+consumer survey. None of them deletes anything a school has written.
+- Files that go with them and are easy to forget: `public/libs/` (the site loads nothing from other companies any
+  more), `resources/legal/` (the contract's clauses), `public/asset/front/images/default-avatar.png`, and
+  `public/uploads/curriculum/` (PISA pictures: not in git, copy them by hand).
+- `public/.htaccess` changed (no `.php` but `index.php`, no scripts inside SVG files). Compare it with the
+  server's first. The root `.htaccess` stays as it is on the server.
+- After the migrations: Admin > (level) > Automation still shows each class's months, with its course and minutes.
+
 Then clear caches:
 
     php artisan config:clear && php artisan route:clear && php artisan view:clear
@@ -120,6 +132,33 @@ Log in as each role and check:
       (then `php artisan config:clear`). Do it only after the owner agrees: it will start charging students who never log in on the last day.
       Preview first (on the last day of a month): `php artisan penalty:apply` (writes nothing). Students on approved Autopilot are skipped.
 - [ ] Autopilot month-end job (`autopilot:apply --write`) only writes a zero-amount history line. No money moves.
+
+## 6b. E-mails (once)
+- [ ] The Super Admin connects Zedville's mailbox in Admin > Users > E-mails, with an app password they create at Google and type there
+      themselves (never in a file or a message). It is kept encrypted with APP_KEY: with a new key, connect it again.
+- [ ] Then: log-in page > "Forgot password?" with a real address. The link must arrive. Without a mailbox, the tutor's click still works.
+- [ ] A personal Gmail is for tests with invented students: Google signs no data-processing agreement for it. Before real
+      students, connect a mailbox of zedville.com at the hosting company, or stay with the tutor's click.
+
+## 6c. Privacy (once, and before any real student)
+- [ ] The Super Admin writes who runs Zedville in Admin > Users > Privacy and contracts: name, address, country, e-mail.
+      Until then the legal notice, the privacy policy and the contract show a gap in square brackets.
+- [ ] Look at the headers on the live site (`curl -sI https://zedville.com/login`): `content-security-policy` with
+      `default-src 'self'`, `strict-transport-security`, `x-content-type-options`, `referrer-policy`. The hosting company
+      adds its own `content-security-policy: upgrade-insecure-requests`; the two together are fine.
+- [ ] Open a page of each kind (log-in, FinHero, PISA, Library, Admin) with the browser's console open: no red line about
+      something the browser refused to load. If there is one, bring that file into `public/libs`; don't open the policy.
+- [ ] `php artisan schedule:list` shows the daily cleaning at 03:00 (it deletes what the privacy policy says).
+- [ ] Every school signs its contract on the internet before its students' real names go in. In Admin > Users > Privacy
+      and contracts, a school without a contract shows as such.
+- [ ] Once there are real students: no copy of the database older than 30 days in `~/backups`, none on a computer, and a
+      new `storage/logs/laravel.log` (the old one may hold e-mail addresses).
+
+## 6d. The school year (each school, once)
+- [ ] Dashboard > Months and holidays: first and last month, and the holidays. The Automation, the fines and the students'
+      calendar follow them. A school with no months chosen counts from April to March.
+- [ ] A class that begins in the second semester: choose its month in the Automation's "Begins in", or in Users > Classes,
+      "Its Month 1 in Zedville", at the levels without Automation.
 
 ## 7. Rollback (if something is badly wrong)
 1. Put the old files back from the zip you downloaded in step 1.

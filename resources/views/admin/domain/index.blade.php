@@ -14,6 +14,9 @@
                     {{ session('success') }}
                 </div>
             @endif
+            @if ($errors->any())
+                <div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+            @endif
 
             <div class="tableHeadAdvance themeForm">
                 <div class="dataTableAdvan">
@@ -46,7 +49,7 @@
             <div class="themeTable">
                 <div class="table-responsive">
                     @if($SchoolDomain->isEmpty())
-                        <p>No Grade / Class available.</p>
+                        <p>No schools yet.</p>
                     @else
                     <table class="table w-100">
                         <thead>
@@ -57,6 +60,7 @@
                                 <th>Phone Number</th>
                                 <th>Country/Region</th>
                                 <th>Time Zone</th>
+                                <th>School year</th>
                                 <th>School Domain</th>
                                 <th class="rightText">Action</th>
                             </tr>
@@ -76,10 +80,13 @@
                                 <td valign="middle">{{ $domain->school_phone}}</td>
                                 <td valign="middle">{{ $domain->country_region}}</td>
                                 <td valign="middle">{{ $domain->timezone }}</td>
+                                @php $year = $years->get($domain->id); $name = fn ($month) => date('F', mktime(0, 0, 0, (int) $month, 1)); @endphp
+                                <td valign="middle">@if ($year?->start_month && $year?->end_month){{ $name($year->start_month) }} – {{ $name($year->end_month) }}@else<span class="badge bg-warning text-dark">{{ $year?->start_month ? 'From ' . $name($year->start_month) . ', last month missing' : 'Missing' }}</span>@endif
+                                    <div><a class="small" href="{{ route('admin.school-month-settings', ['school' => $domain->id]) }}">Months and holidays</a></div></td>
                                 <td valign="middle">{{ $domain->school_domain}}</td>
                                 <td valign="middle">
                                     <div class="actionBtns d-flex align-items-center justify-content-end">
-                                        <a href="#" class="tableActionBtn me-3 edit-role-btn" data-bs-toggle="modal" data-bs-target="#editmodel" data-id="{{ $domain->id }}" data-school_name="{{ $domain->school_name }}" data-school_code="{{ $domain->school_code }}" data-school_phone="{{ $domain->school_phone }}" data-country_region="{{ $domain->country_region }}" data-timezone="{{ $domain->timezone }}" data-school_domain="{{ $domain->school_domain }}">
+                                        <a href="#" class="tableActionBtn me-3 edit-role-btn" data-bs-toggle="modal" data-bs-target="#editmodel" data-id="{{ $domain->id }}" data-school_name="{{ $domain->school_name }}" data-school_code="{{ $domain->school_code }}" data-school_phone="{{ $domain->school_phone }}" data-country_region="{{ $domain->country_region }}" data-timezone="{{ $domain->timezone }}" data-start_month="{{ $year?->start_month }}" data-end_month="{{ $year?->end_month }}" data-mood="{{ $domain->mood }}" data-school_domain="{{ $domain->school_domain }}">
                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Edit">
                                                 <path d="M16 4.99994L19 7.99994" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
                                                 <path d="M4.50001 16.4994L18.4999 2.49994L21.5004 5.49994L7.50041 19.4999L3 20.9995L4.50001 16.4994Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -87,7 +94,7 @@
                                             </svg>
                                         </a>    
                                         
-                                        <a href="#" class="deleteBtn" data-bs-toggle="modal" data-bs-target="#confirmModal" data-url="{{ url('admin/school-domain/delete', $domain->id) }}">
+                                        <a href="#" class="deleteBtn" data-bs-toggle="modal" data-bs-target="#confirmModal" data-url="{{ url('admin/school-domain/delete', $domain->id) }}" data-name="{{ $domain->school_name }}" @php $people = \App\Services\PersonalData::peopleOf($domain); @endphp data-people="{{ $people['students'] }} students and {{ $people['staff'] }} staff accounts">
                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Delete">
                                                 <path d="M4 5.5H20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
                                                 <path d="M9 2.5H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -159,6 +166,28 @@
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
+                                <div class="d-flex gap-3">
+                                <div class="flex-fill">
+                                    <label for="add_start_month" class="form-label">School year from</label>
+                                    <select class="form-select" name="start_month" id="add_start_month" required>@include('admin.partials.month-options', ['empty' => 'Choose…', 'chosen' => null])</select>
+                                </div>
+                                <div class="flex-fill">
+                                    <label for="add_end_month" class="form-label">to</label>
+                                    <select class="form-select" name="end_month" id="add_end_month" required>@include('admin.partials.month-options', ['empty' => 'Choose…', 'chosen' => null])</select>
+                                </div>
+                                </div>
+                                <small class="text-muted">Its first and its last month, the final exam's. The months between two school years are holidays by themselves.</small>
+                            </div>
+                        </div>
+                        <div class="themeForm">
+                            <div class="form-group mab-20">
+                                <label for="add_mood" class="form-label">How the students feel</label>
+                                <select class="form-select" name="mood" id="add_mood">@foreach (\App\Models\SchoolDomain::MOOD as $value => $label)<option value="{{ $value }}" @selected($value === 'class')>{{ $label }}</option>@endforeach</select>
+                                <small class="text-muted">{{ \App\Models\SchoolDomain::MOOD_HELP }}</small>
+                            </div>
+                        </div>
+                        <div class="themeForm">
+                            <div class="form-group mab-20">
                                 <label for="" class="form-label">School Domain </label>
                                 <input class="form-control" type="text" name="school_domain" placeholder="Please School Domain ">
                             </div>
@@ -186,7 +215,6 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body pall-30">
-                        <input type="hidden" name="school_id" id="school_id" />
                         <div class="themeForm">
                             <div class="form-group mab-20">
                                 <label for="" class="form-label">School Name</label>
@@ -228,6 +256,28 @@
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
+                                <div class="d-flex gap-3">
+                                <div class="flex-fill">
+                                    <label for="edit_start_month" class="form-label">School year from</label>
+                                    <select class="form-select" name="start_month" id="edit_start_month">@include('admin.partials.month-options', ['empty' => 'Choose…', 'chosen' => null])</select>
+                                </div>
+                                <div class="flex-fill">
+                                    <label for="edit_end_month" class="form-label">to</label>
+                                    <select class="form-select" name="end_month" id="edit_end_month">@include('admin.partials.month-options', ['empty' => 'Choose…', 'chosen' => null])</select>
+                                </div>
+                                </div>
+                                <small class="text-muted">Its first and its last month, the final exam's. The months between two school years are holidays by themselves.</small>
+                            </div>
+                        </div>
+                        <div class="themeForm">
+                            <div class="form-group mab-20">
+                                <label for="edit_mood" class="form-label">How the students feel</label>
+                                <select class="form-select" name="mood" id="edit_mood">@foreach (\App\Models\SchoolDomain::MOOD as $value => $label)<option value="{{ $value }}" @selected($value === 'class')>{{ $label }}</option>@endforeach</select>
+                                <small class="text-muted">{{ \App\Models\SchoolDomain::MOOD_HELP }}</small>
+                            </div>
+                        </div>
+                        <div class="themeForm">
+                            <div class="form-group mab-20">
                                 <label for="" class="form-label">School Domain </label>
                                 <input class="form-control" type="text" name="school_domain" id="school_domain" placeholder="Please School Domain ">
                             </div>
@@ -254,7 +304,7 @@
                 <div class="modal-content">
                     <div class="modal-body text-center pall-60">
                         <h4 class="fs-18 fw-700 mab-20">Are you sure?</h4>
-                        <p>You won't be able to revert this!</p>
+                        <p><b id="deleteName"></b> goes with its <span id="deletePeople"></span>, its classes and its calendar. Nobody can bring them back.</p>
                         <div class="alert alert-warning">
                             Please enter this number to confirm deletion:
                             <h3 id="randomNumber" class="mt-2"></h3>
@@ -313,51 +363,17 @@ $(document).ready(function() {
         var school_phone = $(this).data('school_phone');
         var country_region = $(this).data('country_region');
         var school_domain = $(this).data('school_domain');
-        $('#school_id').val(schoolId);
         $('#school_name').val(school_name);
         $('#school_code1').val(school_code);
         $('#school_phone').val(school_phone);
         $('#country_region').val(country_region);
         $('#timezone').val($(this).data('timezone') || 'Europe/Berlin');
         $('#school_domain').val(school_domain);
-    });
-
-     // AJAX form submit
-    $('#editRoleForm').on('submit', function(e) {
-        e.preventDefault();
-        
-        var schoolId = $('#school_id').val();
-        var school_name = $('#school_name').val();
-        var school_code = $('#school_code').val();
-        var school_phone = $('#school_phone').val();
-        var country_region = $('#country_region').val();
-        var school_domain = $('#school_domain').val();
-        var formData = {
-            _token: $('input[name="_token"]').val(),
-            _method: 'PUT',
-            schoolId: $('#schooschool_idl_name').val(),
-            school_name: $('#school_name').val(),
-            school_code: $('#school_code1').val(),
-            school_phone: $('#school_phone').val(),
-            country_region: $('#country_region').val(),
-            school_domain: $('#school_domain').val(),
-        };
-        var baseUrl = "{{ url('admin/school-domain/edit') }}/";
-        $.ajax({
-            //url: '/admin/role/edit/' + roleId,
-            url: baseUrl + schoolId,
-            type: 'POST',
-            data: formData,
-            success: function(response) {
-                $('#editmodel').modal('hide');
-                //alert('Role updated successfully!');
-                location.reload(); // Or update the row dynamically
-            },
-            error: function(xhr) {
-                alert('Failed to update role.');
-                console.log(xhr.responseText);
-            }
-        });
+        $('#edit_start_month').val($(this).data('start_month') || '');
+        $('#edit_end_month').val($(this).data('end_month') || '');
+        $('#edit_mood').val($(this).data('mood') || 'class');
+        // sent as any other form: with every field, and the page says what is wrong
+        $('#editRoleForm').attr('action', "{{ url('admin/school-domain/edit') }}/" + schoolId);
     });
 
     //Delete security
@@ -366,6 +382,8 @@ $(document).ready(function() {
 
     $('#randomNumber').text(randomNumber);
     $('#delete_code').val(randomNumber);
+    $('#deleteName').text(this.dataset.name);
+    $('#deletePeople').text(this.dataset.people);
 });
    
 });

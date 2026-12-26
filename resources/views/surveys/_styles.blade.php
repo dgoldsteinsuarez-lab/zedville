@@ -31,6 +31,7 @@
     .zvq-link { color: #016950; font-weight: 700; text-decoration: underline; }
     .zvq-promise { display: flex; gap: 10px; align-items: center; padding: 14px; border: 1px solid #D2DDDB; border-radius: 12px; cursor: pointer; font-weight: 600; color: #0F2A22; }
     .zvq-promise input { width: 20px; height: 20px; accent-color: #00A47D; }
+    .zvq-private { margin: 10px 2px 0; font-size: 15px; line-height: 1.45; color: #47564F; }
     /* the answers one under the other (Daniel, 2026-10-29: "not two columns of the
        choices"), as tall as the screen has room for: --n answers share the height left
        (--zvq-chrome: everything else on the page), so there's air between them and still
@@ -78,25 +79,31 @@
     .zvq-nav .themeBtn:disabled { opacity: .5; cursor: not-allowed; }
     /* the profile and its month side by side */
     @container (min-width: 700px) {
-        .zvq-result { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+        .zvq-result { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: stretch; }
         .zvq-result > .zvq-type { display: flex; flex-direction: column; justify-content: center; margin-bottom: 0; }
     }
     .zvq-type { padding: 18px; border-radius: 14px; background: linear-gradient(135deg, #E7FBF3, #F4F8F6); border: 1px solid #B7E3D6; text-align: center; margin-bottom: 12px; }
     .zvq-type-title { font-size: 26px; font-weight: 800; color: #016950; margin-bottom: 6px; }
     .zvq-type-text { margin: 0 0 8px; color: #2A3B36; }
-    .zvq-type-tip { margin: 0; font-size: 14px; font-weight: 600; color: #8a6d1d; }
+    .zvq-type-tip { margin: 0; font-size: 14px; font-weight: 600; color: #7A5B0C; }
+    .zvq-type-next { margin-top: 18px; padding-top: 14px; border-top: 1px solid #B7E3D6; font-size: 13px; line-height: 1.45; color: #44564F; }
+    .zvq-type-next p { margin: 0 0 10px; }
     .zvq-summary { border: 1px solid #E3ECE8; border-radius: 12px; padding: 12px 16px; }
     .zvq-summary-title { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #8A9A95; margin-bottom: 6px; }
-    .zvq-summary-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed #E3ECE8; font-size: 14px; }
-    .zvq-summary-right { display: flex; gap: 10px; align-items: center; }
-    .zvq-summary-total { border-bottom: 0; font-size: 16px; }
-    .zvq-split { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: #E3ECE8; margin-top: 8px; }
+    .zvq-summary-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 5px 0; border-bottom: 1px dashed #E3ECE8; font-size: 15px; line-height: 1.3; }
+    .zvq-summary-what { min-width: 0; font-weight: 600; color: #0F2A22; }
+    .zvq-summary-what small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; font-weight: 400; line-height: 1.35; color: #5B6B66; }
+    .zvq-summary-right { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-weight: 700; color: #0F2A22; white-space: nowrap; }
+    .zvq-summary-right i, .zvq-parts i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: #00A47D; vertical-align: 0; }
+    .zvq-summary-right i.is-want, .zvq-parts i.is-want { background: #F39A3B; }
+    .zvq-parts i.is-left { background: #C4D3CD; }
+    .zvq-parts { display: grid; grid-template-columns: auto auto minmax(0, 1.3fr); gap: 6px 18px; margin-top: 8px; font-size: 14px; line-height: 1.35; color: #0F2A22; }
+    .zvq-parts b { font-size: 16px; }
+    .zvq-parts small { display: block; font-size: 12px; color: #5B6B66; }
+    .zvq-guide { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: #44564F; }
+    .zvq-split { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: #C4D3CD; margin-top: 10px; }
     .zvq-split-needs { background: #00A47D; }
     .zvq-split-wants { background: #F39A3B; }
-    .zvq-split-legend { display: flex; gap: 16px; margin-top: 6px; font-size: 12px; color: #5B6B66; }
-    .zvq-split-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; }
-    .zvq-split-legend i.is-need { background: #00A47D; }
-    .zvq-split-legend i.is-want { background: #F39A3B; }
     /* In Settings the survey has the card's whole width, without a card inside the
        card, and the page above it is tighter - a step fits the screen (2026-10-28) */
     main:has(.zv-settings) { padding-top: 24px; padding-bottom: 8px; position: relative; }

@@ -2,7 +2,7 @@
 
 return [
     'title' => 'Academia',
-    'level_suffix' => 'Nivel',
+    'level' => 'Nivel :level',
     'nothing_here_yet' => 'Todavía no hay nada aquí - vuelve pronto.',
     'item_count' => '{0} Sin elementos|{1} :count elemento|[2,*] :count elementos',
     'not_attempted_yet' => 'Aún no intentado',
@@ -14,11 +14,13 @@ return [
     'back_to_academy' => 'Academia',
     'try_again' => 'Intentar de nuevo',
     'correct' => 'Correcto',
+    'your_answers' => 'Tus respuestas',
     'you_answered' => 'Respondiste',
     'not_answered' => 'Sin responder',
     'question_removed' => '(pregunta eliminada)',
     'no_questions_yet' => 'Este elemento aún no tiene preguntas - vuelve pronto.',
     'stimulus_title' => 'Información para estas preguntas',
+    'see_bigger' => 'Ver más grande',
     'question_count_ready' => '{1} :count pregunta. Empieza cuando quieras.|[2,*] :count preguntas. Empieza cuando quieras.',
     'start' => 'Comenzar',
     'question' => 'Pregunta',

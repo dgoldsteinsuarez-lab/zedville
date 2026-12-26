@@ -90,25 +90,29 @@
     @endif
 
     <div class="zb-grid zb-grid--2" style="margin-top:16px">
-        <section class="zb-card" aria-labelledby="zb-month">
-            <h2 id="zb-month">{{ __('bank_ui.this_month') }}</h2>
-            <dl class="zb-legend">
-                <dt>{{ __('bank_ui.m_salary') }}</dt><dd class="zb-in">{{ zeds($summary['salary'], true) }}</dd>
-            </dl>
-            <div class="zb-bar" aria-hidden="true">
-                @foreach (['needs', 'wants', 'savings', 'other'] as $group)
-                    @if ($summary[$group] > 0)
-                        <span class="zb-c-{{ $group }}" style="width: {{ round($summary[$group] / $spent * 100, 2) }}%"></span>
-                    @endif
-                @endforeach
-            </div>
-            <dl class="zb-legend">
-                @foreach (['needs' => 'm_needs', 'wants' => 'm_wants', 'savings' => 'm_savings', 'other' => 'm_other'] as $group => $label)
-                    <dt><span class="zb-sw zb-c-{{ $group }}"></span>{{ __('bank_ui.' . $label) }}</dt><dd>{{ zeds($summary[$group]) }}</dd>
-                @endforeach
-                <dt class="is-total">{{ __('bank_ui.m_left') }}</dt><dd class="is-total">{{ zeds($summary['left']) }}</dd>
-            </dl>
-        </section>
+        @if ($pigs)
+            @include('bank.partials.piggy-banks')
+        @else
+            <section class="zb-card" aria-labelledby="zb-month">
+                <h2 id="zb-month">{{ __('bank_ui.this_month') }}</h2>
+                <dl class="zb-legend">
+                    <dt>{{ __('bank_ui.m_salary') }}</dt><dd class="zb-in">{{ zeds($summary['salary'], true) }}</dd>
+                </dl>
+                <div class="zb-bar" aria-hidden="true">
+                    @foreach (['needs', 'wants', 'savings', 'other'] as $group)
+                        @if ($summary[$group] > 0)
+                            <span class="zb-c-{{ $group }}" style="width: {{ round($summary[$group] / $spent * 100, 2) }}%"></span>
+                        @endif
+                    @endforeach
+                </div>
+                <dl class="zb-legend">
+                    @foreach (['needs' => 'm_needs', 'wants' => 'm_wants', 'savings' => 'm_savings', 'other' => 'm_other'] as $group => $label)
+                        <dt><span class="zb-sw zb-c-{{ $group }}"></span>{{ __('bank_ui.' . $label) }}</dt><dd>{{ zeds($summary[$group]) }}</dd>
+                    @endforeach
+                    <dt class="is-total">{{ __('bank_ui.m_left') }}</dt><dd class="is-total">{{ zeds($summary['left']) }}</dd>
+                </dl>
+            </section>
+        @endif
 
         <section class="zb-card" aria-labelledby="zb-bills">
             <h2 id="zb-bills">{{ __('bank_ui.bills_title') }}</h2>

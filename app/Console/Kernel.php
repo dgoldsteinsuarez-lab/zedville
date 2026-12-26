@@ -220,11 +220,11 @@ class Kernel extends ConsoleKernel
             ->name('bonuses-apply')
             ->withoutOverlapping();
 
-        // 12-month data retention (doc §7). Anonymizes, never deletes ledger/badge
-        // history - see AnonymizeInactiveStudents for exactly what's overwritten.
-        $schedule->command('students:anonymize-inactive --write')
-            ->monthlyOn(1, '03:00')
-            ->name('students-anonymize-inactive')
+        // What Zedville no longer needs is deleted, with the periods the privacy page promises: accounts without a
+        // log-in for 12 months, old moods, old log-ins and logs (App\Console\Commands\CleanPersonalData, 2026-12-26).
+        $schedule->command('privacy:clean --write')
+            ->dailyAt('03:00')
+            ->name('privacy-clean')
             ->withoutOverlapping();
 
         // Sends any email_campaigns row whose fixed_date/relative-to-school-

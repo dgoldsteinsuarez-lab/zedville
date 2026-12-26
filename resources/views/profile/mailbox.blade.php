@@ -48,7 +48,7 @@
                                             <div class="flex items-center justify-between">
                                                 <div class="leftpanel">
                                                     <h5 class="text-base font-semibold text-black singlelineTxt">{{ $mail->subject }}</h5>
-                                                    <p class="text-xs leading-[18px] singlelineTxt">{{ Str::limit(strip_tags($mail->content), 100) }}</p>
+                                                    <p class="text-xs leading-[18px] singlelineTxt">{{ Str::limit(\App\Support\Hybrid::side(strip_tags($mail->content), 'target'), 100) }}</p>
                                                 </div>
                                                 <div class="datepanel text-xs text-[#5C5C5C]">
                                                     <span class="time block">{{ $mail->created_at->isoFormat('LT') }}</span>
@@ -176,7 +176,7 @@
     background-color: #00A47D;
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="{{ asset('libs/sweetalert2/sweetalert2-11.26.34.all.min.js') }}"></script>
 <script>
 // Texts in the student's language (lang/<language>/mailbox.php).
 const MB_T = {{ \Illuminate\Support\Js::from(__('mailbox.js')) }};

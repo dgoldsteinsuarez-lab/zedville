@@ -107,7 +107,7 @@
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ asset('libs/sweetalert2/sweetalert2-11.26.34.all.min.js') }}"></script>
     <script>
         // Edit: the form again for that class (saving updates its assignment)
         document.querySelectorAll('.editBtn').forEach(function (btn) {

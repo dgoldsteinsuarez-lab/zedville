@@ -152,12 +152,15 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        // from Settings > Password: whoever doesn't remember the current one goes on to choose another without it
+        $forgot = $request->boolean('forgot') ? $request->user()?->email : null;
+
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return $forgot ? redirect()->route('password.request', ['email' => $forgot, 'lang' => $request->input('lang')]) : redirect('/');
     }
 }

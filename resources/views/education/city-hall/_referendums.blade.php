@@ -1,8 +1,9 @@
 {{-- The city's referendums (Daniel, 2026-12-24: "los referéndums deben estar escritos para el voto, después de
      votar, pueden leer las consecuencias de tal voto"). A ballot paper with only the question and how things are
-     today; once the vote is in the ballot box, what would happen with it, with the other one, and a real place
-     that tried it, one idea at a time. Nothing of that is in the page before voting. The result comes out when
-     the referendum has closed. --}}
+     today; once the vote is in the ballot box, the student says what could happen with it and with the other one,
+     each time one of two options ("elija entre dos opciones, tanto para el sí y para el no ... corto, buena y
+     mala", 2026-12-25), and reads of a real place that tried it, one idea at a time. Nothing of that is in the
+     page before voting. The result comes out when the referendum has closed. --}}
 @php
     $day = fn ($date) => fn ($l) => ['date' => $date->copy()->locale($l)->isoFormat('LL')];
     $resultOn = fn ($referendum) => $referendum->end_date
@@ -72,11 +73,24 @@
     .rf .rf-place { display: flex; align-items: center; gap: 12px; margin: 16px 0 12px; font: 600 19px/1.35 'Lora', serif; color: var(--rf-ink); } .rf-place .zi3 { width: 40px; height: 40px; flex: none; }
     .rf-facts { display: grid; gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; } .rf-facts li { padding: 13px 18px; border-left: 4px solid #F6B73C; border-radius: 4px 12px 12px 4px; background: #FBF8F0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.4; color: var(--rf-ink); }
     .rf .rf-source { margin-bottom: 18px; font-size: 14px; color: #52607A; }
+    /* what could happen: one of two options, for the good side and for what it costs */
+    .rf-picks { display: grid; gap: 12px; margin: 14px 0 18px; }
+    .rf-pick { display: grid; grid-template-columns: 178px minmax(0, 1fr); align-items: center; gap: 10px 18px; padding: 12px 18px; border-radius: 16px; background: #F3F6FD; } .rf-pick--cost { background: #FFF4E8; }
+    .rf-pick h3 { display: flex; align-items: center; gap: 10px; font: 600 16px/1.3 'DM Sans', sans-serif; color: var(--rf-ink); text-transform: none; } .rf-pick .zi3 { width: 44px; height: 44px; flex: none; }
+    .rf-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .rf-opt { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 12px 16px; border: 2px solid #C3CDE2; border-radius: 14px; background: #fff; font: 500 clamp(15px, 1.25vw, 18px)/1.35 'DM Sans', sans-serif; color: var(--rf-ink); text-align: left; cursor: pointer; transition: border-color .15s, background .15s, opacity .2s; }
+    .rf-opt:hover:not(:disabled) { border-color: var(--rf-yes); background: #F7F9FF; } .rf-opt:disabled { cursor: default; color: var(--rf-ink); opacity: 1; }
+    .rf-opt i { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border: 2px solid #9AA8C4; border-radius: 50%; font: 700 15px/1 'DM Sans', sans-serif; font-style: normal; color: transparent; }
+    .rf-opt.is-right { border-color: #0B8F6A; background: #E9F8F2; } .rf-opt.is-right i { border-color: #0B8F6A; background: #0B8F6A; color: #fff; }
+    .rf-opt.is-wrong { border-color: #D9A08C; background: #FDF3EF; } .rf-opt.is-wrong i { border-color: #B8472A; background: #B8472A; color: #fff; }
+    .rf-opt:disabled:not(.is-right):not(.is-wrong) { opacity: .55; }
+    .rf .rf-choose { margin-top: 6px; font-size: 15px; color: #52607A; } .rf-found { align-self: center; padding: 6px 14px; border-radius: 99px; background: #E9F8F2; font: 600 15px/1.3 'DM Sans', sans-serif; color: #075E45; }
     .rf-steps { display: flex; justify-content: space-between; gap: 12px; } .rf-steps > :only-child { margin-left: auto; }
     @media (max-width: 860px) {
         .rf-vote, .rf-two { grid-template-columns: minmax(0, 1fr); gap: 12px; } .rf-two { margin: 14px 0 16px; }
         .rf-paper, .rf-read { padding: 16px 16px 18px; } .rf-pic { width: 58px; height: 58px; font-size: 44px; line-height: 58px; } .rf-ask { gap: 12px; margin: 14px 0 8px; } .rf .rf-now { margin-bottom: 14px; }
         .rf-urn { padding: 14px; } .rf-urn > .zi3 { width: 72px; } .rf-idea { padding: 14px 16px; gap: 14px; } .rf-idea .zi3 { width: 50px; height: 50px; }
+        .rf-pick { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; } .rf-opts { grid-template-columns: minmax(0, 1fr); gap: 8px; } .rf-opt { min-height: 56px; padding: 10px 14px; } .rf-pick .zi3 { width: 34px; height: 34px; }
         .rf-head { flex-wrap: wrap; } .rf-head > div { flex-basis: 60%; } .rf-head .rf-btn { width: 100%; }
     }
     /* a laptop's short screen: the whole idea and its buttons without scrolling */
@@ -91,6 +105,10 @@
     @php
         // what would happen with the student's vote first; then with the other one, then the real place
         $texts = $reading->consequences();
+        $think = $unthought->contains($reading->id); // the student says it before reading on
+        $nots = $think ? \App\Support\ReferendumCatalogue::text($reading->key) : [];
+        // the right one is first in two of the four rows, not the same two for everyone
+        $first = [[0, 0, 1, 1], [0, 1, 0, 1], [0, 1, 1, 0], [1, 0, 0, 1], [1, 0, 1, 0], [1, 1, 0, 0]][crc32(auth()->id() . '-' . $reading->id) % 6];
         $mine = $myVotes->get($reading->id);
         $votes = array_values(array_filter($mine === 'no' ? ['no', 'yes'] : ['yes', 'no'], fn ($vote) => !empty($texts[$vote])));
         $parts = array_merge($votes, empty($texts['real']) ? [] : ['real']);
@@ -101,6 +119,8 @@
             <div @class(['rf-part', 'is-on' => $n === 0])>
                 <h2 class="rf-q" tabindex="-1">{{ match (true) {
                     $part === 'real' => __('referendums.real'),
+                    $think && $part === $mine => \App\Support\Hybrid::text('referendums.think_mine', fn ($l) => ['vote' => __('referendums.vote_' . $part, [], $l)]),
+                    $think => __('referendums.think_' . $part),
                     $part === $mine => \App\Support\Hybrid::text('referendums.mine', fn ($l) => ['vote' => __('referendums.vote_' . $part, [], $l)]),
                     default => __('referendums.with_' . $part),
                 } }}</h2>
@@ -108,6 +128,20 @@
                     <p class="rf-place"><x-icon3d e="📍" />{{ $texts['real']['where'] }}</p>
                     <ul class="rf-facts">@foreach ($texts['real']['lines'] as $line)<li>{{ $line }}</li>@endforeach</ul>
                     <p class="rf-source"><a class="rf-link" href="{{ $texts['real']['source'][1] }}" target="_blank" rel="noopener">{{ __('referendums.source', ['name' => $texts['real']['source'][0]]) }}</a></p>
+                @elseif ($think)
+                    <p class="rf-choose">{{ __('referendums.choose') }}</p>
+                    <div class="rf-picks">
+                        @foreach (['won', 'pays'] as $i => $name)
+                            @php
+                                $options = [[$texts[$part][$i], 1], [$nots[$part . '_not'][$i], 0]];
+                                $options = $first[$n * 2 + $i] ? $options : array_reverse($options);
+                            @endphp
+                            <div @class(['rf-pick', 'rf-pick--cost' => $i === 1]) role="group" aria-label="{{ __('referendums.' . $name) }}" data-side="{{ $part }}" data-i="{{ $i }}">
+                                <h3><x-icon3d :e="$i === 0 ? '🌟' : '🏷️'" />{{ __('referendums.' . $name) }}</h3>
+                                <div class="rf-opts">@foreach ($options as [$line, $right])<button type="button" class="rf-opt" data-right="{{ $right }}"><i aria-hidden="true"></i><span>{{ $line }}</span></button>@endforeach</div>
+                            </div>
+                        @endforeach
+                    </div>
                 @else
                     <div class="rf-two" @if (count($texts[$part]) === 1) style="grid-template-columns: 1fr" @endif>
                         @foreach (array_values($texts[$part]) as $i => $line)
@@ -122,8 +156,9 @@
                 @endif
                 <div class="rf-steps">
                     @if ($n > 0)<button type="button" class="rf-btn rf-btn--soft" data-go="{{ $n - 1 }}">{{ __('referendums.back') }}</button>@endif
+                    @if ($think && $part === 'real')<span class="rf-found" id="rf-found" hidden></span>@endif
                     @if ($next = $parts[$n + 1] ?? null)
-                        <button type="button" class="rf-btn" data-go="{{ $n + 1 }}">{{ __('referendums.see_' . $next) }} <span aria-hidden="true">→</span></button>
+                        <button type="button" class="rf-btn" data-go="{{ $n + 1 }}" @disabled($think && $part !== 'real')>{{ __('referendums.see_' . $next) }} <span aria-hidden="true">→</span></button>
                     @else
                         <a class="rf-btn" href="{{ route('education.civic-chamber') }}">{{ __('referendums.end') }}</a>
                     @endif
@@ -141,6 +176,26 @@
                 if (place.top < 60 || place.bottom > innerHeight) box.scrollIntoView({ block: 'start', behavior });
             };
             requestAnimationFrame(() => fit('auto'));
+            // what could happen: the first choice of each row counts, and the right one is shown
+            const said = { yes: [], no: [] }, words = {{ \Illuminate\Support\Js::from(['right' => __('referendums.right'), 'wrong' => __('referendums.wrong'), 'found' => __('referendums.found', ['n' => ':n'])]) }};
+            box.querySelectorAll('.rf-pick').forEach(function (row) {
+                row.addEventListener('click', function (e) {
+                    const chosen = e.target.closest('.rf-opt');
+                    if (!chosen || chosen.disabled) return;
+                    const mark = (option, name, sign) => { option.classList.add('is-' + name); const i = option.querySelector('i'); i.textContent = sign; i.removeAttribute('aria-hidden'); i.setAttribute('role', 'img'); i.setAttribute('aria-label', words[name]); };
+                    row.querySelectorAll('.rf-opt').forEach(option => { option.disabled = true; if (option.dataset.right === '1') mark(option, 'right', '✓'); });
+                    if (chosen.dataset.right !== '1') mark(chosen, 'wrong', '✗');
+                    said[row.dataset.side][row.dataset.i] = Number(chosen.dataset.right);
+                    const part = row.closest('.rf-part');
+                    if (![...part.querySelectorAll('.rf-pick')].every(r => r.querySelector('.is-right'))) return;
+                    part.querySelector('.rf-steps .rf-btn:not(.rf-btn--soft)').disabled = false;
+                    if ([...box.querySelectorAll('.rf-pick')].every(r => r.querySelector('.is-right'))) {
+                        const found = document.getElementById('rf-found');
+                        found.textContent = words.found.replaceAll(':n', [...said.yes, ...said.no].reduce((a, b) => a + b, 0)); found.hidden = false;
+                        fetch('{{ route('education.referendum.think', $reading->id) }}', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content }, body: JSON.stringify(said), keepalive: true }).catch(() => {});
+                    }
+                });
+            });
             box.addEventListener('click', function (e) {
                 const button = e.target.closest('[data-go]');
                 if (!button) return;
@@ -159,7 +214,8 @@
                 <div class="rf-head"><x-icon3d :e="$icon($referendum)" />
                     <div><h2 class="rf-title">{{ $referendum->title() }}</h2>
                         <p class="rf-sub">✅ {{ __('referendums.voted') }} {{ $resultOn($referendum) }}</p></div>
-                    @if ($referendum->consequences())<a class="rf-btn rf-btn--soft" href="{{ route('education.civic-chamber', ['read' => $referendum->id]) }}">{{ __('referendums.read') }}</a>@endif
+                    @if ($unthought->contains($referendum->id))<a class="rf-btn" href="{{ route('education.civic-chamber', ['read' => $referendum->id]) }}">{{ __('referendums.go_on') }}</a>
+                    @elseif ($referendum->consequences())<a class="rf-btn rf-btn--soft" href="{{ route('education.civic-chamber', ['read' => $referendum->id]) }}">{{ __('referendums.read') }}</a>@endif
                 </div>
             </article>
         @else

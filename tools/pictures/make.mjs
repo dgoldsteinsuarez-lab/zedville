@@ -10,7 +10,7 @@ const draft = process.argv.includes('--draft');
 const names = process.argv.slice(2).filter(a => !a.startsWith('--'));
 
 // where each picture goes in public/images, and its size: [folder/file, drawn width, drawn height, saved width]
-const BAND = [2160, 720, 1440], STORY = [1920, 1080, 1280], ICON = [900, 900, 320];
+const BAND = [2160, 720, 1440], STORY = [1920, 1080, 1280], ICON = [900, 900, 320], POSTER = [840, 1200, 800];
 const out = {
     mf: ['money-factory/scene', 2160, 1215, 1440],
     tax: ['tax-office/scene', ...BAND],
@@ -25,23 +25,48 @@ const out = {
     icopper: ['holistonomy/copper', ...ICON],
     ifert: ['holistonomy/fertiliser', ...ICON],
     icotton: ['holistonomy/cotton', ...ICON],
+    idomino: ['holistonomy/game-domino', ...ICON],
+    igate: ['holistonomy/game-tariff', ...ICON],
+    ipatent: ['holistonomy/game-patent', ...ICON],
+    iship: ['holistonomy/game-routes', ...ICON],
+    iwasher: ['holistonomy/washer', ...ICON],
+    isteel: ['holistonomy/steel', ...ICON],
+    iore: ['holistonomy/ore', ...ICON],
+    iwire: ['holistonomy/wire', ...ICON],
+    imotor: ['holistonomy/motor', ...ICON],
+    ifan: ['holistonomy/fan', ...ICON],
+    ibrand: ['holistonomy/brand', ...ICON],
+    clerk: ['', 870, 844, 0],   // City Hall's receptionist: drawn here, put behind her desk by city-hall/make.py
 };
-const target = name => out[name] || (/^mf./.test(name) ? [`money-factory/${name.slice(2)}`, ...STORY] : [`finhero/${name}/scene`, ...BAND]);
+// the posters of the poster room (p_...) and of the Wellbeing Room (w_...): also a small one, "-s", this wide
+const poster = name => ({ p: ['posters', 300], w: ['wellbeing', 480] })[(name.match(/^([pw])_/) || [])[1]];
+const target = name => out[name] || (poster(name) ? [`${poster(name)[0]}/${name.slice(2)}`, ...POSTER] : /^mf./.test(name) ? [`money-factory/${name.slice(2)}`, ...STORY] : [`finhero/${name}/scene`, ...BAND]);
 
 const texts = readdirSync('scenes').filter(f => f.endsWith('.txt'));
 if (!names.length) {
-    console.log('node make.mjs name [name...] [--draft]\n\nmoney-factory.js: mf');
+    console.log('node make.mjs name [name...] [--draft]\n\nmoney-factory.js: mf\npiggy-banks.js: pigs');
     for (const f of texts) console.log(`${f}: ${[...readFileSync(`scenes/${f}`, 'utf8').matchAll(/^\/\/\/\/ (\S+)/gm)].map(m => m[1]).join(' ')}`);
     process.exit(1);
 }
 for (const f of texts) execFileSync('python', ['-X', 'utf8', 'mk.py', `scenes/${f}`]);
 
-for (const name of names) {
+// the three glass piggy banks at the fifteen levels of App\Services\PiggyBanks
+if (names.includes('pigs')) {
+    mkdirSync('drafts', { recursive: true });
+    for (const lot of [0, 1, 2]) {
+        spawnSync('node', ['serve.mjs', 'scenes/piggy-banks.js', `drafts/pigs-${lot}.png`, '400', '318', String(lot)], {
+            stdio: 'inherit', env: { ...process.env, GPU: process.env.GPU || '--use-angle=vulkan --enable-features=Vulkan' },
+        });
+    }
+    if (!draft) execFileSync('python', ['cut-pigs.py', 'drafts', join(here, '../../public/images/piggy-banks')], { stdio: 'inherit' });
+}
+
+for (const name of names.filter(n => n !== 'pigs')) {
     const scene = name === 'mf' ? 'scenes/money-factory.js' : `sc_${name}.js`;
     if (!existsSync(scene)) { console.log(`${name}: there is no such scene`); continue; }
     const [file, w, h, saved] = target(name);
     // the Money Factory is the biggest: fewer rounds, because Chrome's graphics stop after about two minutes
-    const size = draft ? [w >> 1, h >> 1, 12] : [w, h, name === 'mf' ? 22 : 40];
+    const size = draft ? [w >> 1, h >> 1, 12] : [w, h, name === 'mf' ? 22 : poster(name) ? 64 : 40];
     mkdirSync('drafts', { recursive: true });
     const png = `drafts/${name}${draft ? '' : '.big'}.png`;
     rmSync(png, { force: true });
@@ -53,5 +78,8 @@ for (const name of names) {
         });
     }
     if (!existsSync(png)) { console.log(`${name}: not made`); continue; }
-    if (!draft && file) execFileSync('python', ['save.py', png, join(here, '../../public/images', `${file}.webp`), String(saved)], { stdio: 'inherit' });
+    if (draft || !file) continue;
+    const save = (as, width) => execFileSync('python', ['save.py', png, join(here, '../../public/images', `${as}.webp`), String(width)], { stdio: 'inherit' });
+    save(file, saved);
+    if (poster(name)) save(`${file}-s`, poster(name)[1]);
 }

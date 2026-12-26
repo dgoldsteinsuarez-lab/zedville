@@ -29,20 +29,20 @@
     </style>
 @endpush
 
-{{-- This month's PISA ranking at the student's school (PisaController::leaderboard): the top three on a podium, then
-     everyone else; the student's own place stands out. --}}
+{{-- This month's PISA ranking at the student's school (PisaController::leaderboard): the top three on a podium and the
+     student's own place. Nobody sees who comes after the third. --}}
 @section('content')
 <div class="zp" style="max-width: 760px">
     <a href="{{ route('pisa.index') }}" class="zvBackBtn zp-back items-center gap-2 py-2 px-4 text-sm">&larr; {{ __('pisa.title') }}</a>
     <h1 class="zp-section-title" style="font-size: 30px">🏆 {{ __('pisa.leaderboard_title') }}</h1>
     <p class="zp-board-intro">{{ __('pisa.leaderboard_explainer') }}</p>
 
-    @if ($leaderboard->isEmpty())
+    @if ($top->isEmpty())
         <p class="zp-empty">{{ __('pisa.no_one_played_yet') }}</p>
     @else
         @php $medals = ['🥇', '🥈', '🥉']; @endphp
         <div class="zp-podium">
-            @foreach ($leaderboard->take(3) as $i => $row)
+            @foreach ($top as $i => $row)
                 @php $you = $row['student']->id === auth()->id(); @endphp
                 <div class="zp-place is-{{ $i + 1 }} {{ $you ? 'is-you' : '' }}">
                     <span class="zp-medal" aria-hidden="true">{{ $medals[$i] }}</span>
@@ -53,20 +53,17 @@
             @endforeach
         </div>
 
-        @if ($leaderboard->count() > 3)
-            <ol class="zp-rows" start="4">
-                @foreach ($leaderboard->slice(3) as $i => $row)
-                    @php $you = $row['student']->id === auth()->id(); @endphp
-                    <li class="{{ $you ? 'is-you' : '' }}">
-                        <span class="zp-pos">{{ $i + 1 }}</span>
-                        <span class="zp-who">{{ $row['student']->display_name }}@if ($you)<span class="zp-you">{{ __('pisa.you') }}</span>@endif</span>
-                        <span class="zp-pts">{{ $row['total'] }}</span>
-                    </li>
-                @endforeach
+        @if ($mine && $mine['rank'] > 3)
+            <ol class="zp-rows" start="{{ $mine['rank'] }}">
+                <li class="is-you">
+                    <span class="zp-pos">{{ $mine['rank'] }}</span>
+                    <span class="zp-who">{{ auth()->user()->display_name }}<span class="zp-you">{{ __('pisa.you') }}</span></span>
+                    <span class="zp-pts">{{ $mine['total'] }}</span>
+                </li>
             </ol>
         @endif
 
-        <p class="zp-board-note">{{ $myRank ? __('pisa.ranked_this_month', ['rank' => $myRank]) : __('pisa.join_leaderboard_hint') }}</p>
+        <p class="zp-board-note">{{ $mine ? __('pisa.ranked_this_month', ['rank' => $mine['rank']]) : __('pisa.join_leaderboard_hint') }}@if ($average !== null) {{ __('pisa.leaderboard_average', ['points' => $average]) }}@endif</p>
     @endif
 </div>
 @endsection

@@ -43,6 +43,7 @@
         <span><i class="zvcal-key is-opt"></i>{{ __('efd.optional') }}</span>
         <span><i class="zvcal-key is-done"></i>{{ __('calendar.done') }}</span>
         <span><i class="zvcal-key is-today"></i>{{ __('calendar.today') }}</span>
+        @if ($calendar['holidays'])<span><i class="zvcal-key is-free"></i>{{ __('calendar.holidays') }}</span>@endif
         {{-- hybrid classes: inform, don't explain (Daniel, 2026-10-30) --}}
         @unless ($hybrid)
             <span class="zvcal-hint" x-show="view === 'month'">{{ __('calendar.hint_month') }}</span>
@@ -58,8 +59,9 @@
         <template x-for="week in monthWeeks" :key="week.key">
             <div class="zvcal-row">
                 <template x-for="day in week.days" :key="day.date">
-                    <div class="zvcal-cell" :class="{ 'is-out': day.out, 'is-today': day.today }">
+                    <div class="zvcal-cell" :class="{ 'is-out': day.out, 'is-today': day.today, 'is-free': day.free && !day.out }">
                         <div class="zvcal-top">
+                            <span class="zvcal-freename" x-show="day.freeName" x-text="day.freeName" :title="day.freeName"></span>
                             <button type="button" class="zvcal-more" x-show="day.more" @click="openDay(day.date)" x-text="say(T.more, { count: day.more })"></button>
                             <button type="button" class="zvcal-num" @click="openDay(day.date)" :aria-label="dayLabel(day.date) + (day.todo ? ', ' + say(T.to_do_count, { count: day.todo }) : '')">
                                 <span class="zvcal-todo" x-show="day.todo" x-text="say(T.to_do_count, { count: day.todo })"></span>
@@ -83,7 +85,7 @@
     <div class="zvcal-frame" x-show="view === 'week'" x-cloak>
         <div class="zvcal-weekhead">
             <template x-for="day in weekDays" :key="day.date">
-                <button type="button" class="zvcal-wday" :class="{ 'is-today': day.today }" @click="openDay(day.date)" :aria-label="dayLabel(day.date)">
+                <button type="button" class="zvcal-wday" :class="{ 'is-today': day.today, 'is-free': day.free && !day.today }" @click="openDay(day.date)" :aria-label="dayLabel(day.date)">
                     <span class="zvcal-wname" x-text="day.name"></span>
                     <span class="zvcal-wnum" x-text="day.num"></span>
                 </button>
@@ -103,7 +105,7 @@
         </div>
         <div class="zvcal-notes">
             <template x-for="day in weekDays" :key="'notes-' + day.date">
-                <div class="zvcal-notecol" :class="{ 'is-empty': !day.notes.length }">
+                <div class="zvcal-notecol" :class="{ 'is-empty': !day.notes.length, 'is-free': day.free }">
                     <div class="zvcal-notedate" x-text="dayLabel(day.date)"></div>
                     <template x-for="note in day.notes" :key="note.key">
                         <div class="zvcal-note"><strong x-text="note.head"></strong><br><span x-text="note.text"></span></div>
@@ -116,6 +118,7 @@
     {{-- Day: what to do, what is done, what comes next --}}
     <div class="zvcal-dayview" x-show="view === 'day'" x-cloak>
         <div class="zvcal-daymain">
+            <p class="zvcal-freeday" x-show="dayFree" x-text="dayFree"></p>
             <h3 class="zvcal-sub">{{ __('calendar.to_do') }} <span x-text="'· ' + dayTodo.length"></span></h3>
             <template x-for="item in dayTodo" :key="item.key">
                 <div class="zvcal-card">
@@ -228,6 +231,8 @@ function zvCalendar(config) {
         kind(item) { return item.done ? 'done' : (item.required ? 'req' : 'opt'); },
         running(date) { return this.items.filter((i) => i.start <= date && date <= i.last); },
         todo(date) { return this.running(date).filter((i) => !i.done); },
+        // the school's holidays a day is in (App\Support\StudentCalendar::holidays)
+        free(date) { return config.holidays.find((h) => h.start <= date && date <= h.last) || null; },
         dayLabel(date) { return capital(fmt(date, { weekday: 'long', day: 'numeric', month: 'long' })); },
 
         get heading() {
@@ -254,8 +259,10 @@ function zvCalendar(config) {
                 for (let i = 0; i < 7; i++, day = add(day, 1)) {
                     const date = iso(day);
                     const out = day.getUTCMonth() !== month;
+                    const free = this.free(date);
                     // the other months' days only show their number, as in the design
-                    days.push({ date, num: day.getUTCDate(), out, today: date === this.today,
+                    days.push({ date, num: day.getUTCDate(), out, today: date === this.today, free,
+                        freeName: free && !out && (free.start === date || i === 0 || day.getUTCDate() === 1) ? free.name : '',
                         due: out ? [] : this.items.filter((item) => item.last === date), todo: date === this.today ? this.todo(date).length : 0 });
                 }
                 weeks.push({ key: days[0].date, days });
@@ -281,7 +288,7 @@ function zvCalendar(config) {
             return [0, 1, 2, 3, 4, 5, 6].map((i) => {
                 const d = add(this.weekStart, i);
                 const date = iso(d);
-                return { date, name: fmt(d, { weekday: 'short' }), num: d.getUTCDate(), today: date === this.today, notes: this.notes(date) };
+                return { date, name: fmt(d, { weekday: 'short' }), num: d.getUTCDate(), today: date === this.today, free: this.free(date), notes: this.notes(date) };
             });
         },
         get weekBars() {
@@ -302,6 +309,8 @@ function zvCalendar(config) {
         },
         notes(date) {
             const notes = [];
+            const free = this.free(date);
+            if (free) notes.push({ key: 'free', head: free.name, text: T.no_class });
             const starting = this.items.filter((i) => i.start === date);
             if (starting.length) notes.push({ key: 'new', head: T.new, text: starting.map((i) => i.title).join(', ') });
             if (date === this.today) notes.push({ key: 'today', head: T.today, text: this.say(T.to_do_count, { count: this.todo(date).length }) });
@@ -310,6 +319,10 @@ function zvCalendar(config) {
             return notes;
         },
 
+        get dayFree() {
+            const free = this.free(this.cursor);
+            return free ? this.say(T.holidays_until, { name: free.name, date: fmt(free.last, { day: 'numeric', month: 'long' }) }) : '';
+        },
         get dayTodo() {
             const date = this.cursor;
             return this.todo(date)

@@ -6,8 +6,10 @@ use App\Http\Controllers\Admin\EngagementActivityController;
 use App\Models\EasyActivity;
 use App\Models\FinheroLibraryModule;
 use App\Support\AdminLevel;
+use App\Support\AutomationCourses as Courses;
 use App\Support\ClassColor;
 use App\Support\FinheroTaskCatalog;
+use App\Support\Learning;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -15,79 +17,42 @@ use Illuminate\Support\Facades\DB;
  * What the automation gives a class each month besides its spending (Daniel,
  * 2026-12-23: "En el modo automático de asignación de tareas, ¿pusiste también
  * los módulos que deberían hacer y las otras actividades de FinHero?"): the
- * month's Library module, FinHero and PISA tasks, the Match, Substitute Goods,
- * the Emergency Fund and the Zedville missions, Required or Optional. They are
- * the 30-minute tables of «Plan de actividades mes a mes», the same for the
- * three plans of SpendingAutomation, which keeps each month's list (`others`)
- * and calls give() and take().
+ * month's Library module, FinHero and PISA tasks, the PISA practice, the maths that
+ * goes with them, the Holistonomy games, the Match, Substitute Goods, the Emergency
+ * Fund and the Zedville missions, Required or Optional. The lists are in
+ * App\Support\AutomationCourses, by course and for 30, 45 or 60 minutes a month; they
+ * are the tables of «Plan de actividades mes a mes», the same for the three plans of
+ * SpendingAutomation, which keeps each month's list (`others`) and calls give() and
+ * take().
  *
  * An activity's code says what it is: "task:task_1" and "library:lib_junior_1"
- * are rows of finhero_activity_registry; any other is an mba_position key
- * ("mba", "easy_12"...), as its own screen writes it. In MONTHS a mission goes
+ * are rows of finhero_activity_registry; "learn:game-routes" is one of
+ * App\Support\Learning (App\Services\LearningActivities gives it); any other is an
+ * mba_position key ("mba", "easy_12"...), as its own screen writes it. In the courses a mission goes
  * by its title, because its id is not the same in every database.
+ *
+ * Its place in the month is "required" or "optional", and with two or three visits a month (Daniel,
+ * 2026-12-25: «es decir, con dos o tres entradas al mes») also "required-2" and "required-3": the same,
+ * but it opens in the second or the third visit.
  */
 class AutomationActivities
 {
-    private const FUND = 'emeaccount';
-    private const MATCH = 'mba';
-    private const BASKET = EngagementActivityController::SUBSTITUTE_GOODS;
-    private const FRIEND = 'mission:Transfer money to a friend';
-    private const GIFT = 'mission:Send the gift';
-    private const CHARGES = 'mission:Who charged me this?';
-    private const NEW_YORK = 'mission:Pocket money for New York';
-    private const PARIS = 'mission:A weekend in Paris';
-    private const LONDON = 'mission:Football tournament in London';
-    private const TOKYO = 'mission:Visiting a pen friend in Tokyo';
-    private const ALPS = 'mission:Ski day in the Swiss Alps';
-    private const CANADA = 'mission:Summer camp in Canada';
-    private const FAKE = 'mission:Real or fake banknote?';
-    private const HISTORY = 'mission:The story of money';
-    private const PRICES = 'mission:How much is it in other currencies?';
-    private const JOURNEY = 'mission:Where has this banknote been?';
-
     /** The mba_position ones: [calendar title, description, minutes, where they are given by hand]. */
     private const FIXED = [
-        self::FUND => ['Emergency Fund', 'This is Emergency Fund', 2],
-        self::MATCH => ['Needs, Wants & Savings Match', 'Needs, Wants & Savings Match - drag-and-drop budgeting activity', 5],
-        self::BASKET => [EngagementActivityController::SUBSTITUTE_GOODS_TITLE, 'Substitute Goods: swap the unavailable items in your shopping basket', 5],
+        Courses::FUND => ['Emergency Fund', 'This is Emergency Fund', 2],
+        Courses::MATCH => ['Needs, Wants & Savings Match', 'Needs, Wants & Savings Match - drag-and-drop budgeting activity', 5],
+        Courses::BASKET => [EngagementActivityController::SUBSTITUTE_GOODS_TITLE, 'Substitute Goods: swap the unavailable items in your shopping basket', 5],
     ];
 
-    /**
-     * Level (its order) => month of the plan => [Required, Optional]. Months 11
-     * and 12 are the holidays. The Spending activity, Spending 4 and the donation
-     * of the same months are SpendingAutomation's, and the final exams are opened
-     * by hand (Exam Results). Several Required missions are one choice
-     * (App\Support\Missions).
-     */
-    private const MONTHS = [
-        1 => [
-            1 => [[self::FUND, self::FRIEND], ['library:lib_junior_1', self::BASKET, self::NEW_YORK]],
-            2 => [['task:task_1', self::MATCH, self::FRIEND, self::BASKET], ['library:lib_junior_2', self::PARIS, self::LONDON, self::TOKYO]],
-            3 => [['task:task_2', 'library:lib_junior_3', self::MATCH, self::FRIEND], [self::BASKET, self::LONDON, self::TOKYO]],
-            4 => [[self::MATCH, self::FRIEND, self::BASKET], ['library:lib_junior_4', self::TOKYO, self::ALPS, self::CANADA]],
-            5 => [['task:task_31', 'library:lib_junior_5', self::MATCH, self::BASKET], [self::FRIEND, self::ALPS, self::CANADA, self::FAKE]],
-            6 => [[self::MATCH, self::FRIEND, self::BASKET], ['library:lib_junior_6', self::CANADA, self::FAKE, self::HISTORY]],
-            7 => [[self::CHARGES, 'library:lib_junior_7', self::MATCH, self::BASKET], [self::FRIEND, self::FAKE, self::HISTORY, self::PRICES]],
-            8 => [['task:task_4', self::MATCH, self::BASKET], ['library:lib_junior_8', self::FRIEND, self::HISTORY, self::PRICES]],
-            9 => [[self::HISTORY, self::FAKE, 'library:lib_junior_9', self::MATCH], [self::BASKET, self::NEW_YORK, self::LONDON]],
-            10 => [[self::PRICES, self::GIFT, 'library:lib_junior_10', self::MATCH], [self::BASKET, self::NEW_YORK, self::LONDON]],
-        ],
-        2 => [
-            1 => [[self::FUND, self::FRIEND], ['library:task_5', self::BASKET, self::NEW_YORK]],
-            2 => [['task:task_1', 'library:task_1', self::MATCH], [self::HISTORY, self::BASKET, self::FRIEND]],
-            3 => [['task:task_2', 'library:task_2', 'task:task_19'], ['library:lib_rookie_1', self::MATCH, 'task:task_22', self::PRICES, self::BASKET]],
-            4 => [['library:task_3', 'task:task_25'], [self::MATCH, 'library:lib_rookie_2', self::FRIEND, self::BASKET, self::TOKYO]],
-            5 => [['task:task_3', 'library:task_4', self::MATCH, self::BASKET], ['library:lib_rookie_3', 'task:task_21', self::FRIEND]],
-            6 => [['library:task_6', self::MATCH, self::BASKET], [self::FRIEND, self::CANADA, self::FAKE]],
-            7 => [['library:task_8', self::MATCH, 'task:task_24', self::BASKET], ['library:lib_rookie_4', 'library:lib_rookie_5', 'task:task_20', 'task:task_23']],
-            8 => [['task:task_4', 'library:task_7', self::FRIEND], [self::MATCH, self::BASKET, self::HISTORY, self::PRICES]],
-            9 => [[self::MATCH, 'task:task_32', self::CHARGES, self::BASKET], [self::FRIEND, self::PRICES, self::JOURNEY, self::PARIS]],
-            10 => [[self::MATCH], [self::LONDON, self::FRIEND, self::BASKET]],
-        ],
-    ];
-
-    /** Each session's routine: the mood, the question of the day and, once a month, Spending 4. */
+    /** The month's first visit begins with the mood, the question of the day and Spending 4; the others, with the first two. */
     public const ROUTINE = 3;
+    public const AGAIN = 2;
+
+    /** Opening the account and answering the survey, once, in a new class's first visit. */
+    public const OPENING = 15;
+
+    /** The final exam, in the course's last month; it is opened by hand, on its day. */
+    public const EXAM = 20;
 
     /** The month's donation and Spending activity, in minutes. */
     public const DONATION = 5;
@@ -100,14 +65,64 @@ class AutomationActivities
     // ── A month's list ──────────────────────────────────────────────
 
     /**
-     * What a month of the plan has for a level: code => required|optional, a
-     * mission as "mission:<title>" (ids() gives the codes to keep).
+     * What a month of a course has for a level: code => its place, a mission as
+     * "mission:<title>" (ids() gives the codes to keep).
      */
-    public static function month(int $levelOrder, int $n): array
+    public static function month(int $levelOrder, int $n, string $course = Courses::FIRST, int $minutes = 30): array
     {
-        [$required, $optional] = self::MONTHS[$levelOrder][$n] ?? [[], []];
+        return Courses::month($levelOrder, $course, $n, $minutes);
+    }
 
-        return array_fill_keys($required, 'required') + array_fill_keys($optional, 'optional');
+    /** Which visit of the month a place is of: 1, 2, 3, or 0 when it is Optional. */
+    public static function visit(string $place): int
+    {
+        return preg_match('/^required(?:-([23]))?$/', $place, $m) ? (int) ($m[1] ?? 1) : 0;
+    }
+
+    /** The places an activity can have with so many visits a month: "required", "required-2", ..., "optional". */
+    public static function places(int $visits): array
+    {
+        return array_merge(array_map(fn ($visit) => $visit === 1 ? 'required' : 'required-' . $visit, range(1, $visits)), ['optional']);
+    }
+
+    /**
+     * Shares a month's Required activities among its visits, in their order, so that the longest visit is as short
+     * as it can be. $before: the minutes that the first one already has (the routine, the spending, opening the
+     * account). The missions to choose from stay together.
+     */
+    public static function share(array $all, array $others, int $visits, int $before = self::ROUTINE): array
+    {
+        $required = array_keys($others, 'required', true);
+        if ($visits < 2 || !$required) {
+            return $others;
+        }
+        $blocks = [];
+        foreach ($required as $code) {
+            $about = self::about($all, $code);
+            $key = $about[2] === 'mission' ? 'missions' : $code;
+            $blocks[$key] = [array_merge($blocks[$key][0] ?? [], [$code]), max($blocks[$key][1] ?? 0, $about[1])];
+        }
+        $blocks = array_values($blocks);
+        $n = count($blocks);
+        $time = fn (int $from, int $to) => array_sum(array_column(array_slice($blocks, $from, $to - $from), 1));
+        $best = null;
+        foreach (range(0, $n) as $one) {
+            foreach ($visits > 2 ? range($one, $n) : [$n] as $two) {
+                $times = array_slice([$before + $time(0, $one), self::AGAIN + $time($one, $two), self::AGAIN + $time($two, $n)], 0, $visits);
+                $cost = [max($times), array_sum(array_map(fn ($minutes) => $minutes ** 2, $times))];
+                if (!$best || $cost < $best[0]) {
+                    $best = [$cost, $one, $two];
+                }
+            }
+        }
+        foreach ($blocks as $i => [$codes]) {
+            $visit = $i < $best[1] ? 1 : ($i < $best[2] ? 2 : 3);
+            foreach ($codes as $code) {
+                $others[$code] = self::places(3)[$visit - 1];
+            }
+        }
+
+        return $others;
     }
 
     /** The same list with each mission's key; one that Zedville doesn't have (any more) is left out. */
@@ -128,7 +143,7 @@ class AutomationActivities
     /** The two bank transfers are made by an admin, not by a migration: the plan makes the ones that are missing. */
     private static function mission(string $title): ?EasyActivity
     {
-        $type = [self::FRIEND => 'bank_transfer', self::GIFT => 'bank_gift']['mission:' . $title] ?? null;
+        $type = [Courses::FRIEND => 'bank_transfer', Courses::GIFT => 'bank_gift']['mission:' . $title] ?? null;
 
         return EasyActivity::where('title', $title)->first() ?? ($type ? EasyActivity::create(['type' => $type, 'title' => $title, 'min_amount' => $type === 'bank_gift' ? 10 : null]) : null);
     }
@@ -142,17 +157,24 @@ class AutomationActivities
         [$own, $others, $pisa] = FinheroTaskCatalog::forLevel($levelOrder);
         $task = fn (array $tasks) => collect($tasks)->mapWithKeys(fn ($names, $key) => ['task:' . $key => [$names[0], self::TASK_MINUTES[$key] ?? (in_array($key, FinheroTaskCatalog::PISA_TASKS, true) ? 10 : 5), 'task']])->all();
         $modules = FinheroLibraryModule::orderBy('sort_order')->orderBy('id')->get()->partition(fn ($module) => AdminLevel::covers($module->levels, $levelId));
-        $library = fn ($some) => $some->mapWithKeys(fn ($module) => ['library:' . $module->module_key => [$module->title, preg_match('/^lib_(rookie|advance|economist)_/', $module->module_key) ? 9 : 7, 'library']])->all();
+        $learn = fn (string $kind, bool $own = true) => collect(Learning::all($kind))->filter(fn ($one) => (!$levelOrder || in_array($levelOrder, $one->levels, true)) === $own)
+            ->mapWithKeys(fn ($one) => ['learn:' . $one->key => [Learning::name($one->key), $one->minutes, $kind === 'pisa' ? 'pisa' : 'learn']])->all();
+        $library = fn ($some) => $some->mapWithKeys(fn ($module) => ['library:' . $module->module_key => [$module->title, preg_match('/^lib_(rookie|advance|economist)_|^lib_int_(9|1\d)$/', $module->module_key) ? 9 : 7, 'library']])->all();
 
         return array_filter([
             'FinHero tasks' => $task($own),
             'PISA tasks' => $task($pisa),
             'Library' => $library($modules[0]),
+            'Holistonomy games' => $learn('game'),
+            'Maths' => $learn('maths'),
+            'PISA practice' => $learn('pisa'),
             'Class activities' => array_map(fn ($fixed) => [$fixed[0], $fixed[2], 'class'], self::FIXED),
             'Zedville missions' => EasyActivity::whereNull('sid')->orderBy('id')->get()->filter(fn ($mission) => AdminLevel::covers($mission->levels, $levelId))
                 ->mapWithKeys(fn ($mission) => [$mission->key() => [$mission->title, self::MISSION_MINUTES[$mission->type] ?? 6, 'mission']])->all(),
             'FinHero tasks of other levels' => $task($others),
             'Library of other levels' => $library($modules[1]),
+            'Holistonomy games of other levels' => $learn('game', false),
+            'Maths of other levels' => $learn('maths', false),
         ]);
     }
 
@@ -163,7 +185,7 @@ class AutomationActivities
             $title = substr($code, 8);
 
             return collect($all)->first(fn ($about) => $about[2] === 'mission' && $about[0] === $title)
-                ?? [$title, $code === self::FRIEND ? 3 : 5, 'mission'];
+                ?? [$title, $code === Courses::FRIEND ? 3 : 5, 'mission'];
         }
 
         return $all[$code] ?? [$code, 0, 'gone'];
@@ -175,13 +197,40 @@ class AutomationActivities
         return array_merge(...array_values($catalogue) ?: [[]]);
     }
 
-    /** About how many minutes a month's Required activities take, with the routine: of the missions, only one is done. */
-    public static function minutes(array $all, array $others, bool $spending, bool $donation): int
+    /** About how many minutes a month's Required activities take, with the routine of its visits. */
+    public static function minutes(array $all, array $others, bool $spending, bool $donation, int $visits = 1): int
     {
-        $required = collect(array_keys($others, 'required', true))->map(fn ($code) => self::about($all, $code));
-        [$missions, $rest] = $required->partition(fn ($about) => $about[2] === 'mission');
+        return array_sum(self::visits($all, $others, $spending, $donation, $visits));
+    }
 
-        return self::ROUTINE + ($spending ? self::SPENDING : 0) + ($donation ? self::DONATION : 0) + (int) $rest->sum(1) + (int) $missions->max(1);
+    /**
+     * About how many minutes each visit takes, the spending in the first one; of the missions, only one is done.
+     *
+     * @return array<int, int> visit => minutes
+     */
+    public static function visits(array $all, array $others, bool $spending, bool $donation, int $visits = 1): array
+    {
+        $times = [1 => self::before($spending, $donation)] + array_fill(1, $visits, self::AGAIN);
+        $mission = [];
+        foreach ($others as $code => $place) {
+            if (!$visit = min($visits, self::visit((string) $place))) {
+                continue;
+            }
+            [, $minutes, $kind] = self::about($all, $code);
+            $kind === 'mission' ? $mission[$visit] = max($mission[$visit] ?? 0, $minutes) : $times[$visit] += $minutes;
+        }
+        foreach ($mission as $visit => $minutes) {
+            $times[$visit] += $minutes;
+        }
+        ksort($times);
+
+        return $times;
+    }
+
+    /** What the month's first visit has before its other activities. */
+    public static function before(bool $spending, bool $donation): int
+    {
+        return self::ROUTINE + ($spending ? self::SPENDING : 0) + ($donation ? self::DONATION : 0);
     }
 
     // ── Giving it to a class and taking it back ─────────────────────
@@ -190,6 +239,11 @@ class AutomationActivities
     public static function give(object $class, string $code, string $position, Carbon $first, Carbon $last, ?int $adminId = null): void
     {
         [$type, $key] = self::split($code);
+        if ($type === 'learn') {
+            LearningActivities::give($class, $key, $position, $first, $last);
+
+            return;
+        }
         if (!$about = self::name($code)) {
             return; // deleted since
         }
@@ -232,7 +286,12 @@ class AutomationActivities
     /** An activity the automation gave this month and an admin took out of it: off the class's board and calendar. */
     public static function take(object $class, string $code): void
     {
-        [$type] = self::split($code);
+        [$type, $key] = self::split($code);
+        if ($type === 'learn') {
+            LearningActivities::take((int) $class->id, $key);
+
+            return;
+        }
         if ($row = self::row($class, $code)) {
             DB::table($type ? 'finhero_activity_registry' : 'mba_position')->where('id', $row->id)->delete();
         }
@@ -241,16 +300,28 @@ class AutomationActivities
         }
     }
 
-    /** ["task"|"library"|null, its key]. */
+    /** How an activity is called on the calendar, or '' when it is no longer there. */
+    public static function calendarTitle(string $code): string
+    {
+        [$type] = self::split($code);
+        $title = self::name($code)[0] ?? '';
+
+        return $title === '' || !in_array($type, ['task', 'library'], true) ? $title : $type . '-' . $title;
+    }
+
+    /** ["task"|"library"|"learn"|null, its key]. */
     private static function split(string $code): array
     {
-        return preg_match('/^(task|library):(.+)$/', $code, $m) ? [$m[1], $m[2]] : [null, $code];
+        return preg_match('/^(task|library|learn):(.+)$/', $code, $m) ? [$m[1], $m[2]] : [null, $code];
     }
 
     /** [its title as its screen writes it, its description], or null when it is no longer there. */
     private static function name(string $code): ?array
     {
         [$type, $key] = self::split($code);
+        if ($type === 'learn') {
+            return Learning::get($key) ? [$key, ''] : null;
+        }
         if ($type === 'task') {
             return isset(FinheroTaskCatalog::TASKS[$key]) ? [FinheroTaskCatalog::TASKS[$key][0], ''] : null;
         }

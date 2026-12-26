@@ -52,6 +52,8 @@ Route::post('/city-proposal/create', [EFDController::class, 'submitCityProposal'
     //->name('referendum.vote');
 Route::post('/referendum/{id}/vote', [EFDController::class, 'castVote'])
     ->name('referendum.vote');
+Route::post('/referendum/{id}/think', [EFDController::class, 'thinkVote'])
+    ->name('referendum.think');
 
 //Route::post('/petition/sign/{id}', [EFDController::class, 'signPetition'])
    // ->name('petition.sign');

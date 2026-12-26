@@ -21,13 +21,20 @@
             <h1 class="zp-title" id="zp-title">{{ __('pisa.title') }}</h1>
             <p class="zp-tagline">{{ __('pisa.tagline') }}</p>
             <div class="zp-actions">
-                @if ($next)
+                @if ($mine)
+                    {{-- the round their class has (App\Support\PisaRounds) comes first --}}
+                    <a href="{{ \App\Support\Learning::url($mine->title) }}" class="zp-btn zp-btn-main">▶ {{ \App\Support\Learning::name($mine->title) }}</a>
+                @elseif ($next)
                     <a href="{{ route('academy.item', $next) }}" class="zp-btn zp-btn-main">▶ {{ __($progress['done'] ? 'pisa.continue' : 'pisa.start') }}</a>
                 @endif
+                <a href="{{ route('pisa.rounds') }}" class="zp-btn zp-btn-ghost">🗂️ {{ __('pisa_rounds.button') }}</a>
+                <a href="{{ route('academy.maths.lesson', 'pisa') }}" class="zp-btn zp-btn-ghost">🧮 {{ __('maths.pisa') }}</a>
                 <a href="{{ route('pisa.leaderboard') }}" class="zp-btn zp-btn-ghost">🏆 {{ __('pisa.leaderboard') }}</a>
             </div>
             <p class="zp-next">
-                @if ($next)
+                @if ($mine)
+                    {{ __('learning.yours') }} · {{ __('calendar.' . ($mine->position === 'required' ? 'required' : 'optional') . '_one') }} · {{ __('learning.until', ['date' => $mine->end->copy()->subDay()->locale(app()->getLocale())->isoFormat('D MMM')]) }}
+                @elseif ($next)
                     {{ __('pisa.next_up') }}: <strong>{{ ct('curriculum', $next->title) }}</strong> · {{ ct('activities', $next->pisaLevel->name) }}
                 @else
                     {{ __('pisa.all_done') }}

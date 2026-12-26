@@ -41,7 +41,10 @@ return [
     'mood' => [
         'title' => "Météo des émotions",
         'question' => "Comment te sens-tu aujourd'hui ?",
-        'intro' => "Choisir ton humeur nous aide à comprendre ce que tu ressens, et cet exercice t'aide à enrichir ton vocabulaire des émotions et à prendre soin de ton bien-être.",
+        'intro' => 'Mettre un mot sur ce que tu ressens enrichit ton vocabulaire des émotions.',
+        'who_class' => "Personne d'autre dans ton école ne voit ta réponse. Ta classe voit des pourcentages, à partir de 5 élèves.",
+        'who_tutor' => 'Dans ton école, seuls tes tuteurs voient ta réponse. Ta classe voit des pourcentages, à partir de 5 élèves.',
+        'skip' => 'Je préfère ne pas le dire',
         'furious' => "Furieux·se",
         'angry' => "En colère",
         'nervous' => "Nerveux·se",

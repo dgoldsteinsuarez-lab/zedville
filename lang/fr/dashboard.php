@@ -11,6 +11,7 @@ return [
     'supermarket' => "Supermarché",
     'bank' => "Banque",
     'education_finance_department' => "Département d'éducation financière",
+    'education_finance_department_hy' => 'Éducation financière',
 
     'activities_to_do' => "Activités à faire",
     'overdue' => "En retard",
@@ -35,8 +36,10 @@ return [
     'mood_this_month' => "Humeur ce mois-ci",
     'my_mood' => "Mon humeur",
     'city_mood' => "Humeur de la ville",
+    'city_mood_from' => 'À partir de 5 élèves',
     'no_mood_logged' => "Aucune humeur enregistrée ce mois-ci",
     'no_mood_hint' => "Indique ton humeur quand tu entres dans Zedville pour voir ta moyenne du mois.",
+    'no_mood_hint_hy' => "Dis comment tu te sens aujourd'hui.",
     'mood_high_energy' => "Beaucoup d'énergie",
     'mood_low_energy' => "Peu d'énergie",
     'mood_comfortable' => "à l'aise",

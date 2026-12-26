@@ -97,12 +97,26 @@
                                             <span class="navTxt">Extensions</span>
                                         </a>
                                     </li>
+                                        @if (\App\Http\Controllers\Admin\LearningActivityController::forTutor(auth()->user()))
+                                    {{-- the IB economics in syllabus order, given by the tutor or the economics teacher (Daniel, 2026-12-25) --}}
+                                    <li class="nav-item {{ request()->is('admin/learning/economics') ? 'active' : '' }}" data-bs-toggle="tooltip" data-bs-custom-class="sidebarTooltip" data-bs-placement="right" data-bs-title="Economics (IB)">
+                                        <a class="nav-link" href="{{ route('admin.learning.index', 'economics') }}">
+                                            <span class="navIcon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#7C3AED"/><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v13h13"/><path d="M8.5 8l8 7.5"/><path d="M8.5 15.5l8-7.5"/></g></svg>
+                                            </span>
+                                            <span class="navTxt">Economics (IB)</span>
+                                        </a>
+                                    </li>
+                                    @endif
                                     @endif
                                     @php
                                         $usersMenuActive = request()->is(
                                             'admin/student*',
                                             'admin/role*',
                                             'admin/school-domain*',
+                                            'admin/school-forms*',
+                                            'admin/mail-sender',
+                                            'admin/privacy',
                                             'admin/grade*',
                                             'admin/school-user*'
                                         );
@@ -131,6 +145,22 @@
                                         <div id="usernav" class="collapse {{ $usersMenuActive ? 'show' : '' }} collapseNavItems" data-bs-parent="#toggleNavsubnav">
                                             <ul class="subnav">
                                                 @if($navSuper)
+                                                @php $formsToSetUp = \App\Models\SchoolForm::toSetUp()->count(); @endphp
+                                                <li class="nav-item {{ request()->is('admin/school-forms*') ? 'active' : '' }}">
+                                                    <a class="nav-link" href="{{ route('admin.school-forms.index') }}">
+                                                        <span class="navTxt">School forms @if ($formsToSetUp)<span class="badge bg-warning text-dark">{{ $formsToSetUp }}</span>@endif</span>
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item {{ request()->is('admin/mail-sender') ? 'active' : '' }}">
+                                                    <a class="nav-link" href="{{ route('admin.mail-sender') }}">
+                                                        <span class="navTxt">E-mails</span>
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item {{ request()->is('admin/privacy') ? 'active' : '' }}">
+                                                    <a class="nav-link" href="{{ route('admin.privacy') }}">
+                                                        <span class="navTxt">Privacy and contracts</span>
+                                                    </a>
+                                                </li>
                                                 <li class="nav-item {{ request()->is('admin/school-domain') ? 'active' : '' }}">
                                                     <a class="nav-link" href="{{ url('admin/school-domain') }}">
                                                         <span class="navTxt">School Domain</span>
@@ -325,7 +355,7 @@
                                         <div id="education" class="collapse {{ $sharedMenuActive ? 'show' : '' }} collapseNavItems" data-bs-parent="#toggleNavsubnav">
                                             <ul class="subnav">
                                                 <li class="nav-item {{ request()->is('admin/education/poster*') ? 'active' : '' }}">
-                                                    <a class="nav-link" href="{{ url('admin/education/poster') }}"><span class="navTxt">Room Poster</span></a>
+                                                    <a class="nav-link" href="{{ url('admin/education/poster') }}"><span class="navTxt">Poster room</span></a>
                                                 </li>
                                                 @if($navSuper)
                                                 <li class="nav-item {{ request()->is('admin/curriculum') ? 'active' : '' }}">
@@ -505,7 +535,7 @@
                 <span class="badge" style="background:#1B6B3A; color:#fff; font-size:.8rem; padding:.45em .8em;">MANAGING</span>
                 <span class="fw-600" style="color:#1B6B3A; font-size:1rem;">{{ $currentSchool->school_name }}</span>
             </div>
-            <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#editmodel" class="btn btn-sm" style="background:#fff; border:1px solid #1B6B3A; color:#1B6B3A;">
+            <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#changeSchoolModal" class="btn btn-sm" style="background:#fff; border:1px solid #1B6B3A; color:#1B6B3A;">
                 Switch School
             </a>
         </div>
@@ -515,7 +545,7 @@
                 <span class="badge" style="background:#D97706; color:#fff; font-size:.8rem; padding:.45em .8em;">NO SCHOOL SELECTED</span>
                 <span class="text-muted" style="font-size:.9rem;">Pick a school to manage its Grades, Classes, Students and settings.</span>
             </div>
-            <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#editmodel" class="btn btn-sm" style="background:#D97706; border:1px solid #D97706; color:#fff;">
+            <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#changeSchoolModal" class="btn btn-sm" style="background:#D97706; border:1px solid #D97706; color:#fff;">
                 Select a school
             </a>
         </div>
@@ -523,6 +553,7 @@
 @endif
 
 @include('partials.impersonation-banner')
+@include('partials.password-help')
 
 @if (auth()->check() && auth()->user()->isTutor())
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 p-3" style="background:#EEF2FF; border:1px solid #C7D2FE; border-radius:10px;">
@@ -557,13 +588,12 @@
 
 
 <script src="{{ asset('asset/admin/js/themePlugin.js') }}?ver={{ rand(111, 999) }}" type="text/javascript"></script>
-<!-- <script src="{{ asset('asset/admin/js/ckeditor.js') }}?ver={{ rand(111, 999) }}"></script>
-<script type="text/javascript" src="//cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script> -->
+<!-- <script src="{{ asset('asset/admin/js/ckeditor.js') }}?ver={{ rand(111, 999) }}"></script> -->
 <script src="{{ asset('asset/admin/js/themeScript.js') }}?ver={{ rand(111, 999) }}" type="text/javascript"></script>
 <!-- Toastr CSS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<link rel="stylesheet" href="{{ asset('libs/toastr/toastr-2.1.3.min.css') }}">
+<script src="{{ asset('libs/jquery/jquery-3.6.0.min.js') }}"></script>
+<script src="{{ asset('libs/toastr/toastr-2.1.3.min.js') }}"></script>
 
 <script>
     //ALl Message timeour

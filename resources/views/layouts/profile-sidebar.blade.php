@@ -256,12 +256,14 @@
                             {{ __('messages.nav_npos') }}
                         </a>
                     </li>
+                    @if (\App\Services\CityMood::asks(auth()->user()))
                     <li class="{{ Route::is('city-mood') ? 'active' : '' }}">
                         <a href="{{ url('city-mood') }}"
                         class="block px-3 py-2 text-[15px] leading-[22px] rounded-md hover:bg-[#E9F0E9]">
                             {{ __('messages.nav_city_mood') }}
                         </a>
                     </li>
+                    @endif
                 </ul>
 
             </li>

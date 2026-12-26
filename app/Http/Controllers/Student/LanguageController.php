@@ -21,9 +21,7 @@ class LanguageController extends Controller
         ]);
 
         $user = Auth::user();
-        $class = optional($user->gradeRelation);
-
-        abort_if(($class->language_mode ?? 'free') === 'locked', 403, 'Your class has this set to one language.');
+        abort_if(\App\Support\StudentLanguage::locked($user), 403, 'Your class has this set to one language.');
 
         $user->update(['preferred_language' => $validated['language']]);
 

@@ -6,18 +6,20 @@ use App\Http\Controllers\Controller;
 use App\Models\Grade;
 use App\Models\SchoolDomain;
 use App\Models\SchoolMonthSetting;
+use App\Services\SpendingAutomation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
 /**
- * School Month Settings (Admin > Dashboard): the school year of the school
+ * School year and holidays (Admin > Dashboard): the school year of the school
  * being managed and of each of its Grades - Month 1, the last month (the final
  * exam's) and, for a Grade, the tax return's (App\Support\SchoolYear). Daniel,
  * 2026-11-15: "puede darse el caso de que grados en la misma escuela tengan un
  * inicio de mes diferente, debo poder modificarlo para cada grado". A Grade
  * left on "Same as the school" follows the school; its own page (General
- * Information) changes the same months.
+ * Information) changes the same months. The holidays, in the same page, are
+ * SchoolCalendarController's.
  */
 class SchoolMonthSettingsController extends Controller
 {
@@ -71,7 +73,11 @@ class SchoolMonthSettingsController extends Controller
             }
         }
 
-        return redirect()->route('admin.school-month-settings')->with('months_saved', 'Month settings saved.');
+        // the months of the plans that haven't begun follow them
+        $plans = $schools->flatMap(fn ($school) => SpendingAutomation::followSchool($school->id, Auth::id()))->filter()->implode(' ');
+
+        return redirect()->route('admin.school-month-settings', array_filter(['school' => $request->input('school')]))
+            ->with('months_saved', trim('Month settings saved. ' . $plans));
     }
 
     /**
@@ -87,8 +93,8 @@ class SchoolMonthSettingsController extends Controller
 
         if (!$user->isSuperAdmin()) {
             $query->whereKey($user->sid);
-        } elseif (session()->has('selected_school')) {
-            $query->whereKey(session('selected_school'));
+        } elseif ($school = request('school') ?: session('selected_school')) {
+            $query->whereKey($school);
         }
 
         return $query->get();

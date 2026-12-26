@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\ActivityFine;
 use App\Models\AutopilotPeriod;
 use App\Models\BankAccount;
+use App\Models\SchoolClass;
 use App\Models\Transaction1;
 use App\Models\User;
 use Carbon\Carbon;
@@ -28,6 +29,8 @@ use Illuminate\Support\Facades\DB;
  * writes the line (penalty:apply, autopilot:apply) - except a penalty already
  * charged this month (at login on the last day), which is given back too.
  * Each step happens once, however many periods cover the month.
+ *
+ * forHolidays() does the same for a school's holidays put later (App\Services\SchoolCalendar).
  */
 class AutopilotService
 {
@@ -63,7 +66,7 @@ class AutopilotService
                 ->whereBetween('transaction_date', [$month->copy(), $month->copy()->endOfMonth()])
                 ->pluck('id');
             foreach ($penalties as $penaltyId) {
-                $amount = self::giveBack($penaltyId, $period, $adminId);
+                $amount = self::giveBack($penaltyId, $adminId, 'Autopilot set later: ' . $period->reason, ['autopilot_period' => $period->id]);
                 if ($amount !== null) {
                     $done['refunds']++;
                     $done['refunded'] += $amount;
@@ -81,10 +84,46 @@ class AutopilotService
             ->where('run_end', '>', $period->start_date->copy()->startOfDay())
             ->pluck('transaction_id');
         foreach ($fines as $fineId) {
-            $amount = self::giveBack($fineId, $period, $adminId);
+            $amount = self::giveBack($fineId, $adminId, 'Autopilot set later: ' . $period->reason, ['autopilot_period' => $period->id]);
             if ($amount !== null) {
                 $done['refunds']++;
                 $done['refunded'] += $amount;
+            }
+        }
+
+        return $done;
+    }
+
+    /**
+     * A school's holidays put when they have begun, or after them, up to MAX_MONTHS_BACK: the fines its students wouldn't
+     * have had are given back, and the months that were all holidays have their line in the history.
+     *
+     * @return array{refunds: int, refunded: float, lines: int}
+     */
+    public static function forHolidays($schoolId, Carbon $first, Carbon $last, string $name, int $adminId): array
+    {
+        $done = ['refunds' => 0, 'refunded' => 0.0, 'lines' => 0];
+        $first = $first->copy()->max(self::earliestStart());
+        if ($first->isFuture()) {
+            return $done;
+        }
+        foreach (SchoolClass::with('grade')->where('sid', $schoolId)->get() as $class) {
+            $students = $class->students()->get();
+            $fines = ActivityFine::whereIn('student_id', $students->pluck('id'))->whereNotNull('transaction_id')
+                ->where('run_start', '<=', $last->copy()->endOfDay())->where('run_end', '>', $first->copy()->startOfDay())->get();
+            foreach ($fines as $fine) {
+                [$from, $to] = [Carbon::parse($fine->run_start), Carbon::parse($fine->run_end)->subDay()];
+                $owed = $fine->activity_title === MonthEndPenaltyService::ACTIVITY ? !SchoolCalendar::monthOff($class, $from) : SchoolCalendar::hadTime($class, $from, $to);
+                $amount = $owed ? null : self::giveBack($fine->transaction_id, $adminId, 'School holidays put later: ' . $name);
+                if ($amount !== null) {
+                    $done['refunds']++;
+                    $done['refunded'] += $amount;
+                }
+            }
+            for ($month = $first->copy()->startOfMonth(); $month->lt(now()->startOfMonth()) && $month->lte($last); $month->addMonth()) {
+                if (SchoolCalendar::monthOff($class, $month)) {
+                    $done['lines'] += $students->filter(fn (User $student) => self::recordMonth($student, $month->year, $month->month, now()))->count();
+                }
             }
         }
 
@@ -128,9 +167,9 @@ class AutopilotService
     }
 
     /** A penalty given back once; null if it already was. */
-    private static function giveBack(int $penaltyId, AutopilotPeriod $period, int $adminId): ?float
+    private static function giveBack(int $penaltyId, int $adminId, string $reason, array $more = []): ?float
     {
-        return DB::transaction(function () use ($penaltyId, $period, $adminId) {
+        return DB::transaction(function () use ($penaltyId, $adminId, $reason, $more) {
             $penalty = Transaction1::lockForUpdate()->find($penaltyId);
             $meta = $penalty->meta ?? [];
             if (!empty($meta['reversed_by'])) {
@@ -143,9 +182,8 @@ class AutopilotService
                 'meta' => [
                     'reversal_of' => $penalty->id,
                     'by_admin' => $adminId,
-                    'reason' => 'Autopilot set later: ' . $period->reason,
-                    'autopilot_period' => $period->id,
-                ],
+                    'reason' => $reason,
+                ] + $more,
             ]);
 
             $penalty->meta = array_merge($meta, ['reversed_by' => $reversal->id]);

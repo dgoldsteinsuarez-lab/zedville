@@ -8,6 +8,7 @@ use App\Models\ClassSpendingMonth;
 use App\Models\GradeLevel;
 use App\Models\Npo;
 use App\Models\SchoolClass;
+use App\Support\AutomationCourses;
 use App\Support\Level;
 use App\Support\SchoolYear;
 use Carbon\Carbon;
@@ -22,19 +23,23 @@ use Illuminate\Support\Facades\DB;
  * vacaciones ... puedes incluir solo dos, para que puedan aprender de las
  * otras ... ¿puedes crear 3 planes automatizados en Admin?").
  *
- * A plan is a school year for 30 minutes a month. Every month has two of the
- * three at most, and no Spending activity is repeated, within a plan or in
- * another one: a class can do the three plans in three years.
- *  - Spending activity (about 10 minutes): months 2, 4, 6 and 8, each time in
+ * A plan is a school year. Every month has two of the three at most, and no
+ * Spending activity is repeated, within a plan or in another one: a class can do
+ * the three plans in three years.
+ *  - Spending activity (about 10 minutes): months 2, 4, 6 and 8 (two of them in the
+ *    courses with more PISA, AutomationCourses::spendingIn), each time in
  *    another shop; never in the month of the final exam or after it.
- *  - Donation: months 1, 5 and 9, each time another cause. Whoever has no
- *    monthly donation sets it up; whoever has one is invited to move it.
+ *  - Donation: months 1, 5 and 9 (AutomationCourses::donationIn), each time another
+ *    cause. Whoever has no monthly donation sets it up; whoever has one is invited to move it.
  *  - Spending 4: High and Low by turns; none in the month of the High
  *    Spending activity, which is a big purchase already.
- * The rest of the 30 minutes is for the month's other activities - the Library
+ * The rest of the time is for the month's other activities - the Library
  * module, FinHero tasks, the Match, the missions... -, the same in the three plans
  * (App\Services\AutomationActivities; Daniel, 2026-12-23: "¿pusiste también los
- * módulos que deberían hacer y las otras actividades de FinHero?").
+ * módulos que deberían hacer y las otras actividades de FinHero?"). They depend on
+ * the class's course (a Rookie's first year, its second one with PISA, or its only
+ * one) and on its minutes a month: 30, 45 or 60, in one, two or three visits
+ * (App\Support\AutomationCourses, 2026-12-25).
  *
  * With the bills, the fund and the shopping of the survey a student spends
  * about 84-91% of the salary: the 91% is a guide, not a target ("podemos ser
@@ -43,9 +48,13 @@ use Illuminate\Support\Facades\DB;
  * The class gets a copy of the plan, a row a month (class_spending_months),
  * that Admin > level > Automation shows and changes. On the 1st of each month
  * automation:apply gives the class its activities, Required, for the whole
- * month; Spending 4 is read from the row (WantsPlanService::kindForClass). A
- * month the class is on Autopilot is skipped, and a few days of holidays only
- * make it shorter.
+ * month - with more than one visit, each visit's from its own day, a week apart,
+ * and all of them to the end of the month, so that nobody is late; Spending 4 is read from the row (WantsPlanService::kindForClass).
+ *
+ * In the holidays the class gets nothing (Daniel, 2026-12-26: «¿dónde puedo poner las pausas por vacaciones? Esto
+ * debería reflejarse cuando hago automation»): the school's (App\Services\SchoolCalendar), and the days all its
+ * students are on Autopilot. A few days only make a month shorter; a month with hardly any class days is skipped and the
+ * plan goes on in the next one, so nothing is lost. Holidays put later share the months out again (rearrange()).
  */
 class SpendingAutomation
 {
@@ -68,15 +77,17 @@ class SpendingAutomation
         'Racket Sports Day' => [3, 4, 5, 6, 7, 8, 9, 10], 'Ride to School' => [3, 4, 5, 6, 7, 8, 9, 10],
     ];
 
-    /** The plan's months with a Spending activity, those with a donation, and Spending 4 in the others. */
-    private const SPENDING_IN = [2, 4, 6, 8];
-    private const DONATION_IN = [1, 5, 9];
+    /** Spending 4 in the plan's months without a Spending activity, and in half a year's. */
     private const SPENDING4 = [1 => 'high', 3 => 'low', 5 => 'high', 7 => 'low', 9 => 'high', 10 => 'low', 11 => 'high', 12 => 'low'];
+    private const SPENDING4_HALF = [1 => 'high', 2 => 'low', 4 => 'high', 5 => 'low', 6 => 'high'];
 
-    /** A month needs this many days without Autopilot to have activities. */
-    public const MIN_DAYS = 10;
+    /** A month needs this many class days to have activities. */
+    public const MIN_DAYS = SchoolCalendar::MIN_DAYS;
 
-    /** This month can still be the first one while it has this many days left. */
+    /** From one visit's activities to the next one's, in days; closer together when the month has fewer days left. */
+    public const VISIT_EVERY = 7;
+
+    /** With fewer days left than these, a class is better off beginning next month: it can begin in this one too (Daniel, 2026-12-26). */
     public const MIN_LEFT = 7;
 
     /** The month's three activities: mba_position key => [calendar title, description]. */
@@ -106,6 +117,12 @@ class SpendingAutomation
         return ClassSpendingMonth::where('month', now()->format('Y-m'))->pluck('plan', 'class_id');
     }
 
+    /** The days this month has left, today included. */
+    public static function daysLeft(): int
+    {
+        return today()->diffInDays(now()->endOfMonth()->startOfDay()) + 1;
+    }
+
     /** Why an activity of an automated class isn't changed by hand, or null when it can be. */
     public static function refusal(int $classId): ?string
     {
@@ -117,39 +134,113 @@ class SpendingAutomation
     // ── A plan's months ─────────────────────────────────────────────
 
     /**
-     * A plan from a first month to the end of its school year, for a grade (its
-     * school year, its final exam) at a level (its activities).
+     * A plan from a first month to the school year's last one, for a grade (its
+     * school year) at a level (its activities), with the other activities of a
+     * course for so many minutes a month. The months in $off are holidays: they
+     * have no number and nothing in them. A plan that goes on after $after of its
+     * months doesn't repeat the Spending activities it $had.
      *
-     * @return Collection<int, array{month: string, activity: ?Activity, spending4: string, npo: ?Npo, others: array<string, string>}>
+     * @param string[] $off ["2027-08"]
+     * @param int[] $had
+     * @return Collection<int, array{month: string, number: ?int, activity: ?Activity, spending4: string, npo: ?Npo, others: array<string, string>}>
      */
-    public static function months(int $plan, Carbon $first, int $startMonth, int $endMonth, ?int $levelId = null): Collection
+    public static function months(int $plan, Carbon $first, int $startMonth, int $endMonth, ?int $levelId = null, string $course = AutomationCourses::FIRST, int $minutes = 30, array $off = [], int $after = 0, array $had = []): Collection
     {
-        $first = $first->copy()->startOfMonth();
-        $months = collect();
-        for ($month = $first->copy(); $month->lte(SchoolYear::endOfYear($startMonth, $first)); $month->addMonthNoOverflow()) {
-            $months->push($month->copy());
-        }
+        $months = self::between($first, $startMonth, $endMonth);
+        $level = (int) optional(GradeLevel::find($levelId))->sort_order ?: Level::INTERMEDIATE - 1; // the Rookie's
+        $on = $months->reject(fn (Carbon $month) => in_array($month->format('Y-m'), $off, true))->values();
+        $numbers = array_combine($on->map(fn ($month) => $month->format('Y-m'))->all(), AutomationCourses::numbers($level, $course, $on->count(), $after));
 
-        // the last school month is the final exam's; after it come the holidays
-        $exam = SchoolYear::courseMonth($startMonth, Carbon::create(2000, $endMonth, 1));
-        $slots = collect(self::SPENDING_IN)->filter(fn ($n) => isset($months[$n - 1]) && SchoolYear::courseMonth($startMonth, $months[$n - 1]) < $exam)->values()->all();
-        $activities = self::spread(array_map(fn ($n) => $months[$n - 1]->month, $slots), self::activities($plan, $levelId));
+        $slots = array_intersect($numbers, AutomationCourses::spendingIn($course));
+        $activities = self::activities($plan, $levelId);
+        $highs = $activities->whereIn('id', $had)->where('type', 'high')->isNotEmpty();
+        $activities = self::spread(array_map(fn ($month) => (int) substr($month, 5), array_keys($slots)),
+            $activities->reject(fn ($one) => in_array($one->id, $had) || ($highs && $one->type === 'high'))->values());
         $activities = array_combine($slots, array_pad($activities, count($slots), null));
         $charities = self::charities($plan);
-        $level = (int) optional(GradeLevel::find($levelId))->sort_order ?: Level::INTERMEDIATE - 1; // the Rookie's
+        $donations = AutomationCourses::donationIn($course);
+        $spending4 = $course === AutomationCourses::HALF ? self::SPENDING4_HALF : self::SPENDING4;
+        $visits = AutomationCourses::VISITS[$minutes] ?? 1;
+        $all = $visits > 1 ? AutomationActivities::flat(AutomationActivities::catalogue($level, $levelId)) : [];
+        $last = AutomationCourses::last($level, $course);
 
-        return $months->map(function (Carbon $month, int $i) use ($activities, $charities, $level) {
-            $n = $i + 1;
+        return $months->map(function (Carbon $month) use ($numbers, $activities, $charities, $donations, $spending4, $level, $course, $minutes, $visits, $all, $last) {
+            $n = $numbers[$month->format('Y-m')] ?? null;
+            if (!$n) {
+                return ['month' => $month->format('Y-m'), 'number' => null, 'activity' => null, 'spending4' => 'none', 'npo' => null, 'others' => []];
+            }
             $activity = $activities[$n] ?? null;
+            $before = AutomationActivities::before((bool) $activity, $n === $donations[0])
+                + ($n === 1 && AutomationCourses::isNew($course) ? AutomationActivities::OPENING : 0)
+                + ($n === $last && AutomationCourses::hasExam($level) ? AutomationActivities::EXAM : 0);
 
             return [
                 'month' => $month->format('Y-m'),
+                'number' => $n,
                 'activity' => $activity,
-                'spending4' => $activity ? ($activity->type === 'high' ? 'none' : 'high') : (self::SPENDING4[$n] ?? 'high'),
-                'npo' => ($cause = array_search($n, self::DONATION_IN, true)) !== false ? ($charities[$cause] ?? null) : null,
-                'others' => AutomationActivities::month($level, $n),
+                'spending4' => $activity ? ($activity->type === 'high' ? 'none' : 'high') : ($spending4[$n] ?? 'high'),
+                'npo' => ($cause = array_search($n, $donations, true)) !== false ? ($charities[$cause] ?? null) : null,
+                'others' => AutomationActivities::share($all, AutomationActivities::month($level, $n, $course, $minutes), $visits, $before),
             ];
         });
+    }
+
+    /** The months from one on, to the last one of its school year. @return Collection<int, Carbon> */
+    private static function between(Carbon $first, int $startMonth, int $endMonth): Collection
+    {
+        $last = SchoolYear::startOfYear($startMonth, $first)->addMonthsNoOverflow(SchoolYear::courseMonth($startMonth, Carbon::create(2000, $endMonth, 1)) - 1);
+        $months = collect();
+        for ($month = $first->copy()->startOfMonth(); $month->lte($last); $month->addMonthNoOverflow()) {
+            $months->push($month->copy());
+        }
+
+        return $months;
+    }
+
+    /**
+     * What a plan finds in a class from a month on: the first month it can begin in - in the holidays, the one after them; in
+     * the next school year if this one is over -, the months from it to the last one of its school year, and the ones that
+     * are holidays. $begins is false for a plan that goes on: its first month may be one of them, and this month
+     * counts only with enough days left, while an admin can begin in it with a single one.
+     *
+     * @param ?array $days daysByMonth(), when it is already known
+     * @return array{first: Carbon, months: Collection, off: string[]}
+     */
+    private static function outlook(SchoolClass $class, Carbon $first, bool $begins = true, ?array $days = null): array
+    {
+        $first = $first->copy()->startOfMonth();
+        $days ??= self::daysByMonth($class, $first->copy()->max(today()), $first->copy()->addMonths(24)->endOfMonth());
+        $on = fn (Carbon $month) => ($days[$month->format('Y-m')][2] ?? 0) >= ($begins && $month->isCurrentMonth() ? 1 : self::MIN_DAYS);
+        for ($i = 0; $begins && $i < 12 && !$on($first); $i++) {
+            $first->addMonthNoOverflow();
+        }
+        $months = self::between($first, SchoolYear::startMonth($class->grade, $class->sid), SchoolYear::endMonth($class->grade, $class->sid));
+
+        return ['first' => $first, 'months' => $months, 'off' => $months->reject($on)->map(fn ($month) => $month->format('Y-m'))->values()->all()];
+    }
+
+    /** Which course a class would have from a month on, when nobody has chosen one: half a year's if little of its school year is left. */
+    private static function suggested(SchoolClass $class, array $outlook): string
+    {
+        return AutomationCourses::suggested((int) optional(optional($class->grade)->level)->sort_order, $outlook['months']->count() - count($outlook['off']));
+    }
+
+    /**
+     * For the page where a plan is given: what it would find in a class from each of these months on, and the first one's
+     * class days (daysByMonth), from today on if it is this one.
+     *
+     * @param Carbon[] $firsts
+     * @return array<string, array{first: Carbon, months: Collection, off: string[], course: string, days: ?array}>
+     */
+    public static function prospects(SchoolClass $class, array $firsts): array
+    {
+        $days = self::daysByMonth($class, today(), collect($firsts)->max()->copy()->addMonths(24)->endOfMonth());
+
+        return array_map(function (Carbon $first) use ($class, $days) {
+            $outlook = self::outlook($class, $first, true, $days);
+
+            return $outlook + ['course' => self::suggested($class, $outlook), 'days' => $days[$outlook['first']->format('Y-m')] ?? null];
+        }, $firsts);
     }
 
     /** The plan's activities: the High one, then the Low ones; one that is no longer in the catalogue is left out. */
@@ -208,16 +299,114 @@ class SpendingAutomation
 
     // ── Turning it on and off ───────────────────────────────────────
 
-    /** Gives a class a plan from a month on, instead of what it had from then on. */
-    public static function turnOn(SchoolClass $class, int $plan, Carbon $first, ?int $adminId = null): void
+    /**
+     * Gives a class a plan from a month on, instead of what it had from then on: a course (null: the one for the months it
+     * has left), for so many minutes a month. The first month it begins in, once the holidays are over.
+     */
+    public static function turnOn(SchoolClass $class, int $plan, Carbon $first, ?int $adminId = null, ?string $course = AutomationCourses::FIRST, int $minutes = 30): Carbon
     {
         $grade = $class->grade;
-        $months = self::months($plan, $first, SchoolYear::startMonth($grade, $class->sid), SchoolYear::endMonth($grade, $class->sid), $grade?->grade_level_id);
+        $order = (int) optional($grade?->level)->sort_order;
+        $outlook = self::outlook($class, $first);
+        $course = AutomationCourses::of($order, $course ?? self::suggested($class, $outlook));
 
-        self::replace($class, $first->format('Y-m'), $months->map(fn ($m) => [
-            'month' => $m['month'], 'plan' => $plan, 'activity_id' => $m['activity']?->id, 'spending4' => $m['spending4'], 'npo_id' => $m['npo']?->id,
-            'others' => AutomationActivities::ids($m['others']),
-        ]), $adminId);
+        self::replace($class, $outlook['first']->format('Y-m'), self::rows($class, $plan, $outlook, $course, $minutes), $adminId);
+        if (AutomationCourses::isNew($course)) {
+            self::beginIn($class, $outlook['first']);
+        }
+
+        return $outlook['first'];
+    }
+
+    /** A plan's months for a class, as they are kept. $outlook: outlook()'s. */
+    private static function rows(SchoolClass $class, int $plan, array $outlook, string $course, int $minutes, int $after = 0, array $had = []): Collection
+    {
+        $grade = $class->grade;
+
+        return self::months($plan, $outlook['first'], SchoolYear::startMonth($grade, $class->sid), SchoolYear::endMonth($grade, $class->sid), $grade?->grade_level_id,
+            $course, $minutes, $outlook['off'], $after, $had)->map(fn ($m) => [
+                'month' => $m['month'], 'plan' => $plan, 'number' => $m['number'], 'activity_id' => $m['activity']?->id, 'spending4' => $m['spending4'], 'npo_id' => $m['npo']?->id,
+                'others' => AutomationActivities::ids($m['others']), 'course' => $course, 'minutes' => $minutes,
+            ]);
+    }
+
+    /**
+     * A new class that begins in the middle of its school year has its Month 1 then: its questions of the day go with it
+     * (SchoolMonthSetting::monthSinceItBegan). A class whose students had their accounts before goes on as it was.
+     */
+    private static function beginIn(SchoolClass $class, Carbon $first): void
+    {
+        $opened = DB::table('bank_accounts')->join('users', 'users.id', '=', 'bank_accounts.student_id')->where('users.role', 4)->where('users.grade', $class->id)->min('bank_accounts.created_at');
+        if (!$opened || substr($opened, 0, 7) >= $first->format('Y-m')) {
+            // not save(): the class can come with what a page says of it, which isn't in its table
+            SchoolClass::whereKey($class->id)->update(['first_month' => $class->beginIn($first)->first_month]);
+            $class->syncOriginalAttribute('first_month');
+        }
+    }
+
+    /**
+     * The school's year or its holidays have changed: the months that haven't begun are shared out again, after the ones
+     * the class has had. Months an admin has changed stay as they are.
+     *
+     * @return ?bool whether they were; null when there was nothing to change
+     */
+    public static function rearrange(SchoolClass $class, ?int $adminId = null): ?bool
+    {
+        $all = ClassSpendingMonth::where('class_id', $class->id)->orderBy('month')->get();
+        $next = $all->filter(fn ($row) => !$row->applied_at && !$row->isPast())->values();
+        if ($next->isEmpty() || !self::covers($class)) {
+            return null;
+        }
+        $before = $all->filter(fn ($row) => $row->number && $row->month < $next[0]->month)->values();
+        $after = optional($next->first(fn ($row) => $row->number))->number === 1 ? 0 : (int) optional($before->last())->number;
+        $had = $after ? $before->slice(-$after)->pluck('activity_id')->filter()->values()->all() : [];
+        $row = $next[0];
+
+        $rows = self::rows($class, $row->plan, self::outlook($class, $row->start(), false), $row->course, $row->minutes, $after, $had);
+        if ($rows->pluck('number', 'month')->all() === $next->pluck('number', 'month')->all()) {
+            return null;
+        }
+        if ($next->contains(fn ($one) => $one->by_hand)) {
+            return false;
+        }
+        self::replace($class, $row->month, $rows, $adminId ?? $row->created_by);
+
+        return true;
+    }
+
+    /**
+     * rearrange() for some classes.
+     *
+     * @return array{again: string[], kept: string[]} the names of those shared out again, and of those left as an admin had put them
+     */
+    public static function rearrangeAll(Collection $classes, ?int $adminId = null): array
+    {
+        $names = ['again' => [], 'kept' => []];
+        foreach ($classes as $class) {
+            $again = self::rearrange($class, $adminId);
+            if ($again !== null) {
+                $names[$again ? 'again' : 'kept'][] = $class->name;
+            }
+        }
+
+        return $names;
+    }
+
+    /**
+     * rearrange() for a whole school, after its year or its holidays have changed: what to tell the admin of the classes
+     * shared out again, and of those left as they were ('' when there are none).
+     *
+     * @return array{0: string, 1: string}
+     */
+    public static function followSchool($schoolId, ?int $adminId = null): array
+    {
+        $plans = self::rearrangeAll(SchoolClass::with('grade.level')->where('sid', $schoolId)->orderBy('name')->get(), $adminId);
+        $has = fn (array $classes) => implode(', ', $classes) . (count($classes) === 1 ? ' has' : ' have');
+
+        return [
+            $plans['again'] ? $has($plans['again']) . ' the months of the automation shared out again.' : '',
+            $plans['kept'] ? $has($plans['kept']) . ' months changed by hand, so that plan stays as it was. To share it out again, give it once more in Automation.' : '',
+        ];
     }
 
     /** Another class's months from this one on, as they have been changed. */
@@ -225,7 +414,7 @@ class SpendingAutomation
     {
         $rows = ClassSpendingMonth::where('class_id', $from->id)->where('month', '>=', now()->format('Y-m'))->orderBy('month')->get();
         if ($rows->isNotEmpty()) {
-            self::replace($to, $rows->first()->month, $rows->map(fn ($row) => $row->only(['month', 'plan', 'activity_id', 'spending4', 'npo_id', 'others'])), $adminId);
+            self::replace($to, $rows->first()->month, $rows->map(fn ($row) => $row->only(['month', 'plan', 'number', 'activity_id', 'spending4', 'npo_id', 'others', 'course', 'minutes', 'by_hand'])), $adminId);
         }
     }
 
@@ -275,20 +464,22 @@ class SpendingAutomation
     private static function apply(ClassSpendingMonth $row, bool $byAdmin = false, array $given = []): bool
     {
         $class = $row->schoolClass;
-        if (!self::covers($class)) {
-            return false; // moved up to the Intermediate meanwhile
+        if (!self::covers($class) || $row->isHoliday()) {
+            return false; // moved up to the Intermediate meanwhile, or nothing to give
         }
         [$first, $last, $days] = self::freeDays($class, today()->max($row->start()));
         if (!$first || (!$byAdmin && $days < self::MIN_DAYS)) {
-            return false; // on Autopilot: asked again tomorrow, in case it is cancelled
+            return false; // holidays or Autopilot: asked again tomorrow, in case that is changed
         }
+
+        $opens = self::openings($row, $class, $first);
 
         $wanted = array_filter([
             $row->activity ? $row->activity->slot()[0] : null => ['activity_id' => $row->activity_id, 'activitys' => true],
             $row->npo_id ? DonationService::KEY : null => [],
         ], fn ($key) => $key !== '', ARRAY_FILTER_USE_KEY);
 
-        DB::transaction(function () use ($row, $class, $wanted, $first, $last, $given) {
+        DB::transaction(function () use ($row, $class, $wanted, $first, $last, $given, $opens) {
             foreach (self::PARTS as $key => [$title, $description]) {
                 // changed in the middle of the month: what stays the same keeps its first day
                 if ($row->applied_at && isset($wanted[$key]) && DB::table('mba_position')->where('cid', $class->id)->where('activity_key', $key)
@@ -308,13 +499,30 @@ class SpendingAutomation
             foreach (array_keys(array_diff_key($given, $others)) as $code) {
                 AutomationActivities::take($class, $code);
             }
-            foreach ($others as $code => $position) {
-                AutomationActivities::give($class, $code, $position, $first, $last, $row->created_by);
+            foreach ($others as $code => $place) {
+                $visit = AutomationActivities::visit($place);
+                AutomationActivities::give($class, $code, $visit ? 'required' : 'optional', $opens[max(1, $visit)] ?? end($opens), $last, $row->created_by);
             }
             $row->update(['applied_at' => now()]);
         });
 
         return true;
+    }
+
+    /**
+     * The day each visit's activities open: the first one's at once, the others a week apart - closer together when
+     * the class begins, or comes back from its holidays, with few days left, and all at once in the month's last week.
+     *
+     * @return array<int, Carbon> visit => day
+     */
+    private static function openings(ClassSpendingMonth $row, SchoolClass $class, Carbon $first): array
+    {
+        $visits = AutomationCourses::VISITS[$row->minutes] ?? 1;
+        // changed in the middle of the month: its visits stay where they were, from the day the class began it
+        [$from, , $days] = self::freeDays($class, $row->applied_at ? $row->start()->max($row->created_at->copy()->startOfDay()) : $first);
+        $step = $days <= self::VISIT_EVERY ? 0 : max(1, min(self::VISIT_EVERY, intdiv($days, $visits)));
+
+        return collect(range(1, $visits))->mapWithKeys(fn ($visit) => [$visit => $first->copy()->max($from->copy()->addDays($step * ($visit - 1)))])->all();
     }
 
     /**
@@ -332,31 +540,38 @@ class SpendingAutomation
     }
 
     /**
-     * The days of a month, from one on, that the class isn't on Autopilot: a day counts as Autopilot
-     * when every student of the class is on it.
+     * The days that a class has class, by month: not its school's holidays, nor the days every student of the class is on
+     * Autopilot.
      *
-     * @return array{0: ?Carbon, 1: ?Carbon, 2: int} the first, the last and how many
+     * @return array<string, array{0: Carbon, 1: Carbon, 2: int}> "2027-02" => the first, the last and how many
      */
-    private static function freeDays(SchoolClass $class, Carbon $from): array
+    public static function daysByMonth(SchoolClass $class, Carbon $from, Carbon $to): array
     {
-        $first = $from->copy()->startOfDay();
-        $last = $from->copy()->endOfMonth()->startOfDay();
-        $month = $from;
-        $students = DB::table('users')->where('role', 4)->where('grade', $class->id)->pluck('id');
-        $periods = AutopilotPeriod::overlappingMonth($month->year, $month->month)->whereIn('student_id', $students)->get();
-
-        $free = [];
-        for ($day = $first->copy(); $day->lte($last); $day->addDay()) {
-            $away = $periods->filter(fn ($p) => $p->start_date->lte($day) && $p->end_date->gte($day))->pluck('student_id')->unique()->count();
-            if ($students->isEmpty() || $away < $students->count()) {
-                $free[] = $day->copy();
-            }
+        $days = SchoolCalendar::classDays($class->grade, $class->sid, $from, $to);
+        $students = $days ? DB::table('users')->where('role', 4)->where('grade', $class->id)->pluck('id') : collect();
+        $periods = $students->isEmpty() ? collect() : AutopilotPeriod::where('status', 'active')->whereIn('student_id', $students)
+            ->where('start_date', '<=', $to->toDateString())->where('end_date', '>=', $from->toDateString())->get();
+        if ($periods->isNotEmpty()) {
+            $days = array_filter($days, fn (Carbon $day) => $periods->filter(fn ($p) => $p->start_date->lte($day) && $p->end_date->gte($day))
+                ->pluck('student_id')->unique()->count() < $students->count());
         }
 
-        return [$free[0] ?? null, $free ? end($free) : null, count($free)];
+        return collect($days)->groupBy(fn (Carbon $day) => $day->format('Y-m'))->map(fn ($some) => [$some->first(), $some->last(), $some->count()])->all();
     }
 
-    /** Whether the class is on Autopilot for (nearly) the whole month: the automation gives it nothing. */
+    /** The same from a day to the end of its month. @return array{0: ?Carbon, 1: ?Carbon, 2: int} */
+    private static function freeDays(SchoolClass $class, Carbon $from): array
+    {
+        return self::daysByMonth($class, $from, $from->copy()->endOfMonth())[$from->format('Y-m')] ?? [null, null, 0];
+    }
+
+    /** The last day this month has for a class: what it is given now can be done until then. */
+    public static function lastDay(SchoolClass $class): Carbon
+    {
+        return self::freeDays($class, today())[1] ?? now()->endOfMonth();
+    }
+
+    /** Whether a month is holidays for the class, or nearly all of it: the automation gives it nothing. */
     public static function onHoliday(SchoolClass $class, Carbon $month): bool
     {
         return self::freeDays($class, $month->copy()->startOfMonth())[2] < self::MIN_DAYS;

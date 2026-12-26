@@ -4,7 +4,7 @@
 
 @section('content')
 @push('styles')
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+@include('partials.fonts', ['of' => ['nunito', 'inter']])
 
 <style>
   /* ============================================================

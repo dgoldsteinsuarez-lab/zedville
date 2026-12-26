@@ -38,6 +38,112 @@ cam = { from: [0, 3.6, 14], at: [.08, 1.17, 0], fov: 14.6, sun: [-6, 11, 9], sun
   boll(.05, 1.98, 0, 1.0); boll(-1.0, 1.52, .15, .84); boll(1.08, 1.42, .2, .84);
   const leaf = (x, y, z, r, k) => { const L = ball(s, .4 * k, '#4FAE62', x, y, z, 1, .1, .55); L.rotation.set(.5, 0, r); }; leaf(-.36, .56, .1, .55, 1); leaf(.38, .46, .12, -.5, 1.05); }
 cam = { from: [0, 3.4, 14], at: [.03, 1.35, 0], fov: 15.6, sun: [-6, 11, 9], sunI: 2.9, skyI: .9, sat: 1.12, clear: true };
+
+//// idomino
+{ const g = G(), pips = { 1: [[0, 0]], 2: [[-.2, .2], [.2, -.2]], 3: [[-.2, .2], [0, 0], [.2, -.2]], 4: [[-.2, .2], [.2, .2], [-.2, -.2], [.2, -.2]], 5: [[-.2, .2], [.2, .2], [0, 0], [-.2, -.2], [.2, -.2]] };
+  const tile = (c, a, b) => { const t = G(), m = pm(c, { roughness: .3, clearcoat: .7 }), w = pm('#FFFFFF', { roughness: .4 }); bx(t, .3, 1.95, .98, m, .15, 0, 0, .07);
+    bx(t, .015, .05, .76, w, .307, .95, 0, .005); [[a, 1.42], [b, .5]].forEach(([n, y]) => pips[n].forEach(([p, q]) => ball(t, .085, w, .3, y + q, p, .35, 1, 1))); return t; };
+  [['#E2483D', 1, 2, -1.05], ['#F0A02E', 3, 1, -.8], ['#F6C945', 2, 4, -.55], ['#1FA57E', 5, 3, -.26], ['#2F8FD6', 4, 5, 0]].forEach(([c, a, b, r], i) => { const t = tile(c, a, b); t.position.set(-1.75 + i * .82, .02, 0); t.rotation.z = r * .8; g.add(t); });
+  g.rotation.y = -.72; s.add(g); }
+cam = { from: [0, 4.4, 14], at: [.05, .86, 0], fov: 15.6, sun: [-6, 11, 9], sunI: 3.1, skyI: .85, sat: 1.14, clear: true };
+
+//// igate
+{ const box20 = c => { const g = G(), m = pm(c, { roughness: .42, clearcoat: .35 }), d = pm(c, { roughness: .6 }); bx(g, 2.3, 1.02, 1.02, m, 0, 0, 0, .04);
+    for (let i = 0; i < 9; i++) bx(g, .07, .86, .05, d, -.96 + i * .24, .08, .52, .015); bx(g, 2.34, .07, 1.06, d, 0, 0, 0, .02); bx(g, 2.34, .07, 1.06, d, 0, .97, 0, .02); return g; };
+  const g = G(); put(g, box20('#2F8FD6'), -1.0, -.9, .04); put(g, box20('#F0A02E'), 1.42, -1.0, -.03); put(g, box20('#1FA57E'), .15, -.95, .02, 1, 1.05);
+  bx(g, .46, 1.15, .46, pm('#F5F7F8', { roughness: .4, clearcoat: .5 }), -1.75, 0, 1.0, .08); bx(g, .5, .16, .5, pm('#E2483D', { roughness: .4, clearcoat: .5 }), -1.75, .5, 1.0, .05); ball(g, .13, glow('#FF6A3D', .9), -1.75, 1.24, 1.0);
+  const arm = G(), R = pm('#E2483D', { roughness: .35, clearcoat: .6 }), Wt = pm('#FFFFFF', { roughness: .35, clearcoat: .6 }); for (let i = 0; i < 9; i++) bx(arm, .425, .17, .12, i % 2 ? Wt : R, .2 + i * .425, 0, 0, .02);
+  bx(arm, .5, .3, .2, pm('#3C4A53', { roughness: .5 }), -.18, -.06, 0, .04); arm.position.set(-1.72, .86, 1.3); arm.rotation.z = .3; g.add(arm); g.rotation.y = .28; s.add(g); }
+cam = { from: [0, 4.0, 15], at: [0, 1.06, 0], fov: 17.8, sun: [-6, 11, 9], sunI: 3.1, skyI: .85, sat: 1.14, clear: true };
+
+//// ipatent
+{ const g = G(), amber = pm('#E8862B', { roughness: .16, clearcoat: 1 }), white = pm('#FFFFFF', { roughness: .4, clearcoat: .5 });
+  cyl(g, .95, .95, 2.0, amber, -.35, 0, 0, undefined, 72); cyl(g, .72, .95, .26, amber, -.35, 2.0, 0, undefined, 72); cyl(g, .8, .8, .52, white, -.35, 2.24, 0, undefined, 72);
+  for (let i = 0; i < 40; i++) { const a = i / 40 * 6.283; bx(g, .045, .44, .045, white, -.35 + Math.cos(a) * .8, 2.28, Math.sin(a) * .8, .015); }
+  cyl(g, .965, .965, 1.1, pm('#FFFDF6', { roughness: .6 }), -.35, .42, 0, undefined, 72); cyl(g, .97, .97, .16, pm('#1FA57E', { roughness: .5 }), -.35, 1.36, 0, undefined, 72);
+  const pill = (a, b, x, z, r) => { const p = G(); caps(p, .17, .24, a, -.1, .17, 0, 0, Math.PI / 2); caps(p, .172, .12, b, .12, .17, 0, 0, Math.PI / 2); p.position.set(x, 0, z); p.rotation.y = r; g.add(p); };
+  pill('#E2483D', '#FFFFFF', -1.1, 1.3, .5); pill('#2F8FD6', '#FFFFFF', -.1, 1.55, -.35);
+  const L = G(), steel = pm('#C9D2D8', { metalness: .85, roughness: .25 }), dark = pm('#4A3A16', { roughness: .6 }); add(L, new THREE.TorusGeometry(.36, .1, 18, 48, Math.PI), steel, 0, 1.0, 0); [-1, 1].forEach(k => cyl(L, .1, .1, .42, steel, k * .36, .62, 0));
+  bx(L, 1.25, .98, .5, GOLD, 0, -.2, 0, .12); add(L, new THREE.CylinderGeometry(.12, .12, .04, 36), dark, 0, .36, .26, Math.PI / 2); bx(L, .1, .28, .04, dark, 0, .06, .26, .02);
+  L.position.set(.95, .22, 1.0); L.rotation.y = -.16; g.add(L); g.rotation.y = .12; s.add(g); }
+cam = { from: [0, 3.6, 14], at: [0, 1.3, 0], fov: 15.8, sun: [-6, 11, 9], sunI: 3.1, skyI: .85, sat: 1.14, clear: true };
+
+//// iship
+{ const g = G(), sh = (k, l) => { const p = new THREE.Shape(); p.moveTo(-2.3 * l, -.62 * k); p.lineTo(1.35 * l, -.62 * k); p.quadraticCurveTo(2.15 * l, -.5 * k, 2.62 * l, 0); p.quadraticCurveTo(2.15 * l, .5 * k, 1.35 * l, .62 * k); p.lineTo(-2.3 * l, .62 * k); p.closePath(); return p; };
+  const deck = (k, l, h, y, m) => slab(g, sh(k, l), h, m, 0, y + h / 2, 0, .04).rotation.x = -Math.PI / 2;
+  deck(.9, .93, .4, 0, pm('#C8402F', { roughness: .4, clearcoat: .5 })); deck(1.0, .98, .5, .42, pm('#21466B', { roughness: .35, clearcoat: .7 })); deck(1.02, 1.0, .07, .92, pm('#FFFFFF', { roughness: .4 }));
+  const cs = ['#F0A02E', '#1FA57E', '#2F8FD6', '#E2483D', '#F6C945', '#6C5CC4', '#1FA57E', '#F0A02E', '#E2483D', '#2F8FD6', '#1FA57E', '#F6C945'], one = (c, x, y, z) => { const m = pm(c, { roughness: .45, clearcoat: .35 }), d = pm(c, { roughness: .7 }); bx(g, .86, .4, .5, m, x, y, z, .025); for (let i = 0; i < 5; i++) bx(g, .035, .32, .03, d, x - .32 + i * .16, y + .04, z + .25, .01); };
+  let n = 0; for (let x = 0; x < 3; x++) for (let z = 0; z < 2; z++) for (let y = 0; y < (x === 1 ? 3 : 2); y++) one(cs[(n++ * 5) % 12], -.92 + x * .92, 1.0 + y * .42, -.27 + z * .54);
+  const W = pm('#FFFFFF', { roughness: .4, clearcoat: .4 }), D = pm('#2B4457', { roughness: .15, clearcoat: 1 }); bx(g, .62, 1.35, 1.1, W, -1.86, .98, 0, .05); bx(g, .68, .24, 1.16, D, -1.86, 1.92, 0, .04); bx(g, .74, .07, 1.3, W, -1.86, 2.31, 0, .03); for (let i = 0; i < 3; i++) bx(g, .64, .1, .9, D, -1.86, 1.16 + i * .24, .02, .02);
+  cyl(g, .13, .15, .42, pm('#F0A02E', { roughness: .4 }), -2.0, 2.36, 0); cyl(g, .135, .135, .1, pm('#33424B'), -2.0, 2.68, 0);
+  g.rotation.y = -.5; s.add(g); }
+cam = { from: [0, 4.6, 15], at: [.02, 1.12, 0], fov: 18.4, sun: [-6, 11, 9], sunI: 3.1, skyI: .85, sat: 1.14, clear: true };
+
+//// iwasher
+{ const g = G(), W = pm('#FFFFFF', { roughness: .3, clearcoat: .7 }), P = pm('#E4EDF1', { roughness: .4, clearcoat: .5 }), D = pm('#1E3442', { roughness: .06, clearcoat: 1 }), C = pm('#C4D0D7', { metalness: .75, roughness: .22 });
+  bx(g, 2.2, 2.5, 1.9, W, 0, .08, 0, .13); bx(g, 2.06, .44, .06, P, 0, 2.02, .94, .03); bx(g, .62, .24, .05, W, -.64, 2.12, .97, .03); bx(g, .26, .05, .06, C, -.64, 2.2, .99, .02);
+  add(g, new THREE.CylinderGeometry(.155, .155, .12, 48), C, .1, 2.24, 1.0, Math.PI / 2); bx(g, .52, .2, .04, glow('#2FD3AE', .75), .66, 2.14, .97, .03);
+  add(g, new THREE.TorusGeometry(.7, .125, 28, 96), C, 0, 1.08, .96); ball(g, .63, D, 0, 1.08, .9, 1, 1, .36);
+  [['#F0A02E', -.2, .9, .2], ['#E2483D', .16, .86, .19], ['#2F8FD6', 0, .98, .22], ['#1FA57E', -.3, 1.1, .13], ['#F6C945', .3, 1.08, .13]].forEach(([c, x, y, r]) => ball(g, r, pm(c, { roughness: .7 }), x, y, 1.02, 1.15, .7, .5));
+  [-.88, .88].forEach(x => cyl(g, .11, .13, .1, '#33424B', x, 0, .72)); g.rotation.y = -.44; s.add(g); }
+cam = { from: [0, 4.2, 14], at: [0, 1.29, 0], fov: 14.8, sun: [-6, 11, 9], sunI: 3.0, skyI: .85, sat: 1.14, clear: true };
+
+//// isteel
+{ const g = G(), S1 = pm('#C3CDD4', { metalness: .72, roughness: .27 }), S2 = pm('#97A5AF', { metalness: .72, roughness: .34 }), B = pm('#F0A02E', { roughness: .5 }), WD = WOOD();
+  const ring = (a, b, w, m) => { const e = new THREE.LatheGeometry([[a, -w / 2], [b, -w / 2], [b, w / 2], [a, w / 2], [a, -w / 2]].map(p => new THREE.Vector2(...p)), 96).toNonIndexed(); e.computeVertexNormals(); const q = e.attributes.normal, p = e.attributes.position; for (let i = 0; i < q.count; i++) if (Math.abs(q.getY(i)) < .5) { const x = p.getX(i), z = p.getZ(i), l = Math.hypot(x, z) || 1, s = Math.sign(q.getX(i) * x + q.getZ(i) * z) || 1; q.setXYZ(i, s * x / l, 0, s * z / l); } e.rotateX(Math.PI / 2); return new THREE.Mesh(e, m); };
+  const coil = (x, y, z, k, ry) => { const c = G(); for (let i = 0; i < 9; i++) { const r = .42 + i * .068, m = ring(r, r + .058, 1.25 - (i % 3) * .03, i % 2 ? S2 : S1); c.add(m); } [-.3, .3].forEach(q => { const m = ring(1.02, 1.045, .12, B); m.position.z = q; c.add(m); }); c.position.set(x, y, z); c.scale.setScalar(k); c.rotation.y = ry; g.add(c); };
+  coil(-.98, 1.16, 0, 1, .62); coil(1.12, 1.16, -.15, 1, .62); coil(.12, 2.72, -.1, .84, .62);
+  [-.62, .62].forEach(z => bx(g, 4.1, .13, .2, WD, 0, 0, z, .03)); s.add(g); }
+cam = { from: [0, 4.4, 15], at: [.05, 1.76, 0], fov: 17.2, sun: [-6, 11, 9], sunI: 3.3, skyI: .95, sat: 1.12, clear: true };
+
+//// iore
+{ const g = G(), St = pm('#6E8797', { roughness: .4, metalness: .25, clearcoat: .4 }), Dk = pm('#2F3D46', { roughness: .5, metalness: .3 }), Y = pm('#F0A02E', { roughness: .45, clearcoat: .4 });
+  const S = shape([[-1.25, 0], [1.25, 0], [1.62, 1.12], [-1.62, 1.12]]); slab(g, S, 1.7, St, 0, .62, 0, .05); bx(g, 3.4, .13, 1.96, Y, 0, 1.68, 0, .05); [.92, 1.28].forEach(y => bx(g, 2.62 + (y - .6) * .62, .1, .07, Dk, 0, y, .9, .02)); bx(g, 2.3, .16, 1.5, Dk, 0, .46, 0, .04);
+  [[-.8, .95], [.8, .95], [-.8, -.95], [.8, -.95]].forEach(([x, z]) => { add(g, new THREE.CylinderGeometry(.4, .4, .16, 48), Dk, x, .4, z, Math.PI / 2); add(g, new THREE.CylinderGeometry(.15, .15, .2, 32), Y, x, .4, z * 1.02, Math.PI / 2); });
+  const rock = (r, c, x, y, z) => { const e = new THREE.IcosahedronGeometry(r, 1), p = e.attributes.position, seen = {}; for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map(v => v.toFixed(2)).join(); const q = seen[k] ??= .8 + rnd() * .36; p.setXYZ(i, p.getX(i) * q, p.getY(i) * q, p.getZ(i) * q); } e.computeVertexNormals(); const m = add(g, e, pm(c, { roughness: .55, flatShading: true, clearcoat: .25 }), x, y, z); m.rotation.set(rnd() * 3, rnd() * 3, 0); };
+  const Cs = ['#D9743F', '#3FA58A', '#9C6B4E', '#E08A55', '#2F8F78', '#B4633A']; let n = 0; for (const [y, w, d, k] of [[1.75, 1.2, .55, 11], [2.12, .85, .4, 7], [2.45, .42, .2, 3]]) for (let i = 0; i < k; i++) { const a = i / k * 6.283 + y; rock(.4 + rnd() * .1, Cs[n++ % 6], Math.cos(a) * w, y, Math.sin(a) * d); } rock(.5, '#D9743F', 0, 1.95, .1);
+  g.rotation.y = -.5; s.add(g); }
+cam = { from: [0, 4.6, 15], at: [0, 1.36, 0], fov: 16.4, sun: [-6, 11, 9], sunI: 3.2, skyI: .9, sat: 1.16, clear: true };
+
+//// iwire
+{ const g = G(), Cu = pm('#D2713F', { roughness: .24, metalness: .45, clearcoat: .5 }), Cl = pm('#E79762', { roughness: .24, metalness: .4, clearcoat: .5 }), WD = WOOD('#D9A56C', '#B9834C');
+  const disc = z => { add(g, new THREE.CylinderGeometry(1.3, 1.3, .17, 96), WD, 0, 0, z, Math.PI / 2); add(g, new THREE.TorusGeometry(1.28, .05, 14, 96), WOOD('#B9763F', '#8F5528'), 0, 0, z); add(g, new THREE.CylinderGeometry(.22, .22, .2, 40), pm('#33424B', { roughness: .5 }), 0, 0, z, Math.PI / 2); };
+  disc(-.84); disc(.84); for (let i = 0; i < 15; i++) add(g, new THREE.TorusGeometry(.98, .058, 14, 96), i % 2 ? Cl : Cu, 0, 0, -.7 + i * .1); add(g, new THREE.CylinderGeometry(.95, .95, 1.5, 60), Cu, 0, 0, 0, Math.PI / 2);
+  g.rotation.y = .62; g.position.y = 1.32; s.add(g); const e = new THREE.CatmullRomCurve3([[.3, .36, .8], [.9, .12, 1.25], [1.6, .1, 1.1], [2.0, .1, .5], [1.75, .28, .1]].map(p => new THREE.Vector3(...p))); add(s, new THREE.TubeGeometry(e, 80, .06, 16), Cl); }
+cam = { from: [0, 4.0, 14], at: [.34, 1.28, 0], fov: 16.6, sun: [-6, 11, 9], sunI: 3.2, skyI: .9, sat: 1.16, clear: true };
+
+//// imotor
+{ const g = G(), B = pm('#2F8FD6', { roughness: .32, clearcoat: .6 }), D = pm('#1F6FB0', { roughness: .4, clearcoat: .4 }), S1 = pm('#D3DBE0', { metalness: .8, roughness: .2 }), Dk = pm('#33424B', { roughness: .5 }), Cu = pm('#D2713F', { roughness: .24, metalness: .45, clearcoat: .5 });
+  add(g, new THREE.CylinderGeometry(.92, .92, 2.0, 80), B, -.25, 0, 0, 0, 0, Math.PI / 2); for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, f = bx(g, 1.72, .15, .055, D, 0, 0, 0, .02); f.position.set(-.25, Math.cos(a) * .97, Math.sin(a) * .97); f.rotation.x = a; }
+  add(g, new THREE.CylinderGeometry(1.03, 1.03, .16, 80), D, -1.24, 0, 0, 0, 0, Math.PI / 2); add(g, new THREE.CylinderGeometry(1.03, 1.03, .16, 80), D, .72, 0, 0, 0, 0, Math.PI / 2);
+  add(g, new THREE.TorusGeometry(.62, .19, 20, 72), Cu, .86, 0, 0, 0, Math.PI / 2); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; add(g, new THREE.TorusGeometry(.2, .035, 10, 30), pm('#E79762', { roughness: .24, metalness: .4 }), .86, Math.cos(a) * .62, Math.sin(a) * .62, a, 0, 0); }
+  add(g, new THREE.CylinderGeometry(.3, .36, .3, 48), S1, .96, 0, 0, 0, 0, Math.PI / 2); add(g, new THREE.CylinderGeometry(.15, .15, 1.1, 48), S1, 1.45, 0, 0, 0, 0, Math.PI / 2); bx(g, .7, .3, .6, Dk, -.3, .92, 0, .06); bx(g, 1.8, .14, 1.7, Dk, -.25, -1.16, 0, .04); [-.55, .55].forEach(z => bx(g, 1.3, .3, .2, B, -.25, -1.06, z, .04));
+  g.rotation.y = -.62; g.position.y = 1.16; s.add(g); }
+cam = { from: [0, 4.2, 14], at: [.1, 1.12, 0], fov: 15.2, sun: [-6, 11, 9], sunI: 3.1, skyI: .9, sat: 1.14, clear: true };
+
+//// ifan
+{ const g = G(), W = pm('#FFFFFF', { roughness: .3, clearcoat: .7 }), T = pm('#00A47D', { roughness: .3, clearcoat: .8 }), Tl = pm('#7FDCC3', { roughness: .25, clearcoat: .8 }), C = pm('#DCE4E8', { metalness: .55, roughness: .25 }), GD = pm('#F6B73C', { roughness: .3, clearcoat: .8 });
+  cyl(g, .82, .9, .16, W, 0, 0, 0, undefined, 72); cyl(g, .6, .8, .1, T, 0, .16, 0, undefined, 72); cyl(g, .1, .13, 1.0, W, 0, .22, 0); [-.3, 0, .3].forEach((x, i) => ball(g, .07, [GD, W, W][i], x, .29, .56, 1, .5, 1));
+  const h = G(); add(h, new THREE.CylinderGeometry(.36, .3, .62, 56), W, 0, 0, -.38, Math.PI / 2); [0, 1, 2].forEach(i => { const a = i / 3 * 6.283 + .4, p = new THREE.Shape(); p.moveTo(-.1, .2); p.bezierCurveTo(-.55, .5, -.5, 1.12, .05, 1.08); p.bezierCurveTo(.5, 1.02, .36, .5, .12, .2); p.closePath(); const b = slab(h, p, .05, Tl, 0, 0, .06, .02); b.rotation.set(0, .22, a); });
+  ball(h, .25, T, 0, 0, .14, 1, 1, .7); ball(h, .12, GD, 0, 0, .3, 1, 1, .4); add(h, new THREE.TorusGeometry(1.24, .055, 16, 110), W, 0, 0, .1); add(h, new THREE.TorusGeometry(.84, .014, 8, 90), C, 0, 0, .33); add(h, new THREE.TorusGeometry(.44, .014, 8, 70), C, 0, 0, .39);
+  for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(Math.cos(a) * .16, Math.sin(a) * .16, .4), new THREE.Vector3(Math.cos(a) * .9, Math.sin(a) * .9, .42), new THREE.Vector3(Math.cos(a) * 1.24, Math.sin(a) * 1.24, .1)); add(h, new THREE.TubeGeometry(c, 20, .012, 8), C); }
+  h.position.set(0, 2.1, .1); h.rotation.x = -.08; g.add(h); g.rotation.y = -.34; s.add(g); }
+cam = { from: [0, 3.8, 15], at: [0, 1.68, 0], fov: 14.4, sun: [-6, 11, 9], sunI: 3.0, skyI: .9, sat: 1.14, clear: true };
+//// ibrand
+{ const g = G(), W = pm('#FFFFFF', { roughness: .3, clearcoat: .7 }), T = pm('#00A47D', { roughness: .3, clearcoat: .8 }), Tl = pm('#7FDCC3', { roughness: .25, clearcoat: .8 }), C = pm('#DCE4E8', { metalness: .55, roughness: .25 }), GD = pm('#F6B73C', { roughness: .3, clearcoat: .8 });
+  cyl(g, .82, .9, .16, W, 0, 0, 0, undefined, 72); cyl(g, .6, .8, .1, T, 0, .16, 0, undefined, 72); cyl(g, .1, .13, 1.0, W, 0, .22, 0); [-.3, 0, .3].forEach((x, i) => ball(g, .07, [GD, W, W][i], x, .29, .56, 1, .5, 1));
+  const h = G(); add(h, new THREE.CylinderGeometry(.36, .3, .62, 56), W, 0, 0, -.38, Math.PI / 2); [0, 1, 2].forEach(i => { const a = i / 3 * 6.283 + .4, p = new THREE.Shape(); p.moveTo(-.1, .2); p.bezierCurveTo(-.55, .5, -.5, 1.12, .05, 1.08); p.bezierCurveTo(.5, 1.02, .36, .5, .12, .2); p.closePath(); const b = slab(h, p, .05, Tl, 0, 0, .06, .02); b.rotation.set(0, .22, a); });
+  ball(h, .25, T, 0, 0, .14, 1, 1, .7); ball(h, .12, GD, 0, 0, .3, 1, 1, .4); add(h, new THREE.TorusGeometry(1.24, .055, 16, 110), W, 0, 0, .1); add(h, new THREE.TorusGeometry(.84, .014, 8, 90), C, 0, 0, .33); add(h, new THREE.TorusGeometry(.44, .014, 8, 70), C, 0, 0, .39);
+  for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(Math.cos(a) * .16, Math.sin(a) * .16, .4), new THREE.Vector3(Math.cos(a) * .9, Math.sin(a) * .9, .42), new THREE.Vector3(Math.cos(a) * 1.24, Math.sin(a) * 1.24, .1)); add(h, new THREE.TubeGeometry(c, 20, .012, 8), C); }
+  h.position.set(0, 2.1, .1); h.rotation.x = -.08; g.add(h); g.rotation.y = -.26; g.scale.setScalar(.8); g.position.set(-.86, 0, .75); s.add(g);
+  const b = G(), GR = pm('#0B8F6E', { roughness: .45, clearcoat: .35 }), DG = pm('#016950', { roughness: .5 }), L = pm('#FFFDF6', { roughness: .5 });
+  bx(b, 2.3, 3.1, 1.3, GR, 0, 0, 0, .05); bx(b, 2.34, .5, 1.34, DG, 0, 2.62, 0, .05); bx(b, .42, .035, 1.36, pm('#E9C98F', { roughness: .6 }), 0, 3.12, 0, .01);
+  add(b, new THREE.CylinderGeometry(.76, .76, .05, 72), L, .2, 1.72, .67, Math.PI / 2);
+  const st = new THREE.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? .25 : .58, q = i / 10 * 6.283 + Math.PI / 2; st[i ? 'lineTo' : 'moveTo'](Math.cos(q) * r, Math.sin(q) * r); } st.closePath(); slab(b, st, .06, GD, .2, 1.7, .74, .02);
+  bx(b, 1.3, .15, .04, L, .2, .56, .66, .02); bx(b, .86, .11, .04, pm('#7FDCC3', { roughness: .5 }), .2, .3, .66, .02);
+  b.rotation.y = -.2; b.position.set(.92, 0, -.75); s.add(b); }
+cam = { from: [0, 3.9, 15], at: [.02, 1.6, 0], fov: 15.6, sun: [-6, 11, 9], sunI: 3.0, skyI: .9, sat: 1.14, clear: true };
+
 //// mapiso
 { const b = G(), GD = pm('#F6B73C', { roughness: .3, clearcoat: .8 }), ST = pm('#F4E6BE', { roughness: .85 });
   cyl(b, 1.389, 1.389, .04, pm('#C2AC76', { roughness: .9 }), 0, 0, 0, undefined, 120); cyl(b, 1.36, 1.36, .045, ST, 0, 0, 0, undefined, 120);

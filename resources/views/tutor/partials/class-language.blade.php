@@ -5,8 +5,6 @@
 @else
     <span class="badge bg-light text-dark border">Students can switch</span>
 @endif
-@if (($class->language_level ?? 'standard') === 'beginner')
-    <span class="badge bg-info text-dark">Beginner</span>
-@elseif (($class->language_level ?? 'standard') === 'hybrid')
-    <span class="badge bg-success">Hybrid + English</span>
+@if ($badge = \App\Support\LanguageLevel::badge($class->default_language, $class->language_level))
+    <span class="badge bg-info text-dark">{{ $badge }}</span>
 @endif

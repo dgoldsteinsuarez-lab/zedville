@@ -6,7 +6,7 @@
 @php
     $levelPages = ['admin/education/spending-activity*', 'admin/spending/*', 'admin/education/monthly-budget-activity*',
         'admin/education/emergency-fund-account*', 'admin/education/donation*', 'admin/intermediate/*', 'admin/emergencies*', 'admin/level-features*','admin/finhero/activities*', 'admin/finhero/task-activities*', 'admin/login-question',
-        'admin/engagement/*', 'admin/money-factory*', 'admin/hybrid/*'];
+        'admin/engagement/*', 'admin/money-factory*', 'admin/hybrid/*', 'admin/learning/*'];
     $onLevelPage = request()->is(...$levelPages);
     $workingLevel = $onLevelPage ? (int) session(\App\Support\AdminLevel::SESSION) : 0;
     $levelColours = ['#14B8A6', '#22C55E', '#3B82F6', '#8B5CF6', '#334155'];
@@ -54,6 +54,13 @@
                     {{-- Needs, Wants & Savings Match is a tab of FinHero tasks, not an entry of its own (Daniel, 2026-10-31 and 2026-11-03) --}}
                     <li class="nav-item {{ $here('admin/finhero/activities*', 'admin/education/monthly-budget-activity*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/finhero/activities')) }}"><span class="navTxt">FinHero tasks</span></a></li>
                     <li class="nav-item {{ $here('admin/finhero/task-activities*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/finhero/task-activities')) }}"><span class="navTxt">Library</span></a></li>
+                    {{-- the Holistonomy games, the maths, the PISA practice and the IB economics, several at a time (Admin\LearningActivityController, 2026-12-25) --}}
+                    @foreach (['games' => 'Holistonomy games', 'maths' => 'Maths', 'pisa' => 'PISA practice', 'economics' => 'Economics (IB)'] as $section => $sectionName)
+                        @php [$from, $to] = \App\Http\Controllers\Admin\LearningActivityController::SECTIONS[$section]; @endphp
+                        @if ((int) $level->sort_order >= $from && (int) $level->sort_order <= $to)
+                            <li class="nav-item {{ $here('admin/learning/' . $section) ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.learning.index', $section)) }}"><span class="navTxt">{{ $sectionName }}</span></a></li>
+                        @endif
+                    @endforeach
                     <li class="nav-item {{ $here('admin/login-question') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/login-question')) }}"><span class="navTxt">Daily questions</span></a></li>
                     <li class="nav-item {{ $here('admin/engagement/substitute-goods*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.engagement.substitute-goods')) }}"><span class="navTxt">Substitute goods</span></a></li>
                     <li class="nav-item {{ $here('admin/engagement/easy-activities*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.engagement.easy-activities')) }}"><span class="navTxt">Bank activities</span></a></li>

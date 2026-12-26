@@ -3,12 +3,13 @@
 namespace App\Support;
 
 /**
- * Holistonomy's 25 domino chains (Daniel, 2026-12-23: "the activity we did
+ * Holistonomy's 26 domino chains (Daniel, 2026-12-23: "the activity we did
  * about how the economy is connected together, for example, for the price of
  * gas, that affects fertilizer and so on"). Here are their order, their
  * pictures and the step after which each other ending can fall; what they say
  * is in lang/<locale>/holistonomy.php. A picture is an emoji (public/images/
- * icons) or, with a star, one of ours (public/images/holistonomy).
+ * icons) or, with a star, one of ours (public/images/holistonomy). The washing machines
+ * came with his "añadir una subida de aduanas ... cómo afecta" (2026-12-25).
  */
 class Dominoes
 {
@@ -40,6 +41,7 @@ class Dominoes
             'sugar' => ['icon' => '🥤', 'falls' => ['🏛️', '🥤', '🛒', '🧪', '❤️'], 'also' => ['⚽', '💧'], 'after' => [1, 3], 'stays' => '🏷️'],
             'wage' => ['icon' => '🧾', 'falls' => ['⬆️', '💼', '🍽️', '🖥️', '🛍️'], 'also' => ['🏪', '😊'], 'after' => [2, 1], 'stays' => '✂️'],
             'wheat' => ['icon' => '🌾', 'falls' => ['🚧', '🌾', '📈', '🍝', '🍽️'], 'also' => ['🌍', '🏛️'], 'after' => [3, 4], 'stays' => '🍜'],
+            'washers' => ['icon' => '🧺', 'falls' => ['🛃', '🏷️', '🏭', '👕', '💸'], 'also' => ['👷', '🏛️'], 'after' => [2, 1], 'stays' => '📉'],
         ],
         'mining' => [
             'copper' => ['icon' => '*copper', 'falls' => ['⚖️', '👷', '🚢', '📉', '🏦'], 'also' => ['🔥', '🏪'], 'after' => [1, 2], 'stays' => '💰'],
@@ -72,6 +74,12 @@ class Dominoes
         }
 
         return $chains;
+    }
+
+    /** @return string[] */
+    public static function keys(): array
+    {
+        return array_keys(array_merge(...array_values(self::CHAINS)));
     }
 
     public static function groups(): array

@@ -27,7 +27,6 @@ class User extends Authenticatable
         'password',
         'citizenId',
         'avatar',
-        'age',
         'grade',
         'address',
         'mascot',
@@ -37,6 +36,9 @@ class User extends Authenticatable
         'autopilot_enabled',
         'anonymized_at',
         'preferred_language',
+        // the tutor's choice for this student, null = as the class (App\Support\StudentLanguage)
+        'tutor_language',
+        'tutor_language_level',
         'welcome_seen_at',
     ];
 
@@ -166,6 +168,18 @@ class User extends Authenticatable
     public function isAdminOrTutor(): bool
     {
         return in_array($this->role, [0, 1, 2, 3, '0', '1', '2', '3', 'admin', 'tutor']);
+    }
+
+    /** The link to choose a new password, in the language of the page it is asked from (App\Providers\AuthServiceProvider writes the e-mail). */
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify((new \Illuminate\Auth\Notifications\ResetPassword($token))->locale(app()->getLocale()));
+    }
+
+    /** For a new staff account: shown once to whoever creates it, and changed at the first log-in (must_change_password). */
+    public static function temporaryPassword(): string
+    {
+        return \Illuminate\Support\Str::random(10) . random_int(10, 99) . '!';
     }
 
     /**

@@ -11,6 +11,7 @@ return [
     'supermarket' => 'Supermarkt',
     'bank' => 'Bank',
     'education_finance_department' => 'Abteilung für Finanzbildung',
+    'education_finance_department_hy' => 'Finanzbildung',
 
     'activities_to_do' => 'Offene Aktivitäten',
     'overdue' => 'Überfällig',
@@ -35,8 +36,10 @@ return [
     'mood_this_month' => 'Stimmung diesen Monat',
     'my_mood' => 'Meine Stimmung',
     'city_mood' => 'Stimmung der Stadt',
+    'city_mood_from' => 'Ab 5 Schülern',
     'no_mood_logged' => 'Diesen Monat noch keine Stimmung eingetragen',
     'no_mood_hint' => 'Trag deine Stimmung ein, wenn du Zedville betrittst, um deinen Monatsdurchschnitt zu sehen.',
+    'no_mood_hint_hy' => 'Sag, wie du dich heute fühlst.',
     'mood_high_energy' => 'Viel Energie',
     'mood_low_energy' => 'Wenig Energie',
     'mood_comfortable' => 'wohl',

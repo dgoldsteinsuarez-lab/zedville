@@ -626,18 +626,18 @@
     // ───────────────────────────────────────────────────────────────
     // DOM REFS
     // ───────────────────────────────────────────────────────────────
-    const $ = (id) => document.getElementById(id);
-    const loadingScreen = $("loading-screen");
-    const introScreen   = $("intro-screen");
-    const gameScreen    = $("game-screen");
-    const startButton   = $("start-button");
-    const salaryCard    = $("salary-card");
-    const salaryAmount  = $("salary-amount");
-    const salaryHint    = $("salary-hint");
-    const salaryWrapper = $("salary-wrapper");
-    const feedbackEl    = $("feedback");
-    const levelsEl      = $("levels");
-    const completionEl  = $("completion");
+    const byId = (id) => document.getElementById(id); // not $: that is jQuery, for the menus
+    const loadingScreen = byId("loading-screen");
+    const introScreen   = byId("intro-screen");
+    const gameScreen    = byId("game-screen");
+    const startButton   = byId("start-button");
+    const salaryCard    = byId("salary-card");
+    const salaryAmount  = byId("salary-amount");
+    const salaryHint    = byId("salary-hint");
+    const salaryWrapper = byId("salary-wrapper");
+    const feedbackEl    = byId("feedback");
+    const levelsEl      = byId("levels");
+    const completionEl  = byId("completion");
 
     // ───────────────────────────────────────────────────────────────
     // INITIALIZE
@@ -850,10 +850,10 @@
 
     function updateStatus() {
       const currentApproach = APPROACHES[state.approach];
-      $("status-approach").textContent = zvT(T.common.approach_of, { n: state.approach + 1, total: APPROACHES.length });
-      $("status-points").textContent   = zvT(T.common.points_status, { points: state.completed ? state.earnedPoints : currentApproach.points });
+      byId("status-approach").textContent = zvT(T.common.approach_of, { n: state.approach + 1, total: APPROACHES.length });
+      byId("status-points").textContent   = zvT(T.common.points_status, { points: state.completed ? state.earnedPoints : currentApproach.points });
 
-      const attemptsEl = $("status-attempts");
+      const attemptsEl = byId("status-attempts");
       if (!state.completed && currentApproach.maxAttempts !== Infinity) {
         attemptsEl.classList.remove("hidden");
         attemptsEl.textContent = zvT(T.common.attempts_left, { n: currentApproach.maxAttempts - state.attempts });
@@ -887,13 +887,13 @@
       }).catch(() => {});
 
       const correctLevel = state.correctLevel;
-      $("completion-text").innerHTML = zvT(T.task.complete_text, {
+      byId("completion-text").innerHTML = zvT(T.task.complete_text, {
         salary: zvMoney(state.salary),
         level: `<span style="color:${correctLevel.color};font-weight:800;">${correctLevel.label}</span>`,
         term: correctLevel.term,
       });
-      $("stat-points").textContent   = state.earnedPoints;
-      $("stat-attempts").textContent = state.totalAttempts + 1;
+      byId("stat-points").textContent   = state.earnedPoints;
+      byId("stat-attempts").textContent = state.totalAttempts + 1;
       completionEl.classList.remove("hidden");
     }
   </script>

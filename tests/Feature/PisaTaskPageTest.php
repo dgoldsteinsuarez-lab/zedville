@@ -115,7 +115,7 @@ class PisaTaskPageTest extends TestCase
 
         // the level's own tasks as Daniel chose them, then the PISA tasks (the level's first), then the other levels'
         $this->actingAs($admin)->get('/admin/finhero/activities?level=' . GradeLevel::where('name', 'Intermediate')->value('id'))->assertOk()
-            ->assertSeeInOrder(['How much have I saved?', 'PISA practice', 'Gross and net pay (month 3) · PISA 1–4',
+            ->assertSeeInOrder(['How much have I saved?', 'PISA tasks', 'Gross and net pay (month 3) · PISA 1–4',
                 'Insurance and the excess', 'What is a share?', 'Which is cheaper?', 'Other levels', 'Budget Rule']);
     }
 

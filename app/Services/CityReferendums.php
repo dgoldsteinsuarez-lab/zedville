@@ -119,7 +119,10 @@ class CityReferendums
     /** Every class's (Kernel, daily). */
     public static function openAll(): Collection
     {
-        return SchoolClass::with('grade.level')->get()->map(fn (SchoolClass $class) => self::openDue($class))->filter()->values();
+        $opened = SchoolClass::with('grade.level')->get()->map(fn (SchoolClass $class) => self::openDue($class))->filter()->values();
+        ReferendumActivity::syncOpen();
+
+        return $opened;
     }
 
     /** Until the end of the month or, when little of it is left, of the next one. */
@@ -132,10 +135,13 @@ class CityReferendums
         $id = ['class_id' => $class->id, 'key' => $key, 'start_date' => $from->toDateString()];
         $values = ['status' => 'open', 'end_date' => $end->toDateString()];
         try {
-            return Referendum::updateOrCreate($id, $values + ['question' => ReferendumCatalogue::text($key, 'en')['q'], 'sid' => $class->sid, 'created_by' => $by]);
+            $referendum = Referendum::updateOrCreate($id, $values + ['question' => ReferendumCatalogue::text($key, 'en')['q'], 'sid' => $class->sid, 'created_by' => $by]);
         } catch (QueryException $e) {
             return Referendum::where($id)->firstOrFail(); // another student's page opened it at the same moment
         }
+        ReferendumActivity::sync($referendum); // it is an activity of the class too
+
+        return $referendum;
     }
 
     // ── What the tutor can do with them ─────────────────────────────
@@ -217,9 +223,11 @@ class CityReferendums
         return self::openDue($class);
     }
 
-    /** A referendum's votes and the notices that they were saved. */
+    /** A referendum's votes, the notices that they were saved, its activity and the letters with its result. */
     public static function forget(Referendum $referendum): void
     {
+        ReferendumActivity::remove($referendum);
+        ReferendumResult::takeBack($referendum);
         $votes = $referendum->votes()->pluck('id');
         \App\Models\AppNotification::where('source_type', (new ReferendumVote)->getMorphClass())->whereIn('source_id', $votes)->delete();
         ReferendumVote::whereIn('id', $votes)->delete();

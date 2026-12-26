@@ -12,11 +12,13 @@
         ['Salary bonuses', 'admin/salary-bonuses', ['admin/salary-bonuses*'], '#059669', '<path d="M8 7h8l-8 10h8M8 12h8"/>'],
         ['Exam results', 'admin/exam-results', ['admin/exam-results*'], '#DC2626', '<path d="M7 17v-5M12 17V8M17 17v-6"/>'],
         ['Calendar', 'admin/calendar', ['admin/calendar*'], '#EF4444', '<rect x="5" y="6.5" width="14" height="12" rx="1.5"/><path d="M5 10.5h14M9 4.5v3M15 4.5v3"/>'],
+        // the school's contract, the letter for the families and the sheet for its records, in a page of their own
+        ['Data protection', 'admin/data-protection', [], '#475569', '<path d="M12 4.5l6 2.2v5c0 4-2.6 6.6-6 8-3.4-1.4-6-4-6-8v-5z"/><path d="M9.5 12l2 2 3.2-3.7"/>'],
     ];
 @endphp
 @foreach ($schoolMenu as [$label, $path, $active, $colour, $icon])
-    <li class="nav-item {{ request()->is(...$active) ? 'active' : '' }}" data-bs-toggle="tooltip" data-bs-custom-class="sidebarTooltip" data-bs-placement="right" data-bs-title="{{ $label }}">
-        <a class="nav-link" href="{{ url($path) }}">
+    <li class="nav-item {{ $active && request()->is(...$active) ? 'active' : '' }}" data-bs-toggle="tooltip" data-bs-custom-class="sidebarTooltip" data-bs-placement="right" data-bs-title="{{ $label }}">
+        <a class="nav-link" href="{{ url($path) }}" @if (!$active) target="_blank" rel="noopener" @endif>
             <span class="navIcon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="{{ $colour }}"/><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{!! $icon !!}</g></svg>
             </span>

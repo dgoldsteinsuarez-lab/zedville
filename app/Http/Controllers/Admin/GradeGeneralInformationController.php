@@ -123,7 +123,7 @@ class GradeGeneralInformationController extends Controller
         $settings = [
             'language_mode' => $request->input('language_mode', 'free'),
             'default_language' => $request->input('default_language'),
-            'language_level' => $request->input('language_level'),
+            'language_level' => \App\Support\LanguageLevel::for($request->input('default_language'), $request->input('language_level')),
         ];
 
         $grade->update($settings);
@@ -145,8 +145,9 @@ class GradeGeneralInformationController extends Controller
     private function backToStartMonth(Grade $grade, string $saved)
     {
         $month = SchoolMonthSetting::progressionMonth(SchoolMonthSetting::startMonthForGrade($grade));
+        $plans = implode(' ', \App\Services\SpendingAutomation::followSchool($grade->sid, Auth::id()));
 
         return redirect(route('admin.grades.general-information', $grade->id) . '#start-month')
-            ->with('start_month_saved', $saved . ($month ? ' ' . now()->format('F') . ' is Month ' . $month . ' for ' . $grade->name . '.' : '') . ' ' . $this->yearText($grade));
+            ->with('start_month_saved', trim($saved . ($month ? ' ' . now()->format('F') . ' is Month ' . $month . ' for ' . $grade->name . '.' : '') . ' ' . $this->yearText($grade) . ' ' . $plans));
     }
 }

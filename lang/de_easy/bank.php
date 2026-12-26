@@ -2,8 +2,6 @@
 
 // Deutsch für Anfänger (A2/B1) - nur die einfacheren Texte.
 return [
-    'by_clicking_i_agree_you_confirm' => 'Klick auf „Ich stimme zu“. Damit sagst du: Ich verstehe diese Regeln und halte mich daran.',
-    'we_collect_basic_information_like_your' => 'Wir speichern nur wenige Daten (deinen Namen, deine E-Mail und deine Schule). Wir brauchen sie, damit du die Plattform benutzen kannst.',
     'any_withdrawal_during_a_month_reduces' => 'Wenn du in einem Monat Geld abhebst, bekommst du in diesem Monat nur 3,6 % Zinsen. Im nächsten Monat bekommst du wieder 4 %, wenn du kein Geld abhebst.',
     'set_up_automatic_payments_for_your' => 'Lass deine Rechnungen (Schule, Internet, Strom und Wasser) per Lastschrift bezahlen: Die Firmen buchen das Geld automatisch von deinem Konto ab. Dann zahlst du nie zu spät und musst nichts von Hand bezahlen.',
     'authorize_the_city_to_deposit_your' => 'Lass die Stadt dein Monatsgehalt direkt auf dein Konto überweisen. So bekommst du dein Geld am schnellsten und sichersten.',

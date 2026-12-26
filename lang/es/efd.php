@@ -19,7 +19,6 @@ return [
     'low_spending_activity' => 'Actividad de gasto bajo',
 
     'reception_panel' => 'Recepción',
-    'door_access_panel' => 'Panel de acceso',
     'back' => 'Atrás',
     'back_to_posters' => 'Volver a los pósteres',
     'next' => 'Siguiente',

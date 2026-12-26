@@ -35,7 +35,12 @@ class Mailbox extends Model
         }
 
         if ($this->templateView() && \Lang::has("mail.{$this->template}.subject")) {
-            return __("mail.{$this->template}.subject", ['name' => $this->readerName(), 'month' => $this->monthLabel()]);
+            // a letter that says its news in the subject keeps which one: "Referendum: Yes won" (App\Services\ReferendumResult)
+            $news = "mail.{$this->template}.subject_" . ($this->template_data['news'] ?? '');
+
+            // a hybrid class reads it in two languages, each with its own month
+            return \App\Support\Hybrid::text(\Lang::has($news) ? $news : "mail.{$this->template}.subject",
+                fn (string $locale) => ['name' => $this->readerName(), 'month' => $this->monthLabel($locale)]);
         }
 
         return $value;
@@ -90,10 +95,10 @@ class Mailbox extends Model
         return (string) ($this->student->nickname ?: $this->student->name);
     }
 
-    private function monthLabel(): string
+    private function monthLabel(string $locale): string
     {
         $month = $this->template_data['month'] ?? null;
 
-        return $month ? \Carbon\Carbon::createFromFormat('Y-m', $month)->locale(app()->getLocale())->isoFormat(__('transactions.month_year')) : '';
+        return $month ? \Carbon\Carbon::createFromFormat('Y-m', $month)->locale($locale)->isoFormat(__('transactions.month_year', [], $locale)) : '';
     }
 }

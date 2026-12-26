@@ -15,13 +15,14 @@ return [
     'no_activities_for_your_grade' => 'There are no activities at this level yet. Come back soon.',
     'timed_play' => 'Play timed',
     'leaderboard_title' => 'Leaderboard',
-    'leaderboard_explainer' => 'Your best score in each PISA activity this month, added up and compared with the other students at your school. Play on your own whenever you like: your score appears here by itself. The top 3 at the end of the month win a FinHero bonus.',
+    'leaderboard_explainer' => 'Your best score in each PISA activity this month, added up and compared with the other students at your school. Play on your own whenever you like: your score appears here by itself. Everyone sees the first three; only you see your own place. The top 3 at the end of the month win a FinHero bonus.',
     'no_one_played_yet' => 'Nobody has played a PISA activity this month yet. Be the first!',
     'rank' => 'Rank',
     'student' => 'Student',
     'score' => 'Score',
     'you' => 'you',
     'ranked_this_month' => "You're ranked #:rank this month.",
+    'leaderboard_average' => 'The average of your school is :points points.',
     'join_leaderboard_hint' => 'Play a PISA activity this month to join the leaderboard.',
 
     // the PISA pages, bigger and friendlier (2026-11-16)

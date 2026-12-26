@@ -19,7 +19,8 @@ use Illuminate\Support\Facades\DB;
 class AdminCalendar
 {
     /** The prefixes of the activities other Admin screens put on the calendar (App\Support\CalendarTitle). */
-    private const SOURCES = ['task-' => 'task', 'library-' => 'library', 'exam-' => 'exam', 'easy-' => 'easy'];
+    private const SOURCES = ['task-' => 'task', 'library-' => 'library', 'exam-' => 'exam', 'easy-' => 'easy',
+        \App\Services\ReferendumActivity::PREFIX => 'referendum', 'game-' => 'learning', 'maths-' => 'learning', 'graphs-' => 'learning'];
 
     /**
      * @return array<int, array{id: int, title: string, stored: string, source: string, required: bool, start: string, last: string, class_id: ?int, class: ?string, color: string, description: string}>

@@ -20,7 +20,13 @@ class ReferendumVote extends Model
 
         'created_at',
 
+        'answers', // what the student said could happen (App\Services\ReferendumActivity)
+
+        'thought_at',
+
     ];
+
+    protected $casts = ['answers' => 'array', 'thought_at' => 'datetime'];
 
     public function referendum()
     {

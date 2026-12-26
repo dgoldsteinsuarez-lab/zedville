@@ -1,4 +1,4 @@
-# City Hall's hall: clean lettering over the doors in each language, the receptionist's eyes, and a screen with real words.
+# City Hall's hall: clean lettering over the doors in each language, a new receptionist (clerk.png), and a screen with real words.
 # It starts from the first picture (public/asset/front/images/city-hall.png) and writes public/images/city-hall/scene.<language>.webp.
 #   python make.py          (needs Pillow, numpy and the Gill Sans font that comes with Office: GIL_____.TTF)
 # The words over the doors are in WORDS. The screen's words are in screen.html: open it in Chrome as screen.html#es, 1569 x 452,
@@ -21,61 +21,53 @@ def wall(x0,x1,y0,y1):
 for y in range(1047,1106):
     a,b=im[y,2700:2705].mean(0),im[y,2722:2727].mean(0); t=np.linspace(0,1,18)[:,None]; im[y,2705:2723]=a*(1-t)+b*t+rng.normal(0,1.2,(18,1))
 wall(1286,1592,1092,1142); wall(2494,2824,1092,1142)
-base=Image.fromarray(np.clip(im,0,255).astype('uint8'))
-# --- the eyes, painted four times bigger ---
-K=16; X0,Y0,X1,Y1=640,1380,800,1460
-f=base.crop((X0,Y0,X1,Y1)); a=np.array(f).astype(float)
-def px(cx,cy): return cx/4+560-X0, cy/4+1300-Y0   # from the 4x crop I measured on
-def heal(box,n=1500):
-    x0,y0=px(*box[:2]); x1,y1=px(*box[2:]); yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]]
-    cx,cy,rx,ry=(x0+x1)/2,(y0+y1)/2,(x1-x0)/2,(y1-y0)/2; m=((xx-cx)/rx)**2+((yy-cy)/ry)**2<=1
-    for c in range(3): a[...,c][m]=a[...,c][~m & (((xx-cx)/(rx*1.25))**2+((yy-cy)/(ry*1.25))**2<=1)].mean()
-    for _ in range(n):
-        s=(np.roll(a,1,0)+np.roll(a,-1,0)+np.roll(a,1,1)+np.roll(a,-1,1))/4; a[m]=s[m]
-heal((452,446,616,556)); heal((694,436,800,526))
-face=Image.fromarray(np.clip(a,0,255).astype('uint8')).resize((f.width*K,f.height*K),Image.BICUBIC).convert('RGBA')
-def P(cx,cy): x,y=px(cx,cy); return x*K,y*K
-def curve(pts,n=40):
-    # smooth line through points (Catmull-Rom)
-    p=[pts[0]]+list(pts)+[pts[-1]]; out=[]
-    for i in range(1,len(p)-2):
-        p0,p1,p2,p3=[np.array(q,float) for q in p[i-1:i+3]]
-        for t in np.linspace(0,1,n,endpoint=False): out.append(tuple(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t**3)))
-    return out+[tuple(pts[-1])]
-def layer(draw,blur=0,alpha=1):
-    L=Image.new('RGBA',face.size,(0,0,0,0)); draw(ImageDraw.Draw(L)); 
-    if blur: L=L.filter(ImageFilter.GaussianBlur(blur))
-    if alpha<1: L.putalpha(L.getchannel('A').point(lambda v:int(v*alpha)))
-    return L
-def eye(top,bot,iris,r,lash,flick,wing):
-    T=curve([P(*q) for q in top]); B=curve([P(*q) for q in bot]); shape=T+B[::-1]; u=K/4
-    m=Image.new('L',face.size,0); ImageDraw.Draw(m).polygon(shape,fill=255); m=m.filter(ImageFilter.GaussianBlur(K*.10))
-    ball=Image.new('RGBA',face.size,(250,247,243,255)); d=ImageDraw.Draw(ball); cx,cy=P(*iris); R=r*u
-    d.ellipse([cx-R,cy-R,cx+R,cy+R],fill=(66,34,20,255)); d.ellipse([cx-R*.88,cy-R*.88,cx+R*.88,cy+R*.88],fill=(112,62,34,255))
-    g=layer(lambda q:q.ellipse([cx-R*.7,cy+R*.02,cx+R*.7,cy+R*.92],fill=(186,112,58,255)),R*.2,.9); ball.alpha_composite(g)
-    d=ImageDraw.Draw(ball); d.ellipse([cx-R*.46,cy-R*.46,cx+R*.46,cy+R*.46],fill=(20,10,10,255))
-    ball.alpha_composite(layer(lambda q:q.line(T,fill=(70,40,36,255),width=int(9*u)),4*u,.55))      # shade under the lid
-    d=ImageDraw.Draw(ball); h=R*.30; d.ellipse([cx-R*.42-h,cy-R*.44-h,cx-R*.42+h,cy-R*.44+h],fill=(255,255,255,255)); h=R*.13; d.ellipse([cx+R*.38-h,cy+R*.36-h,cx+R*.38+h,cy+R*.36+h],fill=(255,255,255,220))
-    face.alpha_composite(layer(lambda q:q.polygon(shape,fill=(176,96,70,255)),7*u,.30))                # warm shade round the eye
-    face.paste(ball,(0,0),m)
-    face.alpha_composite(layer(lambda q:q.line(B,fill=(140,70,54,255),width=int(3*u)),1.2*u,.65))
-    # the upper lash: thick in the middle, thin at the ends, with a little wing
-    n=len(T); up=[]; dn=[]
-    for i,(x,y) in enumerate(T):
-        t=i/(n-1); w=lash*u*(np.sin(np.pi*min(1,max(0,t*.86+(.02 if wing<0 else .12))))**.6); up.append((x,y-w)); dn.append((x,y+w*.25))
-    face.alpha_composite(layer(lambda q:q.polygon(up+dn[::-1],fill=(44,20,18,255)),.6*u))
-    for (x,y),(dx,dy) in flick: 
-        x,y=P(x,y); face.alpha_composite(layer(lambda q:q.polygon([(x-3*u,y-4*u),(x+dx*u,y+dy*u),(x+3*u,y+3*u)],fill=(44,20,18,255)),.6*u))
-# her right eye (left on the picture), the nearer one
-eye([(474,500),(496,474),(532,462),(566,470),(590,494)],[(474,500),(500,519),(534,527),(566,518),(590,494)],(538,494),29,8,[((478,496),(-15,-10)),((489,482),(-13,-14))],-1)
-# her left eye
-eye([(706,490),(722,466),(750,457),(774,464),(788,482)],[(706,490),(724,510),(750,516),(774,506),(788,482)],(750,486),27,7.5,[((785,480),(12,-11)),((776,468),(11,-14))],1)
-# her right eyebrow, which the retouch had left out, and the left one again
-def brow(pts,w):
-    c=curve([P(*q) for q in pts]); n=len(c); u=K/4; up=[(x,y-w*u*np.sin(np.pi*(.12+.8*i/(n-1)))) for i,(x,y) in enumerate(c)]; dn=[(x,y+w*u*.35) for x,y in c]
-    face.alpha_composite(layer(lambda q:q.polygon(up+dn[::-1],fill=(66,32,26,255)),1.1*u,.95))
-brow([(484,450),(510,436),(546,433),(582,442)],9)
-small=face.convert('RGB').resize(f.size,Image.LANCZOS); base.paste(small,(X0,Y0))
+# --- the receptionist: the drawing of the first picture was deformed, so the wall and the desk are painted again where she
+# stood and the one of clerk.png (node ../make.mjs clerk, one of our own characters) stands there ---
+X0,X1,Y0,Y1=616,890,1318,1625
+EDGE=np.interp(np.arange(im.shape[1]),[545,600,700,800,900,1000],[1615.5,1611.5,1606.5,1600.5,1594.5,1590.5])   # the top of the desk, column by column
+# 1. the wall: the colours over her head, darkened down the wall as at both sides of her
+top=im[Y0-14:Y0-2,X0:X1].mean(0); yy=np.arange(Y0,Y1)
+def down(a,b,last):
+    v=im[Y0:Y1,a:b].mean(1); r=v/im[Y0-14:Y0-2,a:b].mean((0,1)); bad=yy>last; r[bad]=r[~bad][-6:].mean(0); return blur1(r,15)
+L,R=down(604,614,1600),down(796,808,1566); t=np.clip((np.arange(X0,X1)-610)/(802-610),0,1)[None,:,None]
+new=top[None]*(L[:,None]*(1-t)+R[:,None]*t)+rng.normal(0,1.1,(Y1-Y0,X1-X0,1))
+low=im[1546:1558,X0:X1].mean(0); g=np.clip((np.arange(X0,X1)-800)/6,0,1)[None,:,None]*np.clip((yy-1556)/8,0,1)[:,None,None]   # by the books: as just above
+new=new*(1-g)+(low[None]+rng.normal(0,1.1,(Y1-Y0,X1-X0,1)))*g
+k=Image.new('L',(X1-X0,Y1-Y0),0); ImageDraw.Draw(k).polygon([(p-X0,q-Y0) for p,q in ((619,1322),(780,1322),(786,1470),(776,1500),(800,1572),(884,1566),(884,1625),(619,1625))],fill=255)
+a=np.array(k.filter(ImageFilter.GaussianBlur(3))).astype(float)[...,None]/255*np.clip(EDGE[X0:X1][None,:]-yy[:,None]+.5,0,1)[...,None]
+im[Y0:Y1,X0:X1]=im[Y0:Y1,X0:X1]*(1-a)+new*a
+# 2. the wood her arm covered: the desk's edge as at both sides
+def wood(a,b): return np.stack([[np.interp(EDGE[x]+r,np.arange(im.shape[0]),im[:,x,c]) for c in range(3)] for x in range(a,b) for r in range(14)]).reshape(b-a,14,3).mean(0)
+A,B=wood(606,618),wood(990,1000)
+for x in range(626,900):
+    q=(x-612)/(995-612); e=EDGE[x]; w=min(1,(x-626)/14,(900-x)/14)
+    for y in range(int(e),int(e)+13):
+        r=y+.5-e; c=np.array([np.interp(r,np.arange(14),(A*(1-q)+B*q)[:,n]) for n in range(3)])+rng.normal(0,1.2)
+        cover=np.clip(r+.5,0,1); f=w*(1 if r<8 else np.clip((12-r)/4,0,1)); im[y,x]=im[y,x]*(1-f)+(im[y,x]*(1-cover)+c*cover)*f
+desk=np.clip(im,0,255)
+# 3. she: cut a little inside her outline, which takes the colours of the inside
+c=np.array(Image.open(os.path.join(HERE,'clerk.png')).convert('RGBA')).astype(float); al=c[...,3]/255; rgb=c[...,:3]
+ok=np.array(Image.fromarray(((al>.995)*255).astype('uint8')).filter(ImageFilter.MinFilter(11)))>128
+for _ in range(10):
+    s=np.zeros_like(rgb); n=np.zeros(ok.shape)
+    for dy,dx in ((0,1),(0,-1),(1,0),(-1,0),(1,1),(-1,-1),(1,-1),(-1,1)):
+        m=np.roll(ok,(dy,dx),(0,1)); s+=np.roll(rgb,(dy,dx),(0,1))*m[...,None]; n+=m
+    g=(~ok)&(n>0); rgb[g]=s[g]/n[g][:,None]; ok=ok|g
+# her hair shines grey along its outline (the sky of the drawing): this hall is warm, so it stays brown
+m=Image.fromarray(((al>.5)*255).astype('uint8')); dist=np.zeros(al.shape)
+for _ in range(17): dist+=np.array(m)>128; m=m.filter(ImageFilter.MinFilter(5))
+lum=rgb.mean(2); hair=(rgb[...,0]>=rgb[...,1])&(rgb[...,0]<178)&(lum<160); hair=np.array(Image.fromarray((hair*255).astype('uint8')).filter(ImageFilter.GaussianBlur(2))).astype(float)/255
+w=(np.clip(1-dist/17,0,1)**.8*.85*hair)[...,None]; rgb=rgb*(1-w)+np.array([104,60,36])*(.62+.38*np.clip(lum/105,0,1.35))[...,None]*w
+al=np.array(Image.fromarray((np.clip((al-.5)*2,0,1)*255).astype('uint8')).filter(ImageFilter.MinFilter(3)))
+she=Image.fromarray(np.dstack([np.clip(rgb,0,255).astype('uint8'),al])).convert('RGBa'); z=.418; she=she.resize((round(she.width*z),round(she.height*z)),Image.LANCZOS).convert('RGBA')
+ox=700-round(she.width*.47); oy=1332-she.getchannel('A').getbbox()[1]; al=np.array(she.getchannel('A')).astype(float)/255; h,w=al.shape; yy,xx=np.mgrid[0:h,0:w]
+al*=np.clip(EDGE[xx+ox]-(yy+oy),0,1)   # behind the desk
+rgb=np.clip(np.array(she.convert('RGB')).astype(float)*np.array([1.03,.985,.93])*(1-.10*np.clip((yy+oy-1520)/90,0,1))[...,None]*(1+.03*(xx/w-.5))[...,None],0,255)   # the light of the hall
+sh=np.array(Image.fromarray((al*255).astype('uint8')).filter(ImageFilter.GaussianBlur(10))).astype(float)/255*.30
+d=desk.copy(); d[oy+4:oy+4+h,ox-8:ox-8+w]*=1-sh[...,None]*np.array([.35,.5,.62])   # her shadow on the wall
+d[oy:oy+h,ox:ox+w]=d[oy:oy+h,ox:ox+w]*(1-al[...,None])+rgb*al[...,None]
+Y,X=np.mgrid[0:d.shape[0],0:d.shape[1]]; q=(Y>=EDGE[X]-.5)&(X>545)&(X<1010)&(Y<1700); d[q]=desk[q]
+base=Image.fromarray(np.clip(d,0,255).astype('uint8'))
 # --- lettering and screen in each language ---
 OUT=os.environ.get('OUT',os.path.join(PUBLIC,'images','city-hall')); os.makedirs(OUT,exist_ok=True)
 WORDS={'en':('CIVIC CHAMBER','WELLBEING ROOM'),'es':('CÁMARA CÍVICA','SALA DE BIENESTAR'),'fr':('CHAMBRE CIVIQUE','SALLE DU BIEN-ÊTRE'),'de':('BÜRGERKAMMER','RAUM FÜR WOHLBEFINDEN')}

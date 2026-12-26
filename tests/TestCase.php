@@ -12,6 +12,9 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
+        // what a hybrid class's page turned on in the test before (in the browser, every page starts afresh)
+        \App\Support\Hybrid::enable(false);
+
         // EnsureCitizenActivation (global 'web' middleware) redirects any
         // student (role 4) to the onboarding wizard until they have a bank
         // account, salary, auto-debit and consumer survey on file. Most
@@ -21,6 +24,17 @@ abstract class TestCase extends BaseTestCase
         // actually exercise the gate (CitizenActivationGateTest) turn it
         // back on explicitly.
         $this->withoutMiddleware(\App\Http\Middleware\EnsureCitizenActivation::class);
+    }
+
+    /**
+     * Another person is another browser: a session keeps the password it was opened with and ends when it
+     * changes (AuthenticateSession), so a test that goes from one person to another starts it afresh.
+     */
+    public function actingAs(\Illuminate\Contracts\Auth\Authenticatable $user, $guard = null)
+    {
+        $this->app['session']->forget('password_hash_web');
+
+        return parent::actingAs($user, $guard);
     }
 
     /**

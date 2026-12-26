@@ -7,6 +7,7 @@ use App\Models\Grade;
 use App\Models\GradeLevel;
 use App\Models\SchoolClass;
 use App\Models\SchoolDomain;
+use App\Models\SchoolMonthSetting;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -32,8 +33,11 @@ class NewSchoolTest extends TestCase
 
         // the school, and it as the one being managed
         $this->post(route('admin.admin.school-domain.add'), ['school_name' => 'Fictitious School', 'school_code' => 'FIC001',
-            'school_domain' => 'fictitious.example', 'timezone' => 'Europe/Berlin'])->assertSessionHasNoErrors();
+            'school_domain' => 'fictitious.example', 'timezone' => 'Europe/Berlin'])->assertSessionHasErrors(['start_month', 'end_month']);
+        $this->post(route('admin.admin.school-domain.add'), ['school_name' => 'Fictitious School', 'school_code' => 'FIC001',
+            'school_domain' => 'fictitious.example', 'timezone' => 'Europe/Berlin', 'start_month' => 9, 'end_month' => 6])->assertSessionHasNoErrors();
         $school = SchoolDomain::where('school_domain', 'fictitious.example')->sole();
+        $this->assertSame([9, 6], [SchoolMonthSetting::schoolStartMonth($school->id), SchoolMonthSetting::schoolEndMonth($school->id)]);
         $this->post(route('admin.admin.school'), ['school_id' => $school->id])->assertSessionHasNoErrors();
 
         // a grade with its level and language, and its class

@@ -51,9 +51,10 @@ Route::post('/language/switch', [LanguageController::class, 'switch'])
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/profile/my-data', [\App\Http\Controllers\PersonalDataController::class, 'own'])->name('profile.data');
     Route::post('/profile/update-avatar', [ProfileController::class, 'updateAvatar'])->name('profile.updateAvatar');
     Route::post('/profile/save-mood', [MoodController::class, 'saveMode'])->name('profile.saveMode');
+    Route::post('/profile/skip-mood', [MoodController::class, 'skip'])->name('profile.skipMood');
     // Mailbox routes
     Route::get('/profile/mailbox', [MailboxController::class, 'mailbox'])->name('profile.mailbox');
     Route::get('/profile/mailbox/show/{encryptedId}', [MailboxController::class, 'showMail'])->name('profile.showMail');
@@ -95,9 +96,31 @@ Route::post('/profile/storesurvey', [ConsumerSurveyController::class, 'storesurv
 Route::get('/how-it-work', [\App\Http\Controllers\CMSController::class, 'howItWork'])->name('how-it-work');
 Route::get('/faq', [\App\Http\Controllers\CMSController::class, 'faq'])->name('faq');
 Route::get('/contact', [\App\Http\Controllers\CMSController::class, 'contact'])->name('contact');
-Route::get('/privacy-policy', [\App\Http\Controllers\CMSController::class, 'privacyPolicy'])->name('privacy-policy');
-Route::get('/terms-conditions', [\App\Http\Controllers\CMSController::class, 'termsConditions'])->name('terms-conditions');
 Route::get('/thank-you', [\App\Http\Controllers\CMSController::class, 'thankYou'])->name('thank-you');
+
+// The legal pages, for anyone, and the contract each school signs behind its private link (App\Support\Legal; Daniel, 2026-12-26).
+Route::controller(\App\Http\Controllers\LegalController::class)->group(function () {
+    Route::get('/legal-notice', 'show')->defaults('page', 'notice')->name('legal.notice');
+    Route::get('/privacy-policy', 'show')->defaults('page', 'privacy')->name('privacy-policy');
+    Route::get('/terms-conditions', 'show')->defaults('page', 'terms')->name('terms-conditions');
+    Route::get('/school-contract', 'show')->defaults('page', 'contract')->name('legal.contract');
+    Route::get('/information-for-families', 'show')->defaults('page', 'families')->name('legal.families');
+    Route::get('/data-protection-sheet', 'show')->defaults('page', 'sheet')->name('legal.sheet');
+    Route::middleware('throttle:60,1')->prefix('school-contract/{token}')->name('legal.school.')->group(function () {
+        Route::get('/', 'school')->defaults('page', 'contract')->name('contract');
+        Route::post('/', 'sign')->name('sign');
+        Route::get('/information-for-families', 'school')->defaults('page', 'families')->name('families');
+        Route::get('/data-protection-sheet', 'school')->defaults('page', 'sheet')->name('sheet');
+    });
+});
+
+// The form a school fills in before it starts (Daniel, 2026-12-25), with a private link and no account. Nothing in it
+// depends on who is logged in, so it is left out of the CSRF check: a form open for hours can still be sent.
+Route::middleware('throttle:60,1')->prefix('school-form')->name('school-form.')->group(function () {
+    Route::get('/{token}', [\App\Http\Controllers\SchoolFormController::class, 'show'])->name('show');
+    Route::post('/{token}', [\App\Http\Controllers\SchoolFormController::class, 'store'])->name('store');
+    Route::post('/{token}/language', [\App\Http\Controllers\SchoolFormController::class, 'language'])->name('language');
+});
 //Consumer Profile Survey
 /*Route::get('/api/groceries/{diet}', function ($diet) {
     switch($diet) {
@@ -202,8 +225,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/tax-office', [\App\Http\Controllers\Student\TaxOfficeController::class, 'index'])->name('tax-office.index');
     // the Vocational Training Centre, a building of the Education Hub (2026-11-15)
     Route::get('/vocational-training', [\App\Http\Controllers\Student\VocationalTrainingController::class, 'index'])->name('vocational.index');
-    // the economy's domino effect: the globe on the city map (Daniel, 2026-12-23)
-    Route::get('/holistonomy', [\App\Http\Controllers\Student\HolistonomyController::class, 'index'])->name('holistonomy.index');
+    // Holistonomy, the globe on the city map: the menu of games about how everything is connected (Daniel, 2026-12-23 and 25)
+    Route::controller(\App\Http\Controllers\Student\HolistonomyController::class)->prefix('holistonomy')->name('holistonomy.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/{game}', 'game')->where('game', '[a-z]+')->name('game');
+        Route::post('/{game}/piece', 'piece')->where('game', '[a-z]+')->name('piece')->middleware('throttle:60,1');
+    });
     // Zed Directo, the Intermediate's second bank from its third month (App\Services\ZedDirecto)
     Route::get('/zed-directo', [\App\Http\Controllers\ZedDirectoController::class, 'index'])->name('zeddirecto.index');
     Route::post('/zed-directo/open', [\App\Http\Controllers\ZedDirectoController::class, 'open'])->name('zeddirecto.open')->middleware('throttle:20,1');

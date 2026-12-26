@@ -7,6 +7,7 @@ use App\Models\Referendum;
 use App\Models\SchoolClass;
 use App\Models\SchoolDomain;
 use App\Services\CityReferendums;
+use App\Services\ReferendumActivity;
 use App\Support\ClassLabel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -42,9 +43,22 @@ class ReferendumController extends Controller
             'plan' => $class ? CityReferendums::plan($class) : collect(),
             'referendums' => $referendums,
             'names' => $this->names($referendums->getCollection()),
+            'asActivity' => $referendums->getCollection()->mapWithKeys(fn ($referendum) => [$referendum->id => $this->asActivity($referendum)]),
+            'fine' => (float) \App\Models\ActivityFineSetting::current()->amount,
             'canAct' => $this->acts(),
             'changes' => $referendums->getCollection()->filter(fn ($referendum) => $this->changes($referendum))->pluck('id'),
         ]);
+    }
+
+    /** "Optional activity", "Required activity" or "Only a vote"; '' for a Grade's or a school's, which each class has its way. */
+    private function asActivity(Referendum $referendum): string
+    {
+        if (!$referendum->activity_as && !$referendum->class_id) {
+            return '';
+        }
+        $as = ReferendumActivity::as(SchoolClass::find($referendum->class_id), $referendum);
+
+        return ReferendumActivity::OPTIONS[$as] . ($as === 'none' ? '' : ' activity');
     }
 
     /** One of Zedville's six in a class: opened today, taken out or put back. */
@@ -58,6 +72,20 @@ class ReferendumController extends Controller
         };
 
         return redirect()->route('admin.referendum.index', ['class' => $class->id])->with('success', $message);
+    }
+
+    /** How the class has its referendums: an Optional or a Required activity, or only a vote. */
+    public function activity(Request $request, SchoolClass $class)
+    {
+        abort_unless($this->classes()->contains('id', $class->id), 404);
+        $as = $request->validate(['as' => ['required', Rule::in(array_keys(ReferendumActivity::OPTIONS))]])['as'];
+        ReferendumActivity::change($class, $as);
+
+        return redirect()->route('admin.referendum.index', ['class' => $class->id])->with('success', match ($as) {
+            'required' => 'From now on, a referendum is a Required activity of the class.',
+            'optional' => 'From now on, a referendum is an Optional activity of the class.',
+            'none' => 'From now on, a referendum is only a vote in the class.',
+        });
     }
 
     private function takenOut(SchoolClass $class, string $key): string
@@ -84,7 +112,7 @@ class ReferendumController extends Controller
 
         [$who, $id] = explode(':', $data['voters']);
         $class = $who === 'class' ? SchoolClass::findOrFail($id) : null;
-        Referendum::create([
+        $referendum = Referendum::create([
             'sid' => match ($who) {
                 'class' => $class->sid,
                 'grade' => SchoolClass::where('grade_id', $id)->value('sid'),
@@ -95,6 +123,7 @@ class ReferendumController extends Controller
             'status' => 'open',
             'created_by' => Auth::id(),
         ] + collect($data)->except('voters')->all());
+        ReferendumActivity::sync($referendum->fresh());
 
         return redirect()->route('admin.referendum.index', array_filter(['class' => optional($class)->id]))->with('success', 'Your referendum is ready.');
     }
@@ -118,7 +147,10 @@ class ReferendumController extends Controller
 
         // a new last day opens it again, if it had been closed by hand
         $data['status'] = optional($referendum->end_date)->toDateString() === date('Y-m-d', strtotime($data['end_date'])) ? $referendum->status : 'open';
+        $events = ReferendumActivity::events($referendum)->pluck('id'); // it is on the calendar by its question
         $referendum->update($data);
+        \App\Models\CalendarEvent::whereIn('id', $events)->update(['title' => ReferendumActivity::title($referendum)]);
+        ReferendumActivity::moved($referendum);
 
         return $this->back($referendum)->with('success', 'Saved.');
     }
@@ -129,6 +161,7 @@ class ReferendumController extends Controller
         $referendum = $this->mine($id);
         if ($referendum->state() === Referendum::OPEN) {
             $referendum->update(['status' => 'closed', 'end_date' => today()->toDateString()]);
+            ReferendumActivity::sync($referendum);
         }
 
         return $this->back($referendum)->with('success', 'It is closed. Its result is in the Civic Chamber and in City Hall.');

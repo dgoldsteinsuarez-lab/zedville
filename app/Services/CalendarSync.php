@@ -18,7 +18,11 @@ use Illuminate\Support\Facades\DB;
  *    Fund, the Monthly Donation, the spending activities, Substitute goods and
  *    the easy activities (transfers, Money Factory, language);
  *  - finhero_activity_registry, FinHero tasks and Library modules, for one
- *    class or for a whole grade: a grade's change reaches all its classes.
+ *    class or for a whole grade: a grade's change reaches all its classes;
+ *  - referendums: its days and whether it is required, and deleting it only
+ *    takes it off the calendar - the class still votes (ReferendumActivity).
+ * The Holistonomy games, the maths lessons and the IB graphs have no row of
+ * their own: their event is the whole assignment (LearningActivities).
  * The real exam keeps its own screen. What the calendar itself adds is a
  * notice: no student can complete it, so it is never required or optional (a
  * required one used to fine the whole class and cost everyone the badge).
@@ -36,7 +40,7 @@ class CalendarSync
     ];
 
     /** Titles another screen gives its events (CalendarTitle's prefixes). */
-    private const PREFIXED = '/^(task|library|exam|easy)-/';
+    private const PREFIXED = '/^(task|library|exam|easy|referendum|game|maths|graphs)-/';
 
     /** Whether the calendar itself added it: a notice, which nobody can complete. */
     public static function isNotice(object $event): bool
@@ -47,9 +51,9 @@ class CalendarSync
     }
 
     /**
-     * Where an event's activity is kept: ['mba', its key, [its class]] or ['finhero',
-     * the registry row, the classes it covers]; null for a notice, a real exam or
-     * an activity its screen no longer has.
+     * Where an event's activity is kept: ['mba', its key, [its class]], ['finhero',
+     * the registry row, the classes it covers] or ['referendum', it, []]; null for a
+     * notice, a real exam or an activity its screen no longer has.
      */
     public static function source(object $event): ?array
     {
@@ -57,6 +61,10 @@ class CalendarSync
         $classId = (int) $event->classId;
         if (!$classId) {
             return null;
+        }
+
+        if (ReferendumActivity::is($title)) {
+            return ($referendum = ReferendumActivity::of($event)) ? ['referendum', $referendum, []] : null;
         }
 
         $key = self::MBA_TITLES[$title] ?? null;
@@ -90,6 +98,11 @@ class CalendarSync
             return;
         }
         [$kind, $what, $classIds] = $source;
+        if ($kind === 'referendum') {
+            ReferendumActivity::changedOnCalendar($what, $event, $position, $start->copy()->startOfDay(), $end->copy()->startOfDay()->subDay());
+
+            return;
+        }
         $days = ['start_date' => $start->toDateString(), 'end_date' => $end->copy()->subDay()->toDateString(), 'updated_at' => now()];
 
         if ($kind === 'mba') {
@@ -116,6 +129,11 @@ class CalendarSync
         }
         [$kind, $what, $classIds] = $source;
 
+        if ($kind === 'referendum') {
+            ReferendumActivity::takeOffCalendar($what);
+
+            return;
+        }
         if ($kind === 'mba') {
             DB::table('mba_position')->where('activity_key', $what)->where('cid', $event->classId)->delete();
         } else {
@@ -124,10 +142,13 @@ class CalendarSync
         self::current((string) $event->title, $classIds)->delete();
     }
 
-    /** For the calendar: the grade an event's activity is set for as a whole, if it is. */
+    /** For the calendar: the grade an event's activity is set for as a whole, if it is ("the school", for a referendum of all of it). */
     public static function wholeGrade(object $event): ?string
     {
         $source = self::source($event);
+        if ($source && $source[0] === 'referendum') {
+            return $source[1]->class_id ? null : (DB::table('grades')->where('id', $source[1]->grade_id)->value('name') ?? 'the school');
+        }
         if (!$source || $source[0] !== 'finhero' || $source[1]->cid) {
             return null;
         }

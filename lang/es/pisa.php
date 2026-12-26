@@ -15,13 +15,14 @@ return [
     'no_activities_for_your_grade' => 'Todavía no hay actividades en este nivel. Vuelve pronto.',
     'timed_play' => 'Jugar con tiempo',
     'leaderboard_title' => 'Tabla de clasificación',
-    'leaderboard_explainer' => 'Tu mejor puntuación en cada actividad de PISA este mes, sumada y comparada con la de los demás alumnos de tu colegio. Juega solo cuando quieras: tu puntuación aparece aquí sola. Los 3 primeros a final de mes ganan una bonificación FinHero.',
+    'leaderboard_explainer' => 'Tu mejor puntuación en cada actividad de PISA este mes, sumada y comparada con la de los demás alumnos de tu colegio. Juega solo cuando quieras: tu puntuación aparece aquí sola. Todos ven a los tres primeros; tu puesto solo lo ves tú. Los 3 primeros a final de mes ganan una bonificación FinHero.',
     'no_one_played_yet' => 'Nadie ha jugado todavía una actividad de PISA este mes. ¡Empieza tú!',
     'rank' => 'Posición',
     'student' => 'Estudiante',
     'score' => 'Puntuación',
     'you' => 'tú',
     'ranked_this_month' => 'Este mes estás en el puesto :rank.',
+    'leaderboard_average' => 'La media de tu colegio es de :points puntos.',
     'join_leaderboard_hint' => 'Juega una actividad de PISA este mes para unirte a la tabla de clasificación.',
 
     // the PISA pages, bigger and friendlier (2026-11-16)

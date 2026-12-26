@@ -10,6 +10,8 @@ return [
     'past_months' => 'Past months',
     'heading' => 'City <span>Mood</span>',
     'subheading' => 'Track your emotional wellness and how your class is feeling each month.',
+    // for someone from the school looking as the student
+    'private' => 'Only the student can see their own mood.',
     'js' => [
         'high_energy' => 'High energy',
         'low_energy' => 'Low energy',
@@ -33,6 +35,7 @@ return [
         'avg_comfort' => 'Avg. Comfort',
         'days_logged_label' => 'Days logged',
         'no_entries' => 'No mood entries logged this month yet.',
+        'city_waiting' => "Your class's mood appears when 5 students have said how they feel this month.",
         'no_past' => 'No past month data available.',
         'energy' => 'Energy',
         'comfort' => 'Comfort',

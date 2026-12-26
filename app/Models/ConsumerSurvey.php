@@ -39,13 +39,50 @@ class ConsumerSurvey extends Model
      * end - the bridge to the Needs, Wants & Savings Match.
      */
 
-    /** Taxi is the only way to school that's a want; the rest gets you there. */
+    /** Every way to school is a need, up to what the bus costs: the rest of a taxi's price is comfort, a want. */
     public const TAXI = 240;
+
+    public const BUS = 80;
+
+    /** A month's transport as [need, want]. */
+    public static function transportParts(float $transport): array
+    {
+        $want = $transport == self::TAXI ? self::TAXI - self::BUS : 0;
+
+        return [round($transport - $want, 2), (float) $want];
+    }
+
+    /**
+     * The survey's lines as the bank charges them (BankController::chargeMonthlyShopping, ConsumerSurveyController):
+     * [description, what finds it in the ledger, amount, category]. A taxi is two lines, its need and its want
+     * (Daniel, 2026-12-25: "Is the consumer profile accurate?"), so the student's budget says the same as this profile.
+     *
+     * @param array{groceries?: float, lunch?: float, transport?: float, activities?: float, restaurants?: float} $amounts as the student pays them
+     */
+    public function bankLines(array $amounts): array
+    {
+        $amounts += ['groceries' => 0, 'lunch' => 0, 'transport' => 0, 'activities' => 0, 'restaurants' => 0];
+        [, $comfort] = self::transportParts((float) $this->transport);
+        // the Intermediate's prices rise the taxi's two parts alike (App\Services\PriceRise)
+        $comfort = $comfort > 0 ? round($amounts['transport'] * $comfort / (float) $this->transport, 2) : 0;
+
+        return [
+            ['Grocery – ' . ucfirst((string) $this->diet), 'Grocery – %', $amounts['groceries'], 'Needs'],
+            ['School Lunch', 'School Lunch', $amounts['lunch'], 'Needs'],
+            ['Transportation', 'Transportation', round($amounts['transport'] - $comfort, 2), 'Needs'],
+            [self::COMFORT, self::COMFORT, $comfort, 'Wants'],
+            ['Activities & Hobbies', 'Activities & Hobbies', $amounts['activities'], 'Wants'],
+            ['Eating Out', 'Eating Out', $amounts['restaurants'], 'Wants'],
+        ];
+    }
+
+    /** The ledger's line for what a taxi costs more than the bus. */
+    public const COMFORT = 'Taxi instead of the bus';
 
     /** Amounts per Need/Want and the total, from a survey or from submitted answers. */
     public static function needsWants(float $basket, float $lunch, float $transport, float $activities, float $restaurants): array
     {
-        $wants = $activities + $restaurants + ($transport == self::TAXI ? $transport : 0);
+        $wants = $activities + $restaurants + self::transportParts($transport)[1];
         $total = $basket + $lunch + $transport + $activities + $restaurants;
 
         return ['needs' => round($total - $wants, 2), 'wants' => round($wants, 2), 'total' => round($total, 2)];
@@ -77,7 +114,45 @@ class ConsumerSurvey extends Model
         $values = [(float) $this->basket_cost, (float) $this->lunch, (float) $this->transport, (float) $this->activities, (float) $this->restaurants];
         $type = self::profileType(...$values);
 
-        return ['type' => $type] + self::needsWants(...$values) + (array) __('surveys.types.' . $type);
+        return ['type' => $type] + self::needsWants(...$values) + (array) __('surveys.types.' . $type) + ['month' => $this->month()];
+    }
+
+    /**
+     * The student's whole month against their salary: the bills of the 7th, the survey's lines - each with its need
+     * and its want part - and what is left (Daniel, 2026-12-25: "SO much in Wants?": the bar only counted the survey,
+     * without the bills, and the whole taxi as a want).
+     *
+     * @return array{rows: array, needs: float, wants: float, total: float, left: float, salary: float, pct: array{needs: int, wants: int, left: int}}
+     */
+    public function month(): array
+    {
+        $user = User::find($this->user_id);
+        $risen = \App\Services\PriceRise::on($user) ? 'after' : 'before';
+        $lines = \App\Services\PriceRise::basket($this)['lines'];
+        $amount = fn (string $field) => (float) ($lines[$field][$risen] ?? 0);
+        $names = __('surveys.wizard');
+        $items = collect(is_array($this->groceries) ? $this->groceries : (json_decode((string) $this->groceries, true) ?: []))
+            ->pluck('name')->filter()->map(fn ($name) => \App\Support\ContentTranslations::get('products', $name))->implode(', ');
+        $taxi = (float) $this->transport == self::TAXI;
+        $comfort = $taxi ? round($amount('transport') * (self::TAXI - self::BUS) / self::TAXI, 2) : 0.0;
+        $bus = round($amount('transport') - $comfort, 2);
+
+        $rows = [
+            ['label' => __('surveys.month.bills'), 'detail' => __('surveys.month.bills_are'), 'need' => round(array_sum(array_column(\App\Services\PriceRise::bills(), $risen)), 2), 'want' => null],
+            ['label' => $names['groceries'], 'detail' => $items, 'need' => $amount('groceries'), 'want' => null],
+            ['label' => $names['school_lunch'], 'detail' => '', 'need' => $amount('lunch'), 'want' => null],
+            ['label' => $names['transport'], 'detail' => $taxi ? __('surveys.month.taxi', ['bus' => zeds($bus), 'extra' => zeds($comfort)]) : '', 'need' => $bus, 'want' => $comfort ?: null],
+            ['label' => $names['activities'], 'detail' => '', 'need' => null, 'want' => $amount('activities')],
+            ['label' => $names['eating_out'], 'detail' => '', 'need' => null, 'want' => $amount('restaurants')],
+        ];
+        $needs = round(array_sum(array_column($rows, 'need')), 2);
+        $wants = round(array_sum(array_column($rows, 'want')), 2);
+        $salary = self::salaryFor((int) $this->user_id);
+        $whole = max($salary, $needs + $wants, 1);
+        $pct = ['needs' => (int) round($needs / $whole * 100), 'wants' => (int) round($wants / $whole * 100)];
+
+        return ['rows' => $rows, 'needs' => $needs, 'wants' => $wants, 'total' => round($needs + $wants, 2),
+            'left' => max(0, round($salary - $needs - $wants, 2)), 'salary' => $salary, 'pct' => $pct + ['left' => max(0, 100 - $pct['needs'] - $pct['wants'])]];
     }
 
     /**

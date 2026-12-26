@@ -48,7 +48,7 @@ class BankController extends Controller
         $user = auth()->user();
         $bankAccount = BankAccount::where('student_id', $user->id)->first();
         if (!$bankAccount) {
-            return view('bank.bank', compact('user'));
+            return redirect()->route('CitizenActivation.index'); // the account is opened in the activation
         }
         if ($bankAccount->primary_savings_account_amount <= 0) {
             return view('bank.form.bank-direct-deposite-message', compact('user'));
@@ -67,8 +67,13 @@ class BankController extends Controller
         \App\Services\EmergencyService::arrive($user);
         $bankAccount->refresh();
         $savings = app(SavingsAccountController::class);
+        // the three piggy banks: the latest month with a salary, or the one asked for (App\Services\PiggyBanks)
+        $pigMonths = \App\Services\PiggyBanks::months($user);
+        $pigMonth = collect($pigMonths)->first(fn ($m) => $m->format('Y-m') === request('month')) ?? ($pigMonths[0] ?? null);
 
         return view('bank.overview', [
+            'pigs' => $pigMonth ? \App\Services\PiggyBanks::of($user, $bankAccount, $pigMonth) : null,
+            'pigMonths' => $pigMonths,
             'user' => $user,
             'bankAccount' => $bankAccount,
             'current' => BankTransferService::balance($bankAccount, BankTransferService::CURRENT),
@@ -89,89 +94,6 @@ class BankController extends Controller
             // the bank's missions still to do: transfers, the gift, "Who charged me this?"
             'easyActivities' => app(EasyActivityService::class)->toDo($user, \App\Models\EasyActivity::SECTIONS['transfer']),
         ]);
-    }
-    public function store(Request $request, StatementGenerator $generator)
-    {
-        $user = auth()->user();
-        if (!$user) {
-            return redirect()->back()->withErrors('You must be logged in.');
-        }
-        if (BankAccount::where('student_id', $user->id)->exists()) {
-            return redirect()->route('bank.index');
-        }
-
-        //$salary=3952.40; // Set your salary amount here
-        $salary = 0.00; // Set your salary amount here
-        $emergencyFund = $salary * 0.20;
-        $moneyMarketFund = $salary * 0.30;
-        $validated = $request->validate([
-            'fullName' => 'required|string|max:255',
-            'dob' => 'nullable|date',
-            'email' => 'required|email|unique:bank_accounts,student_email',
-            'phone' => 'nullable|string|max:20',
-            'homeAddress' => 'nullable|string|max:255',
-            'AccPreName' => 'nullable|string|max:255',
-            'rcvaccemail' => 'nullable|string',
-            'tandc' => 'nullable|string',
-        ]);
-        // A student's address is their street and number in Zedville (same
-        // as the activation form, Daniel 2026-10-25); typed only without a Class.
-        if ($user->isStudent() && ($cityAddress = \App\Services\AddressService::assignForStudent($user))) {
-            $validated['homeAddress'] = $cityAddress->load('street')->label();
-        }
-        // ✅ Update user address if not already set
-        if (empty($user->address) && !empty($validated['homeAddress'])) {
-            $user->address = $validated['homeAddress'];
-            $user->save();
-        }
-        $data = [
-            'student_id' => $user->id,
-            'sid' => session('sid'),
-            'student_name' => $validated['fullName'],
-            'student_dob' => Carbon::parse($validated['dob'])->format('Y-m-d'),
-            'student_email' => $validated['email'],
-            'student_phone' => $validated['phone'],
-            'student_cityzen_id' => $user->citizenId,
-            'student_address' => $validated['homeAddress'],
-            'student_prefered_name' => $validated['AccPreName'],
-
-            'bank_name' => 'Universal Bank',
-            'primary_savings_account' => 'Primary Savings Account',
-            // Same overflow bug as CitizenActivationController - was 13
-            // chars against a varchar(10) column. Matches the 10-digit
-            // pattern the sibling account-number fields already use.
-            'primary_savings_account_number' => '123000-' . str_pad(mt_rand(0, 999999), 6, '0', STR_PAD_LEFT),
-            'primary_savings_account_amount' => $salary,
-
-            'emergency_fund_account' => 'Emergency Fund Account',
-            'emergency_fund_account_number' => str_pad(mt_rand(0, 9999999999), 10, '0', STR_PAD_LEFT),
-            'emergency_fund_account_amount' => 0.00,
-
-            'money_market_account' => 'Money Market Account',
-            'money_market_account_number' => str_pad(mt_rand(0, 9999999999), 10, '0', STR_PAD_LEFT),
-            'money_market_account_amount' => 0.00,
-
-            'card_name' => 'Virtual Debit Card',
-            'card_type' => 'DEBIT',
-            'card_number' => '2000' . str_pad(mt_rand(0, 999999999999), 12, '0', STR_PAD_LEFT),
-            'card_valid' => now()->addYear()->format('Y-m-d'),
-            'card_cvv' => str_pad(mt_rand(0, 999), 3, '0', STR_PAD_LEFT),
-            /*'card_iban' => 'UB' . mt_rand(10, 99) . ' UNIB ' .
-                str_pad(mt_rand(0, 9999), 4, '0', STR_PAD_LEFT) . ' ' .
-                str_pad(mt_rand(0, 9999), 4, '0', STR_PAD_LEFT) . ' ' .
-                str_pad(mt_rand(0, 9999), 4, '0', STR_PAD_LEFT) . ' ' .
-                str_pad(mt_rand(0, 9999), 4, '0', STR_PAD_LEFT),*/
-            'card_iban' => 'ZV' . str_pad(mt_rand(0, 9999999999), 10, '0', STR_PAD_LEFT),
-
-            'card_swift' => 'UNIB' . strtoupper(substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 0, 4)),
-            'card_pin' => implode('', array_map(fn() => mt_rand(1, 9), range(1, 4))),
-            'student_accountstatement' => $validated['rcvaccemail'] ?? null,
-            'student_trem' => $validated['tandc'] ?? null,
-        ];
-
-        $bankAccount = BankAccount::create($data);
-
-        return redirect()->route('bank.direct_deposite_message')->with('success', __('flash.bank_created'));
     }
     public function direct_deposite_message()
     {
@@ -950,13 +872,13 @@ class BankController extends Controller
                 $amounts[$field] = $line['after'];
             }
         }
-        $lines = [
-            ['Grocery – ' . ucfirst((string) $survey->diet), 'Grocery – %', $amounts['groceries'], 'Needs'],
-            ['School Lunch', 'School Lunch', $amounts['lunch'], 'Needs'],
-            ['Transportation', 'Transportation', $amounts['transport'], 'Needs'],
-            ['Activities & Hobbies', 'Activities & Hobbies', $amounts['activities'], 'Wants'],
-            ['Eating Out', 'Eating Out', $amounts['restaurants'], 'Wants'],
-        ];
+        $lines = $survey->bankLines($amounts);
+        // a month whose taxi was charged as one line, before it had two (2026-12-25), has it paid already
+        $whole = (float) Transaction1::where('user_id', $user->id)->where('description', 'Transportation')
+            ->whereYear('transaction_date', $today->year)->whereMonth('transaction_date', $today->month)->max('amount');
+        if ($whole >= $amounts['transport'] - 0.01) {
+            $lines = array_filter($lines, fn ($line) => $line[0] !== \App\Models\ConsumerSurvey::COMFORT);
+        }
         $txnDate = $today->day > 7 ? now() : Carbon::create($today->year, $today->month, 7, 9, 0, 0);
 
         foreach ($lines as [$description, $match, $amount, $category]) {

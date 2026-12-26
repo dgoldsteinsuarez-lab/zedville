@@ -99,8 +99,9 @@
     .zp-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--zp-line); border-radius: 22px; overflow: hidden;
         transition: border-color .15s, box-shadow .15s, transform .15s; }
     .zp-card:hover { border-color: var(--zp-green); box-shadow: 0 10px 26px rgba(1, 105, 80, .12); transform: translateY(-2px); }
-    .zp-card-pic { display: grid; place-items: center; height: 190px; padding: 12px; background: #F4F8F6; border-bottom: 1px solid #E6ECEA; }
-    .zp-card-pic img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+    /* flex, not grid: in a grid the picture's height had no limit, and a tall receipt ran over the card's text */
+    .zp-card-pic { display: flex; align-items: center; justify-content: center; height: 190px; padding: 12px; overflow: hidden; background: #F4F8F6; border-bottom: 1px solid #E6ECEA; }
+    .zp-card-pic img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
     .zp-card-pic span { font-size: 56px; }
     .zp-card-body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px 18px; }
     .zp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

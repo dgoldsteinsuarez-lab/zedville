@@ -78,8 +78,36 @@ class CityMood
         ])->values()->all();
     }
 
+    /** With fewer students than this, a percentage would tell how one of them feels. */
+    public const MIN_STUDENTS = 5;
+
+    /** What the student's school has chosen: off, class or tutor (App\Models\SchoolDomain::MOOD). */
+    public static function mode(?User $user): string
+    {
+        $sid = (int) optional($user)->sid;
+
+        return cache()->store('array')->rememberForever("mood-mode:{$sid}", fn () => \App\Models\SchoolDomain::whereKey($sid)->value('mood') ?: 'class');
+    }
+
+    public static function asks(?User $user): bool
+    {
+        return self::mode($user) !== 'off';
+    }
+
+    /** Whether the staff can see the mood of one student. */
+    public static function tutorsSee(?User $user): bool
+    {
+        return self::mode($user) === 'tutor';
+    }
+
+    /** Someone from the school who looks at Zedville as this student ("View as") doesn't see their mood either. */
+    public static function hiddenFromViewer(?User $user): bool
+    {
+        return session()->has('impersonator_id') && !self::tutorsSee($user);
+    }
+
     /**
-     * Every month with check-ins in the student's city, the latest first:
+     * Every month with enough students who said how they feel in the student's city, the latest first:
      * year, month, dominantMood, avgEnergy, avgPleasantness, daysLogged,
      * totalLogs, students and the share of each corner in % (adds up to 100).
      */
@@ -88,18 +116,24 @@ class CityMood
         return $this->logs($user)
             ->get()
             ->groupBy(fn ($log) => substr($log->created_at, 0, 7))
+            ->filter(fn (Collection $logs) => $this->enough($logs))
             ->map(fn (Collection $logs, string $month) => ['year' => (int) substr($month, 0, 4), 'month' => (int) substr($month, 5, 2)] + $this->summary($logs))
             ->sortByDesc(fn ($row) => $row['year'] * 100 + $row['month'])
             ->values()
             ->all();
     }
 
-    /** The current month, or null while nobody has checked in. */
+    /** The current month, or null until enough students have said how they feel. */
     public function thisMonth(User $user): ?array
     {
         $logs = $this->logs($user)->where('mood_logs.created_at', '>=', Carbon::now()->startOfMonth())->get();
 
-        return $logs->isEmpty() ? null : $this->summary($logs);
+        return $this->enough($logs) ? $this->summary($logs) : null;
+    }
+
+    private function enough(Collection $logs): bool
+    {
+        return $logs->pluck('user_id')->unique()->count() >= self::MIN_STUDENTS;
     }
 
     /** @param Collection $logs rows with user_id, mood and created_at, the oldest first */

@@ -18,7 +18,6 @@ use App\Models\Donation;
 use App\Models\ReferendumVote;
 use App\Models\PetitionSignature;
 use App\Models\Petition;
-use App\Models\MoodLog;
 
 use App\Observers\TransactionNotificationObserver;
 use App\Observers\TransferNotificationObserver;
@@ -32,7 +31,6 @@ use App\Observers\DonationNotificationObserver;
 use App\Observers\ReferendumVoteNotificationObserver;
 use App\Observers\PetitionSignatureNotificationObserver;
 use App\Observers\PetitionNotificationObserver;
-use App\Observers\MoodLogNotificationObserver;
 use App\Services\NotificationService;
 
 class AppServiceProvider extends ServiceProvider
@@ -82,7 +80,6 @@ class AppServiceProvider extends ServiceProvider
         ReferendumVote::observe(ReferendumVoteNotificationObserver::class);
         PetitionSignature::observe(PetitionSignatureNotificationObserver::class);
         Petition::observe(PetitionNotificationObserver::class);
-        MoodLog::observe(MoodLogNotificationObserver::class);
 
         // Feed the bell icon on every page that extends layouts.profile,
         // without touching each controller individually.

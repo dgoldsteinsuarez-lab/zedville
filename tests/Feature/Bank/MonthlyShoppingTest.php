@@ -102,4 +102,24 @@ class MonthlyShoppingTest extends TestCase
 
         $this->assertGreaterThan($before, count($this->shopping($user)));
     }
+
+    /**
+     * Daniel, 2026-12-25 ("Is the consumer profile accurate?"): what the bus costs is a need and the rest of a taxi a
+     * want, once a month each - and a month that had it paid as one line isn't charged again.
+     */
+    public function test_a_taxi_is_a_need_and_a_want(): void
+    {
+        $taxi = fn (User $user) => Transaction1::where('user_id', $user->id)->whereIn('description', ['Transportation', ConsumerSurvey::COMFORT])
+            ->orderBy('id')->get()->map(fn ($line) => [$line->description, $line->category, (float) $line->amount])->all();
+
+        $user = $this->student(4000, ['transport' => 240]);
+        app(BankController::class)->ensureMonthlyBills($user);
+        app(BankController::class)->ensureMonthlyBills($user);
+        $this->assertSame([['Transportation', 'Needs', 80.0], [ConsumerSurvey::COMFORT, 'Wants', 160.0]], $taxi($user));
+
+        $before = $this->student(4000, ['transport' => 240]);
+        LedgerService::post($before->id, 'debit', 'Needs', 240.0, 'Transportation', ['sid' => '1', 'transaction_date' => now()]);
+        app(BankController::class)->ensureMonthlyBills($before);
+        $this->assertSame([['Transportation', 'Needs', 240.0]], $taxi($before));
+    }
 }

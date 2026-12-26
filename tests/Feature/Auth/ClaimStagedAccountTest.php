@@ -89,6 +89,20 @@ class ClaimStagedAccountTest extends TestCase
         $this->assertTrue(Hash::check('shared-temp-pass', $student->password));
     }
 
+    /** The page asks for the school's password by itself, and whoever doesn't know it can choose another (2026-12-26). */
+    public function test_the_school_password_is_asked_for_in_the_students_language(): void
+    {
+        [, $class] = $this->stageStudent();
+        $this->get('/register?lang=fr')->assertSee('id="given-box"  hidden', false);
+        $claim = ['nickname' => 'Robin', 'email' => 'student@testschool.example', 'classCode' => $class->classCode, 'password' => 'brand-new-password'];
+
+        foreach (['need_given' => [], 'wrong_given' => ['current_password' => 'not-this-one']] as $why => $given) {
+            $this->from('/register')->post('/register', $claim + $given);
+            $this->get('/register')->assertSee(__('login.register.' . $why, [], 'fr'))->assertDontSee('id="given-box"  hidden', false)
+                ->assertSee(route('password.request', ['email' => 'student@testschool.example']), false);
+        }
+    }
+
     public function test_claim_is_rejected_with_an_invalid_class_code(): void
     {
         [, , $student] = $this->stageStudent();

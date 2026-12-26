@@ -30,14 +30,12 @@
     <link sizes='96x96' href='{{ asset('asset/front/images/favicon.png') }}' rel='icon' type='image/png'>
     <link sizes='16x16' href='{{ asset('asset/front/images/favicon.png') }}' rel='icon' type='image/png'>
     <link sizes='32x32' href='{{ asset('asset/front/images/favicon.png') }}' rel='icon' type='image/png'>
-    <!-- Tailwind CSS via CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.0.4/dist/tailwind.min.css" rel="stylesheet">
+    {{-- Nothing here comes from another company's server: it would get the address of every student (see public/libs) --}}
+    <link href="{{ asset('libs/tailwind/tailwind-2.0.4.min.css') }}" rel="stylesheet">
 
-    <!-- Tailwind Typography plugin via CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/@tailwindcss/typography@0.4.1/dist/typography.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <!-- Tailwind Typography plugin -->
+    <link href="{{ asset('libs/tailwind/typography-0.4.1.min.css') }}" rel="stylesheet">
+    @include('partials.fonts', ['of' => ['manrope', 'open-sans']])
 
     <link href="{{ asset('asset/front/css/theme_plugin.css') }}?ver={{ rand(111, 999) }}" rel="stylesheet" />
     <link href="{{ asset('asset/front/css/theme_style.css') }}?ver={{ rand(111, 999) }}" rel="stylesheet" />
@@ -45,7 +43,7 @@
     <link href="{{ asset('asset/front/css/citizen-activation.css') }}?ver={{ rand(111, 999) }}" rel="stylesheet" />
      {{-- REQUIRED FOR PUSH --}}
     @stack('styles')
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="{{ asset('libs/tailwind/play-3.4.17.js') }}"></script>
     <script>
         window.tailwind = window.tailwind || {};
         window.tailwind.config = {
@@ -64,6 +62,10 @@
         };
     </script>
     <style>[x-cloak] { display: none !important; }
+        /* the mood window on a phone: room for the longest word (Überglücklich, Hoffnungslos) */
+        /* and whole on a laptop, with its button */
+        @media (min-width: 601px) and (max-height: 780px) { .modalContent:has(.moodemoji) { padding-top: 16px; padding-bottom: 16px; } .modalContent .moodemoji { margin-top: 12px; margin-bottom: 14px; row-gap: 40px; } }
+        @media (max-width: 600px) { .modalContent:has(.moodemoji) { padding-left: 14px; padding-right: 14px; } .modalContent .moodemoji { column-gap: 30px; } }
 
     /* Pop-ups (themeModal / modalContent) are marked z-100, which Tailwind
        doesn't have: without it the City Map's street names and pins showed
@@ -212,8 +214,7 @@
                 $selectedAvatar = $avatar->firstWhere('id', $user->avatar);
                 use App\Models\BankAccount;
                 $bankAccounts = BankAccount::where('student_id', auth()->id())->get();
-                $studentClass = $user->gradeRelation;
-                $languageLocked = $studentClass && $studentClass->language_mode === 'locked';
+                $languageLocked = \App\Support\StudentLanguage::locked($user);
                 $currentLocale = app()->getLocale();
                 @endphp
                 <!-- Navbar right -->
@@ -639,7 +640,7 @@
                                 <div class="flex-1">
                                     <h3 class="text-gray-900 font-semibold text-lg">{{ __('layout.successful') }}</h3>
                                     <p class="text-gray-600 text-lg mt-0.5">
-                                    {{ __('layout.profile_updated') }}
+                                    {{ __('profile.password_changed') }}
                                     </p>
                                 </div>
                                 <!-- ❌ Right close button -->
@@ -741,7 +742,9 @@
          @php
             // someone looking as this student (ImpersonateController, read-only) can't answer them: no pop-ups
             $viewingAs = session()->has('impersonator_id');
-            $hasMoodToday = $viewingAs || \App\Models\MoodLog::where('user_id', auth()->id())
+            // not asked when the school doesn't want it, nor again today after "I'd rather not say" (2026-12-26)
+            $hasMoodToday = $viewingAs || !\App\Services\CityMood::asks(auth()->user())
+                || session('mood_skipped') === now()->toDateString() || \App\Models\MoodLog::where('user_id', auth()->id())
                 ->whereDate('created_at', now()->toDateString())
                 ->exists();
             $hasQuizToday = $viewingAs || \App\Models\LoginQuizAttempt::where('user_id', auth()->id())
@@ -775,6 +778,7 @@
                                     <h4 class="text-xl xl:text-[28px] 2xl:text-[32px] font-semibold text-black mb-2">{{ __('layout.mood.title') }}</h4>
                                     <h5 class="text-md xl:text-base font-semibold text-black mb-4">{{ __('layout.mood.question') }}</h5>
                                     <p class="text-xs max-w-[450px] w-full mx-auto">{{ __('layout.mood.intro') }}</p>
+                                    <p class="text-xs max-w-[450px] w-full mx-auto mt-1 font-semibold" style="color:#016950">🔒 {{ __(\App\Services\CityMood::tutorsSee(auth()->user()) ? 'layout.mood.who_tutor' : 'layout.mood.who_class') }}</p>
                                 </div>
                                 {{-- The axes picture has its four words (High/Low Energy, Comfortable,
                                      Uncomfortable) drawn in: one copy per language (2026-10-26). --}}
@@ -943,6 +947,7 @@
                                     <button type="submit" class="themeBtn">
                                         {{ __('layout.mood.save') }}
                                     </button>
+                                    <button type="button" class="ml-4 text-sm font-semibold underline" style="color:#4B5F59" @click="skip('{{ route('profile.skipMood') }}')">{{ __('layout.mood.skip') }}</button>
                                 </div>
                             </form>
                         </div>
@@ -1060,10 +1065,11 @@
     
     
     <script src="{{ asset('asset/front/js/themePlugin.js') }}?ver={{ rand(111, 999) }}" type="text/javascript"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="{{ asset('libs/alpine/collapse-3.17.5.min.js') }}"></script>
+    <script defer src="{{ asset('libs/alpine/alpine-3.17.6.min.js') }}"></script>
     <script src="{{ asset('asset/front/js/themeScript.js') }}?ver={{ rand(111, 999) }}" type="text/javascript"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ asset('libs/sweetalert2/sweetalert2-11.26.34.all.min.js') }}"></script>
+     @include('partials.password-help')
      @stack('scripts')
      @if (!$hasMoodToday)
     <script>
@@ -1110,8 +1116,6 @@
                 const text = await res.text();
                 try {
                     const data = JSON.parse(text);
-                    console.log('Saved:', data);
-                    this.setMidnightCookie();
                     this.moodMeater = false;
                     window.__moodDone = true; // ← add this line
                 } catch (e) {
@@ -1128,11 +1132,10 @@
             });
         },
 
-        setMidnightCookie() {
-            const midnight = new Date();
-            midnight.setHours(24, 0, 0, 0);
-            const expires = "expires=" + midnight.toUTCString();
-            document.cookie = "moodSubmitted=true; " + expires + "; path=/";
+        skip(url) {
+            fetch(url, { method: 'POST', headers: { 'X-CSRF-TOKEN': document.querySelector('form[data-save-url] input[name="_token"]').value } });
+            this.moodMeater = false;
+            window.__moodDone = true;
         }
     };
 }

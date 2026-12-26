@@ -2,15 +2,18 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\PersonalDataController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use App\Models\User;
 use App\Models\Role;
 use App\Models\SchoolClass;
 use App\Models\Mascot;
 use App\Models\SchoolDomain;
+use App\Services\PersonalData;
 use App\Helpers\MailboxScheduler;
 class AdminStudentController extends Controller
 {
@@ -66,15 +69,24 @@ class AdminStudentController extends Controller
             ->get();
         return view('admin.student.index', compact('students', 'grades', 'mascots', 'schools'));
     }
+    /** One student the admin looks after: any for the Super Admin, only their own school's for a School Admin. */
+    private function student($id): User
+    {
+        abort_unless(Auth::user()->canManageStudent($id), 403);
+
+        return User::where('role', 4)->findOrFail($id);
+    }
+
     public function details($id)
     {
-        $student = User::with(['gradeRelation', 'mascotRelation', 'avatarRelation', 'schoolRelation'])
-            ->where('role', 4) // role = 4 means student
-            ->findOrFail($id);
+        $student = $this->student($id)->load(['gradeRelation', 'mascotRelation', 'avatarRelation', 'schoolRelation']);
 
-        $grades = SchoolClass::all();
+        // a School Admin sees neither the other schools nor their classes
+        $own = Auth::user()->isSuperAdmin() ? null : (string) $student->sid;
+        $grades = SchoolClass::when($own !== null, fn ($q) => $q->where('sid', $own))->get();
         $mascots = Mascot::all();
         $schools = DB::table('school_domains')
+            ->when($own !== null, fn ($q) => $q->where('id', $own))
             ->orderBy('id', 'asc')
             ->get();
 
@@ -88,13 +100,43 @@ class AdminStudentController extends Controller
         return view('admin.student.details', compact('student', 'grades', 'mascots', 'schools', 'entries', 'balance', 'salaryBonuses'));
     }
 
+    /** One page with everything Zedville keeps about the student, for a family that asks. In the student's language. */
+    public function data(Request $request, $id, PersonalData $data)
+    {
+        $student = $this->student($id);
+        $data->note('shown', $student->id, $student->sid, $request->user());
+
+        return PersonalDataController::page($request, $student, false, \App\Support\StudentLanguage::of($student)['language']);
+    }
+
+    /** For good, with everything that is theirs. The Citizen ID typed by hand, so that nobody does it by mistake. */
+    public function destroy(Request $request, $id, PersonalData $data)
+    {
+        $student = $this->student($id);
+        $request->validate(['confirm' => ['required', 'string']]);
+        if (strcasecmp(trim($request->confirm), (string) $student->citizenId) !== 0) {
+            return redirect(url('admin/student/details/' . $student->id) . '#privacy')
+                ->withErrors(['confirm' => "This isn't the Citizen ID of {$student->name}. Nothing has been deleted."]);
+        }
+        $data->delete($student, $request->user());
+
+        return redirect('admin/student')->with('success', "{$student->name} has been deleted, with everything that was theirs.");
+    }
+
     public function update_details(Request $request, $id)
     {
-        $student = User::findOrFail($id);
-        $student->sid = $request->school;
+        $student = $this->student($id);
+        // Only the Super Admin moves a student to another school, and the class must be of that school. The
+        // e-mail and the Citizen ID are read-only in the form.
+        $school = Auth::user()->isSuperAdmin() && $request->filled('school') ? $request->school : $student->sid;
+        $request->validate([
+            'fullName' => ['required', 'string', 'max:255'],
+            'school' => ['nullable', 'exists:school_domains,id'],
+            'grade' => ['nullable', Rule::exists('classes', 'id')->where('sid', (string) $school)],
+        ], ['grade.exists' => "This class isn't in the student's school."]);
+
+        $student->sid = $school;
         $student->name = $request->fullName;
-        $student->email = $request->email;
-        $student->age = $request->age;
         $student->grade = $request->grade;
         $student->mascot = $request->mascot;
         $student->address = $request->address;
@@ -110,7 +152,7 @@ class AdminStudentController extends Controller
      */
     public function reset_password(Request $request, $id)
     {
-        $student = User::where('role', 4)->findOrFail($id);
+        $student = $this->student($id);
 
         $request->validate([
             'password' => ['required', 'string', 'min:8'],

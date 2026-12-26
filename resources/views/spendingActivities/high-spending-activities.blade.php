@@ -4,7 +4,7 @@
 
 @section('content')
 @push('styles')
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+@include('partials.fonts', ['of' => ['plus-jakarta-sans']])
     <style>
         /* ══════════════════════════════════════════
            ZedVille Design System — Exact Match

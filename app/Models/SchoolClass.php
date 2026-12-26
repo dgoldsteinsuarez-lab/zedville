@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Services\SchoolCalendar;
+use App\Support\SchoolYear;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,6 +23,7 @@ class SchoolClass extends Model
 
     protected $fillable = [
         'spending4', // low | high: which Spending 4 the class gets (App\Services\WantsPlanService)
+        'referendum_as', // optional | required | none: how it has its referendums (App\Services\ReferendumActivity)
         // the month it started the Intermediate (App\Services\IntermediateClassService)
         'intermediate_started_on',
         'sid',
@@ -28,6 +32,7 @@ class SchoolClass extends Model
         'section',
         'description',
         'grade_id',
+        'first_month', // "2027-02": it began in Zedville in the middle of its school year (App\Models\SchoolMonthSetting)
         'status',
         'language_mode',
         'default_language',
@@ -37,6 +42,31 @@ class SchoolClass extends Model
     ];
 
     protected $casts = ['intermediate_started_on' => 'date'];
+
+    /** A free six-digit class code, the one students write when they sign up. */
+    public static function newCode(): string
+    {
+        do {
+            $code = (string) random_int(100000, 999999);
+        } while (self::where('classCode', $code)->exists());
+
+        return $code;
+    }
+
+    /** Its Month 1: a month in the middle of its school year, or with the year (null, the year's own first month, or one between two school years). Not saved yet. */
+    public function beginIn(?Carbon $first): self
+    {
+        $number = $first ? SchoolYear::courseMonth(SchoolYear::startMonth($this->grade, $this->sid), $first) : 1;
+        $this->first_month = $number > 1 && $number <= SchoolCalendar::monthsInYear($this->grade, $this->sid) ? $first->format('Y-m') : null;
+
+        return $this;
+    }
+
+    /** Where its students make their accounts, with the code already written: all the school has to send them. */
+    public function joinLink(): string
+    {
+        return route('register', ['code' => $this->classCode]);
+    }
 
     /** Students of this class (they point at it through users.grade). */
     public function students()

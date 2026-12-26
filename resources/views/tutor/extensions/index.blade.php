@@ -26,7 +26,7 @@
                             <option value="">Select assignment</option>
                             @foreach ($events as $event)
                                 <option value="{{ $event->id }}" @selected(old('calendar_event_id') == $event->id)>
-                                    {{ $event->title }} (due {{ $event->end?->format('d M Y') }})
+                                    {{ \App\Support\CalendarTitle::forStudent($event->title) }} (due {{ $event->end?->format('d M Y') }})
                                 </option>
                             @endforeach
                         </select>
@@ -63,7 +63,7 @@
                 @forelse ($extensions as $ext)
                     <tr>
                         <td>{{ $ext->student->nickname ?? '—' }}</td>
-                        <td>{{ $ext->calendarEvent->title ?? '—' }}</td>
+                        <td>{{ $ext->calendarEvent ? \App\Support\CalendarTitle::forStudent($ext->calendarEvent->title) : '—' }}</td>
                         <td>{{ $ext->original_due?->format('d M Y') }}</td>
                         <td>{{ $ext->extended_to->format('d M Y') }}</td>
                         <td>{{ $ext->reason }}</td>

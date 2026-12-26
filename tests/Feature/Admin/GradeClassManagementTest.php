@@ -138,6 +138,41 @@ class GradeClassManagementTest extends TestCase
         $response->assertSee('data-language-level="beginner"', false);
     }
 
+    /** Daniel, 2026-12-25: "No hagas clases híbridas de inglés, basta con inglés básico e inglés normal". */
+    public function test_english_has_a_standard_and_a_beginner_level_and_no_hybrid(): void
+    {
+        $admin = User::factory()->create(['role' => 1]);
+        [$school, $grade] = $this->schoolAndGrade();
+        session(['selected_school' => $school->id]);
+        $english = ['default_language' => 'en', 'language_level' => 'hybrid', 'language_mode' => 'locked'];
+
+        $this->actingAs($admin)->post('/admin/grade/add', ['name' => '8E', 'grade_id' => $grade->id] + $english)->assertSessionHasNoErrors();
+        $class = SchoolClass::where('name', '8E')->sole();
+        $this->assertSame('beginner', $class->language_level);
+        $this->actingAs($admin)->put('/admin/grade/edit/' . $class->id, ['name' => '8E'] + $english)->assertSessionHasNoErrors();
+        $this->assertSame('beginner', $class->fresh()->language_level);
+        $this->actingAs($admin)->put(route('admin.grades.language', $grade->id), $english)->assertSessionHasNoErrors();
+        $this->assertSame(['beginner', 'beginner'], [$grade->fresh()->language_level, $class->fresh()->language_level]);
+        $tutor = User::factory()->create(['role' => 3, 'sid' => $school->id]);
+        $tutor->tutoredClasses()->attach($class->id);
+        $this->actingAs($tutor)->put(route('admin.tutor.class-language', $class->id), $english)->assertSessionHasNoErrors();
+        $this->assertSame('beginner', $class->fresh()->language_level);
+        $this->actingAs($tutor)->put(route('admin.tutor.class-language', $class->id), ['default_language' => 'es'] + $english)->assertSessionHasNoErrors();
+        $this->assertSame('hybrid', $class->fresh()->language_level, 'in the other languages, as always');
+
+        // the levels are named in the language, and a student reads the simple texts
+        $this->actingAs($admin)->get(route('admin.grades.general-information', $grade->id))->assertOk()
+            ->assertSee('Beginner English (A2/B1): simpler words, shorter sentences')->assertSee('Standard English');
+        $class->update(['default_language' => 'en', 'language_level' => 'beginner']);
+        $student = User::factory()->create(['role' => 4, 'sid' => $school->id, 'grade' => $class->id]);
+        $this->finishActivation($student);
+        $easy = (require lang_path('en_easy/cityhall.php'));
+        $line = collect(\Illuminate\Support\Arr::dot($easy))->first(fn ($text, $key) => is_string($text) && !str_contains($text, ':') && __('cityhall.' . $key, [], 'en') !== $text);
+        \App\Http\Middleware\SetStudentLocale::apply($student->fresh());
+        $key = collect(\Illuminate\Support\Arr::dot($easy))->search($line);
+        $this->assertSame($line, __('cityhall.' . $key));
+    }
+
     public function test_an_unchecked_lock_on_update_leaves_the_class_free(): void
     {
         $admin = User::factory()->create(['role' => 1]);

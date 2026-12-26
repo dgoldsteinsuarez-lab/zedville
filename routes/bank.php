@@ -6,7 +6,6 @@ use App\Http\Controllers\AutoDebitController;
 use App\Http\Controllers\SavingsAccountController;
 
 Route::get('/', [BankController::class, 'index'])->name('index');
-Route::post('/', [BankController::class, 'store'])->name('store');
 Route::get('/my-account', [BankController::class, 'my_account'])->name('my_account');
 Route::get('/transfer', [BankController::class, 'transfer'])->name('transfer');
 // the bank's activities on the Money Factory's engine (2026-11-16: "Who charged me this?")

@@ -26,9 +26,11 @@
                 <button class="tabitems tab-button" data-tab="tab5">
                     {{ __('profile.badges') }}
                 </button>
+                @if (\App\Services\CityMood::asks(auth()->user()))
                 <button class="tabitems tab-button" data-tab="tab6">
                     {{ __('profile.my_mood') }}
                 </button>
+                @endif
                 <button class="tabitems tab-button" data-tab="tab7">
                     {{ __('layout.notifications') }}
                 </button>
@@ -60,9 +62,11 @@
                 <div id="tab5" class="tab-content">
                     @include('profile.partials.student-badges')
                 </div>
+                @if (\App\Services\CityMood::asks(auth()->user()))
                 <div id="tab6" class="tab-content">
                     @include('profile.partials.my-mood')
                 </div>
+                @endif
                 <div id="tab7" class="tab-content">
                     @include('profile.partials.notification-settings')
                 </div>
@@ -82,7 +86,8 @@
     // re-open that one right after. Runs on window "load" so it fires
     // after themeScript's own DOMContentLoaded handler, not before it.
     window.addEventListener("load", function () {
-        const hashTab = window.location.hash.replace('#', '');
+        // ... and a password that wasn't right opens its own tab, where the message is
+        const hashTab = @js($errors->updatePassword->any() ? 'tab2' : '') || window.location.hash.replace('#', '');
         if (!hashTab) return;
         const target = document.querySelector('[data-tab="' + hashTab + '"]');
         target?.click();

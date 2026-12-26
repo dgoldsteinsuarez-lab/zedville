@@ -44,6 +44,23 @@ class Money
         return $before ? $prefix . 'Ƶ ' . $number : $prefix . $number . "\u{00A0}Ƶ";
     }
 
+    /** Without cents when it has none, and with the symbol where the language puts it: "Ƶ 4", "$4.70", "4,70 €". */
+    public static function short(float $amount, string $symbol = 'Ƶ', ?string $locale = null): string
+    {
+        $number = self::number(abs($amount), abs($amount - round($amount)) < .004 ? 0 : 2, $locale);
+        $before = (self::STYLES[$locale ?? app()->getLocale()] ?? self::STYLES['en'])[2];
+
+        return ($amount < 0 ? '−' : '') . ($before ? $symbol . ($symbol === 'Ƶ' ? "\u{00A0}" : '') . $number : $number . "\u{00A0}" . $symbol);
+    }
+
+    /** A number with the decimals it has, up to $most, and a real minus. */
+    public static function plain(float $number, int $most = 2, ?string $locale = null): string
+    {
+        $decimals = strlen(rtrim(substr(strrchr(number_format($number, $most, '.', ''), '.'), 1), '0'));
+
+        return ($number < 0 ? '−' : '') . self::number(abs($number), $decimals, $locale);
+    }
+
     /** A rate (0.02) as the student's language (or $locale) writes it: en "2%", es/fr/de "2 %". */
     public static function percent(float $rate, ?string $locale = null): string
     {

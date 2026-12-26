@@ -12,6 +12,7 @@ use App\Models\SchoolClass;
 use App\Models\GradeLevel;
 use App\Models\User;
 use App\Models\SchoolDomain;
+use App\Models\SchoolMonthSetting;
 use App\Models\LoginQuestion;
 use App\Models\LoginOption;
 use App\Models\Month;
@@ -240,19 +241,15 @@ public function addGrade(Request $request)
         'name' => ['required', 'string', 'max:255',
             \Illuminate\Validation\Rule::unique('classes', 'name')->where('sid', (string) $sid)],
         'grade_id' => 'nullable|integer',
+        'first_month' => 'nullable|date_format:Y-m',
         'language_mode' => 'nullable|in:free,locked',
         'default_language' => ['nullable', \Illuminate\Validation\Rule::in(array_keys(config('zedville.languages')))],
         'language_level' => 'nullable|in:standard,beginner,hybrid',
     ]);
 
-    // Generate unique 6-digit class code
-    do {
-        $classCode = mt_rand(100000, 999999);
-    } while (SchoolClass::where('classCode', $classCode)->exists());
-
     $class = new SchoolClass();
     $class->sid = $sid;
-    $class->classCode = $classCode;
+    $class->classCode = SchoolClass::newCode();
     $class->name = $request->name;
     $class->grade_id = $this->validGradeId($request->grade_id, $sid);
     // A form without the language section (the Classes screen) gives the
@@ -260,11 +257,11 @@ public function addGrade(Request $request)
     if ($request->filled('default_language')) {
         $class->language_mode = $request->input('language_mode', 'free');
         $class->default_language = $request->input('default_language');
-        $class->language_level = $request->input('language_level', 'standard');
+        $class->language_level = \App\Support\LanguageLevel::for($class->default_language, $request->input('language_level'));
     } elseif ($grade = Grade::find($class->grade_id)) {
         $class->fill($grade->languageSettings());
     }
-    $class->save();
+    $class->beginIn($request->filled('first_month') ? \Carbon\Carbon::parse($request->first_month . '-01') : null)->save();
 
     return redirect()->back()->with('success', 'Class added successfully!');
 }
@@ -278,6 +275,7 @@ public function updateGrade(Request $request, $id)
             \Illuminate\Validation\Rule::unique('classes', 'name')->where('sid', (string) $class->sid)->ignore($class->id)],
         'classCode' => 'nullable|numeric|digits:6|unique:classes,classCode,' . $class->id,
         'grade_id' => 'nullable|integer',
+        'first_month' => 'nullable|date_format:Y-m',
         'language_mode' => 'nullable|in:free,locked',
         'default_language' => ['nullable', \Illuminate\Validation\Rule::in(array_keys(config('zedville.languages')))],
         'language_level' => 'nullable|in:standard,beginner,hybrid',
@@ -295,16 +293,18 @@ public function updateGrade(Request $request, $id)
     if ($request->filled('default_language')) {
         $class->language_mode = $request->input('language_mode', 'free');
         $class->default_language = $request->input('default_language');
-        $class->language_level = $request->input('language_level', 'standard');
+        $class->language_level = \App\Support\LanguageLevel::for($class->default_language, $request->input('language_level'));
+    }
+
+    // the General Information of its Grade changes the class too, without this field
+    if ($request->has('first_month')) {
+        $class->unsetRelation('grade')->beginIn($request->filled('first_month') ? \Carbon\Carbon::parse($request->first_month . '-01') : null);
     }
 
     if ($request->filled('classCode')) {
         $class->classCode = $request->classCode;
     } elseif (empty($class->classCode)) {
-        do {
-            $classCode = mt_rand(100000, 999999);
-        } while (SchoolClass::where('classCode', $classCode)->exists());
-        $class->classCode = $classCode;
+        $class->classCode = SchoolClass::newCode();
     }
 
     $class->save();
@@ -392,8 +392,9 @@ public function schoolDomain(Request $request)
     }
 
     $SchoolDomain = $query->get();
+    $years = SchoolMonthSetting::whereIn('school_id', $SchoolDomain->pluck('id'))->get()->keyBy('school_id');
 
-    return view('admin.domain.index', compact('SchoolDomain'));
+    return view('admin.domain.index', compact('SchoolDomain', 'years'));
 }
     public function addschoolDomain(Request $request)
 {
@@ -404,7 +405,11 @@ public function schoolDomain(Request $request)
         'country_region' => 'nullable|string|max:255',
         'timezone' => 'required|timezone',
         'school_domain' => 'required|string|max:255',
-    ]);
+        // without them nobody knew when its year ends (Daniel, 2026-12-26: «no entiendo que German School no tiene curso escolar puesto»)
+        'start_month' => 'required|integer|between:1,12',
+        'end_month' => 'required|integer|between:1,12',
+        'mood' => 'nullable|in:' . implode(',', array_keys(SchoolDomain::MOOD)),
+    ], [], ['start_month' => 'first month of the school year', 'end_month' => 'last month of the school year']);
 
     // Extract domain name only
     $inputDomain = trim($request->school_domain);
@@ -425,14 +430,16 @@ public function schoolDomain(Request $request)
         return redirect()->back()->withErrors(['school_domain' => 'This domain already exists.'])->withInput();
     }
 
-    SchoolDomain::create([
+    $school = SchoolDomain::create([
         'school_name' => $request->school_name,
         'school_code' => $request->school_code,
         'school_phone' => $request->school_phone,
         'country_region' => $request->country_region,
         'timezone' => $request->timezone,
         'school_domain' => $domainOnly,
+        'mood' => $request->input('mood', 'class'),
     ]);
+    SchoolMonthSetting::updateOrCreate(['school_id' => $school->id], $request->only('start_month', 'end_month'));
 
     return redirect()->back()->with('success', 'School domain added successfully!');
 }
@@ -441,10 +448,14 @@ public function deleteschoolDomain(Request $request, $id)
     if ($request->confirm_code != $request->delete_code) {
         return back()->with('error', 'Confirmation code does not match.');
     }
-    $role = SchoolDomain::findOrFail($id);
-    $role->delete();
+    // with its people, its classes and its calendar: until 2026-12-26 only the school's own line went
+    $school = SchoolDomain::findOrFail($id);
+    app(\App\Services\PersonalData::class)->deleteSchool($school, $request->user());
+    if ((string) session('selected_school') === (string) $id) {
+        session()->forget('selected_school');
+    }
 
-    return redirect()->back()->with('success', 'School domain deleted successfully!');
+    return redirect()->back()->with('success', $school->school_name . ' has been deleted, with its people, its classes and its calendar.');
 }
 public function updateschoolDomain(Request $request, $id)
 {
@@ -455,7 +466,10 @@ public function updateschoolDomain(Request $request, $id)
         'country_region' => 'nullable|string|max:255',
         'timezone' => 'required|timezone',
         'school_domain' => 'required|string|max:255',
-    ]);
+        'start_month' => 'nullable|integer|between:1,12|required_with:end_month',
+        'end_month' => 'nullable|integer|between:1,12|required_with:start_month',
+        'mood' => 'nullable|in:' . implode(',', array_keys(SchoolDomain::MOOD)),
+    ], [], ['start_month' => 'first month of the school year', 'end_month' => 'last month of the school year']);
 
     // Extract domain name only
     $inputDomain = trim($request->school_domain);
@@ -488,9 +502,14 @@ public function updateschoolDomain(Request $request, $id)
         'country_region' => $request->country_region,
         'timezone' => $request->timezone,
         'school_domain' => $domainOnly,
+        'mood' => $request->input('mood') ?? $school->mood,
     ]);
+    if ($request->filled('start_month')) {
+        SchoolMonthSetting::updateOrCreate(['school_id' => $school->id], $request->only('start_month', 'end_month'));
+        $plans = trim(implode(' ', \App\Services\SpendingAutomation::followSchool($school->id, Auth::id())));
+    }
 
-    return redirect()->back()->with('success', 'School domain updated successfully!');
+    return redirect()->back()->with('success', trim('School domain updated successfully! ' . ($plans ?? '')));
 }
 /** The Admin calendar: the students' month, week and day, with every class (Daniel, 2026-11-10). */
 public function calendar()
@@ -501,6 +520,8 @@ public function calendar()
             'today' => \Carbon\Carbon::now('Europe/Berlin')->toDateString(),
             'activities' => \App\Support\AdminCalendar::activities(),
             'classes' => \App\Support\AdminCalendar::classes(),
+            // the school being managed's; with every school at once, none
+            'holidays' => session('selected_school') ? \App\Support\StudentCalendar::breaks(null, session('selected_school')) : [],
         ],
     ]);
 }

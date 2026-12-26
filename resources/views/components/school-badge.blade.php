@@ -18,7 +18,7 @@
         </svg>
         <span style="color:#1B6B3A; font-size:.95rem;">Managing: <strong>{{ $school->school_name }}</strong></span>
         @if (auth()->user()->isSuperAdmin())
-            <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#editmodel" title="Switch school" style="color:#1B6B3A; opacity:.6; line-height:1;">
+            <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#changeSchoolModal" title="Switch school" style="color:#1B6B3A; opacity:.6; line-height:1;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M16 4.99994L19 7.99994" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
                     <path d="M4.50001 16.4994L18.4999 2.49994L21.5004 5.49994L7.50041 19.4999L3 20.9995L4.50001 16.4994Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -28,7 +28,7 @@
         @endif
     </div>
 @elseif (auth()->user()->isSuperAdmin())
-    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#editmodel"
+    <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#changeSchoolModal"
        class="d-inline-flex align-items-center gap-2 ps-2 pe-3 py-1 text-decoration-none"
        style="background:#FEF3C7; border:1px solid #FCD34D; border-radius:999px;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -46,7 +46,10 @@ return [
     'mood' => [
         'title' => 'Mood Meter',
         'question' => 'How are you feeling today?',
-        'intro' => 'Your mood selection helps us understand how you feel, and this practice will help you build your emotional vocabulary and enhance your emotional wellness.',
+        'intro' => 'Putting a name to what you feel builds your emotional vocabulary.',
+        'who_class' => 'Nobody else at your school sees your answer. Your class sees percentages, from 5 students up.',
+        'who_tutor' => 'At your school, only your tutors see your answer. Your class sees percentages, from 5 students up.',
+        'skip' => "I'd rather not say",
         'furious' => 'Furious',
         'angry' => 'Angry',
         'nervous' => 'Nervous',

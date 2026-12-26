@@ -22,7 +22,7 @@ class GradeLanguageLevelTest extends TestCase
         $admin = User::factory()->create(['role' => 1]);
 
         $this->actingAs($admin)->withSession(['selected_school' => 1])->get(route('admin.grades.index'))->assertOk()
-            ->assertSee('Language level')->assertSee('Beginner (A2/B1 - simpler wording)')->assertSee('Hybrid (English + this language)');
+            ->assertSee('Language level')->assertSee('Beginner English (A2/B1)')->assertSee('data-label="Hybrid: :language and English"', false);
 
         $this->actingAs($admin)->withSession(['selected_school' => 1])->post(route('admin.grades.store'), [
             'name' => 'Grade 9 Spanish', 'default_language' => 'es', 'language_level' => 'hybrid',

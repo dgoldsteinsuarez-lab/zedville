@@ -5,10 +5,8 @@
 
 @section('content')
     @push('styles')
-        <link
-            href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap"
-            rel="stylesheet">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+        @include('partials.fonts', ['of' => ['lora', 'dm-sans']])
+        <link rel="stylesheet" href="{{ asset('libs/tabler/tabler-icons-2.47.0.min.css') }}">
         <style>
             :root {
                 --gold: #8A6D1D;

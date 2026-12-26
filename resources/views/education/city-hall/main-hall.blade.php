@@ -4,8 +4,8 @@
 
 @section('content')
 @push('styles')
- <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+ @include('partials.fonts', ['of' => ['lora', 'dm-sans']])
+  <link rel="stylesheet" href="{{ asset('libs/tabler/tabler-icons-2.47.0.min.css') }}">
   <style>
     :root {
       --gold: #B8860B;
@@ -273,7 +273,7 @@
       padding: 1rem 1.15rem;
       box-shadow: 0 8px 32px rgba(0,0,0,0.18);
       position: relative;
-      width: 310px;
+      width: 336px;
       margin-left: 20px;
       margin-bottom: 6px;
       animation: bubbleIn 0.4s 0.7s cubic-bezier(.4,0,.2,1) both;
@@ -305,18 +305,18 @@
     .bicon-teal   { background:rgba(15,110,86,0.10);  color:#0F6E56; }
     .bicon-gold   { background:rgba(184,134,11,0.10); color:#B8860B; }
     .bicon-green  { background:rgba(59,109,17,0.10);  color:#3B6D11; }
-    .bubble-actions { display:flex; gap:7px; }
+    .bubble-actions { display:flex; flex-wrap:wrap; gap:7px; }
     .bubble-btn-ok {
-      flex:1; padding:7px 0; border-radius:8px; cursor:pointer;
-      font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500;
-      background:rgba(184,134,11,0.10); color:#B8860B;
+      flex:1 1 auto; max-width:100%; padding:8px 13px; border-radius:8px; cursor:pointer;
+      font-family:'DM Sans',sans-serif; font-size:12.5px; font-weight:600;
+      background:rgba(184,134,11,0.14); color:#7A5700;
       border:0.5px solid rgba(184,134,11,0.30); transition:background 0.15s;
     }
     .bubble-btn-ok:hover { background:rgba(184,134,11,0.20); }
     .bubble-btn-hide {
-      padding:7px 10px; border-radius:8px; cursor:pointer;
-      font-family:'DM Sans',sans-serif; font-size:12px; color:#a09070;
-      background:transparent; border:0.5px solid rgba(0,0,0,0.10); white-space:nowrap;
+      flex:1 1 auto; padding:8px 11px; border-radius:8px; cursor:pointer;
+      font-family:'DM Sans',sans-serif; font-size:12.5px; color:#6B5F47;
+      background:transparent; border:0.5px solid rgba(0,0,0,0.10); max-width:100%;
     }
     .bubble-btn-hide:hover { background:rgba(0,0,0,0.05); }
 
@@ -326,14 +326,20 @@
       box-shadow:0 4px 16px rgba(0,0,0,0.15);
       display:flex; align-items:center; justify-content:center;
       font-size:28px; cursor:pointer; transition:transform 0.15s;
-      margin-left:4px;
+      margin-left:26px;
     }
     .receptionist-avatar:hover { transform:scale(1.08); }
     .receptionist-hint {
-      font-size:12px; color:rgba(255,255,255,0.80);
-      margin-top:4px; margin-bottom:14px; margin-left:6px;
-      text-shadow:0 1px 3px rgba(0,0,0,0.5);
+      font-size:12px; line-height:1.3; color:#7a6a45;
+      margin-top:4px; margin-bottom:14px; width:110px; text-align:center;
     }
+    /* no free margin beside the page (phones, open sidebar): the picture alone, in the right corner */
+    .receptionist-area.narrow { left:auto; right:10px; align-items:flex-end; }
+    .receptionist-area.narrow .receptionist-hint { display:none; }
+    .receptionist-area.narrow .receptionist-avatar { margin:0 0 12px; width:50px; height:50px; font-size:24px; }
+    .receptionist-area.narrow .speech-bubble { margin-left:0; max-width:calc(100vw - 24px); }
+    .receptionist-area.narrow .speech-bubble::after { left:auto; right:14px; }
+    .receptionist-area.narrow .speech-bubble::before { left:auto; right:12px; }
   </style>  
 @endpush
 <div class="ch-layout">
@@ -394,11 +400,12 @@
   @endif
 
   <!-- MIDDLE ROW -->
-  <div class="ch-mid-row">
+  <div class="ch-mid-row"@if (!$asksMood) style="grid-template-columns: 1fr"@endif>
 
     @include('education.city-hall._bulletin')
 
     {{-- CITY MOOD: this month's check-ins of the student's city, the same sums as the City Mood page (App\Services\CityMood) --}}
+    @if ($asksMood)
     <a href="{{ url('city-mood') }}" class="mood-card">
       <div class="mood-card-top">
         <span class="panel-title">
@@ -429,6 +436,7 @@
         <span class="mood-see">{{ __('cityhall.see_city_mood') }} <i class="ti ti-arrow-right" style="font-size:12px;" aria-hidden="true"></i></span>
       </div>
     </a>
+    @endif
 
   </div><!-- /ch-mid-row -->
 
@@ -493,10 +501,12 @@
           <span class="bicon bicon-gold"><i class="ti ti-chart-bar" aria-hidden="true"></i></span>
           <span>{!! __('cityhall.bubble_follow') !!}</span>
         </div>
+        @if ($asksMood)
         <div class="bubble-item">
           <span class="bicon bicon-green"><i class="ti ti-mood-smile" aria-hidden="true"></i></span>
           <span>{!! __('cityhall.bubble_see') !!}</span>
         </div>
+        @endif
       </div>
       <div class="bubble-actions">
         <button class="bubble-btn-ok" onclick="closeBubble(false)">
@@ -602,7 +612,20 @@
     }
   }
 
+  // the helper waits in the free margin beside the page, so that it doesn't cover the bulletin
+  function placeHelper() {
+    const area = document.querySelector('.receptionist-area');
+    const page = document.querySelector('.ch-header');
+    const from = document.querySelector('.ch-layout').parentElement.getBoundingClientRect().left;
+    const margin = page.getBoundingClientRect().left - from;
+    area.classList.toggle('narrow', margin < 112);
+    area.style.left = margin < 112 ? '' : (from + margin / 2 - 55) + 'px';
+  }
+  new ResizeObserver(placeHelper).observe(document.querySelector('.ch-layout').parentElement);
+  window.addEventListener('resize', placeHelper);
+
   // Init on load
+  placeHelper();
   initWelcome();
 
 </script>

@@ -8,7 +8,7 @@
 // page text (headings, empty states, buttons) is.
 return [
     'title' => 'Academy',
-    'level_suffix' => 'Level',
+    'level' => ':level Level',
     'nothing_here_yet' => 'Nothing here yet - check back soon.',
     'item_count' => '{0} No items|{1} :count item|[2,*] :count items',
     'not_attempted_yet' => 'Not attempted yet',
@@ -20,11 +20,13 @@ return [
     'back_to_academy' => 'Academy',
     'try_again' => 'Try again',
     'correct' => 'Correct',
+    'your_answers' => 'Your answers',
     'you_answered' => 'You answered',
     'not_answered' => 'Not answered',
     'question_removed' => '(question removed)',
     'no_questions_yet' => 'This item has no questions yet - check back soon.',
     'stimulus_title' => 'Information for these questions',
+    'see_bigger' => 'See it bigger',
     'question_count_ready' => '{1} :count question. Start when you are ready.|[2,*] :count questions. Start when you are ready.',
     'start' => 'Start',
     'question' => 'Question',

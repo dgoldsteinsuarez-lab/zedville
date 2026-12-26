@@ -305,7 +305,7 @@
     {{-- prices also rise for other reasons: on to Holistonomy --}}
         <section class="st-part st-in">
         @if (Route::has('holistonomy.index'))
-            <a class="zs-other" href="{{ route('holistonomy.index') }}">
+            <a class="zs-other" href="{{ route('holistonomy.game', 'domino') }}">
                 <img src="{{ \App\Support\PlacePicture::url('holistonomy', 'globe') }}" alt="" loading="lazy">
                 <span>
                     <strong>{{ $t('other') }}</strong>

@@ -17,7 +17,6 @@ use Illuminate\Http\Request;
 use App\Helpers\MailboxScheduler;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Npo;
-use App\Models\WellbeingPost;
 use App\Models\Referendum;
 use App\Models\Petition;
 use App\Models\ReferendumVote;
@@ -196,7 +195,7 @@ class EFDController extends Controller
     {
         $user = auth()->user();
         //app(ParticipationService::class)->award($user->id, 'poster_room_enter');
-        $posters = DB::table('room_poster')->orderBy('id', 'DESC')->get();
+        $wall = app(\App\Services\PosterWall::class)->for($user);
         //$mbaPosition = DB::table('mba_position')->orderBy('id', 'DESC')->get()->first();
         $mbaPosition = DB::table('mba_position')
             //->where('user_id', Auth::id())
@@ -309,11 +308,15 @@ class EFDController extends Controller
             ->toArray();
         // The class's missions still to do (Engagement): the Required ones leave the board once the student did one of them.
         $easyActivities = app(\App\Services\EasyActivityService::class)->toDo($user);
+        // the city's referendum, while it waits for the student (App\Services\ReferendumActivity)
+        $referendumActivity = \App\Services\ReferendumActivity::board($user);
+        // the Holistonomy games, maths lessons and IB graphs the class has (App\Services\LearningActivities)
+        $learningActivities = \App\Services\LearningActivities::toDo($user);
         // what a Required activity not done in time costs (App\Services\ActivityFineService)
         $fineAmount = \App\Models\ActivityFineSetting::current()->amount;
         // The Library on the picture opens the Library page, in chunks (Daniel, 2026-11-16: the
         // pop-up with every level's modules in one list was overwhelming).
-        return view('education.educational-finance-departmentex', compact('posters', 'mbaPosition', 'emmfundPosition', 'emergency', 'donationPosition', 'donationInvitation', 'bankAccount', 'emmsavingsAmount', 'emergencyFundInterest', 'emmengercyfundtransactions', 'isBankAccountOpen', 'hbaPosition', 'lbaPosition', 'taskActivities', 'libraryActivities', 'completedActivities', 'easyActivities', 'efGoals', 'fineAmount'));
+        return view('education.educational-finance-departmentex', compact('wall', 'mbaPosition', 'emmfundPosition', 'emergency', 'donationPosition', 'donationInvitation', 'bankAccount', 'emmsavingsAmount', 'emergencyFundInterest', 'emmengercyfundtransactions', 'isBankAccountOpen', 'hbaPosition', 'lbaPosition', 'taskActivities', 'libraryActivities', 'completedActivities', 'easyActivities', 'referendumActivity', 'learningActivities', 'efGoals', 'fineAmount'));
     }
     /**
      * Daniel, 2026-10-21: "the Match Needs and Wants, is the one called
@@ -495,6 +498,7 @@ class EFDController extends Controller
                 'locale' => substr(app()->getLocale(), 0, 2),
                 'today' => Carbon::now('Europe/Berlin')->toDateString(),
                 'activities' => \App\Support\StudentCalendar::activities(auth()->user()),
+                'holidays' => \App\Support\StudentCalendar::holidays(auth()->user()),
             ],
             'fineAmount' => \App\Models\ActivityFineSetting::current()->amount,
             'hybrid' => \App\Support\Hybrid::on(),
@@ -674,13 +678,14 @@ class EFDController extends Controller
         $cityQuote = CityProposal::current('quote', $gradeId);
 
         // the same mood as on the City Mood page (Daniel, 2026-12-24)
-        $cityMood = app(\App\Services\CityMood::class)->thisMonth($user);
+        $asksMood = \App\Services\CityMood::asks($user);
+        $cityMood = $asksMood ? app(\App\Services\CityMood::class)->thisMonth($user) : null;
 
         // the city's own figures, no longer made-up ones (Daniel, 2026-12-24)
         $city = app(\App\Services\CityBulletin::class);
         \App\Services\CityReferendums::openDue($user->gradeRelation);
 
-        return view('education.city-hall.main-hall', compact('cityName', 'cityQuote', 'cityMood') + [
+        return view('education.city-hall.main-hall', compact('cityName', 'cityQuote', 'cityMood', 'asksMood') + [
             'bulletin' => $city->for($user),
             'agenda' => $city->agenda($user),
             'newPosts' => $city->newPosts(),
@@ -708,11 +713,16 @@ class EFDController extends Controller
         $myVotes = ReferendumVote::where('student_id', $studentId)
             ->whereIn('referendum_id', $openReferendums->concat($closedReferendums)->pluck('id'))
             ->pluck('vote', 'referendum_id');
+        // someone from the school looking as the student sees that they voted, never what: the vote is secret
+        $myVotes = session()->has('impersonator_id') ? $myVotes->map(fn () => null) : $myVotes;
         // the ones still to vote on come first
         $openReferendums = $openReferendums->sortBy(fn ($referendum) => $myVotes->has($referendum->id))->values();
         // the one whose consequences the student reads: only once they have voted, or it has closed
         $reading = $openReferendums->filter(fn ($referendum) => $myVotes->has($referendum->id))->concat($closedReferendums)
             ->first(fn ($referendum) => $referendum->id === (int) request('read') && $referendum->consequences());
+        // voted, and still to say what could happen with a Yes and with a No (App\Services\ReferendumActivity)
+        $unthought = ReferendumVote::where('student_id', $studentId)->whereNull('thought_at')
+            ->whereIn('referendum_id', $openReferendums->filter(fn ($r) => \App\Services\ReferendumActivity::thinks($r))->pluck('id'))->pluck('referendum_id');
         $nextVote = $openReferendums->isEmpty() ? \App\Services\CityReferendums::next(auth()->user()->gradeRelation) : null;
 
         /*
@@ -774,6 +784,7 @@ class EFDController extends Controller
                 'myVotes',
                 'reading',
                 'nextVote',
+                'unthought',
                 'activePetitions',
                 'pastPetitions',
                 'topic',
@@ -901,6 +912,8 @@ class EFDController extends Controller
                 'referendum_id' => $id,
                 'student_id' => $studentId,
                 'vote' => $request->vote,
+                // a tutor's own has nothing to say afterwards: voting is all of it
+                'thought_at' => \App\Services\ReferendumActivity::thinks($referendum) ? null : now(),
             ]);
         } catch (\Illuminate\Database\QueryException $e) {
             // two clicks at once: the first one counts
@@ -908,12 +921,36 @@ class EFDController extends Controller
         }
 
         app(\App\Services\ParticipationService::class)->award($studentId, 'voting');
+        if (!\App\Services\ReferendumActivity::thinks($referendum)) {
+            \App\Services\ReferendumActivity::done($user, $referendum);
+        }
 
         // what would happen with this vote is read now, not before (Daniel, 2026-12-24)
         return response()->json([
             'success' => true,
             'url' => route('education.civic-chamber', ['read' => $referendum->id]),
         ]);
+    }
+
+    /**
+     * After voting: what could happen with a Yes and with a No, each time one of two options (Daniel,
+     * 2026-12-25). What the student said at once is kept (1 right, 0 not), and the activity is done.
+     */
+    public function thinkVote(Request $request, $id)
+    {
+        $answers = $request->validate([
+            'yes' => ['required', 'array', 'size:2'], 'yes.*' => ['boolean'],
+            'no' => ['required', 'array', 'size:2'], 'no.*' => ['boolean'],
+        ]);
+        $user = Auth::user();
+        $referendum = Referendum::visibleToStudent($user)->findOrFail($id);
+        $vote = ReferendumVote::where('referendum_id', $id)->where('student_id', $user->id)->firstOrFail();
+        if (!$vote->thought_at) {
+            $vote->update(['answers' => array_map(fn ($side) => array_map('intval', array_values($side)), $answers), 'thought_at' => now()]);
+            \App\Services\ReferendumActivity::done($user, $referendum);
+        }
+
+        return response()->json(['success' => true]);
     }
 
     public function signPetition($id)
@@ -976,26 +1013,9 @@ class EFDController extends Controller
     }
 
 
-    public function well_being_room()
+    /** City Hall's Wellbeing Room: Zedville's articles and videos by topic, and the ones an admin added. */
+    public function well_being_room(\App\Services\WellbeingRoom $room)
     {
-        $featured = WellbeingPost::where('status', 1)
-            ->where('featured', 1)
-            ->first();
-
-        $articles = WellbeingPost::where('status', 1)
-            ->where('type', 'article')
-            ->latest()
-            ->get();
-
-        $videos = WellbeingPost::where('status', 1)
-            ->where('type', 'video')
-            ->latest()
-            ->get();
-
-        return view('education.city-hall.well-being-room', compact(
-            'featured',
-            'articles',
-            'videos'
-        ));
+        return view('education.city-hall.well-being-room', ['topics' => $room->topics()]);
     }
 }

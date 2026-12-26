@@ -1,380 +1,140 @@
 @extends('layouts.admin')
 
-@section('title', 'Room Poster')
+@section('title', 'Poster room')
 
+{{-- Admin > Every level > Poster room (Admin\RoomPosterController). Daniel, 2026-12-25: "Puedes ponerlas en ADMIN,
+     incluso hacer unas 50 que se van cambiando poco a poco cada mes". --}}
 @section('content')
+@include('partials.poster-styles')
+@php
+    $month = now()->startOfMonth();
+    // "Dec 2026 – Mar 2027": the next time a poster hangs without a break
+    $period = function (string $key) use ($calendar) {
+        $months = $calendar[$key] ?? [];
+        if (!$months) {
+            return null;
+        }
+        $last = $first = $months[0];
+        foreach (array_slice($months, 1) as $next) {
+            if (!$last->copy()->addMonth()->isSameMonth($next)) {
+                break;
+            }
+            $last = $next;
+        }
+        $from = $first->isSameYear($last) ? $first->format('M') : $first->format('M Y');
+
+        return $first->isSameMonth($last) ? $first->format('M Y') : $from . ' – ' . $last->format('M Y');
+    };
+@endphp
 <style>
-    .upload-box:hover {
-    background: #f8f8f8;
-    border-color: #999 !important;
-}
-
-.image-upload-wrapper {
-    position: relative;
-    display: inline-block;
-    width: 100%;
-}
-
-.image-upload-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.image-upload-overlay i {
-    font-size: 2.5rem;
-    color: white;
-    margin-bottom: 0.5rem;
-}
-
-.image-upload-overlay p {
-    color: white;
-    margin: 0;
-    font-size: 0.9rem;
-}
-
+    .zpa { max-width: 1240px; } .zpa h3 { font-size: 19px; font-weight: 700; margin: 0 0 4px; } .zpa-text { max-width: 88ch; line-height: 1.55; font-size: 15px; }
+    .zpa-block { background: #fff; border: 1px solid #DCE6E2; border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; }
+    .zpa-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+    .zpa-row > div { width: 104px; } .zpa .zp { border-radius: 5px; box-shadow: 0 2px 8px rgba(30, 40, 35, .22); }
+    .zpa-small { font-size: 13px; line-height: 1.35; margin-top: 6px; }
+    .zpa-tag { display: inline-block; margin-top: 6px; padding: 1px 9px; border-radius: 99px; font-size: 12.5px; font-weight: 700; background: #FFE0E0; color: #A3171C; }
+    .zpa-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .zpa-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 16px; }
+    .zpa-chip { padding: 6px 14px; border-radius: 99px; border: 1px solid #C4D3CD; background: #fff; font-size: 14px; font-weight: 600; color: #25463C; }
+    .zpa-chip[aria-pressed=true] { background: #016950; border-color: #016950; color: #fff; }
+    .zpa-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 22px 18px; }
+    .zpa-card[hidden] { display: none; } .zpa-card .zpa-by { font-weight: 700; font-size: 14.5px; line-height: 1.3; margin-top: 9px; }
+    .zpa-card.is-off .zp { filter: grayscale(1); opacity: .45; }
+    .zpa-card button { margin-top: 8px; }
+    .zpa-own { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; margin-top: 16px; }
+    .zpa-own img { width: 100%; height: 190px; object-fit: contain; background: #F2F5F4; border-radius: 8px; } .zpa-own .is-off img { opacity: .45; }
 </style>
-<div class="adminHeading">
-    <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">Room Poster</h1>
-</div>
-<div class="row">
-    <div class="themeCard card card-custom card-stretch gutter-b mab-15">
-        <div class="card-body pall-30">
-            <div class="tableHeadAdvance themeForm">
-                <div class="dataTableAdvan">
-                    <div class="tableHeadAdvance mab-15">
-                        <div class="row gap-2 justify-content-between">
-                            <div class="form-group gap-2 d-flex justify-content-between">
-                                <div class="rightpanel d-flex gap-2  ms-auto">
-                                    @if($posters->count() >= 13)
-                                        <button class="themeBtnGray theme-text-dark" disabled 
-                                            data-bs-toggle="tooltip" 
-                                            data-bs-placement="top" 
-                                            data-bs-title="13 poster upload done" 
-                                            style="opacity: 0.6; cursor: not-allowed;">
-                                            Add Poster
-                                        </button>
-                                    @else
-                                        <button class="themeBtnGray theme-text-dark" data-bs-toggle="modal"
-                                            data-bs-target="#addmodel">Add Poster</button>
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="themeTable">
-                <div class="table-responsive">
-                    @if($posters->isEmpty())
-                        <p>No Poster</p>
-                    @else
-                    <table class="table w-100">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Image</th>
-                                <th class="rightText">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @php
-                            $i=0;
-                            @endphp
-                            @foreach ($posters as $list)
-                            @php
-                            $i++;
-                            @endphp
-                            <tr>
-                                <td valign="middle"><a class="theme-text-dark">{{$i}}</a></td>
-                                <td valign="middle">{{ $list->poster_name}}</td>
-                                <td valign="middle"><a href="{{ asset('public/uploads/room_poster/' . $list->poster_image) }}" target="_blank">
-                                <img src="{{ asset('public/uploads/room_poster/' . $list->poster_image) }}" 
-                                    alt="Poster" 
-                                    width="80" 
-                                    style="border-radius: 6px;">
-                                    </a>
-                                </td>
-                                <td valign="middle">
-                                    <div class="actionBtns d-flex align-items-center justify-content-end">
-                                        <a href="#" class="tableActionBtn me-3 edit-role-btn" data-bs-toggle="modal" data-bs-target="#editmodel" data-id="{{ $list->id }}" data-poster_name="{{ $list->poster_name }}" data-poster_image="{{ $list->poster_image }}">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Edit">
-                                                <path d="M16 4.99994L19 7.99994" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M4.50001 16.4994L18.4999 2.49994L21.5004 5.49994L7.50041 19.4999L3 20.9995L4.50001 16.4994Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M5 16.9999L7 18.9999" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            </svg>
-                                        </a>    
-                                        
-                                        <a href="#" class="deleteBtn" data-bs-toggle="modal" data-bs-target="#confirmModal" data-url="{{ url('admin/education/deletePoster', $list->id) }}">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Delete">
-                                                <path d="M4 5.5H20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M9 2.5H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M6 8.5H18V20C18 20.8285 17.3285 21.5 16.5 21.5H7.5C6.67155 21.5 6 20.8285 6 20V8.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
-                                            </svg>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                    @endif
-                </div>
-            </div>
+<div class="container-fluid zpa">
+    <h2 class="mb-1">Poster room</h2>
+    <p class="text-muted zpa-text">Behind the open door of the Educational Finance Department. Thirteen posters hang there, the same for every school. On the first day of each month four new ones come and the four oldest go: you don't have to do anything.</p>
+
+    @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+    @if (session('error'))<div class="alert alert-danger">{{ session('error') }}</div>@endif
+    @if ($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+
+    <section class="zpa-block">
+        <h3>On the wall in {{ $month->format('F Y') }}</h3>
+        <div class="zpa-row">
+            @foreach ($now as $key)
+                <div><x-poster :poster="$catalogue[$key]" />@if (in_array($key, $new, true))<span class="zpa-tag">New</span>@endif</div>
+            @endforeach
         </div>
-    </div>
-</div>
-<!-- Add Poster -->
-<section class="themeModal">
-    <form action="{{ url('admin/education/storePoster') }}" method="post" enctype="multipart/form-data">
-         @csrf
-        <div class="modal fade" id="addmodel" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered mw-460px">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Add Poster</h4>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body pall-30">
-                        <div class="themeForm">
-                            <div class="form-group mab-20">
-                                <label for="" class="form-label">Name</label>
-                                <input class="form-control" type="text" name="poster_name"  placeholder="Please Poster Name">
-                            </div>
-                        </div>
-                        <div class="themeForm">
-                            <div class="form-group mab-20">
-                                <label for="image" class="form-label">Poster Image</label>
+        @if ($posters->where('active', true)->isNotEmpty())
+            <p class="zpa-small text-muted mb-0">Your own pictures (below) take the first places, instead of the first posters of this row.</p>
+        @endif
+    </section>
 
-                                <div class="upload-box text-center p-4 border rounded-3" style="border: 2px dashed #d0d0d0; cursor: pointer;">
-                                    <img id="previewImage" src="" alt="" style="display:none; max-width: 100%; border-radius: 8px;">
-                                    <div id="placeholderText" class="text-muted">
-                                        <i class="bi bi-upload fs-1"></i>
-                                        <p class="mt-2 mb-0">Click to upload image</p>
-                                    </div>
-                                </div>
-
-                                <input type="file" name="poster_image" id="imageUpload" accept="image/*" style="display:none;">
-                            </div>
-                        </div>
-
-                    </div>
-                    <div class="modal-footer text-center justify-content-center">
-                        <button type="button" class="secondaryBtn theme-text-mute" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="themeBtn text-white">Save</button>
-                    </div>
-                </div>
-            </div>
+    <section class="zpa-block zpa-two">
+        <div>
+            <h3>They come in {{ $month->copy()->addMonth()->format('F') }}</h3>
+            <div class="zpa-row">@foreach ($coming as $key)<div><x-poster :poster="$catalogue[$key]" /></div>@endforeach</div>
         </div>
-    </form>
-</section>
-<!-- Edit Poster -->
- <section class="themeModal">
-    <form id="editRoleForm" method="post" enctype="multipart/form-data">
-         @csrf
-          @method('PUT')
-        <div class="modal fade" id="editmodel" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered mw-460px">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Edit Poster</h4>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body pall-30">
-                        <input type="hidden" name="poster_id" id="poster_id" />
-                        <div class="themeForm">
-                            <div class="form-group mab-20">
-                                <label for="" class="form-label">Name</label>
-                                <input class="form-control" type="text" name="poster_name" id="poster_name"  placeholder="Please Enter Poster Name">
-                            </div>
-                        </div>
-                        <div class="themeForm">
-                            <div class="form-group mab-20">
-                                <label class="form-label">Poster Image</label>
-
-                                 <div class="upload-box-edit text-center p-4 border rounded-3" 
-                                    style="border: 2px dashed #d0d0d0; cursor: pointer;">
-                                    
-                                   
-                                    @if(!empty($poster->image))
-                                        <div class="image-upload-wrapper">
-                                            <img id="editPreviewImage" src="{{ asset('uploads/poster/' . $poster->image) }}" 
-                                                alt="" style="max-width: 100%; border-radius: 8px;">
-                                            <div class="image-upload-overlay">
-                                                <i class="bi bi-upload"></i>
-                                                <p>Click to change image</p>
-                                            </div>
-                                        </div>
-                                        <div id="editPlaceholderText" class="text-muted" style="display:none;">
-                                            <i class="bi bi-upload fs-1"></i>
-                                            <p class="mt-2 mb-0">Click to upload image</p>
-                                        </div>
-                                    @else
-                                        <div class="image-upload-wrapper" style="display:none;">
-                                            <img id="editPreviewImage" src="" alt="" 
-                                                style="max-width: 100%; border-radius: 8px;">
-                                            <div class="image-upload-overlay">
-                                                <i class="bi bi-upload"></i>
-                                                <p>Click to change image</p>
-                                            </div>
-                                        </div>
-                                        <div id="editPlaceholderText" class="text-muted">
-                                            <i class="bi bi-upload fs-1"></i>
-                                            <p class="mt-2 mb-0">Click to upload image</p>
-                                        </div>
-                                    @endif
-                                </div>
-
-                                <input type="file" name="poster_image" id="editImageUpload" accept="image/*" style="display:none;">
-                            </div>
-                        </div>
-
-                    </div>
-                    
-                    <div class="modal-footer text-center justify-content-center">
-                        <button type="button" class="secondaryBtn theme-text-mute" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="themeBtn text-white">Save</button>
-                    </div>
-                </div>
-            </div>
+        <div>
+            <h3>They go at the end of {{ $month->format('F') }}</h3>
+            <div class="zpa-row">@foreach ($going as $key)<div><x-poster :poster="$catalogue[$key]" /></div>@endforeach</div>
         </div>
-    </form>
-</section>
- <!-- Delete Grade / Class -->
-  <section class="themeModal">
-    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered mw-350px">
-            <form id="modalDeleteForm" method="POST">
-                @csrf
-                @method('DELETE')
-                <input type="hidden" id="delete_code" name="delete_code">
-                <div class="modal-content">
-                    <div class="modal-body text-center pall-60">
-                        <h4 class="fs-18 fw-700 mab-20">Are you sure?</h4>
-                        <p>You won't be able to revert this!</p>
-                        <div class="alert alert-warning">
-                            Please enter this number to confirm deletion:
-                            <h3 id="randomNumber" class="mt-2"></h3>
-                        </div>
+    </section>
 
-                        <div class="mb-3">
-                            <input type="text"
-                                name="confirm_code"
-                                class="form-control"
-                                placeholder="Enter the number shown above"
-                                required>
-                        </div>
-                        <div class="text-center mat-40">
-                            
-                            <button type="submit" class="themeBtn text-white">Yes Delete it!</button>
-                            <button type="button" class="secondaryBtn theme-text-mute" data-bs-dismiss="modal">Cancel</button>
-                        </div>
-                    </div>
-                </div>
+    <section class="zpa-block">
+        <h3>Your own pictures</h3>
+        <p class="text-muted zpa-text mb-3">A drawing contest, a school project, an announcement… They take the first places of the wall until you take them down. An upright picture fits best.</p>
+        <form action="{{ route('admin.admin.education.storePoster') }}" method="POST" enctype="multipart/form-data" class="row g-3 align-items-end">
+            @csrf
+            <div class="col-md-4"><label class="form-label" for="poster-name">Title</label><input id="poster-name" class="form-control" name="poster_name" maxlength="255" required value="{{ old('poster_name') }}"></div>
+            <div class="col-md-3"><label class="form-label" for="poster-school">For</label>
+                <select id="poster-school" class="form-select" name="sid"><option value="">Every school</option>@foreach ($schools as $id => $name)<option value="{{ $id }}" @selected((string) old('sid', session('selected_school')) === (string) $id)>{{ $name }}</option>@endforeach</select></div>
+            <div class="col-md-3"><label class="form-label" for="poster-picture">Picture (JPG, PNG or WebP, up to 10 MB)</label><input id="poster-picture" type="file" class="form-control" name="poster_image" accept="image/jpeg,image/png,image/webp" required></div>
+            <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Hang it</button></div>
+        </form>
+        @php [$hanging, $down] = $posters->partition('active'); @endphp
+        @if ($hanging->isNotEmpty())
+            <div class="zpa-own">@foreach ($hanging as $poster)@include('admin.education.poster._picture')@endforeach</div>
+        @endif
+        @if ($down->isNotEmpty())
+            <details class="mt-3">
+                <summary class="fw-bold">Taken down ({{ $down->count() }})</summary>
+                <div class="zpa-own">@foreach ($down as $poster)@include('admin.education.poster._picture')@endforeach</div>
+            </details>
+        @endif
+    </section>
+
+    <section class="zpa-block" id="all">
+        <h3>All of Zedville's posters: {{ $catalogue->count() }}</h3>
+        <p class="text-muted zpa-text mb-0">If you don't want one, take it down and the next one takes its place. Students see each poster in their own language, with who said it and what it means.</p>
+        <div class="zpa-tools">
+            <button type="button" class="zpa-chip" data-kind="" aria-pressed="true">All</button>
+            @foreach (\App\Support\Posters::KINDS as $kind => $name)
+                <button type="button" class="zpa-chip" data-kind="{{ $kind }}" aria-pressed="false">{{ $name }} ({{ $catalogue->where('kind', $kind)->count() }})</button>
+            @endforeach
+            <form method="GET" action="#all" class="ms-auto d-flex align-items-center gap-2">
+                <label for="poster-language" class="form-label mb-0">See them in</label>
+                <select id="poster-language" name="lang" class="form-select form-select-sm" style="width: auto" onchange="this.form.submit()">@foreach ($languages as $code => $name)<option value="{{ $code }}" @selected($code === $language)>{{ $name }}</option>@endforeach</select>
             </form>
         </div>
-    </div>
-</section>
+        <div class="zpa-all">
+            @foreach ($catalogue as $key => $poster)
+                @php $hangs = !in_array($key, $off, true); @endphp
+                <div class="zpa-card {{ $hangs ? '' : 'is-off' }}" data-kind="{{ $poster['kind'] }}">
+                    <x-poster :poster="$poster" />
+                    <div class="zpa-by">{{ $poster['by'] }}</div>
+                    <div class="zpa-small text-muted mt-1">{{ $poster['mean'] }}</div>
+                    <div class="zpa-small">{{ $hangs ? 'On the wall: ' . ($period($key) ?? '—') : 'Taken down' }}</div>
+                    <form action="{{ route('admin.admin.education.switchPoster') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="key" value="{{ $key }}"><input type="hidden" name="on" value="{{ $hangs ? 0 : 1 }}">
+                        <button type="submit" class="btn btn-sm {{ $hangs ? 'btn-outline-secondary' : 'btn-primary' }}">{{ $hangs ? 'Take down' : 'Hang it again' }}</button>
+                    </form>
+                </div>
+            @endforeach
+        </div>
+    </section>
+</div>
 @endsection
 @push('scripts')
 <script>
-// Initialize Bootstrap tooltips
-var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-    return new bootstrap.Tooltip(tooltipTriggerEl);
-});
+    document.querySelectorAll('.zpa-chip').forEach((chip) => chip.addEventListener('click', () => {
+        document.querySelectorAll('.zpa-chip').forEach((other) => other.setAttribute('aria-pressed', other === chip));
+        document.querySelectorAll('.zpa-card').forEach((card) => { card.hidden = chip.dataset.kind !== '' && card.dataset.kind !== chip.dataset.kind; });
+    }));
 </script>
-
-<script>
-document.querySelector('.upload-box').addEventListener('click', function () {
-    document.getElementById('imageUpload').click();
-});
-
-document.getElementById('imageUpload').addEventListener('change', function (e) {
-    const file = e.target.files[0];
-    if (file) {
-        const reader = new FileReader();
-        reader.onload = function (event) {
-            document.getElementById('previewImage').style.display = 'block';
-            document.getElementById('previewImage').src = event.target.result;
-            document.getElementById('placeholderText').style.display = 'none';
-        };
-        reader.readAsDataURL(file);
-    }
-});
-</script>
-<!-- For Edit Modal -->
- <script>
-document.querySelector('.upload-box-edit').addEventListener('click', function () {
-    document.getElementById('editImageUpload').click();
-});
-
-document.getElementById('editImageUpload').addEventListener('change', function (e) {
-    const file = e.target.files[0];
-    if (file) {
-        const reader = new FileReader();
-        reader.onload = function (event) {
-            const wrapper = document.querySelector('.image-upload-wrapper');
-            const previewImage = document.getElementById('editPreviewImage');
-            const placeholderText = document.getElementById('editPlaceholderText');
-            
-            wrapper.style.display = 'inline-block';
-            previewImage.src = event.target.result;
-            placeholderText.style.display = 'none';
-        };
-        reader.readAsDataURL(file);
-    }
-});
-</script>
-<!-- Edit Poster Script -->
- <script>
-$(document).on("click", ".edit-role-btn", function () {
-
-    let id = $(this).data('id');
-    let name = $(this).data('poster_name');
-    let image = $(this).data('poster_image');
-
-    // Fill fields
-    $("#poster_id").val(id);
-    $("#poster_name").val(name);
-
-    // Correct FULL image path
-    let imagePath = "{{ url('public/uploads/room_poster') }}/" + image;
-
-    const wrapper = $('.image-upload-wrapper');
-    const previewImage = $('#editPreviewImage');
-    const placeholderText = $('#editPlaceholderText');
-
-    if (image && image !== "") {
-        wrapper.show();
-        previewImage.attr("src", imagePath);
-        placeholderText.hide();
-    } else {
-        wrapper.hide();
-        placeholderText.show();
-    }
-
-    // Correct form action using FULL BASE URL
-    $("#editRoleForm").attr("action", "{{ url('admin/education/updatePoster') }}/" + id);
-});
-
-//Delete security
-    $('.deleteBtn').on('click', function() {
-    let randomNumber = Math.floor(1000 + Math.random() * 9000);
-
-    $('#randomNumber').text(randomNumber);
-    $('#delete_code').val(randomNumber);
-});
-</script>
-
 @endpush

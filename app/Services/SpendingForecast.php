@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\DB;
  */
 class SpendingForecast
 {
-    /** The survey's monthly shopping where nobody has answered it yet: the usual one (they go from about Ƶ 250 to 660). */
+    /** The survey's monthly shopping where nobody has answered it yet: the usual one (they go from about Ƶ 150 to 800). */
     public const SHOPPING = 415.0;
 
     /** What the activities staff can add usually cost, for the ones a class doesn't have. */

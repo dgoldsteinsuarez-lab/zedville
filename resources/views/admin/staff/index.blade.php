@@ -118,6 +118,10 @@
                                         <button type="submit" class="btn btn-sm btn-outline-secondary">View as</button>
                                     </form>
                                 @endif
+                                <form method="POST" action="{{ route('admin.staff.destroy', $member->id) }}" class="mt-1" onsubmit="return confirm(@js("Delete the account of {$member->name}? It can't be undone. Their classes and students stay."))">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
                             </td>
                         </tr>
                     @empty

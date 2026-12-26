@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\User;
+use App\Services\SchoolCalendar;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -19,6 +20,24 @@ use Illuminate\Support\Facades\DB;
  */
 class StudentCalendar
 {
+    /**
+     * The days without class, a year back and a year ahead: the school's holidays, and the months between two school
+     * years (App\Services\SchoolCalendar), those with only the word for holidays.
+     *
+     * @return array<int, array{name: string, start: string, last: string}>
+     */
+    public static function holidays(User $user): array
+    {
+        return self::breaks(SchoolYear::gradeOf($user), $user->sid);
+    }
+
+    /** The same for a school: its staff's calendar. */
+    public static function breaks(?\App\Models\Grade $grade, $schoolId): array
+    {
+        return SchoolCalendar::breaks($grade, $schoolId, now()->subYear(), now()->addYear())
+            ->map(fn ($break) => ['name' => $break->name ?? __('calendar.holidays'), 'start' => $break->first->toDateString(), 'last' => $break->last->toDateString()])->all();
+    }
+
     /**
      * @return array<int, array{title: string, required: bool, start: string, last: string, done: bool, done_on: ?string, url: ?string}>
      */

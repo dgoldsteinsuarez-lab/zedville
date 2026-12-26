@@ -22,6 +22,7 @@ return [
         'address_hint' => 'Dein Zuhause in Zedville, von der Stadt zugeteilt.',
         'agree_statements' => 'Ich möchte Kontoauszüge per E-Mail erhalten',
         'agree_terms' => 'Ich akzeptiere die Allgemeinen Geschäftsbedingungen',
+        'read_terms' => 'Lies sie zuerst',
         'submit' => 'Antrag absenden →',
     ],
     'salary' => [

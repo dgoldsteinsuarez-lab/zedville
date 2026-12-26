@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'School Month Settings')
+@section('title', 'School year and holidays')
 
 @push('styles')
 <style>
@@ -15,7 +15,8 @@
 @section('content')
 {{-- Daniel, 2026-11-15: "puede darse el caso de que grados en la misma escuela tengan un inicio de mes
      diferente, debo poder modificarlo para cada grado" - the school's months, and under it each Grade's:
-     its own, or "Same as the school" (App\Support\SchoolYear). --}}
+     its own, or "Same as the school" (App\Support\SchoolYear). And its holidays since 2026-12-26: «¿dónde puedo
+     poner las pausas por vacaciones?» (admin.partials.school-calendar, App\Services\SchoolCalendar). --}}
 @php
     $monthName = fn ($m) => date('F', mktime(0, 0, 0, $m, 1));
     $wrap = fn ($m) => ($m - 1 + 120) % 12 + 1;
@@ -23,16 +24,26 @@
     $value = fn (string $key, $stored) => session()->hasOldInput() ? old($key) : $stored;
 @endphp
 <div class="adminHeading">
-    <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">School Month Settings</h1>
+    <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">School year and holidays</h1>
 </div>
+@if ($schools->isNotEmpty())
 <div class="themeCard card card-custom card-stretch gutter-b mab-15">
     <div class="card-body pall-30">
+        <h2 class="fs-18 fw-700 mb-1">Holidays</h2>
+        <p class="text-muted small">The days without class, once for the whole school. In them no activities are given, nobody is fined and the students see them on their calendar.</p>
+        @foreach ($schools as $school)@include('admin.partials.school-calendar', ['holidaysOnly' => true])@endforeach
+    </div>
+</div>
+@endif
+<div class="themeCard card card-custom card-stretch gutter-b mab-15">
+    <div class="card-body pall-30">
+        <h2 class="fs-18 fw-700 mb-1">School year</h2>
         <p class="text-muted small mb-1">
             Month 1 decides which month's Log In Questions and Monthly Questions the students get. A Grade follows its
             school unless you choose its own months here, for example a Grade that starts in January.
         </p>
         <p class="text-muted small">
-            The last month is the month of the final exam. The tax return (from the Intermediate on) is two months before
+            The last month is the month of the final exam: the months after it, up to the next Month 1, are holidays by themselves. The tax return (from the Intermediate on) is two months before
             the last month unless you choose another month.
         </p>
         @if (session('months_saved'))
@@ -45,6 +56,7 @@
         <form method="POST" action="{{ route('admin.school-month-settings.update') }}">
             @csrf
             @method('PUT')
+            @if (request('school'))<input type="hidden" name="school" value="{{ (int) request('school') }}">@endif
             <div class="themeTable">
                 <div class="table-responsive">
                     <table class="table w-100 align-middle zv-months">

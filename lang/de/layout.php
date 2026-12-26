@@ -41,7 +41,10 @@ return [
     'mood' => [
         'title' => 'Stimmungsbarometer',
         'question' => 'Wie fühlst du dich heute?',
-        'intro' => 'Deine Auswahl hilft uns zu verstehen, wie es dir geht. Und diese Übung hilft dir, mehr Wörter für Gefühle zu lernen und gut auf dich zu achten.',
+        'intro' => 'Gefühle zu benennen erweitert deinen Wortschatz für Gefühle.',
+        'who_class' => 'Niemand sonst an deiner Schule sieht deine Antwort. Deine Klasse sieht Prozentwerte, ab 5 Schülern.',
+        'who_tutor' => 'An deiner Schule sehen nur deine Tutoren deine Antwort. Deine Klasse sieht Prozentwerte, ab 5 Schülern.',
+        'skip' => 'Das möchte ich nicht sagen',
         'furious' => 'Wütend',
         'angry' => 'Verärgert',
         'nervous' => 'Nervös',

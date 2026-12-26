@@ -16,7 +16,7 @@
     ][$thanksKey] ?? '💝';
 @endphp
 @push('styles')
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    @include('partials.fonts', ['of' => ['nunito']])
 
 <style>
         .success-checkmark {
@@ -360,7 +360,7 @@
 </div>
 @endsection
 @push('scripts')
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="{{ asset('libs/tailwind/play-3.4.17.js') }}"></script>
 
 <script>
         tailwind.config = {

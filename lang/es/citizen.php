@@ -22,6 +22,7 @@ return [
         'address_hint' => 'Tu casa en Zedville, asignada por la ciudad.',
         'agree_statements' => 'Acepto recibir los extractos de cuenta por correo electrónico',
         'agree_terms' => 'Acepto los Términos y Condiciones',
+        'read_terms' => 'Léelos antes',
         'submit' => 'Enviar la solicitud →',
     ],
     'salary' => [

@@ -10,6 +10,8 @@ return [
     'past_months' => 'Frühere Monate',
     'heading' => 'Stimmung der <span>Stadt</span>',
     'subheading' => 'Verfolge dein emotionales Wohlbefinden und wie sich deine Klasse jeden Monat fühlt.',
+    // for someone from the school looking as the student
+    'private' => 'Jeder Schüler sieht nur die eigene Stimmung.',
     'js' => [
         'high_energy' => 'Viel Energie',
         'low_energy' => 'Wenig Energie',
@@ -33,6 +35,7 @@ return [
         'avg_comfort' => 'Ø Wohlgefühl',
         'days_logged_label' => 'Eingetragene Tage',
         'no_entries' => 'Diesen Monat wurde noch keine Stimmung eingetragen.',
+        'city_waiting' => 'Die Stimmung deiner Klasse erscheint, wenn 5 Schüler diesen Monat gesagt haben, wie sie sich fühlen.',
         'no_past' => 'Keine Daten aus früheren Monaten.',
         'energy' => 'Energie',
         'comfort' => 'Wohlgefühl',

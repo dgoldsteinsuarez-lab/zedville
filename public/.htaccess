@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # Only index.php is a program: a .php file left here by mistake never runs
+    RewriteRule ^(?!index\.php$).+\.(php|phtml|phar)$ - [F,L,NC]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -21,4 +24,12 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# Files are what they say, and a drawing can't bring a program with it
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    <FilesMatch "\.svgz?$">
+        Header set Content-Security-Policy "script-src 'none'"
+    </FilesMatch>
 </IfModule>

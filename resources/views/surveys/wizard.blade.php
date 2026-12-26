@@ -21,7 +21,7 @@
     $options = [
         'diets' => collect(__('surveys.diets'))->map(fn ($d, $key) => ['value' => $key, 'title' => $d['title'], 'text' => $d['text']])->values(),
         'lunch' => collect(__('surveys.lunch'))->map(fn ($o, $v) => ['value' => (int) $v, 'title' => $o['title'], 'text' => $o['text'], 'want' => false])->values(),
-        'transport' => collect(__('surveys.transport'))->map(fn ($o, $v) => ['value' => (int) $v, 'title' => $o['title'], 'text' => $o['text'], 'want' => (int) $v === \App\Models\ConsumerSurvey::TAXI])->values(),
+        'transport' => collect(__('surveys.transport'))->map(fn ($o, $v) => ['value' => (int) $v, 'title' => $o['title'], 'text' => $o['text'], 'want' => false, 'both' => (int) $v === \App\Models\ConsumerSurvey::TAXI])->values(),
         'activities' => collect(__('surveys.activities'))->map(fn ($label, $v) => ['value' => (int) $v, 'title' => $label, 'text' => '', 'want' => true])->values(),
         'restaurants' => collect(__('surveys.restaurants'))->map(fn ($label, $v) => ['value' => (int) $v, 'title' => $label, 'text' => '', 'want' => true])->values(),
     ];
@@ -29,6 +29,8 @@
 
 <div class="zvq zvq--{{ $context }}" data-step="1" :data-step="step" x-data="surveyWizard(@js([
         'salary' => $surveySalary,
+        'taxi' => \App\Models\ConsumerSurvey::TAXI,
+        'bus' => \App\Models\ConsumerSurvey::BUS,
         'options' => $options,
         'texts' => $w,
         'lang' => app()->getLocale(),
@@ -85,6 +87,7 @@
                 <input type="checkbox" x-model="promised">
                 <span>{{ $w['promise'] }}</span>
             </label>
+            <p class="zvq-private">🔒 {{ $w['private'] }}</p>
         @endif
     </section>
 
@@ -135,7 +138,7 @@
                             <span class="zvq-option-text" x-show="o.text" x-text="o.text"></span>
                         </span>
                         <span class="zvq-option-side">
-                            <span class="zvq-tag" :class="o.want ? 'is-want' : 'is-need'" x-text="o.want ? texts.want : texts.need"></span>
+                            <span class="zvq-tag" :class="o.want || o.both ? 'is-want' : 'is-need'" x-text="o.both ? texts.both : (o.want ? texts.want : texts.need)"></span>
                             <span class="zvq-option-price" x-text="money(o.value) + ' ' + texts.per_month"></span>
                         </span>
                     </button>
@@ -153,29 +156,7 @@
                     <p class="zvq-type-text" x-text="result.text"></p>
                     <p class="zvq-type-tip" x-text="result.tip"></p>
                 </div>
-                <div class="zvq-summary">
-                    <div class="zvq-summary-title">{{ $w['your_month'] }}</div>
-                    <template x-for="row in summaryRows()" :key="row.label">
-                        <div class="zvq-summary-row">
-                            <span x-text="row.label"></span>
-                            <span class="zvq-summary-right">
-                                <span class="zvq-tag" :class="row.want ? 'is-want' : 'is-need'" x-text="row.want ? texts.want : texts.need"></span>
-                                <strong x-text="money(row.amount)"></strong>
-                            </span>
-                        </div>
-                    </template>
-                    <div class="zvq-summary-row zvq-summary-total">
-                        <span>{{ $w['total'] }}</span><strong x-text="money(result.total)"></strong>
-                    </div>
-                    <div class="zvq-split">
-                        <div class="zvq-split-needs" :style="'width:' + split(result).needsPct + '%'"></div>
-                        <div class="zvq-split-wants" :style="'width:' + split(result).wantsPct + '%'"></div>
-                    </div>
-                    <div class="zvq-split-legend">
-                        <span><i class="is-need"></i> {{ $w['needs'] }} <b x-text="split(result).needsPct + '%'"></b></span>
-                        <span><i class="is-want"></i> {{ $w['wants'] }} <b x-text="split(result).wantsPct + '%'"></b></span>
-                    </div>
-                </div>
+                <div class="zvq-month-card" x-html="result.html"></div>
             </div>
         </template>
     </section>
@@ -301,26 +282,12 @@ function surveyWizard(config) {
         basket() { return this.chosenItems().reduce((sum, i) => sum + i.total, 0); },
         totals() {
             const transport = this.answers.transport || 0;
-            const wants = (this.answers.activities || 0) + (this.answers.restaurants || 0) + (transport === 240 ? transport : 0);
+            const wants = (this.answers.activities || 0) + (this.answers.restaurants || 0) + (transport === config.taxi ? transport - config.bus : 0);
             const total = this.basket() + (this.answers.lunch || 0) + transport + (this.answers.activities || 0) + (this.answers.restaurants || 0);
             return { total, wants, needs: total - wants };
         },
         salaryPct() {
             return this.salary ? (this.totals().total / this.salary * 100).toLocaleString(config.lang, { maximumFractionDigits: 1 }) : '0';
-        },
-        split(r) {
-            const needsPct = r.total ? Math.round(r.needs / r.total * 100) : 0;
-            return { needsPct, wantsPct: r.total ? 100 - needsPct : 0 };
-        },
-        summaryRows() {
-            const a = this.answers;
-            return [
-                { label: this.texts.groceries, amount: this.basket(), want: false },
-                { label: this.texts.school_lunch, amount: a.lunch, want: false },
-                { label: this.texts.transport, amount: a.transport, want: a.transport === 240 },
-                { label: this.texts.activities, amount: a.activities, want: true },
-                { label: this.texts.eating_out, amount: a.restaurants, want: true },
-            ];
         },
 
         canNext() {

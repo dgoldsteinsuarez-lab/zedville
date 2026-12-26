@@ -136,6 +136,12 @@ class Hybrid
         return stripos($content, self::OPEN) !== false;
     }
 
+    /** A piece of a page that goes inside JSON, with its two languages written as they are on the page. */
+    public static function fragment(string $html): string
+    {
+        return self::on() ? self::html($html) : $html;
+    }
+
     /** "Target (English)" - for attributes, scripts, JSON and plain text. */
     public static function plain(string $content): string
     {
@@ -209,6 +215,9 @@ class Hybrid
     }
     document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', paint) : paint();
     window.addEventListener('load', paint);
+    // and the texts a page adds later (a window, the next step of a game)
+    var soon = 0;
+    new MutationObserver(function () { if (!soon) soon = requestAnimationFrame(function () { soon = 0; paint(); }); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 JS;
 

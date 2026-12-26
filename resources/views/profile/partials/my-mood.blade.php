@@ -1,5 +1,4 @@
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+@include('partials.fonts', ['of' => ['plus-jakarta-sans']])
 <style>
     /* ══════════════════════════════════════════
            ZEDVILLE DESIGN SYSTEM
@@ -992,7 +991,7 @@
                     </div>
                     <span class="current-badge">${MD_T.current_month}</span>
                 </div>
-                <div class="no-data-msg">${MD_T.no_entries}</div>
+                <div class="no-data-msg">${MD_T.city_waiting}</div>
             </div>`;
             }
 

@@ -5,7 +5,7 @@
 @section('content')
     @push('styles')
         <style>
-            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+            @import url('{{ asset('libs/fonts/poppins.css') }}');
 
             :root {
                 --primary-teal: #00c4b4;
@@ -366,7 +366,7 @@
 @endsection
 
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ asset('libs/sweetalert2/sweetalert2-11.26.34.all.min.js') }}"></script>
     <script>
         const stores = @json($stores);
         /* ================= VIEW SWITCH ================= */

@@ -2,42 +2,38 @@
 
 namespace App\Http\Controllers\Auth;
 
-use Illuminate\Support\Carbon;
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Models\Mailbox;
 use App\Models\SchoolClass;
-use App\Providers\RouteServiceProvider;
+use App\Models\SchoolDomain;
+use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
-use App\Helpers\MailboxHelper;
-use App\Helpers\MailboxScheduler;
 
+/**
+ * A new account. The students make their own, so the school only has to send each class its link (SchoolClass::joinLink,
+ * 2026-12-26: "quiero que la escuela haga el mínimo trabajo posible"): the e-mail's domain says the school and the
+ * code the class. In the visitor's language (SetGuestLocale).
+ */
 class RegisteredUserController extends Controller
 {
-    /**
-     * Display the registration view.
-     */
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('auth.register');
+        return view('auth.register', ['code' => old('classCode', $request->query('code'))]);
     }
 
     /**
-     * Handle an incoming registration request.
-     *
      * @throws \Illuminate\Validation\ValidationException
      */
     public function store(Request $request): RedirectResponse
     {
-        //$timezone = $request->input('timezone', 'UTC');
-        //dd(Carbon::now($timezone)->format('Y-m-d H:i:s'));
-        //dd($request->timezone);
+        $request->merge(['email' => Str::lower(trim((string) $request->input('email')))]);
 
         // An admin may have already created this student's account (real
         // name + a shared temporary password, no nickname set yet - see
@@ -47,7 +43,7 @@ class RegisteredUserController extends Controller
         // an account has already been claimed, since add_student() never
         // sets one. Daniel, 2026-10-19.
         $staged = User::where('email', $request->email)
-            ->where('role', 4)
+            ->where('role', User::ROLE_STUDENT)
             ->whereNull('nickname')
             ->first();
 
@@ -56,92 +52,37 @@ class RegisteredUserController extends Controller
         }
 
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            // Single word only — keeps this from being used to enter a full name
-            // (first + family name). Public views show this, never 'name'.
-            'nickname' => ['required', 'string', 'min:3', 'max:15', 'regex:/^\S+$/'],
+            'name' => ['required', 'string', 'min:2', 'max:255'],
+            'nickname' => self::nicknameRule(),
             'email' => ['required', 'string', 'email', 'max:255', 'unique:' . User::class],
-            //'reEnterEmail' => ['required', 'same:email'],
-            'classCode' => ['required', 'exists:classes,classCode'],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'role' => ['nullable'],
-        ], [
-            'nickname.regex' => 'Nickname must be a single word (e.g. your first name) — no family name.',
-        ]);
-        // Extract domain from email
-        $email = $request->email;
-        $emailDomain = substr(strrchr($email, "@"), 1); // Gets everything after '@'
-        // Check if domain exists in school_domains
-        $domainExists = \App\Models\SchoolDomain::where('school_domain', $emailDomain)->exists();
-        if (!$domainExists) {
-            return redirect()->back()
-                ->withErrors(['email' => 'Your school domain is not authorised to register.'])
-                ->withInput();
+            'classCode' => ['required', 'string'],
+            'password' => ['required', 'string', Rules\Password::defaults()],
+        ], self::messages());
+
+        if (!$school = SchoolDomain::where('school_domain', Str::after($request->email, '@'))->first()) {
+            return $this->refuse('email', 'not_school');
         }
-        $school = \App\Models\SchoolDomain::where('school_domain', $emailDomain)->first();
-        $sid = $school->id;
-        // Find Grade/Class by class code
         // The class must belong to the same school as the email domain; otherwise a
         // student of school A could join (or probe) a class of school B.
-        $grade = SchoolClass::where('classCode', $request->classCode)
-            ->where('sid', (string) $sid)
-            ->first();
-
-        if (!$grade) {
-            return redirect()->back()
-                ->withErrors(['classCode' => 'Invalid class code.'])
-                ->withInput();
+        if (!$class = $this->classOf($request->classCode, $school->id)) {
+            return $this->refuse('classCode', 'bad_code');
         }
-        $cityzenId = User::nextCitizenId();
 
         $user = User::create([
-            'sid' => $sid,
+            'sid' => $school->id,
             'name' => $request->name,
             'nickname' => $request->nickname,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'citizenId' => $cityzenId, // Generate a unique citizen ID
-            //'role' => $request->role,
-            'role' => 4,
+            'citizenId' => User::nextCitizenId(),
+            'role' => User::ROLE_STUDENT,
             'avatar' => random_int(1, 9),
-            'grade' => $grade->id, // Store class ID
+            'grade' => $class->id, // Store class ID
         ]);
 
         event(new Registered($user));
 
-        //Auth::login($user);
-        // Insert welcome message into mailbox table
-        // Render the content from welcome template
-        /*$content = MailboxHelper::renderMailboxTemplate('welcome', ['user' => $user]);
-        $mailbox =Mailbox::create([
-        'student_id' => $user->id,
-        'subject' => 'Welcome to Zedville',
-        'content' => $content,
-        'type' => 'primary',
-        'read' => 0,
-    ]);*/
-        // Schedule registration emails
-        //MailboxScheduler::scheduleForEvent('registration', $user->id);
-        /*MailboxScheduler::scheduleForEvent('registration', $user->id, [
-            'name' => $user->name, // replace placeholder dynamically
-            'citizenId' => $user->citizen_id, // replace placeholder dynamically
-        ]);*/
-        $timezone = $request->input('timezone', 'UTC');
-        // Send Welcome Email
-        $content = view('mailbox_templates.welcome', ['user' => $user])->render();
-        Mailbox::create([
-            'student_id' => $user->id,
-            'subject' => 'Welcome to Zedville, ' . ($user->nickname ?: $user->name) . '!',
-            'content' => $content,
-            'type' => 'primary',
-            'template' => 'welcome',   // shown in the reader's language (Mailbox model)
-            'read' => 0,
-            'created_at' => Carbon::now($timezone)->format('Y-m-d H:i:s'),
-            'updated_at' => Carbon::now($timezone)->format('Y-m-d H:i:s'),
-        ]);
-        // Send Welcome Email
-        //return redirect(RouteServiceProvider::HOME);
-        return redirect()->route('login')->with('success', 'You successfully registered to the website and log in to your profile now');
+        return $this->done($request, $user);
     }
 
     /**
@@ -156,38 +97,23 @@ class RegisteredUserController extends Controller
     private function claimStagedAccount(Request $request, User $staged): RedirectResponse
     {
         $request->validate([
-            'nickname' => ['required', 'string', 'min:3', 'max:15', 'regex:/^\S+$/'],
-            'classCode' => ['required', 'exists:classes,classCode'],
+            'nickname' => self::nicknameRule(),
+            'classCode' => ['required', 'string'],
             'current_password' => ['required', 'string'],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
-        ], [
-            'nickname.regex' => 'Nickname must be a single word (e.g. your first name) — no family name.',
-            'current_password.required' => 'Enter the password your teacher gave you to finish setting up this account.',
-        ]);
+            'password' => ['required', 'string', Rules\Password::defaults()],
+        ], self::messages());
 
         if (!Hash::check($request->current_password, $staged->password)) {
-            return redirect()->back()
-                ->withErrors(['current_password' => 'That password is incorrect - ask your teacher for your original login details.'])
-                ->withInput();
+            return $this->refuse('current_password', 'wrong_given');
         }
-
         // The class must belong to the same school this account was
         // already created under - never re-derived from the email, since
         // the account's sid is already fixed by the admin.
-        $class = SchoolClass::where('classCode', $request->classCode)
-            ->where('sid', (string) $staged->sid)
-            ->first();
-
-        if (!$class) {
-            return redirect()->back()
-                ->withErrors(['classCode' => 'Invalid class code for this account.'])
-                ->withInput();
+        if (!$class = $this->classOf($request->classCode, $staged->sid)) {
+            return $this->refuse('classCode', 'bad_code');
         }
-
         if ($staged->grade && (int) $staged->grade !== $class->id) {
-            return redirect()->back()
-                ->withErrors(['classCode' => "This class code doesn't match your account - check with your teacher."])
-                ->withInput();
+            return $this->refuse('classCode', 'other_class');
         }
 
         $staged->nickname = $request->nickname;
@@ -195,19 +121,53 @@ class RegisteredUserController extends Controller
         $staged->grade = $class->id;
         $staged->save();
 
-        $timezone = $request->input('timezone', 'UTC');
-        $content = view('mailbox_templates.welcome', ['user' => $staged])->render();
+        return $this->done($request, $staged);
+    }
+
+    /** Single word only, so nobody enters a full name (first + family name): public views show this, never 'name'. */
+    private static function nicknameRule(): array
+    {
+        return ['required', 'string', 'min:2', 'max:15', 'regex:/^\S+$/'];
+    }
+
+    /** What went wrong, under each field, in the visitor's language. */
+    private static function messages(): array
+    {
+        $say = fn (string $key) => __('login.register.' . $key);
+
+        return [
+            'name.*' => $say('bad_name'), 'nickname.*' => $say('bad_nickname'), 'classCode.*' => $say('bad_code'),
+            'email.unique' => $say('taken'), 'email.*' => __('login.reset.bad_email'),
+            'password.*' => __('login.reset.short'), 'current_password.*' => $say('need_given'),
+        ];
+    }
+
+    private function refuse(string $field, string $why): RedirectResponse
+    {
+        return back()->withErrors([$field => __('login.register.' . $why)])->withInput(request()->except('password', 'current_password'));
+    }
+
+    private function classOf(string $code, int|string $school): ?SchoolClass
+    {
+        return SchoolClass::where('classCode', trim($code))->where('sid', (string) $school)->first();
+    }
+
+    /** The welcome in the student's mailbox, and on to the log-in page: writing the password once more helps to remember it. */
+    private function done(Request $request, User $user): RedirectResponse
+    {
+        $zone = $request->input('timezone');
+        $now = Carbon::now(in_array($zone, timezone_identifiers_list(), true) ? $zone : 'UTC')->format('Y-m-d H:i:s');
         Mailbox::create([
-            'student_id' => $staged->id,
-            'subject' => 'Welcome to Zedville, ' . ($staged->nickname ?: $staged->name) . '!',
-            'content' => $content,
+            'student_id' => $user->id,
+            'subject' => 'Welcome to Zedville, ' . ($user->nickname ?: $user->name) . '!',
+            'content' => view('mailbox_templates.welcome', ['user' => $user])->render(),
             'type' => 'primary',
             'template' => 'welcome',   // shown in the reader's language (Mailbox model)
             'read' => 0,
-            'created_at' => Carbon::now($timezone)->format('Y-m-d H:i:s'),
-            'updated_at' => Carbon::now($timezone)->format('Y-m-d H:i:s'),
+            'created_at' => $now,
+            'updated_at' => $now,
         ]);
 
-        return redirect()->route('login')->with('success', 'Your account is ready - log in with your new password now.');
+        return redirect()->route('login')->withInput($request->only('email'))->with('success', true);
     }
 }

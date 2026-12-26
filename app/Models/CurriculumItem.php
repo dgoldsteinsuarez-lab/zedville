@@ -13,7 +13,7 @@ class CurriculumItem extends Model
 {
     protected $fillable = [
         'category_id', 'title', 'description', 'image', 'type',
-        'pisa_proficiency_level_id', 'sort_order', 'is_active',
+        'pisa_proficiency_level_id', 'pisa_round', 'sort_order', 'is_active',
         'is_real_exam', 'start_date', 'end_date',
     ];
 

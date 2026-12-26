@@ -39,10 +39,10 @@ class AdminDashboardSchoolSelectionTest extends TestCase
         // in Dashboard." Card is gated the same way the route itself is
         // (Super Admin/School Admin, not Tutor).
         $superAdmin = User::factory()->create(['role' => 1]);
-        $this->actingAs($superAdmin)->get('/admin/dashboard')->assertSee('School Month Settings');
+        $this->actingAs($superAdmin)->get('/admin/dashboard')->assertSee('School year and holidays');
 
         $tutor = User::factory()->create(['role' => 3]);
-        $this->actingAs($tutor)->get('/admin/dashboard')->assertDontSee('School Month Settings');
+        $this->actingAs($tutor)->get('/admin/dashboard')->assertDontSee('School year and holidays');
     }
 
     public function test_selecting_a_school_sets_the_session_and_dashboard_reflects_it(): void

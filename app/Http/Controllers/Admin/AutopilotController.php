@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AutopilotPeriod;
 use App\Models\Grade;
+use App\Models\SchoolClass;
 use App\Models\User;
 use App\Services\AutopilotService;
+use App\Services\SpendingAutomation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -28,6 +30,8 @@ use Illuminate\Support\Str;
  * (Daniel, 2026-10-31); the months already gone are caught up when it's
  * saved (AutopilotService::catchUp). Cancelling a period doesn't charge
  * again what that gave back.
+ *
+ * The holidays of a whole school are put once, in its calendar (SchoolCalendarController; Daniel, 2026-12-26).
  */
 class AutopilotController extends Controller
 {
@@ -144,6 +148,8 @@ class AutopilotController extends Controller
 
             return $done;
         });
+        // a class that is all away has its automation's months shared out again
+        SpendingAutomation::rearrangeAll($grade->classes()->with('grade.level')->get(), Auth::id());
 
         return redirect()->route('admin.autopilot.index')
             ->with('success', 'Autopilot scheduled for ' . $grade->name . ' (' . $students->count() . ' students).' . $this->caughtUp($done));
@@ -180,6 +186,7 @@ class AutopilotController extends Controller
             ->update(['status' => 'cancelled']);
 
         abort_if($cancelled === 0, 404);
+        SpendingAutomation::rearrangeAll(SchoolClass::with('grade.level')->whereIn('id', AutopilotPeriod::where('batch_id', $batch)->pluck('class_id')->unique())->get(), Auth::id());
 
         return redirect()->route('admin.autopilot.index')->with('success', 'Autopilot cancelled for ' . $cancelled . ' students.');
     }

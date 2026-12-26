@@ -7,7 +7,9 @@
      Zedville opens by itself, the three for a second year at the level, and every one that has been held. --}}
 @php
     use App\Models\Referendum;
+    use App\Services\ReferendumActivity;
     use App\Support\ReferendumCatalogue;
+    $as = ReferendumActivity::as($class);
     $day = fn ($date) => $date ? $date->format('j F Y') : '—';
     $result = function ($referendum) {
         $count = $referendum->tally();
@@ -28,16 +30,17 @@
     .ar-ask h3 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; text-transform: none; } .ar-small { font-size: 14px; color: #55645F; line-height: 1.45; }
     .ar-tag { display: inline-block; padding: 2px 10px; border-radius: 99px; background: #ECEFEE; color: #42514C; font-size: 13px; font-weight: 600; line-height: 1.6; } .ar-tag--open { background: #DFF5EC; color: #075E45; } .ar-tag--soon { background: #E0ECFF; color: #1E3A8A; }
     .ar-do { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; min-width: 170px; } .ar-do form { margin: 0; }
-    .ar-read { margin-top: 6px; } .ar-read summary { cursor: pointer; font-size: 14px; font-weight: 600; color: #0B6B53; } .ar-read dl { margin: 10px 0 0; padding: 12px 16px; border-radius: 10px; background: #F5F9F8; font-size: 14px; line-height: 1.5; } .ar-read dt { font-weight: 700; } .ar-read dd { margin: 0 0 8px; } .ar-read dd:last-child { margin: 0; }
+    .ar-read { margin-top: 6px; } .ar-read summary { cursor: pointer; font-size: 14px; font-weight: 600; color: #0B6B53; } .ar-read dl { margin: 10px 0 0; padding: 12px 16px; border-radius: 10px; background: #F5F9F8; font-size: 14px; line-height: 1.5; } .ar-read dt { font-weight: 700; } .ar-read dd { margin: 0 0 8px; } .ar-read dd:last-child { margin: 0; } .ar-not { color: #6B7A75; margin-left: 6px; }
     .ar-more > summary { cursor: pointer; padding: 12px 16px; border-top: 1px solid #E3EAE7; font-weight: 600; background: #FAFCFB; }
+    .ar-as { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 14px 16px; background: #F5F9F8; border-bottom: 1px solid #E3EAE7; } .ar-as label { margin: 0; font-weight: 600; } .ar-as select { width: auto; } .ar-as .ar-small { flex: 1 1 300px; }
     @media (max-width: 991px) { .ar-row { grid-template-columns: minmax(0, 1fr); } .ar-do { justify-content: flex-start; } }
 </style>
 <div class="container-fluid">
     <h2 class="mb-1">Referendums</h2>
-    <p class="text-muted mb-2" style="line-height: 1.5">Zedville asks each class three questions a year. Each one opens by itself on the 1st of its month and closes at the end of it. Students find it on their dashboard, in City Hall and in the Civic Chamber. It is optional and takes 2 or 3 minutes.</p>
+    <p class="text-muted mb-2" style="line-height: 1.5">Zedville asks each class three questions a year. Each one opens by itself on the 1st of its month and closes at the end of it: students vote any day of the month. It is an activity of about {{ ReferendumActivity::MINUTES }} minutes.</p>
     <ul class="text-muted ar-list mb-4">
-        <li><strong>Before voting,</strong> a student sees only the question and how things are today. <strong>After voting,</strong> what would happen with a Yes and with a No, and a real place that tried it.</li>
-        <li><strong>The result</strong> comes out when it closes, in the Civic Chamber and for a month in City Hall. It changes nothing: no prices, no accounts.</li>
+        <li><strong>Before voting,</strong> a student sees only the question and how things are today. <strong>After voting,</strong> they say what could happen with a Yes and with a No: the good side and the cost, each time one of two short answers. Then they read about a real place that tried it.</li>
+        <li><strong>The result</strong> comes out when it closes. Each student gets a letter in the Zedville mailbox: who won, and what it would bring, good and bad. It is also in the Civic Chamber and, for a month, in City Hall. It changes nothing: no prices, no accounts.</li>
         <li><strong>The vote is secret.</strong> Here you see how many have voted and, once it has closed, the result. Never who voted what.</li>
         @if ($canAct)<li><strong>You decide:</strong> take one out, open it another day or ask a question of your own.</li>@endif
     </ul>
@@ -58,6 +61,21 @@
                 <span>{{ $class->label }}</span>
             @endif
         </div>
+        {{-- an activity of the class, or only a vote (App\Services\ReferendumActivity) --}}
+        @if ($class)
+            <form method="POST" action="{{ route('admin.referendum.activity', $class) }}" class="ar-as">
+                @csrf
+                <label for="ar-as">In {{ $class->label }}, a referendum is</label>
+                <select class="form-select form-select-sm" id="ar-as" name="as" @disabled(!$canAct) onchange="this.form.requestSubmit()">
+                    @foreach (['optional' => 'an Optional activity', 'required' => 'a Required activity', 'none' => 'only a vote'] as $value => $name)<option value="{{ $value }}" @selected($as === $value)>{{ $name }}</option>@endforeach
+                </select>
+                <span class="ar-small">{{ [
+                    'optional' => 'It is on the class calendar and counts for the badge. Nobody is fined.',
+                    'required' => 'It is on the class calendar and counts for the badge.' . ($fine > 0 ? ' Whoever has not done it by its last day is fined Ƶ ' . number_format($fine, 0) . '.' : ''),
+                    'none' => 'It is not on the class calendar. Students still see it on their Home page and in City Hall.',
+                ][$as] }}</span>
+            </form>
+        @endif
         @if (!$class)
             <div class="card-body text-muted">There are no classes yet.</div>
         @elseif ($plan->isEmpty())
@@ -85,7 +103,7 @@
                         @php $state = $referendum->state(); @endphp
                         <tr>
                             <td style="min-width: 260px"><strong>{{ $referendum->title('en') }}</strong>
-                                <div class="ar-small">{{ $referendum->isZedvilles() ? 'Zedville' : 'Your own question' }}</div></td>
+                                <div class="ar-small">{{ $referendum->isZedvilles() ? 'Zedville' : 'Your own question' }}{{ $asActivity[$referendum->id] ? ' · ' . $asActivity[$referendum->id] : '' }}</div></td>
                             <td>{{ $names[$referendum->id] }}</td>
                             <td><span @class(['ar-tag', 'ar-tag--open' => $state === Referendum::OPEN, 'ar-tag--soon' => $state === Referendum::SOON])>{{ ucfirst($state) }}</span>
                                 <div class="ar-small">{{ match (true) { $state === Referendum::SOON => 'opens ' . $day($referendum->start_date), $referendum->end_date === null => 'no last day', default => ($state === Referendum::OPEN ? 'until ' : '') . $day($referendum->end_date) } }}</div></td>

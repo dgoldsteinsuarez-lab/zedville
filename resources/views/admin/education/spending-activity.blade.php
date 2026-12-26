@@ -156,7 +156,7 @@
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ asset('libs/sweetalert2/sweetalert2-11.26.34.all.min.js') }}"></script>
     <script>
         document.querySelectorAll('.editBtn').forEach(function (btn) {
 

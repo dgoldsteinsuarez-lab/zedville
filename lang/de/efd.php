@@ -19,7 +19,6 @@ return [
     'low_spending_activity' => 'Aktivität: kleine Ausgaben',
 
     'reception_panel' => 'Empfang',
-    'door_access_panel' => 'Zugangsbereich',
     'back' => 'Zurück',
     'back_to_posters' => 'Zurück zu den Postern',
     'next' => 'Weiter',

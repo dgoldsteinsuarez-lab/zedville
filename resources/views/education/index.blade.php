@@ -56,12 +56,9 @@
         // Texts for mba.js in the student's language (lang/<language>/mba.php).
         window.ZV_MBA = @json(__('mba'));
     </script>
-    {{-- Exact versions: the unversioned Babel URL started serving Babel 8,
-         which compiles JSX into `import` statements a plain script can't run
-         - the activity stayed blank. --}}
-    <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.26.10/babel.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <script type="text/babel" src="{{ asset('asset/front/js/mba.js') }}?ver={{ rand(111, 999) }}"></script>
+    <script src="{{ asset('libs/react/react-18.3.1.min.js') }}"></script>
+    <script src="{{ asset('libs/react/react-dom-18.3.1.min.js') }}"></script>
+    <script src="{{ asset('libs/xlsx/xlsx-0.18.5.full.min.js') }}"></script>
+    {{-- made from mba.js with tools/compile-mba.mjs --}}
+    <script src="{{ asset('asset/front/js/mba.build.js') }}?ver={{ substr(md5_file(public_path('asset/front/js/mba.build.js')), 0, 8) }}"></script>
 @endpush

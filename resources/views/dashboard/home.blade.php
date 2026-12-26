@@ -89,6 +89,36 @@
                 color: #5C5C5C;
                 font-family: 'Manrope', sans-serif;
             }
+
+            /* the three glass piggy banks (Daniel, 2026-12-25), one low band at the foot of the page */
+            .zvHome .zv-pigs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 6px 20px; }
+            .zvHome .zv-pigs-head { flex: 0 0 auto; }
+            .zvHome .zv-pig { flex: 1 1 200px; display: flex; align-items: center; gap: 10px; min-width: 0; }
+            .zvHome .zv-pig > img { width: 98px; height: 78px; flex: none; }
+            .zvHome .zv-pig b { display: block; font: 800 22px/1.15 'Manrope', sans-serif; }
+            .zvHome .zv-pig--saved b { color: #017A5C; }
+            .zvHome .zv-pig--spent b { color: #B45309; }
+            .zvHome .zv-pig--given b { color: #B0317A; }
+            .zvHome .zv-pig p, .zvHome .zv-pigs-left p { font-size: 12px; line-height: 1.35; color: #4B5B56; }
+            .zvHome .zv-pigs-left { flex: 0 1 auto; padding-left: 16px; border-left: 1px solid #E6ECEA; }
+            .zvHome .zv-pigs-left b { font: 800 16px/1.3 'Manrope', sans-serif; color: #222; }
+            /* a laptop's short screen: the piggy banks fit too, with several activities or in two languages */
+            @media (min-width: 768px) and (max-height: 780px) {
+                .zvHome.space-y-4 > * + * { margin-top: 10px; }
+                .zvHome > section.grid { gap: 10px; }
+                .zvHome .zv-card.py-4 { padding-top: 10px; padding-bottom: 10px; }
+                .zvHome .zv-card .zv-section-label.mb-2 { margin-bottom: 4px; }
+                .zvHome .zv-card .py-6 { padding-top: 4px; padding-bottom: 8px; }
+                .zvHome > section.py-3 { padding-top: 8px; padding-bottom: 8px; }
+                .zvHome .zv-pigs { padding-top: 4px; padding-bottom: 4px; }
+                .zvHome .zv-pig > img { width: 83px; height: 66px; }
+                .zvHome .zv-card li > a { padding-top: 3px; padding-bottom: 3px; }
+            }
+            @media (max-width: 767px) {
+                .zvHome .zv-pigs { padding: 12px 20px; }
+                .zvHome .zv-pigs-head, .zvHome .zv-pigs-left { flex: 1 1 100%; }
+                .zvHome .zv-pigs-left { padding: 6px 0 0; border: 0; }
+            }
         </style>
     @endpush
 
@@ -100,7 +130,7 @@
                 <h1 class="text-xl font-bold whitespace-nowrap">{{ __('dashboard.welcome', ['name' => $studentName]) }}</h1>
                 <p class="text-sm text-gray-500 mt-0.5">{{ __('dashboard.citizen_of_zedville') }} · {{ $className }}</p>
             </div>
-            <a href="{{ route('profile.mailbox') }}" class="zv-mailchip {{ !empty($mailbox['unread']) ? 'is-new' : '' }}">
+            <a href="{{ $mailbox['url'] }}" class="zv-mailchip {{ !empty($mailbox['unread']) ? 'is-new' : '' }}">
                 <span aria-hidden="true">✉️</span>
                 <span class="truncate">
                     @if(!empty($mailbox['unread']))
@@ -238,7 +268,8 @@
         </section>
 
         {{-- Row 2: Badges | Mood --}}
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Badges and mood">
+        @php $asksMood = \App\Services\CityMood::asks(auth()->user()); @endphp
+        <section class="grid grid-cols-1 {{ $asksMood ? 'md:grid-cols-2' : '' }} gap-4" aria-label="Badges and mood">
 
             {{-- My badges --}}
             <div class="zv-card px-5 py-4">
@@ -266,7 +297,8 @@
                 @endif
             </div>
 
-            {{-- Mood this month --}}
+            {{-- Mood this month: the student's own, and the city's from 5 students (App\Services\CityMood) --}}
+            @if ($asksMood)
             <div class="zv-card px-5 py-4">
                 <h2 class="zv-section-label mb-2">{{ __('dashboard.mood_this_month') }}</h2>
                 @if($mood)
@@ -280,22 +312,61 @@
                             </div>
                         </div>
                         <div class="flex-1 border-l border-gray-100 pl-6 flex items-center gap-3">
-                            <x-mood-face :mood="$mood['city_mood']['mood']" :size="40" />
+                            @if ($mood['city_mood'])
+                                <x-mood-face :mood="$mood['city_mood']['mood']" :size="40" />
+                            @endif
                             <div>
                                 <p class="text-xs text-gray-500 mb-0.5">{{ __('dashboard.city_mood') }}</p>
-                                <p class="text-lg font-bold leading-tight">{{ $mood['city_mood']['label'] }}</p>
-                                <p class="text-xs text-gray-500 mt-0.5">{{ $mood['city_mood']['detail'] }}</p>
+                                @if ($mood['city_mood'])
+                                    <p class="text-lg font-bold leading-tight">{{ $mood['city_mood']['label'] }}</p>
+                                    <p class="text-xs text-gray-500 mt-0.5">{{ $mood['city_mood']['detail'] }}</p>
+                                @else
+                                    <p class="text-sm text-gray-500">{{ __('dashboard.city_mood_from') }}</p>
+                                @endif
                             </div>
                         </div>
                     </div>
                 @else
                     <div class="text-center py-6">
-                        <p class="text-sm font-medium text-gray-700">{{ __('dashboard.no_mood_logged') }}</p>
-                        <p class="text-sm text-gray-500 mt-1">{{ __('dashboard.no_mood_hint') }}</p>
+                        @if (\App\Services\CityMood::hiddenFromViewer(auth()->user()))
+                            <p class="text-sm text-gray-500">{{ __('mood.private') }}</p>
+                        @else
+                            <p class="text-sm font-medium text-gray-700">{{ __('dashboard.no_mood_logged') }}</p>
+                            <p class="text-sm text-gray-500 mt-1">{{ __('dashboard.no_mood_hint') }}</p>
+                        @endif
                     </div>
                 @endif
             </div>
+            @endif
         </section>
+
+        {{-- My three piggy banks: what is saved, spent and given of the latest salary (App\Services\PiggyBanks) --}}
+        @if ($pigs)
+            <section class="zv-card zv-pigs" aria-labelledby="zv-pigs">
+                <div class="zv-pigs-head">
+                    <h2 id="zv-pigs" class="zv-section-label">{{ __('pigs.title') }}</h2>
+                    <p class="text-xs text-gray-600 mt-0.5">{{ __('pigs.of', ['month' => $pigs['month']->locale(app()->getLocale())->isoFormat('MMMM')]) }}</p>
+                    <a href="{{ route('bank.index') }}#pigs" class="inline-block mt-1 text-xs font-bold text-[#016950] hover:underline">{{ __('pigs.others') }} <span aria-hidden="true">&rsaquo;</span></a>
+                </div>
+                @foreach ($pigs['pigs'] as $pig => $p)
+                    <div class="zv-pig zv-pig--{{ $pig }}">
+                        <img src="{{ $p['image'] }}" alt="" width="98" height="78">
+                        <div>
+                            <p>{{ __('pigs.' . $pig) }}@if ($pig === 'saved' && $pigs['reached']) <span title="{{ __('pigs.reached') }}" aria-label="{{ __('pigs.reached') }}">✅</span>@endif</p>
+                            <b>{{ \App\Services\PiggyBanks::pct($p['percent']) }}</b>
+                            <p>{{ zeds($p['amount']) }}</p>
+                        </div>
+                    </div>
+                @endforeach
+                @if ($pigs['left_percent'] > 0)
+                    <div class="zv-pigs-left">
+                        <p>{{ __('pigs.left') }}</p>
+                        <b>{{ \App\Services\PiggyBanks::pct($pigs['left_percent']) }}</b>
+                        <p>{{ zeds($pigs['left']) }}</p>
+                    </div>
+                @endif
+            </section>
+        @endif
 
     </div>
 

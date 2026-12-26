@@ -338,7 +338,7 @@ class FinheroStudentController extends Controller
         $modules = FinheroLibraryModule::orderBy('sort_order')->orderBy('id')->get();
         $assigned = $this->assignedActivities('library')->pluck('activity_key')->all();
         $startMonth = \App\Support\SchoolYear::startMonthFor($user);
-        $month = \App\Support\SchoolYear::courseMonth($startMonth, now());
+        $month = \App\Models\SchoolMonthSetting::monthSinceItBegan($user->gradeRelation) ?? \App\Support\SchoolYear::courseMonth($startMonth, now());
         // done this school year (a completion is recorded for an assigned module)
         $done = DB::table('activity_completions')->where('student_id', $user->id)
             ->whereIn('activity_type', $modules->map(fn ($m) => 'library_' . $m->module_key))

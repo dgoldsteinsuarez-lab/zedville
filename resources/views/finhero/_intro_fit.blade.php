@@ -24,7 +24,7 @@
         main:has(#intro-screen:not(.hidden)) { position: relative; padding-top: 16px; padding-bottom: 8px; }
         main:has(#intro-screen:not(.hidden)) > .zv-page-back { position: absolute; top: 16px; left: 32px; }
         main:has(#intro-screen:not(.hidden)) > .zv-page-back > a { margin-bottom: 0; }
-        main:has(#intro-screen:not(.hidden)) .zv-task-head { position: absolute; top: 70px; left: 32px; padding: 0; }
+        main:has(#intro-screen:not(.hidden)) .zv-task-head { position: absolute; top: 70px; left: 32px; padding: 0; flex-direction: column; align-items: flex-start; gap: 8px; }
     }
 </style>
 @endonce

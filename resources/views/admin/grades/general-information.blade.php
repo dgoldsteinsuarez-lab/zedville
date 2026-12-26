@@ -170,7 +170,7 @@
                     </div>
                     <div class="form-text">
                         For every Grade in {{ $school->school_name ?? 'the school' }} without its own months.
-                        All the Grades at once: <a href="{{ route('admin.school-month-settings') }}">School Month Settings</a>.
+                        All the Grades at once, and the holidays: <a href="{{ route('admin.school-month-settings') }}">School year and holidays</a>.
                     </div>
                 </form>
             </div>
@@ -226,7 +226,7 @@
                 <tbody>
                     @forelse ($grade->classes as $class)
                         <tr>
-                            <td>{{ $class->classCode }}</td>
+                            <td>{{ $class->classCode }} @include('admin.partials.join-link', ['class' => $class])</td>
                             <td>{{ $class->name }}</td>
                             <td>{{ $class->tutors->pluck('nickname')->filter()->implode(', ') ?: 'None assigned' }}</td>
                             <td>{{ $class->students_count }}</td>
@@ -236,10 +236,8 @@
                                 @else
                                     <span class="text-muted small">Free ({{ strtoupper($class->default_language ?? 'en') }} default)</span>
                                 @endif
-                                @if (($class->language_level ?? 'standard') === 'beginner')
-                                    <span class="badge bg-info text-dark">Beginner</span>
-                                @elseif (($class->language_level ?? 'standard') === 'hybrid')
-                                    <span class="badge bg-success">Hybrid + English</span>
+                                @if ($badge = \App\Support\LanguageLevel::badge($class->default_language, $class->language_level))
+                                    <span class="badge bg-info text-dark">{{ $badge }}</span>
                                 @endif
                             </td>
                             <td class="text-end">
@@ -263,6 +261,7 @@
             </table>
         </div>
         <div class="card-footer text-muted small">
+            Send each Class its link: its students make their own accounts there, with their school e-mail.
             One Grade can contain several Classes (e.g. "8A", "8B") — each with its own Tutor(s) and its own
             student roster — while sharing this Grade's curriculum and Level. Assign a Tutor to a Class from the
             <a href="{{ url('admin/staff') }}">School User</a> screen. Looking for a Class from a different Grade?
@@ -364,7 +363,9 @@ document.querySelectorAll('.edit-class-btn').forEach(function (btn) {
         document.getElementById('editClassForm').action = '{{ url('admin/grade/edit') }}/' + this.dataset.id;
         document.getElementById('editClassName').value = this.dataset.name;
         document.getElementById('editClassCode').value = this.dataset.code;
-        document.getElementById('editClassLanguage').value = this.dataset.defaultLanguage || 'en';
+        const language = document.getElementById('editClassLanguage');
+        language.value = this.dataset.defaultLanguage || 'en';
+        language.dispatchEvent(new Event('change')); // the levels say the class's language
         document.getElementById(this.dataset.languageMode === 'locked' ? 'editClassModeLocked' : 'editClassModeFree').checked = true;
         document.getElementById('editClassLevel').value = this.dataset.languageLevel || 'standard';
     });

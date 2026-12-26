@@ -83,13 +83,13 @@
                                 <tr>
                                     <td valign="middle"><a class="theme-text-dark">{{$i}}</a></td>
                                     <td valign="middle">{{ $gradelist->grade->name ?? '— not assigned —' }}</td>
-                                    <td valign="middle">{{ $gradelist->name }}</td>
+                                    <td valign="middle">{{ $gradelist->name }}@if ($gradelist->first_month)<div class="small text-muted">Month 1: {{ \Carbon\Carbon::parse($gradelist->first_month . '-01')->format('F Y') }}</div>@endif</td>
                                     <td valign="middle">{{ $gradelist->tutors->pluck('nickname')->filter()->implode(', ') ?: '—' }}</td>
                                     <td valign="middle">{{ $gradelist->students_count }}</td>
-                                    <td valign="middle">{{ $gradelist->classCode }}</td>
+                                    <td valign="middle">{{ $gradelist->classCode }} @include('admin.partials.join-link', ['class' => $gradelist])</td>
                                     <td valign="middle">
                                         <div class="actionBtns d-flex align-items-center justify-content-end">
-                                            <a href="#" class="tableActionBtn me-3 edit-role-btn" data-bs-toggle="modal" data-bs-target="#gradeEditModal" data-id="{{ $gradelist->id }}" data-name="{{ $gradelist->name }}" data-classCode="{{ $gradelist->classCode }}" data-grade-id="{{ $gradelist->grade_id }}">
+                                            <a href="#" class="tableActionBtn me-3 edit-role-btn" data-bs-toggle="modal" data-bs-target="#gradeEditModal" data-id="{{ $gradelist->id }}" data-name="{{ $gradelist->name }}" data-classCode="{{ $gradelist->classCode }}" data-grade-id="{{ $gradelist->grade_id }}" data-first-month="{{ $gradelist->first_month }}">
                                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Edit">
                                                     <path d="M16 4.99994L19 7.99994" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
                                                     <path d="M4.50001 16.4994L18.4999 2.49994L21.5004 5.49994L7.50041 19.4999L3 20.9995L4.50001 16.4994Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -142,6 +142,7 @@
                                     @endforeach
                                 </select>
                             </div>
+                            @include('admin.partials.first-month', ['id' => 'add_first_month'])
                         </div>
                     </div>
                     <div class="modal-footer text-center justify-content-center">
@@ -185,6 +186,7 @@
                                 <label for="" class="form-label">Class Code</label>
                                 <input class="form-control" type="text" name="classCode" id="classCode" placeholder="Please Enter Class code">
                             </div>
+                            @include('admin.partials.first-month', ['id' => 'first_month_edit'])
                         </div>
                     </div>
                     <div class="modal-footer text-center justify-content-center">
@@ -252,6 +254,9 @@ $(document).ready(function() {
         $('#grade_name').val(gradeName);
         $('#classCode').val(classCode);
         $('#grade_id_edit').val($(this).data('grade-id') || '');
+        var began = $(this).data('first-month') || '';
+        if (began && !$('#first_month_edit option[value="' + began + '"]').length) $('#first_month_edit').append(new Option(began, began));
+        $('#first_month_edit').val(began);
     });
 
     // AJAX form submit
@@ -264,7 +269,8 @@ $(document).ready(function() {
             _method: 'PUT',
             name: $('#grade_name').val(),
             classCode: $('#classCode').val(),
-            grade_id: $('#grade_id_edit').val()
+            grade_id: $('#grade_id_edit').val(),
+            first_month: $('#first_month_edit').val()
         };
         var baseUrl = "{{ url('admin/grade/edit') }}/";
         $.ajax({

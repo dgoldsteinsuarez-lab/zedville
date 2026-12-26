@@ -152,6 +152,22 @@ return [
         'subject' => 'Danke für deine Spende im :month',
     ],
     // The City Hall's letter about the Intermediate's price rise (App\Services\PriceRise::announce)
+    // a referendum has ended (App\Services\ReferendumResult)
+    'referendum-result' => [
+        'subject' => 'Das Ergebnis des Referendums',
+        'subject_yes' => 'Referendum: Ja hat gewonnen',
+        'subject_no' => 'Referendum: Nein hat gewonnen',
+        'subject_tie' => 'Referendum: Gleichstand',
+        'over' => 'Das Referendum ist zu Ende: :question',
+        'yes' => '<strong>Ja hat gewonnen</strong>: :percent (:votes).',
+        'no' => '<strong>Nein hat gewonnen</strong>: :percent (:votes).',
+        'tie' => '<strong>Gleichstand</strong> (:votes).',
+        'would_yes' => 'Was mit einem Ja passieren würde:',
+        'would_no' => 'Was mit einem Nein passieren würde:',
+        'good' => 'Das Gute:',
+        'costs' => 'Was es kostet:',
+        'link' => 'Das Ergebnis in der Bürgerkammer ansehen',
+    ],
     'price-rise' => [
         'subject' => 'Die Preise in Zedville sind gestiegen',
         'what' => 'Das Amt für Statistik Zedville hat seinen Preisindex veröffentlicht: Seit :month kostet das, was wir kaufen, im Durchschnitt :index mehr.',

@@ -938,7 +938,7 @@
     // ───────────────────────────────────────────────────────────────
     // DOM REFS
     // ───────────────────────────────────────────────────────────────
-    const $ = (id) => document.getElementById(id);
+    const byId = (id) => document.getElementById(id); // not $: that is jQuery, for the menus
 
     // ───────────────────────────────────────────────────────────────
     // INITIALIZE
@@ -962,13 +962,13 @@
       buildReference();
       buildQuestionsUI();
 
-      $("loading-screen").classList.add("hidden");
-      $("intro-screen").classList.remove("hidden");
+      byId("loading-screen").classList.add("hidden");
+      byId("intro-screen").classList.remove("hidden");
     })();
 
-    $("start-button").addEventListener("click", () => {
-      $("intro-screen").classList.add("hidden");
-      $("game-screen").classList.remove("hidden");
+    byId("start-button").addEventListener("click", () => {
+      byId("intro-screen").classList.add("hidden");
+      byId("game-screen").classList.remove("hidden");
     });
 
     // ───────────────────────────────────────────────────────────────
@@ -976,9 +976,9 @@
     // ───────────────────────────────────────────────────────────────
     function buildIntroBank() {
       const s = state.scale;
-      $("intro-bank-title").textContent =
+      byId("intro-bank-title").textContent =
         zvT(T.task.salary_title, { emoji: s.emoji, salary: zvMoney(state.salary), level: s.label });
-      $("intro-bank-sub").textContent =
+      byId("intro-bank-sub").textContent =
         zvT(T.task.statement_line, { needs: zvNum(state.actual.needs), wants: zvNum(state.actual.wants), savings: zvNum(state.actual.savings) });
     }
 
@@ -987,9 +987,9 @@
     // ───────────────────────────────────────────────────────────────
     function buildReference() {
       const s = state.scale;
-      $("reference-salary").textContent =
+      byId("reference-salary").textContent =
         zvT(T.task.ref_salary, { emoji: s.emoji, salary: zvMoney(state.salary) });
-      $("reference-actual").textContent =
+      byId("reference-actual").textContent =
         zvT(T.task.ref_actual, { needs: zvNum(state.actual.needs), wants: zvNum(state.actual.wants), savings: zvNum(state.actual.savings) });
     }
 
@@ -997,7 +997,7 @@
     // BUILD QUESTION CARDS
     // ───────────────────────────────────────────────────────────────
     function buildQuestionsUI() {
-      const container = $("questions");
+      const container = byId("questions");
       container.innerHTML = "";
 
       state.questions.forEach(q => {
@@ -1226,9 +1226,9 @@
       const completedCount = Object.keys(state.scores).length;
       const totalPoints    = Object.values(state.scores).reduce((a, b) => a + b, 0);
 
-      $("stat-points").textContent = zvT(T.common.points_of, { points: totalPoints, total: TASK3_TOTAL_POINTS });
-      $("stat-done").textContent   = zvT(T.common.done_of, { done: completedCount, total: TOTAL_QS });
-      $("progress-fill").style.width = ((completedCount / TOTAL_QS) * 100) + "%";
+      byId("stat-points").textContent = zvT(T.common.points_of, { points: totalPoints, total: TASK3_TOTAL_POINTS });
+      byId("stat-done").textContent   = zvT(T.common.done_of, { done: completedCount, total: TOTAL_QS });
+      byId("progress-fill").style.width = ((completedCount / TOTAL_QS) * 100) + "%";
     }
 
     // ───────────────────────────────────────────────────────────────
@@ -1251,9 +1251,9 @@
       else if (totalPoints >= 15) message = T.task.msg_great;
       else                        message = T.task.msg_keep;
 
-      $("completion-text").textContent = message;
-      $("final-points").textContent    = totalPoints;
-      $("completion").classList.remove("hidden");
+      byId("completion-text").textContent = message;
+      byId("final-points").textContent    = totalPoints;
+      byId("completion").classList.remove("hidden");
     }
   </script>
   @endpush

@@ -181,16 +181,12 @@ class ConsumerSurveyController extends Controller
             /* ============================
                9️⃣ Store OTHER expenses
             ============================ */
-            $otherExpenses = [
-                'lunch' => ['School Lunch', 'Needs'],
-                'transport' => ['Transportation', 'Needs'],
-                'activities' => ['Activities & Hobbies', 'Wants'],
-                'restaurants' => ['Eating Out', 'Wants'],
-            ];
+            $otherExpenses = $survey->bankLines([
+                'lunch' => (float) ($request->lunch ?? 0), 'transport' => (float) ($request->transport ?? 0),
+                'activities' => (float) ($request->activities ?? 0), 'restaurants' => (float) ($request->restaurants ?? 0),
+            ]);
 
-            foreach ($otherExpenses as $field => [$description, $category]) {
-
-                $amount = $request->$field ?? 0;
+            foreach ($otherExpenses as [$description, , $amount, $category]) {
 
                 if ($chargeNow && $amount > 0) {
                     LedgerService::post(
@@ -220,7 +216,7 @@ class ConsumerSurveyController extends Controller
                     : __('surveys.stored_next', ['month' => $month->translatedFormat('F Y')]),
                 'data' => $survey,
                 // The student's consumer type for the survey's last screen.
-                'profile' => $survey->profile(),
+                'profile' => ($profile = $survey->profile()) + ['html' => view('surveys._month', ['month' => $profile['month']])->render()],
                 'starts_next_month' => !$chargeNow && !$waiting,
                 // paid when the salary comes in, not now
                 'waiting' => $waiting,

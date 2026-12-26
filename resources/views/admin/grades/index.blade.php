@@ -55,13 +55,8 @@
                 {{-- Daniel, 2026-10-31: "where can I add a grade with a language for A2/B1
                      level or hybrid here?" - right when the Grade is added, like the language. --}}
                 <div class="col-md-3">
-                    <label class="form-label" for="newGradeLanguageLevel">Language level</label>
-                    <select name="language_level" id="newGradeLanguageLevel" class="form-control">
-                        <option value="standard" @selected(old('language_level', 'standard') === 'standard')>Standard</option>
-                        <option value="beginner" @selected(old('language_level') === 'beginner')>Beginner (A2/B1 - simpler wording)</option>
-                        <option value="hybrid" @selected(old('language_level') === 'hybrid')>Hybrid (English + this language)</option>
-                    </select>
-                    <div class="form-text">Hybrid: words in the language, short texts in both, longer explanations in English.</div>
+                    @include('admin.partials.language-level', ['id' => 'newGradeLanguageLevel', 'languageId' => 'newGradeLanguage',
+                        'language' => old('default_language', 'en'), 'level' => old('language_level', 'standard')])
                 </div>
                 {{-- Daniel, 2026-10-31: a Grade can start in a different month from the school. --}}
                 <div class="col-md-3">
@@ -114,10 +109,8 @@
                             @if (($g->language_mode ?? 'free') === 'locked')
                                 <span class="badge bg-warning text-dark">&#128274; locked</span>
                             @endif
-                            @if (($g->language_level ?? 'standard') === 'beginner')
-                                <span class="badge bg-info text-dark">Beginner A2/B1</span>
-                            @elseif (($g->language_level ?? 'standard') === 'hybrid')
-                                <span class="badge bg-success">Hybrid + English</span>
+                            @if ($badge = \App\Support\LanguageLevel::badge($g->default_language, $g->language_level))
+                                <span class="badge bg-info text-dark">{{ $badge }}</span>
                             @endif
                         </td>
                         <td>

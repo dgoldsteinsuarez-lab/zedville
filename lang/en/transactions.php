@@ -5,6 +5,8 @@
 // are the patterns with a name, an amount or a month in them.
 return [
     'lines' => [
+        'Transfer to a former citizen' => 'Transfer to a former citizen',
+        'Received from a former citizen' => 'Received from a former citizen',
         'School Fees' => 'School Fees',
         'Rent' => 'Rent',
         'Internet' => 'Internet',
@@ -12,6 +14,7 @@ return [
         'Utility - Water' => 'Utility - Water',
         'City School' => 'City School',
         'Transportation' => 'Transportation',
+        'Taxi instead of the bus' => 'Taxi instead of the bus',
         'Activities & Hobbies' => 'Activities & Hobbies',
         'School Lunch' => 'School Lunch',
         'Eating Out' => 'Eating Out',

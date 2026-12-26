@@ -11,6 +11,7 @@ use App\Models\StudentBadgeRecord;
 use App\Models\Transaction1;
 use App\Models\User;
 use App\Services\BadgeCalculatorService;
+use App\Services\CityMood;
 use App\Services\FinheroBadgeCalculatorService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -26,7 +27,7 @@ class TutorStudentController extends Controller
      * Roles & Permissions doc) — never shown to students themselves.
      *
      * Each student also gets a one-glance summary (activities this month,
-     * Engagement badge, FinHero badge, latest mood) batch-loaded for the
+     * Engagement badge, FinHero badge) batch-loaded for the
      * whole class at once — not per student — so a Tutor can scan the
      * table and only click into a student when something looks off.
      */
@@ -48,7 +49,8 @@ class TutorStudentController extends Controller
                 User::where('role', 4)
                     ->where('grade', $class->id)
                     ->orderBy('name')
-                    ->get(['id', 'name', 'nickname', 'citizenId', 'created_at'])
+                    ->get(['id', 'name', 'nickname', 'email', 'citizenId', 'grade', 'preferred_language', 'tutor_language', 'tutor_language_level', 'created_at'])
+                    ->each->setRelation('gradeRelation', $class)
             );
         }
 
@@ -66,13 +68,13 @@ class TutorStudentController extends Controller
         $levels = $classes->sortBy('name')->groupBy(fn ($c) => $c->grade?->level?->name ?? '')
             ->sortBy(fn ($group, $name) => $name === '' ? 'zzz' : $name);
 
-        return view('tutor.students.index', compact('levels'));
+        return view('tutor.students.index', compact('levels') + ['seesMoods' => CityMood::tutorsSee($tutor)]);
     }
 
     /**
      * One aggregated snapshot for a single student — Engagement badge
      * history, FinHero badge history, this month's activity completions,
-     * and recent mood — so a Tutor gets the "most important information"
+     * (and recent mood, where the school wants it) — so a Tutor gets the "most important information"
      * in one place instead of hunting across separate admin badge pages.
      */
     public function show(Request $request, int $studentId, BadgeCalculatorService $engagementCalc, FinheroBadgeCalculatorService $finheroCalc)
@@ -95,7 +97,9 @@ class TutorStudentController extends Controller
             ->whereBetween('completed_at', [now()->startOfMonth(), now()->endOfMonth()])
             ->count();
 
-        $moodHistory = MoodLog::where('user_id', $studentId)->latest('id')->limit(14)->get()->reverse()->values();
+        // only in a school that has asked for it (App\Models\SchoolDomain::MOOD)
+        $seesMoods = CityMood::tutorsSee($student);
+        $moodHistory = $seesMoods ? MoodLog::where('user_id', $studentId)->latest('id')->limit(14)->get()->reverse()->values() : collect();
 
         $balance = Transaction1::where('user_id', $studentId)->latest('id')->value('balance') ?? 0;
 
@@ -130,17 +134,38 @@ class TutorStudentController extends Controller
             ->orderByDesc('completed_at')
             ->get();
 
+        $pisaPractice = $this->pisaPractice(collect([$studentId]));
+
         return view('tutor.students.show', compact(
             'student',
+            'pisaPractice',
             'engagementHistory',
             'finheroHistory',
             'activitiesThisMonth',
             'moodHistory',
+            'seesMoods',
             'balance',
             'budget',
             'savingsAccounts',
             'realExamAttempts'
         ));
+    }
+
+    /**
+     * The PISA practice of some students: one row per student and activity, with the best result and how many tries, the
+     * latest first. Tutors see it all; the first three places are only for the classmates (Daniel, 2026-12-26).
+     */
+    private function pisaPractice($studentIds): \Illuminate\Support\Collection
+    {
+        return DB::table('curriculum_attempts as a')
+            ->join('curriculum_items as i', 'i.id', '=', 'a.item_id')
+            ->join('curriculum_categories as c', 'c.id', '=', 'i.category_id')
+            ->where('c.is_pisa_practice', true)->where('i.is_real_exam', false)
+            ->whereIn('a.student_id', $studentIds)
+            ->groupBy('a.student_id', 'a.item_id', 'i.title')
+            ->selectRaw('a.student_id, i.title, MAX(a.score) as best, MAX(a.total_questions) as questions, COUNT(*) as tries, MAX(a.completed_at) as last_at')
+            ->orderByDesc('last_at')
+            ->get();
     }
 
     /**
@@ -173,11 +198,11 @@ class TutorStudentController extends Controller
             ->get()
             ->keyBy('student_id');
 
-        $latestMoods = MoodLog::whereIn('user_id', $studentIds)
-            ->orderByDesc('id')
-            ->get()
-            ->groupBy('user_id')
-            ->map(fn ($logs) => $logs->first());
+        $latestMoods = CityMood::tutorsSee(auth()->user())
+            ? MoodLog::whereIn('user_id', $studentIds)->orderByDesc('id')->get()->groupBy('user_id')->map(fn ($logs) => $logs->first())
+            : collect();
+
+        $pisa = $this->pisaPractice($studentIds)->groupBy('student_id');
 
         // Latest balance per student in one query: the row with the max id
         // per user_id (MySQL-safe "latest per group" via a correlated max).
@@ -199,6 +224,7 @@ class TutorStudentController extends Controller
                 'engagement_meta' => StudentBadgeRecord::BADGE_META[$engagement ? $engagement->effective_monthly_badge : 'NONE'],
                 'finhero_badge' => $finhero ? $finhero->effective_monthly_badge : 'NONE',
                 'finhero_meta' => FinheroBadgeRecord::BADGE_META[$finhero ? $finhero->effective_monthly_badge : 'NONE'],
+                'pisa' => isset($pisa[$id]) ? ['done' => $pisa[$id]->count(), 'right' => (int) round($pisa[$id]->sum('best') / max(1, $pisa[$id]->sum('questions')) * 100)] : null,
                 'mood' => $mood->mood ?? null,
                 'mood_logged_at' => $mood->created_at ?? null,
                 'balance' => (float) ($balances[$id] ?? 0),
@@ -216,6 +242,7 @@ class TutorStudentController extends Controller
             'engagement_meta' => StudentBadgeRecord::BADGE_META['NONE'],
             'finhero_badge' => 'NONE',
             'finhero_meta' => FinheroBadgeRecord::BADGE_META['NONE'],
+            'pisa' => null,
             'mood' => null,
             'mood_logged_at' => null,
             'balance' => 0,

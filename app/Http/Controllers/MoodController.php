@@ -8,7 +8,6 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
 
 /**
  * Daily mood logging and the "City Mood" summary page. Extracted out of
@@ -24,8 +23,9 @@ class MoodController extends Controller
 {
     public function saveMode(Request $request)
     {
+        abort_unless(CityMood::asks($request->user()), 403);
         $request->validate([
-            'mood' => 'required|string|max:255'
+            'mood' => ['required', 'string', \Illuminate\Validation\Rule::in(array_column(CityMood::table(), 'id'))],
         ]);
         $alreadyLogged = MoodLog::where('user_id', auth()->id())
             ->whereDate('created_at', now()->toDateString())
@@ -48,19 +48,33 @@ class MoodController extends Controller
         return response()->json(['message' => 'Mood saved successfully']);
     }
 
+    /** "I'd rather not say": nothing is kept, and it isn't asked again until tomorrow or the next log-in. */
+    public function skip()
+    {
+        session(['mood_skipped' => now()->toDateString()]);
+
+        return response()->json(['message' => 'ok']);
+    }
+
     public function getMoodCoordinates($mood)
     {
         return ['energy' => CityMood::energy($mood), 'pleasantness' => CityMood::comfort($mood)];
     }
 
-    public function city_mood(): View
+    public function city_mood()
     {
+        if (!CityMood::asks(Auth::user())) {
+            return redirect()->route('dashboard');
+        }
+
         return view('profile.city-mood', $this->getMoodData());
     }
 
     public function getMoodData()
     {
-        $userId = Auth::id();
+        // looking as this student ("View as"): their mood is theirs
+        $hidden = CityMood::hiddenFromViewer(Auth::user());
+        $userId = $hidden ? 0 : Auth::id();
         $today = Carbon::today()->toDateString();   // e.g. "2026-03-30"
 
         /* ══════════════════════════════════════════════════════════
@@ -112,6 +126,6 @@ class MoodController extends Controller
         // 3. CITY MONTHS: the same sums as City Hall and the dashboard
         $cityMonths = app(CityMood::class)->months(Auth::user());
 
-        return compact('myLogs', 'todayMyLog', 'cityMonths');
+        return compact('myLogs', 'todayMyLog', 'cityMonths') + ['moodHidden' => $hidden];
     }
 }

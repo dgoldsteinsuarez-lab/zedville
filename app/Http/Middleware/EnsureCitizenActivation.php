@@ -25,8 +25,8 @@ class EnsureCitizenActivation
             return $next($request);
         }
 
-        // The wizard itself, and logging out, must stay reachable.
-        if ($request->routeIs('CitizenActivation.*') || $request->routeIs('logout')) {
+        // The wizard itself, logging out and what Zedville does with the student's data must stay reachable.
+        if ($request->routeIs('CitizenActivation.*', 'logout', 'legal.*', 'privacy-policy', 'terms-conditions', 'profile.data')) {
             return $next($request);
         }
 

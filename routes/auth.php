@@ -12,10 +12,11 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('register', [RegisteredUserController::class, 'create'])
-                ->name('register');
-
-    Route::post('register', [RegisteredUserController::class, 'store'])->middleware('throttle:10,1');
+    // A whole class signs up at the same time and from the same address: a school is one IP.
+    Route::middleware('guest.locale')->group(function () {
+        Route::get('register', [RegisteredUserController::class, 'create'])->name('register');
+        Route::post('register', [RegisteredUserController::class, 'store'])->middleware('throttle:60,1,register');
+    });
 
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
                 ->middleware('guest.locale')
@@ -23,17 +24,21 @@ Route::middleware('guest')->group(function () {
 
     Route::post('login', [AuthenticatedSessionController::class, 'store'])->middleware('guest.locale');
 
-    Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
-                ->name('password.request');
-
-    Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
-                ->name('password.email');
-
-    Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])
-                ->name('password.reset');
-
-    Route::post('reset-password', [NewPasswordController::class, 'store'])
-                ->name('password.store');
+    // A forgotten password, without the school (Daniel, 2026-12-26): a link by e-mail or the tutor's click. The limits
+    // have their own names: a whole class asks from one address, and the waiting page asks every few seconds.
+    Route::middleware('guest.locale')->group(function () {
+        Route::controller(PasswordResetLinkController::class)->group(function () {
+            Route::get('forgot-password', 'create')->name('password.request');
+            Route::post('forgot-password', 'store')->middleware('throttle:60,1,forgot')->name('password.email');
+            Route::get('forgot-password/sent', 'sent')->name('password.sent');
+            Route::post('forgot-password/tutor', 'ask')->middleware('throttle:60,1,forgot')->name('password.tutor');
+            Route::get('forgot-password/wait', 'wait')->name('password.wait');
+            Route::get('forgot-password/state', 'state')->middleware('throttle:1200,1,forgot-state')->name('password.state');
+            Route::get('forgot-password/enter', 'enter')->name('password.enter');
+        });
+        Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
+        Route::post('reset-password', [NewPasswordController::class, 'store'])->middleware('throttle:60,1,forgot')->name('password.store');
+    });
 });
 
 Route::middleware('auth')->group(function () {

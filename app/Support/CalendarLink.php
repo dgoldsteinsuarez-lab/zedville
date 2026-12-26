@@ -52,6 +52,14 @@ class CalendarLink
             return EasyActivity::where('title', substr($title, strlen(EasyActivity::CALENDAR_PREFIX)))->first()?->studentUrl();
         }
 
+        if (\App\Services\ReferendumActivity::is($title)) {
+            return route('education.civic-chamber');
+        }
+
+        if (Learning::is($title)) {
+            return Learning::url($title);
+        }
+
         if (str_starts_with($title, 'exam-')) {
             $item = CurriculumItem::where('title', substr($title, 5))->where('is_real_exam', true)->value('id');
 

@@ -18,14 +18,6 @@ class CMSController extends Controller
     {
         return view('cms.contact');
     }
-    public function privacyPolicy()
-    {
-        return view('cms.privacy-policy');
-    }
-    public function termsConditions()
-    {
-        return view('cms.terms-conditions');
-    }
     public function thankYou()
     {
         return view('cms.thankyou');

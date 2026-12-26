@@ -30,7 +30,7 @@ class ClassLanguageController extends Controller
         $class->update([
             'language_mode' => $request->input('language_mode', 'free'),
             'default_language' => $request->input('default_language'),
-            'language_level' => $request->input('language_level'),
+            'language_level' => \App\Support\LanguageLevel::for($request->input('default_language'), $request->input('language_level')),
         ]);
 
         return redirect(route('admin.tutor.my-students') . '#class-' . $class->id)

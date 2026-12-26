@@ -34,6 +34,8 @@ class DashboardController extends Controller
         \App\Services\EmergencyService::arrive($user);
         // in their months, the fraud call (it rings in the layout) or the fake email (App\Services\FraudService)
         \App\Services\FraudService::arrive($user);
+        // how the class's referendum ended (App\Services\ReferendumResult)
+        \App\Services\ReferendumResult::announce($user);
         // in the school's tax month, the Intermediate's automatic tax return (App\Services\YouthTax)
         \App\Services\YouthTax::fileDue($user);
 
@@ -46,6 +48,7 @@ class DashboardController extends Controller
             'mood'        => $this->moodSummary($user),
             'mailbox'     => $this->mailbox($user),
             'months'      => $this->recentMonths(),
+            'pigs'        => \App\Services\PiggyBanks::of($user),
         ];
 
         return view('dashboard.home', $data);
@@ -75,7 +78,9 @@ class DashboardController extends Controller
                 ->when($user->grade, fn ($q) => $q->where('classId', $user->grade))
                 ->orderBy('end')
                 ->get()
-                ->reject(fn ($e) => in_array($choose($e), $missionsDone, true));
+                ->reject(fn ($e) => in_array($choose($e), $missionsDone, true))
+                // the referendum has its own line, the vote's (votes())
+                ->reject(fn ($e) => \App\Services\ReferendumActivity::is($e->title));
             $several = $events->filter($choose)->unique('title')->countBy($choose)->filter(fn ($n) => $n > 1)->keys();
             $votes = $this->votes($user);
 
@@ -101,19 +106,21 @@ class DashboardController extends Controller
         }
     }
 
-    /** The referendum the student hasn't voted on: optional, but it would go unseen inside City Hall (2026-12-24). */
+    /**
+     * The referendum that waits for the student, to vote on or to say what could happen: it would go unseen inside
+     * City Hall (2026-12-24). Its result comes in a letter (App\Services\ReferendumResult).
+     */
     private function votes($user): \Illuminate\Support\Collection
     {
         \App\Services\CityReferendums::openDue($user->gradeRelation);
+        $referendum = \App\Services\ReferendumActivity::waiting($user);
+        $url = $referendum ? \App\Services\ReferendumActivity::url($referendum, $user) : null;
 
-        return \App\Models\Referendum::visibleToStudent($user)->openNow()
-            ->whereDoesntHave('votes', fn ($q) => $q->where('student_id', $user->id))
-            ->orderByDesc('id')->limit(1)->get()
-            ->map(fn ($referendum) => [
-                'title' => __('cityhall.vote_on', ['question' => $referendum->title()]),
-                'url' => route('education.civic-chamber'),
-                'date' => optional($referendum->end_date)->toDateString(),
-            ])->toBase();
+        return collect($referendum ? [[
+            'title' => __(str_contains($url, 'read=') ? 'referendums.to_think' : 'cityhall.vote_on', ['question' => $referendum->title()]),
+            'url' => $url,
+            'date' => optional($referendum->end_date)->toDateString(),
+        ]] : []);
     }
 
     private function bankSummary($user): array
@@ -188,6 +195,9 @@ class DashboardController extends Controller
 
     private function moodSummary($user): ?array
     {
+        if (!\App\Services\CityMood::asks($user) || \App\Services\CityMood::hiddenFromViewer($user)) {
+            return null;
+        }
         try {
             $start = Carbon::now()->startOfMonth();
             $mood = app(\App\Services\CityMood::class);   // the same sums as City Mood and City Hall
@@ -202,7 +212,7 @@ class DashboardController extends Controller
 
             return [
                 'my_mood'   => $this->moodLabel($mood->summary($mine)),
-                'city_mood' => $this->moodLabel($mood->thisMonth($user) ?? $mood->summary($mine)),
+                'city_mood' => ($city = $mood->thisMonth($user)) ? $this->moodLabel($city) : null,
             ];
         } catch (\Throwable $e) {
             return null;
@@ -224,12 +234,14 @@ class DashboardController extends Controller
     private function mailbox($user): array
     {
         try {
-            $unread = Mailbox::where('student_id', $user->id)->where('read', 0)->count();
-            $latest = Mailbox::where('student_id', $user->id)->latest('id')->first()?->subject;   // in the reader's language
+            // not the ones the student threw away; the notice names the newest one to read and opens it
+            $new = Mailbox::where('student_id', $user->id)->where('read', 0)->whereIn('type', ['primary', 'starred'])->latest('id')->get();
+            $latest = $new->first();
 
-            return ['unread' => $unread, 'latest' => $latest];
+            return ['unread' => $new->count(), 'latest' => $latest?->subject,   // in the reader's language
+                'url' => route('profile.mailbox') . ($latest ? '#' . $latest->type . '/' . base64_encode((string) $latest->id) : '')];
         } catch (\Throwable $e) {
-            return ['unread' => 0, 'latest' => null];
+            return ['unread' => 0, 'latest' => null, 'url' => route('profile.mailbox')];
         }
     }
 

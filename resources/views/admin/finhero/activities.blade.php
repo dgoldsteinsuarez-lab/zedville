@@ -155,7 +155,7 @@
                                         <option value="{{ $taskKey }}" data-name="{{ $taskName }}">{{ $taskLabel }}</option>
                                     @endforeach
                                     {{-- what the PISA questions ask (Finhero\Pisa, 2026-11-15): this level's first --}}
-                                    <optgroup label="PISA practice">
+                                    <optgroup label="PISA tasks">
                                         @foreach ($pisaTasks as $taskKey => [$taskName, $taskLabel])
                                             <option value="{{ $taskKey }}" data-name="{{ $taskName }}">{{ $taskLabel }}</option>
                                         @endforeach
@@ -276,7 +276,7 @@
 @endsection
 
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ asset('libs/sweetalert2/sweetalert2-11.26.34.all.min.js') }}"></script>
     <script>
 
         // AUTO MAP MODULE → activity_key + name

@@ -14,6 +14,11 @@
         <a href="{{ url('admin/salary-bonuses?student_id=' . $student->id) }}" class="btn btn-sm btn-outline-primary">Grant bonus</a>
     </div>
 
+    @if (session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+    @include('admin.partials.student-language', ['student' => $student])
+
     <div class="card mb-4">
         <div class="card-header">Bank account &amp; budget <span class="text-muted small">(this month)</span></div>
         <div class="card-body">
@@ -72,15 +77,17 @@
                 </div>
             </div>
         </div>
+        @if ($seesMoods)
         <div class="col-md-3 mb-4">
             <div class="card h-100">
                 <div class="card-body text-center">
                     <div class="text-muted small mb-1">Latest mood</div>
-                    <div class="fs-4 fw-bold">{{ $moodHistory->last()?->mood ?? '—' }}</div>
+                    <div class="fs-4 fw-bold">{{ $moodHistory->last() ? \App\Services\CityMood::name($moodHistory->last()->mood) : '—' }}</div>
                     <div class="text-muted small">{{ $moodHistory->last()?->created_at?->format('d M') ?? 'No entries yet' }}</div>
                 </div>
             </div>
         </div>
+        @endif
     </div>
 
     <div class="row">
@@ -140,6 +147,29 @@
     </div>
 
     <div class="card mb-4">
+        <div class="card-header">PISA practice <span class="text-muted small">(the best result of each activity)</span></div>
+        <div class="card-body p-0">
+            @if ($pisaPractice->isEmpty())
+                <p class="text-muted p-3 mb-0">No PISA practice yet.</p>
+            @else
+                <table class="table mb-0">
+                    <thead><tr><th>Activity</th><th>Right answers</th><th>Tries</th><th>Last time</th></tr></thead>
+                    <tbody>
+                        @foreach ($pisaPractice as $row)
+                            <tr>
+                                <td>{{ $row->title }}</td>
+                                <td>{{ $row->best }}/{{ $row->questions }}</td>
+                                <td>{{ $row->tries }}</td>
+                                <td>{{ \Carbon\Carbon::parse($row->last_at)->format('d M Y') }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @endif
+        </div>
+    </div>
+
+    <div class="card mb-4">
         <div class="card-header">Exam evidence</div>
         <div class="card-body p-0">
             @if ($realExamAttempts->isEmpty())
@@ -161,6 +191,7 @@
         </div>
     </div>
 
+    @if ($seesMoods)
     <div class="card mb-4">
         <div class="card-header">Recent mood (last {{ $moodHistory->count() }} entries)</div>
         <div class="card-body">
@@ -170,12 +201,13 @@
                 <div class="d-flex flex-wrap gap-2">
                     @foreach ($moodHistory as $log)
                         <span class="badge bg-light text-dark border" title="{{ $log->created_at?->format('d M Y') }}">
-                            {{ $log->created_at?->format('d/m') }}: {{ $log->mood }}
+                            {{ $log->created_at?->format('d/m') }}: {{ \App\Services\CityMood::name($log->mood) }}
                         </span>
                     @endforeach
                 </div>
             @endif
         </div>
     </div>
+    @endif
 </div>
 @endsection

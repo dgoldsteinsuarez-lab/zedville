@@ -10,6 +10,7 @@ use App\Models\CurriculumItem;
 use App\Models\ExamSession;
 use App\Services\FinheroPointService;
 use App\Services\ParticipationService;
+use App\Support\Level;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -55,7 +56,7 @@ class AcademyController extends Controller
      * routes/pisa.php instead), it's just excluded from this generic grid so
      * it isn't offered as a second, redundant entry point.
      */
-    public function index()
+    public function index(\App\Services\LearningActivities $learning)
     {
         $gradeLevel = $this->studentGradeLevel();
         $gradeLevelId = optional($gradeLevel)->id;
@@ -63,16 +64,29 @@ class AcademyController extends Controller
         $categories = $gradeLevelId
             ? CurriculumCategory::where('grade_level_id', $gradeLevelId)
                 ->where('is_pisa_practice', false)
-                ->withCount('items')
+                ->withCount(['items' => fn ($items) => $items->where('is_active', true)])
                 ->orderBy('sort_order')
                 ->get()
+                // only what has something in it to do
+                ->filter->items_count
             : collect();
 
         // The Log In questions, practised month by month (MonthlyQuestionsController).
         $hasMonthlyQuestions = $gradeLevelId
             && \App\Models\LoginQuestion::where('grade_level_id', $gradeLevelId)->exists();
 
-        return view('education.academy.index', compact('categories', 'gradeLevel', 'hasMonthlyQuestions'));
+        // the maths of the student's level (App\Support\Maths) and how many of its lessons they have done
+        $level = min(Level::order(Auth::user()) ?: 1, Level::INTERMEDIATE);
+        $maths = array_filter(\App\Support\Learning::all('maths'), fn ($one) => in_array($level, $one->levels, true));
+        $mathsDone = collect($learning->states(Auth::user(), array_keys($maths)))->where('done', true)->count();
+
+        // the graphs of the IB course (App\Support\Graphs): for its two levels, and for whoever's class has some
+        $graphs = collect($learning->states(Auth::user(), array_keys(\App\Support\Learning::all('graphs'))));
+        if (Level::order(Auth::user()) < Level::ADVANCE && !$graphs->contains(fn ($state) => $state->position)) {
+            $graphs = collect();
+        }
+
+        return view('education.academy.index', compact('categories', 'gradeLevel', 'hasMonthlyQuestions', 'maths', 'mathsDone', 'graphs'));
     }
 
     public function category(CurriculumCategory $category)
@@ -148,7 +162,7 @@ class AcademyController extends Controller
             return $question;
         });
 
-        return view('education.academy.item', compact('item', 'questions'));
+        return view('education.academy.item', compact('item', 'questions') + ['round' => $this->round(request(), $item)]);
     }
 
     /** The real exam's password, typed once; then the exam opens. */
@@ -231,6 +245,11 @@ class AcademyController extends Controller
         // award()/alreadyEarned(), mirroring the street_sign_press case).
         app(ParticipationService::class)->award(Auth::id(), 'curriculum_item_complete', (string) $item->id);
 
+        // a PISA activity is half of its topic's round, which the class may have (App\Support\PisaRounds)
+        if ($item->pisa_round && !$item->is_real_exam && (int) Auth::user()->role === 4) {
+            app(\App\Services\LearningActivities::class)->piece(Auth::user(), 'pisa-' . $item->pisa_round, (string) $item->id, $score === $questions->count());
+        }
+
         // A real exam is on the calendar (CurriculumController::
         // syncRealExamCalendar) - taking it finishes that activity.
         if ($item->is_real_exam) {
@@ -290,6 +309,12 @@ class AcademyController extends Controller
 
         $attempt->load('answers.question.options', 'answers.option');
 
-        return view('education.academy.results', compact('item', 'attempt') + ['released' => false]);
+        return view('education.academy.results', compact('item', 'attempt') + ['released' => false, 'round' => $this->round($request, $item)]);
+    }
+
+    /** The PISA round the student came from ("?round=prices"), when it is this activity's. */
+    private function round(Request $request, CurriculumItem $item): ?string
+    {
+        return $item->pisa_round && $request->query('round') === $item->pisa_round ? $item->pisa_round : null;
     }
 }

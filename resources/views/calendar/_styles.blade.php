@@ -4,6 +4,7 @@
 .zvcal {
     --zc-ink: #0F2A22; --zc-muted: #4A5D56; --zc-line: #D2DDDB; --zc-line-soft: #EEF3F1; --zc-head: #F2F7F5;
     --zc-req: #016950; --zc-opt: #00A47D; --zc-done-bg: #E2E8E6; --zc-done-ink: #3F524B;
+    --zc-free: #E3F1FB; --zc-free-ink: #12395C;
     --zc-today: #C2410C; --zc-today-ink: #9A3412; --zc-today-bg: #FFF4E8;
     display: flex; flex-direction: column; gap: 12px; min-height: 520px;
     color: var(--zc-ink); font-family: Manrope, system-ui, sans-serif;
@@ -26,6 +27,7 @@
 .zvcal-key.is-req { background: var(--zc-req); }
 .zvcal-key.is-opt { border: 2px solid var(--zc-opt); }
 .zvcal-key.is-done { background: var(--zc-done-bg); }
+.zvcal-key.is-free { background: var(--zc-free); border: 1px solid #A9CFEA; }
 .zvcal-key.is-today { border-radius: 99px; background: var(--zc-today); }
 .zvcal-legend .zvcal-hint { margin-left: auto; }
 .zvcal-frame { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 1px solid var(--zc-line); border-radius: 12px; overflow: hidden; }
@@ -50,6 +52,11 @@
 .zvcal .is-done.zvcal-pill, .zvcal .is-done.zvcal-pill:hover, .zvcal .is-done.zvcal-wbar, .zvcal .is-done.zvcal-wbar:hover { background: var(--zc-done-bg); color: var(--zc-done-ink); }
 .zvcal-pill:hover, .zvcal-wbar:hover { filter: brightness(.94); }
 .zvcal-more { flex: 0 1 auto; min-width: 0; border: 0; background: none; padding: 0 2px; font-size: 12px; font-weight: 700; color: var(--zc-req); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* the school's holidays: their days in blue, with the name in the first one of each week */
+.zvcal-cell.is-free, .zvcal-notecol.is-free, .zvcal-wday.is-free { background: var(--zc-free); }
+.zvcal-freename { flex: 0 1 auto; min-width: 0; font-size: 12px; font-weight: 700; line-height: 1.3; color: var(--zc-free-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zvcal-freeday { flex: none; margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--zc-free); color: var(--zc-free-ink); font-size: 14px; font-weight: 700; line-height: 1.4; }
 
 /* week */
 .zvcal-weekhead { height: 54px; flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: var(--zc-head); border-bottom: 1px solid #E2E8E6; }
@@ -103,7 +110,7 @@
 
 @media (max-width: 760px) {
     .zvcal-heading { order: -1; width: 100%; font-size: 19px; }
-    .zvcal-legend .zvcal-hint, .zvcal-todo, .zvcal-wbar-tail { display: none; }
+    .zvcal-legend .zvcal-hint, .zvcal-todo, .zvcal-wbar-tail, .zvcal-freename { display: none; }
     /* a phone: each day's activities as dots in rows, and the week's notes as one list */
     .zvcal-cell { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
     .zvcal-top { flex-basis: 100%; }

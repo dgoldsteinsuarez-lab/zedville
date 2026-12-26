@@ -20,6 +20,7 @@
             <div class="card-header d-flex justify-content-between align-items-center">
                 <strong>{{ $class->name }}</strong>
                 <span class="text-muted small">
+                    @include('admin.partials.join-link', ['class' => $class, 'text' => 'Copy the sign-up link'])
                     Tutor{{ $class->tutors->count() > 1 ? 's' : '' }}:
                     {{ $class->tutors->pluck('nickname')->filter()->implode(', ') ?: 'None assigned' }}
                 </span>
@@ -43,21 +44,25 @@
                     <button type="submit" class="btn btn-sm btn-primary mb-2">Save language for {{ $class->name }}</button>
                 </form>
             </details>
+            @if ($class->students->isNotEmpty())
+                @include('tutor.partials.student-languages', ['class' => $class])
+            @endif
             <div class="card-body p-0">
                 @if ($class->students->isEmpty())
-                    <p class="text-muted p-3 mb-0">No students in this class yet.</p>
+                    <p class="text-muted p-3 mb-0">No students in this class yet. Send them the sign-up link: they make their own accounts, with their school e-mail.</p>
                 @else
                     <table class="table mb-0 align-middle">
                         <thead>
                             <tr>
                                 <th>Nickname</th>
-                                <th>Real name</th>
+                                <th>Name and e-mail</th>
                                 <th>Citizen ID</th>
                                 <th>Balance</th>
                                 <th>Activities this month</th>
                                 <th>Engagement</th>
                                 <th>FinHero</th>
-                                <th>Mood</th>
+                                <th>PISA practice</th>
+                                @if ($seesMoods)<th>Mood</th>@endif
                                 <th></th>
                             </tr>
                         </thead>
@@ -66,7 +71,8 @@
                                 @php $s = $student->summary; @endphp
                                 <tr>
                                     <td>{{ $student->nickname }}</td>
-                                    <td>{{ $student->name }}</td>
+                                    {{-- without a family name, the e-mail says who it is --}}
+                                    <td>{{ $student->name }}<br><small class="text-muted">{{ $student->email }}</small></td>
                                     <td>{{ $student->citizenId }}</td>
                                     <td>{{ number_format($s['balance'], 2) }} zeds</td>
                                     <td>{{ $s['activities_this_month'] }}</td>
@@ -80,7 +86,8 @@
                                             {{ $s['finhero_meta']['emoji'] }} {{ $s['finhero_meta']['label_en'] }}
                                         </span>
                                     </td>
-                                    <td>{{ $s['mood'] ?? '—' }}</td>
+                                    <td>@if ($s['pisa']){{ $s['pisa']['right'] }}% right<br><small class="text-muted">{{ $s['pisa']['done'] }} done</small>@else—@endif</td>
+                                    @if ($seesMoods)<td>@if ($s['mood']){{ \App\Services\CityMood::name($s['mood']) }}<br><small class="text-muted">{{ \Carbon\Carbon::parse($s['mood_logged_at'])->format('d M') }}</small>@else—@endif</td>@endif
                                     <td>
                                         <a href="{{ url('admin/my-students/' . $student->id) }}" class="btn btn-sm btn-outline-secondary">View</a>
                                     </td>
@@ -102,7 +109,7 @@
 <script>
 // "Change" next to a class's language on the Dashboard lands here: its form open
 (function () {
-    const language = location.hash.startsWith('#language-') && document.getElementById(location.hash.slice(1));
+    const language = /^#(student-)?languages?-/.test(location.hash) && document.getElementById(location.hash.slice(1));
     if (language) language.open = true;
 })();
 </script>

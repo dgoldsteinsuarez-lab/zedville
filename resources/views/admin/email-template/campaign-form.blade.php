@@ -155,6 +155,7 @@
 @endsection
 
 @push('scripts')
+@if (count($templates))
 <script>
     const scopeType = document.getElementById('scopeType');
     const scopeSchoolWrap = document.getElementById('scopeSchoolWrap');
@@ -226,4 +227,5 @@
         });
     }
 </script>
+@endif
 @endpush

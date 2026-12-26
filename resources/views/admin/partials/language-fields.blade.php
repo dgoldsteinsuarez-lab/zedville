@@ -26,10 +26,6 @@
     @endforeach
 </fieldset>
 <div class="mb-3 mt-3">
-    <label class="form-label" for="{{ $idPrefix }}Level">Language level</label>
-    <select name="language_level" id="{{ $idPrefix }}Level" class="form-control">
-        <option value="standard" @selected(($settings['language_level'] ?? 'standard') === 'standard')>Standard</option>
-        <option value="beginner" @selected(($settings['language_level'] ?? 'standard') === 'beginner')>Beginner (A2/B1 - simpler wording)</option>
-        <option value="hybrid" @selected(($settings['language_level'] ?? 'standard') === 'hybrid')>Hybrid (English + this language: words in the language, short texts in both, explanations in English)</option>
-    </select>
+    @include('admin.partials.language-level', ['id' => $idPrefix . 'Level', 'languageId' => $idPrefix . 'Language',
+        'language' => $settings['default_language'] ?? 'en', 'level' => $settings['language_level'] ?? 'standard'])
 </div>

@@ -3,26 +3,103 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use App\Services\LearningActivities;
 use App\Support\Dominoes;
 use App\Support\Hybrid;
+use App\Support\Learning;
+use App\Support\Level;
+use App\Support\Mine;
+use App\Support\Patents;
 use App\Support\PlacePicture;
+use App\Support\Shares;
+use App\Support\Tariffs;
+use App\Support\TradeRoutes;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 /**
- * Holistonomy: the economy's domino effect (Daniel, 2026-12-23: "Can you put a
- * globe in the city map? and add this activity there? We could make a
- * combinated name between economy and holistic, like holistonomy?"). The
- * student chooses a product, sees what happens to it and guesses, one domino
- * at a time, what falls next. For every level; nothing is saved on the server.
+ * Holistonomy: how everything in the economy is connected (Daniel, 2026-12-23: "Can you put a globe in the
+ * city map? and add this activity there? We could make a combinated name between economy and holistic, like
+ * holistonomy?"). It began as the domino effect; since 2026-12-25 it is a menu of games ("pueden hacer más,
+ * puedes presentarlo como juegos con sus nombres, el primero sería este que creaste"), each one an activity
+ * that can be given to a class (App\Support\Learning, App\Services\LearningActivities).
  */
 class HolistonomyController extends Controller
 {
+    public function __construct(private LearningActivities $activities)
+    {
+    }
+
+    /** The games of the student's level, and any other their class has now. */
     public function index()
     {
-        return view('education.holistonomy.index', [
-            'chains' => Dominoes::all(! Hybrid::on()),
+        $user = Auth::user();
+        $level = Level::order($user);
+        $all = Learning::all('game');
+        $states = $this->activities->states($user, array_keys($all));
+        $games = collect($all)->each(fn ($game) => $game->state = $states[$game->key])
+            ->filter(fn ($game) => !$level || in_array($level, $game->levels, true) || $game->state->position);
+
+        return view('education.holistonomy.index', ['games' => $games, 'image' => PlacePicture::url('holistonomy')]);
+    }
+
+    public function game(string $game)
+    {
+        $one = Learning::get('game-' . $game);
+        abort_unless($one, 404);
+
+        return view('education.holistonomy.' . $game, ['one' => $one, 'state' => $this->activities->state(Auth::user(), $one->key)] + $this->{$game}());
+    }
+
+    /** A piece of a game done: a row of dominoes, a product, a situation... Only a student's is kept. */
+    public function piece(Request $request, string $game)
+    {
+        $key = 'game-' . $game;
+        abort_unless(Learning::get($key), 404);
+        $data = $request->validate(['piece' => ['required', 'string', 'in:' . implode(',', Learning::pieces($key))], 'right' => ['nullable', 'boolean']]);
+        $user = Auth::user();
+        $state = (int) $user->role === 4 ? $this->activities->piece($user, $key, $data['piece'], (bool) ($data['right'] ?? true)) : $this->activities->state($user, $key);
+
+        return response()->json(['count' => $state->count, 'needs' => $state->needs, 'done' => $state->done, 'pieces' => $state->pieces]);
+    }
+
+    /** The domino effect: the student chooses a product, sees what happens to it and guesses what falls next. */
+    private function domino(): array
+    {
+        return [
+            'chains' => Dominoes::all(!Hybrid::on()),
             'groups' => Dominoes::groups(),
-            'image' => PlacePicture::url('holistonomy'),
             'globe' => PlacePicture::url('holistonomy', 'globe'),
-        ]);
+        ];
+    }
+
+    /** The trade routes: where each part of a product comes from, on the map. */
+    private function routes(): array
+    {
+        return ['products' => TradeRoutes::all(!Hybrid::on())];
+    }
+
+    /** Open or protect?: the student moves a tariff and sees who wins and who loses. */
+    private function tariff(): array
+    {
+        return ['cases' => Tariffs::all()];
+    }
+
+    /** Behind a share: news arrives and the student says which of nine companies go up and which go down. */
+    private function share(): array
+    {
+        return ['news' => Shares::all(), 'companies' => Shares::companies(), 'buys' => Shares::buys()];
+    }
+
+    /** The patent: one medicine and three decisions, the inventor's, a country's and the world's. */
+    private function patent(): array
+    {
+        return ['acts' => Patents::all()];
+    }
+
+    /** From the mine to the brand: fifty years of a poor country that has copper. */
+    private function mine(): array
+    {
+        return ['game' => Mine::all(), 'rungs' => Mine::rungs()];
     }
 }

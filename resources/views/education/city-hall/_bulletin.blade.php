@@ -1,20 +1,22 @@
-{{-- City Hall's economic bulletin: the city's own figures (App\Services\CityBulletin), one idea per slide. --}}
+{{-- City Hall's economic bulletin: the small town's figures (App\Services\CityBulletin), one idea per slide. --}}
 @php
     $pct = fn ($n) => \App\Services\PriceRise::pct($n, false);
     $monthName = $bulletin['month']->locale(app()->getLocale())->isoFormat('MMMM');
     $explain = !\App\Support\Hybrid::on();
 
+    $rule = \App\Services\CityBulletin::RULE;
+    $number = fn ($n) => \App\Support\Money::number($n, 0);
+
     $slides = [
         [
-            'color' => '#185FA5', 'title' => __('cityhall.citizens_economy'),
-            'headline' => trans_choice('cityhall.active_citizens', $bulletin['citizens']),
-            'text' => $explain ? __('cityhall.citizens_text') : null,
-            'chips' => array_filter([
-                ['blue', __('cityhall.total_citizens'), $bulletin['citizens']],
-                // a salary is paid when its citizen first opens the bank from the 6th on
-                $bulletin['salaries'] > 0 ? ['green', __('cityhall.salaries_in', ['month' => $monthName]), zeds($bulletin['salaries'])] : null,
-                $bulletin['spent'] ? ['amber', __('cityhall.spent_in', ['month' => $monthName]), zeds($bulletin['spent'])] : null,
-            ]),
+            'color' => '#185FA5', 'title' => __('cityhall.citizens_economy') . ' · ' . \Illuminate\Support\Str::ucfirst($monthName),
+            'headline' => __('cityhall.inhabitants', ['count' => $number($bulletin['inhabitants'])]),
+            'text' => $explain ? __('cityhall.citizens_text', ['jobs' => $number($bulletin['with_job'])]) : null,
+            'chips' => [
+                ['blue', __('cityhall.total_citizens'), $number($bulletin['inhabitants'])],
+                ['green', __('cityhall.comes_in'), \App\Support\Money::short($bulletin['income'])],
+                ['amber', __('cityhall.' . ($bulletin['month']->isSameMonth(now()) ? 'spent_so_far' : 'spent')), \App\Support\Money::short($bulletin['spent'])],
+            ],
         ],
         [
             'color' => '#3B6D11', 'title' => __('cityhall.salaries'),
@@ -26,36 +28,25 @@
                 ['blue', __('cityhall.month_left'), zeds($bulletin['left'])],
             ],
         ],
-    ];
-    if ($bulletin['split']) {
-        $rule = \App\Services\CityBulletin::RULE;
-        $slides[] = [
+        [
             'color' => '#A32D2D', 'title' => __('cityhall.where_money_goes') . ' · ' . \Illuminate\Support\Str::ucfirst($monthName),
             'headline' => __('cityhall.split_headline', $bulletin['split']),
             'chips' => array_map(
-                fn ($part, $color) => [$color, __('cityhall.' . $part), $pct($bulletin['split'][$part]), __('cityhall.rule_share', ['pct' => $pct($rule[$part])])],
+                fn ($part, $color) => [$color, __('cityhall.' . $part), $pct($bulletin['split'][$part]), __('cityhall.rule_share', ['pct' => $pct($rule[$part])]),
+                    $bulletin['class_split'] ? __('cityhall.your_class', ['pct' => $pct($bulletin['class_split'][$part])]) : null],
                 array_keys($rule), ['blue', 'red', 'green']
             ),
-        ];
-    }
-    if ($bulletin['wealth']) {
-        $slides[] = [
+        ],
+        [
             'color' => '#8a6508', 'title' => __('cityhall.wealth_inequality'),
-            'headline' => __('cityhall.richest_fifth_has', ['share' => $pct($bulletin['wealth']['share'])]),
-            'text' => $explain ? __('cityhall.wealth_text', ['equal' => $pct($bulletin['wealth']['equal'])]) : null,
+            'headline' => __('cityhall.richest_fifth_has', ['share' => $pct($bulletin['wealth']['fifth'])]),
+            'text' => $explain ? __('cityhall.wealth_text', ['half' => $pct($bulletin['wealth']['half'])]) : null,
             'chips' => [
-                ['amber', __('cityhall.richest_fifth'), $pct($bulletin['wealth']['share'])],
-                ['purple', __('cityhall.if_equal'), $pct($bulletin['wealth']['equal'])],
+                ['amber', __('cityhall.richest_fifth'), $pct($bulletin['wealth']['fifth']), __('cityhall.if_equal', ['pct' => $pct(20)])],
+                ['purple', __('cityhall.poorest_half'), $pct($bulletin['wealth']['half']), __('cityhall.if_equal', ['pct' => $pct(50)])],
             ],
-        ];
-    }
-    if (!$bulletin['enough']) {
-        $slides[] = [
-            'color' => '#8a6508', 'title' => __('cityhall.where_money_goes'),
-            'headline' => __('cityhall.few_headline', ['count' => \App\Services\CityBulletin::ENOUGH]),
-            'text' => __('cityhall.few_text'),
-        ];
-    }
+        ],
+    ];
     if ($lastVote) {
         $slides[] = [
             'color' => '#5B3FB0', 'title' => __('referendums.last'),
@@ -103,9 +94,9 @@
               <div class="stat-chip sc-{{ $chip[0] }}">
                 <div class="stat-chip-lbl">{{ $chip[1] }}</div>
                 <div class="stat-chip-val">{{ $chip[2] }}</div>
-                @if (isset($chip[3]))
-                  <div class="stat-chip-sub">{{ $chip[3] }}</div>
-                @endif
+                @foreach (array_filter(array_slice($chip, 3)) as $sub)
+                  <div class="stat-chip-sub">{{ $sub }}</div>
+                @endforeach
               </div>
             @endforeach
           </div>

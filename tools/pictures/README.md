@@ -1,7 +1,7 @@
 # Zedville's pictures, made by code
 
-The scenes of the Money Factory, the Tax Office, the Vocational Training Centre, Holistonomy and FinHero tasks 6 to 32 are
-small 3D models written in JavaScript (three.js). A headless Chrome lights them, "photographs" them and saves a flat
+The scenes of the Money Factory, the piggy banks, the Tax Office, the Vocational Training Centre, Holistonomy, the poster
+room, the Wellbeing Room and FinHero tasks 6 to 32 are small 3D models written in JavaScript (three.js). A headless Chrome lights them, "photographs" them and saves a flat
 picture: the website only loads that picture (30 to 200 KB), never the 3D.
 
 ## Change a picture
@@ -14,8 +14,12 @@ picture: the website only loads that picture (30 to 200 KB), never the 3D.
    | `money-factory.js` | `mf`, the big picture of the Money Factory | `money-factory/scene` |
    | `money-factory-story.txt` | `mf...`, the pictures one reads going down the page and in its three windows | `money-factory/<name without mf>` |
    | `places.txt` | `tax`, `vocational`, `vocai` (AI), `voctwo` (work or university) | `tax-office/scene`, `vocational/scene`, `vocational/robot`, `vocational/roads` |
-   | `holistonomy.txt` | `holi`, `globe` and four small things; `mapiso` and `maptop`, the globe on the City Map (see below) | `holistonomy/...` |
+   | `holistonomy.txt` | `holi`, `globe` and the small things of its games (`i...`: a chip, copper, a motor, a fan, a ship...); `mapiso` and `maptop`, the globe on the City Map (see below) | `holistonomy/...` |
    | `tasks-6-11.txt`, `tasks-12-18.txt`, `tasks-19-32.txt` | one for each FinHero task | `finhero/<name>/scene` |
+   | `posters.txt` | `p_...`, one for each poster of the poster room (its words are in `lang/<language>/posters.php`, not in the picture) | `posters/<name without p_>`, and small in `<name>-s` |
+   | `wellbeing.txt` | `w_...`, one for each article of City Hall's Wellbeing Room (words: `lang/<language>/wellbeing.php`) | `wellbeing/<name without w_>`, and small in `<name>-s` |
+   | `city-hall.txt` | `clerk`, the receptionist of City Hall (see below) | |
+   | `piggy-banks.js` | `pigs`, the three glass piggy banks at fifteen levels, all in ten seconds | `piggy-banks/<pig>-<level>` |
 
    `node make.mjs` on its own lists every name.
 3. Try it: `node make.mjs snowball --draft` writes `drafts/snowball.png` in about 20 seconds.
@@ -29,11 +33,13 @@ It needs Google Chrome and a graphics card.
 - `cast.js`: the people with a name (zoe, omar, nia, grandma...): hair, skin, eyes and clothes. `people.js` sculpts them,
   in the style of the supermarket's and the Educational Finance Department's; `sdf.js` has the shapes they are sculpted
   from and `worker.js` makes several at once.
-- `kit.js`, `k2.js`, `out.js`, `mfkit.js` and `wkit.js`: the furniture, shops, money, machines, goods, houses, trees and
+- `kit.js`, `k2.js`, `out.js`, `mfkit.js`, `wkit.js` and `pkit.js`: the furniture, animals, shops, money, machines, goods, houses, trees and
   vehicles the scenes share. `all.js` puts them all together.
 - `world.js`: the countries of the globe (Natural Earth, public domain).
 - `ic/`: the little colour pictures on some things (Fluent Emoji, MIT: see `public/images/icons/LICENSE.txt`).
 - `pt.js`: the light (path tracing) and the cleaning of the grain.
+- `world-map.py`: makes `public/images/holistonomy/world-map.js`, the flat map of the Trade routes game
+  (its first lines say how to run it).
 - `mk.py`: turns the `.txt` files into one script per scene. `serve.mjs`: opens Chrome and saves what it draws. `save.py`:
   makes the light `.webp`.
 
@@ -57,5 +63,15 @@ It turns Central Park's play area into lawn and puts the globe there. The place 
 
 ## City Hall
 
-Its hall was not made in 3D. `city-hall/make.py` takes the first picture and paints the words over the doors, the
-receptionist's eyes and the words on the screen, in the four languages: `public/images/city-hall/scene.<language>.webp`.
+Its hall was not made in 3D. `city-hall/make.py` takes the first picture and puts in it the words over the doors, the
+receptionist and the words on the screen, in the four languages: `public/images/city-hall/scene.<language>.webp`.
+
+The receptionist is one of our people: `node make.mjs clerk` draws her in `drafts/clerk.big.png`; save it as
+`city-hall/clerk.png` and run `python city-hall/make.py`.
+
+## A new poster
+
+1. Add its scene to `scenes/posters.txt` as `//// p_<key>`: `studio()` is the coloured paper and `cam7()` the camera. The top
+   37 % of the picture stays free for the words.
+2. `node make.mjs p_<key> --draft`, look at it, and `node make.mjs p_<key>`.
+3. Add the key to `App\Support\Posters` and its words to `lang/<language>/posters.php` in the four languages.

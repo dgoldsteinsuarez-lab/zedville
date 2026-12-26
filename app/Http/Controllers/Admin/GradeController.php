@@ -99,7 +99,7 @@ class GradeController extends Controller
             'default_language' => $request->input('default_language', 'en'),
             'language_mode' => $request->input('language_mode', 'free'),
             // and its level (Daniel, 2026-10-31): Beginner A2/B1 or Hybrid
-            'language_level' => $request->input('language_level', 'standard'),
+            'language_level' => \App\Support\LanguageLevel::for($request->input('default_language'), $request->input('language_level')),
             // and the month it starts, if not the school's (Daniel, 2026-10-31)
             'start_month' => $request->filled('start_month') ? (int) $request->start_month : null,
         ]);

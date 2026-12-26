@@ -112,7 +112,7 @@
 </div>
 @endsection
 @push('scripts')
-<script src="https://cdn.ckeditor.com/ckeditor5/41.2.1/classic/ckeditor.js"></script>
+<script src="{{ asset('libs/ckeditor/ckeditor-41.2.1.js') }}"></script>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll('.js-editor').forEach(function (textarea) {

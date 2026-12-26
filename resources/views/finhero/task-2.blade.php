@@ -847,7 +847,7 @@
     // ───────────────────────────────────────────────────────────────
     // DOM REFS
     // ───────────────────────────────────────────────────────────────
-    const $ = (id) => document.getElementById(id);
+    const byId = (id) => document.getElementById(id); // not $: that is jQuery, for the menus
 
     // ───────────────────────────────────────────────────────────────
     // INITIALIZE
@@ -871,13 +871,13 @@
       buildBankSticky();
       buildQuestionsUI();
 
-      $("loading-screen").classList.add("hidden");
-      $("intro-screen").classList.remove("hidden");
+      byId("loading-screen").classList.add("hidden");
+      byId("intro-screen").classList.remove("hidden");
     })();
 
-    $("start-button").addEventListener("click", () => {
-      $("intro-screen").classList.add("hidden");
-      $("game-screen").classList.remove("hidden");
+    byId("start-button").addEventListener("click", () => {
+      byId("intro-screen").classList.add("hidden");
+      byId("game-screen").classList.remove("hidden");
     });
 
     // ───────────────────────────────────────────────────────────────
@@ -885,7 +885,7 @@
     // ───────────────────────────────────────────────────────────────
     function buildIntroBank() {
       const s = state.scale;
-      $("intro-bank-title").textContent =
+      byId("intro-bank-title").textContent =
         zvT(T.task.bank_title, { emoji: s.emoji, level: s.label, salary: zvMoney(state.salary) });
 
       const items = [
@@ -895,7 +895,7 @@
         { label: T.common.savings, val: s.savings, icon: "🏦" },
       ];
 
-      $("intro-bank-grid").innerHTML = items.map(item => `
+      byId("intro-bank-grid").innerHTML = items.map(item => `
         <div class="bank-tile">
           <span class="bank-tile-icon">${item.icon}</span>
           <div>
@@ -917,7 +917,7 @@
         { label: T.common.wants,   val: s.wants,   icon: "🎮" },
         { label: T.common.savings, val: s.savings, icon: "🏦" },
       ];
-      $("bank-sticky").innerHTML = items.map(item => `
+      byId("bank-sticky").innerHTML = items.map(item => `
         <div class="bank-item">
           <span class="bank-item-icon">${item.icon}</span>
           <span class="bank-item-label">${item.label}:</span>
@@ -930,7 +930,7 @@
     // BUILD QUESTION CARDS
     // ───────────────────────────────────────────────────────────────
     function buildQuestionsUI() {
-      const container = $("questions");
+      const container = byId("questions");
       container.innerHTML = "";
 
       state.questions.forEach(q => {
@@ -1153,9 +1153,9 @@
       const completedCount = Object.keys(state.scores).length;
       const totalPoints    = Object.values(state.scores).reduce((a, b) => a + b, 0);
 
-      $("stat-points").textContent = zvT(T.common.points_of, { points: totalPoints, total: TASK2_TOTAL_POINTS });
-      $("stat-done").textContent   = zvT(T.common.done_of, { done: completedCount, total: 8 });
-      $("progress-fill").style.width = ((completedCount / 8) * 100) + "%";
+      byId("stat-points").textContent = zvT(T.common.points_of, { points: totalPoints, total: TASK2_TOTAL_POINTS });
+      byId("stat-done").textContent   = zvT(T.common.done_of, { done: completedCount, total: 8 });
+      byId("progress-fill").style.width = ((completedCount / 8) * 100) + "%";
     }
 
     // ───────────────────────────────────────────────────────────────
@@ -1179,10 +1179,10 @@
       else if (totalPoints >= 1)               message = T.task.msg_good;
       else                                     message = T.task.msg_keep;
 
-      $("completion-text").textContent = message;
-      $("final-points").textContent    = totalPoints;
-      $("final-firsttry").textContent  = state.firstTryCount;
-      $("completion").classList.remove("hidden");
+      byId("completion-text").textContent = message;
+      byId("final-points").textContent    = totalPoints;
+      byId("final-firsttry").textContent  = state.firstTryCount;
+      byId("completion").classList.remove("hidden");
     }
   </script>
   @endpush

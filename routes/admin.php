@@ -90,6 +90,7 @@ Route::get('/petition/show/{id}', [CivicChamberController::class, 'petitionShow'
 Route::get('/wellbeing', [WellbeingController::class, 'index'])->name('wellbeing.index');
 Route::get('/wellbeing/create', [WellbeingController::class, 'create'])->name('wellbeing.create');
 Route::post('/wellbeing/store', [WellbeingController::class, 'store'])->name('wellbeing.store');
+Route::post('/wellbeing/switch', [WellbeingController::class, 'switchItem'])->name('wellbeing.switch');
 Route::get('/wellbeing/edit/{id}', [WellbeingController::class, 'edit'])->name('wellbeing.edit');
 Route::put('/wellbeing/update/{id}', [WellbeingController::class, 'update'])->name('wellbeing.update');
 Route::delete('/wellbeing/delete/{id}', [WellbeingController::class, 'destroy'])->name('wellbeing.destroy');
@@ -174,6 +175,30 @@ Route::middleware('role:super_admin')->group(function () {
     Route::put('/school-domain/edit/{id}', [AdminDashboardController::class, 'updateschoolDomain'])->name('admin.school-domain.update');
     Route::delete('/school-domain/delete/{id}', [AdminDashboardController::class, 'deleteschoolDomain'])->name('admin.school-domain.delete');
 
+    // the mailbox Zedville sends the link of a forgotten password from (Daniel, 2026-12-26)
+    Route::controller(\App\Http\Controllers\Admin\MailSenderController::class)->prefix('mail-sender')->group(function () {
+        Route::get('/', 'edit')->name('mail-sender');
+        Route::put('/', 'update')->name('mail-sender.update');
+        Route::delete('/', 'destroy')->name('mail-sender.off');
+    });
+
+    // who runs Zedville, the contract of each school and whether it is ready for real students (Daniel, 2026-12-26)
+    Route::controller(\App\Http\Controllers\Admin\PrivacyController::class)->prefix('privacy')->group(function () {
+        Route::get('/', 'index')->name('privacy');
+        Route::put('/', 'update')->name('privacy.update');
+        Route::post('/contract/{school}', 'contract')->name('privacy.contract');
+    });
+
+    // The form a school fills in before it starts, and the school created from its answers (Daniel, 2026-12-25)
+    Route::prefix('school-forms')->name('school-forms.')->controller(\App\Http\Controllers\Admin\SchoolFormController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{form}', 'show')->name('show');
+        Route::post('/{form}/school', 'create')->name('create');
+        Route::put('/{form}/link', 'toggle')->name('toggle');
+        Route::delete('/{form}', 'destroy')->name('destroy');
+    });
+
     //For Email Template / campaign system — create templates, target a
     //school/grade/selected students, send now or schedule (bugs.md, 2026-10-20)
     //
@@ -202,10 +227,14 @@ Route::middleware('role:super_admin')->group(function () {
 // referendums, or Wellbeing content.
 // ================================================================
 Route::middleware('role:super_admin,school_admin')->group(function () {
+    // the school's own contract about the students' data, the letter for the families and the sheet for its records
+    Route::get('/data-protection', [\App\Http\Controllers\Admin\PrivacyController::class, 'own'])->name('data-protection');
+
     // School Users: create School Admins/Tutors, assign Tutors to classes
     Route::get('/staff', [\App\Http\Controllers\Admin\StaffController::class, 'index'])->name('staff.index');
     Route::post('/staff', [\App\Http\Controllers\Admin\StaffController::class, 'store'])->name('staff.store');
     Route::post('/staff/{id}/classes', [\App\Http\Controllers\Admin\StaffController::class, 'updateClasses'])->name('staff.classes');
+    Route::delete('/staff/{id}', [\App\Http\Controllers\Admin\StaffController::class, 'destroy'])->name('staff.destroy');
 
     //Grade / Class
     Route::get('/grade', [AdminDashboardController::class, 'grade'])->name('grade');
@@ -234,6 +263,9 @@ Route::middleware('role:super_admin,school_admin')->group(function () {
     Route::get('/student', [AdminStudentController::class, 'index'])->name('admin.student.index');
     Route::get('/student/details/{id}', [AdminStudentController::class, 'details'])->name('admin.student.details');
     Route::post('/student/update-details/{id}', [AdminStudentController::class, 'update_details'])->name('admin.student.update-details');
+    // a family can ask for both: App\Services\PersonalData (2026-12-26)
+    Route::get('/student/{id}/data', [AdminStudentController::class, 'data'])->name('admin.student.data');
+    Route::delete('/student/{id}', [AdminStudentController::class, 'destroy'])->name('admin.student.destroy');
     Route::post('/student/add-student', [AdminStudentController::class, 'add_student'])->name('admin.student.add-student');
     Route::post('/student/{id}/reset-password', [AdminStudentController::class, 'reset_password'])->name('admin.student.reset-password');
 
@@ -250,6 +282,10 @@ Route::middleware('role:super_admin,school_admin')->group(function () {
     // the school's months and each Grade's (Daniel, 2026-11-15)
     Route::get('/login-question/school-month-settings', [\App\Http\Controllers\Admin\SchoolMonthSettingsController::class, 'index'])->name('school-month-settings');
     Route::put('/login-question/school-month-settings', [\App\Http\Controllers\Admin\SchoolMonthSettingsController::class, 'update'])->name('school-month-settings.update');
+    // a school's year and its holidays (Daniel, 2026-12-26), in the same page and in Automation
+    Route::put('/school-calendar/{school}', [\App\Http\Controllers\Admin\SchoolCalendarController::class, 'update'])->name('school-calendar.update');
+    Route::post('/school-calendar/{school}/holidays', [\App\Http\Controllers\Admin\SchoolCalendarController::class, 'store'])->name('school-calendar.holidays.store');
+    Route::delete('/school-calendar/holidays/{holiday}', [\App\Http\Controllers\Admin\SchoolCalendarController::class, 'destroy'])->name('school-calendar.holidays.destroy');
 });
 
 // ================================================================
@@ -324,11 +360,12 @@ Route::middleware('role:super_admin')->group(function () {
     // not a replacement of their underlying data writes). Its routes are
     // with the other activity screens of the menu by level, above.
 
-    //Poster
+    // The poster room: Zedville's posters (they change every month) and the admin's own pictures
     Route::get('/education/poster', [RoomPosterController::class, 'poster'])->name('admin.education.poster');
     Route::post('/education/storePoster', [RoomPosterController::class, 'storePoster'])->name('admin.education.storePoster');
     Route::put('/education/updatePoster/{id}', [RoomPosterController::class, 'updatePoster'])->name('admin.education.updatePoster');
     Route::delete('/education/deletePoster/{id}', [RoomPosterController::class, 'deletePoster'])->name('admin.education.deletePoster');
+    Route::post('/education/poster/switch', [RoomPosterController::class, 'switchPoster'])->name('admin.education.switchPoster');
     //spandBudget
     Route::get('/education/city-mall', [SpendBudgetProductController::class, 'spandBudget'])->name('admin.education.city-mall');
     Route::post('/education/product-store', [SpendBudgetProductController::class, 'productStore'])->name('admin.education.product-store');
@@ -378,13 +415,27 @@ Route::middleware('role:super_admin,school_admin,tutor')->group(function () {
     Route::post('/exam-sessions/{session}/close', [\App\Http\Controllers\Admin\RealExamResultsController::class, 'close'])->name('exam-results.close');
     Route::post('/exam-sessions/{session}/release', [\App\Http\Controllers\Admin\RealExamResultsController::class, 'release'])->name('exam-results.release');
     Route::get('/exam-results/{attempt}', [\App\Http\Controllers\Admin\RealExamResultsController::class, 'show'])->name('exam-results.show');
+    // the language and level of single students, when not the class's (Daniel, 2026-12-25); the controller scopes who
+    Route::put('/student-languages', [\App\Http\Controllers\Tutor\StudentLanguageController::class, 'update'])->name('student-languages');
+    // the students who have forgotten the password and wait for one click (Daniel, 2026-12-26; partials/password-help)
+    Route::get('/password-help', [\App\Http\Controllers\Admin\PasswordHelpController::class, 'index'])->name('password-help');
+    Route::post('/password-help/{help}', [\App\Http\Controllers\Admin\PasswordHelpController::class, 'answer'])->name('password-help.answer');
 });
 
 Route::middleware('role:super_admin,tutor')->group(function () {
+    // The Holistonomy games, the maths, the PISA practice and the IB economics, given several at a time (App\Support\Learning, Daniel,
+    // 2026-12-25): the controller lets a tutor into the economics only, with their own classes
+    Route::middleware('admin.level')->controller(\App\Http\Controllers\Admin\LearningActivityController::class)->prefix('learning/{section}')->where(['section' => 'games|maths|pisa|economics'])->name('learning.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::delete('/', 'destroy')->name('destroy');
+    });
+
     // Referendums (viewing is in the open group above): Zedville's - open today, take out, put back - and the
     // tutor's own (Daniel, 2026-12-24)
     Route::controller(\App\Http\Controllers\Admin\ReferendumController::class)->prefix('referendum')->name('referendum.')->group(function () {
         Route::post('/zedville/{class}/{key}/{do}', 'zedville')->where('do', 'open|out|back')->name('zedville');
+        Route::post('/activity/{class}', 'activity')->name('activity');
         Route::get('/create', 'create')->name('create');
         Route::post('/store', 'store')->name('store');
         Route::get('/edit/{id}', 'edit')->name('edit');

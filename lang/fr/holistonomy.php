@@ -1,6 +1,6 @@
 <?php
 
-// Holistonomy (HolistonomyController, App\Support\Dominoes): 25 chains of the economy as dominoes. Each chain has
+// Holistonomy (HolistonomyController, App\Support\Dominoes): 26 chains of the economy as dominoes. Each chain has
 // its name and when it happened, five dominoes and two other endings (what falls | why, in one short sentence), and
 // one that doesn't fall.
 return [
@@ -334,6 +334,21 @@ return [
                 ['Des gouvernements aident à payer le pain', 'Ils dépensent plus de leur budget.'],
             ],
             'stays' => 'Les pâtes deviennent moins chères',
+        ],
+        'washers' => [
+            'name' => 'Lave-linge', 'when' => 'États-Unis, 2018',
+            'falls' => [
+                ['Une taxe sur les lave-linge étrangers', 'Un droit de douane est une taxe sur ce qui vient d\'autres pays.'],
+                ['Les lave-linge étrangers coûtent plus cher', 'Le magasin paie la taxe et l\'ajoute au prix.'],
+                ['Ceux du pays augmentent aussi', 'Avec moins de concurrence, leurs usines peuvent vendre plus cher.'],
+                ['Même les sèche-linge augmentent', 'On les vend avec les lave-linge.'],
+                ['Chaque nouvel emploi coûte une fortune', 'Environ 1 800 emplois, et près de 815 000 dollars par an pour chacun, payés par les acheteurs.'],
+            ],
+            'also' => [
+                ['Les usines embauchent', 'Elles vendent plus de machines fabriquées dans le pays.'],
+                ['L\'État reçoit plus d\'argent', 'La taxe se paie à la frontière.'],
+            ],
+            'stays' => 'Les lave-linge coûtent moins cher',
         ],
         'copper' => [
             'name' => 'Mine de cuivre', 'when' => 'Panama, novembre 2023',

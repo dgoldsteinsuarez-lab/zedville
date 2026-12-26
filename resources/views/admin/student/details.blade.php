@@ -16,6 +16,9 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="bank-tab" data-bs-toggle="tab" data-bs-target="#bank" type="button" role="tab" aria-controls="bank" aria-selected="false">Bank</button>
             </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="privacy-tab" data-bs-toggle="tab" data-bs-target="#privacy" type="button" role="tab" aria-controls="privacy" aria-selected="false">Privacy</button>
+            </li>
             <!-- <li class="nav-item" role="presentation">
                 <button class="nav-link" id="billing-tab" data-bs-toggle="tab" data-bs-target="#billing" type="button" role="tab" aria-controls="contact" aria-selected="false" tabindex="-1">Change Password</button>
             </li>
@@ -26,7 +29,36 @@
     </div>
 </div>
 <div class="tab-content" id="settingsTab">
+    {{-- what a family can ask the school for: to see everything, and to have it deleted (App\Services\PersonalData) --}}
+    <div class="tab-pane" id="privacy" role="tabpanel" aria-labelledby="privacy-tab">
+        @if ($errors->has('confirm'))<div class="alert alert-danger">{{ $errors->first('confirm') }}</div>@endif
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <div class="card h-100"><div class="card-body">
+                    <h2 class="fs-16 fw-bold">Everything Zedville keeps about {{ $student->name }}</h2>
+                    <p class="fs-14 mb-3">If the family asks to see it, open the page and give it to them. It is in the student's language, ready to print or to save as PDF.</p>
+                    <a href="{{ route('admin.admin.student.data', $student->id) }}" target="_blank" class="btn btn-primary">Open the page</a>
+                </div></div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card h-100 border-danger"><div class="card-body">
+                    <h2 class="fs-16 fw-bold text-danger">Delete {{ $student->name }} for good</h2>
+                    <p class="fs-14 mb-2">The account, the bank, the answers, the results and the letters. Nobody can bring them back. Zedville does it by itself after 12 months without a log-in.</p>
+                    <form method="POST" action="{{ route('admin.admin.student.destroy', $student->id) }}" class="d-flex flex-wrap gap-2 align-items-end">
+                        @csrf @method('DELETE')
+                        <label class="fs-14">Write the Citizen ID, <b>{{ $student->citizenId }}</b>
+                            <input type="text" name="confirm" class="form-control mt-1" autocomplete="off" required></label>
+                        <button type="submit" class="btn btn-danger">Delete for good</button>
+                    </form>
+                </div></div>
+            </div>
+        </div>
+    </div>
     <div class="tab-pane show active" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+        @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+        @if ($errors->any())
+            <div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+        @endif
         <div class="themeCard card themeForm card-custom card-stretch gutter-b mab-15">
             <div class="card-body pall-30">
                 <div class="settingHeadingPart pab-20">
@@ -65,21 +97,6 @@
                             <div class="itemsTxt">
                                 <span class="fs-14 theme-text-mute d-block lh-20">Student ID</span>
                                 <span class="fs-14 theme-text-dark d-block lh-20">{{ $student->citizenId}}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="settingItems">
-                        <div class="settingInner">
-                            <div class="itemsIcon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M24 0H0V24H24V0Z" fill="white" fill-opacity="0.01"></path>
-                                    <path d="M12 10C13.933 10 15.5 8.433 15.5 6.5C15.5 4.567 13.933 3 12 3C10.067 3 8.5 4.567 8.5 6.5C8.5 8.433 10.067 10 12 10Z" stroke="#222222" stroke-width="1.41" stroke-linecap="round" stroke-linejoin="round"></path>
-                                    <path d="M3 20.4V21H21V20.4C21 18.1598 21 17.0397 20.5641 16.184C20.1806 15.4314 19.5686 14.8195 18.816 14.436C17.9603 14 16.8402 14 14.6 14H9.4C7.1598 14 6.0397 14 5.18405 14.436C4.43139 14.8195 3.81947 15.4314 3.43598 16.184C3 17.0397 3 18.1598 3 20.4Z" stroke="#222222" stroke-width="1.41" stroke-linecap="round" stroke-linejoin="round"></path>
-                                </svg>
-                            </div>
-                            <div class="itemsTxt">
-                                <span class="fs-14 theme-text-mute d-block lh-20">Student Age</span>
-                                <span class="fs-14 theme-text-dark d-block lh-20">{{ $student->age}}</span>
                             </div>
                         </div>
                     </div>
@@ -256,6 +273,7 @@
                 </div>
             </div>
         </div>
+        @include('admin.partials.student-language', ['student' => $student])
     </div>
     <div class="tab-pane" id="bank" role="tabpanel" aria-labelledby="bank-tab">
         @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
@@ -552,7 +570,7 @@
                                 <!-- <div class="col-xl-3 col-lg-12 col-md-4">
                                     <div class="profileDp">
                                         <div class="uploadImgCon">
-                                            <img class="profile-pic" src="https://t3.ftcdn.net/jpg/03/46/83/96/360_F_346839683_6nAPzbhpSkIpb8pmAwufkC7c5eD7wYws.jpg">
+                                            <img class="profile-pic" src="{{ asset('asset/front/images/favicon.png') }}">
                                             <i class="fa fa-camera upload-button"></i>
                                             <input class="file-upload" type="file" accept="image/*"/>
                                         </div>
@@ -571,12 +589,6 @@
                                                 <div class="form-group mab-20">
                                                     <label for="email" class="form-label">Email</label>
                                                     <input type="text" class="form-control mb-3" id="email" name="email" placeholder="Write your email here" value="{{ $student->email}}" readonly />
-                                                </div>
-                                            </div> 
-                                            <div class="col-lg-6">
-                                                <div class="form-group mab-20">
-                                                    <label for="email" class="form-label">Age</label>
-                                                    <input type="tel" class="form-control mb-3" id="" name="age" placeholder="Write your Age here" value="{{ $student->age}}" />
                                                 </div>
                                             </div> 
                                             <div class="col-lg-12">
@@ -642,3 +654,9 @@
     </form>
 </section>
 @endsection
+@push('scripts')
+<script>
+    // the bin of the list comes straight here
+    if (location.hash === '#privacy') { document.getElementById('privacy-tab').click(); }
+</script>
+@endpush

@@ -52,6 +52,9 @@ class AutopilotReport extends Command
             $this->line("<options=bold>{$class->name}</> (school {$class->sid}) - {$n} student(s)");
             $this->line(sprintf('  class average: %.2f activities completed, %.2f spent', $activities / $n, $spend / $n));
 
+            if (\App\Services\SchoolCalendar::monthOff($class, \Carbon\Carbon::create($year, $month, 1))) {
+                $this->line('  school holidays: every student');
+            }
             $onAutopilot = AutopilotPeriod::overlappingMonth($year, $month)->whereIn('student_id', $students)->with('student:id,nickname')->get();
             foreach ($onAutopilot as $p) {
                 $this->line("  student on Autopilot: {$p->student->nickname} ({$p->start_date->toDateString()} to {$p->end_date->toDateString()})");

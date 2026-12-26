@@ -79,7 +79,7 @@ class SpendingAutomationTest extends TestCase
             $first = Carbon::create(2027, $start, 1);
             foreach (array_keys(SpendingAutomation::PLANS) as $plan) {
                 $months = SpendingAutomation::months($plan, $first, $start, $end);
-                $this->assertCount(12, $months);
+                $this->assertCount(($end - $start + 12) % 12 + 1, $months); // to the school year's last month
                 foreach ($months as $month) {
                     $things = ($month['activity'] ? 1 : 0) + ($month['spending4'] !== 'none' ? 1 : 0) + ($month['npo'] ? 1 : 0);
                     $this->assertGreaterThanOrEqual(1, $things);
@@ -118,7 +118,7 @@ class SpendingAutomationTest extends TestCase
         $this->assertSame('low', WantsPlanService::kindFor($student));
 
         $this->actingAs($this->admin())->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 2, 'first' => '2027-01'])
-            ->assertRedirect()->assertSessionHas('success', '8A: Plan 2 from January 2027.');
+            ->assertRedirect()->assertSessionHas('success', '8A: Plan 2 for 30 minutes a month (First year of two), from January 2027 to September 2027.');
         $this->assertSame(['2027-01', '2027-09', 9], [ClassSpendingMonth::min('month'), ClassSpendingMonth::max('month'), ClassSpendingMonth::count()]);
         $this->assertSame([], $this->given($class));          // December is as it was
         $this->assertSame('low', WantsPlanService::kindFor($student));
@@ -160,22 +160,84 @@ class SpendingAutomationTest extends TestCase
         $this->actingAs($admin)->post(route('admin.spending-activity.save'), ['activity_id' => $winter, 'position' => 'required', 'cid' => $class->id,
             'start_date' => '2026-12-01', 'end_date' => '2026-12-31'])->assertSessionHas('success');
 
-        $this->post(route('admin.spending.automation.store'), ['cid' => 'level', 'plan' => 1, 'first' => '2026-12'])->assertSessionHas('success');
+        $this->post(route('admin.spending.automation.store'), ['cid' => 'level', 'plan' => 1, 'course' => 'first', 'first' => '2026-12'])->assertSessionHas('success');
         $this->assertSame(['donation' => [null, 1, '2026-12-22', '2026-12-31']], $this->given($class));
         $titles = DB::table('calendar_events')->where('classId', $class->id)->pluck('title');
         $this->assertContains('Monthly Donation', $titles);
         $this->assertNotContains('Low spending activity', $titles);
 
-        // too late in the month: only from the next one
-        Carbon::setTestNow('2026-12-27 10:00');
-        $this->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 1, 'first' => '2026-12'])->assertSessionHasErrors('first');
+        // a month that is over can't be the first one
+        $this->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 1, 'first' => '2026-11'])->assertSessionHasErrors('first');
+    }
+
+    /** "for automation, I should be able to make it the same month I am in even if it's ending, like today" (Daniel, 2026-12-26) */
+    public function test_a_plan_can_begin_in_a_month_that_is_ending(): void
+    {
+        SchoolMonthSetting::create(['school_id' => 1, 'start_month' => 9]);
+        $class = $this->classAt();
+        $this->student($class);
+        $page = fn () => $this->get(route('admin.spending.automation', ['level' => $class->grade->grade_level_id]))->assertOk();
+        $this->actingAs($this->admin());
+
+        // proposed: the next month; this one can be chosen, and the page says what it means
+        Carbon::setTestNow('2026-12-26 10:00');
+        $page()->assertSee('<option value="2026-12" >December 2026 (now, 6 days left)</option>', false)
+            ->assertSee('<option value="2027-01" selected>January 2027 (next month)</option>', false)
+            ->assertSee('9 months, from December 2026 to August 2027. December has 6 days left: the class gets month 1 today, every visit at once, and month 2 on 1 January.', false)
+            ->assertSee('A Required activity not done by 31 December costs the student the fine', false);
+        $this->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 1, 'first' => '2026-12'])
+            ->assertSessionHas('success', '8A: Plan 1 for 30 minutes a month (First year of two), from December 2026 to August 2027. Its activities are already on the board, until 31 December.');
+        $this->assertSame(['donation' => [null, 1, '2026-12-26', '2026-12-31']], $this->given($class));
+        $this->assertSame(['2026-12', 9], [ClassSpendingMonth::min('month'), ClassSpendingMonth::count()]);
+        // ...and the next month goes on by itself
+        Carbon::setTestNow('2027-01-01 00:05');
+        $this->artisan('automation:apply')->expectsOutputToContain('8A')->assertSuccessful();
+        $this->assertSame(['2027-01-01', '2027-01-31'], array_slice($this->given($class)['lba_position'], 2));
+
+        // its last day too
+        Carbon::setTestNow('2027-01-31 22:00');
+        $other = $this->classAt('Rookie', '8B');
+        $this->student($other);
+        $page()->assertSee('January 2027 (now, 1 day left)')->assertSee('January has 1 day left: the class gets month 1 today', false);
+        $this->post(route('admin.spending.automation.store'), ['cid' => $other->id, 'plan' => 1, 'first' => '2027-01', 'minutes' => 60])->assertSessionHas('success');
+        $this->assertSame(['donation' => [null, 1, '2027-01-31', '2027-01-31']], $this->given($other));
+        $this->assertSame(['2027-01-31 00:00:00'], DB::table('calendar_events')->where('classId', $other->id)->distinct()->pluck('start')->all());
+    }
+
+    public function test_beginning_now_a_class_on_autopilot_gets_nothing_until_it_is_back(): void
+    {
+        $class = $this->classAt();
+        $student = $this->student($class);
+        AutopilotPeriod::create(['sid' => '1', 'student_id' => $student->id, 'start_date' => '2026-12-20', 'end_date' => '2027-01-07', 'reason' => 'Holidays', 'created_by' => 1, 'status' => 'active']);
+        Carbon::setTestNow('2026-12-26 10:00');
+        $this->actingAs($this->admin())->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 1, 'course' => 'first', 'first' => '2026-12'])
+            ->assertSessionHas('success', '8A: Plan 1 for 30 minutes a month (First year of two), from January 2027 to March 2027.')
+            ->assertSessionHas('warning', '8A has holidays in December, so it begins in January 2027.');
+        $this->assertSame([], $this->given($class));
+        Carbon::setTestNow('2027-01-01 00:05');
+        $this->artisan('automation:apply')->expectsOutputToContain('8A')->assertSuccessful();
+        $this->assertSame(['donation' => [null, 1, '2027-01-08', '2027-01-31']], $this->given($class)); // its month 1, from the day they are back
+    }
+
+    public function test_the_page_says_when_a_school_has_no_school_year(): void
+    {
+        \App\Models\SchoolDomain::forceCreate(['id' => 1, 'school_name' => 'German School', 'school_domain' => 'germanschool.example', 'school_code' => 'GS1']);
+        $class = $this->classAt();
+        $page = fn () => $this->actingAs($this->admin())->get(route('admin.spending.automation', ['level' => $class->grade->grade_level_id]))->assertOk();
+        $page()->assertSee('Its school year is missing.')->assertSee('Zedville counts it from April to March');
+
+        // chosen in the same page, and it ends this December: a plan begun now has one month
+        $this->put(route('admin.school-calendar.update', 1), ['start_month' => 1, 'end_month' => 12])->assertSessionHas('calendar_saved', 'German School: its school year goes from January to December.');
+        $page()->assertDontSee('Its school year is missing.')->assertSee('One month, December 2026, the last one of its school year.', false);
+        $this->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 1, 'first' => '2026-12']);
+        $this->assertSame(['2026-12'], ClassSpendingMonth::where('class_id', $class->id)->pluck('month')->all());
     }
 
     public function test_an_admin_changes_a_month(): void
     {
         $class = $this->classAt();
         $admin = $this->admin();
-        $this->actingAs($admin)->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 1, 'first' => '2026-12']);
+        $this->actingAs($admin)->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 1, 'course' => 'first', 'first' => '2026-12']);
         $id = fn (string $title) => Activity::where('title', $title)->value('id');
         $food = Npo::where('name', 'Food Bank')->value('id');
 
@@ -296,7 +358,7 @@ class SpendingAutomationTest extends TestCase
         $this->modules(['task_5' => 'Introduction to Banking']);
         $class = $this->classAt();
         $rookie = $class->grade->grade_level_id;
-        $this->actingAs($this->admin())->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 1, 'first' => '2026-12'])->assertSessionHas('success');
+        $this->actingAs($this->admin())->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 1, 'course' => 'first', 'first' => '2026-12'])->assertSessionHas('success');
         $friend = EasyActivity::where('title', 'Transfer money to a friend')->first()->key();
         $this->get(route('admin.spending.automation', ['level' => $rookie]))->assertOk()
             ->assertSee('name="months[2026-12][others][' . $friend . ']" value="required"', false)
@@ -313,7 +375,7 @@ class SpendingAutomationTest extends TestCase
         $this->assertEquals(['emeaccount' => 'required', $friend => 'optional', 'task:task_24' => 'required'], ClassSpendingMonth::where('month', '2026-12')->first()->others);
 
         // another plan this month takes the place of the first one's
-        $this->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 2, 'first' => '2026-12'])->assertSessionHas('success');
+        $this->post(route('admin.spending.automation.store'), ['cid' => $class->id, 'plan' => 2, 'course' => 'first', 'first' => '2026-12'])->assertSessionHas('success');
         $this->assertArrayNotHasKey('task-Read your bank statement', $this->learning($class));
         $this->assertSame('required', $this->learning($class)['easy-Transfer money to a friend'][0]);
 

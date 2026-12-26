@@ -133,6 +133,8 @@
                             {{ __('citizen.bank.agree_terms') }}
                         </span>
 
+                        <a class="terms-link" style="margin-left: auto; color: #01695D; font-size: 14px; font-weight: 700; text-decoration: underline" href="{{ route('terms-conditions') }}" target="_blank" rel="noopener">{{ __('citizen.bank.read_terms') }}</a>
+
                     </label>
 
                 </div>

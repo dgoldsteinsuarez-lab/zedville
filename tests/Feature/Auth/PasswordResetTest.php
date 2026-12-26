@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\MailSender;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -11,6 +12,13 @@ use Tests\TestCase;
 class PasswordResetTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // the e-mails go out from the mailbox the Super Admin connects (ForgottenPasswordTest)
+        MailSender::create(['provider' => 'gmail', 'address' => 'sender@gmail.com', 'password' => 'abcdabcdabcdabcd']);
+    }
 
     public function test_reset_password_link_screen_can_be_rendered(): void
     {
@@ -23,7 +31,7 @@ class PasswordResetTest extends TestCase
     {
         Notification::fake();
 
-        $user = User::factory()->create();
+        $user = User::factory()->create(['email' => 'someone@school.org']);
 
         $this->post('/forgot-password', ['email' => $user->email]);
 
@@ -34,7 +42,7 @@ class PasswordResetTest extends TestCase
     {
         Notification::fake();
 
-        $user = User::factory()->create();
+        $user = User::factory()->create(['email' => 'someone@school.org']);
 
         $this->post('/forgot-password', ['email' => $user->email]);
 
@@ -51,7 +59,7 @@ class PasswordResetTest extends TestCase
     {
         Notification::fake();
 
-        $user = User::factory()->create();
+        $user = User::factory()->create(['email' => 'someone@school.org']);
 
         $this->post('/forgot-password', ['email' => $user->email]);
 

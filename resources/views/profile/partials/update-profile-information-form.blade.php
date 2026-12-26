@@ -59,7 +59,7 @@
                 </div>
                 <div class="rightFields w-full">
                     <div class="relative">
-                        <input type="text" name="name" id="editableName" class="form-control" placeholder="{{ __('profile.user_name') }}" value="{{ old('name', $user->name) }}" minlength="3" maxlength="8" readonly>
+                        <input type="text" name="name" id="editableName" class="form-control" placeholder="{{ __('profile.user_name') }}" value="{{ old('name', $user->name) }}" minlength="2" maxlength="255" readonly>
                         <button type="button" class="bg-transparent text-black hover:text-themegreen focus:outline-none transition absolute inset-y-3 right-3 flex items-center" onclick="
                                 const input = document.getElementById('editableName');
                                 input.removeAttribute('readonly');
@@ -83,7 +83,7 @@
                 </div>
                 <div class="rightFields w-full">
                     <div class="relative">
-                        <input type="text" name="nickname" id="editableNickname" class="form-control" placeholder="{{ __('profile.nickname') }}" value="{{ old('nickname', $user->nickname) }}" minlength="3" maxlength="15" pattern="\S+" readonly>
+                        <input type="text" name="nickname" id="editableNickname" class="form-control" placeholder="{{ __('profile.nickname') }}" value="{{ old('nickname', $user->nickname) }}" minlength="2" maxlength="15" pattern="\S+" readonly>
                         <button type="button" class="bg-transparent text-black hover:text-themegreen focus:outline-none transition absolute inset-y-3 right-3 flex items-center" onclick="
                                 const input = document.getElementById('editableNickname');
                                 input.removeAttribute('readonly');
@@ -114,46 +114,6 @@
             </div>
         </div>
 
-        <div class="fieldsItems border-b border-[#D2DDDB] py-8" style="display:none">
-            <div class="fieldsSec flex flex-wrap lg:flex-nowrap items-center gap-y-4">
-                <div class="leftContent max-w-full lg:max-w-[300px] w-full">
-                    <h4 class="text-base font-medium text-black">{{ __('profile.age') }}</h4>
-                </div>
-                <div class="rightFields w-full">
-                    <div class="relative">
-                        <input type="text" id="editableAge" name="age" class="form-control" placeholder="{{ __('profile.enter_your_age') }}" value="{{ old('age', $user->age) }}" readonly>
-                        <button type="button" class="bg-transparent text-black hover:text-themegreen focus:outline-none transition absolute inset-y-3 right-3 flex items-center" onclick="
-                                const ageinput = document.getElementById('editableAge');
-                                ageinput.removeAttribute('readonly');
-                                this.setAttribute('disabled', true);
-                                ageinput.focus();
-                            ">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M15 5.91406C15.3604 5.91406 15.6531 6.066 15.916 6.2666C16.1673 6.45837 16.4444 6.73733 16.7676 7.06055L16.9395 7.23242C17.2627 7.55564 17.5416 7.83268 17.7334 8.08398C17.934 8.3469 18.0859 8.63961 18.0859 9C18.0859 9.36038 17.934 9.6531 17.7334 9.91602C17.5416 10.1673 17.2627 10.4444 16.9395 10.7676L9.74512 17.9619C9.56928 18.1377 9.4185 18.2942 9.22754 18.4023C9.03664 18.5104 8.82512 18.5589 8.58398 18.6191L5.92969 19.2832C5.7655 19.3242 5.587 19.3702 5.43848 19.3848C5.28375 19.3999 5.02289 19.3959 4.81348 19.1865C4.60407 18.9771 4.6001 18.7163 4.61523 18.5615C4.62976 18.413 4.67575 18.2345 4.7168 18.0703L5.38086 15.416C5.44114 15.1749 5.48962 14.9634 5.59766 14.7725C5.70578 14.5815 5.86225 14.4307 6.03809 14.2549L13.2324 7.06055C13.5556 6.73733 13.8327 6.45837 14.084 6.2666C14.3469 6.066 14.6396 5.91406 15 5.91406Z" stroke="currentColor" />
-                                <path d="M12.5 7.5L15.5 5.5L18.5 8.5L16.5 11.5L12.5 7.5Z" fill="currentColor" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="fieldsItems border-b border-[#D2DDDB] py-8" style="display: none;">
-            <div class="fieldsSec flex flex-wrap lg:flex-nowrap items-center gap-y-4">
-                <div class="leftContent max-w-full lg:max-w-[300px] w-full">
-                    <h4 class="text-base font-medium text-black">{{ __('profile.grade_level') }}</h4>
-                </div>
-                <div class="rightFields w-full">
-                    <div class="relative">
-                        <select name="grade" class="form-select">
-                            <option value="">{{ __('profile.select_grade_level') }}</option>
-                            @foreach($grades as $grade)
-                            <option value="{{ $grade->id }}" {{ $user->grade == $grade->id ? 'selected' : '' }}>{{ $grade->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="fieldsItems border-b border-[#D2DDDB] py-8">
             <div class="fieldsSec flex flex-wrap lg:flex-nowrap items-center gap-y-4">
                 <div class="leftContent max-w-full lg:max-w-[300px] w-full">
@@ -180,46 +140,6 @@
             </div>
         </div>
         @endif
-        <div class="fieldsItems border-b border-[#D2DDDB] py-8">
-            <div class="fieldsSec flex flex-wrap lg:flex-nowrap items-center gap-y-4">
-                <div class="leftContent max-w-full lg:max-w-[300px] w-full">
-                    <h4 class="text-base font-medium text-black">{{ __('profile.address') }}</h4>
-                </div>
-                <div class="rightFields w-full">
-                    <div class="relative">
-                        <input type="text" id="editAddress" name="address" class="form-control" placeholder="{{ __('profile.enter_your_address') }}" value="{{ old('address', $user->address) }}" readonly>
-                        <button type="button" class="bg-transparent text-black hover:text-themegreen focus:outline-none transition absolute inset-y-3 right-3 flex items-center" onclick="
-                                const addInput = document.getElementById('editAddress');
-                                addInput.removeAttribute('readonly');
-                                this.setAttribute('disabled', true);
-                                addInput.focus();
-                            ">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M15 5.91406C15.3604 5.91406 15.6531 6.066 15.916 6.2666C16.1673 6.45837 16.4444 6.73733 16.7676 7.06055L16.9395 7.23242C17.2627 7.55564 17.5416 7.83268 17.7334 8.08398C17.934 8.3469 18.0859 8.63961 18.0859 9C18.0859 9.36038 17.934 9.6531 17.7334 9.91602C17.5416 10.1673 17.2627 10.4444 16.9395 10.7676L9.74512 17.9619C9.56928 18.1377 9.4185 18.2942 9.22754 18.4023C9.03664 18.5104 8.82512 18.5589 8.58398 18.6191L5.92969 19.2832C5.7655 19.3242 5.587 19.3702 5.43848 19.3848C5.28375 19.3999 5.02289 19.3959 4.81348 19.1865C4.60407 18.9771 4.6001 18.7163 4.61523 18.5615C4.62976 18.413 4.67575 18.2345 4.7168 18.0703L5.38086 15.416C5.44114 15.1749 5.48962 14.9634 5.59766 14.7725C5.70578 14.5815 5.86225 14.4307 6.03809 14.2549L13.2324 7.06055C13.5556 6.73733 13.8327 6.45837 14.084 6.2666C14.3469 6.066 14.6396 5.91406 15 5.91406Z" stroke="currentColor" />
-                                <path d="M12.5 7.5L15.5 5.5L18.5 8.5L16.5 11.5L12.5 7.5Z" fill="currentColor" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="fieldsItems border-b border-[#D2DDDB] py-8"  style="display: none;">
-            <div class="fieldsSec flex flex-wrap lg:flex-nowrap items-center gap-y-4">
-                <div class="leftContent max-w-full lg:max-w-[300px] w-full">
-                    <h4 class="text-base font-medium text-black">{{ __('profile.select_mascot') }}</h4>
-                </div>
-                <div class="rightFields w-full">
-                    <div class="relative">
-                        <select name="mascot" class="form-select">
-                            <option value="">{{ __('profile.select_mascot') }}</option>
-                            @foreach($mascots as $mascot)
-                            <option value="{{ $mascot->id }}" {{ $user->mascot == $mascot->id ? 'selected' : '' }}>{{ $mascot->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 
     <div class="buttons text-center flex items-center justify-center gap-4 mt-8">
@@ -231,6 +151,9 @@
         </button>
     </div>
 </form>
+
+{{-- every student can see it, so no family has to ask the school for it --}}
+<p class="mt-8 text-sm"><a href="{{ route('profile.data') }}" target="_blank" class="font-semibold underline text-[#016950]">🔒 {{ __('personal_data.link') }}</a></p>
 
  <!-- Modals -->
 

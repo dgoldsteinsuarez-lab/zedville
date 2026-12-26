@@ -31,4 +31,8 @@ return [
     'nothing_day' => 'Nothing to do on this day.',
     'nothing_week' => 'No activities this week.',
     'nothing_soon' => 'Nothing else for now.',
+    // the school's days without class (App\Services\SchoolCalendar); :name is the school's, or the first of these words
+    'holidays' => 'Holidays',
+    'no_class' => 'No class',
+    'holidays_until' => ':name: no class until :date',
 ];

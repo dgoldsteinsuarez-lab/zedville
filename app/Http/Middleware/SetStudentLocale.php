@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Support\BeginnerTranslationLoader;
+use App\Support\StudentLanguage;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -13,11 +14,9 @@ use Illuminate\Support\Facades\Auth;
  * the student can switch languages... the tutor might decide to only have
  * this in that specific language for beginners, to force the students to
  * understand it." Resolves the active locale per request, scoped by the
- * student's own Class:
- *   - 'locked' Class -> always Class.default_language, no override.
- *   - 'free' Class (the default for every pre-existing Class) ->
- *     the student's own saved preferred_language, falling back to the
- *     Class's default_language, falling back to config('app.locale').
+ * student's own Class ('locked': always its language; 'free': the one the
+ * student picks) and by what the tutor chose for that one student - the
+ * rules are in App\Support\StudentLanguage (2026-12-25).
  *
  * Daniel, 2026-10-22: every language also has a beginner version (A2/B1),
  * set per class by the teacher (classes.language_level) - students can't
@@ -48,17 +47,9 @@ class SetStudentLocale
         $hybrid = false;
 
         if ($user && (int) $user->role === 4) {
-            $class = optional($user->gradeRelation);
+            ['language' => $language, 'level' => $level] = StudentLanguage::of($user);
+            App::setLocale($language);
 
-            $language = ($class->language_mode ?? 'free') === 'locked'
-                ? $class->default_language
-                : ($user->preferred_language ?? $class->default_language ?? config('app.locale'));
-
-            if (array_key_exists($language, config('zedville.languages'))) {
-                App::setLocale($language);
-            }
-
-            $level = $class->language_level ?? 'standard';
             $beginnerTexts = in_array($level, ['beginner', 'hybrid'], true);
             $hybrid = $level === 'hybrid';
         }

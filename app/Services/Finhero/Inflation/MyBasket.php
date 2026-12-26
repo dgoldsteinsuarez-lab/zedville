@@ -16,7 +16,7 @@ use App\Services\PriceRise;
 class MyBasket extends Quiz
 {
     /** A typical student's month (the surveys of 2026), for a student without a survey yet. */
-    public const TYPICAL = ['groceries' => 135.0, 'lunch' => 25.0, 'transport' => 80.0, 'activities' => 75.0, 'restaurants' => 80.0];
+    public const TYPICAL = ['groceries' => 135.0, 'lunch' => 70.0, 'transport' => 80.0, 'activities' => 75.0, 'restaurants' => 50.0];
 
     /** The lines [field => ['before', 'after']] and whether they are the student's own. */
     public static function lines(int $studentId): array

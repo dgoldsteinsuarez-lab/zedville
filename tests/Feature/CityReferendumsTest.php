@@ -93,11 +93,17 @@ class CityReferendumsTest extends TestCase
             $english = ReferendumCatalogue::text($key, 'en');
             foreach (self::LOCALES as $locale) {
                 $text = ReferendumCatalogue::text($key, $locale);
-                $this->assertSame(['q', 'now', 'yes', 'no', 'where', 'real'], array_keys($text), "$locale $key");
+                $this->assertSame(['q', 'now', 'yes', 'no', 'yes_not', 'no_not', 'where', 'real'], array_keys($text), "$locale $key");
                 $this->assertStringEndsWith('?', $text['q'], "$locale $key");
                 $this->assertCount(2, $text['yes'], "$locale $key: what is won and what it costs");
                 $this->assertCount(2, $text['no'], "$locale $key: what is won and what it costs");
                 $this->assertCount(count($english['real']), $text['real'], "$locale $key");
+                // what could happen is chosen out of two: the four that aren't so are other sentences (Daniel, 2026-12-25)
+                foreach (['yes', 'no'] as $side) {
+                    $this->assertCount(2, $text[$side . '_not'], "$locale $key");
+                }
+                $lines = array_merge($text['yes'], $text['no'], $text['yes_not'], $text['no_not']);
+                $this->assertCount(8, array_unique($lines), "$locale $key");
                 foreach (\Illuminate\Support\Arr::dot($text) as $part => $line) {
                     $this->assertNotSame('', trim($line));
                     // "twice" is written with a number in the others, and billions as thousands of millions
@@ -352,7 +358,7 @@ class CityReferendumsTest extends TestCase
         $referendum = Referendum::where('question', 'Plants in class?')->sole();
 
         $page = fn (string $query = '') => $this->actingAs($student)->get('/education/civic-chamber' . $query)->assertOk();
-        $page()->assertDontSee('Plants in class?'); // not yet
+        $page()->assertDontSee('<h2 class="rf-q">Plants in class?', false); // not yet: it is only announced
         $this->vote($referendum, $student, 'yes')->assertNotFound();
         Carbon::setTestNow('2026-12-03 09:00');
         $page('?read=' . $referendum->id)->assertSee('Plants in class?')->assertSee('We have none.')->assertDontSee('We water them in turns.');

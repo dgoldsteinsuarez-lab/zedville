@@ -10,6 +10,8 @@ return [
     'past_months' => 'Meses anteriores',
     'heading' => 'Ánimo de la <span>ciudad</span>',
     'subheading' => 'Sigue tu bienestar emocional y cómo se siente tu clase cada mes.',
+    // for someone from the school looking as the student
+    'private' => 'Cada alumno es el único que ve su estado de ánimo.',
     'js' => [
         'high_energy' => 'Mucha energía',
         'low_energy' => 'Poca energía',
@@ -33,6 +35,7 @@ return [
         'avg_comfort' => 'Bienestar medio',
         'days_logged_label' => 'Días registrados',
         'no_entries' => 'Este mes aún no hay registros de ánimo.',
+        'city_waiting' => 'El ánimo de tu clase aparece cuando 5 alumnos han dicho cómo se sienten este mes.',
         'no_past' => 'No hay datos de meses anteriores.',
         'energy' => 'Energía',
         'comfort' => 'Bienestar',

@@ -9,7 +9,6 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 /**
  * Create and manage School Admin / Tutor accounts and tutor<->class
@@ -85,7 +84,7 @@ class StaffController extends Controller
             ->filter(fn ($id) => SchoolClass::where('id', $id)->where('sid', $sid)->exists())
             ->values();
 
-        $temporaryPassword = Str::random(10) . random_int(10, 99) . '!';
+        $temporaryPassword = User::temporaryPassword();
 
         $user = User::create([
             'sid' => $sid,
@@ -106,6 +105,16 @@ class StaffController extends Controller
             'success' => 'Account created for ' . $user->email . '.',
             'temporary_password' => $temporaryPassword,
         ]);
+    }
+
+    /** Somebody has left the school: the account goes, the classes and the students stay. */
+    public function destroy(Request $request, $id, \App\Services\PersonalData $data)
+    {
+        $member = $this->visibleStaff()->findOrFail($id);
+        abort_if($member->is($request->user()), 403);
+        $data->delete($member, $request->user());
+
+        return redirect()->route('admin.staff.index')->with('success', $member->name . "'s account has been deleted.");
     }
 
     /** Replace a Tutor's class assignments. */

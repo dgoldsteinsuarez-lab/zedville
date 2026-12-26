@@ -11,8 +11,6 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\View\View;
 use Carbon\Carbon;
-use App\Models\Mascot;
-use App\Models\SchoolClass;
 use App\Models\Avatar;
 use App\Models\ConsumerSurvey;
 use App\Models\BankAccount;
@@ -28,7 +26,6 @@ class ProfileController extends Controller
 
         // 🔹 Avatars & mascots
         $avatar = Avatar::where('status', 1)->get();
-        $mascots = Mascot::where('status', 1)->get();
         $selectedAvatar = $avatar->firstWhere('id', $user->avatar);
         // 🔹 Bank account check
         $hasBankAccount = BankAccount::where('student_id', $user->id)->exists();
@@ -41,8 +38,6 @@ class ProfileController extends Controller
             : null;
 
 
-        // 🔹 Grades
-        $grades = SchoolClass::where('status', 1)->get();
 
         // 🔹 The survey in effect this month (one done this month for next
         // month takes over on the 1st - ConsumerSurvey::inEffect)
@@ -121,10 +116,8 @@ class ProfileController extends Controller
         return view('profile.edit', [
             'notificationPreferences' => $notificationPreferences,
             'user' => $user,
-            'mascots' => $mascots,
             'avatar' => $avatar,
             'selectedAvatar' => $selectedAvatar,
-            'grades' => $grades,
 
             // 🔹 Survey data (MONTH-WISE)
             'ConsumersurveyExists' => $ConsumersurveyExists,
@@ -168,26 +161,6 @@ class ProfileController extends Controller
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
 
-    /**
-     * Delete the user's account.
-     */
-    public function destroy(Request $request): RedirectResponse
-    {
-        $request->validateWithBag('userDeletion', [
-            'password' => ['required', 'current-password'],
-        ]);
-
-        $user = $request->user();
-
-        Auth::logout();
-
-        $user->delete();
-
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return Redirect::to('/');
-    }
     public function updateAvatar(Request $request): RedirectResponse
     {
         $request->validate([

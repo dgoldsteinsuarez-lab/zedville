@@ -2,7 +2,10 @@
 
 namespace App\Models;
 
+use App\Support\SchoolYear;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+
 class SchoolMonthSetting extends Model
 {
     protected $table = 'school_month_settings';
@@ -59,9 +62,29 @@ class SchoolMonthSetting extends Model
         return $grade?->start_month ?: self::schoolStartMonth($schoolId ?? $grade?->sid);
     }
 
-    /** The progression month a student is in: their Grade's start month, else their school's. */
+    /**
+     * The progression month a student is in: counted from the month their class began in Zedville when that was in the
+     * middle of this school year; if not, from their Grade's start month, else their school's.
+     */
     public static function progressionMonthForStudent($user): ?int
     {
-        return self::progressionMonth(self::startMonthForGrade(optional($user->gradeRelation)->grade, $user->sid));
+        return self::monthSinceItBegan($user->gradeRelation)
+            ?? self::progressionMonth(self::startMonthForGrade(optional($user->gradeRelation)->grade, $user->sid));
+    }
+
+    /**
+     * A class that begins in February has its Month 1 in February (Daniel, 2026-12-26: «si empiezo con una escuela o grado
+     * a partir de febrero, solo el segundo semestre»), and the next school year it goes with its school again, without
+     * anybody changing anything. Null for the classes that began with the year.
+     */
+    public static function monthSinceItBegan(?SchoolClass $class): ?int
+    {
+        if (!$class?->first_month) {
+            return null;
+        }
+        $began = Carbon::parse($class->first_month . '-01');
+        $year = SchoolYear::startOfYear(SchoolYear::startMonth($class->grade, $class->sid), now());
+
+        return $began->toDateString() < $year->toDateString() ? null : max(1, $began->diffInMonths(now()->startOfMonth(), false) + 1);
     }
 }

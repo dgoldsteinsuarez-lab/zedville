@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\ActivityFine;
 use App\Models\ActivityFineSetting;
 use App\Models\EasyActivity;
+use App\Models\SchoolClass;
 use App\Models\User;
 use App\Support\Missions;
 use Carbon\Carbon;
@@ -127,6 +128,9 @@ class ActivityFineService
     {
         $start = Carbon::parse($event->start);
         $end = Carbon::parse($event->end);
+        if (!SchoolCalendar::hadTime(SchoolClass::with('grade')->find($event->classId), $start, $end->copy()->subDay())) {
+            return collect(); // it was open in the holidays
+        }
 
         return User::where('role', 4)
             ->where('grade', $event->classId)

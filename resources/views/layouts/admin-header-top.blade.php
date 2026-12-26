@@ -193,11 +193,12 @@
 {{-- only a Super Admin switches school (IsAdmin pins everyone else), so only they get the list of every school --}}
 @if (auth()->check() && auth()->user()->isSuperAdmin())
 <div class="themeModal">
-    <div class="modal fade" id="editmodel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="editmodelLabel" aria-hidden="true">
+    {{-- a name of its own: as "editmodel" it opened instead of the edit windows of School Domain and Role --}}
+    <div class="modal fade" id="changeSchoolModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="changeSchoolLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h3 class="modal-title fs-16 fw-500 theme-text-dark">Change School</h3>
+                    <h3 class="modal-title fs-16 fw-500 theme-text-dark" id="changeSchoolLabel">Change School</h3>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">

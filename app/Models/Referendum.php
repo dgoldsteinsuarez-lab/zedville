@@ -14,7 +14,7 @@ class Referendum extends Model
 {
     protected $table = 'referendums';
 
-    protected $fillable = ['key', 'question', 'description', 'yes_text', 'no_text', 'status', 'start_date', 'end_date', 'created_by', 'sid', 'class_id', 'grade_id'];
+    protected $fillable = ['key', 'question', 'description', 'yes_text', 'no_text', 'status', 'start_date', 'end_date', 'created_by', 'sid', 'class_id', 'grade_id', 'activity_as'];
 
     protected $casts = ['start_date' => 'date', 'end_date' => 'date'];
 

@@ -65,4 +65,22 @@ class MailboxTest extends TestCase
         $response->assertOk();
         $this->assertEquals('starred', $mail->fresh()->type);
     }
+
+    /** The list showed the hybrid codes: the start of a letter was cut in the middle of one (2026-12-25). */
+    public function test_the_list_of_a_hybrid_class_shows_each_letter_in_words(): void
+    {
+        $class = \App\Models\SchoolClass::create(['sid' => '1', 'name' => '8A', 'default_language' => 'es', 'language_mode' => 'locked', 'language_level' => 'hybrid']);
+        $user = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id]);
+        $this->finishActivation($user);
+        foreach (['yes', 'no', 'tie'] as $news) {
+            Mailbox::create(['student_id' => $user->id, 'sid' => '1', 'subject' => 'x', 'content' => 'x', 'type' => 'primary', 'read' => 0,
+                'template' => 'referendum-result', 'template_data' => ['referendum' => 1, 'news' => $news]]);
+        }
+
+        $html = $this->actingAs($user)->get('/profile/mailbox')->assertOk()->getContent();
+
+        $this->assertStringContainsString('Referéndum: ganó el sí', $html);
+        $this->assertStringNotContainsString('zvhy', $html);
+        $this->assertStringNotContainsString('::zven', $html);
+    }
 }

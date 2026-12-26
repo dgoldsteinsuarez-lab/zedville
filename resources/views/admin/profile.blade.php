@@ -50,11 +50,7 @@
                                         </div>
                                         <div class="form-group mab-25">
                                             <label for="" class="form-label">Email <span class="redText fs-16 fw-600">*</span></label>
-                                            <input type="email" name="email" class="form-control" placeholder="Please enter Emial" value="{{ Auth::user()->email }}">
-                                        </div>
-                                        <div class="form-group mab-25">
-                                            <label for="" class="form-label">Phone</label>
-                                            <input type="tel" name="phone" class="form-control" placeholder="Please enter Phone Number">
+                                            <input type="email" name="email" class="form-control" placeholder="Please enter Email" value="{{ Auth::user()->email }}">
                                         </div>
                                         <div class="text-end">
                                             <input type="submit" class="themeBtn text-white" value="Save">
@@ -62,6 +58,7 @@
                                     </div>
                                 </div>
                             </form>
+                            <p class="text-center mt-3 mb-0"><a href="{{ route('profile.data') }}" target="_blank" rel="noopener">See everything Zedville keeps about you</a></p>
                         </div>
                     </div>
                 </div>
@@ -72,12 +69,9 @@
                                 <div class="col-12 col-lg-6">
                                     <form action="{{ url('admin/profile/password') }}" method="post">
                                         @csrf
-                                        <div class="themealert fs-14 lh-20 alert alert-warning-border mab-20 fade show" role="alert">
-                                            Once password has been changed, all other devices will be log out except yours
-                                        </div>
                                         <div class="themeForm">
                                             <div class="form-group mab-20">
-                                                <label for="newpassword" class="form-label">Cuurrent password</label>
+                                                <label for="newpassword" class="form-label">Current password</label>
                                                 <input class="form-control password" id="current_password" name="current_password" type="password" placeholder="Please enter" name="newpsw" value="" required="">
                                             </div>
                                             <div class="form-group mab-20">

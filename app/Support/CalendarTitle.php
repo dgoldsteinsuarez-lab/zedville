@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Services\ReferendumActivity;
+
 /**
  * Calendar events keep internal prefixes in their titles ("task-Classify
  * Your Salary", "library-Introduction to Budget", "exam-...") because
@@ -11,7 +13,7 @@ namespace App\Support;
  */
 class CalendarTitle
 {
-    private const PREFIXES = ['task-', 'library-', 'exam-', 'easy-'];
+    private const PREFIXES = ['task-', 'library-', 'exam-', 'easy-', ReferendumActivity::PREFIX];
 
     // Titles the app itself creates (Mba/EmergencyFund/HighBudgetActivity/
     // SpendingActivity admin controllers).
@@ -42,12 +44,18 @@ class CalendarTitle
             return __(self::BUILT_IN[$title]);
         }
 
+        // a Holistonomy game, a maths lesson or an IB graph topic: its key is the title
+        if (Learning::is($title)) {
+            return Learning::title($title);
+        }
+
         foreach (self::PREFIXES as $prefix) {
             if (str_starts_with($title, $prefix)) {
                 // FinHero tasks, Library modules, exams and missions, in the student's language.
                 $name = substr($title, strlen($prefix));
 
                 return match ($prefix) {
+                    ReferendumActivity::PREFIX => __('referendums.activity', ['question' => ReferendumActivity::question($title)]),
                     'exam-' => ct('curriculum', $name),
                     'library-' => ct('library', $name),
                     default => ct('activities', $name),
@@ -65,6 +73,12 @@ class CalendarTitle
             $activity = \App\Models\EasyActivity::where('title', substr($title, strlen(\App\Models\EasyActivity::CALENDAR_PREFIX)))->first();
 
             return $activity ? implode(' ', $activity->steps()) : $description;
+        }
+        if (ReferendumActivity::is($title)) {
+            return __('referendums.activity_what');
+        }
+        if (Learning::is($title) && Learning::get($title)) {
+            return Learning::what($title);
         }
 
         return $description;

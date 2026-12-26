@@ -2,29 +2,28 @@
 
 namespace App\Services;
 
-use App\Models\BankAccount;
 use App\Models\Petition;
 use App\Models\Referendum;
 use App\Models\Transaction1;
 use App\Models\User;
 use App\Models\WellbeingPost;
+use App\Support\Town;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
- * City Hall's figures, worked out from the city's own accounts (Daniel,
- * 2026-12-24: "haz los datos del ayuntamiento reales": they were 29 citizens,
- * a budget of 53,650 z, a referendum... for every class). The city is the
- * student's class, as in CityMood and CityBasket.
+ * City Hall's figures (Daniel, 2026-12-24: "haz los datos del ayuntamiento reales": they were 29 citizens, a budget of
+ * 53,650 z, a referendum... for every class). The city is a small town of which the class is a part (App\Support\Town;
+ * Daniel, 2026-12-25: "la ciudad tiene más habitantes, casi una aldea, tienes que recalcular los datos"); the mood, the
+ * votes and the petitions are the students' own.
  *
- * What the classmates spend, save and own is shown from ENOUGH citizens on,
- * and never as someone's amount: in a class of two, the average would tell
- * each of them the other's money.
+ * What the class puts into needs, wants and savings stands beside the town's from ENOUGH students on: in a class of
+ * two, the average would tell each of them the other's money.
  */
 class CityBulletin
 {
-    /** From this many citizens with a bank account the class's money is shown. */
+    /** From this many students with a bank account the class's shares are shown. */
     public const ENOUGH = 5;
 
     /** The bills go out on the 7th: before, the month says little and last month is shown. */
@@ -41,34 +40,34 @@ class CityBulletin
 
     /**
      * @return array{
-     *     month: Carbon, citizens: int, with_account: int, enough: bool,
-     *     salaries: float, spent: ?float,
+     *     month: Carbon, inhabitants: int, with_job: int, income: float, spent: float,
      *     salary: float, cost: float, left: float,
-     *     split: ?array<string, int>, wealth: ?array{share: int, equal: int, top: int}
+     *     split: array<string, int>, class_split: ?array<string, int>, wealth: array{fifth: int, half: int}
      * }
      */
     public function for(User $user): array
     {
-        $ids = $this->citizens($user);
+        $ids = $this->students($user);
         $accounts = Transaction1::whereIn('user_id', $ids)->distinct()->pluck('user_id');
-        $enough = $accounts->count() >= self::ENOUGH;
-        $month = $this->month($accounts);
+        $month = now()->day < self::MONTH_READY_ON ? now()->startOfMonth()->subMonthNoOverflow() : now()->startOfMonth();
+        $town = Town::month($month, $ids->count(), PriceRise::on($user, $month) ? PriceRise::INDEX / 100 : 0.0, $month->isSameMonth(now()) ? now()->day : null);
 
         $salary = (float) config('zedville.monthly_salary', 3952.40);
         $cost = CityBasket::for($user)['now'];
 
         return [
             'month' => $month,
-            'citizens' => $ids->count(),
-            'with_account' => $accounts->count(),
-            'enough' => $enough,
-            'salaries' => $this->salaries($accounts, $month),
-            'spent' => $enough ? $this->spent($accounts, $month) : null,
+            'inhabitants' => Town::inhabitants($ids->count()),
+            'with_job' => Town::withJob($ids->count()),
+            // a town's figures: to the thousand
+            'income' => round($town['income'], -3),
+            'spent' => round($town['spent'], -3),
             'salary' => $salary,
             'cost' => $cost,
             'left' => round($salary - $cost, 2),
-            'split' => $enough ? $this->split($accounts, $month) : null,
-            'wealth' => $enough ? $this->wealth($accounts) : null,
+            'split' => self::shares(array_intersect_key($town, self::RULE)),
+            'class_split' => $accounts->count() >= self::ENOUGH ? $this->split($accounts, $month) : null,
+            'wealth' => Town::wealth(),
         ];
     }
 
@@ -103,28 +102,16 @@ class CityBulletin
         return $last ? ['title' => $last->title(), 'icon' => \App\Support\ReferendumCatalogue::icon($last->key)] + $last->tally() : null;
     }
 
-    /** The Wellbeing Room's articles and videos of the last days. */
+    /** What an admin added to the Wellbeing Room in the last days, for students who read in this language. */
     public function newPosts(): int
     {
-        return WellbeingPost::where('status', 1)->where('created_at', '>=', now()->subDays(self::NEW_DAYS))->count();
+        return WellbeingPost::onShow()->where('created_at', '>=', now()->subDays(self::NEW_DAYS))->count();
     }
 
     /** The students of the class. */
-    private function citizens(User $user): Collection
+    private function students(User $user): Collection
     {
         return User::where('role', 4)->where('sid', $user->sid)->where('grade', $user->grade)->pluck('id');
-    }
-
-    /** This month - or the last one, in the first days, if the city already had accounts. */
-    private function month(Collection $ids): Carbon
-    {
-        $month = now()->startOfMonth();
-        $last = $month->copy()->subMonthNoOverflow();
-        if (now()->day < self::MONTH_READY_ON && $this->lines($ids, $last)->exists()) {
-            return $last;
-        }
-
-        return $month;
     }
 
     private function lines(Collection $ids, Carbon $month)
@@ -133,22 +120,8 @@ class CityBulletin
             ->whereBetween('transaction_date', [$month->copy()->startOfMonth(), $month->copy()->endOfMonth()]);
     }
 
-    /** The salaries paid in the month (BankController::creditMonthlySalary). */
-    private function salaries(Collection $ids, Carbon $month): float
-    {
-        return round((float) $this->lines($ids, $month)->where('type', 'credit')->where('category', 'Income')
-            ->where('description', 'like', '%Salary%')->sum('amount'), 2);
-    }
-
-    /** What the city spent, counted as in BankTransferService::spentThisMonth, without what went into savings. */
-    private function spent(Collection $ids, Carbon $month): float
-    {
-        return round((float) $this->lines($ids, $month)->where('type', 'debit')->where('is_penalty', 0)
-            ->whereNotIn('category', [...BankTransferService::NOT_SPENDING, 'Savings'])->sum('amount'), 2);
-    }
-
     /**
-     * Of every 100 zeds the city used, how many went to needs, wants and
+     * Of every 100 zeds the class used, how many went to needs, wants and
      * savings, in the bank's own groups. Whole numbers that add up to 100.
      */
     private function split(Collection $ids, Carbon $month): ?array
@@ -182,37 +155,5 @@ class CityBulletin
         }
 
         return $whole;
-    }
-
-    /**
-     * How much of the city's money - current accounts and savings - the
-     * richest fifth has, and what it would have if everyone had the same.
-     */
-    private function wealth(Collection $ids): ?array
-    {
-        $current = Transaction1::whereIn('id', Transaction1::whereIn('user_id', $ids)->groupBy('user_id')->select(DB::raw('max(id)')))
-            ->pluck('balance', 'user_id');
-        $accounts = BankAccount::whereIn('student_id', $ids)->get()->keyBy('student_id');
-
-        $money = $ids->map(function ($id) use ($current, $accounts) {
-            $account = $accounts->get($id);
-            $saved = $account
-                ? collect(array_keys(SavingsLedger::ACCOUNTS))->sum(fn ($key) => SavingsLedger::isOpen($account, $key) ? SavingsLedger::balance($account, $key) : 0)
-                : 0;
-
-            return max(0, (float) ($current[$id] ?? 0)) + $saved;
-        })->sortDesc()->values();
-
-        $all = $money->sum();
-        if ($all <= 0) {
-            return null;
-        }
-        $top = (int) ceil($money->count() / 5);
-
-        return [
-            'share' => (int) round($money->take($top)->sum() / $all * 100),
-            'equal' => (int) round($top / $money->count() * 100),
-            'top' => $top,
-        ];
     }
 }

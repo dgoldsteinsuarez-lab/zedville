@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
  *
  * Central write/read point for the bell/notification drawer. Every real
  * event in the app (bank transaction, transfer, statement, activity,
- * badge, mood, mailbox message, donation, vote, petition, account
+ * badge, mailbox message, donation, vote, petition, account
  * creation, password change, new-device login) is logged here via a small
  * Observer, never by editing the controller that originally performs the
  * action. See app/Observers/*.
@@ -116,18 +116,20 @@ class NotificationService
     }
 
     /**
-     * "New Device Login" — hashes ip+user-agent, checks whether this
-     * student has ever logged in from that device before. Always records
-     * the session so the check is real from that point forward.
+     * "New Device Login" — a code made from the address and the browser says
+     * whether this person has come from that device before. The address and
+     * the browser themselves are kept 10 days, to look into a problem
+     * (App\Console\Commands\CleanPersonalData); nobody can get them back
+     * from the code.
      */
     public function checkNewDevice(User $user, Request $request): void
     {
         $ip = (string) $request->ip();
         $agent = (string) $request->userAgent();
-        $hash = hash('sha256', $ip . '|' . $agent);
+        $hash = hash_hmac('sha256', $ip . '|' . $agent, config('app.key'));
 
         $seenBefore = UserLoginSession::where('user_id', $user->id)
-            ->where('device_hash', $hash)
+            ->whereIn('device_hash', [$hash, hash('sha256', $ip . '|' . $agent)]) // the second, until December 2026
             ->exists();
 
         UserLoginSession::create([

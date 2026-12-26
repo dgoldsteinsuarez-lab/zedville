@@ -4,8 +4,11 @@ namespace App\Console\Commands;
 
 use App\Models\AutopilotPeriod;
 use App\Models\BankAccount;
+use App\Models\SchoolClass;
 use App\Models\User;
 use App\Services\AutopilotService;
+use App\Services\SchoolCalendar;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -41,6 +44,13 @@ class AutopilotApply extends Command
 
         // 1) Students with an active approved period overlapping the month.
         $targets = AutopilotPeriod::overlappingMonth($year, $month)->pluck('student_id')->unique()->all();
+
+        // ... and those of a class with a month of school holidays (App\Services\SchoolCalendar; Daniel, 2026-12-26).
+        foreach (SchoolClass::with('grade')->get() as $class) {
+            if (SchoolCalendar::monthOff($class, Carbon::create($year, $month, 1))) {
+                $targets = array_merge($targets, $class->students()->pluck('id')->all());
+            }
+        }
 
         // 2) Tutors who completed no activities themselves that month and
         // have not switched their own Autopilot off (default on).

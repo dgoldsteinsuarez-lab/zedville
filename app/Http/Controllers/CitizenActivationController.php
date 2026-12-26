@@ -126,12 +126,9 @@ class CitizenActivationController extends Controller
             // account itself. Always use the registered name; a typo gets
             // fixed in Settings (profile.update), not re-typed here.
             'student_name' => $user->name,
-            //'student_dob' => Carbon::parse($validated['dob'])->format('Y-m-d'),
             'student_email' => $validated['email'],
-            //'student_phone' => $validated['phone'],
             'student_cityzen_id' => $user->citizenId,
             'student_address' => $validated['homeAddress'],
-            //'student_prefered_name' => $validated['AccPreName'],
 
             'bank_name' => 'Universal Bank',
             'primary_savings_account' => 'Primary Savings Account',

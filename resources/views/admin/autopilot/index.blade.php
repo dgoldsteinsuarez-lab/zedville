@@ -9,16 +9,19 @@
         @include('components.school-badge')
     </div>
     <p class="text-muted">
-        Autopilot keeps a student's account going while they are away (an approved absence, or the school holidays
-        for a whole grade). At month-end the class-average activity is applied to their account for the approved
-        period. Every period needs a reason and an end date, and it appears in the student's history.
-        Only Tutors, School Admins and Admins can turn it on - students can't.
+        Autopilot is for one student who is away (ill, travelling) or one grade on a trip. Every month it touches has no
+        month-end fine and gets its "Autopilot" line in the student's history, and a Required activity that runs in those
+        days is never fined. Every period needs a reason and an end date; students can't turn it on.
     </p>
-    <p class="text-muted">
-        A period can be any length, half a month too (e.g. the December holidays, 21 December to 7 January): every month
-        it touches has no month-end fine and gets its "Autopilot" line, and a Required activity that runs while a student
-        is on Autopilot is never fined.
-    </p>
+    <div class="alert alert-info">
+        <strong>The school's holidays don't go here.</strong>
+        @if (auth()->user()->isTutor())
+            Your school puts them once for every class, and nobody is fined in those days.
+        @else
+            Put them once for the whole school in <a href="{{ route('admin.school-month-settings') }}">School year and holidays</a>:
+            nobody is fined in those days, the automation leaves them out and the students see them in their calendar.
+        @endif
+    </div>
 
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
@@ -72,7 +75,7 @@
                     </div>
                     <div class="col-md-5">
                         <label class="form-label">Reason (documented)</label>
-                        <input type="text" name="reason" class="form-control" value="{{ old('reason') }}" required minlength="5" maxlength="1000" placeholder="e.g. Summer holidays / Hospital stay, approved by parents">
+                        <input type="text" name="reason" class="form-control" value="{{ old('reason') }}" required minlength="5" maxlength="1000" placeholder="e.g. Hospital stay, approved by parents / School trip">
                     </div>
                 </div>
                 <div class="form-text mt-2">

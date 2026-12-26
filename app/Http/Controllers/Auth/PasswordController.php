@@ -19,6 +19,13 @@ class PasswordController extends Controller
         $validated = $request->validateWithBag('updatePassword', [
             'current_password' => ['required', 'current_password'],
             'password' => ['required', Password::defaults(), 'confirmed'],
+        ], [
+            // said on the page, in the student's language
+            'current_password.required' => __('profile.password_wrong'),
+            'current_password.current_password' => __('profile.password_wrong'),
+            'password.required' => __('profile.password_rule'),
+            'password.min' => __('profile.password_rule'),
+            'password.confirmed' => __('profile.password_same'),
         ]);
 
         $request->user()->update([

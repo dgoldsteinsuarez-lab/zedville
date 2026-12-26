@@ -20,6 +20,7 @@
 [x-cloak] { display: none !important; }
 .zvcal-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .zvcal--admin .zvcal-legend { min-height: 20px; }
+.zvcal-freelink { color: var(--zc-req); font-weight: 700; }
 .zvcal-notice { margin-left: 12px; color: var(--zc-req); font-weight: 700; }
 
 /* the classes: their colours' key, and which to show */
@@ -132,6 +133,8 @@
         <span><i class="zvcal-key is-req"></i>{{ __('calendar.required_one') }}</span>
         <span><i class="zvcal-key is-opt"></i>{{ __('calendar.optional_one') }}</span>
         <span><i class="zvcal-key is-today"></i>{{ __('calendar.today') }}</span>
+        @if ($calendar['holidays'])<span><i class="zvcal-key is-free"></i>Holidays</span>@endif
+        @if (!auth()->user()->isTutor() && session('selected_school'))<a href="{{ route('admin.school-month-settings') }}" class="zvcal-freelink">{{ $calendar['holidays'] ? 'Change the holidays' : '+ Put the school’s holidays' }}</a>@endif
         <span class="zvcal-hint" x-show="view === 'month'">{{ __('calendar.hint_month') }}, as the students see it</span>
         <span class="zvcal-hint" x-show="view === 'week'" x-cloak>{{ __('calendar.hint_week') }}</span>
         <span class="zvcal-notice" role="status" aria-live="polite" x-text="notice"></span>
@@ -145,8 +148,9 @@
         <template x-for="week in monthWeeks" :key="week.key">
             <div class="zvcal-row">
                 <template x-for="day in week.days" :key="day.date">
-                    <div class="zvcal-cell" :class="{ 'is-out': day.out, 'is-today': day.today }">
+                    <div class="zvcal-cell" :class="{ 'is-out': day.out, 'is-today': day.today, 'is-free': day.free && !day.out }">
                         <div class="zvcal-top">
+                            <span class="zvcal-freename" x-show="day.freeName" x-text="day.freeName" :title="day.freeName"></span>
                             <button type="button" class="zvcal-add" @click="openAdd(day.date)" :aria-label="say(T.add_on, { date: dayLabel(day.date) })" :title="say(T.add_on, { date: dayLabel(day.date) })">+</button>
                             <button type="button" class="zvcal-more" x-show="day.more" @click="openDay(day.date)" x-text="say(T.more, { count: day.more })"></button>
                             <button type="button" class="zvcal-num" @click="openDay(day.date)" :aria-label="dayLabel(day.date)">
@@ -172,7 +176,7 @@
     <div class="zvcal-frame" x-show="view === 'week'" x-cloak>
         <div class="zvcal-weekhead">
             <template x-for="day in weekDays" :key="day.date">
-                <button type="button" class="zvcal-wday" :class="{ 'is-today': day.today }" @click="openDay(day.date)" :aria-label="dayLabel(day.date)">
+                <button type="button" class="zvcal-wday" :class="{ 'is-today': day.today, 'is-free': day.free && !day.today }" @click="openDay(day.date)" :aria-label="dayLabel(day.date)">
                     <span class="zvcal-wname" x-text="day.name"></span>
                     <span class="zvcal-wnum" x-text="day.num"></span>
                 </button>
@@ -195,7 +199,7 @@
         </div>
         <div class="zvcal-notes">
             <template x-for="day in weekDays" :key="'notes-' + day.date">
-                <div class="zvcal-notecol" :class="{ 'is-empty': !day.notes.length }">
+                <div class="zvcal-notecol" :class="{ 'is-empty': !day.notes.length, 'is-free': day.free }">
                     <div class="zvcal-notedate" x-text="dayLabel(day.date)"></div>
                     <template x-for="note in day.notes" :key="note.key">
                         <div class="zvcal-note"><strong x-text="note.head"></strong><br><span x-text="note.text"></span></div>
@@ -208,6 +212,7 @@
     {{-- Day: what runs that day, for which classes, and what comes next --}}
     <div class="zvcal-dayview" x-show="view === 'day'" x-cloak>
         <div class="zvcal-daymain">
+            <p class="zvcal-freeday" x-show="dayFree" x-text="dayFree"></p>
             <h3 class="zvcal-sub">On this day <span x-text="'· ' + dayRunning.length"></span></h3>
             <template x-for="group in dayRunning" :key="group.key">
                 <div class="zvcal-card">
@@ -259,7 +264,7 @@
                 <div><dt>Added from</dt><dd x-text="T.sources[details.source]"></dd></div>
                 <div x-show="details.description"><dt>Description</dt><dd x-text="details.description"></dd></div>
             </dl>
-            <p class="zvcal-notebox" x-show="details.source !== 'calendar'" x-text="say(T.source_note, { source: T.sources[details.source] })"></p>
+            <p class="zvcal-notebox" x-show="details.source !== 'calendar'" x-text="details.source === 'referendum' ? T.referendum_note : say(T.source_note, { source: T.sources[details.source] })"></p>
             <p class="zvcal-notebox" x-show="details.grade" x-text="say(T.grade_note, { grade: details.grade })"></p>
             <p class="zvcal-notebox" x-show="details.notice" x-text="T.notice_note"></p>
             <h4>Classes</h4>
@@ -381,11 +386,14 @@
             'library' => 'FinHero > Library',
             'exam' => 'Academy > Real exam',
             'easy' => 'Zedville missions',
+            'referendum' => 'City Hall > Civic Chamber Referendums',
+            'learning' => 'Holistonomy, Maths or Economics (IB)',
             'screen' => 'its own Admin screen',
         ],
         'source_note' => 'It comes from :source. Changing its days or whether it is required here changes it there too, and deleting it here takes it off there.',
+        'referendum_note' => 'It is a referendum of the class. Changing its days or whether it is required here changes it in City Hall > Civic Chamber Referendums too. Deleting it here only takes it off the calendar: the class can still vote.',
         'locked_note' => 'Its name and class come from :source, which finds it by them. Its days and whether it is required change here and there at once.',
-        'grade_note' => 'It is set for the whole grade :grade: changing or deleting it reaches every class of it.',
+        'grade_note' => 'It is set for every class of :grade: changing or deleting it reaches them all.',
         'type_code_grade' => 'To delete it for every class of :grade, type :code',
         'notice' => 'Notice',
         'notice_note' => 'A notice shows on the class calendar, but it is not an activity: nobody completes it, and it never counts for badges or fines.',
@@ -421,6 +429,8 @@ window.zvAdminCalendarConfig = {{ \Illuminate\Support\Js::from($calendar + [
         ['Transfer money to a friend', route('admin.engagement.easy-activities')],
         ['Money Factory', route('admin.money-factory')],
         ['Language activities (hybrid)', route('admin.hybrid.activities')],
+        ['Referendums', route('admin.referendum.index')],
+        ['Holistonomy games', route('admin.learning.index', 'games')],
     ],
 ]) }};
 
@@ -537,6 +547,12 @@ function zvAdminCalendar(config) {
         },
 
         // weeks start on Monday, as in Spanish, French and German schools
+        // the school's holidays a day is in (App\Support\StudentCalendar::holidays)
+        free(date) { return config.holidays.find((h) => h.start <= date && date <= h.last) || null; },
+        get dayFree() {
+            const free = this.free(this.cursor);
+            return free ? this.say(T.holidays_until, { name: free.name, date: fmt(free.last, { day: 'numeric', month: 'long' }) }) : '';
+        },
         get weekNames() {
             const monday = parse('2026-11-02');
             return [0, 1, 2, 3, 4, 5, 6].map((i) => fmt(add(monday, i), { weekday: 'short' }));
@@ -553,8 +569,10 @@ function zvAdminCalendar(config) {
                 for (let i = 0; i < 7; i++, day = add(day, 1)) {
                     const date = iso(day);
                     const out = day.getUTCMonth() !== month;
+                    const free = this.free(date);
                     // the other months' days only show their number, as in the students' one
-                    days.push({ date, num: day.getUTCDate(), out, today: date === this.today,
+                    days.push({ date, num: day.getUTCDate(), out, today: date === this.today, free,
+                        freeName: free && !out && (free.start === date || i === 0 || day.getUTCDate() === 1) ? free.name : '',
                         due: out ? [] : groups.filter((g) => g.last === date) });
                 }
                 weeks.push({ key: days[0].date, days });
@@ -580,7 +598,7 @@ function zvAdminCalendar(config) {
             return [0, 1, 2, 3, 4, 5, 6].map((i) => {
                 const d = add(this.weekStart, i);
                 const date = iso(d);
-                return { date, name: fmt(d, { weekday: 'short' }), num: d.getUTCDate(), today: date === this.today, notes: this.notes(groups, date) };
+                return { date, name: fmt(d, { weekday: 'short' }), num: d.getUTCDate(), today: date === this.today, free: this.free(date), notes: this.notes(groups, date) };
             });
         },
         get weekBars() {
@@ -601,6 +619,8 @@ function zvAdminCalendar(config) {
         },
         notes(groups, date) {
             const notes = [];
+            const free = this.free(date);
+            if (free) notes.push({ key: 'free', head: free.name, text: T.no_class });
             const starting = groups.filter((g) => g.start === date);
             if (starting.length) notes.push({ key: 'new', head: T.new, text: starting.map((g) => g.title).join(', ') });
             const ending = groups.filter((g) => g.last === date);
@@ -746,5 +766,5 @@ function zvAdminCalendar(config) {
 }
 </script>
 {{-- the Admin layout doesn't load Alpine; the students' layout loads this same one --}}
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script defer src="{{ asset('libs/alpine/alpine-3.17.6.min.js') }}"></script>
 @endpush

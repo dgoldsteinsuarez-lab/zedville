@@ -2,6 +2,8 @@
 
 return [
     'lines' => [
+        'Transfer to a former citizen' => 'Transferencia a un antiguo ciudadano',
+        'Received from a former citizen' => 'Transferencia recibida de un antiguo ciudadano',
         'School Fees' => 'Cuota escolar',
         'Rent' => 'Alquiler',
         'Internet' => 'Internet',
@@ -9,6 +11,7 @@ return [
         'Utility - Water' => 'Recibo del agua',
         'City School' => 'Colegio de la ciudad',
         'Transportation' => 'Transporte',
+        'Taxi instead of the bus' => 'Taxi en vez del autobús',
         'Activities & Hobbies' => 'Actividades y aficiones',
         'School Lunch' => 'Comedor escolar',
         'Eating Out' => 'Comer fuera',

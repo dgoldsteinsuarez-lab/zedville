@@ -11,6 +11,12 @@
 |
 */
 
+// XAMPP's Apache on Windows answers with threads that share the environment, so two pages at once could lose
+// each other's .env settings ("Server Error" now and then). Keep them per request there; the server is Linux.
+if (PHP_OS_FAMILY === 'Windows' && PHP_SAPI !== 'cli') {
+    Illuminate\Support\Env::disablePutenv();
+}
+
 $app = new Illuminate\Foundation\Application(
     $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__)
 );

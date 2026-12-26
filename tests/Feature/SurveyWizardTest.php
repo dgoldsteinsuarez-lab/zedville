@@ -41,7 +41,39 @@ class SurveyWizardTest extends TestCase
         $this->assertSame('saver', ConsumerSurvey::profileType(150, 20, 0, 0, 0));
         $this->assertSame('balanced', ConsumerSurvey::profileType(150, 25, 80, 50, 0));
 
-        $this->assertSame(['needs' => 175.0, 'wants' => 290.0, 'total' => 465.0], ConsumerSurvey::needsWants(150, 25, 240, 50, 0));
+        // a taxi: what the bus costs is a need, the rest is comfort
+        $this->assertSame(['needs' => 255.0, 'wants' => 210.0, 'total' => 465.0], ConsumerSurvey::needsWants(150, 25, 240, 50, 0));
+    }
+
+    /** Daniel, 2026-12-25: "Is the consumer profile accurate? SO much in Wants?" - it left the bills out. */
+    public function test_the_profile_shows_the_whole_month_against_the_salary(): void
+    {
+        $student = $this->student();
+        $survey = ConsumerSurvey::create(['user_id' => $student->id, 'sid' => '1', 'diet' => 'vegetarian', 'groceries' => [['id' => 1, 'name' => 'Rice', 'total_price' => 122.95]],
+            'basket_cost' => 122.95, 'lunch' => 120, 'transport' => 240, 'activities' => 140, 'restaurants' => 140, 'total_cost' => 762.95, 'survey_month' => now()->format('M-Y')]);
+        $month = $survey->month();
+
+        // bills 1,720 + groceries + lunch + the bus; the taxi's comfort + activities + eating out
+        $this->assertSame([2042.95, 440.0, 1469.45, 3952.40], [$month['needs'], $month['wants'], $month['left'], $month['salary']]);
+        $this->assertSame(['needs' => 52, 'wants' => 11, 'left' => 37], $month['pct']);
+        $this->assertSame([80.0, 160.0], [$month['rows'][3]['need'], $month['rows'][3]['want']]);
+
+        $this->actingAs($student)->get(route('profile.edit'))->assertOk()
+            ->assertSee('The City Cruiser')->assertSee(zeds(2042.95))
+            ->assertSee('The bus costs ' . zeds(80) . '. The other ' . zeds(160) . ' is comfort.', false);
+    }
+
+    /** The bank says the same as the profile: the bus is a need, the taxi's comfort a want. */
+    public function test_a_taxi_is_paid_as_a_need_and_a_want(): void
+    {
+        $student = $this->student();
+        $this->actingAs($student)->postJson('/profile/storesurvey', [
+            'diet' => 'vegan', 'groceries' => [], 'basketCost' => 0, 'lunch' => 0, 'transport' => 240, 'activities' => 0, 'restaurants' => 0, 'totalCost' => 240,
+        ])->assertOk()->assertJsonPath('profile.type', 'cruiser')->assertJsonPath('profile.month.wants', 160);
+
+        $paid = fn () => Transaction1::where('user_id', $student->id)->where('type', 'debit')->whereIn('description', ['Transportation', ConsumerSurvey::COMFORT])
+            ->orderBy('id')->get()->map(fn ($line) => [$line->description, $line->category, (float) $line->amount])->all();
+        $this->assertSame([['Transportation', 'Needs', 80.0], [ConsumerSurvey::COMFORT, 'Wants', 160.0]], $paid());
     }
 
     public function test_settings_shows_the_new_survey_and_no_longer_loads_surveys_js(): void
