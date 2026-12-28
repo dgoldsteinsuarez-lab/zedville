@@ -8,8 +8,8 @@ use App\Models\CurriculumCategory;
 use App\Models\CurriculumItem;
 use App\Models\PisaProficiencyLevel;
 use App\Services\LearningActivities;
-use App\Services\PisaLeaderboardService;
 use App\Support\Learning;
+use App\Support\PerfectMonth;
 use App\Support\PisaPath;
 use App\Support\PisaRounds;
 use Illuminate\Support\Facades\Auth;
@@ -42,10 +42,10 @@ class PisaController extends Controller
 
     /**
      * The PISA page (Daniel, 2026-11-16: "more attractive, more friendly and bigger ... without losing the
-     * practical aspect"): what PISA is, the student's progress and what to do next, their place this month,
-     * and the levels as a staircase with how much of each they have done.
+     * practical aspect"): what PISA is, the student's progress and what to do next, their own month - never compared
+     * with anybody's (Daniel, 2026-12-26) -, and the levels as a staircase with how much of each they have done.
      */
-    public function index(PisaLeaderboardService $leaderboardService)
+    public function index()
     {
         $levels = PisaProficiencyLevel::orderBy('sort_order')->get();
         $category = $this->studentsPisaCategory();
@@ -56,10 +56,7 @@ class PisaController extends Controller
         $levelProgress = $levels->mapWithKeys(fn ($level) => [$level->id => PisaPath::progress($items->where('pisa_proficiency_level_id', $level->id), $best)]);
         $next = PisaPath::suggestion($items, $best);
 
-        $now = now();
-        $ranking = $category ? $leaderboardService->rankingFor($category->id, Auth::user()->sid, $now->month, $now->year) : collect();
-        $rank = $ranking->search(fn ($row) => $row['student']->id === Auth::id());
-        $rank = $rank === false ? null : $rank + 1;
+        $perfect = $category ? min(PerfectMonth::GOAL, PerfectMonth::count(Auth::id(), $category->id)) : 0;
 
         // A real PISA exam covers every level, so it has no level of its own -
         // it is listed on this page once an admin switches it on.
@@ -72,7 +69,7 @@ class PisaController extends Controller
         // the round their class has now comes before the path
         $mine = LearningActivities::toDo(Auth::user())->first(fn ($event) => str_starts_with($event->title, 'pisa-'));
 
-        return view('education.pisa.index', compact('levels', 'progress', 'levelProgress', 'next', 'rank', 'realExams', 'mine'));
+        return view('education.pisa.index', compact('levels', 'progress', 'levelProgress', 'next', 'perfect', 'realExams', 'mine'));
     }
 
     /**
@@ -121,47 +118,5 @@ class PisaController extends Controller
         $following = $index !== false ? $levels->get($index + 1) : null;
 
         return view('education.pisa.level', compact('pisaLevel', 'items', 'progress', 'previous', 'following'));
-    }
-
-    /**
-     * Daniel, 2026-10-21: "a Game Option, where they play alone or with
-     * other students of the same grade" - confirmed via AskUserQuestion as
-     * an async leaderboard (not real-time/turn-based multiplayer), so this
-     * is a live ranking query, not a new table or any new scoring logic.
-     *
-     * Scoped to the viewer's own school only now - PISA Practice became
-     * one global category later the same day ("independent from if a
-     * student is Junior, Rookie or else, they will have the same
-     * activities"), so every student in a school is already doing the
-     * exact same PISA content regardless of Grade Level, and ranking them
-     * together is correct, not a privacy concern. School-scoping itself
-     * is unchanged - ranking a student against a different school's
-     * children would still cut against this app's one clear existing
-     * convention (petitions, tutor/admin access already scoped to "your
-     * own school").
-     *
-     * "This month" matches the one other cross-student query in this app
-     * (MoodController's City Mood tab) and the app-wide participation_logs
-     * month/year reset convention.
-     */
-    public function leaderboard(PisaLeaderboardService $leaderboardService)
-    {
-        $category = $this->studentsPisaCategory();
-        $sid = Auth::user()->sid;
-        $now = now();
-
-        $leaderboard = $category
-            ? $leaderboardService->rankingFor($category->id, $sid, $now->month, $now->year)
-            : collect();
-
-        $myRank = $leaderboard->search(fn ($row) => $row['student']->id === Auth::id());
-
-        // The first three, and the student's own place: nobody else's points leave the server (a mark is only for the
-        // student, AEPD's guide for schools, November 2026). The average, only when it can't tell a classmate's.
-        return view('education.pisa.leaderboard', [
-            'top' => $leaderboard->take(3),
-            'mine' => $myRank === false ? null : ['rank' => $myRank + 1, 'total' => $leaderboard[$myRank]['total']],
-            'average' => $leaderboard->count() >= \App\Services\CityMood::MIN_STUDENTS ? (int) round($leaderboard->avg('total')) : null,
-        ]);
     }
 }

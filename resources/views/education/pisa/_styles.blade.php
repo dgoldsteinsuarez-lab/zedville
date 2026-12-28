@@ -48,7 +48,10 @@
     .zp-ring text { fill: #fff; font: 800 30px "Manrope", sans-serif; }
     .zp-ring .zp-ring-of { font-size: 15px; font-weight: 700; fill: #DDF7EE; }
     .zp-hero-card p { margin: 4px 0 0; font-size: 15px; color: #EAFBF4; }
-    .zp-hero-card .zp-rank { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .25); font-weight: 700; color: #fff; }
+    .zp-month { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .25); }
+    .zp-stars { display: block; font-size: 24px; line-height: 1.1; letter-spacing: 3px; color: #FFD66B; }
+    .zp-stars i { font-style: normal; color: rgba(255, 255, 255, .28); }
+    .zp-hero-card .zp-month p:first-of-type { font-weight: 700; color: #fff; }
 
     /* what PISA is, in three tiles */
     .zp-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }

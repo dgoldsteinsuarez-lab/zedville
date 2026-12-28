@@ -16,7 +16,7 @@
 @if ($bankAccount)
     <p><strong>{{ __('mail.bank-account-ready.summary') }}</strong></p>
     <ul>
-        <li><strong>{{ __('mail.bank-account-ready.balance') }}</strong> Ƶ{{ number_format((float) $bankAccount->primary_savings_account_amount, 2) }}</li>
+        <li><strong>{{ __('mail.bank-account-ready.balance') }}</strong> {{ zeds($bankAccount->primary_savings_account_amount) }}</li>
         <li><strong>{{ __('mail.bank-account-ready.number') }}</strong> XXXX-XXXX-XXXX-{{ substr((string) $bankAccount->primary_savings_account_number, -4) }}</li>
         <li><strong>{{ __('mail.bank-account-ready.card') }}</strong> XXXX-XXXX-XXXX-{{ substr((string) $bankAccount->card_number, -4) }}</li>
         <li><strong>{{ __('mail.bank-account-ready.latest') }}</strong> {{ __('mail.bank-account-ready.none') }}</li>

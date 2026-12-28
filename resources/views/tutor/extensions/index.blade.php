@@ -25,7 +25,7 @@
                         <select name="calendar_event_id" class="form-control" required>
                             <option value="">Select assignment</option>
                             @foreach ($events as $event)
-                                <option value="{{ $event->id }}" @selected(old('calendar_event_id') == $event->id)>
+                                <option value="{{ $event->id }}" @selected(old('calendar_event_id', $chosen['event']) == $event->id)>
                                     {{ \App\Support\CalendarTitle::forStudent($event->title) }} (due {{ $event->end?->format('d M Y') }})
                                 </option>
                             @endforeach
@@ -36,13 +36,13 @@
                         <select name="student_id" class="form-control" required>
                             <option value="">Select student</option>
                             @foreach ($students as $s)
-                                <option value="{{ $s->id }}" @selected(old('student_id') == $s->id)>{{ $s->nickname }} ({{ $s->name }})</option>
+                                <option value="{{ $s->id }}" @selected(old('student_id', $chosen['student']) == $s->id)>{{ $s->nickname ? $s->nickname . ' (' . $s->name . ')' : $s->name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div class="col-md-2">
                         <label class="form-label">New due date</label>
-                        <input type="date" name="extended_to" class="form-control" value="{{ old('extended_to') }}" required>
+                        <input type="date" name="extended_to" class="form-control" value="{{ old('extended_to', $chosen['event'] ? now()->addWeek()->toDateString() : '') }}" required>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Reason</label>

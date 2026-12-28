@@ -84,7 +84,7 @@
                                     <td valign="middle"><a class="theme-text-dark">{{$i}}</a></td>
                                     <td valign="middle">{{ $gradelist->grade->name ?? '— not assigned —' }}</td>
                                     <td valign="middle">{{ $gradelist->name }}@if ($gradelist->first_month)<div class="small text-muted">Month 1: {{ \Carbon\Carbon::parse($gradelist->first_month . '-01')->format('F Y') }}</div>@endif</td>
-                                    <td valign="middle">{{ $gradelist->tutors->pluck('nickname')->filter()->implode(', ') ?: '—' }}</td>
+                                    <td valign="middle">{{ $gradelist->tutors->pluck('display_name')->filter()->implode(', ') ?: '—' }}</td>
                                     <td valign="middle">{{ $gradelist->students_count }}</td>
                                     <td valign="middle">{{ $gradelist->classCode }} @include('admin.partials.join-link', ['class' => $gradelist])</td>
                                     <td valign="middle">

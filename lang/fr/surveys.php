@@ -160,7 +160,7 @@ return [
         'balanced' => ['title' => 'Le Citoyen équilibré ⚖️', 'text' => 'Tu mélanges tes besoins et quelques petits plaisirs de façon équilibrée.', 'tip' => 'Astuce : que tes envies ne dépassent pas 30 % de ton argent.'],
         'explorer' => ['title' => 'L\'Explorateur 🎨', 'text' => 'Les activités et les loisirs prennent une grande place dans ton mois - tu adores essayer de nouvelles choses !', 'tip' => 'Astuce : garde les activités que tu préfères ; elles coûtent vite cher.'],
         'foodie' => ['title' => 'Le Gourmand 🍕', 'text' => 'Manger dehors, c\'est ton truc ! Une bonne partie de ton argent part en bons repas.', 'tip' => 'Astuce : cuisiner à la maison deux fois par semaine fait économiser beaucoup.'],
-        'cruiser' => ['title' => 'Le Roi du taxi 🚕', 'text' => 'Tu aimes le confort et tu te déplaces en taxi. Confortable, mais cher !', 'tip' => 'Astuce : le bus te ferait économiser Ƶ160 par mois, et le vélo Ƶ230.'],
+        'cruiser' => ['title' => 'Le Roi du taxi 🚕', 'text' => 'Tu aimes le confort et tu te déplaces en taxi. Confortable, mais cher !', 'tip' => 'Astuce : le bus te ferait économiser 160 Ƶ par mois, et le vélo Ƶ230.'],
     ],
     'js' => [
         'groceries_failed' => "La liste de courses n'a pas pu être chargée. Reviens une étape en arrière et réessaie.",

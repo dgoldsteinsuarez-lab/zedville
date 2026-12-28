@@ -828,7 +828,7 @@
 
                                 <div class="budget-row total">
                                     <span>{{ __('shop.total') }}</span>
-                                    <span id="checkoutTotal">0 Z</span>
+                                    <span id="checkoutTotal">{{ zeds(0) }}</span>
                                 </div>
 
                                 <div class="checkout-box">
@@ -847,12 +847,12 @@
                                         <label id="addressLabel">{{ __('shop.delivery_address') }}</label>
                                         <div id="addressDisplay"
                                             style="font-size: 13px; color: #555; padding: 10px; background: #fff; border-radius: 8px; border: 1px dashed #ccc;">
-                                            {!! __('shop.own_address') !!}
+                                            {{ $user->address ?: __('shop.own_address') }}
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label>{{ __('shop.student_name') }}</label>
-                                        <input type="text" class="form-control" placeholder="Daniel Goldstein"
+                                        <input type="text" class="form-control" placeholder="{{ __('shop.student_name') }}"
                                             value="{{ $user->nickname }}">
                                     </div>
                                     <div class="form-group">
@@ -1006,6 +1006,7 @@
     <script>
         // Texts in the student's language (lang/<language>/shop.php).
         const T = @json(__('shop'));
+        T.own_address = @json(e($user->address ?: __('shop.own_address'))); // where this student lives in Zedville
         const t = (text, params) => Object.keys(params || {})
             .sort((a, b) => b.length - a.length)
             .reduce((s, name) => s.split(':' + name).join(params[name]), text);
@@ -1048,6 +1049,14 @@
 
         function formatZed(amount) {
             return Number(amount).toFixed(2);
+        }
+
+        // an amount the way the student's language writes money (App\Support\Money)
+        const MONEY = @json(\App\Support\Money::style());
+        function zeds(amount) {
+            const [whole, cents] = Number(amount).toFixed(2).split('.');
+            const number = whole.replace(/\B(?=(\d{3})+(?!\d))/g, MONEY.thou) + MONEY.dec + cents;
+            return MONEY.before ? 'Ƶ ' + number : number + '\u00A0Ƶ';
         }
 
         const INITIAL_BALANCE = {{ $lastBalance }};
@@ -1261,7 +1270,7 @@
             const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
             document.getElementById('sidebarBalance').textContent = formatZed(INITIAL_BALANCE - totalSpent);
-            document.getElementById('checkoutTotal').textContent = `${formatZed(totalSpent)} Z`;
+            document.getElementById('checkoutTotal').textContent = zeds(totalSpent);
 
             // items in the cart, against the task's range: green once it's right
             const countEl = document.getElementById('cartItemCount');
@@ -1304,7 +1313,7 @@
                             </div>
                         </div>
                         <div class="cart-item-actions">
-                            <div class="cart-item-price">${formatZed(item.price * item.quantity)} Z</div>
+                            <div class="cart-item-price">${zeds(item.price * item.quantity)}</div>
                             <button class="btn-remove-cart" onclick="removeCartItemCompletely(${item.id})" title="${T.remove_item}">×</button>
                         </div>
                     </div>
@@ -1344,7 +1353,7 @@
                 `;
 
             } else if (type === 'discretionary') {
-                display.innerHTML = T.discretionary_address;
+                display.innerHTML = T.own_address;
             }
         }
 

@@ -2,7 +2,6 @@
 
 return [
     'title' => 'PISA',
-    'leaderboard' => 'Tabla de clasificación',
     'what_is_pisa' => '¿Qué es PISA?',
     'explainer_p1' => 'PISA (el Programa para la Evaluación Internacional de Estudiantes) es una prueba internacional real que organiza la OCDE. La hacen alumnos de 15 años en decenas de países, normalmente en :grade. No solo mira lo que has memorizado: te plantea situaciones de la vida cotidiana y comprueba si sabes usar lo que sabes para resolverlas.',
     'explainer_grade' => '4.º de ESO',
@@ -14,16 +13,6 @@ return [
     'activity_count' => '{0} Sin actividades|{1} :count actividad|[2,*] :count actividades',
     'no_activities_for_your_grade' => 'Todavía no hay actividades en este nivel. Vuelve pronto.',
     'timed_play' => 'Jugar con tiempo',
-    'leaderboard_title' => 'Tabla de clasificación',
-    'leaderboard_explainer' => 'Tu mejor puntuación en cada actividad de PISA este mes, sumada y comparada con la de los demás alumnos de tu colegio. Juega solo cuando quieras: tu puntuación aparece aquí sola. Todos ven a los tres primeros; tu puesto solo lo ves tú. Los 3 primeros a final de mes ganan una bonificación FinHero.',
-    'no_one_played_yet' => 'Nadie ha jugado todavía una actividad de PISA este mes. ¡Empieza tú!',
-    'rank' => 'Posición',
-    'student' => 'Estudiante',
-    'score' => 'Puntuación',
-    'you' => 'tú',
-    'ranked_this_month' => 'Este mes estás en el puesto :rank.',
-    'leaderboard_average' => 'La media de tu colegio es de :points puntos.',
-    'join_leaderboard_hint' => 'Juega una actividad de PISA este mes para unirte a la tabla de clasificación.',
 
     // the PISA pages, bigger and friendlier (2026-11-16)
     'eyebrow' => 'OCDE · Competencia financiera',
@@ -40,7 +29,9 @@ return [
     'all_done' => '¡Todas las actividades perfectas! Juega con tiempo para superar tu puntuación.',
     'progress_done' => ':done de :total actividades hechas',
     'progress_perfect' => '{0} Ninguna perfecta todavía|{1} :count perfecta|[2,*] :count perfectas',
-    'your_rank' => 'Tu puesto este mes: :rank.º',
+    'month_count' => 'Este mes: :count de :goal perfectas',
+    'month_point' => 'Con :goal perfectas ganas 1 punto FinHero.',
+    'month_won' => '¡Ya tienes el punto FinHero de este mes!',
     'baseline' => 'Nivel básico OCDE',
     'level_done' => ':done/:total hechas',
     'questions_minutes' => '{1} :count pregunta · unos :minutes min|[2,*] :count preguntas · unos :minutes min',

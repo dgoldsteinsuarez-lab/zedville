@@ -18,10 +18,12 @@ use Illuminate\Support\Facades\DB;
  * logging in as a real user of that role shows its exact real rights with
  * no separate permission layer to build or keep in sync.
  *
- * start() is for the Super Admin (anyone) and, since 2026-12-22, the School
- * Admin (Daniel: "tener acceso a la plataforma de Tutor y Estudiante"): the
- * tutors and students of their own school only. Read-only for both
- * (BlockWritesWhileImpersonating). stop() deliberately is NOT in that group - while
+ * Who may look as whom is in may(): the Super Admin as anyone; since 2026-12-22 the
+ * School Admin (Daniel: "tener acceso a la plataforma de Tutor y Estudiante") as the
+ * tutors and students of their own school; since 2026-12-26 a tutor ("el tutor es
+ * importante y él ve todo") as the students of their own classes. Read-only for all
+ * (BlockWritesWhileImpersonating); a student's votes stay secret, and their mood
+ * when the school doesn't show it to its tutors. stop() deliberately is NOT in that group - while
  * impersonating a Student, the active session's role genuinely is a
  * Student, so the IsAdmin middleware would 403 it before this controller
  * ever ran. stop() is registered in routes/web.php under plain auth
@@ -33,7 +35,7 @@ class ImpersonateController extends Controller
     public function start(User $user)
     {
         $viewer = Auth::user();
-        abort_unless($viewer->isSuperAdmin() || self::ownSchool($viewer, $user), 403);
+        abort_unless(self::may($viewer, $user), 403);
         abort_if(session()->has('impersonator_id'), 403, 'Already viewing as someone else - return to your own account first.');
         abort_if($user->isSuperAdmin(), 403, 'Cannot view as another Super Admin.');
 
@@ -53,12 +55,16 @@ class ImpersonateController extends Controller
         return $user->isStudent() ? redirect('/dashboard') : redirect('/admin/dashboard');
     }
 
-    /** A School Admin looks at the tutors and the students of their own school. */
-    private static function ownSchool(User $viewer, User $user): bool
+    /** Whether someone from the staff may look at Zedville as this person. */
+    public static function may(User $viewer, User $user): bool
     {
-        return $viewer->isSchoolAdmin()
+        if ($viewer->isTutor()) {
+            return $user->isStudent() && $viewer->canManageStudent($user->id);
+        }
+
+        return $viewer->isSuperAdmin() || ($viewer->isSchoolAdmin()
             && ($user->isTutor() || $user->isStudent())
-            && (string) $viewer->sid !== '' && (string) $user->sid === (string) $viewer->sid;
+            && (string) $viewer->sid !== '' && (string) $user->sid === (string) $viewer->sid);
     }
 
     public function stop()
@@ -74,9 +80,11 @@ class ImpersonateController extends Controller
             ->limit(1)
             ->update(['ended_at' => now()]);
 
+        $seen = Auth::id();
         session()->forget('impersonator_id');
-        Auth::loginUsingId($impersonatorId);
+        $viewer = Auth::loginUsingId($impersonatorId);
 
-        return redirect('/admin/dashboard');
+        // a tutor goes on where they were: the student's page
+        return redirect($viewer && $viewer->isTutor() ? route('admin.tutor.my-students.show', $seen) : '/admin/dashboard');
     }
 }

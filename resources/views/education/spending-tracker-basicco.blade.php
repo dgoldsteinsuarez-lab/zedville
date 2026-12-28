@@ -686,7 +686,7 @@
 
                                 <div class="budget-row total">
                                     <span>{{ __('shop.total') }}</span>
-                                    <span id="checkoutTotal">0 Z</span>
+                                    <span id="checkoutTotal">Ƶ 0.00</span>
                                 </div>
 
                                 <div class="checkout-box">
@@ -706,12 +706,12 @@
                                         <label id="addressLabel">{{ __('shop.delivery_address') }}</label>
                                         <div id="addressDisplay"
                                             style="font-size: 13px; color: #555; padding: 10px; background: #fff; border-radius: 8px; border: 1px dashed #ccc;">
-                                            {!! __('shop.own_address') !!}
+                                            {{ $user->address ?: __('shop.own_address') }}
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label>{{ __('shop.student_name') }}</label>
-                                        <input type="text" class="form-control" placeholder="Daniel Goldstein"
+                                        <input type="text" class="form-control" placeholder="{{ __('shop.student_name') }}"
                                             value="{{ $user->display_name }}">
                                     </div>
 
@@ -850,6 +850,7 @@
     <script>
         // Texts in the student's language (lang/<language>/shop.php).
         const T = @json(__('shop'));
+        T.own_address = @json(e($user->address ?: __('shop.own_address'))); // where this student lives in Zedville
         const t = (text, params) => Object.keys(params || {})
             .sort((a, b) => b.length - a.length)
             .reduce((s, name) => s.split(':' + name).join(params[name]), text);
@@ -925,7 +926,7 @@
                                 <span class="item-name">${item.name}</span>
                             </div>
                             <div class="item-right" style="display:flex; align-items:center;">
-                                <span class="item-price">${item.price} Z</span>
+                                <span class="item-price">Ƶ ${Number(item.price).toFixed(2)}</span>
                                 <div class="item-controls">
                                     <button class="btn-mini btn-minus" onclick="removeltem(${item.id})">-</button>
                                     <span class="qty-badge" id="qty-${item.id}">${item.quantity}</span>
@@ -940,7 +941,7 @@
                             alt="${item.name}"
                             style="width:100%;height:auto;object-fit:cover;border-radius:6px;">
                             <div class="item-name">${item.name}</div>
-                            <div class="item-price">${item.price} Z</div>
+                            <div class="item-price">Ƶ ${Number(item.price).toFixed(2)}</div>
                             <div class="item-controls" style="justify-content:center; margin-top:10px;">
                                 <button class="btn-mini btn-minus" onclick="removeltem(${item.id})">-</button>
                                 <span class="qty-badge" id="qty-${item.id}">${item.quantity}</span>
@@ -1005,7 +1006,7 @@
             const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
             document.getElementById('sidebarBalance').textContent = INITIAL_BALANCE - totalSpent;
-            document.getElementById('checkoutTotal').textContent = `${totalSpent} Z`;
+            document.getElementById('checkoutTotal').textContent = `Ƶ ${Number(totalSpent).toFixed(2)}`;
             document.getElementById('itemCounter').textContent = `${totalItems}/${MAX_ITEMS}`;
             document.getElementById('payButton').disabled = cart.length === 0;
 
@@ -1026,7 +1027,7 @@
                                 </div>
                             </div>
                             <div class="cart-item-actions">
-                                <div class="cart-item-price">${item.price * item.quantity} Z</div>
+                                <div class="cart-item-price">Ƶ ${Number(item.price * item.quantity).toFixed(2)}</div>
                                 <button class="btn-remove-cart" onclick="removeCartItemCompletely(${item.id})" title="${T.remove_item}">×</button>
                             </div>
                         </div>
@@ -1064,7 +1065,7 @@
                     </select>
                 `;
             } else {
-                display.innerHTML = T.discretionary_address;
+                display.innerHTML = T.own_address;
             }
         }
         /*function processPayment() {
@@ -1075,8 +1076,8 @@
             }
 
             document.getElementById('deliveryMessage').innerHTML = `
-                Payment of <strong>${totalSpent} Z</strong> successful.<br>
-                Remaining Balance: <strong>${INITIAL_BALANCE - totalSpent} Z</strong>
+                Payment of <strong>Ƶ ${Number(totalSpent).toFixed(2)}</strong> successful.<br>
+                Remaining Balance: <strong>Ƶ ${Number(INITIAL_BALANCE - totalSpent).toFixed(2)}</strong>
             `;
             document.getElementById('overlay').classList.add('show');
 

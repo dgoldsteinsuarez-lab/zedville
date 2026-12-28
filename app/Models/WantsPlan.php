@@ -25,6 +25,7 @@ class WantsPlan extends Model
         if (!$translated || app()->getLocale() === 'en') {
             return $english;
         }
+        $translated = \App\Support\ContentTranslations::symbolAfter($translated); // "Ƶ 130" is written "130 Ƶ" in es, fr and de
 
         return \App\Support\Hybrid::on() ? \App\Support\Hybrid::mix($translated, $english) : $translated;
     }

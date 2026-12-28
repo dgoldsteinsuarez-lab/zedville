@@ -100,6 +100,17 @@ consumer survey. None of them deletes anything a school has written.
   server's first. The root `.htaccess` stays as it is on the server.
 - After the migrations: Admin > (level) > Automation still shows each class's months, with its course and minutes.
 
+**The tutor sees everything, no PISA ranking, who runs Zedville (27 December 2026):** two migrations,
+`2026_12_27_100000_a_company_can_run_zedville` (four columns in `legal_details`: person or company, registry, who signs) and
+`2026_12_27_110000_a_time_that_happened_stays` (the log of "See Zedville as" keeps when it began).
+- Delete these three files on the server, they are gone from the branch: `app/Console/Commands/AwardPisaLeaderboardBonus.php`,
+  `app/Services/PisaLeaderboardService.php`, `resources/views/education/pisa/leaderboard.blade.php`.
+- `App\Support\Legal::VERSION` is the day of the deployment. Once schools have signed, a new version asks them to sign again,
+  and they are told 30 days before.
+- The monthly donation counts for the Engagement badge from now on. If the month's badges were already written (last day,
+  23:59), write them again: `php artisan badges:calculate-monthly --month=12 --year=2026`.
+- A class with the Automation already on keeps the months it has; "Turn it on" again gives it the new mix.
+
 Then clear caches:
 
     php artisan config:clear && php artisan route:clear && php artisan view:clear
@@ -141,8 +152,8 @@ Log in as each role and check:
       students, connect a mailbox of zedville.com at the hosting company, or stay with the tutor's click.
 
 ## 6c. Privacy (once, and before any real student)
-- [ ] The Super Admin writes who runs Zedville in Admin > Users > Privacy and contracts: name, address, country, e-mail.
-      Until then the legal notice, the privacy policy and the contract show a gap in square brackets.
+- [ ] The Super Admin writes who runs Zedville in Admin > Users > Privacy and contracts: a person, or a company or association
+      that is already registered. Until then the public legal pages say that Zedville is being tested, and no school can sign.
 - [ ] Look at the headers on the live site (`curl -sI https://zedville.com/login`): `content-security-policy` with
       `default-src 'self'`, `strict-transport-security`, `x-content-type-options`, `referrer-policy`. The hosting company
       adds its own `content-security-policy: upgrade-insecure-requests`; the two together are fine.

@@ -43,7 +43,7 @@ class AdminDashboardController extends Controller
                 ->when($own, fn ($q) => $q->whereHas('classes', fn ($q) => $q->whereIn('classes.id', $own)))
                 ->get()
                 ->map(function ($grade) {
-                    $grade->tutor_names = $grade->classes->flatMap(fn ($c) => $c->tutors)->pluck('nickname')->filter()->unique()->values();
+                    $grade->tutor_names = $grade->classes->flatMap(fn ($c) => $c->tutors)->pluck('display_name')->filter()->unique()->values();
                     $grade->students_count = $grade->classes->sum('students_count');
                     return $grade;
                 })
@@ -206,7 +206,7 @@ private function schoolScoped($query)
  */
 public function grade(Request $request)
 {
-    $query = $this->schoolScoped(SchoolClass::with(['grade.level', 'tutors:users.id,users.nickname']))
+    $query = $this->schoolScoped(SchoolClass::with(['grade.level', 'tutors:users.id,users.name,users.nickname']))
         ->withCount(['students']);
 
     if ($request->filled('search')) {

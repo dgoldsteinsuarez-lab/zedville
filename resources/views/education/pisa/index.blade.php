@@ -29,7 +29,6 @@
                 @endif
                 <a href="{{ route('pisa.rounds') }}" class="zp-btn zp-btn-ghost">🗂️ {{ __('pisa_rounds.button') }}</a>
                 <a href="{{ route('academy.maths.lesson', 'pisa') }}" class="zp-btn zp-btn-ghost">🧮 {{ __('maths.pisa') }}</a>
-                <a href="{{ route('pisa.leaderboard') }}" class="zp-btn zp-btn-ghost">🏆 {{ __('pisa.leaderboard') }}</a>
             </div>
             <p class="zp-next">
                 @if ($mine)
@@ -50,7 +49,13 @@
             </svg>
             <p>{{ __('pisa.progress_done', ['done' => $progress['done'], 'total' => $progress['total']]) }}</p>
             <p>⭐ {{ trans_choice('pisa.progress_perfect', $progress['perfect'], ['count' => $progress['perfect']]) }}</p>
-            <p class="zp-rank">{{ $rank ? __('pisa.your_rank', ['rank' => $rank]) : __('pisa.join_leaderboard_hint') }}</p>
+            {{-- the student's own month (App\Support\PerfectMonth): five perfect ones give a FinHero point --}}
+            @php $goal = \App\Support\PerfectMonth::GOAL; @endphp
+            <div class="zp-month">
+                <span class="zp-stars" aria-hidden="true">{{ str_repeat('★', $perfect) }}<i>{{ str_repeat('★', $goal - $perfect) }}</i></span>
+                <p>{{ __('pisa.month_count', ['count' => $perfect, 'goal' => $goal]) }}</p>
+                <p>{{ $perfect >= $goal ? __('pisa.month_won') : __('pisa.month_point', ['goal' => $goal]) }}</p>
+            </div>
         </div>
     </section>
 

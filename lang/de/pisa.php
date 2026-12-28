@@ -2,7 +2,6 @@
 
 return [
     'title' => 'PISA',
-    'leaderboard' => 'Rangliste',
     'what_is_pisa' => 'Was ist PISA?',
     'explainer_p1' => 'PISA (das Programme for International Student Assessment) ist ein echter internationaler Test der OECD. 15-Jährige schreiben ihn in Dutzenden von Ländern, meistens in der :grade. Er prüft nicht nur, was du auswendig gelernt hast: Er stellt dir Situationen aus dem Alltag und schaut, ob du dein Wissen anwenden kannst, um sie zu lösen.',
     'explainer_grade' => '10. Klasse',
@@ -14,16 +13,6 @@ return [
     'activity_count' => '{0} Keine Aktivitäten|{1} :count Aktivität|[2,*] :count Aktivitäten',
     'no_activities_for_your_grade' => 'Auf dieser Stufe gibt es noch keine Aktivitäten. Schau bald wieder vorbei.',
     'timed_play' => 'Auf Zeit spielen',
-    'leaderboard_title' => 'Rangliste',
-    'leaderboard_explainer' => 'Dein bestes Ergebnis bei jeder PISA-Aktivität in diesem Monat, zusammengezählt und verglichen mit den anderen Schülern deiner Schule. Spiel allein, wann du willst: Dein Ergebnis erscheint hier von selbst. Alle sehen die ersten drei; deinen eigenen Platz siehst nur du. Die besten 3 am Monatsende bekommen einen FinHero-Bonus.',
-    'no_one_played_yet' => 'In diesem Monat hat noch niemand eine PISA-Aktivität gespielt. Mach den Anfang!',
-    'rank' => 'Platz',
-    'student' => 'Schüler',
-    'score' => 'Punkte',
-    'you' => 'du',
-    'ranked_this_month' => 'Du bist diesen Monat auf Platz :rank.',
-    'leaderboard_average' => 'Der Durchschnitt deiner Schule liegt bei :points Punkten.',
-    'join_leaderboard_hint' => 'Spiel diesen Monat eine PISA-Aktivität, um in die Rangliste zu kommen.',
 
     // the PISA pages, bigger and friendlier (2026-11-16)
     'eyebrow' => 'OECD · Finanzkompetenz',
@@ -40,7 +29,9 @@ return [
     'all_done' => 'Alle Aktivitäten fehlerfrei! Spiel auf Zeit und schlag dein Ergebnis.',
     'progress_done' => ':done von :total Aktivitäten erledigt',
     'progress_perfect' => '{0} Noch keine fehlerfrei|{1} :count fehlerfrei|[2,*] :count fehlerfrei',
-    'your_rank' => 'Dein Platz diesen Monat: :rank.',
+    'month_count' => 'Diesen Monat: :count von :goal fehlerfrei',
+    'month_point' => 'Mit :goal fehlerfreien bekommst du 1 FinHero-Punkt.',
+    'month_won' => 'Den FinHero-Punkt für diesen Monat hast du!',
     'baseline' => 'Grundkompetenz (OECD)',
     'level_done' => ':done/:total erledigt',
     'questions_minutes' => '{1} :count Frage · etwa :minutes Min.|[2,*] :count Fragen · etwa :minutes Min.',

@@ -370,7 +370,12 @@ const BudgetingActivity = () => {
     const totals = calculateTotals();
 
     const formatCurrency = (amount) => {
-        return amount ? 'Ƶ' + Number(amount).toLocaleString(LANG, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
+        if (!amount) return '';
+        // the way the student's language writes money (App\Support\Money): Ƶ 3,952.40 / 3.952,40 Ƶ
+        const M = window.ZV_MONEY || { dec: '.', thou: ',', before: true };
+        const [whole, cents] = Number(amount).toFixed(2).split('.');
+        const number = whole.replace(/\B(?=(\d{3})+(?!\d))/g, M.thou) + M.dec + cents;
+        return M.before ? 'Ƶ ' + number : number + '\u00A0Ƶ';
     };
 
     const resetActivity = () => {

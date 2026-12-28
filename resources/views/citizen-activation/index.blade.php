@@ -5,7 +5,7 @@
      and the mission briefing (the activation steps and the real-life
      skills they train). Full-screen, outside the profile layout. --}}
 @php
-    $z = fn ($v, $d = 2) => 'Ƶ' . number_format($v, $d);
+    $z = fn ($v, $d = 2) => $d ? zeds($v) : \App\Support\Money::short($v);
     $cheap = 60;
     $pricey = 180;
     $mayorLines = [

@@ -22,7 +22,7 @@
                 <span class="text-muted small">
                     @include('admin.partials.join-link', ['class' => $class, 'text' => 'Copy the sign-up link'])
                     Tutor{{ $class->tutors->count() > 1 ? 's' : '' }}:
-                    {{ $class->tutors->pluck('nickname')->filter()->implode(', ') ?: 'None assigned' }}
+                    {{ $class->tutors->pluck('display_name')->filter()->implode(', ') ?: 'None assigned' }}
                 </span>
             </div>
             {{-- The class language starts as the Grade's choice; the Tutor can
@@ -56,9 +56,9 @@
                             <tr>
                                 <th>Nickname</th>
                                 <th>Name and e-mail</th>
-                                <th>Citizen ID</th>
+                                <th>Last visit</th>
+                                <th>This month</th>
                                 <th>Balance</th>
-                                <th>Activities this month</th>
                                 <th>Engagement</th>
                                 <th>FinHero</th>
                                 <th>PISA practice</th>
@@ -68,14 +68,23 @@
                         </thead>
                         <tbody>
                             @foreach ($class->students as $student)
-                                @php $s = $student->summary; @endphp
+                                @php
+                                    $s = $student->summary;
+                                    $work = $s['work'];
+                                    $visit = $student->loginTime ? \Carbon\Carbon::parse($student->loginTime) : null;
+                                @endphp
                                 <tr>
                                     <td>{{ $student->nickname }}</td>
                                     {{-- without a family name, the e-mail says who it is --}}
-                                    <td>{{ $student->name }}<br><small class="text-muted">{{ $student->email }}</small></td>
-                                    <td>{{ $student->citizenId }}</td>
-                                    <td>{{ number_format($s['balance'], 2) }} zeds</td>
-                                    <td>{{ $s['activities_this_month'] }}</td>
+                                    <td>{{ $student->name }}<br><small class="text-muted">{{ $student->email }} &middot; {{ $student->citizenId }}</small></td>
+                                    <td class="text-nowrap">{{ !$visit ? 'never' : ($visit->isToday() ? 'today' : ($visit->isYesterday() ? 'yesterday' : $visit->format('j M'))) }}</td>
+                                    {{-- Required done of those given; the late ones in red (App\Services\StudentWork) --}}
+                                    <td class="text-nowrap">
+                                        @if ($work['required'])<strong style="color: {{ $work['required_done'] === $work['required'] ? '#075E45' : 'inherit' }}">{{ $work['required_done'] }} of {{ $work['required'] }}</strong> required @else — @endif
+                                        @if ($work['late'])<br><small style="color: #8C1D18; font-weight: 700">{{ $work['late'] }} not done in time</small>@endif
+                                        @if ($work['optional'])<br><small class="text-muted">{{ $work['optional_done'] }} of {{ $work['optional'] }} optional</small>@endif
+                                    </td>
+                                    <td class="text-nowrap">{{ number_format($s['balance'], 2) }} zeds</td>
                                     <td>
                                         <span class="badge" style="background:{{ $s['engagement_meta']['color'] }}; color:{{ $s['engagement_meta']['text'] }};">
                                             {{ $s['engagement_meta']['emoji'] }} {{ $s['engagement_meta']['label'] }}

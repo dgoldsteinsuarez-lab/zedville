@@ -48,7 +48,7 @@
                                             <div class="flex items-center justify-between">
                                                 <div class="leftpanel">
                                                     <h5 class="text-base font-semibold text-black singlelineTxt">{{ $mail->subject }}</h5>
-                                                    <p class="text-xs leading-[18px] singlelineTxt">{{ Str::limit(\App\Support\Hybrid::side(strip_tags($mail->content), 'target'), 100) }}</p>
+                                                    <p class="text-xs leading-[18px] singlelineTxt">{{ Str::limit(html_entity_decode(\App\Support\Hybrid::side(strip_tags($mail->content), 'target'), ENT_QUOTES | ENT_HTML5), 100) }}</p>
                                                 </div>
                                                 <div class="datepanel text-xs text-[#5C5C5C]">
                                                     <span class="time block">{{ $mail->created_at->isoFormat('LT') }}</span>

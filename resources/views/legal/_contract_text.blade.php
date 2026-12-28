@@ -3,6 +3,9 @@
 @php
     $contract = $contract ?? null;
     $c = __('legal.contract');
+    // a company signs through somebody, who is only named in the school's own copy
+    $owner = \App\Models\LegalDetail::current();
+    $signer = $owner->isCompany() && $contract ? [':signer_position' => $owner->signer_position, ':signer' => $owner->signer_name] : null;
     $h = fn (string $line) => \App\Support\Legal::html($line, $facts, $language);
     $blank = fn (?string $value, string $key) => $value ?: __("legal.blank.$key");
     $person = $contract?->signer_name ? implode(', ', array_filter([$contract->signer_name, $contract->signer_position, $contract->signer_email])) : null;
@@ -31,8 +34,9 @@
 <table class="lg-table is-rows"><tbody>
     <tr><th scope="row">{{ $c['parties']['name'] }}</th><td>{{ $h(':owner') }}</td></tr>
     <tr><th scope="row">{{ $c['parties']['address'] }}</th><td>{{ $h(':address') }}</td></tr>
-    <tr><th scope="row">{{ $c['parties']['contact'] }}</th><td>{{ $h(':email') }}</td></tr>
-    <tr><th scope="row">{{ $c['parties']['signed'] }}</th><td>{{ $h($c['parties']['offered']) }}</td></tr>
+    @foreach (['tax_id', 'registry'] as $detail)@if ($owner->$detail)<tr><th scope="row">{{ __("legal.notice.owner.$detail") }}</th><td>{{ $owner->$detail }}</td></tr>@endif @endforeach
+    <tr><th scope="row">{{ $c['parties']['contact'] }}</th><td>{{ $h($signer ? strtr(':signer, :signer_position, :email', $signer) : ':email') }}</td></tr>
+    <tr><th scope="row">{{ $c['parties']['signed'] }}</th><td>{{ $h($signer ? strtr($c['parties']['offered_for'], $signer) : $c['parties']['offered']) }}@if ($owner->isCompany() && !$signer) {{ $c['parties']['signer_in_copy'] }}@endif</td></tr>
 </tbody></table>
 @foreach (['processing', 'measures'] as $annex)
 <h2 id="{{ $annex }}">{{ $c[$annex]['title'] }}</h2>

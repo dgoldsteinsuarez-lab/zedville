@@ -71,10 +71,10 @@ class ContentTranslationsTest extends TestCase
     public function test_amounts_are_written_the_local_way(): void
     {
         app()->setLocale('es');
-        $this->assertSame('Ƶ 1.800,00', ContentTranslations::get('curriculum', 'Ƶ 1,800.00'));
+        $this->assertSame("1.800,00\u{00A0}Ƶ", ContentTranslations::get('curriculum', 'Ƶ 1,800.00'));
         $this->assertSame('15 %', ContentTranslations::get('curriculum', '15%'));
         app()->setLocale('fr');
-        $this->assertSame('Ƶ 1 800,00', ContentTranslations::get('curriculum', 'Ƶ 1,800.00'));
+        $this->assertSame("1 800,00\u{00A0}Ƶ", ContentTranslations::get('curriculum', 'Ƶ 1,800.00'));
         app()->setLocale('en');
         $this->assertSame('Ƶ 1,800.00', ContentTranslations::get('curriculum', 'Ƶ 1,800.00'));
     }

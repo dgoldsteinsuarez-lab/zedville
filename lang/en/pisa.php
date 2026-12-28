@@ -2,7 +2,6 @@
 
 return [
     'title' => 'PISA',
-    'leaderboard' => 'Leaderboard',
     'what_is_pisa' => 'What is PISA?',
     'explainer_p1' => 'PISA (the Programme for International Student Assessment) is a real international test run by the OECD. 15-year-olds in dozens of countries take it, usually in :grade. It doesn\'t just check what you have memorised: it gives you everyday situations and sees whether you can use what you know to deal with them.',
     'explainer_grade' => 'Grade 10',
@@ -14,16 +13,6 @@ return [
     'activity_count' => '{0} No activities|{1} :count activity|[2,*] :count activities',
     'no_activities_for_your_grade' => 'There are no activities at this level yet. Come back soon.',
     'timed_play' => 'Play timed',
-    'leaderboard_title' => 'Leaderboard',
-    'leaderboard_explainer' => 'Your best score in each PISA activity this month, added up and compared with the other students at your school. Play on your own whenever you like: your score appears here by itself. Everyone sees the first three; only you see your own place. The top 3 at the end of the month win a FinHero bonus.',
-    'no_one_played_yet' => 'Nobody has played a PISA activity this month yet. Be the first!',
-    'rank' => 'Rank',
-    'student' => 'Student',
-    'score' => 'Score',
-    'you' => 'you',
-    'ranked_this_month' => "You're ranked #:rank this month.",
-    'leaderboard_average' => 'The average of your school is :points points.',
-    'join_leaderboard_hint' => 'Play a PISA activity this month to join the leaderboard.',
 
     // the PISA pages, bigger and friendlier (2026-11-16)
     'eyebrow' => 'OECD · Financial literacy',
@@ -40,7 +29,9 @@ return [
     'all_done' => 'Every activity is perfect! Play against the clock to beat your score.',
     'progress_done' => ':done of :total activities done',
     'progress_perfect' => '{0} No perfect scores yet|{1} :count perfect score|[2,*] :count perfect scores',
-    'your_rank' => 'Your place this month: #:rank',
+    'month_count' => 'This month: :count of :goal perfect',
+    'month_point' => 'Get :goal perfect and win 1 FinHero point.',
+    'month_won' => 'You have won this month\'s FinHero point!',
     'baseline' => 'OECD baseline',
     'level_done' => ':done/:total done',
     'questions_minutes' => '{1} :count question · about :minutes min|[2,*] :count questions · about :minutes min',

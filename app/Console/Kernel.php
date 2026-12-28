@@ -60,15 +60,6 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping()
             ->runInBackground();
 
-        // PISA leaderboard month-end bonus (bugs.md, 2026-10-21) - same
-        // month-end slot as the badge calculation above, not a separate
-        // cron entry for "things that happen when the month ends."
-        $schedule->command('pisa:award-leaderboard-bonus')
-            ->lastDayOfMonth('23:59')
-            ->name('pisa-award-leaderboard-bonus')
-            ->withoutOverlapping()
-            ->runInBackground();
-
         // The plan of the month's payments on their Saturdays (2026-10-31), and
         // those waiting for money (2026-11-02).
         $schedule->command('plans:charge')

@@ -802,7 +802,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label>Student Name</label>
-                                        <input type="text" class="form-control" placeholder="Daniel Goldstein"
+                                        <input type="text" class="form-control" placeholder="{{ __('shop.student_name') }}"
                                             value="{{ $user->display_name }}">
                                     </div>
                                     <div class="form-group">

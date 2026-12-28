@@ -10,9 +10,12 @@ use App\Models\MoodLog;
 use App\Models\StudentBadgeRecord;
 use App\Models\Transaction1;
 use App\Models\User;
+use App\Models\WantsPlanChoice;
 use App\Services\BadgeCalculatorService;
 use App\Services\CityMood;
 use App\Services\FinheroBadgeCalculatorService;
+use App\Services\StudentWork;
+use App\Services\WantsPlanService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -26,10 +29,10 @@ class TutorStudentController extends Controller
      * class (approving petitions, granting extensions, etc. per the Admin
      * Roles & Permissions doc) — never shown to students themselves.
      *
-     * Each student also gets a one-glance summary (activities this month,
-     * Engagement badge, FinHero badge) batch-loaded for the
-     * whole class at once — not per student — so a Tutor can scan the
-     * table and only click into a student when something looks off.
+     * Each student also gets a one-glance summary (last visit, activities
+     * of this month done and late, Engagement badge, FinHero badge, PISA)
+     * batch-loaded for the whole class at once — not per student — so a Tutor
+     * can scan the table and only click into a student when something looks off.
      */
     public function index(Request $request, BadgeCalculatorService $engagementCalc, FinheroBadgeCalculatorService $finheroCalc)
     {
@@ -49,14 +52,14 @@ class TutorStudentController extends Controller
                 User::where('role', 4)
                     ->where('grade', $class->id)
                     ->orderBy('name')
-                    ->get(['id', 'name', 'nickname', 'email', 'citizenId', 'grade', 'preferred_language', 'tutor_language', 'tutor_language_level', 'created_at'])
+                    ->get(['id', 'name', 'nickname', 'email', 'citizenId', 'grade', 'preferred_language', 'tutor_language', 'tutor_language_level', 'loginTime', 'sid', 'created_at'])
                     ->each->setRelation('gradeRelation', $class)
             );
         }
 
-        $studentIds = $classes->flatMap(fn ($c) => $c->students->pluck('id'))->unique()->values();
+        $students = $classes->flatMap(fn ($c) => $c->students)->unique('id')->values();
 
-        $summaries = $this->summariesFor($studentIds, $engagementCalc, $finheroCalc);
+        $summaries = $this->summariesFor($students, $engagementCalc, $finheroCalc);
 
         foreach ($classes as $class) {
             foreach ($class->students as $student) {
@@ -72,10 +75,10 @@ class TutorStudentController extends Controller
     }
 
     /**
-     * One aggregated snapshot for a single student — Engagement badge
-     * history, FinHero badge history, this month's activity completions,
-     * (and recent mood, where the school wants it) — so a Tutor gets the "most important information"
-     * in one place instead of hunting across separate admin badge pages.
+     * Everything about one student in one place (Daniel, 2026-12-26: "el tutor es
+     * importante y él ve todo"): this month's activities and how each is going, the
+     * money, everything done and learned, PISA, exams, badges, and the mood where the
+     * school wants it. The rest is one click away: "See Zedville as" the student.
      */
     public function show(Request $request, int $studentId, BadgeCalculatorService $engagementCalc, FinheroBadgeCalculatorService $finheroCalc)
     {
@@ -92,16 +95,18 @@ class TutorStudentController extends Controller
         $finheroHistory = FinheroBadgeRecord::forStudent($studentId)->forYear($finheroYear)
             ->orderBy('year')->orderBy('month')->get();
 
-        $activitiesThisMonth = DB::table('activity_completions')
-            ->where('student_id', $studentId)
-            ->whereBetween('completed_at', [now()->startOfMonth(), now()->endOfMonth()])
-            ->count();
+        $month = StudentWork::month(collect([$student]))[$studentId];
+        $everything = StudentWork::everything($student);
+        $questions = StudentWork::questions($student);
 
         // only in a school that has asked for it (App\Models\SchoolDomain::MOOD)
         $seesMoods = CityMood::tutorsSee($student);
         $moodHistory = $seesMoods ? MoodLog::where('user_id', $studentId)->latest('id')->limit(14)->get()->reverse()->values() : collect();
 
-        $balance = Transaction1::where('user_id', $studentId)->latest('id')->value('balance') ?? 0;
+        $movements = Transaction1::where('user_id', $studentId)->latest('id')->limit(12)->get();
+        $balance = $movements->first()->balance ?? 0;
+        $plan = WantsPlanChoice::with('plan')->where('user_id', $studentId)->where('month', WantsPlanService::month())->first();
+        $planPending = !$plan && WantsPlanService::needsChoice($student);
 
         // This month's budget from the bank's own statement (bank review,
         // 2026-10-29: it read bank_statements, which only the first month
@@ -136,12 +141,17 @@ class TutorStudentController extends Controller
 
         $pisaPractice = $this->pisaPractice(collect([$studentId]));
 
-        return view('tutor.students.show', compact(
+        return view('tutor.students.show', ['viewer' => $request->user()] + compact(
             'student',
             'pisaPractice',
             'engagementHistory',
             'finheroHistory',
-            'activitiesThisMonth',
+            'month',
+            'everything',
+            'questions',
+            'movements',
+            'plan',
+            'planPending',
             'moodHistory',
             'seesMoods',
             'balance',
@@ -153,7 +163,7 @@ class TutorStudentController extends Controller
 
     /**
      * The PISA practice of some students: one row per student and activity, with the best result and how many tries, the
-     * latest first. Tutors see it all; the first three places are only for the classmates (Daniel, 2026-12-26).
+     * latest first. Tutors see it all; a student only sees their own (Daniel, 2026-12-26).
      */
     private function pisaPractice($studentIds): \Illuminate\Support\Collection
     {
@@ -170,23 +180,18 @@ class TutorStudentController extends Controller
 
     /**
      * Batch-load the overview summary (current month only) for a set of
-     * student ids in a fixed number of queries, regardless of class size.
+     * students in a fixed number of queries, regardless of class size.
      */
-    private function summariesFor($studentIds, BadgeCalculatorService $engagementCalc, FinheroBadgeCalculatorService $finheroCalc): array
+    private function summariesFor($students, BadgeCalculatorService $engagementCalc, FinheroBadgeCalculatorService $finheroCalc): array
     {
-        if ($studentIds->isEmpty()) {
+        if ($students->isEmpty()) {
             return [];
         }
 
+        $studentIds = $students->pluck('id');
         $month = now()->month;
         $year = now()->year;
-
-        $activityCounts = DB::table('activity_completions')
-            ->whereIn('student_id', $studentIds)
-            ->whereBetween('completed_at', [now()->startOfMonth(), now()->endOfMonth()])
-            ->groupBy('student_id')
-            ->select('student_id', DB::raw('count(*) as total'))
-            ->pluck('total', 'student_id');
+        $work = StudentWork::month($students);
 
         $engagementBadges = StudentBadgeRecord::whereIn('student_id', $studentIds)
             ->forMonth($month, $year)
@@ -219,7 +224,7 @@ class TutorStudentController extends Controller
             $mood = $latestMoods->get($id);
 
             $summaries[$id] = [
-                'activities_this_month' => (int) ($activityCounts[$id] ?? 0),
+                'work' => StudentWork::counts($work[$id]),
                 'engagement_badge' => $engagement ? $engagement->effective_monthly_badge : 'NONE',
                 'engagement_meta' => StudentBadgeRecord::BADGE_META[$engagement ? $engagement->effective_monthly_badge : 'NONE'],
                 'finhero_badge' => $finhero ? $finhero->effective_monthly_badge : 'NONE',
@@ -237,7 +242,7 @@ class TutorStudentController extends Controller
     private function emptySummary(): array
     {
         return [
-            'activities_this_month' => 0,
+            'work' => StudentWork::counts(collect()),
             'engagement_badge' => 'NONE',
             'engagement_meta' => StudentBadgeRecord::BADGE_META['NONE'],
             'finhero_badge' => 'NONE',

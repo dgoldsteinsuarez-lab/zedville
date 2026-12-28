@@ -11,6 +11,7 @@ use App\Models\ExamSession;
 use App\Services\FinheroPointService;
 use App\Services\ParticipationService;
 use App\Support\Level;
+use App\Support\PerfectMonth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -290,20 +291,8 @@ class AcademyController extends Controller
                 ->where('year', now()->year)
                 ->exists();
 
-            if (!$alreadyAwardedThisMonth) {
-                $perfectItemsThisCategoryThisMonth = CurriculumAttempt::query()
-                    ->join('curriculum_items', 'curriculum_items.id', '=', 'curriculum_attempts.item_id')
-                    ->where('curriculum_attempts.student_id', Auth::id())
-                    ->where('curriculum_items.category_id', $item->category_id)
-                    ->whereColumn('curriculum_attempts.score', 'curriculum_attempts.total_questions')
-                    ->whereYear('curriculum_attempts.completed_at', now()->year)
-                    ->whereMonth('curriculum_attempts.completed_at', now()->month)
-                    ->distinct()
-                    ->count('curriculum_attempts.item_id');
-
-                if ($perfectItemsThisCategoryThisMonth > 4) {
-                    app(FinheroPointService::class)->addPoints(Auth::id(), 'activity', $categoryKey, 1);
-                }
+            if (!$alreadyAwardedThisMonth && PerfectMonth::count(Auth::id(), $item->category_id) >= PerfectMonth::GOAL) {
+                app(FinheroPointService::class)->addPoints(Auth::id(), 'activity', $categoryKey, 1);
             }
         }
 

@@ -174,76 +174,34 @@ class PisaControllerTest extends TestCase
     }
 
     /**
-     * Daniel, 2026-10-21: "a Game Option, where they play alone or with
-     * other students of the same grade" - confirmed as an async
-     * leaderboard. Scoped to the viewer's own school only now - Grade
-     * Level no longer matters since every student does the same PISA
-     * content (see PisaController::leaderboard() for why).
+     * Nobody is compared with anybody (Daniel, 2026-12-26: «no hace falta que los alumnos vean los tres primeros de PISA,
+     * es independiente para cada uno»): the page shows the student's own month - five perfect ones give a FinHero point.
      */
-    public function test_the_leaderboard_ranks_students_in_the_same_school_regardless_of_grade_level(): void
+    public function test_the_pisa_page_shows_only_the_students_own_month(): void
     {
         $pisaLevel = PisaProficiencyLevel::where('name', 'Level 1')->first();
-        $item = CurriculumItem::create([
-            'category_id' => $this->pisaCategory()->id, 'title' => 'Scam check', 'type' => 'quiz',
-            'pisa_proficiency_level_id' => $pisaLevel->id, 'sort_order' => 1,
-        ]);
-
-        $viewer = $this->studentAtLevel('Rookie', sid: 1);
-        $schoolmateAtAnotherLevel = $this->studentAtLevel('Intermediate', sid: 1);
-        $otherSchoolStudent = $this->studentAtLevel('Rookie', sid: 2);
-
-        $this->completeQuiz($viewer, $item, 1);
-        $this->completeQuiz($schoolmateAtAnotherLevel, $item, 1);
-        $this->completeQuiz($otherSchoolStudent, $item, 1);
-
-        $response = $this->actingAs($viewer)->get(route('pisa.leaderboard'));
-
-        $response->assertOk();
-        $response->assertSee($viewer->nickname);
-        $response->assertSee($schoolmateAtAnotherLevel->nickname);
-        $response->assertDontSee($otherSchoolStudent->nickname);
-    }
-
-    /** A mark is only for its student: the others see the first three, and nobody sees who comes last. */
-    public function test_the_leaderboard_shows_the_first_three_and_only_your_own_place(): void
-    {
-        $pisaLevel = PisaProficiencyLevel::where('name', 'Level 1')->first();
-        $items = collect(range(1, 5))->map(fn ($i) => CurriculumItem::create([
+        $items = collect(range(1, 6))->map(fn ($i) => CurriculumItem::create([
             'category_id' => $this->pisaCategory()->id, 'title' => "Scam check $i", 'type' => 'quiz',
             'pisa_proficiency_level_id' => $pisaLevel->id, 'sort_order' => $i,
         ]));
-        // the first one has done all five, the last one only one
-        $students = $items->map(function ($item, $i) use ($items) {
-            $student = $this->studentAtLevel('Rookie', sid: 1);
-            $student->update(['nickname' => 'Player' . ($i + 1)]);
-            $items->take(5 - $i)->each(fn ($done) => $this->completeQuiz($student, $done, 1));
+        $viewer = $this->studentAtLevel('Rookie', sid: 1);
+        $classmate = $this->studentAtLevel('Rookie', sid: 1);
+        $classmate->update(['nickname' => 'FirstOfAll']);
+        $items->each(fn ($item) => $this->completeQuiz($classmate, $item, 1));
 
-            return $student;
-        });
+        // two perfect ones, one of them twice, and one that isn't; last month's doesn't count
+        $this->completeQuiz($viewer, $items[0], 1);
+        $this->completeQuiz($viewer, $items[0], 1);
+        $this->completeQuiz($viewer, $items[1], 1);
+        $this->completeQuiz($viewer, $items[2], 0);
+        $this->completeQuiz($viewer, $items[3], 1);
+        CurriculumAttempt::where('student_id', $viewer->id)->where('item_id', $items[3]->id)->update(['completed_at' => now()->subMonthNoOverflow()->startOfMonth()]);
 
-        $this->actingAs($students[3])->get(route('pisa.leaderboard'))->assertOk()
-            ->assertSee('Player1')->assertSee('Player3')->assertSee('Player4')->assertDontSee('Player5')
-            ->assertSee('ranked #4')->assertSee('The average of your school is 3 points.');
-        $this->actingAs($students[0])->get(route('pisa.leaderboard'))->assertOk()->assertDontSee('Player4')->assertDontSee('Player5');
-    }
-
-    public function test_the_leaderboard_sums_each_students_best_score_per_item(): void
-    {
-        $pisaLevel = PisaProficiencyLevel::where('name', 'Level 1')->first();
-        $item = CurriculumItem::create([
-            'category_id' => $this->pisaCategory()->id, 'title' => 'Scam check', 'type' => 'quiz',
-            'pisa_proficiency_level_id' => $pisaLevel->id, 'sort_order' => 1,
-        ]);
-        $viewer = $this->studentAtLevel('Rookie');
-
-        // Two attempts at the same item - only the better score should count.
-        $this->completeQuiz($viewer, $item, 0);
-        $this->completeQuiz($viewer, $item, 1);
-
-        $response = $this->actingAs($viewer)->get(route('pisa.leaderboard'));
-
-        $response->assertOk();
-        $response->assertSee('ranked #1');
+        $this->actingAs($viewer)->get(route('pisa.index'))->assertOk()
+            ->assertSee('This month: 2 of 5 perfect')->assertSee('Get 5 perfect and win 1 FinHero point.')
+            ->assertDontSee('FirstOfAll')->assertDontSee('Leaderboard');
+        $this->actingAs($classmate)->get(route('pisa.index'))->assertOk()->assertSee('This month: 5 of 5 perfect')->assertSee('You have won this month', false);
+        $this->actingAs($viewer)->get('/pisa/leaderboard')->assertNotFound();
     }
 
     public function test_a_pisa_level_page_offers_a_timed_play_link_and_the_item_page_shows_the_timer(): void

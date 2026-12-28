@@ -86,9 +86,12 @@ class AutomationActivities
     }
 
     /**
-     * Shares a month's Required activities among its visits, in their order, so that the longest visit is as short
-     * as it can be. $before: the minutes that the first one already has (the routine, the spending, opening the
-     * account). The missions to choose from stay together.
+     * Shares a month's Required activities among its visits: each one with something to play or to do, so that none is
+     * all theory (Daniel, 2026-12-26: «que no sea todo teoría, sino también contenido entretenido»), and about as long
+     * as the others. What is studied goes in its order, a lesson before its practice, and so does what is played; between
+     * the two, the list's order is worth a minute of the longest visit. The missions to choose from stay together.
+     * $before: the minutes that the first visit already has; if they are more than the routine and the donation, it
+     * has something to do in them: the spending, opening the account or the exam.
      */
     public static function share(array $all, array $others, int $visits, int $before = self::ROUTINE): array
     {
@@ -103,26 +106,52 @@ class AutomationActivities
             $blocks[$key] = [array_merge($blocks[$key][0] ?? [], [$code]), max($blocks[$key][1] ?? 0, $about[1])];
         }
         $blocks = array_values($blocks);
-        $n = count($blocks);
-        $time = fn (int $from, int $to) => array_sum(array_column(array_slice($blocks, $from, $to - $from), 1));
+        $played = array_filter($blocks, fn ($block) => Courses::isPlayed($block[0][0]));
         $best = null;
-        foreach (range(0, $n) as $one) {
-            foreach ($visits > 2 ? range($one, $n) : [$n] as $two) {
-                $times = array_slice([$before + $time(0, $one), self::AGAIN + $time($one, $two), self::AGAIN + $time($two, $n)], 0, $visits);
-                $cost = [max($times), array_sum(array_map(fn ($minutes) => $minutes ** 2, $times))];
+        foreach (self::cuts(array_keys(array_diff_key($blocks, $played)), $visits) as $study) {
+            foreach (self::cuts(array_keys($played), $visits) as $play) {
+                $visit = $study + $play;
+                $times = [$before] + array_fill(0, $visits, self::AGAIN);
+                foreach ($visit as $i => $in) {
+                    $times[$in] += $blocks[$i][1];
+                }
+                $theory = count(array_diff($before > self::ROUTINE + self::DONATION ? range(1, $visits - 1) : range(0, $visits - 1), $play));
+                $moved = 0;
+                foreach ($play as $i => $in) {
+                    foreach ($study as $j => $other) {
+                        $moved += (int) (($i <=> $j) * ($in <=> $other) < 0);
+                    }
+                }
+                $cost = [$theory, max($times) + $moved, array_sum(array_map(fn ($minutes) => $minutes ** 2, $times))];
                 if (!$best || $cost < $best[0]) {
-                    $best = [$cost, $one, $two];
+                    $best = [$cost, $visit];
                 }
             }
         }
         foreach ($blocks as $i => [$codes]) {
-            $visit = $i < $best[1] ? 1 : ($i < $best[2] ? 2 : 3);
             foreach ($codes as $code) {
-                $others[$code] = self::places(3)[$visit - 1];
+                $others[$code] = self::places(3)[$best[1][$i]];
             }
         }
 
         return $others;
+    }
+
+    /** Every way of sharing some things out among the visits in their order: thing => its visit, from 0. */
+    private static function cuts(array $things, int $visits): array
+    {
+        $cuts = [];
+        foreach (range(0, count($things)) as $one) {
+            foreach ($visits > 2 ? range($one, count($things)) : [count($things)] as $two) {
+                $cut = [];
+                foreach ($things as $i => $thing) {
+                    $cut[$thing] = $i < $one ? 0 : ($i < $two ? 1 : 2);
+                }
+                $cuts[] = $cut;
+            }
+        }
+
+        return $cuts;
     }
 
     /** The same list with each mission's key; one that Zedville doesn't have (any more) is left out. */

@@ -274,11 +274,6 @@ Route::middleware('role:super_admin,school_admin')->group(function () {
     //City Bank Account (all-classes dashboard — a Tutor only ever sees their own class elsewhere)
     Route::get('/accounts', [AdminDashboardController::class, 'city_bank_account'])->name('accounts');
 
-    // "View as" a tutor or a student (impersonation, read-only) - see ImpersonateController docblock: the
-    // Super Admin anyone, the School Admin those of their own school (Daniel, 2026-12-22: "tener acceso a la
-    // plataforma de Tutor y Estudiante"). stop() is NOT here - it's in routes/web.php under plain auth, since
-    // the session role while viewing as a student isn't admin-tier and this group would 403 it.
-    Route::post('/impersonate/{user}', [\App\Http\Controllers\Admin\ImpersonateController::class, 'start'])->name('impersonate.start');
     // the school's months and each Grade's (Daniel, 2026-11-15)
     Route::get('/login-question/school-month-settings', [\App\Http\Controllers\Admin\SchoolMonthSettingsController::class, 'index'])->name('school-month-settings');
     Route::put('/login-question/school-month-settings', [\App\Http\Controllers\Admin\SchoolMonthSettingsController::class, 'update'])->name('school-month-settings.update');
@@ -417,6 +412,10 @@ Route::middleware('role:super_admin,school_admin,tutor')->group(function () {
     Route::get('/exam-results/{attempt}', [\App\Http\Controllers\Admin\RealExamResultsController::class, 'show'])->name('exam-results.show');
     // the language and level of single students, when not the class's (Daniel, 2026-12-25); the controller scopes who
     Route::put('/student-languages', [\App\Http\Controllers\Tutor\StudentLanguageController::class, 'update'])->name('student-languages');
+    // "View as" (impersonation, read-only) - ImpersonateController::may() says who as whom: the Super Admin anyone,
+    // the School Admin their own school, a tutor their own students. stop() is NOT here - it's in routes/web.php
+    // under plain auth, since the session role while viewing as a student isn't admin-tier and this group would 403 it.
+    Route::post('/impersonate/{user}', [\App\Http\Controllers\Admin\ImpersonateController::class, 'start'])->name('impersonate.start');
     // the students who have forgotten the password and wait for one click (Daniel, 2026-12-26; partials/password-help)
     Route::get('/password-help', [\App\Http\Controllers\Admin\PasswordHelpController::class, 'index'])->name('password-help');
     Route::post('/password-help/{help}', [\App\Http\Controllers\Admin\PasswordHelpController::class, 'answer'])->name('password-help.answer');

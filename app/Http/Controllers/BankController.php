@@ -498,6 +498,10 @@ class BankController extends Controller
     {
         $user = Auth::user();
         $bankAccount = \App\Models\BankAccount::where('student_id', $user->id)->first();
+        if (!$bankAccount) {
+            return redirect()->route('bank.index');
+        }
+
         return view('bank.form.bank-direct-deposite-form', compact('user', 'bankAccount'));
     }
 

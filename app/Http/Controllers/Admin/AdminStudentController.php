@@ -22,7 +22,7 @@ class AdminStudentController extends Controller
         /*$students = User::with(['gradeRelation', 'mascotRelation'])
         ->where('role', 4) // role = 4 means student
         ->get();*/
-        $query = User::with(['gradeRelation.grade.level', 'gradeRelation.tutors:users.id,users.nickname', 'mascotRelation'])
+        $query = User::with(['gradeRelation.grade.level', 'gradeRelation.tutors:users.id,users.name,users.nickname', 'mascotRelation'])
             ->where('role', 4); // role = 4 means student
 
         // ✅ Apply SID filter (only if selected)

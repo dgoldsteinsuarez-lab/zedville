@@ -45,14 +45,22 @@ class PrivacyController extends Controller
     public function update(Request $request)
     {
         $data = $request->validate([
+            'kind' => 'required|in:person,company',
             'name' => 'required|string|max:255',
             'address' => 'required|string|max:255',
             'country' => ['required', Rule::in(array_keys(__('legal.countries', [], 'en')))],
-            'tax_id' => 'nullable|string|max:60',
-        ]);
+            'tax_id' => 'nullable|required_if:kind,company|string|max:60',
+            'registry' => 'nullable|required_if:kind,company|string|max:255',
+            'signer_name' => 'nullable|required_if:kind,company|string|max:255',
+            'signer_position' => 'nullable|required_if:kind,company|string|max:255',
+        ], ['required_if' => 'A company or an association needs its :attribute.'],
+            ['tax_id' => 'tax number', 'registry' => 'registration', 'signer_name' => 'signer (the name)', 'signer_position' => 'signer (the position)']);
+        if ($data['kind'] === 'person') {
+            $data = ['registry' => null, 'signer_name' => null, 'signer_position' => null] + $data;
+        }
         LegalDetail::current()->fill($data + ['updated_by' => Auth::id()])->save();
 
-        return redirect()->route('admin.privacy')->with('success', 'Your details are in the legal pages and in the contract. Now you can send it to the schools.');
+        return redirect()->route('admin.privacy')->with('success', 'The details are in the legal pages and in the contract. Now you can send it to the schools.');
     }
 
     /** The link of a school's contract, to send it: the first one, or the one of a new version. */
@@ -84,7 +92,7 @@ class PrivacyController extends Controller
         $complete = LegalDetail::current()->isComplete();
 
         return [
-            [$complete, 'Your details', $complete ? 'They are in the legal notice and in the contracts.' : 'The legal notice and the contracts need them. Write them below.'],
+            [$complete, 'Who runs Zedville', $complete ? 'It is in the legal notice and in the contracts.' : 'Not needed while you test with invented students. Before real ones, write it below: a company, an association or a person.'],
             [request()->isSecure() && !config('app.debug'), 'The website', request()->isSecure() && !config('app.debug') ? 'It is encrypted, and its errors show nothing.'
                 : (app()->environment('local') ? 'This is your own computer: it is only for tests. Look at this list on zedville.com.' : 'It has to open with https, with APP_DEBUG=false in its .env.')],
             [$cleaned !== null && now()->diffInHours($cleaned) < 49, 'The cleaning of every night', $cleaned ? 'What is no longer needed was last deleted on ' . \Carbon\Carbon::parse($cleaned)->format('j F Y, H:i') . '.'

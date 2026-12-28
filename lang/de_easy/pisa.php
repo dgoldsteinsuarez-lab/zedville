@@ -7,7 +7,4 @@ return [
     'proficiency_levels_hint' => 'Wähle eine Stufe zum Üben. Die Stufen sind nicht deine Noten. Sie zeigen, was Schüler können, von leicht bis schwer.',
     'no_levels_yet' => 'Es gibt noch keine PISA-Stufen. Komm später wieder.',
     'no_activities_for_your_grade' => 'Auf dieser Stufe gibt es noch keine Aktivitäten für deine Klassenstufe. Komm später wieder.',
-    'leaderboard_explainer' => 'Hier siehst du die drei besten Ergebnisse deiner Schule in diesem Monat. Deinen eigenen Platz siehst nur du. Spiel, wann du willst. Die besten 3 am Monatsende bekommen einen FinHero-Bonus.',
-    'no_one_played_yet' => 'Diesen Monat hat noch niemand eine PISA-Aktivität gespielt. Du kannst der Erste sein!',
-    'join_leaderboard_hint' => 'Spiel diesen Monat eine PISA-Aktivität. Dann bist du in der Rangliste.',
 ];

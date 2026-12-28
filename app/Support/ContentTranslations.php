@@ -30,7 +30,7 @@ class ContentTranslations
         }
 
         $map = self::$cache[$locale][$group] ??= self::load($locale, $group);
-        $translated = $map[trim($text)] ?? self::localNumbers($text, $locale);
+        $translated = self::symbolAfter($map[trim($text)] ?? self::localNumbers($text, $locale));
 
         // a hybrid class: products and names in the language to learn, longer
         // texts with their English (App\Support\Hybrid)
@@ -40,7 +40,7 @@ class ContentTranslations
     /**
      * An answer that is only an amount or a percentage ("Ƶ 1,800.00", "15%")
      * has no words to translate, but its number is written the local way:
-     * es/de "Ƶ 1.800,00", fr "Ƶ 1 800,00", and "15 %" - the same style as the
+     * es/de "1.800,00 Ƶ", fr "1 800,00 Ƶ", and "15 %" - the same style as the
      * translated explanations next to it.
      */
     private static function localNumbers(string $text, string $locale): string
@@ -59,6 +59,12 @@ class ContentTranslations
         }, $text);
 
         return preg_replace('/(\d)%/', '$1 %', $text);
+    }
+
+    /** Es, fr and de write the symbol after the number, like the rest of the site (App\Support\Money): "Ƶ 5,40" is "5,40 Ƶ". */
+    public static function symbolAfter(string $text): string
+    {
+        return preg_replace('/Ƶ[ \x{00A0}]?(\d+(?:[.,\x{0020}\x{00A0}\x{202F}]\d{3})*(?:,\d+)?(?:–\d+(?:,\d+)?)?)(?!\d)/u', "$1\u{00A0}Ƶ", $text) ?? $text;
     }
 
     /**

@@ -160,7 +160,7 @@ return [
         'balanced' => ['title' => 'Der ausgeglichene Bürger ⚖️', 'text' => 'Du mischst deine Bedürfnisse auf gesunde Weise mit ein paar Extras.', 'tip' => 'Tipp: Deine Wünsche sollten höchstens 30 % deines Geldes kosten.'],
         'explorer' => ['title' => 'Der Entdecker 🎨', 'text' => 'Aktivitäten und Hobbys sind ein großer Teil deines Monats - du probierst gern Neues aus!', 'tip' => 'Tipp: Behalte die Aktivitäten, die du am meisten liebst - die Kosten summieren sich schnell.'],
         'foodie' => ['title' => 'Der Feinschmecker 🍕', 'text' => 'Auswärts essen ist dein Ding! Ein guter Teil deines Geldes geht für leckeres Essen drauf.', 'tip' => 'Tipp: Ein paar Mal pro Woche zu Hause kochen spart viel Geld.'],
-        'cruiser' => ['title' => 'Der Stadt-Cruiser 🚕', 'text' => 'Du magst es bequem und fährst Taxi. Gemütlich, aber teuer!', 'tip' => 'Tipp: Mit dem Bus würdest du Ƶ160 im Monat sparen, mit dem Fahrrad Ƶ230.'],
+        'cruiser' => ['title' => 'Der Stadt-Cruiser 🚕', 'text' => 'Du magst es bequem und fährst Taxi. Gemütlich, aber teuer!', 'tip' => 'Tipp: Mit dem Bus würdest du 160 Ƶ im Monat sparen, mit dem Fahrrad Ƶ230.'],
     ],
     'js' => [
         'groceries_failed' => "Die Einkaufsliste konnte nicht geladen werden. Geh einen Schritt zurück und versuche es noch einmal.",

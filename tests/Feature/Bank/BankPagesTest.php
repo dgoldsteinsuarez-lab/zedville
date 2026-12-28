@@ -63,6 +63,19 @@ class BankPagesTest extends TestCase
             ->assertDontSee('Add to Wallet')->assertDontSee('Quick Actions');
     }
 
+    /** An old letter's link, or a tutor who looks around: these forms print the account's details, and gave an error without one. */
+    public function test_a_form_of_the_bank_without_an_account_leads_to_opening_it(): void
+    {
+        [$user] = $this->student();
+        $new = User::factory()->create(['role' => 4, 'sid' => 1]);
+
+        foreach (['direct_deposite', 'auto_debit_authorization_form', 'eletricity_auto_debit', 'internet_auto_debit', 'school_auto_debit', 'water_auto_debit'] as $form) {
+            $this->actingAs($user)->get(route("bank.$form"))->assertOk()->assertSee('123000-555111');
+            $this->actingAs($new)->get(route("bank.$form"))->assertRedirect(route('bank.index'));
+        }
+        $this->actingAs($new)->get(route('bank.index'))->assertRedirect(route('CitizenActivation.index'));
+    }
+
     public function test_money_is_written_one_way_per_language(): void
     {
         app()->setLocale('en');

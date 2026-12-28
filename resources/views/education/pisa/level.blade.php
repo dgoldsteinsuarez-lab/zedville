@@ -9,7 +9,7 @@
 
 {{-- A PISA level (PisaController::level): what students at that level can do, how much of it this student has
      done, and its activities as big cards - each to practise, or to play against the clock (Daniel, 2026-10-21: "a
-     Game Option, where they play alone"), which feeds the same submit and the month's ranking. --}}
+     Game Option, where they play alone"), which feeds the same submit and the month's five perfect ones. --}}
 @section('content')
 <div class="zp zp-l{{ min(6, max(1, (int) $pisaLevel->sort_order)) }}">
     <a href="{{ route('pisa.index') }}" class="zvBackBtn zp-back items-center gap-2 py-2 px-4 text-sm">&larr; {{ __('pisa.title') }}</a>

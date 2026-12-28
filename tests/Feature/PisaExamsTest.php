@@ -136,15 +136,13 @@ class PisaExamsTest extends TestCase
         $this->actingAs($mine)->get(route('admin.exam-results.index'))->assertForbidden();
     }
 
-    public function test_a_real_exam_score_never_counts_on_the_leaderboard(): void
+    public function test_a_perfect_real_exam_is_not_one_of_the_months_five(): void
     {
         [$exam] = $this->pisaItem(true);
         $student = $this->student($this->classIn(1));
         CurriculumAttempt::create(['item_id' => $exam->id, 'student_id' => $student->id, 'score' => 12, 'total_questions' => 12, 'completed_at' => now()]);
 
-        $ranking = app(\App\Services\PisaLeaderboardService::class)->rankingFor($exam->category_id, 1, now()->month, now()->year);
-
-        $this->assertCount(0, $ranking);
+        $this->assertSame(0, \App\Support\PerfectMonth::count($student->id, $exam->category_id));
     }
 
     public function test_the_seeded_practice_has_at_least_two_activities_for_every_pisa_level_and_a_draft_real_exam(): void

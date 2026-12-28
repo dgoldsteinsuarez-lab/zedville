@@ -103,7 +103,7 @@
                                     <td>{{ $student->email }}</td>
                                     <td>{{ optional(optional($student->gradeRelation)->level)->name ?? '—' }}</td>
                                     <td>{{ optional($student->gradeRelation)->name ?? ' ' }}</td>
-                                    <td>{{ $student->gradeRelation ? ($student->gradeRelation->tutors->pluck('nickname')->filter()->implode(', ') ?: '—') : '—' }}</td>
+                                    <td>{{ $student->gradeRelation ? ($student->gradeRelation->tutors->pluck('display_name')->filter()->implode(', ') ?: '—') : '—' }}</td>
                                     <td>{{ optional($student->mascotRelation)->name ?? ' ' }}</td>
                                     <td valign="middle">
                                         <div class="actionBtns d-flex align-items-center justify-content-end">

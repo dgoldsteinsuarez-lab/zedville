@@ -335,29 +335,30 @@ class BadgeCalculatorService
             ->whereYear('activity_completions.completed_at', $year)
             ->pluck('calendar_events.id');
 
-        // The Emergency Fund activity is "open your Emergency Fund
-        // Account": once the account is open it stays done, even if it was
-        // opened before this month's activity was assigned.
-        $fundOpen = DB::table('bank_accounts')
-            ->where('student_id', $studentId)
-            ->where('is_open_emergency_account', 1)
-            ->exists();
+        return $completedEventIds->merge($this->standing($studentId, $month, $year, 'required'))->unique()->count() + min(1, $missions);
+    }
 
-        if ($fundOpen) {
-            $classId = DB::table('users')->where('id', $studentId)->value('grade');
+    /**
+     * The month's activities that are done while something is open, with no
+     * completion of their own: "open your Emergency Fund Account" stays done
+     * once the account is open, even if it was opened before this month's
+     * activity was assigned; and the monthly donation, once its standing order
+     * is set up - a class with one never got a badge until 2026-12-26.
+     */
+    private function standing(int $studentId, int $month, int $year, string $position): \Illuminate\Support\Collection
+    {
+        $titles = array_keys(array_filter([
+            'Emergency Fund' => DB::table('bank_accounts')->where('student_id', $studentId)->where('is_open_emergency_account', 1)->exists(),
+            DonationService::ACTIVITY => DonationService::ran($studentId, Carbon::create($year, $month, 1)),
+        ]));
 
-            $completedEventIds = $completedEventIds->merge(
-                DB::table('calendar_events')
-                    ->where('classId', $classId)
-                    ->where('title', 'Emergency Fund')
-                    ->where('position', 'required')
-                    ->whereMonth('start', $month)
-                    ->whereYear('start', $year)
-                    ->pluck('id')
-            );
-        }
-
-        return $completedEventIds->unique()->count() + min(1, $missions);
+        return !$titles ? collect() : DB::table('calendar_events')
+            ->where('classId', DB::table('users')->where('id', $studentId)->value('grade'))
+            ->whereIn('title', $titles)
+            ->where('position', $position)
+            ->whereMonth('start', $month)
+            ->whereYear('start', $year)
+            ->pluck('id');
     }
 
     /** How many of the Required missions a student did in a given month. */
@@ -397,7 +398,8 @@ class BadgeCalculatorService
     /**
      * Count how many Optional activities a student completed in a given month.
      * Includes BOTH calendar-assigned optional AND platform optional activities,
-     * and each Required mission beyond the one the student needed.
+     * each Required mission beyond the one the student needed, and what is
+     * done while it is open (standing()).
      */
     private function getOptionalCompleted(int $studentId, int $month, int $year): int
     {
@@ -406,7 +408,7 @@ class BadgeCalculatorService
         // comes from the calendar event they point at, the same way
         // getRequiredCompleted() reads "required". Rows that literally say
         // 'optional' still count.
-        return DB::table('activity_completions')
+        $done = DB::table('activity_completions')
             ->leftJoin('calendar_events', 'activity_completions.activity_id', '=', 'calendar_events.id')
             ->where('activity_completions.student_id', $studentId)
             ->where(function ($q) {
@@ -415,7 +417,10 @@ class BadgeCalculatorService
             })
             ->whereMonth('activity_completions.completed_at', $month)
             ->whereYear('activity_completions.completed_at', $year)
-            ->count() + max(0, $this->missionsCompleted($studentId, $month, $year) - 1);
+            ->pluck('activity_completions.activity_id');
+
+        return $done->count() + $this->standing($studentId, $month, $year, 'optional')->diff($done)->count()
+            + max(0, $this->missionsCompleted($studentId, $month, $year) - 1);
     }
 
     /**

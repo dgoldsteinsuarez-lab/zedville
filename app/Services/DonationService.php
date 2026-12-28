@@ -48,6 +48,14 @@ class DonationService
         return Transfer::where('user_id', $userId)->where('kind', self::KIND)->where('status', 'scheduled')->latest('id')->first();
     }
 
+    /** Whether a standing donation was running in a month: what the badge of that month asks. */
+    public static function ran(int $userId, Carbon $month): bool
+    {
+        return Transfer::where('user_id', $userId)->where('kind', self::KIND)->whereIn('status', ['scheduled', 'done'])
+            ->where('created_at', '<=', $month->copy()->endOfMonth())
+            ->where(fn ($q) => $q->where('status', 'scheduled')->orWhere('end_date', '>=', $month->copy()->startOfMonth()))->exists();
+    }
+
     /** The last one that ended, to keep or change when it's set up again. */
     public static function last(int $userId): ?Transfer
     {

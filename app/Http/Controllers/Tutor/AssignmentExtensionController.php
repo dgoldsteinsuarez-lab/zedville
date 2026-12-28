@@ -37,7 +37,10 @@ class AssignmentExtensionController extends Controller
             ->latest()
             ->get();
 
-        return view('tutor.extensions.index', compact('events', 'students', 'extensions'));
+        // "Give more time" on a student's page comes with both already chosen
+        $chosen = ['event' => $request->integer('event') ?: null, 'student' => $request->integer('student') ?: null];
+
+        return view('tutor.extensions.index', compact('events', 'students', 'extensions', 'chosen'));
     }
 
     public function store(Request $request)

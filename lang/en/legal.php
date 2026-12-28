@@ -48,8 +48,8 @@ return [
     'notice' => [
         'title' => 'Legal notice',
         'lead' => 'Who is behind Zedville, and how to reach us.',
-        'owner' => ['title' => 'Who runs Zedville', 'name' => 'Name', 'address' => 'Address', 'country' => 'Country', 'email' => 'E-mail', 'tax_id' => 'Tax number'],
-        'pending' => 'We are completing these details. You can already write to us:',
+        'owner' => ['title' => 'Who runs Zedville', 'name' => 'Name', 'address' => 'Address', 'country' => 'Country', 'email' => 'E-mail', 'tax_id' => 'Tax number', 'registry' => 'Registration'],
+        'pending' => 'Zedville is being tested: no school uses it with real students yet, and nothing is sold. Before that changes, you will read here who runs it. You can write to us:',
         'sections' => [
             'what' => ['What Zedville is', 'Zedville is a simulated city where school students learn about money. Its money, the zed (Ƶ), its bank and its shops are part of a game: nothing in it is bought, sold or exchanged for real money.',
                 'It teaches, but it does not give financial advice.'],
@@ -68,11 +68,13 @@ return [
                 'Your school decides that you use Zedville. We look after your data for your school, and for nothing else.',
                 'We keep your first name, your nickname, your school e-mail, your class and what you do in the city.',
                 'We never ask for your family name, date of birth, phone, address, photos or where you are.',
-                'Your classmates see your nickname, but not your e-mail or your answers. Your tutors see your progress.',
+                'Your classmates see your nickname, but not your e-mail or your answers. Your tutors see what you do in Zedville, to help you.',
                 'There is no advertising, and nobody can buy your data.',
                 'In Settings > Profile you can see everything we keep about you. If something worries you, tell your tutor.',
             ],
         ],
+        // instead of the second line of "who", while nobody has written who runs Zedville (App\Models\LegalDetail)
+        'testing' => '**For the data of anyone who visits this website, writes to us or fills in the form for schools, Zedville.** It is being tested, without real students: who runs it will be in the [legal notice](#notice) before the first school comes in. The e-mail is :email.',
         'sections' => [
             'who' => ['Who is responsible',
                 '**For the data of students and staff, their school.** The school decides that they use Zedville and what for. Zedville only does what the school asks, under a [written contract](#contract) (article 28 of the General Data Protection Regulation of the European Union, GDPR).',
@@ -112,12 +114,12 @@ return [
             ]],
             'see' => ['Who can see the data', [
                 '**Each student:** everything about them, in Settings > Profile.',
-                '**Their classmates:** the nickname and the number of their citizen, to shop together or to send each other the city’s money. In the PISA ranking, the students of the school see the nickname and the points of the first three.',
-                '**Their tutors and the school’s administrator:** the progress and the results of their own students, but never what they vote.',
-                '**Whoever runs Zedville:** only to help a school or to repair something. Looking at the city as a student leaves a note, and nothing can be changed that way.',
+                '**Their classmates:** the nickname and the number of their citizen, to shop together or to send each other the city’s money. Never their results.',
+                '**Their tutors and the school’s administrator:** everything their own students do in Zedville, with their results, but never what they vote.',
+                '**Whoever runs Zedville:** only to help a school or to repair something.',
                 '**Hostinger International Ltd. (Cyprus):** the company that hosts Zedville.',
                 '**:mailbox:** the company of our mailbox, for the e-mails that we send and receive.',
-            ], 'Nobody else, unless a law or a judge obliges us.'],
+            ], 'Looking at the city as a student leaves a note, and nothing can be changed that way. Nobody else sees the data, unless a law or a judge obliges us.'],
             'where' => ['Where the data is', 'On a server in Germany; the pages reach each visitor through Hostinger’s own network. Some suppliers of these companies are outside the European Economic Area; they work with the guarantees that European law asks for, such as the standard contractual clauses of the European Commission (articles 44 to 49 GDPR).'],
             'videos' => ['Videos and links', 'The videos of the Wellbeing Room are on YouTube, which belongs to Google. Nothing is loaded from there until someone presses play. Then Google gets the internet address of the device, as in any visit to YouTube, and [its own policy](https://policies.google.com/privacy) applies. We use its privacy-enhanced mode.',
                 'The articles are on other websites: whoever opens one leaves Zedville.'],
@@ -200,6 +202,9 @@ return [
             'name' => 'Name', 'address' => 'Address', 'contact' => 'Contact person', 'dpo' => 'Data protection officer', 'signed' => 'Signature and date',
             'accepted' => 'Accepted on this website by :name (:position) on :date',
             'offered' => 'Offered by :owner to every school that uses Zedville, in the version of :date',
+            // for a company: :signer signs for it, and is only named in the copy of each school
+            'offered_for' => 'Offered by :owner, represented by :signer (:signer_position), to every school that uses Zedville, in the version of :date',
+            'signer_in_copy' => 'Whoever signs for it is named in the copy of each school.',
         ],
         'processing' => [
             'title' => 'Annex II. What is done with the data',
@@ -325,7 +330,7 @@ return [
                 ['Somebody sees the data of another class or school', 'Each page checks the school and the class, and automatic tests check it before each change', 'Tells us when a teacher leaves'],
                 ['A student writes something personal or hurtful', 'A tutor reads each petition before the class sees it, and it appears without its author', 'Rejects it, and talks with the student'],
                 ['The mood says something about a student’s health', 'Answering is optional; the class only sees percentages, from :mood_min students; the answers of each month are deleted :mood_months months later', 'Decides whether the question is asked, and asks the families for consent if the tutors are to see the answers'],
-                ['Students are compared with each other', 'The PISA ranking only shows the first three, by nickname. Every other student sees only their own place', 'Does not hand out lists with the points of the class'],
+                ['Students are compared with each other', 'There are no rankings: each student only sees their own results and badges', 'Does not hand out lists with the points of the class'],
                 ['Data is kept for too long', 'It is deleted by itself, every night', 'Deletes the accounts of those who leave the school'],
                 ['The data is lost or stolen', 'Little data and without family names, copies at least once a week, and a notice to the school without delay', 'Tells its authority within 72 hours, and the families if the risk is high'],
                 ['Somebody misuses a staff account', 'Looking as a student leaves a note, and shows neither votes nor moods. There is no second step at the log-in yet', 'Uses strong passwords, and one account per person'],

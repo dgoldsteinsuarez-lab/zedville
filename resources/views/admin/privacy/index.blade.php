@@ -12,6 +12,8 @@
     .zpv { max-width: 1080px; } .zpv p, .zpv li { line-height: 1.55; } .zpv .card { margin-bottom: 20px; } .zpv .card-header { padding: 14px 18px; } .zpv .card-header h4 { font-size: 19px; margin: 0; }
     .zpv-checks { list-style: none; margin: 0; padding: 0; } .zpv-checks li { display: grid; grid-template-columns: 26px 200px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid #E6ECE9; } .zpv-checks li:first-child { border: 0; padding-top: 0; }
     .zpv td, .zpv th { padding: 12px 10px; vertical-align: middle; } .zpv .badge { font-size: 13px; font-weight: 600; } .zpv-docs { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; }
+    .zpv-kind { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .zpv-kind label { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid #CFDAD6; border-radius: 10px; cursor: pointer; line-height: 1.45; } .zpv-kind label.is-on { border-color: #00805F; background: #F3FAF7; } .zpv-kind input { margin-top: 5px; } .zpv-kind strong { display: block; }
+    @media (max-width: 700px) { .zpv-kind { grid-template-columns: minmax(0, 1fr); } }
     .zpv ol { list-style: decimal; } .zpv ol li { margin-bottom: 7px; padding-left: 4px; }
     @media (max-width: 700px) { .zpv-checks li { grid-template-columns: 26px minmax(0, 1fr); } .zpv-checks li > :last-child { grid-column: 2; } }
 </style>
@@ -32,16 +34,39 @@
     <div class="card" id="details">
         <div class="card-header"><h4>Who runs Zedville</h4></div>
         <div class="card-body">
-            <p class="text-muted" style="max-width: 80ch">The law asks for it. It is in the contracts and in the <a href="{{ route('legal.notice') }}" target="_blank" rel="noopener">legal notice</a>, which everybody can see, with your contact address ({{ config('zedville.contact_email') ?: 'missing: ZEDVILLE_CONTACT_EMAIL in the .env' }}).</p>
-            <form method="POST" action="{{ route('admin.privacy.update') }}" class="row g-3">
+            <p class="text-muted" style="max-width: 80ch">The law asks for it. It is in the contracts and in the <a href="{{ route('legal.notice') }}" target="_blank" rel="noopener">legal notice</a>, which everybody can see, with your contact address ({{ config('zedville.contact_email') ?: 'missing: ZEDVILLE_CONTACT_EMAIL in the .env' }}).
+                While you only test with invented students and sell nothing, you can leave it empty: the legal pages say that Zedville is being tested.</p>
+            @php $company = old('kind', $details->kind) === 'company'; @endphp
+            <form method="POST" action="{{ route('admin.privacy.update') }}" class="row g-3" id="pv-form">
                 @csrf @method('PUT')
-                <div class="col-md-6"><label class="form-label" for="pv-name">Your full name, or your company's</label><input class="form-control" id="pv-name" name="name" required maxlength="255" autocomplete="name" value="{{ old('name', $details->name) }}"></div>
-                <div class="col-md-6"><label class="form-label" for="pv-tax">Tax number (only if you have a business)</label><input class="form-control" id="pv-tax" name="tax_id" maxlength="60" value="{{ old('tax_id', $details->tax_id) }}"></div>
+                <div class="col-12 zpv-kind">
+                    <label class="{{ $company ? '' : 'is-on' }}"><input type="radio" name="kind" value="person" @checked(!$company)> <span><strong>A person</strong>Your full name and your address are on the website.</span></label>
+                    <label class="{{ $company ? 'is-on' : '' }}"><input type="radio" name="kind" value="company" @checked($company)> <span><strong>A company or an association</strong>Its name and address are on the website, not yours. It has to be registered already: “Zedville” alone, as a brand, can't sign a contract.</span></label>
+                </div>
+                <div class="col-md-6"><label class="form-label" for="pv-name"><span data-for="person">Your full name</span><span data-for="company">Name of the company or association, as it is registered</span></label><input class="form-control" id="pv-name" name="name" required maxlength="255" value="{{ old('name', $details->name) }}"></div>
+                <div class="col-md-6"><label class="form-label" for="pv-tax">Tax number<span data-for="person"> (only if you have a business)</span></label><input class="form-control" id="pv-tax" name="tax_id" maxlength="60" value="{{ old('tax_id', $details->tax_id) }}"></div>
+                <div class="col-12" data-for="company"><label class="form-label" for="pv-registry">Registration: which registry, and its number or sheet there</label><input class="form-control" id="pv-registry" name="registry" maxlength="255" value="{{ old('registry', $details->registry) }}"></div>
                 <div class="col-md-8"><label class="form-label" for="pv-address">Address: street and number, postcode and city</label><input class="form-control" id="pv-address" name="address" required maxlength="255" autocomplete="street-address" value="{{ old('address', $details->address) }}">
                     <div class="form-text">Where you can receive post. A P.O. box isn't enough.</div></div>
                 <div class="col-md-4"><label class="form-label" for="pv-country">Country</label><select class="form-select" id="pv-country" name="country" required><option value="">Choose…</option>@foreach ($countries as $code => $name)<option value="{{ $code }}" @selected(old('country', $details->country) === $code)>{{ $name }}</option>@endforeach</select></div>
+                <div class="col-md-6" data-for="company"><label class="form-label" for="pv-signer">Who signs for it: full name</label><input class="form-control" id="pv-signer" name="signer_name" maxlength="255" value="{{ old('signer_name', $details->signer_name) }}">
+                    <div class="form-text">Only in the contract that each school signs and keeps, never on the public pages.</div></div>
+                <div class="col-md-6" data-for="company"><label class="form-label" for="pv-position">Position</label><input class="form-control" id="pv-position" name="signer_position" maxlength="255" placeholder="Sole director" value="{{ old('signer_position', $details->signer_position) }}"></div>
                 <div class="col-12"><button class="btn btn-primary">Save</button></div>
             </form>
+            <script>
+                (function () {
+                    const form = document.getElementById('pv-form');
+                    const show = () => {
+                        const kind = form.elements.kind.value;
+                        form.querySelectorAll('[data-for]').forEach(part => part.hidden = part.dataset.for !== kind);
+                        ['tax_id', 'registry', 'signer_name', 'signer_position'].forEach(name => form.elements[name].required = kind === 'company');
+                        form.querySelectorAll('.zpv-kind label').forEach(label => label.classList.toggle('is-on', label.querySelector('input').checked));
+                    };
+                    form.addEventListener('change', event => event.target.name === 'kind' && show());
+                    show();
+                })();
+            </script>
         </div>
     </div>
 

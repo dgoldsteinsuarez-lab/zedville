@@ -2,7 +2,6 @@
 
 return [
     'title' => "PISA",
-    'leaderboard' => "Classement",
     'what_is_pisa' => "Qu'est-ce que PISA ?",
     'explainer_p1' => 'PISA (le Programme international pour le suivi des acquis des élèves) est un vrai test international organisé par l\'OCDE. Des élèves de 15 ans le passent dans des dizaines de pays, généralement en :grade. Il ne vérifie pas seulement ce que tu as appris par cœur : il te propose des situations de la vie quotidienne et regarde si tu sais utiliser ce que tu connais pour y faire face.',
     'explainer_grade' => "seconde (10e année)",
@@ -14,16 +13,6 @@ return [
     'activity_count' => "{0} Aucune activité|{1} :count activité|[2,*] :count activités",
     'no_activities_for_your_grade' => 'Pas encore d\'activités à ce niveau. Reviens bientôt.',
     'timed_play' => "Jouer en temps limité",
-    'leaderboard_title' => "Classement",
-    'leaderboard_explainer' => 'Ton meilleur score à chaque activité PISA ce mois-ci, additionné et comparé à celui des autres élèves de ton école. Joue seul quand tu veux : ton score s\'affiche ici tout seul. Tout le monde voit les trois premiers ; ta place n\'est visible que pour toi. Les 3 premiers à la fin du mois gagnent un bonus FinHero.',
-    'no_one_played_yet' => 'Personne n\'a encore joué à une activité PISA ce mois-ci. Lance-toi !',
-    'rank' => "Rang",
-    'student' => "Élève",
-    'score' => "Score",
-    'you' => "toi",
-    'ranked_this_month' => "Tu es classé n° :rank ce mois-ci.",
-    'leaderboard_average' => 'La moyenne de ton école est de :points points.',
-    'join_leaderboard_hint' => "Joue à une activité PISA ce mois-ci pour entrer dans le classement.",
 
     // the PISA pages, bigger and friendlier (2026-11-16)
     'eyebrow' => 'OCDE · Culture financière',
@@ -40,7 +29,9 @@ return [
     'all_done' => 'Toutes les activités sont parfaites ! Joue en temps limité pour battre ton score.',
     'progress_done' => ':done activités faites sur :total',
     'progress_perfect' => '{0} Aucune parfaite pour l\'instant|{1} :count parfaite|[2,*] :count parfaites',
-    'your_rank' => 'Ta place ce mois-ci : n° :rank',
+    'month_count' => 'Ce mois-ci : :count parfaites sur :goal',
+    'month_point' => 'Avec :goal parfaites, tu gagnes 1 point FinHero.',
+    'month_won' => 'Tu as gagné le point FinHero de ce mois-ci !',
     'baseline' => 'Seuil de base OCDE',
     'level_done' => ':done/:total faites',
     'questions_minutes' => '{1} :count question · environ :minutes min|[2,*] :count questions · environ :minutes min',

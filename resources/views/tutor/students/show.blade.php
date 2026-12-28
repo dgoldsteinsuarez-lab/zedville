@@ -1,23 +1,99 @@
 @extends('layouts.admin')
 
-@section('title', $student->nickname . ' — Student Snapshot')
+@php
+    $who = $student->nickname ?: $student->name;
+    $day = fn ($date) => !$date ? 'never' : ($date->isToday() ? 'today' : ($date->isYesterday() ? 'yesterday' : $date->format('j M Y')));
+    $visit = $student->loginTime ? \Carbon\Carbon::parse($student->loginTime) : null;
+    $counts = \App\Services\StudentWork::counts($month);
+    // state of an activity => [what the tutor reads, background, ink]
+    $states = [
+        'done' => ['Done', '#D9F3E8', '#075E45'], 'open' => ['Not yet', '#E8EEF6', '#2F4366'], 'later' => ['Begins later', '#EFEFEF', '#4A4A4A'],
+        'extended' => ['More time', '#FFF1CC', '#6B4A00'], 'fined' => ['Not done', '#FCE1DF', '#8C1D18'], 'missed' => ['Not done', '#FCE1DF', '#8C1D18'],
+        'autopilot' => ['On Autopilot', '#EFEFEF', '#4A4A4A'], 'joined' => ['Came later', '#EFEFEF', '#4A4A4A'],
+    ];
+    $learned = $everything->countBy('area');
+@endphp
+
+@section('title', $who . ' — Student Snapshot')
 
 @section('content')
-<div class="container-fluid">
-    <a href="{{ url('admin/my-students') }}" class="d-inline-block mb-3">&larr; Back to My Students</a>
+<style>
+    .zts { max-width: 1240px; } .zts h2 { margin: 0; } .zts-do { display: flex; flex-wrap: wrap; gap: 8px; }
+    .zts-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 18px 0 22px; }
+    .zts-tile { border: 1px solid rgba(0, 0, 0, .13); border-radius: 10px; padding: 14px 12px; text-align: center; background: #fff; }
+    .zts-tile span, .zts-tile small { display: block; font-size: 13px; color: #5B6470; } .zts-tile b { display: block; font-size: 21px; line-height: 1.35; }
+    .zts-state { display: inline-block; padding: 2px 11px; border-radius: 99px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .zts-scroll { max-height: 330px; overflow: auto; } .zts-scroll thead th { position: sticky; top: 0; background: #fff; }
+    .zts td, .zts th { vertical-align: middle; } .zts summary { cursor: pointer; padding: 10px 16px; font-weight: 600; }
+    .zts-chips { display: flex; flex-wrap: wrap; gap: 8px; } .zts-chips span { padding: 4px 12px; border-radius: 99px; background: #EEF3F1; font-size: 14px; }
+</style>
+<div class="container-fluid zts">
+    @if ($viewer->isTutor())<a href="{{ url('admin/my-students') }}" class="d-inline-block mb-2">&larr; Back to My Students</a>@endif
 
     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
         <div>
-            <h2 class="mb-1">{{ $student->nickname }}</h2>
-            <p class="text-muted mb-4">{{ $student->name }} &middot; {{ $student->citizenId }}</p>
+            <h2>{{ $who }}</h2>
+            <p class="text-muted mb-0">{{ $student->nickname ? $student->name . ' · ' : '' }}{{ $student->email }} &middot; {{ $student->citizenId }} &middot; Last visit: <strong>{{ $day($visit) }}</strong></p>
         </div>
-        <a href="{{ url('admin/salary-bonuses?student_id=' . $student->id) }}" class="btn btn-sm btn-outline-primary">Grant bonus</a>
+        <div class="zts-do">
+            @if (\App\Http\Controllers\Admin\ImpersonateController::may($viewer, $student))
+                <form method="POST" action="{{ route('admin.impersonate.start', $student) }}">@csrf
+                    <button type="submit" class="btn btn-sm btn-primary" title="Every page as {{ $who }} sees it. You can't change anything.">See Zedville as {{ $who }}</button>
+                </form>
+            @endif
+            @if ($viewer->isTutor())<a href="{{ route('admin.tutor.extensions.index', ['student' => $student->id]) }}" class="btn btn-sm btn-outline-primary">Give more time</a>@endif
+            <a href="{{ url('admin/salary-bonuses?student_id=' . $student->id) }}" class="btn btn-sm btn-outline-primary">Grant bonus</a>
+        </div>
     </div>
 
     @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
+        <div class="alert alert-success mt-3">{{ session('success') }}</div>
     @endif
-    @include('admin.partials.student-language', ['student' => $student])
+
+    <div class="zts-tiles">
+        <div class="zts-tile"><span>Required this month</span><b>{{ $counts['required'] ? $counts['required_done'] . ' of ' . $counts['required'] : '—' }}</b>
+            <small>@if ($counts['late'])<strong style="color: #8C1D18">{{ $counts['late'] }} not done in time</strong>@else{{ !$counts['required'] ? 'none given' : ($counts['required_done'] === $counts['required'] ? 'all done' : 'still time') }}@endif</small></div>
+        <div class="zts-tile"><span>Optional this month</span><b>{{ $counts['optional'] ? $counts['optional_done'] . ' of ' . $counts['optional'] : '—' }}</b><small>{{ $counts['optional'] ? '' : 'none given' }}</small></div>
+        @php $current = $engagementHistory->last(); $meta = \App\Models\StudentBadgeRecord::BADGE_META[$current->effective_monthly_badge ?? 'NONE']; @endphp
+        <div class="zts-tile"><span>Engagement badge</span><b style="color: {{ $meta['text'] }}">{{ $meta['emoji'] }} {{ $meta['label'] }}</b><small>{{ $current ? \Carbon\Carbon::create($current->year, $current->month, 1)->format('F') : 'nothing yet' }}</small></div>
+        @php $currentFh = $finheroHistory->last(); $fhMeta = \App\Models\FinheroBadgeRecord::BADGE_META[$currentFh->effective_monthly_badge ?? 'NONE']; @endphp
+        <div class="zts-tile"><span>FinHero (knowledge)</span><b style="color: {{ $fhMeta['text'] }}">{{ $fhMeta['emoji'] }} {{ $fhMeta['label_en'] }}</b><small>{{ $currentFh ? \Carbon\Carbon::create($currentFh->year, $currentFh->month, 1)->format('F') : 'nothing yet' }}</small></div>
+        @if ($seesMoods)
+            <div class="zts-tile"><span>Latest mood</span><b>{{ $moodHistory->last() ? \App\Services\CityMood::name($moodHistory->last()->mood) : '—' }}</b><small>{{ $moodHistory->last() ? $day($moodHistory->last()->created_at) : 'No entries yet' }}</small></div>
+        @endif
+    </div>
+
+    <div class="card mb-4" id="month">
+        <div class="card-header">This month's activities <span class="text-muted small">({{ now()->format('F') }})</span></div>
+        <div class="card-body p-0">
+            @if ($month->isEmpty())
+                <p class="text-muted p-3 mb-0">The class has no activities this month.</p>
+            @else
+                <table class="table mb-0">
+                    <thead><tr><th>Activity</th><th></th><th>Last day</th><th>How it is going</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach ($month as $one)
+                            @php [$label, $back, $ink] = $states[$one->state]; @endphp
+                            <tr>
+                                <td>{{ $one->title }}</td>
+                                <td class="text-muted">{{ $one->required ? 'Required' : 'Optional' }}</td>
+                                <td>{{ $one->last->format('j M') }}</td>
+                                <td><span class="zts-state" style="background: {{ $back }}; color: {{ $ink }}">{{ $label }}</span>
+                                    <span class="text-muted small ms-1">{{ match (true) {
+                                        $one->state === 'done' => $one->at ? $day($one->at) : '',
+                                        $one->state === 'later' => 'on ' . $one->first->format('j M'),
+                                        $one->state === 'extended' => 'until ' . $one->until->format('j M'),
+                                        $one->state === 'fined' => 'fine of ' . zeds($one->fine),
+                                        default => '',
+                                    } }}</span></td>
+                                <td class="text-end">@if ($viewer->isTutor() && in_array($one->state, ['open', 'missed', 'fined'], true))<a class="small" href="{{ route('admin.tutor.extensions.index', ['student' => $student->id, 'event' => $one->event]) }}">Give more time</a>@endif</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @endif
+        </div>
+    </div>
 
     <div class="card mb-4">
         <div class="card-header">Bank account &amp; budget <span class="text-muted small">(this month)</span></div>
@@ -31,67 +107,110 @@
                     @endforeach
                 </div>
                 @if ($budget)
-                    <div class="col-6 col-md-3 mb-3 mb-md-0">
-                        <div class="text-muted small mb-1">Needs</div>
-                        <div class="fs-5 fw-bold">{{ number_format($budget['totalNeeds'] ?? 0, 2) }} ({{ $budget['needsPercentage'] ?? 0 }}%)</div>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <div class="text-muted small mb-1">Wants</div>
-                        <div class="fs-5 fw-bold">{{ number_format($budget['totalWants'] ?? 0, 2) }} ({{ $budget['wantsPercentage'] ?? 0 }}%)</div>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <div class="text-muted small mb-1">Savings</div>
-                        <div class="fs-5 fw-bold">{{ number_format($budget['totalSavings'] ?? 0, 2) }} ({{ $budget['savingsPercentage'] ?? 0 }}%)</div>
-                    </div>
+                    @foreach (['Needs', 'Wants', 'Savings'] as $part)
+                        <div class="col-6 col-md-3 mb-3 mb-md-0">
+                            <div class="text-muted small mb-1">{{ $part }}</div>
+                            <div class="fs-5 fw-bold">{{ number_format($budget["total{$part}"] ?? 0, 2) }} ({{ $budget[strtolower($part) . 'Percentage'] ?? 0 }}%)</div>
+                        </div>
+                    @endforeach
                 @else
                     <div class="col-md-9 text-muted">No bank account yet.</div>
                 @endif
             </div>
+            @if ($plan || $planPending)
+                <p class="mt-3 mb-0">Plan of the month: <strong>{{ $planPending ? 'not chosen yet' : ($plan->kind === 'save' ? 'none, the money is saved' : (optional($plan->plan)->name ?? 'three small plans') . ' (' . zeds($plan->total) . ')') }}</strong></p>
+            @endif
         </div>
+        @if ($movements->isNotEmpty())
+            <details class="border-top">
+                <summary>Last movements</summary>
+                <div class="zts-scroll"><table class="table table-sm mb-0">
+                    <thead><tr><th class="ps-3">Date</th><th>What</th><th class="text-end">Amount</th><th class="text-end pe-3">Balance</th></tr></thead>
+                    <tbody>
+                        @foreach ($movements as $line)
+                            <tr><td class="ps-3 text-nowrap">{{ \Carbon\Carbon::parse($line->transaction_date)->format('j M') }}</td><td>{{ \App\Support\TransactionText::forStudent($line->description) }}</td>
+                                <td class="text-end text-nowrap">{{ $line->type === 'credit' ? '+' : '−' }} {{ number_format(abs($line->amount), 2) }}</td><td class="text-end text-nowrap pe-3">{{ number_format($line->balance, 2) }}</td></tr>
+                        @endforeach
+                    </tbody>
+                </table></div>
+            </details>
+        @endif
     </div>
 
-    <div class="row">
-        <div class="col-md-3 mb-4">
-            <div class="card h-100">
-                <div class="card-body text-center">
-                    <div class="text-muted small mb-1">Activities this month</div>
-                    <div class="fs-3 fw-bold">{{ $activitiesThisMonth }}</div>
-                </div>
+    <div class="card mb-4" id="learned">
+        <div class="card-header">Everything {{ $who }} has done</div>
+        <div class="card-body">
+            <div class="zts-chips">
+                <span>Question of the day: <strong>{{ $questions->answered ? $questions->right . ' of ' . $questions->answered . ' right' : 'none yet' }}</strong></span>
+                @foreach ($learned->except('Question of the day') as $area => $times)<span>{{ $area }}: <strong>{{ $times }}</strong></span>@endforeach
             </div>
         </div>
-        <div class="col-md-3 mb-4">
-            @php $current = $engagementHistory->last(); $meta = \App\Models\StudentBadgeRecord::BADGE_META[$current->effective_monthly_badge ?? 'NONE']; @endphp
-            <div class="card h-100">
-                <div class="card-body text-center">
-                    <div class="text-muted small mb-1">Engagement badge</div>
-                    <div class="fs-4 fw-bold" style="color: {{ $meta['text'] }};">{{ $meta['emoji'] }} {{ $meta['label'] }}</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3 mb-4">
-            @php $currentFh = $finheroHistory->last(); $fhMeta = \App\Models\FinheroBadgeRecord::BADGE_META[$currentFh->effective_monthly_badge ?? 'NONE']; @endphp
-            <div class="card h-100">
-                <div class="card-body text-center">
-                    <div class="text-muted small mb-1">FinHero (knowledge)</div>
-                    <div class="fs-4 fw-bold" style="color: {{ $fhMeta['text'] }};">{{ $fhMeta['emoji'] }} {{ $fhMeta['label_en'] }}</div>
-                </div>
-            </div>
-        </div>
-        @if ($seesMoods)
-        <div class="col-md-3 mb-4">
-            <div class="card h-100">
-                <div class="card-body text-center">
-                    <div class="text-muted small mb-1">Latest mood</div>
-                    <div class="fs-4 fw-bold">{{ $moodHistory->last() ? \App\Services\CityMood::name($moodHistory->last()->mood) : '—' }}</div>
-                    <div class="text-muted small">{{ $moodHistory->last()?->created_at?->format('d M') ?? 'No entries yet' }}</div>
-                </div>
-            </div>
-        </div>
+        @if ($everything->isNotEmpty())
+            <div class="zts-scroll border-top"><table class="table mb-0">
+                <thead><tr><th class="ps-3">Day</th><th>What</th><th>Where</th><th>Result</th></tr></thead>
+                <tbody>
+                    @foreach ($everything as $one)
+                        <tr><td class="ps-3 text-nowrap">{{ $one->at->format('j M Y') }}</td><td>{{ $one->name }}</td><td class="text-muted">{{ $one->area }}</td><td>{{ $one->result }}</td></tr>
+                    @endforeach
+                </tbody>
+            </table></div>
+        @endif
+        @if ($questions->wrong->isNotEmpty())
+            <details class="border-top">
+                <summary>Questions of the day to explain ({{ $questions->wrong->count() }})</summary>
+                <ul class="mb-3">@foreach ($questions->wrong as $one)<li class="mb-1">{{ $one->question }} <span class="text-muted">The answer:</span> <strong>{{ $one->answer }}</strong></li>@endforeach</ul>
+            </details>
         @endif
     </div>
 
     <div class="row">
-        <div class="col-md-6 mb-4">
+        <div class="col-lg-6 mb-4"><div class="card h-100">
+            <div class="card-header">PISA practice <span class="text-muted small">(the best result of each activity)</span></div>
+            <div class="card-body p-0">
+                @if ($pisaPractice->isEmpty())
+                    <p class="text-muted p-3 mb-0">No PISA practice yet.</p>
+                @else
+                    <div class="zts-scroll"><table class="table mb-0">
+                        <thead><tr><th>Activity</th><th>Right answers</th><th>Tries</th><th>Last time</th></tr></thead>
+                        <tbody>
+                            @foreach ($pisaPractice as $row)
+                                <tr>
+                                    <td>{{ $row->title }}</td>
+                                    <td>{{ $row->best }}/{{ $row->questions }}</td>
+                                    <td>{{ $row->tries }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($row->last_at)->format('d M Y') }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table></div>
+                @endif
+            </div>
+        </div></div>
+        <div class="col-lg-6 mb-4"><div class="card h-100">
+            <div class="card-header">Exam evidence</div>
+            <div class="card-body p-0">
+                @if ($realExamAttempts->isEmpty())
+                    <p class="text-muted p-3 mb-0">No real exams completed yet.</p>
+                @else
+                    <table class="table mb-0">
+                        <thead><tr><th>Exam</th><th>Score</th><th>Completed</th></tr></thead>
+                        <tbody>
+                            @foreach ($realExamAttempts as $attempt)
+                                <tr>
+                                    <td>{{ $attempt->item->title ?? '(exam removed)' }}</td>
+                                    <td>{{ $attempt->score }}/{{ $attempt->total_questions }}</td>
+                                    <td>{{ $attempt->completed_at?->format('d M Y') }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                @endif
+            </div>
+        </div></div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
             <div class="card">
                 <div class="card-header">Engagement badge history</div>
                 <div class="card-body p-0">
@@ -118,7 +237,7 @@
             </div>
         </div>
 
-        <div class="col-md-6 mb-4">
+        <div class="col-lg-6 mb-4">
             <div class="card">
                 <div class="card-header">FinHero badge history</div>
                 <div class="card-body p-0">
@@ -146,51 +265,6 @@
         </div>
     </div>
 
-    <div class="card mb-4">
-        <div class="card-header">PISA practice <span class="text-muted small">(the best result of each activity)</span></div>
-        <div class="card-body p-0">
-            @if ($pisaPractice->isEmpty())
-                <p class="text-muted p-3 mb-0">No PISA practice yet.</p>
-            @else
-                <table class="table mb-0">
-                    <thead><tr><th>Activity</th><th>Right answers</th><th>Tries</th><th>Last time</th></tr></thead>
-                    <tbody>
-                        @foreach ($pisaPractice as $row)
-                            <tr>
-                                <td>{{ $row->title }}</td>
-                                <td>{{ $row->best }}/{{ $row->questions }}</td>
-                                <td>{{ $row->tries }}</td>
-                                <td>{{ \Carbon\Carbon::parse($row->last_at)->format('d M Y') }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            @endif
-        </div>
-    </div>
-
-    <div class="card mb-4">
-        <div class="card-header">Exam evidence</div>
-        <div class="card-body p-0">
-            @if ($realExamAttempts->isEmpty())
-                <p class="text-muted p-3 mb-0">No real exams completed yet.</p>
-            @else
-                <table class="table mb-0">
-                    <thead><tr><th>Exam</th><th>Score</th><th>Completed</th></tr></thead>
-                    <tbody>
-                        @foreach ($realExamAttempts as $attempt)
-                            <tr>
-                                <td>{{ $attempt->item->title ?? '(exam removed)' }}</td>
-                                <td>{{ $attempt->score }}/{{ $attempt->total_questions }}</td>
-                                <td>{{ $attempt->completed_at?->format('d M Y') }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            @endif
-        </div>
-    </div>
-
     @if ($seesMoods)
     <div class="card mb-4">
         <div class="card-header">Recent mood (last {{ $moodHistory->count() }} entries)</div>
@@ -209,5 +283,7 @@
         </div>
     </div>
     @endif
+
+    @include('admin.partials.student-language', ['student' => $student])
 </div>
 @endsection

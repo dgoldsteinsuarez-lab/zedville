@@ -88,30 +88,44 @@ class ActivityFineService
             ->orderBy('end')
             ->orderBy('id')
             ->get()
-            ->groupBy(fn ($event) => $event->classId . '|' . $this->nameOf($event) . '|' . Missions::month($event))
+            ->groupBy(fn ($event) => $event->classId . '|' . self::nameOf($event) . '|' . Missions::month($event))
             // a month's missions with those that aren't over yet or ended before $since
-            ->map(fn (Collection $copies) => $this->one(Missions::required($copies->first())
+            ->map(fn (Collection $copies) => self::one(Missions::required($copies->first())
                 ? Missions::of((int) $copies->first()->classId, Missions::month($copies->first())) : $copies))
             // the student can still do one of them
             ->filter(fn (object $event) => Carbon::parse($event->end)->lte($now))
             ->values();
     }
 
+    /**
+     * A class's events with each activity once: the copies of one are one, and so are a month's Required missions.
+     * What the tutor sees of each student (StudentWork) is read the same way as the fine.
+     */
+    public static function once(Collection $events): Collection
+    {
+        return $events
+            ->groupBy(fn ($event) => self::nameOf($event) . '|' . $event->position . (Missions::required($event) ? '|' . Missions::month($event) : ''))
+            ->map(fn (Collection $copies) => self::one($copies))
+            ->values();
+    }
+
     /** What an event counts as: its own activity, or its month's mission. */
-    private function nameOf(object $event): string
+    private static function nameOf(object $event): string
     {
         return Missions::required($event) ? EasyActivity::MISSION : $event->title;
     }
 
     /**
      * Several events that count as one activity: the one with the latest
-     * deadline, with the first start and every id (`ids`). Missions carry their
-     * month (`mission`), and the shared name when there was a choice.
+     * deadline, with the first start and every id (`ids`, and each one's start in
+     * `starts`). Missions carry their month (`mission`), and the shared name when
+     * there was a choice.
      */
-    private function one(Collection $copies): object
+    private static function one(Collection $copies): object
     {
         $event = clone $copies->sortBy('end')->last();
         $event->ids = $copies->pluck('id')->all();
+        $event->starts = $copies->pluck('start', 'id')->all();
         $event->mission = Missions::required($event) ? Missions::month($event) : null;
         if ($event->mission) {
             $event->start = $copies->min('start');
@@ -158,15 +172,13 @@ class ActivityFineService
             return collect();
         }
 
-        return DB::table('calendar_events')
+        return self::once(DB::table('calendar_events')
             ->where('position', 'required')
             ->where('classId', $student->grade)
             ->where('title', 'not like', 'exam-%')
             ->where('start', '<=', $now)
             ->where('end', '>', $now->copy()->startOfMonth())
-            ->get()
-            ->groupBy(fn ($event) => $this->nameOf($event) . (Missions::required($event) ? '|' . Missions::month($event) : ''))
-            ->map(fn (Collection $copies) => $this->one($copies))
+            ->get())
             ->reject(fn (object $event) => $this->done($student, $event))
             ->values();
     }

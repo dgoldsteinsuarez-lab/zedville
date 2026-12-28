@@ -62,7 +62,7 @@
                         <div class="check-text">
 
                             <span class="check-title">
-                                {{ __('citizen.bills.school', ['amount' => 'Ƶ' . number_format(config('zedville.school_fees', 1000))]) }}
+                                {{ __('citizen.bills.school', ['amount' => \App\Support\Money::short(config('zedville.school_fees', 1000))]) }}
                                 <span class="required-tag">{{ __('citizen.bills.required') }}</span>
                             </span>
 

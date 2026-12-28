@@ -107,6 +107,27 @@ class DonationTest extends TestCase
         $this->assertSame(1, Transfer::where('user_id', $user->id)->where('kind', DonationService::KIND)->count());
     }
 
+    /** A class with the monthly donation never got a badge: nothing said it was done (found on 2026-12-26). */
+    public function test_the_donation_counts_for_the_badge_of_every_month_it_runs(): void
+    {
+        $user = $this->student();
+        foreach (['required' => ['2026-11-01', '2026-12-01', '2027-01-01'], 'optional' => ['2027-02-01']] as $position => $months) {
+            foreach ($months as $first) {
+                \DB::table('calendar_events')->insert(['sid' => '1', 'classId' => $user->grade, 'title' => DonationService::ACTIVITY, 'position' => $position,
+                    'start' => $first, 'end' => Carbon::parse($first)->addMonth()]);
+            }
+        }
+        $badge = fn (int $month, int $year) => app(\App\Services\BadgeCalculatorService::class)->calculateForStudent($user->id, $month, $year);
+        $this->assertSame([1, 0], [(int) $badge(12, 2026)->required_assigned, (int) $badge(12, 2026)->required_completed]);
+
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 160, 'start_date' => '2026-12-07'])->assertSessionHas('success');
+
+        $this->assertSame(0, (int) $badge(11, 2026)->required_completed);   // not before it was set up
+        $this->assertSame(1, (int) $badge(12, 2026)->required_completed);
+        $this->assertSame(1, (int) $badge(1, 2027)->required_completed);
+        $this->assertSame(1, (int) $badge(2, 2027)->optional_completed);
+    }
+
     public function test_it_goes_every_month_with_a_new_story(): void
     {
         $user = $this->student();

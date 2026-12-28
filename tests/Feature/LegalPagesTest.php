@@ -179,11 +179,11 @@ class LegalPagesTest extends TestCase
         SchoolClass::create(['sid' => $school->id, 'name' => '9A', 'classCode' => '111111', 'default_language' => 'fr']);
         $this->actingAs(User::factory()->create(['role' => 1]));
 
-        $this->get(route('admin.privacy'))->assertOk()->assertSee('Write them below.')->assertSee('Make its link')->assertSee('disabled', false);
+        $this->get(route('admin.privacy'))->assertOk()->assertSee('Before real ones, write it below')->assertSee('Make its link')->assertSee('disabled', false);
         $this->post(route('admin.privacy.contract', $school))->assertStatus(422);
-        $this->put(route('admin.privacy.update'), ['name' => 'Dana Prueba', 'address' => 'Calle Uno 1', 'country' => 'Spain'])->assertSessionHasErrors('country');
-        $this->put(route('admin.privacy.update'), ['name' => 'Dana Prueba', 'address' => 'Calle Uno 1', 'country' => 'ES'])->assertSessionHasNoErrors();
-        $this->put(route('admin.privacy.update'), ['name' => 'Dana Prueba', 'address' => 'Calle Dos 2', 'country' => 'ES'])->assertSessionHasNoErrors();
+        $this->put(route('admin.privacy.update'), ['kind' => 'person', 'name' => 'Dana Prueba', 'address' => 'Calle Uno 1', 'country' => 'Spain'])->assertSessionHasErrors('country');
+        $this->put(route('admin.privacy.update'), ['kind' => 'person', 'name' => 'Dana Prueba', 'address' => 'Calle Uno 1', 'country' => 'ES'])->assertSessionHasNoErrors();
+        $this->put(route('admin.privacy.update'), ['kind' => 'person', 'name' => 'Dana Prueba', 'address' => 'Calle Dos 2', 'country' => 'ES'])->assertSessionHasNoErrors();
         $this->assertSame('Calle Dos 2', LegalDetail::sole()->address);
 
         $this->post(route('admin.privacy.contract', $school))->assertRedirect(route('admin.privacy') . '#school-' . $school->id);
@@ -196,6 +196,46 @@ class LegalPagesTest extends TestCase
         foreach ([2, 3, 4] as $role) {
             $this->actingAs(User::factory()->create(['role' => $role, 'sid' => $school->id]))->get(route('admin.privacy'))->assertForbidden();
         }
+    }
+
+    /** Daniel, 2026-12-26: "no quiero poner mi nombre". */
+    public function test_a_company_runs_zedville_and_only_the_schools_read_who_signs_for_it(): void
+    {
+        config(['zedville.contact_email' => 'hello@zedville.example']);
+        $this->actingAs(User::factory()->create(['role' => 1]));
+        $company = ['kind' => 'company', 'name' => 'Ciudad de Prueba S.L.', 'address' => 'Calle Uno 1, 28001 Madrid', 'country' => 'ES', 'tax_id' => 'B00000000',
+            'registry' => 'Registro Mercantil de Madrid, hoja M-1', 'signer_name' => 'Dana Prueba', 'signer_position' => 'Administradora única'];
+        foreach (['tax_id', 'registry', 'signer_name', 'signer_position'] as $missing) {
+            $this->put(route('admin.privacy.update'), array_diff_key($company, [$missing => 1]))->assertSessionHasErrors($missing);
+        }
+        $this->put(route('admin.privacy.update'), $company)->assertSessionHasNoErrors();
+        $this->assertTrue(LegalDetail::sole()->isComplete());
+        $contract = SchoolContract::ofSchool($this->school());
+        $this->post('/logout');
+
+        foreach (array_keys(config('zedville.languages')) as $language) {
+            foreach (Legal::PAGES as $page => $route) {
+                $this->get(route($route, ['lang' => $language]))->assertOk()->assertDontSee('Dana Prueba')->assertDontSee(':signer');
+            }
+            $this->get(route('legal.notice', ['lang' => $language]))->assertSee('Ciudad de Prueba S.L.')->assertSee('B00000000')->assertSee('hoja M-1');
+            $this->get($contract->link('contract', ['lang' => $language]))->assertOk()->assertSee('Dana Prueba, Administradora única, ')->assertSee('Dana Prueba (Administradora única)');
+        }
+        $contract->sign(self::PARTY, 'es');
+        $this->assertStringContainsString('Ofrecido por Ciudad de Prueba S.L., representada por Dana Prueba (Administradora única)', $contract->fresh()->document);
+
+        // a person again: nothing of the company stays
+        $this->actingAs(User::factory()->create(['role' => 1]))->put(route('admin.privacy.update'), ['kind' => 'person', 'name' => 'Dana Prueba', 'tax_id' => ''] + $company)->assertSessionHasNoErrors();
+        $this->assertSame([null, null, null, null], array_values(LegalDetail::sole()->only('tax_id', 'registry', 'signer_name', 'signer_position')));
+    }
+
+    public function test_while_nobody_runs_it_yet_the_pages_say_that_zedville_is_being_tested(): void
+    {
+        config(['zedville.contact_email' => 'hello@zedville.example']);
+        $this->get(route('legal.notice', ['lang' => 'es']))->assertOk()->assertSee('Zedville está en pruebas')->assertSee('hello@zedville.example');
+        $this->get(route('privacy-policy', ['lang' => 'es']))->assertOk()->assertSee('sin alumnos reales')->assertDontSee('[nombre pendiente');
+        $this->owner();
+        $this->get(route('legal.notice', ['lang' => 'es']))->assertDontSee('en pruebas')->assertSee('Dana Prueba');
+        $this->get(route('privacy-policy', ['lang' => 'es']))->assertDontSee('en pruebas')->assertSee('Dana Prueba');
     }
 
     public function test_the_school_admin_gets_to_the_contract_without_asking_anybody(): void

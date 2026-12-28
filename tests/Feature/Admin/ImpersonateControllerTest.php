@@ -49,6 +49,23 @@ class ImpersonateControllerTest extends TestCase
         );
     }
 
+    /** MySQL moved the beginning to the end, and the log said that nobody had looked for longer than an instant. */
+    public function test_the_log_keeps_when_it_began(): void
+    {
+        $superAdmin = User::factory()->create(['role' => 1]);
+        $student = User::factory()->create(['role' => 4]);
+        $log = fn (string $column) => \DB::table('impersonation_logs')->where('impersonated_id', $student->id)->value($column);
+
+        $this->travelTo(now()->subHours(5)->startOfMinute());
+        $this->actingAs($superAdmin)->post("/admin/impersonate/{$student->id}");
+        $began = now()->toDateTimeString();
+        $this->travel(20)->minutes();
+        $this->post('/impersonate/stop');
+
+        $this->assertSame($began, $log('started_at'));
+        $this->assertSame(now()->toDateTimeString(), $log('ended_at'));
+    }
+
     public function test_super_admin_can_view_as_a_tutor_and_lands_on_admin_dashboard(): void
     {
         $superAdmin = User::factory()->create(['role' => 1]);
@@ -86,7 +103,8 @@ class ImpersonateControllerTest extends TestCase
         $this->actingAs($lost)->post('/admin/impersonate/' . User::factory()->create(['role' => 4, 'sid' => null])->id)->assertForbidden();
     }
 
-    public function test_a_tutor_cannot_start_impersonation(): void
+    /** Only as the students of their own classes: Tests\Feature\Tutor\StudentWorkTest. */
+    public function test_a_tutor_cannot_view_as_a_student_who_is_not_theirs(): void
     {
         $tutor = User::factory()->create(['role' => 3, 'sid' => '7']);
         $student = User::factory()->create(['role' => 4, 'sid' => '7']);

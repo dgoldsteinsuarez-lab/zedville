@@ -191,7 +191,7 @@ return [
         'youth_tax' => 'Retención del impuesto joven (:rate)',
         'no_deductions' => 'De tu salario no se retiene nada.',
         'total_deductions' => 'Total a deducir',
-        'net' => 'Líquido a percibir (salario neto)',
+        'net' => 'Salario neto (líquido a percibir)',
         'paid_into' => 'Ingresado en tu cuenta corriente :number de Universal Bank.',
         'explain' => 'El salario bruto es lo que ganas antes de que te quiten nada. El neto es lo que llega a tu cuenta.',
         'tax_note' => 'La retención del impuesto joven es un pago por adelantado: en tu declaración, Hacienda calcula el impuesto real y te devuelve lo que pagaste de más.',

@@ -160,26 +160,27 @@ class AutomationCoursesTest extends TestCase
         }
     }
 
-    /** Half a year isn't all theory (Daniel, 2026-12-26: «que no sea todo teoría, sino también contenido entretenido ... una buena mezcla»). */
-    public function test_each_visit_of_the_half_year_has_something_to_play_or_to_do(): void
+    /** No course is all theory (Daniel, 2026-12-26: «que no sea todo teoría, sino también contenido entretenido ... una buena mezcla»). */
+    public function test_each_visit_has_something_to_play_or_to_do(): void
     {
-        $does = fn (string $code) => str_starts_with($code, 'mission:') || str_starts_with($code, 'learn:game-')
-            || in_array($code, [AutomationCourses::MATCH, AutomationCourses::BASKET, 'task:task_1', 'task:task_2', 'task:task_31'], true);
-        foreach (self::LEVELS as $order => $level) {
-            foreach (AutomationCourses::VISITS as $minutes => $visits) {
-                $games = [];
-                foreach ($this->months($order, AutomationCourses::HALF, $minutes) as $n => [$month, $required]) {
-                    foreach (range(1, $visits) as $visit) {
-                        $codes = array_keys(array_filter($month['others'], fn ($place) => AutomationActivities::visit($place) === $visit));
-                        // a visit with none is the one that opens the account or has the exam
-                        $this->assertTrue(!$codes || ($visit === 1 && $month['activity']) || array_filter($codes, $does), "$level, $minutes minutes, month $n, visit $visit: " . implode(', ', $codes));
-                        $games = array_merge($games, array_filter($codes, $does));
+        // sorting, adding up and comparing a month's money is to do; the lessons, the maths and the tasks with questions aren't
+        $this->assertSame([true, true, true, true, true], array_map([AutomationCourses::class, 'isPlayed'], ['task:task_1', 'task:task_4', AutomationCourses::FUND, AutomationCourses::GIFT, 'learn:game-share']));
+        $this->assertSame([false, false, false, false, false], array_map([AutomationCourses::class, 'isPlayed'], ['task:task_22', 'task:task_31', 'library:task_1', 'learn:maths-pay', 'learn:pisa-pay']));
+        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which) {
+            $played = [];
+            foreach ($this->months($order, $course, $minutes) as $n => [$month, $required]) {
+                // the first visit has the Spending activity, a new class's account or the final exam
+                $does = $month['activity'] || ($n === 1 && AutomationCourses::isNew($course)) || ($n === AutomationCourses::last($order, $course) && AutomationCourses::hasExam($order)) ? [1] : [];
+                foreach (array_filter($month['others'], fn ($place) => $place !== 'optional') as $code => $place) {
+                    if (AutomationCourses::isPlayed($code)) {
+                        $does[] = AutomationActivities::visit($place);
+                        $played[] = $code;
                     }
-                    $this->assertLessThanOrEqual(count($required) * 0.7, count($required) - count(array_filter($required, $does)) - ($month['activity'] ? 1 : 0), "$level, $minutes minutes, month $n");
                 }
-                $this->assertGreaterThanOrEqual(10, count(array_unique($games)), "$level, $minutes minutes: a good mix");
+                $this->assertSame([], array_values(array_diff(range(1, $visits), $does)), "$which, month $n: a visit that is all theory");
             }
-        }
+            $this->assertGreaterThanOrEqual(8, count(array_unique($played)), "$which: a good mix");
+        });
     }
 
     public function test_a_pisa_round_comes_after_what_teaches_it(): void
@@ -226,7 +227,7 @@ class AutomationCoursesTest extends TestCase
             $years['only'][$minutes] = $missing($this->required(2, AutomationCourses::ONLY, $minutes));
             $years['half'][$minutes] = $missing($this->required(2, AutomationCourses::HALF, $minutes));
         }
-        $this->assertSame(['two' => [30 => [8], 45 => [], 60 => []], 'only' => [30 => [3, 4, 8, 10], 45 => [], 60 => []], // half a year has the essentials
+        $this->assertSame(['two' => [30 => [8], 45 => [], 60 => []], 'only' => [30 => [10], 45 => [], 60 => []], // half a year has the essentials
             'half' => [30 => [5, 9, 10, 12], 45 => [5, 9, 10], 60 => [5, 9, 10]]], $years);
         // what doesn't fit is there, as Optional
         foreach ([AutomationCourses::ONLY, AutomationCourses::HALF] as $course) {
@@ -245,7 +246,7 @@ class AutomationCoursesTest extends TestCase
                 $counts[$course][$minutes] = count($rounds($course, $minutes));
             }
         }
-        $this->assertSame(['first' => [30 => 0, 45 => 5, 60 => 10], 'pisa' => [30 => 7, 45 => 10, 60 => 11], 'only' => [30 => 6, 45 => 10, 60 => 15], 'semester' => [30 => 0, 45 => 1, 60 => 6]], $counts);
+        $this->assertSame(['first' => [30 => 0, 45 => 4, 60 => 10], 'pisa' => [30 => 7, 45 => 10, 60 => 11], 'only' => [30 => 5, 45 => 9, 60 => 13], 'semester' => [30 => 0, 45 => 1, 60 => 6]], $counts);
         // with an hour a month, the two years have the twenty-one
         $this->assertCount(count(PisaRounds::all()), array_unique(array_merge($rounds(AutomationCourses::FIRST, 60), $rounds(AutomationCourses::PISA, 60))));
         // fewer Spending activities, and never more than two of the three in a month
@@ -266,15 +267,15 @@ class AutomationCoursesTest extends TestCase
         $this->artisan('automation:apply')->assertSuccessful();
         $calendar = $this->calendar($class);
         $this->assertSame(['required', '2027-01-01', '2027-02-01'], $calendar['pisa-statement']);
-        $this->assertSame(['required', '2027-01-08', '2027-02-01'], $calendar['task-Gross and net pay']);
-        $this->assertSame(['required', '2027-01-15', '2027-02-01'], $calendar['easy-A weekend in Paris']);
+        $this->assertSame(['required', '2027-01-08', '2027-02-01'], $calendar['library-Module lib_rookie_1']);
+        $this->assertSame(['required', '2027-01-15', '2027-02-01'], $calendar['task-Gross and net pay']);
         $this->assertSame(['optional', '2027-01-01', '2027-02-01'], $calendar['Substitute Goods: My Shopping Basket']);
         // the student sees them when they open, and their notices too
         Carbon::setTestNow('2027-01-04 10:00');
         $board = fn () => $this->actingAs($student)->get(route('education.educational_finance_department'))->assertOk();
-        $board()->assertSee('PISA: The bank statement')->assertDontSee('Gross and net pay');
+        $board()->assertSee('PISA: The bank statement')->assertDontSee('Module lib_rookie_1');
         Carbon::setTestNow('2027-01-09 10:00');
-        $board()->assertSee('PISA: The bank statement')->assertSee('Gross and net pay')->assertDontSee('A weekend in Paris');
+        $board()->assertSee('PISA: The bank statement')->assertSee('Module lib_rookie_1')->assertDontSee('Gross and net pay');
 
         // changed on the 10th: what it has keeps its days; a new one of the first visit opens at once, one of the third with it
         Carbon::setTestNow('2027-01-10 10:00');
@@ -282,9 +283,9 @@ class AutomationCoursesTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => 1]))->put(route('admin.spending.automation.update', $class), ['months' => ['2027-01' => ['spending4' => 'high', 'npo_id' => $row->npo_id,
             'others' => $others + ['task:task_1' => 'required', 'task:task_4' => 'required-3']]]])->assertSessionHas('success');
         $calendar = $this->calendar($class);
-        $this->assertSame('2027-01-08', $calendar['task-Gross and net pay'][1]);
+        $this->assertSame('2027-01-08', $calendar['library-Module lib_rookie_1'][1]);
         $this->assertSame(['2027-01-10', '2027-01-15'], [$calendar['task-Classify Your Salary'][1], $calendar['task-IT TASK 4 Budgeting'][1]]);
-        $this->assertSame('2027-01-15', $calendar['easy-A weekend in Paris'][1]);
+        $this->assertSame('2027-01-15', $calendar['task-Gross and net pay'][1]);
     }
 
     public function test_with_few_days_left_the_visits_are_closer(): void

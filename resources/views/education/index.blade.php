@@ -55,6 +55,7 @@
         window.mbaSimulated = @json($simulated);
         // Texts for mba.js in the student's language (lang/<language>/mba.php).
         window.ZV_MBA = @json(__('mba'));
+        window.ZV_MONEY = @json(\App\Support\Money::style());
     </script>
     <script src="{{ asset('libs/react/react-18.3.1.min.js') }}"></script>
     <script src="{{ asset('libs/react/react-dom-18.3.1.min.js') }}"></script>

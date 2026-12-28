@@ -3,7 +3,7 @@
 return [
     'title' => "Accueil",
     'welcome' => "Bienvenue, :name",
-    'citizen_of_zedville' => "Citoyen de Zedville",
+    'citizen_of_zedville' => "Citoyen(ne) de Zedville",
     'enter_zedville' => "Entrer dans Zedville",
     'enter_zedville_sub' => "Explore la ville et visite ses bâtiments",
     'go_to_the_city' => "Aller en ville",

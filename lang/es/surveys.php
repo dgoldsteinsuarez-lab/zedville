@@ -160,7 +160,7 @@ return [
         'balanced' => ['title' => 'El Ciudadano Equilibrado ⚖️', 'text' => 'Combinas tus necesidades con algunos caprichos de forma sana.', 'tip' => 'Consejo: que tus deseos no pasen del 30 % de tu dinero.'],
         'explorer' => ['title' => 'El Explorador 🎨', 'text' => 'Las actividades y aficiones son una gran parte de tu mes: ¡te encanta probar cosas nuevas!', 'tip' => 'Consejo: quédate con las actividades que más te gustan; suman muy rápido.'],
         'foodie' => ['title' => 'El Gourmet 🍕', 'text' => '¡Lo tuyo es comer fuera! Una buena parte de tu dinero se va en comidas ricas.', 'tip' => 'Consejo: cocinar en casa un par de veces por semana ahorra mucho.'],
-        'cruiser' => ['title' => 'El Viajero de Ciudad 🚕', 'text' => 'Te gusta la comodidad y te mueves en taxi. ¡Cómodo, pero caro!', 'tip' => 'Consejo: el autobús te ahorraría Ƶ160 al mes, y la bici, Ƶ230.'],
+        'cruiser' => ['title' => 'El Viajero de Ciudad 🚕', 'text' => 'Te gusta la comodidad y te mueves en taxi. ¡Cómodo, pero caro!', 'tip' => 'Consejo: el autobús te ahorraría 160 Ƶ al mes, y la bici, Ƶ230.'],
     ],
     'js' => [
         'groceries_failed' => "No se pudo cargar la lista de la compra. Vuelve un paso atrás e inténtalo de nuevo.",

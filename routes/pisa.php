@@ -11,4 +11,3 @@ Route::get('/level/{pisaLevel}', [PisaController::class, 'level'])->name('level'
 // the practice by topic: rounds of two activities that a class can be given (App\Support\PisaRounds, 2026-12-25)
 Route::get('/rounds', [PisaController::class, 'rounds'])->name('rounds');
 Route::get('/rounds/{round}', [PisaController::class, 'round'])->name('round');
-Route::get('/leaderboard', [PisaController::class, 'leaderboard'])->name('leaderboard');

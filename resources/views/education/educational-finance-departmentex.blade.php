@@ -231,7 +231,7 @@
                                 <a href="{{ route('library.page', ['key' => str_replace('_', '-', $library->activity_key)]) }}">
                                   <div class="blackboardFiled">
                                     <div style="font-size: var(--bb-text); text-align: center;">
-                                      {{ ct('activities', $library->activity_name) }}
+                                      {{ ct('library', ct('activities', $library->activity_name)) }}
                                     </div>
                                     @if ($days = $bbDays($library->end_date))<div class="bb-days">{{ $days }}</div>@endif
                                   </div>
@@ -378,7 +378,7 @@
                                 <a href="{{ route('library.page', ['key' => str_replace('_', '-', $library->activity_key)]) }}">
                                   <div class="blackboardFiled">
                                     <div style="font-size: var(--bb-text); text-align: center;">
-                                      {{ ct('activities', $library->activity_name) }}
+                                      {{ ct('library', ct('activities', $library->activity_name)) }}
                                     </div>
                                     @if ($days = $bbDays($library->end_date))<div class="bb-days">{{ $days }}</div>@endif
                                   </div>

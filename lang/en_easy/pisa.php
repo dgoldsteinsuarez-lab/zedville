@@ -7,7 +7,4 @@ return [
     'proficiency_levels_hint' => 'Choose a level to practise. The levels are not your marks. They show what students can do, from easy to difficult.',
     'no_levels_yet' => 'There are no PISA levels yet. Come back later.',
     'no_activities_for_your_grade' => 'There are no activities at this level for your grade yet. Come back later.',
-    'leaderboard_explainer' => 'Here you see the three best scores at your school this month. Only you see your own place. Play when you want. The top 3 at the end of the month get a FinHero bonus.',
-    'no_one_played_yet' => 'Nobody has played a PISA activity this month. You can be the first!',
-    'join_leaderboard_hint' => 'Play a PISA activity this month. Then you are on the leaderboard.',
 ];

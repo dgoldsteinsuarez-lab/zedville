@@ -28,8 +28,6 @@ class AutoDebitController extends Controller
 
     public function auto_debit_authorization_form()
     {
-        $user = Auth::user();
-        $bankAccount = BankAccount::where('student_id', $user->id)->first();
         // Fetch required billers
         $billers = ManagePayeeBiller::whereIn('name', [
             'City School',
@@ -37,7 +35,16 @@ class AutoDebitController extends Controller
             'Utility - Electricity',
             'Utility - Water'
         ])->where('status', 1)->get()->keyBy('id');
-        return view('bank.form.bank-auto-debit-authorization-form', compact('user', 'bankAccount', 'billers'));
+        return $this->form('auto-debit-authorization', compact('billers'));
+    }
+
+    /** A form prints the details of the account: without one, the bank's own page says what comes first. */
+    private function form(string $form, array $more = [])
+    {
+        $user = Auth::user();
+        $bankAccount = BankAccount::where('student_id', $user->id)->first();
+
+        return $bankAccount ? view("bank.form.bank-{$form}-form", compact('user', 'bankAccount') + $more) : redirect()->route('bank.index');
     }
 
     //Store auto debit authorization form
@@ -161,30 +168,22 @@ class AutoDebitController extends Controller
 
     public function eletricity_auto_debit()
     {
-        $user = Auth::user();
-        $bankAccount = BankAccount::where('student_id', $user->id)->first();
-        return view('bank.form.bank-eletricity-auto-debit-form', compact('user', 'bankAccount'));
+        return $this->form('eletricity-auto-debit');
     }
 
     public function internet_auto_debit()
     {
-        $user = Auth::user();
-        $bankAccount = BankAccount::where('student_id', $user->id)->first();
-        return view('bank.form.bank-internet-auto-debit-form', compact('user', 'bankAccount'));
+        return $this->form('internet-auto-debit');
     }
 
     public function school_auto_debit()
     {
-        $user = Auth::user();
-        $bankAccount = BankAccount::where('student_id', $user->id)->first();
-        return view('bank.form.bank-school-auto-debit-form', compact('user', 'bankAccount'));
+        return $this->form('school-auto-debit');
     }
 
     public function water_auto_debit()
     {
-        $user = Auth::user();
-        $bankAccount = BankAccount::where('student_id', $user->id)->first();
-        return view('bank.form.bank-water-auto-debit-form', compact('user', 'bankAccount'));
+        return $this->form('water-auto-debit');
     }
 
     public function store_auto_debit(Request $request)

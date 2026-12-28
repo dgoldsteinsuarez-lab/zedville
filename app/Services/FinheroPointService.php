@@ -11,26 +11,14 @@ class FinheroPointService
         string $sourceType,   // quiz | library | activity
         string $sourceKey,    // daily_quiz, module_id, activity_key
         int $points = 1,
-        ?string $academicYear = null,
-        // Daniel, 2026-10-21: the PISA leaderboard month-end bonus command
-        // needs to attribute points to the month it's scoring, which isn't
-        // necessarily the real calendar month the command happens to run
-        // in (a manual --month= backfill for a past month, in particular).
-        // Both optional and default to now()'s own month/year, so every
-        // pre-existing caller (which never passed these) behaves exactly
-        // as before.
-        ?int $month = null,
-        ?int $year = null
+        ?string $academicYear = null
     ): void {
         $now = now();
-        $month = $month ?? $now->month;
-        $year = $year ?? $now->year;
+        $month = $now->month;
+        $year = $now->year;
 
-        // Auto academic year if not passed - derived from the target
-        // month/year, not necessarily $now, so a backfilled past month
-        // still lands in the right academic year.
+        // the student's school year (each school has its own first month: App\Support\SchoolYear)
         if (!$academicYear) {
-            // the student's school year (each school has its own first month: App\Support\SchoolYear)
             $academicYear = \App\Support\SchoolYear::labelFor($studentId, $month, $year);
         }
         // ✅ CHECK: already inserted today?
