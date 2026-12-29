@@ -96,11 +96,12 @@ class Hours
     /** Every text as a piece of the page (a hybrid class reads its two languages in it). What the page counts goes in as #name. */
     private static function texts(): array
     {
-        $values = ['month_is' => ['weeks' => Money::number(self::WEEKS)], 'finland' => ['least' => self::WEEK['least'], 'most' => self::WEEK['most']],
-            'job_note' => ['job' => self::WEEK['job']], 'year' => ['more' => Money::percent(self::YEAR)]];
+        // each language writes the numbers its own way
+        $values = fn ($locale) => ['month_is' => ['weeks' => Money::number(self::WEEKS, 2, $locale)], 'finland' => ['least' => self::WEEK['least'], 'most' => self::WEEK['most']],
+            'job_note' => ['job' => self::WEEK['job']], 'year' => ['more' => Money::percent(self::YEAR, $locale)]];
         $counted = array_combine($names = ['n', 'week', 'month', 'price', 'hour', 'time', 'study', 'less', 'more', 'skill', 'salary', 'then'], array_map(fn ($name) => '#' . $name, $names));
 
         return collect(Arr::dot(trans('game_hours', [], 'en')))->keys()->reject(fn ($key) => str_ends_with($key, '_hy') || str_starts_with($key, 'alt.'))
-            ->mapWithKeys(fn ($key) => [$key => Hybrid::fragment(e(__("game_hours.$key", ($values[$key] ?? []) + $counted)))])->all();
+            ->mapWithKeys(fn ($key) => [$key => Hybrid::fragment(e(Hybrid::text("game_hours.$key", fn ($locale) => ($values($locale)[$key] ?? []) + $counted)))])->all();
     }
 }

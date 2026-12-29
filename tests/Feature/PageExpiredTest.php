@@ -54,7 +54,7 @@ class PageExpiredTest extends TestCase
 
         $this->actingAs($student)->postJson('/_test/expired-form')
             ->assertStatus(419)
-            ->assertExactJson(['status' => false, 'message' => "La page avait expiré : rien n'a été enregistré. Recharge la page et réessaie."]);
+            ->assertExactJson(['status' => false, 'message' => "La page avait expiré\u{00A0}: rien n'a été enregistré. Recharge la page et réessaie."]);
 
         // like the shops' fetch(): a JSON body, without asking for JSON back
         $this->actingAs($student)->call('POST', '/_test/expired-form', [], [], [], ['CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => '*/*'], '{"pin":"1234"}')

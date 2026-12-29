@@ -48,7 +48,7 @@ class NotificationLanguageTest extends TestCase
         // recalculated later: the notice keeps the level it was earned with
         $record->update(['monthly_badge' => 'SILVER']);
         app()->setLocale('fr');
-        $this->assertSame(['Badge Participation obtenu', 'Ce mois-ci, tu as obtenu le badge Participation de niveau Or !'], NotificationText::for($notice));
+        $this->assertSame(['Badge Participation obtenu', "Ce mois-ci, tu as obtenu le badge Participation de niveau Or\u{00A0}!"], NotificationText::for($notice));
         app()->setLocale('es');
         $this->assertSame('¡Este mes has conseguido la insignia de Participación de nivel Oro!', NotificationText::for($notice)[1]);
     }

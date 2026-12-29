@@ -120,6 +120,7 @@
                 <div class="zg-buttons">
                     <button type="button" class="st-btn" @click="screen = 'pick'">{{ $t('other') }}</button>
                     <button type="button" class="st-btn st-btn--soft" @click="start(one.key)">{{ __('learning.again') }}</button>
+                    <a class="st-btn st-btn--soft" href="{{ route('holistonomy.index') }}">{{ __('learning.back') }}</a>
                 </div>
                 <p class="st-note">{{ $t('approx') }}</p>
             </div>

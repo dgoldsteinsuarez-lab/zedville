@@ -37,7 +37,7 @@ class LoginPageTest extends TestCase
     public function test_the_browser_language_is_used_when_none_was_picked(): void
     {
         $this->withHeader('Accept-Language', 'fr-FR,fr;q=0.9,en;q=0.5')->get('/login')
-            ->assertOk()->assertSee('Bienvenue à Zedville !');
+            ->assertOk()->assertSee("Bienvenue à Zedville\u{00A0}!");
 
         $this->withHeader('Accept-Language', 'it-IT')->get('/login')
             ->assertOk()->assertSee('Welcome to Zedville!');

@@ -11,6 +11,7 @@ use App\Support\Hybrid;
 use App\Support\Later;
 use App\Support\Learning;
 use App\Support\Level;
+use App\Support\Machines;
 use App\Support\Mine;
 use App\Support\Pact;
 use App\Support\Patents;
@@ -131,5 +132,11 @@ class HolistonomyController extends Controller
     private function freedom(): array
     {
         return ['game' => Freedom::all(Auth::user(), Level::order(Auth::user()))];
+    }
+
+    /** What about my job?: eight inventions that people feared, from the first wheel to artificial intelligence. */
+    private function machines(): array
+    {
+        return ['game' => Machines::all(Level::order(Auth::user()))];
     }
 }

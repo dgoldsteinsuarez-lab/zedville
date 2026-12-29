@@ -71,6 +71,7 @@
                     <div class="zg-buttons">
                         <button type="button" class="st-btn st-btn--soft" @click="again()">{{ $t('again') }}</button>
                         <button type="button" class="st-btn" @click="act = null">{{ $t('other') }}</button>
+                        <a class="st-btn st-btn--soft" href="{{ route('holistonomy.index') }}">{{ __('learning.back') }}</a>
                     </div>
                 </div></template>
             </div>
@@ -125,6 +126,7 @@
     .zp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .st .zp-two p { margin: 0; padding: 12px 18px; border-radius: 20px; background: #fff; text-align: center; } .zp-two small { display: block; font-size: 15px; line-height: 1.3; color: #33443E; } .zp-two b { font: 800 26px/1.2 "Manrope", "Open Sans", sans-serif; letter-spacing: -.02em; color: #0F2A22; }
     .zp-pills > div { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 7px; margin-bottom: 14px; } .zp-pills i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 12px; border: 2px dashed #B9C9C3; transition: .3s; } .zp-pills i img { width: 78%; opacity: 0; transform: scale(.4); transition: .3s; } .zp-pills i.is-on { border: 2px solid #00A47D; background: #fff; } .zp-pills i.is-on img { opacity: 1; transform: none; } .st .zp-pills .zp-label:last-child { margin-bottom: 0; }
     .zp-scene .st-note { margin: 0; font-size: 13px; line-height: 1.4; } .zp-scene .st-note a { color: inherit; text-decoration: underline; }
+    .is-hybrid .zp-money:not(.is-cured) { padding-bottom: 40px; } .is-hybrid .zp-mark .zv-hy-e { display: block; margin: 0; text-align: center; }
     .st.is-hybrid .zp-title .st-h { font-size: 21px; } .is-hybrid .zp-title img { width: 50px; height: 50px; } .st.is-hybrid .zp-side .st-p { font-size: 15.5px; margin-bottom: 8px; } .is-hybrid .zp-facts { padding: 7px 14px; margin-bottom: 8px; } .is-hybrid .zp-facts li { font-size: 15px; } .is-hybrid .zp-pick { min-height: 48px; padding: 3px 12px; font-size: 15px; } .is-hybrid .zp-pick > img { width: 34px; height: 34px; } .zp.is-hybrid .zg-picks { gap: 6px; } .st.is-hybrid .zp-sides p { font-size: 14.5px; padding: 9px 13px; } .st.is-hybrid .zp-side .zg-real p { font-size: 14.5px; } .is-hybrid .zp-side .st-answer { margin-top: 8px; font-size: 15px; } .is-hybrid .zp-side .zg-buttons { margin-top: 9px; }
     @media (max-width: 900px) {
         .zp-desk, .is-hybrid .zp-desk { grid-template-columns: 1fr; gap: 14px; } .zp-title img { width: 46px; height: 46px; } .st .zp-title .st-h, .st.is-hybrid .zp-title .st-h { font-size: 20px; } .st .zp-side .st-p { font-size: 15px; margin-bottom: 9px; } .zp-facts { gap: 3px; padding: 8px 12px; } .zp-facts li { font-size: 14px; } .zp-facts img { width: 22px; height: 22px; } .zp-pick { padding: 7px 11px; } .zp-pick > img { width: 34px; height: 34px; } .zp-slide { padding: 12px 14px; } .zp-slide output { font-size: 27px; } .st .zp-slide > p { font-size: 15px; } .zp-slide .st-range { margin: 9px 0 11px; }

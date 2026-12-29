@@ -40,6 +40,6 @@ class BeginnerTranslationLoader extends FileLoader
             $lines = array_replace_recursive($lines, parent::load($locale . '_easy', $group, $namespace));
         }
 
-        return $lines;
+        return $locale === 'fr' ? FrenchSpaces::in($lines) : $lines;
     }
 }

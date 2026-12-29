@@ -107,6 +107,7 @@ class Patents
 
     public static function millions(int $n): string
     {
-        return str_replace(' ', "\u{00A0}", __('game_patent.millions', ['n' => Money::number($n, 0)]));
+        // in a hybrid class each language writes its own number: 1.250 millones, 1,250 million
+        return str_replace(' ', "\u{00A0}", Hybrid::text('game_patent.millions', fn ($locale) => ['n' => Money::number($n, 0, $locale)]));
     }
 }

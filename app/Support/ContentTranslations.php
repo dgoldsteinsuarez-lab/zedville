@@ -90,6 +90,8 @@ class ContentTranslations
     {
         $file = resource_path("content-translations/{$locale}/{$group}.php");
 
-        return is_file($file) ? require $file : [];
+        $texts = is_file($file) ? require $file : [];
+
+        return $locale === 'fr' ? FrenchSpaces::in($texts) : $texts;
     }
 }

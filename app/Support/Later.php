@@ -123,10 +123,11 @@ class Later
     /** Every text as a piece of the page (a hybrid class reads its two languages in it). What the page counts goes in as #name. */
     private static function texts(): array
     {
-        $values = ['bias_world' => ['n' => self::COUNTRIES], 'grow_sub' => ['rate' => Money::percent(self::RATE)], 'norway' => ['spends' => Money::percent(self::NORWAY['spends'])]];
+        // each language writes the numbers its own way
+        $values = fn ($locale) => ['bias_world' => ['n' => self::COUNTRIES], 'grow_sub' => ['rate' => Money::percent(self::RATE, $locale)], 'norway' => ['spends' => Money::percent(self::NORWAY['spends'], $locale)]];
         $counted = array_combine($names = ['n', 'all', 'zeds', 'year', 'part', 'rest', 'votes'], array_map(fn ($name) => '#' . $name, $names));
 
         return collect(Arr::dot(trans('game_later', [], 'en')))->keys()->reject(fn ($key) => str_ends_with($key, '_hy') || str_starts_with($key, 'alt.'))
-            ->mapWithKeys(fn ($key) => [$key => Hybrid::fragment(e(__("game_later.$key", ($values[$key] ?? []) + $counted)))])->all();
+            ->mapWithKeys(fn ($key) => [$key => Hybrid::fragment(e(Hybrid::text("game_later.$key", fn ($locale) => ($values($locale)[$key] ?? []) + $counted)))])->all();
     }
 }

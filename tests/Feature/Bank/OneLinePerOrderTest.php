@@ -113,7 +113,7 @@ class OneLinePerOrderTest extends TestCase
         $this->assertSame('Compra: fiesta de cumpleaños', TransactionText::forStudent('Spending Activity: Birthday Party Budget (Order #13)'));
         $this->assertSame('Compra: Free shopping', TransactionText::forStudent('Spending Activity: Free shopping (Order #2)')); // an activity of an admin's own
         app()->setLocale('fr');
-        $this->assertSame('Achat : journée à la plage', TransactionText::forStudent('Spending Activity: Beach Day (Order #3)'));
+        $this->assertSame("Achat\u{00A0}: journée à la plage", TransactionText::forStudent('Spending Activity: Beach Day (Order #3)'));
         app()->setLocale('de');
         $this->assertSame('Einkauf im Supermarkt', TransactionText::forStudent('Supermarket (Order #12)'));
     }

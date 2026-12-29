@@ -90,18 +90,19 @@ class Pact
     {
         $pays = array_map(fn ($both) => self::signed($both[0]), self::RULES['pays']);
         $kept = ['more' => $pays['cheat_keep'], 'less' => $pays['keep_keep']];
-        $values = [
-            'ask_sub.spy' => ['cost' => Money::short(self::RULES['spy'])],
-            'fine' => ['fine' => Money::short(self::RULES['fine'])],
+        // each language writes the money its own way
+        $values = fn ($locale) => [
+            'ask_sub.spy' => ['cost' => Money::short(self::RULES['spy'], 'Ƶ', $locale)],
+            'fine' => ['fine' => Money::short(self::RULES['fine'], 'Ƶ', $locale)],
             'steps.kept' => $kept,
             'steps.cheated' => ['more' => $pays['cheat_cheat'], 'less' => $pays['keep_cheat']],
             'terms_say.incentive' => $kept,
             'terms_say.nash' => ['both' => $pays['cheat_cheat']],
-            'changes_say.keep' => array_map([Money::class, 'short'], self::LEFT),
+            'changes_say.keep' => array_map(fn ($zeds) => Money::short($zeds, 'Ƶ', $locale), self::LEFT),
         ];
 
         return collect(Arr::dot(trans('game_pact', [], 'en')))->keys()->reject(fn ($key) => str_ends_with($key, '_hy') || str_starts_with($key, 'alt.'))
-            ->mapWithKeys(fn ($key) => [$key => Hybrid::fragment(e(__("game_pact.$key", ($values[$key] ?? []) + ['n' => '#n', 'all' => '#all'])))])->all();
+            ->mapWithKeys(fn ($key) => [$key => Hybrid::fragment(e(Hybrid::text("game_pact.$key", fn ($locale) => ($values($locale)[$key] ?? []) + ['n' => '#n', 'all' => '#all'])))])->all();
     }
 
     /** +3 and −4, with the sign of the page. */

@@ -88,6 +88,7 @@
                     <div class="zg-buttons">
                         <button type="button" class="st-btn" @click="screen = 'pick'">{{ $t('other') }}</button>
                         <button type="button" class="st-btn st-btn--soft" @click="screen = 'try'">{{ $t('slider') }}</button>
+                        <a class="st-btn st-btn--soft" href="{{ route('holistonomy.index') }}">{{ __('learning.back') }}</a>
                     </div>
                 </div></template>
             </div>

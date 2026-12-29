@@ -107,7 +107,7 @@ class LanguageSwitchTest extends TestCase
         $this->assertSame('fr', $student->fresh()->preferred_language);
         $this->actingAs($student)->get(route('dashboard'))->assertOk()->assertSee('Accueil');
         $this->actingAs($student)->get(route('academy.index'))->assertOk()->assertSee('Académie');
-        $this->actingAs($student)->get(route('pisa.index'))->assertOk()->assertSee("Qu'est-ce que PISA ?");
+        $this->actingAs($student)->get(route('pisa.index'))->assertOk()->assertSee("Qu'est-ce que PISA\u{00A0}?");
 
         $this->actingAs($student)->post(route('language.switch'), ['language' => 'de'])->assertRedirect();
         $this->assertSame('de', $student->fresh()->preferred_language);

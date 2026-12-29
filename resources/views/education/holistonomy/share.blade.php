@@ -60,7 +60,7 @@
                     </div>
                     <p class="st-answer" x-text="one.lesson"></p>
                     <div class="zg-real"><b>{{ __('learning.really') }}</b><p x-text="one.real"></p><template x-for="source in one.sources" :key="source[1]"><a :href="source[1]" target="_blank" rel="noopener" x-text="@js(__('learning.source')) + ': ' + source[0]"></a></template></div>
-                    <div class="zg-buttons"><button type="button" class="st-btn" @click="one = null; screen = 'pick'">{{ $t('other') }}</button></div>
+                    <div class="zg-buttons"><button type="button" class="st-btn" @click="one = null; screen = 'pick'">{{ $t('other') }}</button><a class="st-btn st-btn--soft" href="{{ route('holistonomy.index') }}">{{ __('learning.back') }}</a></div>
                 </div></template>
             </div>
 

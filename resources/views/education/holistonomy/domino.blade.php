@@ -80,8 +80,12 @@
             </div>
             <div x-show="step === 5" class="zh-end">
                 <p class="st-answer">🎉 {{ $t('done') }} <span x-text="path()"></span></p>
-                <button type="button" class="st-btn" @click="close()">{{ $t('other') }}</button>
+                {{-- after artificial intelligence, the inventions that were feared before it --}}
+                @php $then = \App\Support\Learning::get('game-machines'); @endphp
+                <a class="zh-then" x-show="chain?.key === 'ai'" href="{{ \App\Support\Learning::url($then->key) }}"><img src="{{ $then->picture }}" alt=""><span><b>{{ \App\Support\Learning::name($then->key) }}</b>{{ \App\Support\Learning::what($then->key) }}</span><i aria-hidden="true">→</i></a>
+                <button type="button" class="st-btn" x-show="chain?.key !== 'ai'" @click="close()">{{ $t('other') }}</button>
                 <button type="button" class="st-btn st-btn--soft" @click="open(chain.key)">{{ $t('again') }}</button>
+                <a class="st-btn st-btn--soft" href="{{ route('holistonomy.index') }}">{{ __('learning.back') }}</a>
             </div>
         </div>
     </section>
@@ -135,7 +139,8 @@
     .zh-option img { width: 48px; height: 48px; flex: none; object-fit: contain; } .zh-option:hover:not(:disabled) { transform: translateY(-4px); border-color: #00A47D; } .zh-option.is-out { opacity: .45; animation: zh-shake .35s; cursor: default; } .zh-option.is-right { border-color: #00A47D; background: #EAF9F3; }
     @keyframes zh-shake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
     .zh-also { margin-top: 14px; } .zh-also > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; } .zh-side { display: flex; align-items: center; gap: 12px; padding: 7px 14px; border-radius: 20px; background: rgba(255, 255, 255, .8); } .zh-side img { width: 42px; height: 42px; object-fit: contain; flex: none; } .zh-side b { display: block; font: 800 16px/1.3 "Manrope", "Open Sans", sans-serif; color: #0F2A22; } .zh-side small { font-size: 14px; line-height: 1.35; }
-    .zh-end { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; } .zh-end .st-answer { width: 100%; text-align: center; margin: 2px 0 4px; padding: 10px 16px; } .zh-end .st-btn { padding: 10px 20px; font-size: 15px; }
+    .zh-then { display: flex; align-items: center; gap: 13px; flex: 0 1 500px; padding: 4px 20px 4px 13px; border: 3px solid #F2A71B; border-radius: 22px; background: #FFF6E0; text-align: left; text-decoration: none !important; color: #33443E; font: 400 15px/1.35 "Open Sans", sans-serif; transition: transform .15s; } .zh-then:hover { transform: translateY(-2px); color: #33443E; } .zh-then img { width: 52px; height: 52px; flex: none; object-fit: contain; } .zh-then span { flex: 1; } .zh-then b { display: block; font: 800 18px/1.25 "Manrope", "Open Sans", sans-serif; color: #0F2A22; } .zh-then i { font: 800 22px/1 "Manrope", "Open Sans", sans-serif; color: #7A4B00; }
+    .zh-end { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; } .zh-end .st-answer { width: 100%; text-align: center; margin: 2px 0 4px; padding: 10px 16px; } .zh-end .st-btn { padding: 10px 20px; font-size: 15px; }
     .zh-case { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 14px 44px; margin: 6px 0 20px; padding: 14px 30px; border-radius: 26px; background: #FFF3D6; border: 3px dashed #F2B844; } .zh-case div { display: flex; align-items: center; gap: 16px; } .zh-case img { width: 72px; height: 72px; object-fit: contain; } .zh-case b { font: 800 clamp(18px, 2vw, 23px)/1.25 "Manrope", "Open Sans", sans-serif; color: #0F2A22; text-align: left; max-width: 15em; }
     #detective .zh-options { width: 100%; }
     @media (max-width: 1060px) {
