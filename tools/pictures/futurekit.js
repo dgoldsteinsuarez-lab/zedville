@@ -1,6 +1,6 @@
 // the clocks, the books and the desks of the activities to think in the long term (scenes/future.txt)
 import * as THREE from 'three';
-import { bx, pm, add, tex, coin, stack, slab, shape, win, door, tick, glow, piggy, plane, GOLD, WOOD, STEEL, GLASS } from './k2.js';
+import { bx, pm, add, tex, coin, stack, slab, shape, win, door, tick, glow, piggy, plane, GOLD, WOOD, STEEL, GLASS, PLANKS, floor, wall } from './k2.js';
 import { put, G, cyl, ball, torus, prism, rnd } from './kit.js';
 import { tube, rod, shiny, dull, lathe } from './pkit.js';
 import { flag, sky, cloud, hill, lawn, tree, bush, flowerbed, crowd } from './out.js';
@@ -288,4 +288,34 @@ export const airBalloon = (R = 1.2, cs = ['#00A47D', '#FFFDF6', '#FFC23D', '#FFF
   for (let i = 0; i < n; i++) { const e = new THREE.LatheGeometry(p, 10, i * 2 * PI / n, 2 * PI / n); add(g, e, pm(cs[i % cs.length], { roughness: .35, clearcoat: .5, side: 2 }), 0, y0, 0); } const e = p[p.length - 1]; torus(g, e.x, .03, '#8A5A34', 0, y0 + e.y, 0, PI / 2);
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => rod(g, [a * .36, .6, b * .27], [a * e.x * .72, y0 + e.y, b * e.x * .72], .018, '#8A5A34'));
   const W = '#D9A15F', D = '#B97C3E'; bx(g, .86, .1, .66, D, 0, 0, 0, .03); for (let r = 0; r < 5; r++) for (const [L, x, z, y] of [[.86, 0, .33, 0], [.86, 0, -.33, 0], [.66, .43, 0, 1], [.66, -.43, 0, 1]]) bx(g, y ? .07 : L, .1, y ? L : .07, r % 2 ? W : D, x, .08 + r * .1, z, .03); bx(g, .98, .08, .1, '#8A5A34', 0, .57, .35, .035); bx(g, .98, .08, .1, '#8A5A34', 0, .57, -.35, .035); [-1, 1].forEach(k => bx(g, .1, .08, .78, '#8A5A34', k * .45, .57, 0, .035)); return g;
+};
+
+// a game controller, held with both hands
+export const gamepad = (k = 1, c = '#2E3A4C') => {
+    const g = G();
+    bx(g, .56, .25, .12, shiny(c, { roughness: .4 }), 0, -.1, 0, .06);
+    [-1, 1].forEach(q => { const a = add(g, new THREE.CapsuleGeometry(.12, .24, 8, 24), shiny(c, { roughness: .4 }), q * .33, -.08, .01, 0, 0, q * .42); a.scale.z = .62; });
+    bx(g, .15, .05, .03, '#C9D2D8', -.24, .015, .06, .01); bx(g, .05, .15, .03, '#C9D2D8', -.24, -.035, .06, .01);
+    [['#59C08A', 0, -.06], ['#EF5A5A', .06, 0], ['#4FA8EE', -.06, 0], ['#FFC93C', 0, .06]].forEach(([w, x, y]) => ball(g, .032, shiny(w), .24 + x, .04 + y, .065, 1, 1, .5));
+    g.scale.setScalar(k);
+    return g;
+};
+// «What do you give up?»: the same boy, room and hour, with the homework to do (0) or finished (1)
+export const roomC = async (s, done) => {
+    floor(s, PLANKS()); wall(s, 26, 5, done ? '#FFE6BF' : '#D5E6F6', 0, -3, 0, { dado: done ? '#F4C077' : '#94BCE2' });
+    put(s, win(1.7, 1.5, '#FFFDF6', 2, 2), -2.35, -2.95, 0, 1, 1.6);
+    { const k = clock(.52, 5, 0, { rim: '#E2734A' }); k.position.set(1.55, 2.62, -2.84); s.add(k); }
+    put(s, schoolDesk(4.9, 1.2, 1.0), 0, .4); put(s, lampT(done ? '#00A47D' : '#F6B73C', 1.3), -2.05, .1, .2, 1, 1.0);
+    if (done) {
+        put(s, pileOfBooks(['#4E8FD6', '#F6B73C', '#00A47D'], 1.3), 1.5, .28, -.1, 1, 1.0);
+        const p = G(); bx(p, .78, .98, .03, '#FFFFFF', 0, 0, 0, .01); for (let i = 0; i < 4; i++) bx(p, .56 - (i % 2) * .12, .035, .01, '#A9BDD0', -.02, .82 - i * .13, .018, .004);
+        const t = G(); slab(t, tick(.95), .06, pm('#00A47D', { roughness: .3, clearcoat: .5 }), 0, 0, 0, .015); t.position.set(.1, .24, .05); p.add(t); p.rotation.set(-.16, -.14, 0); p.position.set(1.32, 1.0, .82); s.add(p);
+    } else {
+        put(s, openBook(.62, .8, '#4E8FD6'), 1.18, .48, -.14, 1, 1.0); put(s, sheet(.56, .7, .1), -1.02, .55, .16, 1, 1.0); put(s, sheet(.56, .7, 0), -.98, .5, .02, 1, .996);
+        s.add(pencil([-.72, 1.02, .78], [-1.05, 1.03, .92], .02)); put(s, pileOfBooks(['#E2473C', '#F6B73C', '#00A47D', '#4E8FD6', '#8E6BD0'], 1.3), 2.0, .1, .16, 1, 1.0);
+    }
+    { const c = gamepad(.62, '#2E3A4C'); c.position.set(0, 1.22, .42); c.rotation.set(-.5, 0, 0); s.add(c); }
+    await crowd(s, [[who('max', { hands: { r: [-.27, 1.17, .4, { dir: [.45, .1, .85], palm: [.9, 0, -.3], curl: .7 }], l: [.27, 1.17, .4, { dir: [-.45, .1, .85], palm: [-.9, 0, -.3], curl: .7 }] },
+        turn: done ? [0, .1, .05] : [.12, .1, .02], look: [0, -.014], brow: done ? .2 : -.3, mouth: done ? 'open' : 'smile' }), 0, -.5, 0, .2]]);
+    return { from: [0, 2.45, 8.8], at: [0, 1.62, -.2], fov: 18.4, sun: [-5, 7, 8], sunI: done ? 3.0 : 2.6, skyI: .76, sat: 1.18 };
 };

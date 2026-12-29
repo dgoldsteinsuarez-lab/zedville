@@ -84,12 +84,12 @@ class LearningActivitiesTest extends TestCase
         $rookies = $this->classAt();
         $rookie = $this->student($rookies);
         $keys = fn ($page) => $page->viewData('games')->pluck('key')->all();
-        $this->assertSame(['game-domino', 'game-routes', 'game-pact', 'game-hours', 'game-later', 'game-machines'], $keys($this->actingAs($rookie)->get(route('holistonomy.index'))->assertOk()->assertSee('Trade routes')->assertDontSee('Behind a share')));
+        $this->assertSame(['game-domino', 'game-routes', 'game-pact', 'game-hours', 'game-cost', 'game-later', 'game-machines'], $keys($this->actingAs($rookie)->get(route('holistonomy.index'))->assertOk()->assertSee('Trade routes')->assertDontSee('Behind a share')));
 
         $this->give($rookies, 'game-tariff');
-        $this->assertSame(['game-domino', 'game-routes', 'game-tariff', 'game-pact', 'game-hours', 'game-later', 'game-machines'], $keys($this->get(route('holistonomy.index'))->assertSee('Open or protect?')));
+        $this->assertSame(['game-domino', 'game-routes', 'game-tariff', 'game-pact', 'game-hours', 'game-cost', 'game-later', 'game-machines'], $keys($this->get(route('holistonomy.index'))->assertSee('Open or protect?')));
 
-        $this->assertCount(12, $keys($this->actingAs($this->student($this->classAt('Advance')))->get(route('holistonomy.index'))));
+        $this->assertCount(13, $keys($this->actingAs($this->student($this->classAt('Advance')))->get(route('holistonomy.index'))));
     }
 
     public function test_every_game_opens_in_every_language_and_in_a_hybrid_class(): void

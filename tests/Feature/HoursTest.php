@@ -120,6 +120,6 @@ class HoursTest extends TestCase
         $this->assertDatabaseHas('activity_completions', ['student_id' => $hybrid->id, 'activity_id' => $given->id]);
         $this->assertDatabaseHas('activity_completions', ['student_id' => $student->id, 'activity_id' => 0]); // on their own: their class doesn't have it
 
-        $this->actingAs($student)->get(route('holistonomy.index'))->assertOk()->assertSeeInOrder(['Pensar a largo plazo', '¿Cuánto vale tu hora?']);
+        $this->actingAs($student)->get(route('holistonomy.index'))->assertOk()->assertSeeInOrder(['Elegir bien', '¿Cuánto vale tu hora?', '¿A qué renuncias?']);
     }
 }

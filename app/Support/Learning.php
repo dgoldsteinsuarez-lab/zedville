@@ -30,6 +30,7 @@ class Learning
         'game-mine' => [[3, 4, 5], 10, 1, 'ore'],
         'game-pact' => [[1, 2, 3, 4, 5], 12, 1, 'game-pact'],
         'game-hours' => [[1, 2, 3, 4, 5], 8, 1, 'game-hours'],
+        'game-cost' => [[1, 2, 3, 4, 5], 8, 1, 'game-cost'],
         'game-later' => [[1, 2, 3, 4, 5], 10, 1, 'game-later'],
         // for a Rookie, only when their class has it: at the end of the second year (App\Support\AutomationCourses)
         'game-freedom' => [[3, 4, 5], 7, 1, 'game-freedom'],
@@ -41,7 +42,8 @@ class Learning
     public const PARTS = [
         'world' => ['game-domino', 'game-routes', 'game-tariff', 'game-mine'],
         'firms' => ['game-share', 'game-patent', 'game-pact', 'game-machines'],
-        'future' => ['game-hours', 'game-later', 'game-freedom', 'game-bubble'],
+        'choose' => ['game-hours', 'game-cost'],
+        'future' => ['game-later', 'game-freedom', 'game-bubble'],
     ];
 
     /** The investments', from the Intermediate: key => [minutes, icon]. The news is another one every quarter or every month. */

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use App\Services\LearningActivities;
 use App\Support\Bubble;
+use App\Support\Cost;
 use App\Support\Dominoes;
 use App\Support\Freedom;
 use App\Support\Hours;
@@ -121,6 +122,12 @@ class HolistonomyController extends Controller
     private function hours(): array
     {
         return ['game' => Hours::all(Auth::user(), Level::order(Auth::user()))];
+    }
+
+    /** What do you give up?: opportunity cost, step by step, with the student's own hour. */
+    private function cost(): array
+    {
+        return ['game' => Cost::all(Auth::user(), Level::order(Auth::user()))];
     }
 
     /** Now or later?: the student resists six offers and then governs a country for four years. */

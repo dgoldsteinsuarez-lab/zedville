@@ -148,6 +148,6 @@ class LaterTest extends TestCase
         $this->assertDatabaseHas('activity_completions', ['student_id' => $hybrid->id, 'activity_id' => $given->id]);
         $this->assertDatabaseHas('activity_completions', ['student_id' => $student->id, 'activity_id' => 0]); // on their own: their class doesn't have it
 
-        $this->actingAs($student)->get(route('holistonomy.index'))->assertOk()->assertSeeInOrder(['Pensar a largo plazo', '¿Cuánto vale tu hora?', '¿Ahora o más tarde?']);
+        $this->actingAs($student)->get(route('holistonomy.index'))->assertOk()->assertSeeInOrder(['¿Cuánto vale tu hora?', 'Pensar a largo plazo', '¿Ahora o más tarde?']);
     }
 }

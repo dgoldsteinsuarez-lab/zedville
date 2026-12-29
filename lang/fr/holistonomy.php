@@ -11,6 +11,7 @@ return [
     'parts' => [
         'world' => 'Le monde',
         'firms' => 'Entreprises et inventions',
+        'choose' => 'Bien choisir',
         'future' => 'Penser à long terme',
     ],
     'pick' => 'Choisis quelque chose. Que lui arrive-t-il ?',
