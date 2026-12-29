@@ -226,7 +226,7 @@
                 <tbody>
                     @forelse ($grade->classes as $class)
                         <tr>
-                            <td>{{ $class->classCode }} @include('admin.partials.join-link', ['class' => $class])</td>
+                            <td class="text-nowrap">@include('admin.partials.class-code', ['class' => $class])@include('admin.partials.join-link', ['class' => $class])</td>
                             <td>{{ $class->name }}</td>
                             <td>{{ $class->tutors->pluck('display_name')->filter()->implode(', ') ?: 'None assigned' }}</td>
                             <td>{{ $class->students_count }}</td>

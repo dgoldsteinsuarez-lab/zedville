@@ -102,6 +102,10 @@ class RegistrationTest extends TestCase
         [, $class] = $this->schoolWithClass();
         $this->assertStringEndsWith('/register?code=ZV8A01', $class->joinLink());
 
+        // in Admin one button copies the code and another the link
+        $this->actingAs(\App\Models\User::factory()->create(['role' => 1]))->get('/admin/grade')->assertOk()
+            ->assertSee('data-copy="ZV8A01"', false)->assertSee('data-copy="' . $class->joinLink() . '"', false);
+        auth()->logout();
         $page = $this->get($class->joinLink())->assertOk();
         $this->assertMatchesRegularExpression('/<input[^>]*name="classCode"[^>]*value="ZV8A01"/', $page->getContent());
         // and it stays there when the language changes

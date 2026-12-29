@@ -86,7 +86,7 @@
                                     <td valign="middle">{{ $gradelist->name }}@if ($gradelist->first_month)<div class="small text-muted">Month 1: {{ \Carbon\Carbon::parse($gradelist->first_month . '-01')->format('F Y') }}</div>@endif</td>
                                     <td valign="middle">{{ $gradelist->tutors->pluck('display_name')->filter()->implode(', ') ?: '—' }}</td>
                                     <td valign="middle">{{ $gradelist->students_count }}</td>
-                                    <td valign="middle">{{ $gradelist->classCode }} @include('admin.partials.join-link', ['class' => $gradelist])</td>
+                                    <td valign="middle" class="text-nowrap">@include('admin.partials.class-code', ['class' => $gradelist])@include('admin.partials.join-link', ['class' => $gradelist])</td>
                                     <td valign="middle">
                                         <div class="actionBtns d-flex align-items-center justify-content-end">
                                             <a href="#" class="tableActionBtn me-3 edit-role-btn" data-bs-toggle="modal" data-bs-target="#gradeEditModal" data-id="{{ $gradelist->id }}" data-name="{{ $gradelist->name }}" data-classCode="{{ $gradelist->classCode }}" data-grade-id="{{ $gradelist->grade_id }}" data-first-month="{{ $gradelist->first_month }}">

@@ -56,7 +56,7 @@
                 <p class="mb-2">Send each class its link. The students make their own accounts there, with their address at <strong>{{ '@' . optional($form->school)->school_domain }}</strong>:</p>
                 <div class="table-responsive"><table class="table zsf-codes"><thead><tr><th>Class</th><th>Link</th><th>Code</th><th>Grade and level</th><th>Language</th><th>Tutor</th></tr></thead><tbody>
                     @foreach ($classes as $class)
-                        <tr><td><strong>{{ $class->name }}</strong></td><td>@include('admin.partials.join-link', ['class' => $class])</td><td><span class="zsf-code">{{ $class->classCode }}</span></td><td>{{ $class->grade?->name }} · {{ $class->grade?->level?->name }}</td>
+                        <tr><td><strong>{{ $class->name }}</strong></td><td>@include('admin.partials.join-link', ['class' => $class])</td><td class="text-nowrap">@include('admin.partials.class-code', ['class' => $class])</td><td>{{ $class->grade?->name }} · {{ $class->grade?->level?->name }}</td>
                             <td>@include('tutor.partials.class-language', ['class' => $class])</td><td>{{ $class->tutors->pluck('name')->implode(', ') ?: '—' }}</td></tr>
                     @endforeach
                 </tbody></table></div>
