@@ -24,6 +24,7 @@ picture: the website only loads that picture (30 to 200 KB), never the 3D.
    | `machines.txt` | `m_<name>`, the pictures of «What about my job?» (words: `lang/<language>/game_machines.php`), and `imachines`, the game in the menu. Whoever speaks over a picture is in `App\Support\Machines::SPEAKERS`, in percent of it, and the seven of `m_end` in `VOICES`: if somebody moves, those numbers move too | `holistonomy/machines-<name>`, `holistonomy/game-machines` |
    | `routes.txt` | `r_<name>`, the pictures of «Trade routes»: the shop (`r_call`, `r_full`, `r_late`), what happens on the way (`r_suez`, `r_frost`, `r_cotton`, `r_magnet`) and `r_alone_<product>`, one country making all of it (words: `lang/<language>/game_routes.php`; its map isn't a picture: the ports and the ways are in `App\Support\TradeMap`) | `holistonomy/routes-<name>` |
    | `invest.txt` | The investments: `n_news-<name>`, one for each piece of news of the market (`App\Support\Market::STORIES`), `n_share`, `n_one`, `n_many`, `n_fund`, `n_iup` and `n_idiv`, the ones of «Your first investment», and `n_basket-0`...`10`, the basket with that many eggs (words: `lang/<language>/invest.php`); and `b_<name>` and `ibubble`, the ones of «The bubble» (words: `game_bubble.php`) | `invest/<name without n_>`, `holistonomy/bubble-<name>`, `holistonomy/game-bubble` |
+   | `kiosk.txt` | The Kiosk: `k_scene`, `k_bias`, `k_line`, `k_election` (the ballot box), the two candidates `k_candidate-opportunity` and `k_candidate-solidarity` (words: `lang/<language>/election.php`), and `k_mapiso` and `k_maptop`, the kiosk on the City Map (see below) | `kiosk/<name without k_>` |
    | `closet.txt` | `closet`, the student's closet, empty: the page puts in it what each student has bought (see below) | `closet/scene` |
    | `shop.txt` | `s_<name>`, products of the shops that had no photo: cushion, blanket, curtains, rug, bean bag; and the two footballs (`sewnBall` in `tkit.js` paints a real one, panel by panel) | `shop/<name without s_>` |
    | `city-hall.txt` | `clerk`, the receptionist of City Hall (see below) | |
@@ -41,7 +42,7 @@ It needs Google Chrome and a graphics card.
 - `cast.js`: the people with a name (zoe, omar, nia, grandma...): hair, skin, eyes and clothes. `people.js` sculpts them,
   in the style of the supermarket's and the Educational Finance Department's; `sdf.js` has the shapes they are sculpted
   from and `worker.js` makes several at once.
-- `kit.js`, `k2.js`, `out.js`, `mfkit.js`, `wkit.js`, `pkit.js`, `tkit.js`, `pactkit.js`, `futurekit.js`, `machkit.js`, `tradekit.js` and `investkit.js`: the furniture, animals, shops, money, machines, goods, houses, trees and
+- `kit.js`, `k2.js`, `out.js`, `mfkit.js`, `wkit.js`, `pkit.js`, `tkit.js`, `pactkit.js`, `futurekit.js`, `machkit.js`, `tradekit.js`, `investkit.js` and `kioskkit.js`: the furniture, animals, shops, money, machines, goods, houses, trees and
   vehicles the scenes share. `all.js` puts them all together.
 - `world.js`: the countries of the globe (Natural Earth, public domain).
 - `ic/`: the little colour pictures on some things (Fluent Emoji, MIT: see `public/images/icons/LICENSE.txt`).
@@ -68,6 +69,15 @@ Holistonomy's globe is part of two map pictures in `public/asset/front/images/ci
 
 It turns Central Park's play area into lawn and puts the globe there. The place one clicks is `spots` in
 `CityController::buildings()`.
+
+## The Kiosk on the City Map
+
+The Kiosk is on City Hall's square, in the same two pictures, on top of the globe's:
+
+1. `node make.mjs k_mapiso k_maptop` draws it from both angles in `drafts/`.
+2. Take the two maps with the globe and without the kiosk from git: commit `0ca06ba`, same folder. If the globe changes too, do the
+   globe first and use its new maps here.
+3. `python map-kiosk.py drafts/k_mapiso.big.png drafts/k_maptop.big.png <folder of those maps> <folder for the new ones>`.
 
 ## City Hall
 

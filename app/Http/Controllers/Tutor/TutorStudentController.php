@@ -76,7 +76,8 @@ class TutorStudentController extends Controller
         $levels = $classes->sortBy('name')->groupBy(fn ($c) => $c->grade?->level?->name ?? '')
             ->sortBy(fn ($group, $name) => $name === '' ? 'zzz' : $name);
 
-        return view('tutor.students.index', compact('levels') + ['seesMoods' => CityMood::tutorsSee($tutor)]);
+        return view('tutor.students.index', compact('levels') + ['seesMoods' => CityMood::tutorsSee($tutor),
+            'elections' => \App\Services\Elections::lastOf(collect($levels)->flatten(1)->pluck('id'))]);
     }
 
     /**

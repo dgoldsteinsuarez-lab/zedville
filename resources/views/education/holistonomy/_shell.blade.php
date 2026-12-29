@@ -49,7 +49,7 @@
 </style>
 <script>
     (function () {
-        const words = @js($words), url = @js(($zgTo = ['game' => 'holistonomy.piece', 'talk' => 'academy.talks.piece', 'invest' => 'invest.piece'][$one->kind] ?? null) ? route($zgTo, explode('-', $one->key, 2)[1]) : null);
+        const words = @js($words), url = @js(($zgTo = ['game' => 'holistonomy.piece', 'talk' => 'academy.talks.piece', 'invest' => 'invest.piece', 'news' => 'kiosk.piece'][$one->kind] ?? null) ? route($zgTo, explode('-', $one->key, 2)[1]) : null);
         let wasDone = @js($state->done);
         /** An amount and a number the way the page's language writes them. */
         const style = @js(\App\Support\Money::style());

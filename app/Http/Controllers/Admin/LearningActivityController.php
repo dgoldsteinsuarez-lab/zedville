@@ -7,6 +7,7 @@ use App\Models\CalendarEvent;
 use App\Models\SchoolClass;
 use App\Models\User;
 use App\Services\AutomationActivities;
+use App\Services\Elections;
 use App\Services\LearningActivities;
 use App\Support\AdminLevel;
 use App\Support\ClassLabel;
@@ -22,7 +23,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Admin > level > Holistonomy games, Maths, Language School, Discover the city, Investments, PISA practice and Economics (IB) (Daniel, 2026-12-25): a list to tick as many
+ * Admin > level > Holistonomy games, Maths, Language School, Discover the city, Kiosk, Investments, PISA practice and Economics (IB) (Daniel, 2026-12-25): a list to tick as many
  * activities as wanted and give them, all at once, to one class or more. Economics follows the IB syllabus from
  * 1.1 to 4.10, with everything Zedville has about each topic, and it is also for the class's tutor or economics
  * teacher («una forma fácil y cronológica, según el progreso del IB, para que el mismo tutor o profesor de
@@ -35,13 +36,13 @@ use Illuminate\Support\Facades\DB;
 class LearningActivityController extends Controller
 {
     /** The sections and the levels (sort_order) each is for. */
-    public const SECTIONS = ['games' => [1, 5], 'maths' => [1, 3], 'talks' => [1, 5], 'city' => [1, 5], 'invest' => [3, 5], 'pisa' => [1, 5], 'economics' => [4, 5]];
+    public const SECTIONS = ['games' => [1, 5], 'maths' => [1, 3], 'talks' => [1, 5], 'city' => [1, 5], 'news' => [1, 5], 'invest' => [3, 5], 'pisa' => [1, 5], 'economics' => [4, 5]];
 
     /** What the menu by level and the calendar's «+ Add activity» call them: one list, so that neither forgets one. */
-    public const NAMES = ['games' => 'Holistonomy games', 'maths' => 'Maths', 'talks' => 'Language School', 'city' => 'Discover the city', 'invest' => 'Investments', 'pisa' => 'PISA practice', 'economics' => 'Economics (IB)'];
+    public const NAMES = ['games' => 'Holistonomy games', 'maths' => 'Maths', 'talks' => 'Language School', 'city' => 'Discover the city', 'news' => 'Kiosk', 'invest' => 'Investments', 'pisa' => 'PISA practice', 'economics' => 'Economics (IB)'];
 
     /** What each kind of activity is called on the screen. */
-    public const KINDS = ['graphs' => 'Graphs', 'game' => 'Holistonomy game', 'maths' => 'Maths', 'pisa' => 'PISA practice', 'talk' => 'Language School', 'city' => 'Discover the city', 'invest' => 'Investments', 'task' => 'FinHero task', 'library' => 'Library'];
+    public const KINDS = ['graphs' => 'Graphs', 'game' => 'Holistonomy game', 'maths' => 'Maths', 'pisa' => 'PISA practice', 'talk' => 'Language School', 'city' => 'Discover the city', 'news' => 'Kiosk', 'invest' => 'Investments', 'task' => 'FinHero task', 'library' => 'Library'];
 
     public function index(string $section)
     {
@@ -70,6 +71,7 @@ class LearningActivityController extends Controller
             'current' => $events->where('state', '!=', 'past')->sortBy([['classId', 'asc'], ['end', 'asc'], ['id', 'asc']])->values(),
             'level' => AdminLevel::current(),
             'coming' => $section === 'invest' ? self::coming() : [],
+            'elections' => $section === 'news' ? Elections::lastOf($classes->pluck('id')) : collect(),
         ]);
     }
 
@@ -175,7 +177,7 @@ class LearningActivityController extends Controller
         if ($section === 'pisa') {
             return self::rounds();
         }
-        $all = collect(Learning::all(['games' => 'game', 'maths' => 'maths', 'talks' => 'talk', 'city' => 'city', 'invest' => 'invest'][$section]));
+        $all = collect(Learning::all(['games' => 'game', 'maths' => 'maths', 'talks' => 'talk', 'city' => 'city', 'news' => 'news', 'invest' => 'invest'][$section]));
         [$own, $others] = $all->partition(fn ($one) => !$order || in_array($order, $one->levels, true));
         $items = fn ($some) => $some->map(fn ($one) => self::item('learn:' . $one->key))->values();
 

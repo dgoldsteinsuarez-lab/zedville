@@ -88,6 +88,7 @@ return [
         'bus-station' => 'Busbahnhof',
         'vocational-school' => 'Berufsbildungszentrum',
         'holistonomy' => 'Holistonomie',
+        'kiosk' => 'Kiosk',
         'vacant-lots' => 'Freie Grundstücke',
         'hospital' => 'Krankenhaus',
         'farmers-market' => 'Bauernmarkt',

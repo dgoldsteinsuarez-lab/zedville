@@ -1,12 +1,13 @@
 @extends('layouts.admin')
 
 @php
-    $titles = ['games' => 'Holistonomy games', 'maths' => 'Maths', 'talks' => 'Language School', 'city' => 'Discover the city', 'invest' => 'Investments', 'pisa' => 'PISA practice', 'economics' => 'Economics (IB)'];
+    $titles = ['games' => 'Holistonomy games', 'maths' => 'Maths', 'talks' => 'Language School', 'city' => 'Discover the city', 'news' => 'Kiosk', 'invest' => 'Investments', 'pisa' => 'PISA practice', 'economics' => 'Economics (IB)'];
     $intro = [
         'games' => 'Games about how the economy is connected. They are in the city, at the globe, for every student of the level; give one to a class and it is also on its calendar and in Education, with a last day.',
         'maths' => 'Short lessons with exercises: the maths that each FinHero task, the PISA questions and everyday money need.',
         'talks' => 'Short illustrated conversations about money, at the shop, at the bank and on the phone: two people talk and the student decides three times what happens. They are in the School for every student, in the four languages, in simple words (A2) and at native level: each student begins with the language and the level of their class, and can change both.',
         'city' => 'Four short visits to parts of Zedville that students may not have seen: they open in the place itself and mark themselves when the student does there what it is for. Every month they are new: four other things to compare in the closet, four new posters, another street. They are best as Optional activities; the student also finds them beside the city map.',
+        'news' => 'Three invented newspapers: one close to each of the two parties of the country, and a neutral one. “Is there a bias?”: does a short story lean to one side, and with which trick? “Who wrote it?”: which newspaper does it come from? Both parties are treated alike. “Elections in Zedland” is for a class’s second year: two campaigns, a pay slip with each party, a debate and a vote. The vote is secret, also for the tutor; the class’s result comes out after the last day, with five votes or more.',
         'invest' => 'The bank’s Invest tab, from the Intermediate: six invented companies and gold; the student writes how many zeds go to each. City Hall gives a prize for diversifying, not for winning: money in five places or more and no more than 40% in any. “Your first investment” comes first; “Market news” is new every quarter in the Intermediate and every month in the Advance levels. Nobody needs savings for them: whoever can’t invest yet does it with 100 pretend zeds. A school without investments (Users > School Domain) doesn’t have the tab.',
         'pisa' => 'The PISA practice by topic: each round has three things to know and two cases like the ones in PISA, about 12 minutes in all. A student finishes it by handing in both cases, with any mark. Give first what it says under “Teach first”, so that nothing is asked that the class hasn’t seen.',
         'economics' => 'The IB course in order, from 1.1 to 4.10, with everything Zedville has about each topic. Go to the topic you are teaching, tick what you want and give it to your class: it appears on its calendar and in Education.',
@@ -132,6 +133,10 @@
         </table></div>
     @endforeach
 
+    @if ($elections->isNotEmpty())
+        <h2 class="zl-unit">Elections</h2>
+        <ul class="list-group mb-3">@foreach ($elections as $classId => $election)<li class="list-group-item">{{ $classes->firstWhere('id', $classId)->label }} · @include('admin.partials.election')</li>@endforeach</ul>
+    @endif
     @if ($current->isNotEmpty())
         <h2 class="zl-unit" id="now">What the classes have now</h2>
         <div class="table-responsive card"><table class="table align-middle mb-0">

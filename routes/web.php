@@ -231,6 +231,14 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/{game}', 'game')->where('game', '[a-z]+')->name('game');
         Route::post('/{game}/piece', 'piece')->where('game', '[a-z]+')->name('piece')->middleware('throttle:60,1');
     });
+    // the Kiosk of Civic Plaza: three newspapers and their tricks (Daniel, 2026-12-29)
+    Route::controller(\App\Http\Controllers\Student\KioskController::class)->prefix('kiosk')->name('kiosk.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/election', 'election')->name('election');
+        Route::post('/election/vote', 'vote')->name('vote')->middleware('throttle:20,1');
+        Route::get('/{activity}', 'play')->where('activity', '(bias|line)-[0-9]')->name('play');
+        Route::post('/{activity}/piece', 'piece')->where('activity', '(bias|line)-[0-9]|election')->name('piece')->middleware('throttle:60,1');
+    });
     // Zed Directo, the Intermediate's second bank from its third month (App\Services\ZedDirecto)
     Route::get('/zed-directo', [\App\Http\Controllers\ZedDirectoController::class, 'index'])->name('zeddirecto.index');
     Route::post('/zed-directo/open', [\App\Http\Controllers\ZedDirectoController::class, 'open'])->name('zeddirecto.open')->middleware('throttle:20,1');

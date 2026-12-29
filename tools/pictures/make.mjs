@@ -42,6 +42,14 @@ const out = {
     ifreedom: ['holistonomy/game-freedom', ...ICON],
     imachines: ['holistonomy/game-machines', ...ICON],
     ibubble: ['holistonomy/game-bubble', ...ICON],
+    k_scene: ['kiosk/scene', 2160, 900, 1440],   // the Kiosk of Civic Plaza, and the two that are its place on the map
+    k_bias: ['kiosk/bias', ...ICON],
+    k_line: ['kiosk/line', ...ICON],
+    k_election: ['kiosk/election', ...ICON],
+    'k_candidate-opportunity': ['kiosk/candidate-opportunity', 1200, 1200, 640],
+    'k_candidate-solidarity': ['kiosk/candidate-solidarity', 1200, 1200, 640],
+    k_mapiso: ['', 1056, 1056, 0],
+    k_maptop: ['', 864, 864, 0],
     closet: ['closet/scene', ...PACT],   // the student's wardrobe: what they own is placed on it by the page
     clerk: ['', 870, 844, 0],   // City Hall's receptionist: drawn here, put behind her desk by city-hall/make.py
 };

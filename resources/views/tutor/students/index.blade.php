@@ -47,6 +47,7 @@
             @if ($class->students->isNotEmpty())
                 @include('tutor.partials.student-languages', ['class' => $class])
             @endif
+            @if ($election = $elections->get($class->id))<p class="border-bottom px-3 py-2 mb-0">@include('admin.partials.election')</p>@endif
             @php $saves = \App\Support\Level::saverClass($class); @endphp
             <div class="card-body p-0">
                 @if ($class->students->isEmpty())

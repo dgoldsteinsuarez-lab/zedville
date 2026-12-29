@@ -133,6 +133,8 @@ class CityController extends Controller
             // Holistonomy: the globe in Central Park, part of both pictures (Daniel, 2026-12-24: "integrate better the
             // globe in the map and add it inside a district"; tools/pictures/map-globe.py). Its name always shows.
             ['key' => 'holistonomy', 'name' => 'Holistonomy', 'district' => 'civic-plaza', 'route' => route('holistonomy.index'), 'sign' => true, 'spots' => ['overview' => [27.9, 33.4, 4.2, 7], 'district' => [32.8, 19, 11.5, 19.4]]],
+            // the Kiosk and its newspapers, on City Hall's square, also part of both pictures (Daniel, 2026-12-29; tools/pictures/map-kiosk.py)
+            ['key' => 'kiosk', 'name' => 'Kiosk', 'district' => 'civic-plaza', 'route' => route('kiosk.index'), 'sign' => true, 'spots' => ['overview' => [41.5, 40, 3.2, 4.2], 'district' => [54.1, 54.3, 7.4, 12.2]]],
             ['key' => 'post-office', 'name' => 'Post Office (City Mailbox)', 'district' => 'civic-plaza', 'route' => route('profile.mailbox')],
             // the Tax Office, for every level (Daniel, 2026-11-09: "Hacienda informativa"); no spot on the renders yet
             ['key' => 'tax-office', 'name' => 'Tax Office', 'district' => 'civic-plaza', 'route' => route('tax-office.index')],

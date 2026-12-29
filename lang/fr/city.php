@@ -88,6 +88,7 @@ return [
         'bus-station' => 'Gare routière',
         'vocational-school' => 'Centre de formation professionnelle',
         'holistonomy' => 'Holistonomie',
+        'kiosk' => 'Kiosque',
         'vacant-lots' => 'Terrains vagues',
         'hospital' => 'Hôpital',
         'farmers-market' => 'Marché fermier',

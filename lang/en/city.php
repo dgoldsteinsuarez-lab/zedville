@@ -90,6 +90,7 @@ return [
         'bus-station' => 'Bus Station',
         'vocational-school' => 'Vocational Training Centre',
         'holistonomy' => 'Holistonomy',
+        'kiosk' => 'Kiosk',
         'vacant-lots' => 'Vacant Lots',
         'hospital' => 'Hospital',
         'farmers-market' => 'Farmers Market',

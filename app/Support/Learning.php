@@ -7,7 +7,8 @@ namespace App\Support;
  * games («puedes presentarlo como juegos con sus nombres»), the maths lessons («matemáticas por niveles para
  * saber resolver las actividades»), the graphs of the IB economics course, the PISA practice by topic and - since
  * 2026-12-28 - the conversations about money of the Language School (App\Support\Talks) and, since the 29th, the four visits
- * to the city (App\Support\CityVisits) and the two activities of the investments (App\Support\MarketNews).
+ * to the city (App\Support\CityVisits), the two activities of the investments (App\Support\MarketNews) and the Kiosk's
+ * newspapers (App\Support\Kiosk).
  *
  * A key ("game-domino", "maths-percent", "graphs-2_1") is also the title of the activity on the class's
  * calendar, where App\Services\LearningActivities puts it; its name in each language is in lang/<locale>/
@@ -17,7 +18,7 @@ namespace App\Support;
  */
 class Learning
 {
-    public const KINDS = ['game', 'maths', 'graphs', 'pisa', 'talk', 'city', 'invest'];
+    public const KINDS = ['game', 'maths', 'graphs', 'pisa', 'talk', 'city', 'invest', 'news'];
 
     /** key => [the levels it is for (grade_levels.sort_order), minutes, how many pieces make it done, its picture] */
     private const GAMES = [
@@ -97,6 +98,12 @@ class Learning
         foreach (CityVisits::KEYS as $key => [$minutes, $icon]) {
             $all[$key] = (object) ['key' => $key, 'kind' => 'city', 'levels' => [1, 2, 3, 4, 5], 'minutes' => $minutes, 'needs' => 1, 'picture' => Icon::url($icon)];
         }
+        foreach (Kiosk::keys() as $name) {
+            $all['news-' . $name] = (object) ['key' => 'news-' . $name, 'kind' => 'news', 'levels' => [1, 2, 3, 4, 5], 'minutes' => 5,
+                'needs' => count(Kiosk::pieces($name)), 'picture' => PlacePicture::url('kiosk', strtok($name, '-'))];
+        }
+        $all['news-election'] = (object) ['key' => 'news-election', 'kind' => 'news', 'levels' => [1, 2, 3, 4, 5], 'minutes' => 7,
+            'needs' => count(Kiosk::CAMPAIGN) + 1, 'picture' => PlacePicture::url('kiosk', 'election')];
         foreach (self::INVEST as $key => [$minutes, $icon]) {
             $all[$key] = (object) ['key' => $key, 'kind' => 'invest', 'levels' => [3, 4, 5], 'minutes' => $minutes, 'needs' => 1, 'picture' => Icon::url($icon)];
         }
@@ -168,6 +175,7 @@ class Learning
             'talk' => route('academy.talks.talk', substr($key, 5)),
             'city' => CityVisits::url($key),
             'invest' => route('invest.' . substr($key, 7)),
+            'news' => $key === 'news-election' ? route('kiosk.election') : route('kiosk.play', substr($key, 5)),
             default => null,
         };
     }
@@ -178,6 +186,10 @@ class Learning
         if (str_starts_with($key, 'talk-')) {
             // the three decisions of a conversation
             return array_map('strval', range(1, Talks::ASKS));
+        }
+        if (str_starts_with($key, 'news-')) {
+            // the vote itself is App\Services\Elections'
+            return $key === 'news-election' ? Kiosk::CAMPAIGN : Kiosk::pieces(substr($key, 5));
         }
 
         return match ($key) {

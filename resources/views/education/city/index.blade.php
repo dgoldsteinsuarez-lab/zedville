@@ -96,7 +96,7 @@
     {{-- The buildings you can go into, before the districts (Daniel, 2026-11-02). --}}
     @php
         $icons = ['senior-care-home' => '👵', 'bank' => '🏦', 'money-factory' => '🏭', 'city-mall' => '🛍️', 'community-center' => '🤝', 'efd' => '🎓',
-            'library' => '📚', 'supermarket' => '🛒', 'orphanage' => '🧸', 'donation-center' => '🎁', 'city-hall' => '🏛️', 'post-office' => '📮', 'tax-office' => '🧾', 'vocational-school' => '🛠️', 'holistonomy' => '🌍'];
+            'library' => '📚', 'supermarket' => '🛒', 'orphanage' => '🧸', 'donation-center' => '🎁', 'city-hall' => '🏛️', 'post-office' => '📮', 'tax-office' => '🧾', 'vocational-school' => '🛠️', 'holistonomy' => '🌍', 'kiosk' => '📰'];
     @endphp
     <div class="tailCard w-full rounded-lg p-6">
         <h2 class="text-lg font-bold mb-1">{{ __('city.important_buildings') }}</h2>
