@@ -59,7 +59,7 @@ class InsuranceTest extends TestCase
         DB::table('classes')->where('id', $class->id)->update(['intermediate_started_on' => now()->startOfMonth()->toDateString()]);
         $user = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id]);
         $account = BankAccount::create(['student_id' => $user->id, 'sid' => '1', 'student_name' => $user->name, 'student_email' => $user->email, 'card_pin' => '1234']);
-        LedgerService::post($user->id, 'credit', 'Income', 3952.40, 'Monthly Salary Credit', ['sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->startOfMonth()->addDays(5)]);
+        LedgerService::post($user->id, 'credit', 'Income', 3950.0, 'Monthly Salary Credit', ['sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->startOfMonth()->addDays(5)]);
 
         return $user;
     }
@@ -189,7 +189,7 @@ class InsuranceTest extends TestCase
         $this->setDay('2026-05-12');
         $student = $this->student();
         // the Overview, not the sign-up steps
-        BankAccount::where('student_id', $student->id)->update(['primary_savings_account_amount' => 3952.40]);
+        BankAccount::where('student_id', $student->id)->update(['primary_savings_account_amount' => 3950.0]);
         \App\Models\AutoDebitRequest::create(['user_id' => $student->id, 'sid' => 1, 'type' => 'Rent']);
         $this->actingAs($student)->get(route('bank.index'))->assertOk()->assertSee(__('insurance.card_none'));
         InsuranceService::choose($student, 'basic');

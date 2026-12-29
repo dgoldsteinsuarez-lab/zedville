@@ -34,8 +34,8 @@ return [
         ],
         [
             'text' => 'Mia veut donner 5,00 Ƶ chaque mois à ZedPaws, une association de protection animale. Quelle façon de donner est sûre ?',
-            'options' => ['Un virement permanent depuis sa banque vers le compte indiqué sur le site officiel de ZedPaws', 'Donner son numéro de carte à quelqu\'un qui l\'appelle en disant qu\'il est de ZedPaws', 'Payer avec un lien reçu par SMS d\'un numéro qu\'elle ne connaît pas', 'Envoyer l\'argent sur un compte qu\'un inconnu publie sur les réseaux sociaux'],
-            'why' => 'Pour donner en toute sécurité, passe par le site officiel de l\'association, que tu cherches toi-même, ou fais un virement ou un virement permanent vers le compte qui y est indiqué. C\'est comme ça que tu donnes à ton association à Zedville : avec un virement permanent depuis Universal Bank.',
+            'options' => ['Un virement permanent depuis sa banque vers le compte indiqué sur le site officiel de ZedPaws', 'Donner son numéro de carte à la personne de ZedPaws qui l\'appelle', 'Payer avec le lien d\'un SMS signé ZedPaws', 'Un virement vers le compte indiqué dans une publication très partagée sur les réseaux sociaux'],
+            'why' => 'Pour donner en toute sécurité, passe par le site officiel de l\'association, que tu cherches toi-même, ou fais un virement ou un virement permanent vers le compte qui y est indiqué. Un appel, un SMS ou une publication peuvent utiliser le nom de l\'association sans venir d\'elle. C\'est comme ça que tu donnes à ton association à Zedville : avec un virement permanent depuis Universal Bank.',
             'alt' => 'Le site officiel de ZedPaws, www.zedpaws.zv : pour faire un don, un virement sur son compte ZV41 2000 7310.',
         ],
         [

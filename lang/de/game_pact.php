@@ -9,7 +9,7 @@ return [
     'people' => ['otto' => 'Otto', 'mother' => 'Deine Mutter', 'spy' => 'Leo, dein Spion', 'inspector' => 'Die Inspektorin'],
 
     'start' => 'Du hast dein erstes Café eröffnet',
-    'start_sub' => 'Direkt gegenüber ist das von Otto. Es gibt Gäste für euch beide, wenn niemand schummelt.',
+    'start_sub' => 'Direkt gegenüber ist das von Otto. Es gibt Gäste für euch beide, wenn niemand heimlich den Preis senkt.',
     'start_sub_hy' => 'Direkt gegenüber ist das Café von Otto.',
     'start_go' => 'Mit Otto sprechen',
     'deal' => 'Wir nehmen beide denselben Preis und verteilen keine Rabattgutscheine. Abgemacht?',

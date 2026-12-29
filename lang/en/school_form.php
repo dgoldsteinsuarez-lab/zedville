@@ -28,7 +28,7 @@ return [
         'holiday_add' => 'Add holidays',
         'holiday_remove' => 'Remove these holidays',
         // written by the school as it calls them; these are only suggested
-        'holiday_names' => ['Christmas holidays', 'Winter break', 'Half-term', 'Easter holidays', 'Spring break', 'Autumn holidays', 'Eid al-Fitr', 'Eid al-Adha', 'Lunar New Year', 'Diwali'],
+        'holiday_names' => ['Winter holidays', 'Half-term', 'Easter holidays', 'Spring break', 'Autumn holidays', 'Eid al-Fitr', 'Eid al-Adha', 'Lunar New Year', 'Diwali'],
         'domain' => 'Students\' e-mail: after the @',
         'domain_example' => 'For example, myschool.org',
         'no_domain' => 'Our students have no school e-mail address',

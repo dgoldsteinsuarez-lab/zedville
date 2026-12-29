@@ -28,13 +28,13 @@ class StudentCalendar
      */
     public static function holidays(User $user): array
     {
-        return self::breaks(SchoolYear::gradeOf($user), $user->sid);
+        return self::breaks($user->gradeRelation, $user->sid);
     }
 
     /** The same for a school: its staff's calendar. */
-    public static function breaks(?\App\Models\Grade $grade, $schoolId): array
+    public static function breaks(\App\Models\SchoolClass|null $class, $schoolId): array
     {
-        return SchoolCalendar::breaks($grade, $schoolId, now()->subYear(), now()->addYear())
+        return SchoolCalendar::breaks($class, $schoolId, now()->subYear(), now()->addYear())
             ->map(fn ($break) => ['name' => $break->name ?? __('calendar.holidays'), 'start' => $break->first->toDateString(), 'last' => $break->last->toDateString()])->all();
     }
 
@@ -47,6 +47,7 @@ class StudentCalendar
             return [];
         }
 
+        $finished = \App\Services\Finished::ids($user);
         $events = DB::table('calendar_events')->where('classId', $user->grade)->whereNotNull('start')
             ->orderBy('start')->orderBy('id')->get();
         $completions = DB::table('activity_completions')->where('student_id', $user->id)
@@ -63,11 +64,11 @@ class StudentCalendar
                 return (object) ['event' => $event, 'start' => $start, 'last' => $end && $end->gt($start) ? $end->subDay() : $start->copy()];
             })
             ->groupBy(fn ($e) => $e->event->title . '|' . $e->last->toDateString())
-            ->map(function ($copies) use ($completions, $fundOpen, $donating, $user, $missionsDone) {
+            ->map(function ($copies) use ($completions, $fundOpen, $donating, $user, $missionsDone, $finished) {
                 $first = $copies->first();
                 $ids = $copies->map(fn ($e) => (int) $e->event->id)->all();
                 $doneAt = $completions
-                    ->filter(fn ($c) => in_array((int) $c->activity_id, $ids, true) && Carbon::parse($c->completed_at)->gte($first->start))
+                    ->filter(fn ($c) => in_array((int) $c->activity_id, $ids, true) && Carbon::parse($c->completed_at)->gte($first->start->copy()->startOfMonth()))
                     ->min('completed_at');
                 $mission = Missions::required($first->event) ? Missions::month($first->event) : null;
                 if ($mission && !$doneAt && in_array($mission, $missionsDone, true)) {
@@ -81,7 +82,7 @@ class StudentCalendar
                     'mission' => $doneAt ? null : $mission,
                     'start' => $first->start->toDateString(),
                     'last' => $first->last->toDateString(),
-                    'done' => $doneAt !== null || ($first->event->title === 'Emergency Fund' && $fundOpen)
+                    'done' => $doneAt !== null || array_intersect($ids, $finished) || ($first->event->title === 'Emergency Fund' && $fundOpen)
                         || ($first->event->title === \App\Services\DonationService::ACTIVITY && $donating),
                     'done_on' => $doneAt ? Carbon::parse($doneAt)->toDateString() : null,
                     'url' => CalendarLink::forStudent($first->event->title, $user),

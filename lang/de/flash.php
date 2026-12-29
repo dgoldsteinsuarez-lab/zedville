@@ -82,6 +82,7 @@ return [
     'donation_paid' => 'Danke! Deine erste Spende ist abgegangen: Schau in deinen Briefkasten.',
     'donation_first_failed' => 'Dauerauftrag eingerichtet, aber heute war nicht genug Geld auf dem Konto: Nächsten Monat wird es erneut versucht.',
     'donation_moved' => 'Ab jetzt geht deine Spende an „:name“.',
+    'donation_kept' => 'Deine Spende geht weiter an :name.',
     'donation_no_cancel' => 'Die monatliche Spende kann nicht gelöscht werden, aber du kannst die Organisation wechseln.',
     'charity_closed' => 'Diese Organisation nimmt keine Spenden mehr an: Wähle eine andere.',
     'fund_percent_saved' => 'Erledigt: Ab dem nächsten Gehalt gehen :percent % auf dein Notgroschen-Konto.',

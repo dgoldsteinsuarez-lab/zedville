@@ -43,7 +43,7 @@ abstract class TestCase extends BaseTestCase
      */
     protected function finishActivation(\App\Models\User $user): void
     {
-        \App\Models\BankAccount::where('student_id', $user->id)->update(['primary_savings_account_amount' => 3952.40]);
+        \App\Models\BankAccount::where('student_id', $user->id)->update(['primary_savings_account_amount' => 3950.0]);
         \App\Models\AutoDebitRequest::firstOrCreate(['user_id' => $user->id, 'type' => 'Rent'], ['fullname' => $user->name]);
         \App\Models\ConsumerSurvey::firstOrCreate(['user_id' => $user->id]);
     }

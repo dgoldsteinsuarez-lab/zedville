@@ -48,7 +48,7 @@ class LoanTest extends TestCase
         ZedDirecto::flush();
     }
 
-    private function student(string $level = 'Intermediate', float $money = 3952.40): User
+    private function student(string $level = 'Intermediate', float $money = 3950.0): User
     {
         $grade = Grade::create(['sid' => '1', 'name' => 'Grade ' . uniqid(), 'grade_level_id' => GradeLevel::where('name', $level)->value('id')]);
         $class = SchoolClass::create(['sid' => '1', 'name' => 'Class ' . uniqid(), 'grade_id' => $grade->id]);
@@ -84,11 +84,11 @@ class LoanTest extends TestCase
 
         $loan = LoanService::grant($student, 4000, 6);   // 681.76 a month
         $this->assertInstanceOf(Loan::class, $loan);
-        $this->assertSame(3952.40 + 4000, $this->balance($student));
+        $this->assertSame(3950.0 + 4000, $this->balance($student));
         $this->assertSame('2026-07-07', $loan->instalments()->first()->due_on->toDateString());
-        // all instalments at most 20 % of 3,952.40, 790.48 a month (agreed 2026-11-08): another 4,000 over
+        // all instalments at most 20 % of 3,950, 790 a month (agreed 2026-11-08): another 4,000 over
         // 6 months is too much, 500 over 24 (22.55) still fits, and then 1,000 over 12 (86.86) doesn't
-        $this->assertSame(790.48, LoanService::maxLoad($student->id));
+        $this->assertSame(790.0, LoanService::maxLoad($student->id));
         $this->assertSame('loan_too_much', LoanService::refusal($student, 4000, 6));
         $this->assertNull(LoanService::refusal($student, 500, 24));
         LoanService::grant($student, 500, 24);
@@ -107,7 +107,7 @@ class LoanTest extends TestCase
         $loan = LoanService::grant($student, 1000, 12);
         $this->assertNull(LoanService::cancel($student, $loan));
         $this->assertSame('cancelled', $loan->fresh()->status);
-        $this->assertSame(3952.40, $this->balance($student));   // the money back, no interest
+        $this->assertSame(3950.0, $this->balance($student));   // the money back, no interest
 
         $loan = LoanService::grant($student, 1000, 12);
         $this->setDay('2026-06-25');
@@ -152,10 +152,10 @@ class LoanTest extends TestCase
         $this->assertSame(2, \App\Models\Mailbox::where('student_id', $student->id)->where('template', 'overdraft')->count());   // one a month: August's and September's
 
         // the salary covers the overdraft, and the third instalment is due on 7 September
-        LedgerService::post($student->id, 'credit', 'Income', 3952.40, 'Monthly Salary Credit', ['sid' => '1']);
+        LedgerService::post($student->id, 'credit', 'Income', 3950.0, 'Monthly Salary Credit', ['sid' => '1']);
         LoanService::chargeDue($student);
         $this->assertSame('pending', $loan->instalments()->where('number', 3)->value('status'));
-        $this->assertSame(round(3952.40 - 2 * $instalment - $cost, 2), $this->balance($student));
+        $this->assertSame(round(3950.0 - 2 * $instalment - $cost, 2), $this->balance($student));
     }
 
     public function test_the_overdraft_is_only_from_the_intermediate(): void

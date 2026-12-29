@@ -86,12 +86,15 @@ class LearningActivities
 
         return CalendarEvent::where('classId', $student->grade)->where('start', '<=', now())->where('end', '>', now())->orderBy('end')->orderBy('id')->get()
             ->filter(fn ($event) => Learning::is($event->title) && Learning::get($event->title))->unique('title')
-            ->reject(fn ($event) => self::isDone($student, $event))->values();
+            ->whereNotIn('id', Finished::ids($student))->values();
     }
 
     private static function isDone(User $student, CalendarEvent $event): bool
     {
-        return DB::table('activity_completions')->where('student_id', $student->id)->where('activity_id', $event->id)->exists();
+        // on any of its copies: the class may have it twice (App\Services\Finished)
+        return DB::table('activity_completions')->where('student_id', $student->id)->whereIn('activity_id', CalendarEvent::where('classId', $event->classId)
+            ->where('title', $event->title)->where('end', '>', $event->start->copy()->startOfMonth())->select('id'))
+            ->where('completed_at', '>=', $event->start->copy()->startOfMonth())->exists();
     }
 
     /**

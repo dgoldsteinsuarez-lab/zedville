@@ -177,6 +177,17 @@
         </div>
     </div>
 
+    {{-- the same box as in Automation, with what this Grade's students have (Daniel, 2026-12-29) --}}
+    @if ($school && !auth()->user()->isTutor())
+    <div class="card mb-4" id="holidays">
+        <div class="card-header"><strong>Holidays</strong></div>
+        <div class="card-body">
+            <p class="text-muted small">The days without class: no activities are given, nobody is fined and the students see them on their calendar. They can be for the whole school, for {{ $grade->name }} or for one of its classes.</p>
+            @include('admin.partials.school-calendar', ['holidaysOnly' => true, 'forGrade' => $grade])
+        </div>
+    </div>
+    @endif
+
     @if ($canSeeCityProposals)
     <div class="card mb-4">
         <div class="card-header"><strong>City Proposals</strong></div>

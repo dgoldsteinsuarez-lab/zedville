@@ -26,7 +26,7 @@ class SurveyWizardTest extends TestCase
         ]);
         Transaction1::create([
             'user_id' => $student->id, 'sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now(),
-            'description' => 'Monthly Salary', 'type' => 'credit', 'category' => 'Income', 'amount' => 3952.40, 'balance' => 3952.40,
+            'description' => 'Monthly Salary', 'type' => 'credit', 'category' => 'Income', 'amount' => 3950.0, 'balance' => 3950.0,
         ]);
 
         return $student;
@@ -54,7 +54,7 @@ class SurveyWizardTest extends TestCase
         $month = $survey->month();
 
         // bills 1,720 + groceries + lunch + the bus; the taxi's comfort + activities + eating out
-        $this->assertSame([2042.95, 440.0, 1469.45, 3952.40], [$month['needs'], $month['wants'], $month['left'], $month['salary']]);
+        $this->assertSame([2042.95, 440.0, 1467.05, 3950.0], [$month['needs'], $month['wants'], $month['left'], $month['salary']]);
         $this->assertSame(['needs' => 52, 'wants' => 11, 'left' => 37], $month['pct']);
         $this->assertSame([80.0, 160.0], [$month['rows'][3]['need'], $month['rows'][3]['want']]);
 

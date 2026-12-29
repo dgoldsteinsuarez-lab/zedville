@@ -2,15 +2,15 @@
 
 // « Derrière l’action », le jeu des nouvelles et de neuf entreprises qui s’achètent les unes aux autres (App\Support\Shares).
 return [
-    'pick' => 'Une nouvelle arrive. Qui monte, et qui baisse ?',
-    'pick_hy' => 'Qui monte, et qui baisse ?',
+    'pick' => 'Une nouvelle arrive : quelles actions montent, lesquelles baissent ?',
+    'pick_hy' => 'Quelles actions montent, lesquelles baissent ?',
     'pick_sub' => 'Une action est un petit morceau d’une entreprise. Elle vaut plus quand les gens pensent que l’entreprise gagnera plus.',
     'pick_sub_hy' => 'Une action est un petit morceau d’une entreprise.',
     'table' => 'Personne ne connaît la nouvelle de demain. C’est pourquoi beaucoup de gens répartissent leur argent entre plusieurs entreprises.',
     'table_hy' => 'Personne ne connaît la nouvelle de demain : répartis ton argent.',
     'news' => 'À la une',
     'buys' => 'achète à',
-    'ask' => 'Que va faire son action ?',
+    'ask' => 'Que devient le prix de son action ?',
     'up' => 'Monte',
     'down' => 'Baisse',
     'same' => 'Change à peine',
@@ -20,7 +20,7 @@ return [
     'no_down' => 'Non, elle baisse.',
     'rest' => 'Voir toutes les entreprises',
     'tap' => 'Touche une entreprise : pourquoi bouge-t-elle ?',
-    'why_same' => 'Cette nouvelle ne la touche presque pas.',
+    'why_same' => 'Cette nouvelle ne change presque pas ce qu’elle gagne.',
     'other' => 'Une autre nouvelle',
     'approx' => 'À la vraie Bourse, ce que les gens attendaient déjà compte aussi.',
     'companies' => [
@@ -39,7 +39,7 @@ return [
             'name' => 'Tout le monde veut de l’IA',
             'line' => 'On construit des dizaines de centres de données pour l’intelligence artificielle.',
             'why' => [
-                'fab' => 'Elle fait ces puces, et son usine tourne à plein.',
+                'fab' => 'Elle fabrique les puces pour l’IA, et son usine tourne à plein.',
                 'phone' => 'Les puces mémoire partent vers l’IA. Celles qui restent pour les téléphones coûtent plus cher.',
                 'power' => 'Un centre de données pour l’IA peut consommer autant d’électricité que 100 000 foyers.',
                 'cloud' => 'Plus de gens paient pour utiliser son IA.',
@@ -70,7 +70,7 @@ return [
         ],
         'magnets' => [
             'name' => 'Un pays ne vend plus ses aimants',
-            'line' => 'Presque tous les aimants puissants viennent de là.',
+            'line' => 'Ce pays fabrique presque tous les aimants puissants du monde.',
             'notes' => [
                 'magnet' => 'Elle est dans un autre pays.',
             ],
@@ -78,7 +78,7 @@ return [
                 'car' => 'Sans aimants, pas de moteur : l’usine s’arrête.',
                 'magnet' => 'Elle est dans un autre pays : maintenant, tout le monde veut lui acheter.',
                 'phone' => 'Il y a de petits aimants dans le haut-parleur et l’appareil photo.',
-                'mine' => 'Elle a ce qu’il faut pour faire des aimants, et peu d’autres en ont.',
+                'mine' => 'Elle extrait les métaux dont on fait les aimants, et peu de mines le font.',
                 'power' => 'Ses éoliennes ont déjà leurs aimants.',
                 'design' => 'Une puce n’a pas d’aimant.',
             ],
@@ -96,7 +96,7 @@ return [
                 'phone' => 'Elle ne peut pas faire tous les téléphones commandés.',
                 'design' => 'Il y a peu de puces, alors elle vend chacune plus cher.',
                 'machine' => 'Tout le monde veut ouvrir de nouvelles usines de puces.',
-                'mine' => 'Moins d’aimants : il faut moins de son métal.',
+                'mine' => 'On fait moins d’aimants : la mine vend moins de métal.',
                 'cloud' => 'Elle attend un peu plus longtemps ses nouveaux ordinateurs.',
             ],
             'lesson' => 'Quand quelque chose est rare, celui qui en a gagne. Et une nouvelle usine prend des années.',
@@ -106,13 +106,13 @@ return [
         ],
         'motor' => [
             'name' => 'Un moteur sans terres rares',
-            'line' => 'Une marque de voitures dit que son prochain moteur n’en a pas besoin.',
+            'line' => 'Le prochain moteur d’une marque de voitures se passera de terres rares, les métaux des aimants puissants.',
             'notes' => [
                 'car' => 'C’est la marque du nouveau moteur.',
             ],
             'why' => [
                 'mine' => 'Ses meilleurs clients risquent de ne plus acheter.',
-                'car' => 'Son moteur coûtera moins cher, et personne ne peut la priver d’aimants.',
+                'car' => 'Son moteur coûtera moins cher, et elle ne dépend plus des vendeurs d’aimants.',
                 'magnet' => 'Le nouveau moteur n’utilise pas ses aimants.',
             ],
             'lesson' => 'Une invention peut laisser une autre entreprise sans clients.',
@@ -121,9 +121,9 @@ return [
         ],
         'mine' => [
             'name' => 'Une mine géante',
-            'line' => 'Dans un autre pays, une mine ouvre avec des terres rares pour cinquante ans.',
+            'line' => 'Une nouvelle mine, à l’étranger, a des terres rares pour cinquante ans : ce sont les métaux des aimants.',
             'notes' => [
-                'mine' => 'C’est l’ancienne mine.',
+                'mine' => 'C’est l’ancienne mine, pas la nouvelle.',
             ],
             'why' => [
                 'mine' => 'Il y a maintenant deux vendeurs, et le prix baisse.',

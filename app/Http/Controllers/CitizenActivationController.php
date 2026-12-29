@@ -99,7 +99,7 @@ class CitizenActivationController extends Controller
             return redirect()->back()->withErrors(__('citizen.flash.login_required'));
         }
 
-        //$salary=3952.40; // Set your salary amount here
+        //$salary=3950; // Set your salary amount here
         $salary = 0.00; // Set your salary amount here
         $emergencyFund = $salary * 0.20;
         $moneyMarketFund = $salary * 0.30;
@@ -189,7 +189,7 @@ class CitizenActivationController extends Controller
         $bankAccount = BankAccount::where('student_id', $user->id)->first();
 
         if ($bankAccount) {
-            $salary = config('zedville.monthly_salary', 3952.40);// or dynamic amount
+            $salary = config('zedville.monthly_salary', 3950);// or dynamic amount
 
             $bankAccount->update([
                 'primary_savings_account_amount' => $salary

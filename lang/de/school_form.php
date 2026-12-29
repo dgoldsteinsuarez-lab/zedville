@@ -27,7 +27,7 @@ return [
         'holiday_add' => 'Ferien hinzufügen',
         'holiday_remove' => 'Diese Ferien entfernen',
         // written by the school as it calls them; these are only suggested
-        'holiday_names' => ['Herbstferien', 'Weihnachtsferien', 'Winterferien', 'Faschingsferien', 'Osterferien', 'Pfingstferien', 'Zuckerfest', 'Opferfest', 'Mondneujahr', 'Diwali'],
+        'holiday_names' => ['Herbstferien', 'Winterferien', 'Faschingsferien', 'Osterferien', 'Pfingstferien', 'Zuckerfest', 'Opferfest', 'Mondneujahr', 'Diwali'],
         'domain' => 'E-Mail der Lernenden: nach dem @',
         'domain_example' => 'Zum Beispiel meineschule.org',
         'no_domain' => 'Unsere Lernenden haben keine Schul-E-Mail-Adresse',

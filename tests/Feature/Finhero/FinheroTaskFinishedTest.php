@@ -31,15 +31,15 @@ class FinheroTaskFinishedTest extends TestCase
     }
 
     /** "Finish", not "Finished" (Daniel, 2026-10-28: "what is more logical") - a button says what it does. */
-    public function test_every_task_ends_with_a_finish_button_back_to_the_department(): void
+    public function test_every_task_ends_with_a_finish_button_back_to_the_dashboard(): void
     {
         $student = $this->student('en');
-        $department = route('education.educational_finance_department');
+        $dashboard = route('dashboard');
 
         foreach ([1, 2, 3, 4] as $n) {
             $this->actingAs($student)->get('/finhero/task-' . $n)->assertOk()
                 // inside the results, which only show once every question is done
-                ->assertSeeInOrder(['id="completion"', 'class="zv-finish"', 'href="' . $department . '" class="themeBtn zv-finish-btn">Finish</a>'], false)
+                ->assertSeeInOrder(['id="completion"', 'class="zv-finish"', 'href="' . $dashboard . '" class="themeBtn zv-finish-btn">Finish</a>'], false)
                 // the salary / statement bar stops riding along once finished
                 ->assertSee('#game-screen:has(#completion:not(.hidden)) :is(.reference, .bank-sticky) { position: static; }', false);
         }

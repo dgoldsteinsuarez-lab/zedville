@@ -43,7 +43,7 @@ class PriceRiseActivitiesTest extends TestCase
         $class = SchoolClass::create(['sid' => '1', 'name' => 'Class ' . uniqid(), 'grade_id' => $grade->id]);
         $user = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id]);
         $account = BankAccount::create(['student_id' => $user->id, 'sid' => '1', 'student_name' => $user->name, 'student_email' => $user->email, 'card_pin' => '1234']);
-        LedgerService::post($user->id, 'credit', 'Income', 3952.40, 'Monthly Salary', ['sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->subDays(6)]);
+        LedgerService::post($user->id, 'credit', 'Income', 3950.0, 'Monthly Salary', ['sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->subDays(6)]);
 
         return $user;
     }
@@ -72,7 +72,7 @@ class PriceRiseActivitiesTest extends TestCase
         $this->assertSame(__('prices.groups.electronics'), $rise[2]);
 
         $salary = $this->right('task_11', $student);
-        $this->assertSame([__('inflation.salary.a_less'), PriceRise::pct(95.2, false), zeds(4150.02), __('inflation.salary.a_power')], $salary);
+        $this->assertSame([__('inflation.salary.a_less'), PriceRise::pct(95.2, false), zeds(4147.50), __('inflation.salary.a_power')], $salary);
     }
 
     public function test_my_shopping_and_what_is_left_use_the_students_own_month(): void
@@ -86,11 +86,11 @@ class PriceRiseActivitiesTest extends TestCase
         $this->assertSame([zeds(213), zeds(13), PriceRise::pct(6.5, false), zeds(156)], $basket);
 
         // bills 1,720 → 1,800 (the rent 580 → 597.40), the shopping 200 → 213, the plan of the month 13 % of the salary + 4 %
-        $plan = round(\App\Services\WantsPlanService::MID_TOTAL * 3952.40, 2);
+        $plan = round(\App\Services\WantsPlanService::MID_TOTAL * 3950.0, 2);
         $after = round(1800 + 213 + round($plan * 1.04, 2), 2);
         $left = $this->right('task_12', $student);
         $this->assertSame(zeds(round($after - (1720 + 200 + $plan), 2)), $left[0]);
-        $this->assertSame(zeds(round(3952.40 - $after, 2)), $left[1]);
+        $this->assertSame(zeds(round(3950.0 - $after, 2)), $left[1]);
     }
 
     public function test_the_real_interest_of_the_money_market(): void

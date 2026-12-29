@@ -82,6 +82,7 @@ return [
     'donation_paid' => 'Thank you! Your first donation has gone: check your mailbox.',
     'donation_first_failed' => 'Donation set up, but you didn\'t have enough money today: it will try again next month.',
     'donation_moved' => 'From now on, your donation goes to :name.',
+    'donation_kept' => 'Your donation still goes to :name.',
     'donation_no_cancel' => 'The monthly donation can\'t be cancelled, but you can switch charity.',
     'charity_closed' => 'That charity no longer takes donations: choose another one.',
     'fund_percent_saved' => 'Done: from your next salary, :percent% goes to your Emergency Fund.',

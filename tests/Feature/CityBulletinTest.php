@@ -25,7 +25,7 @@ class CityBulletinTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const SALARY = 3952.40;
+    private const SALARY = 3950.0;
 
     protected function setUp(): void
     {
@@ -66,14 +66,14 @@ class CityBulletinTest extends TestCase
 
         $figures = app(CityBulletin::class)->for($city->first());
         $this->assertSame([1203, 550], [$figures['inhabitants'], $figures['with_job']]);
-        $this->assertSame(2735000.0, $figures['income'], 'salaries, pensions and benefits, to the thousand');
+        $this->assertSame(2733000.0, $figures['income'], 'salaries, pensions and benefits, to the thousand');
         $this->assertSame(['needs' => 58, 'wants' => 27, 'savings' => 15], $figures['split']);
         $this->assertSame(['fifth' => 71, 'half' => 5], $figures['wealth']);
         $this->assertSame(round(self::SALARY - $figures['cost'], 2), $figures['left']);
 
         $this->actingAs($city->first())->get('/education/main-hall')->assertOk()
             ->assertSee('Your city is a small town of 1,203 people')->assertSee('550 of them have a job')
-            ->assertSee('Citizens &amp; Economy · May', false)->assertSee("Ƶ\u{00A0}2,735,000", false)->assertSee('Spent so far')
+            ->assertSee('Citizens &amp; Economy · May', false)->assertSee("Ƶ\u{00A0}2,733,000", false)->assertSee('Spent so far')
             ->assertSee('Out of every 100 zeds, the city puts 58 into needs, 27 into wants and 15 into savings')
             ->assertSee('The richest fifth of the city has 71% of its money')->assertSee('The poorest half has only 5% of it.')
             ->assertDontSee('Your class:')->assertDontSee('29 citizens')->assertDontSee('53,650');

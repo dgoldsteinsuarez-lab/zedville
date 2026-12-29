@@ -26,7 +26,7 @@
         const L = window.ZV_LIST;
         const T = @json(__('spending.list'));
         const fill = (s, p) => Object.keys(p).sort((a, b) => b.length - a.length).reduce((x, k) => x.split(':' + k).join(p[k]), s);
-        const money = (n) => new Intl.NumberFormat(document.documentElement.lang || 'en', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+        const money = (n) => new Intl.NumberFormat(document.documentElement.lang || 'en', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
 
         // the basket's products on this shop's lines, after what was bought before -
         // each one counts, the same product more than once too (2026-11-02)

@@ -29,7 +29,7 @@ return [
         ],
         [
             'text' => 'Fraises : une barquette de 250 g coûte 1,50 Ƶ et une caisse de 1 kg, 4,00 Ƶ. Leo n\'a besoin que de 250 g pour un gâteau, et les fraises s\'abîment en deux jours. Que vaut-il mieux acheter ?',
-            'options' => ['La barquette de 250 g', 'La caisse de 1 kg, parce que le kilo est moins cher', 'Quatre barquettes de 250 g', 'La caisse de 1 kg, et jeter ce qu\'il n\'utilise pas'],
+            'options' => ['La barquette de 250 g', 'La caisse de 1 kg, parce que le kilo est moins cher', 'Quatre barquettes de 250 g', 'Deux barquettes de 250 g, au cas où'],
             'why' => 'La caisse est moins chère au kilo (4,00 Ƶ contre 6,00 Ƶ), mais Leo paierait 4,00 Ƶ et jetterait 750 g. Avec la barquette à 1,50 Ƶ, il a juste ce qu\'il lui faut.',
             'alt' => 'Une barquette de fraises de 250 g à 1,50 Ƶ et une caisse de 1 kg à 4,00 Ƶ.',
         ],

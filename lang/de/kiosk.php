@@ -47,7 +47,7 @@ return [
     'label' => ['taxes' => 'Steuern', 'state' => 'Der Staat zahlt', 'says' => 'Sie sagt', 'weak' => 'Ihr Schwachpunkt', 'paper' => 'Ihre Zeitung'],
     'parties' => [
         'opportunity' => ['name' => 'Chancen', 'motto' => 'Dieselben Regeln für alle', 'taxes' => 'Niedrig', 'state' => 'Öffentliche Ordnung, Verteidigung, Justiz und Grundschule', 'says' => 'Mit mehr eigenem Geld gründen Menschen Firmen und schaffen Arbeitsplätze.', 'weak' => 'Wer Pech hat, bekommt weniger Hilfe.'],
-        'solidarity' => ['name' => 'Solidarität', 'motto' => 'Wer Hilfe braucht, bekommt sie', 'taxes' => 'Höher, vor allem für Menschen mit hohem Einkommen', 'state' => 'Auch Gesundheit, Wohnungen und Sozialhilfe', 'says' => 'Ohne Hilfe starten nicht alle vom selben Punkt.', 'weak' => 'Das kostet mehr und kann Investitionen bremsen.'],
+        'solidarity' => ['name' => 'Solidarität', 'motto' => 'Wer Hilfe braucht, bekommt sie', 'taxes' => 'Höher, vor allem für Menschen mit hohem Einkommen', 'state' => 'All das und dazu Gesundheit, Wohnungen und Sozialhilfe', 'says' => 'Ohne Hilfe starten nicht alle vom selben Punkt.', 'weak' => 'Das kostet mehr und kann Investitionen bremsen.'],
     ],
     'papers' => ['free' => 'Freies Zedville', 'public' => 'Öffentliches Zedville', 'daily' => 'Zedviller Tageblatt'],
     // the trick, and what to ask to see it
@@ -209,11 +209,11 @@ return [
             'why' => 'Sie nennt den Preis und was jede Partei sagt, ohne eigene Meinung.',
             'others' => ['free' => 'Der Zug beginnt, sich selbst zu bezahlen', 'public' => 'Der Weg zur Arbeit wird wieder teurer'],
         ],
-        'police' => [
-            'head' => 'Sicherere Straßen, freiere Menschen',
-            'lines' => ['Im Mai beginnen 200 neue Polizisten.', '{Ordnung und Justiz: Dafür ist der Staat da.}'],
-            'why' => 'Für „Chancen“ ist der Staat für Ordnung, Verteidigung und Justiz da.',
-            'others' => ['public' => 'Mehr Polizei, dieselbe Armut', 'daily' => 'Im Mai beginnen 200 neue Polizisten'],
+        'pool' => [
+            'head' => 'Ein besseres Schwimmbad, ohne neue Steuern',
+            'lines' => ['Ab Mai betreibt eine private Firma das städtische Schwimmbad.', '{Der Staat soll nur das Nötige tun. Den Rest können Firmen besser.}'],
+            'why' => 'Beide Parteien bezahlen Polizei und Gerichte. Aber nur „Chancen“ will, dass der Staat kaum mehr tut als das.',
+            'others' => ['public' => 'Das Schwimmbad gehörte allen. Und jetzt?', 'daily' => 'Ab Mai betreibt eine Firma das städtische Schwimmbad'],
         ],
         'wage' => [
             'head' => 'Ein Lohn, von dem man leben kann',

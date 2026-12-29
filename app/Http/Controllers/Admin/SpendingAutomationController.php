@@ -312,7 +312,7 @@ class SpendingAutomationController extends Controller
         $next = $rows->reject(fn ($row) => $row->isPast())->values();
         [$days, $breaks] = $next->isEmpty() ? [[], collect()] : [
             SpendingAutomation::daysByMonth($class, $next->first()->start(), $next->last()->start()->endOfMonth()),
-            SchoolCalendar::breaks($class->grade, $class->sid, $next->first()->start(), $next->last()->start()->endOfMonth()),
+            SchoolCalendar::breaks($class, $class->sid, $next->first()->start(), $next->last()->start()->endOfMonth()),
         ];
         $start = SchoolYear::startMonth($class->grade, $class->sid);
         $yearOf = fn ($date) => SchoolYear::startOfYear($start, $date)->format('Y-m');

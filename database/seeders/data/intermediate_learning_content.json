@@ -1283,7 +1283,7 @@
       "In the Intermediate level, you choose how much of your salary goes to your Emergency Fund: from 0% to 50%.",
       "• It moves there by itself on payday, before you spend anything — that's paying yourself first",
       "• You can change it in the bank every month; the new share counts from your next salary",
-      "• Example: 30% of 3,952.40 zeds is about 1,186 zeds a month",
+      "• Example: 30% of 3,950 zeds is about 1,185 zeds a month",
       "Why no 50/30/20 rule now? It was a good start, but 20% is not a limit: now the goal is to save as much as you can.",
       "Adjust your share to what happens each month, like rising prices or an emergency."
      ]
@@ -1325,12 +1325,12 @@
     },
     {
      "type": "mcq",
-     "question": "Your salary is 3,952.40 zeds and you choose 30%. About how much goes to your fund each month?",
+     "question": "Your salary is 3,950 zeds and you choose 30%. About how much goes to your fund each month?",
      "options": [
       "About 395 zeds",
       "About 790 zeds",
-      "About 1,976 zeds",
-      "About 1,186 zeds"
+      "About 1,975 zeds",
+      "About 1,185 zeds"
      ],
      "correct": 3
     },
@@ -1358,7 +1358,7 @@
     },
     {
      "type": "mcq",
-     "question": "Your donation must be 4% to 6% of your salary. Which amount fits a salary of 3,952.40 zeds?",
+     "question": "Your donation must be 4% to 6% of your salary. Which amount fits a salary of 3,950 zeds?",
      "options": [
       "50 zeds",
       "400 zeds",
@@ -1430,7 +1430,7 @@
      "lines": [
       "• Direct taxes — on what you earn or own. Income tax is one: the more you earn, the more you pay.",
       "• Indirect taxes — on what you buy. VAT is one: it's already inside the price, so everyone pays it when they shop.",
-      "Your youth tax is a direct tax: on payday, 2% of your salary is withheld for the Tax Office. That's 79.05 zeds of 3,952.40.",
+      "Your youth tax is a direct tax: on payday, 2% of your salary is withheld for the Tax Office. That's 79 zeds of 3,950.",
       "Withholding is a payment in advance. Once a year, the Tax Office does your tax return by itself.",
       "For young people the tax is only 1.5%, so you get the difference back in your current account: a refund."
      ]
@@ -1494,12 +1494,12 @@
     },
     {
      "type": "mcq",
-     "question": "Your salary is 3,952.40 zeds. How much is withheld every payday for the youth tax (2%)?",
+     "question": "Your salary is 3,950 zeds. How much is withheld every payday for the youth tax (2%)?",
      "options": [
       "7.90 zeds",
-      "39.52 zeds",
-      "395.24 zeds",
-      "79.05 zeds"
+      "39.50 zeds",
+      "395 zeds",
+      "79 zeds"
      ],
      "correct": 3
     },
@@ -1565,7 +1565,7 @@
     {
      "title": "What It Means for You",
      "lines": [
-      "Your salary stays at 3,952.40 zeds all year. With higher prices, it buys less.",
+      "Your salary stays at 3,950 zeds all year. With higher prices, it buys less.",
       "What your money can buy is called purchasing power. When prices rise and your salary doesn't, purchasing power falls.",
       "Example: shopping that cost 100 zeds now costs 105 zeds.",
       "Savings lose value too:",
@@ -2178,12 +2178,12 @@
     },
     {
      "type": "mcq",
-     "question": "With a salary of 3,952.40 zeds, what is the most all your instalments together can be each month?",
+     "question": "With a salary of 3,950 zeds, what is the most all your instalments together can be each month?",
      "options": [
       "About 198 zeds",
       "About 790 zeds",
-      "About 1,976 zeds",
-      "About 3,952 zeds"
+      "About 1,975 zeds",
+      "About 3,950 zeds"
      ],
      "correct": 1
     },

@@ -123,10 +123,10 @@ class MoneyFactoryTest extends TestCase
 
         $this->actingAs($student)->get(route('education.money-factory', ['task' => $task->id]))->assertOk()
             ->assertSee('Pocket money for New York')->assertSee('Your class is going on a school trip to New York.')
-            ->assertSee('Exchange Ƶ 100.00 into US dollars.');
+            ->assertSee('Exchange Ƶ 100 into US dollars.');
 
         $this->actingAs($student)->postJson(route('education.money-factory.exchange'), ['currency' => 'USD', 'amount' => 100])->assertOk()
-            ->assertJson(['text' => 'You receive ' . number_format($quote['foreign'], 2) . "\u{00A0}USD in cash. Ƶ 102.00 left your current account.",
+            ->assertJson(['text' => 'You receive ' . number_format($quote['foreign'], 2) . "\u{00A0}USD in cash. Ƶ 102 left your current account.",
                 'done' => [$task->id]]);
 
         $this->assertSame(198.0, $this->balance($student));
@@ -344,9 +344,9 @@ class MoneyFactoryTest extends TestCase
             ->assertSee('Decidimos cuánto dinero necesita Zedland.')
             ->assertDontSee(route('education.money-factory.circulation'), false) // the pages apart aren't offered
             ->assertDontSee('Tu familia pasa un fin de semana en París')->assertDontSee('Your family is spending a weekend in Paris')
-            ->assertSee('Cambia 150,00', false)
+            ->assertSee('Cambia 150', false)
             // each side's own words inside the text, the date too
-            ->assertSee('into euros.', false)->assertDontSee('Ƶ por euros.</span> <span class="zv-hy-e" lang="en">Exchange 150,00 Ƶ por', false)
+            ->assertSee('into euros.', false)->assertDontSee('Ƶ por euros.</span> <span class="zv-hy-e" lang="en">Exchange 150 Ƶ por', false)
             ->assertSee('Until November 30, 2026');
     }
 
@@ -373,7 +373,7 @@ class MoneyFactoryTest extends TestCase
         $this->actingAs($student)->get(route('education.money-factory'))->assertOk()
             ->assertSee('Zedville es la capital de Zedland')->assertSee('¿Qué es el dinero?')->assertSee('«Toque, mire y gire»')
             ->assertSee('Tipos de cambio')->assertSee('Día de esquí en los Alpes suizos')
-            ->assertSee('Necesitas francos suizos para el forfait.')->assertSee("Cambia 100,00\u{00A0}Ƶ por francos suizos.", false);
+            ->assertSee('Necesitas francos suizos para el forfait.')->assertSee("Cambia 100\u{00A0}Ƶ por francos suizos.", false);
     }
 
     public function test_the_city_map_lists_the_buildings_you_can_go_into_before_the_districts(): void

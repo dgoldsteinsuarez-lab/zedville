@@ -13,7 +13,7 @@ return [
         'live' => 'Zedville TV · Live',
         'headline' => 'Attention, :name. Zedville needs you.',
         'sub' => 'City Hall has an important announcement for you. And it will change the way you see money.',
-        'play' => '▶ Hear the announcement',
+        'play' => '▶ See the announcement',
     ],
 
     'mayor' => [
@@ -86,9 +86,9 @@ return [
     ],
 
     'mission' => [
-        'stamp' => 'Mission briefing',
-        'title' => ':name, your mission: <span>master adult life.</span>',
-        'sub' => 'You have been chosen as a new citizen of Zedville. You will receive a monthly salary to pay all your expenses as a student. Every decision counts.',
+        'stamp' => 'Your mission',
+        'title' => ':name, your mission: <span>learn to manage your money.</span>',
+        'sub' => 'You are part of Zedville now. You will receive a monthly salary to pay all your expenses as a student. Every decision counts.',
         'card_city' => 'City of Zedville',
         'card_id' => 'Citizen ID',
         'card_salary' => 'Monthly salary',
@@ -100,7 +100,7 @@ return [
             ['Create your consumer profile', 'What do you eat, how do you get around, what do you spend on?'],
             ['Active citizen', 'The whole city opens up for you.'],
         ],
-        'skills_title' => 'Skills you will level up · and what they are for',
+        'skills_title' => 'What you will learn · and what it is for',
         'skills' => [
             ['📊', 'Budgeting', 'In real life: making it to the end of the month with your first salary and your first flat.'],
             ['🐷', 'Saving', 'In real life: a cushion for the unexpected and money for your goals.'],
@@ -109,7 +109,7 @@ return [
             ['📈', 'Investing', 'In real life: growing your money and understanding risk.'],
             ['🛡️', 'Protection', 'In real life: reading a statement, avoiding scams and debts you can\'t repay.'],
         ],
-        'start' => 'START MISSION ▶',
+        'start' => 'START ▶',
         'time' => 'Stage 1 of 5 · About 10 minutes',
     ],
 ];

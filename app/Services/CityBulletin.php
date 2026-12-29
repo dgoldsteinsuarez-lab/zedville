@@ -52,7 +52,7 @@ class CityBulletin
         $month = now()->day < self::MONTH_READY_ON ? now()->startOfMonth()->subMonthNoOverflow() : now()->startOfMonth();
         $town = Town::month($month, $ids->count(), PriceRise::on($user, $month) ? PriceRise::INDEX / 100 : 0.0, $month->isSameMonth(now()) ? now()->day : null);
 
-        $salary = (float) config('zedville.monthly_salary', 3952.40);
+        $salary = (float) config('zedville.monthly_salary', 3950);
         $cost = CityBasket::for($user)['now'];
 
         return [

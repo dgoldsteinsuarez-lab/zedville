@@ -123,7 +123,7 @@ class MonthEndPenaltyService
     /** The salary the month's spending is measured against. */
     public static function salary(): float
     {
-        return (float) (app(StatementGenerator::class)->getActiveBudgetConfig()->monthly_salary ?? config('zedville.monthly_salary', 3952.40));
+        return (float) (app(StatementGenerator::class)->getActiveBudgetConfig()->monthly_salary ?? config('zedville.monthly_salary', 3950));
     }
 
     /**

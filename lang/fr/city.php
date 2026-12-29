@@ -84,6 +84,7 @@ return [
         'gas-station' => 'Station-service',
         'camp' => 'Cabanes de camping',
         'school' => 'École',
+        'language-school' => 'École de langues',
         'aqua-park' => 'Parc aquatique',
         'bus-station' => 'Gare routière',
         'vocational-school' => 'Centre de formation professionnelle',

@@ -52,7 +52,7 @@ return [
         'q_withholding' => '“The part of your salary kept for the Tax Office every payday, in advance.” Which word is it?',
         'q_refund' => '“The money the Tax Office gives you back if you paid more in advance than you had to.” Which word is it?',
         'q_vat' => 'You buy a T-shirt at the City Mall. Part of its price is VAT. Which kind of tax is VAT?',
-        'q_youth' => 'Your youth tax comes out of your salary: it depends on what you earn. Which kind of tax is it?',
+        'q_youth' => 'Every payday, part of your salary is withheld for the youth tax. Which kind of tax is it?',
         'q_amount' => 'Your salary is :salary. How much is withheld every payday for your youth tax (:rate)?',
         'why_direct' => 'Direct: you pay it yourself, on what you earn or own.',
         'why_indirect' => 'Indirect: you pay it when you buy, and the shop passes it on to the Tax Office.',

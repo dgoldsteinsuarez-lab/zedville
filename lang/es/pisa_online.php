@@ -16,8 +16,8 @@ return [
     'questions' => [
         [
             'text' => 'Kai está comprando unas botas de fútbol por internet. ¿Qué señal indica que esta página de pago es segura?',
-            'options' => ['La dirección empieza por https y tiene un candado', 'El botón de pagar es grande y verde', 'La página también pide el PIN de la tarjeta', 'El precio está escrito en letras grandes'],
-            'why' => 'El https y el candado indican que los datos viajan cifrados entre Kai y la tienda. El color de un botón no demuestra nada, y ninguna tienda pide nunca el PIN.',
+            'options' => ['La dirección empieza por https y tiene un candado', 'Muestra el logotipo de la tienda y fotos de las botas', 'La página también pide el PIN de la tarjeta', 'Pone «Pago 100 % seguro» junto al botón'],
+            'why' => 'El https y el candado indican que los datos viajan cifrados entre Kai y la tienda. Cualquiera puede copiar un logotipo o escribir «100 % seguro», y ninguna tienda pide nunca el PIN.',
             'alt' => 'Una página de pago. En la barra de direcciones, un candado y https://www.zedshop.zv/pago. Botas de fútbol, 45,00 Ƶ. Pagar con: tarjeta, ZedPay (plataforma de pago) o transferencia. Una casilla para el número de tarjeta y un botón: Pagar 45,00 Ƶ.',
         ],
         [
@@ -28,7 +28,7 @@ return [
         ],
         [
             'text' => 'Ya en casa, Kai paga las botas. ¿Qué forma de pago es la más segura para él?',
-            'options' => ['ZedPay, una plataforma de pago conocida: la tienda nunca ve el número de su tarjeta', 'Escribir el número de su tarjeta y también su PIN', 'Enviar a la tienda una foto de su tarjeta por mensaje', 'Una transferencia por adelantado a una tienda que no conoce'],
+            'options' => ['Con ZedPay, una plataforma de pago conocida', 'Con el número de su tarjeta y su PIN', 'Con una foto de su tarjeta, enviada a la tienda', 'Con una transferencia por adelantado a la tienda'],
             'why' => 'Con una plataforma de pago conocida (o con una tarjeta virtual de su banco), la tienda nunca recibe el número real de su tarjeta. Ninguna tienda necesita su PIN, una foto de una tarjeta es fácil de robar y una transferencia a una tienda desconocida es difícil de recuperar.',
             'alt' => 'Una página de pago. En la barra de direcciones, un candado y https://www.zedshop.zv/pago. Botas de fútbol, 45,00 Ƶ. Pagar con: tarjeta, ZedPay (plataforma de pago) o transferencia. Una casilla para el número de tarjeta y un botón: Pagar 45,00 Ƶ.',
         ],

@@ -80,7 +80,7 @@
             @if ($nextActivity)
                 <a href="{{ $to($nextActivity) }}" class="themeBtn">{{ __('pisa.next_activity') }} →</a>
             @else
-                @include('partials.finish', ['inline' => true, 'to' => $backUrl])
+                @include('partials.finish', ['inline' => true, 'to' => $item->is_real_exam ? route('dashboard') : $backUrl])
             @endif
             @unless ($item->is_real_exam)
                 <a href="{{ $to($item) }}" class="secondaryBtn">{{ __('academy.try_again') }}</a>

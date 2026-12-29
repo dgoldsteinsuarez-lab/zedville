@@ -2,15 +2,15 @@
 
 // «Detrás de la acción», el juego de las noticias y nueve empresas que se compran unas a otras (App\Support\Shares).
 return [
-    'pick' => 'Llega una noticia. ¿Quién sube y quién baja?',
-    'pick_hy' => '¿Quién sube y quién baja?',
+    'pick' => 'Llega una noticia: ¿qué acciones suben y cuáles bajan?',
+    'pick_hy' => '¿Qué acciones suben y cuáles bajan?',
     'pick_sub' => 'Una acción es un trocito de una empresa. Vale más cuando la gente cree que la empresa ganará más.',
     'pick_sub_hy' => 'Una acción es un trocito de una empresa.',
     'table' => 'Nadie sabe la noticia de mañana. Por eso mucha gente reparte su dinero entre varias empresas.',
     'table_hy' => 'Nadie sabe la noticia de mañana: reparte tu dinero.',
     'news' => 'Noticia',
     'buys' => 'compra a',
-    'ask' => '¿Qué hará su acción?',
+    'ask' => '¿Qué le pasa al precio de su acción?',
     'up' => 'Sube',
     'down' => 'Baja',
     'same' => 'Casi no cambia',
@@ -20,7 +20,7 @@ return [
     'no_down' => 'No: baja.',
     'rest' => 'Ver todas las empresas',
     'tap' => 'Toca una empresa: ¿por qué se mueve?',
-    'why_same' => 'Esta noticia casi no le llega.',
+    'why_same' => 'Esta noticia casi no cambia lo que gana.',
     'other' => 'Otra noticia',
     'approx' => 'En la bolsa real también cuenta lo que la gente ya esperaba.',
     'companies' => [
@@ -39,7 +39,7 @@ return [
             'name' => 'Todos quieren IA',
             'line' => 'Se construyen decenas de centros de datos para la inteligencia artificial.',
             'why' => [
-                'fab' => 'Hace esos chips, y tiene la fábrica llena.',
+                'fab' => 'Hace los chips para la IA, y tiene la fábrica llena de trabajo.',
                 'phone' => 'Los chips de memoria se van a la IA. Los que quedan para los teléfonos cuestan más.',
                 'power' => 'Un centro de datos para IA puede gastar tanta electricidad como 100.000 hogares.',
                 'cloud' => 'Más gente paga por usar su IA.',
@@ -70,7 +70,7 @@ return [
         ],
         'magnets' => [
             'name' => 'Un país deja de vender sus imanes',
-            'line' => 'De allí salen casi todos los imanes potentes.',
+            'line' => 'Ese país hace casi todos los imanes potentes del mundo.',
             'notes' => [
                 'magnet' => 'Está en otro país.',
             ],
@@ -78,7 +78,7 @@ return [
                 'car' => 'Sin imanes no hay motor, y la fábrica se para.',
                 'magnet' => 'Está en otro país: ahora todos quieren comprarle a ella.',
                 'phone' => 'Lleva imanes pequeños en el altavoz y en la cámara.',
-                'mine' => 'Tiene lo que hace falta para hacer imanes, y pocas más lo tienen.',
+                'mine' => 'Saca los metales con los que se hacen los imanes, y hay pocas minas así.',
                 'power' => 'Sus molinos de viento ya tienen los imanes puestos.',
                 'design' => 'Un chip no lleva imanes.',
             ],
@@ -96,7 +96,7 @@ return [
                 'phone' => 'No puede hacer todos los teléfonos que le piden.',
                 'design' => 'Hay pocos chips, así que vende cada uno más caro.',
                 'machine' => 'Todos quieren abrir nuevas fábricas de chips.',
-                'mine' => 'Menos imanes: hace falta menos de su metal.',
+                'mine' => 'Se hacen menos imanes: la mina vende menos metal.',
                 'cloud' => 'Espera un poco más sus aparatos nuevos.',
             ],
             'lesson' => 'Cuando algo escasea, gana quien lo tiene. Y una fábrica nueva tarda años.',
@@ -106,13 +106,13 @@ return [
         ],
         'motor' => [
             'name' => 'Un motor sin tierras raras',
-            'line' => 'Una marca de coches dice que su próximo motor no las necesita.',
+            'line' => 'El próximo motor de una marca de coches no necesitará tierras raras, los metales de los imanes potentes.',
             'notes' => [
                 'car' => 'Es la marca del motor nuevo.',
             ],
             'why' => [
                 'mine' => 'Sus mejores clientes pueden dejar de comprar.',
-                'car' => 'Su motor será más barato, y nadie puede dejarla sin imanes.',
+                'car' => 'Su motor será más barato, y ya no depende de quien vende imanes.',
                 'magnet' => 'El motor nuevo no lleva sus imanes.',
             ],
             'lesson' => 'Un invento puede dejar a otra empresa sin clientes.',
@@ -121,9 +121,9 @@ return [
         ],
         'mine' => [
             'name' => 'Una mina enorme',
-            'line' => 'En otro país abre una mina con tierras raras para cincuenta años.',
+            'line' => 'Una mina nueva, en otro país, tiene tierras raras para cincuenta años: son los metales de los imanes.',
             'notes' => [
-                'mine' => 'Es la mina de siempre.',
+                'mine' => 'Es la mina que ya existía, no la nueva.',
             ],
             'why' => [
                 'mine' => 'Ahora hay dos vendedores, y el precio baja.',

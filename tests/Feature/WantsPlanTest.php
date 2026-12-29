@@ -226,12 +226,12 @@ class WantsPlanTest extends TestCase
         $student = $this->student($this->classWith('Cosy Winter'), 500);
 
         $card = WantsPlanService::card($weekly);
-        $this->assertSame('Ƶ 200.00 every Saturday', $card['cost_line']);
-        $this->assertSame('This month: 4 × Ƶ 200.00 = Ƶ 800.00', $card['total_line']);
+        $this->assertSame('Ƶ 200 every Saturday', $card['cost_line']);
+        $this->assertSame('This month: 4 × Ƶ 200 = Ƶ 800', $card['total_line']);
         $this->assertSame('on 7, 14, 21 and 28 November', $card['dates']);
 
         $this->actingAs($student)->postJson(route('wants-plan.choose'), ['plan_id' => $weekly->id])->assertOk()
-            ->assertJson(['paid_today' => 'Paid today: Ƶ 400.00']);
+            ->assertJson(['paid_today' => 'Paid today: Ƶ 400']);
         $this->assertSame(100.0, $this->balance($student));
 
         Carbon::setTestNow('2026-11-21 07:00');
@@ -261,7 +261,7 @@ class WantsPlanTest extends TestCase
 
         $this->actingAs($student)->postJson(route('wants-plan.choose'), ['plan_id' => $trip->id])->assertOk()
             ->assertJson(['paid_on' => null, 'paid_today' => null, 'waiting' => 'Your salary hasn\'t arrived yet, so there isn\'t enough money in your current account today. '
-                . 'The Ƶ 800.00 will be paid automatically when your salary arrives, on 6 November.']);
+                . 'The Ƶ 800 will be paid automatically when your salary arrives, on 6 November.']);
         $this->assertSame(300.0, $this->balance($student));
         $this->assertSame('waiting', WantsPlanCharge::value('status'));
 
@@ -277,7 +277,7 @@ class WantsPlanTest extends TestCase
         $this->assertSame(['Opening balance', 'Monthly Salary Credit - November 2026', 'Auto Transfer to Emergency Fund', 'Monthly plan: Long weekend in Hayek Peaks'],
             $lines->pluck('description')->all());
         $this->assertSame('2026-11-06 08:10:00', Carbon::parse($lines->last()->transaction_date)->format('Y-m-d H:i:s'));
-        $this->assertSame(round(300 + WantsPlanService::salary() - 790.48 - 800, 2), $this->balance($student));
+        $this->assertSame(round(300 + WantsPlanService::salary() - 790 - 800, 2), $this->balance($student));
         $this->assertSame('charged', WantsPlanCharge::value('status'));
     }
 
@@ -288,7 +288,7 @@ class WantsPlanTest extends TestCase
         $student = $this->student($this->classWith('Cosy Winter'), 300); // November's money is in, most of it spent
 
         $this->actingAs($student)->postJson(route('wants-plan.choose'), ['plan_id' => $trip->id])->assertOk()
-            ->assertJson(['paid_on' => null, 'waiting' => 'There isn\'t enough money in your current account today. The Ƶ 800.00 will be paid automatically '
+            ->assertJson(['paid_on' => null, 'waiting' => 'There isn\'t enough money in your current account today. The Ƶ 800 will be paid automatically '
                 . 'as soon as there is, at the latest when your next salary arrives, on 6 December.']);
 
         // money comes in: the next morning's run pays it
@@ -349,7 +349,7 @@ class WantsPlanTest extends TestCase
 
         $this->actingAs($student)->postJson(route('wants-plan.choose'), ['plan_id' => $trip->id])->assertOk()
             ->assertJson(['waiting' => 'Your salary hasn\'t arrived yet, so there isn\'t enough money in your current account today. '
-                . 'The Ƶ 800.00 will be paid automatically when your salary arrives.']);
+                . 'The Ƶ 800 will be paid automatically when your salary arrives.']);
 
         app(\App\Services\StatementGenerator::class)->generateForUser($student->id);
 
@@ -366,10 +366,10 @@ class WantsPlanTest extends TestCase
         $trip = $this->onlyPlan(800);
         Carbon::setTestNow('2026-11-02 10:00');
         foreach (['standard' => 'Tu nómina aún no ha llegado, así que hoy no hay suficiente dinero en tu cuenta corriente. '
-                . "Los 800,00\u{00A0}Ƶ se cargarán en tu cuenta automáticamente cuando llegue tu nómina, el 6 de noviembre.",
+                . "Los 800\u{00A0}Ƶ se cargarán en tu cuenta automáticamente cuando llegue tu nómina, el 6 de noviembre.",
             // a long text: in English, with its own date
             'hybrid' => 'Your salary hasn\'t arrived yet, so there isn\'t enough money in your current account today. '
-                . "The 800,00\u{00A0}Ƶ will be paid automatically when your salary arrives, on 6 November."] as $level => $text) {
+                . "The 800\u{00A0}Ƶ will be paid automatically when your salary arrives, on 6 November."] as $level => $text) {
             $class = $this->classWith('Cosy Winter');
             $class->update(['default_language' => 'es', 'language_level' => $level]);
             $student = $this->student($class, 100);

@@ -15,7 +15,7 @@ return [
     'pick' => 'Tienes una tarde libre',
     'pick_sub' => 'Solo hay tiempo para un plan. ¿Cuál te gusta más?',
     'pick_sub_hy' => 'Solo hay tiempo para un plan: ¿cuál te gusta más?',
-    'second' => '¿Y si ese no pudiera ser?',
+    'second' => '¿Y si ese plan no pudiera ser?',
     'second_sub' => '¿Cuál de estos dos harías?',
     'plans' => ['cinema' => 'Ir al cine', 'match' => 'Jugar un partido', 'guitar' => 'Tocar la guitarra'],
     'name' => '¿Qué te cuesta tu plan?',

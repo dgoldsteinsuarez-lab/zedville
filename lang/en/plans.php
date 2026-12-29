@@ -42,4 +42,9 @@ return [
     'saved_text_hy' => 'You keep at least :amount: move it to your savings in the bank.',
     // the plan of the month as an activity: its fine when it isn't chosen (MonthEndPenaltyService)
     'activity' => 'Monthly plan',
+    // the next step when the class has the monthly donation (2026-12-29)
+    'donate_title' => 'Now choose a charity.',
+    'donate_text' => 'Every month you will give it a small part of your salary.',
+    'donate_go' => 'Choose a charity',
+    'donate_later' => 'Later',
 ];

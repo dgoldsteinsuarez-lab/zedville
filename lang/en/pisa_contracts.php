@@ -34,8 +34,8 @@ return [
         ],
         [
             'text' => 'Mia wants to give Ƶ 5.00 every month to ZedPaws, an animal charity. Which way is safe?',
-            'options' => ['A standing order from her bank to the account on ZedPaws\' official website', 'Giving her card number to someone who calls and says he is from ZedPaws', 'Paying through a link in a text message from a number she doesn\'t know', 'Sending the money to an account a stranger posts on social media'],
-            'why' => 'Safe giving goes through the charity\'s official website, which you look up yourself, or a transfer or a standing order to the account it shows. That is how you give to your charity in Zedville: with a standing order from Universal Bank.',
+            'options' => ['A standing order from her bank to the account on ZedPaws\' official website', 'Giving her card number to the person from ZedPaws who phones her', 'Paying through the link in a text message signed by ZedPaws', 'A transfer to the account in a post that many people share on social media'],
+            'why' => 'Safe giving goes through the charity\'s official website, which you look up yourself, or a transfer or a standing order to the account it shows. A call, a text message or a post can use the charity\'s name without being from it. That is how you give to your charity in Zedville: with a standing order from Universal Bank.',
             'alt' => 'ZedPaws\' official website, www.zedpaws.zv: to donate, a transfer to its account ZV41 2000 7310.',
         ],
         [

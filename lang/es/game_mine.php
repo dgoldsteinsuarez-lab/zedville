@@ -4,8 +4,8 @@
 // _hy: lo que lee una clase híbrida, en los dos idiomas, en vez del texto más largo.
 return [
     'start' => 'Tu país es pobre, pero tiene cobre',
-    'start_sub' => 'El mismo kilo de cobre vale más en cada escalón. Tienes 50 años para subir.',
-    'start_sub_hy' => 'El mismo cobre vale más en cada escalón.',
+    'start_sub' => 'Cuanto más se trabaja un kilo de cobre, de mineral a ventilador, más vale. Tienes 50 años para subir esos escalones.',
+    'start_sub_hy' => 'Cuanto más se trabaja el cobre, más vale.',
     'rungs' => ['ore' => 'Mineral', 'copper' => 'Cobre', 'cable' => 'Cable', 'motor' => 'Motores', 'fan' => "Ventila\u{00AD}dores", 'brand' => 'Tu marca'],
     'kilo' => 'Por cuánto se vende un kilo de cobre',
     'year' => 'Año :n',
@@ -59,7 +59,7 @@ return [
         ],
         'first' => [
             'title' => 'El primer dinero',
-            'story' => 'Llega para dos cosas. ¿Cuáles eliges?',
+            'story' => 'El dinero de la mina llega para dos cosas. ¿Cuáles eliges?',
             'choices' => [
                 'schools' => ['name' => 'Escuelas técnicas', 'good' => 'Dentro de unos años tendrás gente que sabe hacer cosas nuevas.', 'good_hy' => 'Tu gente aprenderá cosas nuevas.'],
                 'power' => ['name' => 'Electricidad y un puerto', 'good' => 'Sin electricidad no hay fábricas. Ahora puede haberlas.', 'good_hy' => 'Ahora puede haber fábricas.'],
@@ -118,7 +118,7 @@ return [
             ],
         ],
         'brand' => [
-            'title' => '¿Qué nombre va en la caja?',
+            'title' => '¿Qué marca va en el ventilador?',
             'story' => 'Una marca famosa te paga :buys por cada ventilador y lo vende a :sells.',
             'choices' => [
                 'own' => ['name' => 'Crear tu propia marca', 'good' => 'Te quedas con lo que antes ganaba la marca famosa.', 'good_hy' => 'Te quedas con lo que ganaba la marca.', 'bad' => 'Nadie te conoce: el diseño, los anuncios y las tiendas llevan años.', 'bad_hy' => 'Al principio, nadie te conoce.'],

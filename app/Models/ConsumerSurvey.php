@@ -163,7 +163,7 @@ class ConsumerSurvey extends Model
     public static function salaryFor(int $userId): float
     {
         return (float) (\App\Models\Transaction1::where('user_id', $userId)->where('category', 'Income')->where('type', 'credit')
-            ->where('description', 'like', '%Salary%')->latest('id')->value('amount') ?: config('zedville.monthly_salary', 3952.40));
+            ->where('description', 'like', '%Salary%')->latest('id')->value('amount') ?: config('zedville.monthly_salary', 3950));
     }
 
     /** First day of the month this survey is for (`survey_month` is "Oct-2026"). */

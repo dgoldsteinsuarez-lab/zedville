@@ -61,7 +61,7 @@ class LighterIntermediateTest extends TestCase
             $account->forceFill(['is_open_emergency_account' => 1])->save();
             SavingsLedger::post($account, 'emergency', 'credit', 'Transfer', $fund, 'Emergency Fund', null, Carbon::parse('2026-03-15'));
         }
-        LedgerService::post($user->id, 'credit', 'Income', 3952.40, 'Monthly Salary Credit', ['sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->startOfMonth()->addDays(5)]);
+        LedgerService::post($user->id, 'credit', 'Income', 3950.0, 'Monthly Salary Credit', ['sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->startOfMonth()->addDays(5)]);
 
         return $user;
     }

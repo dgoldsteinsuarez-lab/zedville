@@ -15,7 +15,7 @@ return [
     'pick' => 'Du hast einen freien Nachmittag',
     'pick_sub' => 'Die Zeit reicht nur für einen Plan. Welcher gefällt dir am besten?',
     'pick_sub_hy' => 'Die Zeit reicht nur für einen Plan: Welcher gefällt dir am besten?',
-    'second' => 'Und wenn das nicht ginge?',
+    'second' => 'Und wenn dieser Plan nicht ginge?',
     'second_sub' => 'Was von diesen beiden würdest du machen?',
     'plans' => ['cinema' => 'Ins Kino gehen', 'match' => 'Fußball spielen', 'guitar' => 'Gitarre spielen'],
     'name' => 'Was kostet dich dein Plan?',

@@ -44,7 +44,7 @@ class EmergencyTest extends TestCase
     }
 
     /** A student whose class started the level on 1 April 2026; with $fund in an Emergency Fund from March, scenario A. */
-    private function student(float $fund = 0, string $level = 'Intermediate', float $salary = 3952.40): User
+    private function student(float $fund = 0, string $level = 'Intermediate', float $salary = 3950.0): User
     {
         $grade = Grade::create(['sid' => '1', 'name' => 'Grade ' . uniqid(), 'grade_level_id' => GradeLevel::where('name', $level)->value('id')]);
         $class = SchoolClass::create(['sid' => '1', 'name' => 'Class ' . uniqid(), 'grade_id' => $grade->id]);
@@ -144,7 +144,7 @@ class EmergencyTest extends TestCase
     public function test_the_ways_to_pay_and_what_each_costs(): void
     {
         $this->setDay('2026-06-10');
-        $student = $this->student(300, 'Intermediate', 3952.40);
+        $student = $this->student(300, 'Intermediate', 3950.0);
         $emergency = Emergency::create(['user_id' => $student->id, 'number' => 1, 'month_in_level' => 3, 'kind' => 'trip', 'cost' => 600,
             'amount' => 600, 'arrived_at' => now(), 'due_on' => now()->addDays(29)]);
         $options = EmergencyService::options($emergency, $student);

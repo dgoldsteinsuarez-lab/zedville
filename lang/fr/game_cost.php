@@ -15,7 +15,7 @@ return [
     'pick' => 'Tu as un après-midi libre',
     'pick_sub' => 'Il n’y a du temps que pour une activité. Laquelle préfères-tu ?',
     'pick_sub_hy' => 'Il n’y a du temps que pour une activité : laquelle préfères-tu ?',
-    'second' => 'Et si ce n’était pas possible ?',
+    'second' => 'Et si ce plan n’était pas possible ?',
     'second_sub' => 'Laquelle de ces deux activités ferais-tu ?',
     'plans' => ['cinema' => 'Aller au cinéma', 'match' => 'Jouer un match', 'guitar' => 'Jouer de la guitare'],
     'name' => 'Que te coûte ton choix ?',

@@ -38,7 +38,7 @@ class CitizenActivationPagesTest extends TestCase
             'student_email' => $user->email,
             'bank_name' => 'Universal Bank',
             'primary_savings_account_number' => '123000-555123',
-            'primary_savings_account_amount' => 3952.40,
+            'primary_savings_account_amount' => 3950.0,
             'card_pin' => '1234',
         ]);
         AutoDebitRequest::create([

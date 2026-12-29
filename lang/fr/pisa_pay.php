@@ -39,10 +39,10 @@ return [
             'alt' => 'La fiche de paie de mars de Sara au Zedville Café : 160 heures à 10,00 Ƶ, salaire brut 1 600,00 Ƶ, impôt sur le revenu −192,00 Ƶ, cotisations sociales −128,00 Ƶ, total des retenues −320,00 Ƶ, salaire net 1 280,00 Ƶ.',
         ],
         [
-            'text' => 'À partir du niveau Intermédiaire, l\'impôt jeune de Zedville prélève 2 % de ton salaire chaque jour de paie. Ton salaire est de 3 952,40 Ƶ. Combien est prélevé, et combien te reste-t-il ?',
-            'options' => ['On prélève 79,05 Ƶ : il te reste 3 873,35 Ƶ', 'On prélève 7,90 Ƶ : il te reste 3 944,50 Ƶ', 'On prélève 790,48 Ƶ : il te reste 3 161,92 Ƶ', 'On prélève 79,05 Ƶ : il te reste 4 031,45 Ƶ'],
-            'why' => '2 % de 3 952,40 Ƶ, c\'est 3 952,40 Ƶ × 0,02 = 79,05 Ƶ (arrondi). 3 952,40 Ƶ − 79,05 Ƶ = 3 873,35 Ƶ.',
-            'alt' => 'Ton compte courant Universal Bank le jour de paie : virement du salaire +3 952,40 Ƶ, puis l\'impôt jeune (prélèvement à la source de 2 %).',
+            'text' => 'À partir du niveau Intermédiaire, l\'impôt jeune de Zedville prélève 2 % de ton salaire chaque jour de paie. Ton salaire est de 3 950 Ƶ. Combien est prélevé, et combien te reste-t-il ?',
+            'options' => ['On prélève 79 Ƶ : il te reste 3 871 Ƶ', 'On prélève 7,90 Ƶ : il te reste 3 942,10 Ƶ', 'On prélève 790 Ƶ : il te reste 3 160 Ƶ', 'On prélève 79 Ƶ : il te reste 4 029 Ƶ'],
+            'why' => '2 % de 3 950 Ƶ, c\'est 3 950 Ƶ × 0,02 = 79 Ƶ. 3 950 Ƶ − 79 Ƶ = 3 871 Ƶ.',
+            'alt' => 'Ton compte courant Universal Bank le jour de paie : virement du salaire +3 950 Ƶ, puis l\'impôt jeune (prélèvement à la source de 2 %).',
         ],
         [
             'text' => 'Le mois prochain, le salaire brut de Sara passe à 1 800,00 Ƶ, et ses retenues restent à la même part de son brut. Quel sera son salaire net ?',

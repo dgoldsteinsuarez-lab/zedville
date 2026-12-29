@@ -13,7 +13,7 @@ return [
         'live' => 'Zedville TV · Live',
         'headline' => 'Achtung, :name. Zedville braucht dich.',
         'sub' => 'Das Rathaus hat eine wichtige Ankündigung für dich. Und sie wird verändern, wie du Geld siehst.',
-        'play' => '▶ Ankündigung anhören',
+        'play' => '▶ Ankündigung ansehen',
     ],
 
     'mayor' => [
@@ -49,7 +49,7 @@ return [
         'org' => 'Rathaus Zedville',
         'doc' => 'Offizielle Mitteilung der Bürgerschaft',
         'citizen_no' => 'Bürger/in Nr. :id',
-        'dear' => 'Liebe/r :name,',
+        'dear' => 'Hallo :name,',
         'p1' => 'ich freue mich, dir mitzuteilen, dass du ab heute <b>vollwertige/r Bürger/in von Zedville</b> bist. Wie jeder erwachsene Bürger bekommst du ein monatliches Gehalt und bist dafür verantwortlich, es zu verwalten: deine Wohnung, deine Ausbildung und deine Rechnungen bezahlen, dich ernähren, dich in der Stadt bewegen… und entscheiden, was du mit dem Rest machst.',
         'p2' => 'Es wird nicht immer leicht sein. Es wird Rechnungen geben, die pünktlich kommen, Versuchungen im Einkaufszentrum und Überraschungen, mit denen niemand rechnet. Genau wie im echten Leben. Der Unterschied: Hier darfst du Fehler machen, lernen und es noch einmal versuchen.',
         'table_title' => 'Deine monatlichen Einnahmen und Pflichten',
@@ -86,9 +86,9 @@ return [
     ],
 
     'mission' => [
-        'stamp' => 'Missionsbriefing',
-        'title' => ':name, deine Mission: <span>das Erwachsenenleben meistern.</span>',
-        'sub' => 'Du wurdest als neue/r Bürger/in von Zedville ausgewählt. Du bekommst ein monatliches Gehalt, um alle deine Ausgaben als Schüler/in zu bezahlen. Jede Entscheidung zählt.',
+        'stamp' => 'Deine Mission',
+        'title' => ':name, deine Mission: <span>lerne, mit deinem Geld umzugehen.</span>',
+        'sub' => 'Du gehörst jetzt zu Zedville. Du bekommst ein monatliches Gehalt, um alle deine Ausgaben als Schüler/in zu bezahlen. Jede Entscheidung zählt.',
         'card_city' => 'Stadt Zedville',
         'card_id' => 'Bürger-ID',
         'card_salary' => 'Monatsgehalt',
@@ -100,7 +100,7 @@ return [
             ['Erstelle dein Konsumprofil', 'Was isst du, wie bewegst du dich, wofür gibst du Geld aus?'],
             ['Aktive/r Bürger/in', 'Die ganze Stadt öffnet sich für dich.'],
         ],
-        'skills_title' => 'Fähigkeiten, die du verbessern wirst · und wofür sie gut sind',
+        'skills_title' => 'Was du lernen wirst · und wofür du es brauchst',
         'skills' => [
             ['📊', 'Budget', 'Im echten Leben: mit deinem ersten Gehalt und deiner ersten Wohnung bis zum Monatsende kommen.'],
             ['🐷', 'Sparen', 'Im echten Leben: ein Polster für Unerwartetes und Geld für deine Ziele.'],
@@ -109,7 +109,7 @@ return [
             ['📈', 'Investieren', 'Im echten Leben: dein Geld wachsen lassen und Risiko verstehen.'],
             ['🛡️', 'Schutz', 'Im echten Leben: einen Kontoauszug lesen, Betrug und Schulden vermeiden, die du nicht zurückzahlen kannst.'],
         ],
-        'start' => 'MISSION STARTEN ▶',
+        'start' => 'LOS GEHT’S ▶',
         'time' => 'Phase 1 von 5 · Etwa 10 Minuten',
     ],
 ];

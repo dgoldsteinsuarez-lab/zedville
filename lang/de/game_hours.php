@@ -50,8 +50,8 @@ return [
     'same_q' => 'Wer weiß eine Woche später mehr?',
     'who' => ['mei' => 'Mei', 'ben' => 'Ben', 'both' => 'Beide gleich viel'],
     'after' => ['now' => 'Nach 5 Minuten', 'later' => 'Eine Woche später'],
-    'same_says' => 'Noch einmal lesen gewinnt heute. Sich ohne Hinsehen erinnern gewinnt auf Dauer.',
-    'same_says_hy' => 'Sich ohne Hinsehen erinnern gewinnt auf Dauer.',
+    'same_says' => 'Noch einmal lesen hilft heute mehr. Aufschreiben, was man noch weiß, hilft auf Dauer mehr.',
+    'same_says_hy' => 'Aufschreiben, was man noch weiß, hilft auf Dauer mehr.',
 
     'habits' => 'Wie viel bringen deine Stunden?',
     'habits_sub' => 'Tippe an, was du fast immer machst.',
@@ -71,10 +71,10 @@ return [
     'all_done_hy' => 'Du machst schon alles: Bring es jemandem bei.',
 
     'free' => 'Dasselbe in weniger Zeit',
-    'free_sub' => 'Wenn dein Lernen so viel brächte wie das von Ben, wären :study nur :less.',
+    'free_sub' => 'Würdest du wie Ben lernen, bräuchtest du statt :study nur :less.',
     'free_have' => 'Du lernst schon wie Ben: Für deine :study bräuchte Mei :more.',
-    'free_left' => ':n frei, jede Woche. Wofür?',
-    'free_left_hy' => ':n frei, jede Woche: wofür?',
+    'free_left' => 'Was würdest du mit :n mehr pro Woche machen?',
+    'free_left_hy' => 'Was würdest du mit :n mehr pro Woche machen?',
     'for' => ['sleep' => 'Mehr schlafen', 'sport' => 'Sport machen', 'new' => 'Etwas Neues lernen', 'friends' => 'Freunde treffen'],
 
     'card' => 'Deine Woche',

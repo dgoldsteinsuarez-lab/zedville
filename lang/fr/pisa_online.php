@@ -16,8 +16,8 @@ return [
     'questions' => [
         [
             'text' => 'Kai achète des chaussures de foot en ligne. Quel signe montre que cette page de paiement est sécurisée ?',
-            'options' => ['L\'adresse commence par https et affiche un cadenas', 'Le bouton Payer est grand et vert', 'La page demande aussi le code secret de la carte', 'Le prix est écrit en gros'],
-            'why' => 'Le https et le cadenas montrent que les données circulent chiffrées entre Kai et le site. La couleur d\'un bouton ne prouve rien, et aucun site ne demande jamais le code secret.',
+            'options' => ['L\'adresse commence par https et affiche un cadenas', 'Elle affiche le logo du site et des photos des chaussures', 'La page demande aussi le code secret de la carte', '« Paiement 100 % sécurisé » est écrit à côté du bouton'],
+            'why' => 'Le https et le cadenas montrent que les données circulent chiffrées entre Kai et le site. N\'importe qui peut copier un logo ou écrire « 100 % sécurisé », et aucun site ne demande jamais le code secret.',
             'alt' => 'Une page de paiement. Dans la barre d\'adresse, un cadenas et https://www.zedshop.zv/paiement. Chaussures de foot, 45,00 Ƶ. Payer par : carte, ZedPay (service de paiement) ou virement. Une case pour le numéro de carte et un bouton : Payer 45,00 Ƶ.',
         ],
         [
@@ -28,7 +28,7 @@ return [
         ],
         [
             'text' => 'De retour chez lui, Kai paie les chaussures. Quel moyen de paiement est le plus sûr pour lui ?',
-            'options' => ['ZedPay, un service de paiement connu : le site ne voit jamais le numéro de sa carte', 'Taper le numéro de sa carte et aussi son code secret', 'Envoyer au site une photo de sa carte par message', 'Un virement à l\'avance à un site qu\'il ne connaît pas'],
+            'options' => ['Avec ZedPay, un service de paiement connu', 'Avec le numéro de sa carte et son code secret', 'Avec une photo de sa carte, envoyée au site', 'Avec un virement au site, à l\'avance'],
             'why' => 'Avec un service de paiement connu (ou une carte virtuelle de sa banque), le site ne reçoit jamais le vrai numéro de sa carte. Aucun site n\'a besoin de son code secret, une photo de carte se vole facilement et un virement à un site inconnu est difficile à récupérer.',
             'alt' => 'Une page de paiement. Dans la barre d\'adresse, un cadenas et https://www.zedshop.zv/paiement. Chaussures de foot, 45,00 Ƶ. Payer par : carte, ZedPay (service de paiement) ou virement. Une case pour le numéro de carte et un bouton : Payer 45,00 Ƶ.',
         ],

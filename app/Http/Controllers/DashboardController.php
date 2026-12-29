@@ -56,18 +56,24 @@ class DashboardController extends Controller
 
     /* ---------------------------------------------------------------- */
 
+    /** How many lines the list has, so that the page still fits on one screen. */
+    private const LINES = 6;
+
+    /**
+     * What is left to do, in two lists: the Required activities and the Optional ones (Daniel, 2026-12-29: «debería verse
+     * claramente qué actividades son obligatorias y cuáles optativas»), the soonest first. The Required ones have their
+     * place first; 'more' says how many aren't shown, and the calendar has them all.
+     *
+     * @return array<string, array{items: array, more: int}>
+     */
     private function activities($user): array
     {
         try {
             $today = Carbon::today();
 
             // Daniel, 2026-10-23: "why do you write overdue if it's
-            // completed". Finished activities aren't to-dos: a completion
-            // points at its calendar event (ActivityCompletionService), and
-            // only counts for the event's current run.
-            $completed = \Illuminate\Support\Facades\DB::table('activity_completions')
-                ->where('student_id', $user->id)
-                ->get(['activity_id', 'completed_at']);
+            // completed", and 2026-12-29: whatever is finished leaves the list.
+            $finished = \App\Services\Finished::ids($user);
 
             // of a month's Required missions the student does one: none left once it's
             // done, and one line to choose from before (App\Support\Missions)
@@ -84,13 +90,12 @@ class DashboardController extends Controller
             $several = $events->filter($choose)->unique('title')->countBy($choose)->filter(fn ($n) => $n > 1)->keys();
             $votes = $this->votes($user);
 
-            return $events
-                ->reject(fn ($e) => $completed->contains(fn ($c) => (int) $c->activity_id === (int) $e->id
-                    && (!$e->start || Carbon::parse($c->completed_at)->gte($e->start))))
+            $all = $events
+                ->reject(fn ($e) => in_array((int) $e->id, $finished, true))
                 // One line per activity, even if it was put on the calendar twice.
                 ->unique(fn ($e) => $several->contains($choose($e)) ? 'missions-' . $choose($e) : $e->title)
-                ->take(6 - $votes->count())
                 ->map(fn ($e) => [
+                    'required' => str_starts_with(strtolower((string) $e->position), 'requir'),
                     'title' => $several->contains($choose($e)) ? __('engagement.missions_choose') : \App\Support\CalendarTitle::forStudent($e->title),
                     'url'   => $several->contains($choose($e)) ? \App\Support\Missions::url() : \App\Support\CalendarLink::forStudent($e->title, $user),
                     // The due date is the last day: `end` is stored one day
@@ -98,9 +103,16 @@ class DashboardController extends Controller
                     // It used `start`, so a running activity showed "Overdue".
                     'date'  => $e->end ? Carbon::parse($e->end)->subDay()->toDateString() : optional($e->start)->toDateString(),
                 ])
-                ->values()
+                ->values()->toBase()
                 ->concat($votes)
-                ->all();
+                ->concat($this->charity($user));
+
+            [$required, $optional] = $all->partition('required')->map->values();
+            // an Optional one always has a line, if there is any
+            $first = min($required->count(), self::LINES - min(1, $optional->count()));
+            $list = fn ($items, int $lines) => ['items' => $items->take($lines)->all(), 'more' => max(0, $items->count() - $lines)];
+
+            return array_filter(['required' => $list($required, $first), 'optional' => $list($optional, self::LINES - $first)], fn ($one) => $one['items']);
         } catch (\Throwable $e) {
             return [];
         }
@@ -117,10 +129,22 @@ class DashboardController extends Controller
         $url = $referendum ? \App\Services\ReferendumActivity::url($referendum, $user) : null;
 
         return collect($referendum ? [[
+            'required' => \App\Services\ReferendumActivity::as($user->gradeRelation, $referendum) === 'required',
             'title' => __(str_contains($url, 'read=') ? 'referendums.to_think' : 'cityhall.vote_on', ['question' => $referendum->title()]),
             'url' => $url,
             'date' => optional($referendum->end_date)->toDateString(),
         ]] : []);
+    }
+
+    /** In the months about another cause: whoever donates already can change their charity, or stay with it (DonationService::invitation()). */
+    private function charity($user): array
+    {
+        return \App\Services\DonationService::invitation($user) ? [[
+            'required' => false,
+            'title' => __('npos.another_charity'),
+            'url' => route('bank.transfer', ['to' => 'donation']),
+            'date' => now()->endOfMonth()->toDateString(),
+        ]] : [];
     }
 
     private function bankSummary($user): array

@@ -158,9 +158,9 @@
                 return { instalment, total, interest: round(total - a) };
             },
             fits() { return Math.round((cfg.load + this.quote().instalment) * 100) <= Math.round(cfg.max * 100); },
-            // as App\Support\Money::format: "Ƶ 1,000.00" in English, "1.000,00 Ƶ" in the others
+            // as App\Support\Money::format: "Ƶ 1,000" in English, "1.000 Ƶ" in the others, and the cents only when there are some
             money(v) {
-                const n = Number(v).toLocaleString(cfg.lang === 'en' ? 'en-GB' : cfg.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const n = Number(v).toLocaleString(cfg.lang === 'en' ? 'en-GB' : cfg.lang, { minimumFractionDigits: Math.round(v * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 });
                 return cfg.lang === 'en' ? 'Ƶ ' + n : n + ' Ƶ';
             },
         };

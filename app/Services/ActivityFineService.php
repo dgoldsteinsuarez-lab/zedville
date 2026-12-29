@@ -183,14 +183,25 @@ class ActivityFineService
             ->values();
     }
 
+    /**
+     * What is done once and for all, whatever month it was: the Emergency Fund once it is open, the monthly donation once
+     * its standing order is set up in the bank. The Dashboard's list asks it too.
+     */
+    public static function settled(User $student, ?string $title): bool
+    {
+        return match ($title) {
+            'Emergency Fund' => DB::table('bank_accounts')->where('student_id', $student->id)->where('is_open_emergency_account', 1)->exists(),
+            DonationService::ACTIVITY => (bool) DonationService::active($student->id),
+            default => false,
+        };
+    }
+
     private function done(User $student, object $event): bool
     {
-        if ($event->title === 'Emergency Fund'
-            && DB::table('bank_accounts')->where('student_id', $student->id)->where('is_open_emergency_account', 1)->exists()) {
+        if (self::settled($student, $event->title)) {
             return true;
         }
-        // the monthly donation: done once its standing order is set up in the bank
-        if ($event->title === DonationService::ACTIVITY && DonationService::active($student->id)) {
+        if (array_intersect($event->ids, Finished::ids($student))) {
             return true;
         }
 

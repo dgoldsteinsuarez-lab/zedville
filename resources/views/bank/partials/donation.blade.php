@@ -46,7 +46,10 @@
     <form method="POST" action="{{ route('bank.donation_change') }}" class="zb-card" x-data="{ npo: '' }">
         @csrf
         @if ($invited = \App\Services\DonationService::invitation(auth()->user()))
-            <p class="zb-check">{{ __('bank_ui.donation_invite', ['name' => $npoName($invited)]) }}</p>
+            <div class="zb-check" style="display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+                <p style="margin:0">{{ __('bank_ui.donation_invite', ['name' => $npoName($invited)]) }}</p>
+                <button type="submit" name="keep" value="1" class="whiteBtn">{{ __('bank_ui.donation_keep', ['name' => $donation->targetLabel($bankAccount)]) }}</button>
+            </div>
         @endif
         @include('bank.partials.charity-cards', ['list' => $others, 'legend' => __('bank_ui.donation_move_to')])
         <button type="submit" class="themeBtn" x-bind:disabled="!npo">{{ __('bank_ui.donation_change') }}</button>
@@ -62,7 +65,7 @@
             <div class="zb-row2" style="max-width:640px;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr))">
                 <div class="zb-field">
                     <label for="zb-don-amount">{{ __('bank_ui.amount') }} (Ƶ)</label>
-                    <input id="zb-don-amount" name="amount" type="number" step="0.01" min="{{ $donMin }}" max="{{ $donMax }}" class="form-control" x-model="amount" required>
+                    <input id="zb-don-amount" name="amount" type="number" step="1" min="{{ $donMin }}" max="{{ $donMax }}" class="form-control" x-model="amount" required>
                     <p class="zb-help">{{ __('bank_ui.donation_range', ['min' => zeds($donMin), 'max' => zeds($donMax)]) }}</p>
                 </div>
                 <div class="zb-field">
@@ -98,12 +101,12 @@
             fmt(n) {
                 const v = Math.round((Number(n) || 0) * 100) / 100;
                 const [whole, cents] = Math.abs(v).toFixed(2).split('.');
-                const s = whole.replace(/\B(?=(\d{3})+(?!\d))/g, money.thou) + money.dec + cents;
+                const s = whole.replace(/\B(?=(\d{3})+(?!\d))/g, money.thou) + (cents === '00' ? '' : money.dec + cents);
                 return money.before ? 'Ƶ ' + s : s + ' Ƶ';
             },
             // last school year's charity and amount, to keep or change
             npo: @js((string) old('npo', optional($lastCharity)->id ?? '')),
-            amount: @js(old('amount', $lastDonation ? (float) $lastDonation->amount : '')),
+            amount: @js(old('amount', $lastDonation ? round($lastDonation->amount) : '')),
             start: @js(old('start_date', now()->toDateString())),
             summary() {
                 return @js(__('bank_ui.summary_donate', ['amount' => '{amount}', 'name' => '{name}']))

@@ -184,7 +184,7 @@ return [
         'more' => "PLUS",
         'less' => "MOINS",
         'exactly_right' => "EXACTEMENT CE QU'IL FAUT",
-        'diff_question' => "Selon la règle 50/30/20, la catégorie :category devrait être de :ideal zeds (:pct %). En réalité, la catégorie :category est de :actual zeds. Quelle est la différence ?",
+        'diff_question' => "Selon la règle 50/30/20, la catégorie :category devrait représenter :pct % de ton salaire. En réalité, elle est de :actual zeds. Combien de zeds de différence y a-t-il ?",
         'diff_hint' => "Soustrais le plus petit nombre du plus grand : :big − :small",
         'diff_tag' => ":emoji :category : idéal ou réel",
         'dir_question_needs' => "Dépenses-tu PLUS ou MOINS pour tes Besoins que ce que recommande la règle 50/30/20 ?",

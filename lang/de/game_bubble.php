@@ -31,7 +31,7 @@ return [
     'fallen_say' => 'Heute wollen alle verkaufen und niemand will kaufen.',
     'fallen_go' => 'Sehen, was mir bleibt',
 
-    'pop' => 'An einem Tag von :from auf :to',
+    'pop' => 'An einem Tag fällt Komet von :from auf :to',
     'pop_rows' => ['began' => 'Angefangen hast du mit', 'now' => 'Jetzt hast du'],
     'pop_say' => [
         'in' => 'Auf dem Bildschirm standen einmal :top. Ein Gewinn gehört dir erst, wenn du verkaufst.',
@@ -53,7 +53,7 @@ return [
     'who_firm' => 'Ein Unternehmen verkauft wirklich etwas: Mit dem Gewinn kann es alle Eigentümer bezahlen.',
     'who_firm_hy' => 'Ein Unternehmen verkauft etwas: Alle Eigentümer können gewinnen.',
 
-    'signs' => 'Vorsicht oder gutes Zeichen?',
+    'signs' => 'Fünf Nachrichten: Vorsicht oder gutes Zeichen?',
     'signs_opts' => ['bad' => 'Vorsicht', 'good' => 'Gutes Zeichen'],
     'signs_says' => [
         'sure' => '„In einer Woche verdoppelst du dein Geld, garantiert.“',
@@ -73,7 +73,7 @@ return [
     'signs_real' => '2022 stimmte eine sehr berühmte Person in den USA zu, 1,26 Millionen Dollar zu zahlen: Sie hatte für eine Kryptowährung geworben, ohne zu sagen, dass sie dafür bezahlt wurde.',
     'signs_real_hy' => '2022 zahlte eine berühmte Person 1,26 Millionen Dollar, weil sie bezahlte Werbung nicht als Werbung gezeigt hatte.',
 
-    'past' => 'Das ist wirklich passiert',
+    'past' => 'Andere Blasen, die wirklich geplatzt sind',
     'past_says' => [
         'sea' => 'Die Aktien der South Sea Company in London fielen von 1.000 Pfund auf weniger als 200.',
         'sea_hy' => 'Eine Firma in London fiel von 1.000 Pfund auf weniger als 200.',

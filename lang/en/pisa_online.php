@@ -16,8 +16,8 @@ return [
     'questions' => [
         [
             'text' => 'Kai is buying football boots online. Which sign shows that this payment page is secure?',
-            'options' => ['The address starts with https and has a padlock', 'The Pay button is big and green', 'The page also asks for the card\'s PIN', 'The price is written in big letters'],
-            'why' => 'https and the padlock mean that the data travel encrypted between Kai and the shop. The colour of a button proves nothing, and no shop ever asks for your PIN.',
+            'options' => ['The address starts with https and has a padlock', 'It shows the shop\'s logo and photos of the boots', 'The page also asks for the card\'s PIN', 'It says “100% secure payment” next to the button'],
+            'why' => 'https and the padlock mean that the data travel encrypted between Kai and the shop. Anyone can copy a logo or write “100% secure”, and no shop ever asks for your PIN.',
             'alt' => 'A payment page. In the address bar, a padlock and https://www.zedshop.zv/pay. Football boots, Ƶ 45.00. Pay with: card, ZedPay (payment service) or bank transfer. A card number box and a button: Pay Ƶ 45.00.',
         ],
         [
@@ -28,7 +28,7 @@ return [
         ],
         [
             'text' => 'Back home, Kai pays for the boots. Which way of paying is the safest for him?',
-            'options' => ['ZedPay, a known payment service: the shop never sees his card number', 'Typing his card number and also his PIN', 'Sending the shop a photo of his card by message', 'A bank transfer in advance, to a shop he doesn\'t know'],
+            'options' => ['With ZedPay, a known payment service', 'With his card number and his PIN', 'With a photo of his card, sent to the shop', 'With a bank transfer to the shop in advance'],
             'why' => 'With a known payment service (or a virtual card from his bank), the shop never gets his real card number. No shop needs his PIN, a photo of a card is easy to steal, and a transfer to an unknown shop is hard to get back.',
             'alt' => 'A payment page. In the address bar, a padlock and https://www.zedshop.zv/pay. Football boots, Ƶ 45.00. Pay with: card, ZedPay (payment service) or bank transfer. A card number box and a button: Pay Ƶ 45.00.',
         ],

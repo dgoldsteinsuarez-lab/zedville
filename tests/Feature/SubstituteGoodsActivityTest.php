@@ -66,7 +66,7 @@ class SubstituteGoodsActivityTest extends TestCase
         $this->assertDatabaseHas('calendar_events', ['classId' => $student->grade, 'title' => 'Substitute Goods: My Shopping Basket']);
 
         // The student sees it in their language on the to-do list.
-        $titles = array_column($this->actingAs($student)->get(route('dashboard'))->viewData('activities'), 'title');
+        $titles = array_column(array_merge(...array_column($this->actingAs($student)->get(route('dashboard'))->viewData('activities'), 'items')), 'title');
         $this->assertContains('Substitute Goods: My Shopping Basket', $titles);
 
         $id = DB::table('mba_position')->where('activity_key', 'substitute_goods')->value('id');
@@ -93,7 +93,7 @@ class SubstituteGoodsActivityTest extends TestCase
             ->assertOk()->assertJson(['activity_completed' => true, 'engagement_point_awarded' => true]);
 
         $this->assertDatabaseHas('activity_completions', ['student_id' => $student->id, 'activity_type' => 'substitute_goods']);
-        $titles = array_column($this->actingAs($student)->get(route('dashboard'))->viewData('activities'), 'title');
+        $titles = array_column(array_merge(...array_column($this->actingAs($student)->get(route('dashboard'))->viewData('activities'), 'items')), 'title');
         $this->assertNotContains('Substitute Goods: My Shopping Basket', $titles);
     }
 

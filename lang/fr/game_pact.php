@@ -9,7 +9,7 @@ return [
     'people' => ['otto' => 'Otto', 'mother' => 'Ta mère', 'spy' => 'Leo, ton espion', 'inspector' => 'L’inspectrice'],
 
     'start' => 'Tu as ouvert ton premier café',
-    'start_sub' => 'Celui d’Otto est juste en face. Il y a des clients pour vous deux, si personne ne triche.',
+    'start_sub' => 'Celui d’Otto est juste en face. Il y a des clients pour vous deux, si personne ne baisse son prix en cachette.',
     'start_sub_hy' => 'Le café d’Otto est juste en face.',
     'start_go' => 'Parler à Otto',
     'deal' => 'Même prix tous les deux, et pas de bons de réduction. Marché conclu ?',

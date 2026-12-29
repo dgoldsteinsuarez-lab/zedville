@@ -97,7 +97,7 @@
         },
         {
           "type": "mcq",
-          "question": "Your monthly donation must be between 4% and 6% of your salary of 3,952.40 zeds. What is the most you can give each month?",
+          "question": "Your monthly donation must be between 4% and 6% of your salary of 3,950 zeds. What is the most you can give each month?",
           "options": [
             "About 40 zeds",
             "About 158 zeds",
@@ -105,7 +105,7 @@
             "About 395 zeds"
           ],
           "correct": 2,
-          "note": "Monthly Donation (DonationService): 4–6% of the salary; 6% of 3,952.40 = 237.14 zeds (158 is the 4% minimum)."
+          "note": "Monthly Donation (DonationService): 4–6% of the salary; 6% of 3,950 = 237 zeds (158 is the 4% minimum)."
         },
         {
           "type": "true_false",
@@ -166,7 +166,7 @@
         },
         {
           "type": "mcq",
-          "question": "All your loan instalments together can be at most 20% of your 3,952.40-zed salary: about 790 zeds a month. You already pay 450 zeds a month for one loan. What is the biggest new instalment the bank would accept?",
+          "question": "All your loan instalments together can be at most 20% of your 3,950-zed salary: about 790 zeds a month. You already pay 450 zeds a month for one loan. What is the biggest new instalment the bank would accept?",
           "options": [
             "About 450 zeds",
             "About 790 zeds",
@@ -174,7 +174,7 @@
             "About 340 zeds"
           ],
           "correct": 3,
-          "note": "LoanService::maxLoad (20% of the salary, 790.48 zeds) and the refusal loan_too_much: 790 − 450 = about 340 zeds."
+          "note": "LoanService::maxLoad (20% of the salary, 790 zeds) and the refusal loan_too_much: 790 − 450 = about 340 zeds."
         },
         {
           "type": "mcq",
@@ -390,7 +390,7 @@
       "month": 4,
       "theme": "Inflation in your shopping",
       "activities": [
-        "Prices 5% up on average, unevenly (PriceRise::GROUPS: oil +20%, electricity +15%, fruit and vegetables +12%, transportation +8%, clothes +2%, internet 0%, electronics −3%); the salary stays at 3,952.40 zeds",
+        "Prices 5% up on average, unevenly (PriceRise::GROUPS: oil +20%, electricity +15%, fruit and vegetables +12%, transportation +8%, clothes +2%, internet 0%, electronics −3%); the salary stays at 3,950 zeds",
         "FinHero Task 10 — My shopping, before and after",
         "FinHero Task 12 — How much is left to save?",
         "FinHero Task 5 — How much have I saved?"
@@ -1100,7 +1100,7 @@
         },
         {
           "type": "mcq",
-          "question": "Zedville's youth tax: 2% of the salary is withheld every payday, but the real youth tax is only 1.5%. With a salary of 3,952.40 zeds a month, about 47,400 zeds a year, about how much is a whole year's refund?",
+          "question": "Zedville's youth tax: 2% of the salary is withheld every payday, but the real youth tax is only 1.5%. With a salary of 3,950 zeds a month, about 47,400 zeds a year, about how much is a whole year's refund?",
           "options": [
             "About 237 zeds",
             "About 711 zeds",
@@ -1179,7 +1179,7 @@
         },
         {
           "type": "mcq",
-          "question": "Your salary is 3,952.40 zeds. Universal Bank only lends while all your loan instalments together stay at or below 20% of your salary. You already pay a 300-zed instalment. About how big can a new loan's instalment be, at most?",
+          "question": "Your salary is 3,950 zeds. Universal Bank only lends while all your loan instalments together stay at or below 20% of your salary. You already pay a 300-zed instalment. About how big can a new loan's instalment be, at most?",
           "options": [
             "About 790 zeds",
             "About 490 zeds",
@@ -1187,7 +1187,7 @@
             "About 3,650 zeds"
           ],
           "correct": 1,
-          "note": "The bank's Loans tab (LoanService::MAX_SHARE, 8% APR): all instalments at most 20% of 3,952.40 ≈ 790 a month; 790 − 300 ≈ 490."
+          "note": "The bank's Loans tab (LoanService::MAX_SHARE, 8% APR): all instalments at most 20% of 3,950 ≈ 790 a month; 790 − 300 ≈ 490."
         },
         {
           "type": "mcq",
@@ -1500,7 +1500,7 @@
         },
         {
           "type": "mcq",
-          "question": "Your salary is 3,952.40 zeds and you already pay a 250-zed loan instalment. You ask for a new loan with a 600-zed instalment. What does Universal Bank say?",
+          "question": "Your salary is 3,950 zeds and you already pay a 250-zed loan instalment. You ask for a new loan with a 600-zed instalment. What does Universal Bank say?",
           "options": [
             "Yes: 600 zeds is less than 790",
             "No: together they would be 850 zeds, more than about 790",
@@ -1767,7 +1767,7 @@
         {
           "title": "A Salary That Doesn't Rise",
           "lines": [
-            "Your salary stays at 3,952.40 zeds. With prices 5% higher, it's worth about 3,764 zeds at the old prices: 3,952.40 ÷ 1.05.",
+            "Your salary stays at 3,950 zeds. With prices 5% higher, it's worth about 3,762 zeds at the old prices: 3,950 ÷ 1.05.",
             "To buy as much as before, it would have to rise 5%, to about 4,150 zeds.",
             "That's a loss of purchasing power. A pay rise smaller than inflation loses some too: pay 3% up and prices 5% up means about 2% less (3% − 5%).",
             "What you can do: compare unit prices, buy less of what rose most or swap it for something similar and cheaper, and adjust your budget so you keep saving.",
@@ -1844,11 +1844,11 @@
         },
         {
           "type": "mcq",
-          "question": "To buy as much as before a 5% price rise, about how much would a 3,952.40-zed salary have to be?",
+          "question": "To buy as much as before a 5% price rise, about how much would a 3,950-zed salary have to be?",
           "options": [
-            "About 3,957 zeds",
-            "About 3,764 zeds",
-            "About 3,952 zeds: the same",
+            "About 3,955 zeds",
+            "About 3,762 zeds",
+            "About 3,950 zeds: the same",
             "About 4,150 zeds"
           ],
           "correct": 3

@@ -879,8 +879,14 @@
         const TASK_ITEMS = { min: {{ optional($activity)->min_items ?? 0 }}, max: {{ optional($activity)->max_items ?? 'null' }} };
         console.log('ACTIVITY_RULES:', ACTIVITY_RULES);
 
+        // a number the way the student's language writes it, with cents only when there are some (App\Support\Money)
+        const MONEY = @json(\App\Support\Money::style());
         function formatZed(amount) {
-            return Number(amount).toFixed(2);
+            const [whole, cents] = Number(amount).toFixed(2).split('.');
+            return whole.replace(/\B(?=(\d{3})+(?!\d))/g, MONEY.thou) + (cents === '00' ? '' : MONEY.dec + cents);
+        }
+        function zeds(amount) {
+            return MONEY.before ? 'Ƶ ' + formatZed(amount) : formatZed(amount) + '\u00A0Ƶ';
         }
 
         let storeItems = @json($storeItems);
@@ -934,7 +940,7 @@
                             <span class="item-name">${item.name}</span>
                         </div>
                         <div class="item-right" style="display:flex; align-items:center;">
-                            <span class="item-price">Ƶ ${formatZed(item.price)}</span>
+                            <span class="item-price">${zeds(item.price)}</span>
                             <div class="item-controls">
                                 <button class="btn-mini btn-minus" onclick="removeltem(${item.id})">-</button>
                                 <span class="qty-badge" id="qty-${item.id}">${item.quantity}</span>
@@ -947,7 +953,7 @@
                         <img src="${item.image}" alt="${item.name}"
                             style="width:100%;height:auto;object-fit:cover;border-radius:6px;">
                         <div class="item-name">${item.name}</div>
-                        <div class="item-price">Ƶ ${formatZed(item.price)}</div>
+                        <div class="item-price">${zeds(item.price)}</div>
                         <div class="item-controls" style="justify-content:center; margin-top:10px;">
                             <button class="btn-mini btn-minus" onclick="removeltem(${item.id})">-</button>
                             <span class="qty-badge" id="qty-${item.id}">${item.quantity}</span>
@@ -1090,7 +1096,7 @@
             const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
             document.getElementById('sidebarBalance').textContent = formatZed(INITIAL_BALANCE - totalSpent);
-            document.getElementById('checkoutTotal').textContent = `Ƶ ${formatZed(totalSpent)}`;
+            document.getElementById('checkoutTotal').textContent = `${zeds(totalSpent)}`;
 
             // items in the cart, against the task's range: green once it's right
             const countEl = document.getElementById('cartItemCount');
@@ -1135,7 +1141,7 @@
                             </div>
                         </div>
                         <div class="cart-item-actions">
-                            <div class="cart-item-price">Ƶ ${formatZed(item.price * item.quantity)}</div>
+                            <div class="cart-item-price">${zeds(item.price * item.quantity)}</div>
                             <button class="btn-remove-cart" onclick="removeCartItemCompletely(${item.id})" title="${T.remove_item}">×</button>
                         </div>
                     </div>

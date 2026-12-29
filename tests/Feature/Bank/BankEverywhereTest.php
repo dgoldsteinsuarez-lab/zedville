@@ -27,7 +27,7 @@ class BankEverywhereTest extends TestCase
         $user = User::factory()->create(['role' => 4, 'sid' => 1, 'grade' => $class->id]);
         $account = BankAccount::create([
             'student_id' => $user->id, 'sid' => 1, 'student_name' => $user->name, 'student_email' => $user->email,
-            'primary_savings_account_number' => '123000-' . random_int(100000, 999999), 'primary_savings_account_amount' => 3952.40,
+            'primary_savings_account_number' => '123000-' . random_int(100000, 999999), 'primary_savings_account_amount' => 3950.0,
             'emergency_fund_account_number' => (string) random_int(1000000000, 9999999999), 'card_pin' => '1234',
         ]);
         if ($emergency !== null) {
@@ -71,7 +71,7 @@ class BankEverywhereTest extends TestCase
         app()->setLocale('es');
         [$title, $body] = NotificationText::for($received);
         $this->assertSame('Dinero recibido', $title);
-        $this->assertStringContainsString("40,00\u{00A0}Ƶ", $body);
+        $this->assertStringContainsString("40\u{00A0}Ƶ", $body);
         app()->setLocale('en');
     }
 
@@ -218,7 +218,7 @@ class BankEverywhereTest extends TestCase
     public function test_the_tutor_sees_this_months_budget_and_the_savings_accounts(): void
     {
         $class = SchoolClass::create(['sid' => 1, 'name' => '9A']);
-        [$ana] = $this->student(3952.40, $class, 790.48);
+        [$ana] = $this->student(3950.0, $class, 790.48);
         Transaction1::create(['user_id' => $ana->id, 'sid' => 1, 'transaction_date' => now(), 'description' => 'Rent',
             'type' => 'debit', 'category' => 'Needs', 'amount' => 300, 'balance' => 3652.40, 'is_penalty' => false]);
         $tutor = User::factory()->create(['role' => 3, 'sid' => 1, 'grade' => $class->id]);

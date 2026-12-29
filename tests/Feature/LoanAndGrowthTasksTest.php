@@ -43,7 +43,7 @@ class LoanAndGrowthTasksTest extends TestCase
     public function test_compare_two_loans(): void
     {
         $student = $this->student();
-        $this->assertSame(2000.0, CompareLoans::amount($student->id));   // half of 3,952.40, in hundreds
+        $this->assertSame(2000.0, CompareLoans::amount($student->id));   // half of 3,950, in hundreds
         $offers = CompareLoans::offers($student->id);
         $this->assertSame([174.58, 94.96], [$offers['a']['instalment'], $offers['a']['interest']]);
         $this->assertSame([89.35, 144.4], [$offers['b']['instalment'], $offers['b']['interest']]);

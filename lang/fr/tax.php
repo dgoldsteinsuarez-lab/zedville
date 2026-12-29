@@ -52,7 +52,7 @@ return [
         'q_withholding' => '« La part de ton salaire gardée pour le centre des impôts à chaque jour de paie, d\'avance. » Quel est le mot ?',
         'q_refund' => '« L\'argent que le centre des impôts te rend si tu as payé d\'avance plus que ce que tu devais. » Quel est le mot ?',
         'q_vat' => 'Tu achètes un T-shirt au City Mall. Une partie de son prix est de la TVA. De quel type d\'impôt est la TVA ?',
-        'q_youth' => 'Ton impôt jeune est prélevé sur ton salaire : il dépend de ce que tu gagnes. De quel type d\'impôt s\'agit-il ?',
+        'q_youth' => 'Chaque jour de paie, une partie de ton salaire est prélevée pour l\'impôt jeune. De quel type d\'impôt s\'agit-il ?',
         'q_amount' => 'Ton salaire est de :salary. Combien est prélevé à chaque jour de paie pour ton impôt jeune (:rate) ?',
         'why_direct' => 'Direct : tu le paies toi-même, selon ce que tu gagnes ou ce que tu possèdes.',
         'why_indirect' => 'Indirect : tu le paies en achetant, et le magasin le reverse au centre des impôts.',

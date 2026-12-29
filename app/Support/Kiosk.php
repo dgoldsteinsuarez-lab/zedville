@@ -35,7 +35,7 @@ class Kiosk
     ];
 
     public const LINE = [
-        'line-1' => ['tax', 'lunch', 'trains', 'police'],
+        'line-1' => ['tax', 'lunch', 'trains', 'pool'],
         'line-2' => ['wage', 'company', 'rent', 'grants'],
         'line-3' => ['clinic', 'fortune', 'spending', 'strike'],
     ];
@@ -48,7 +48,7 @@ class Kiosk
 
     /** topic => the newspaper that wrote what is shown */
     public const TOPICS = [
-        'tax' => 'free', 'lunch' => 'public', 'trains' => 'daily', 'police' => 'free',
+        'tax' => 'free', 'lunch' => 'public', 'trains' => 'daily', 'pool' => 'free',
         'wage' => 'public', 'company' => 'free', 'rent' => 'daily', 'grants' => 'public',
         'clinic' => 'free', 'fortune' => 'public', 'spending' => 'daily', 'strike' => 'daily',
     ];

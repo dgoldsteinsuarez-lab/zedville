@@ -11,6 +11,10 @@ namespace App\Support;
  * What is said is in lang/<locale>/talks.php, twice: in simple words (A2) and as people really say it. A student reads
  * it in any of the four languages, whatever the page's is. Here is who says each line, in order ('?' = the student
  * decides), and what can be chosen: its picture and its figures, the same in every language.
+ *
+ * Nobody says the answer before the student decides: they do the sum or look for the figure (Daniel, 2026-12-29: «es
+ * demasiado obvio … pon una intervención más y pregunta»). A label shows its price big and its price per kilo small, as in
+ * a shop, and the bigger pack isn't always the cheaper one.
  */
 class Talks
 {
@@ -23,19 +27,19 @@ class Talks
     private const SCENES = [
         'party' => [
             ['max zoe max ? zoe', 'max zoe ? max', 'cashier zoe cashier ? zoe cashier'],
-            [[1, [['i-crisps', 'pack' => [150, 'g', 1.5, 10, 'kg'], 'small' => true], ['i-crisps', 'pack' => [300, 'g', 2.4, 8, 'kg']]]],
+            [[0, [['i-crisps', 'pack' => [150, 'g', 1.2, 8, 'kg'], 'small' => true], ['i-crisps', 'pack' => [300, 'g', 2.7, 9, 'kg']]]],
                 [1, [['🎂', 'price' => 5.9], ['🧃', 'price' => 2.8], ['🎈', 'price' => 3.9]]],
                 [1, [['💳'], ['💵'], ['📱']]]],
         ],
         'match' => [
             ['mei omar mei ? omar', 'seller omar ? seller', 'seller omar ? seller omar'],
-            [[1, [['i-drink', 'pack' => [500, 'ml', 1, 2, 'l'], 'small' => true], ['i-drink', 'pack' => [1.5, 'L', 1.9, 1.27, 'l']]]],
+            [[1, [['i-drink', 'pack' => [500, 'ml', .7, 1.4, 'l'], 'small' => true], ['i-drink', 'pack' => [1.5, 'L', 1.9, 1.27, 'l']]]],
                 [1, [['money' => [1, 1, 1]], ['money' => [5]], ['money' => [2]]]],
                 [0, [['🙋'], ['👋'], ['🏷️']]]],
         ],
         'jacket' => [
             ['leo assistant leo ? assistant', 'leo assistant ? leo', 'leo assistant leo ? assistant leo'],
-            [[2, [['amount' => 15], ['amount' => 25], ['amount' => 30]]],
+            [[2, [['amount' => 10], ['amount' => 15], ['amount' => 30]]],
                 [0, [['🧾'], ['🛍️'], ['🪙']]],
                 [1, [['💵'], ['🔄'], ['🏷️']]]],
         ],
@@ -48,14 +52,14 @@ class Talks
         'card' => [
             ['ben employee ben ? employee', 'employee ben ? ben', 'ben mei ? ben mei'],
             [[0, [['i-debit'], ['i-credit']]],
-                [2, [['digits' => '1 2 3 4'], ['🎂'], ['digits' => '• • • •']]],
+                [2, [['digits' => '1 2 3 4'], ['🎂'], ['digits' => '7 3 0 8']]],
                 [0, [['i-atm-own'], ['i-atm-other']]]],
         ],
         'lost' => [
             ['lola omar lola ? omar', 'agent lola agent ? lola', 'agent lola ? agent lola'],
-            [[1, [['⏰'], ['📞'], ['💬']]],
+            [[1, [['🏠'], ['📞'], ['🥐']]],
                 [2, [['👤'], ['🎂'], ['🔒']]],
-                [2, [['🚌', 'price' => 1.5], ['🥐', 'price' => 3.2], ['🎧', 'price' => 89]]]],
+                [2, [['🚌', 'price' => 1.5], ['🥐', 'price' => 3.2], ['👕', 'price' => 89]]]],
         ],
         'fraud' => [
             ['caller grandma caller max ?', 'grandma max ? grandma', 'grandma max ? grandma max'],
@@ -66,7 +70,7 @@ class Talks
         'bike' => [
             ['insurer ben insurer ? ben', 'insurer ben ? insurer', 'insurer mei ? insurer ben'],
             [[2, [['amount' => 6], ['amount' => 60], ['amount' => 72]]],
-                [1, [['amount' => 0], ['amount' => 50], ['amount' => 180]]],
+                [0, [['amount' => 50], ['amount' => 130], ['amount' => 180]]],
                 [1, [['👍'], ['📄'], ['😡']]]],
         ],
     ];
@@ -148,7 +152,7 @@ class Talks
         $tag = [];
         if (isset($look['pack'])) {
             [$size, $unit, $price, $each, $per] = $look['pack'];
-            $tag = [Money::plain($size, 1, $language) . "\u{00A0}" . $unit, self::price($price, $language), self::price($each, $language) . trans('shop.unit.per.' . $per, [], $language)];
+            $tag = [self::price($price, $language), Money::plain($size, 1, $language) . "\u{00A0}" . $unit, self::price($each, $language) . trans('shop.unit.per.' . $per, [], $language)];
         } elseif (isset($look['price'])) {
             $tag = [self::price($look['price'], $language)];
         }

@@ -49,7 +49,7 @@ return [
     'lee_told' => 'On raconte cette scène depuis le XIXe siècle : elle n’a peut-être pas dit ces mots.',
 
     'frames' => 'Est-ce la fin des machines à tricoter ?',
-    'frames_sub' => 'À la mort de Lee, ses ouvriers sont revenus en Angleterre avec elles.',
+    'frames_sub' => 'À la mort de Lee, ses ouvriers sont revenus en Angleterre avec les machines.',
     'frames_ask' => 'Combien y en avait-il dans le pays en 1812 ?',
     'frames_opts' => ['none' => 'Aucune', 'some' => '300', 'many' => '29 000'],
     'frames_found' => ['right' => 'Oui ! Environ 29 000', 'wrong' => 'Environ 29 000'],
@@ -115,10 +115,10 @@ return [
     'world_say' => 'C’est une prévision : personne n’en est sûr.',
 
     'end' => 'La même question depuis 2 000 ans',
-    'end_first' => ['take' => 'Au début, tu as dit qu’elles les prennent.', 'make' => 'Au début, tu as dit qu’elles en créent d’autres.', 'both' => 'Au début, tu as dit : les deux.'],
+    'end_first' => ['take' => 'Au début, tu as dit que les machines prennent des emplois.', 'make' => 'Au début, tu as dit que les machines créent d’autres emplois.', 'both' => 'Au début, tu as dit que les machines prennent des emplois et en créent d’autres.'],
     'end_say' => 'Une machine prend des emplois et en crée d’autres. Mais pas en même temps, ni pour les mêmes personnes.',
     'end_say_hy' => 'Une machine prend des emplois et en crée d’autres, mais pas pour les mêmes personnes.',
-    'end_ask' => 'Et toi, que dirais-tu ?',
+    'end_ask' => 'Et toi, que dirais-tu d’une nouvelle machine ?',
     'mine' => ['learn' => 'J’apprendrai ce que la machine ne sait pas faire.', 'all' => 'Qu’elle épargne du travail à tout le monde.', 'help' => 'Que personne ne reste en arrière.'],
     'tap' => 'Touche chaque personne pour l’entendre à nouveau.',
     'idea' => ['tech' => 'Chômage technologique', 'destruction' => 'Destruction créatrice', 'structural' => 'Chômage structurel'],

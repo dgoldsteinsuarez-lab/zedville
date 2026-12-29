@@ -1,6 +1,6 @@
 {{-- Under a finished FinHero Task (Daniel, 2026-10-28: "put a finished button down
-     below the activity"): Finish, back to the department, whose board now shows it
-     done. Sits inside the task's #completion, so it only shows once every question
+     below the activity"): Finish, back to the Dashboard, whose list no longer has
+     it. Sits inside the task's #completion, so it only shows once every question
      is done. --}}
 @include('partials.finish')
 @once

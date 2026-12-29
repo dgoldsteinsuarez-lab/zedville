@@ -72,7 +72,7 @@ class NeedsWantsSavingsTest extends TestCase
         $student = $this->student();
         $lastMonth = now()->startOfMonth()->subMonth()->addDays(3);
         foreach ([
-            ['Monthly Salary Credit', 'Income', 'credit', 3952.40],
+            ['Monthly Salary Credit', 'Income', 'credit', 3950.0],
             ['Rent', 'Needs', 'debit', 300],
             ['Purchase: Acoustic Guitar (Order #1)', 'Music Instruments', 'debit', 80],
             ['Purchase: Soap (Order #3)', 'Personal Care & Household', 'debit', 5],

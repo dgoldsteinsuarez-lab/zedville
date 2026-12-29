@@ -33,7 +33,7 @@ class BankPagesTest extends TestCase
         $account = BankAccount::create([
             'student_id' => $user->id, 'sid' => 1, 'student_name' => 'Ana López', 'student_email' => $user->email,
             'primary_savings_account_number' => '123000-555111', 'emergency_fund_account_number' => '7000000001',
-            'money_market_account_number' => '8000000001', 'primary_savings_account_amount' => 3952.40,
+            'money_market_account_number' => '8000000001', 'primary_savings_account_amount' => 3950.0,
             'card_iban' => 'ZV9288864684', 'card_swift' => 'UNIBYTHU', 'card_number' => '2000833288170212',
             'card_valid' => now()->addYear()->toDateString(), 'card_cvv' => '795', 'card_pin' => '1234', 'bank_name' => 'Universal Bank',
         ]);
@@ -51,7 +51,7 @@ class BankPagesTest extends TestCase
     public function test_the_overview_names_each_account_once_and_says_what_it_is_for(): void
     {
         // a salary that covers the bills: the electricity costs another amount each month, and with Ƶ100 it could leave nothing
-        [$user] = $this->student(2, [[3952.40, 'credit', 'Income', 'Opening balance']]);
+        [$user] = $this->student(2, [[3950.0, 'credit', 'Income', 'Opening balance']]);
 
         $this->actingAs($user)->get(route('bank.index'))->assertOk()
             ->assertSeeInOrder(['Overview', 'Pay &amp; transfer', 'Statements', 'Card &amp; details'], false)
@@ -80,8 +80,8 @@ class BankPagesTest extends TestCase
     {
         app()->setLocale('en');
         $this->assertSame('Ƶ 1,234.56', Money::format(1234.56));
-        $this->assertSame('−Ƶ 20.00', Money::format(-20));
-        $this->assertSame('+Ƶ 5.00', Money::format(5, true));
+        $this->assertSame('−Ƶ 20', Money::format(-20));
+        $this->assertSame('+Ƶ 5', Money::format(5, true));
         app()->setLocale('es');
         $this->assertSame("1.234,56\u{00A0}Ƶ", Money::format(1234.56));
         app()->setLocale('fr');
@@ -119,13 +119,13 @@ class BankPagesTest extends TestCase
 
     public function test_the_statement_adds_up(): void
     {
-        [$user] = $this->student(2, [[3952.40, 'credit', 'Income', 'Monthly Salary Credit - ' . now()->format('F Y')], [300, 'debit', 'Needs', 'Rent'], [75, 'debit', 'Wants', 'Activities & Hobbies'], [40, 'debit', 'Fund Transfer', 'Transfer to Maxi (123000-999999)']]);
+        [$user] = $this->student(2, [[3950.0, 'credit', 'Income', 'Monthly Salary Credit - ' . now()->format('F Y')], [300, 'debit', 'Needs', 'Rent'], [75, 'debit', 'Wants', 'Activities & Hobbies'], [40, 'debit', 'Fund Transfer', 'Transfer to Maxi (123000-999999)']]);
 
         $this->actingAs($user)->get(route('bank.bank_statement_show'))->assertOk()
-            ->assertSeeInOrder(['Opening balance', 'Ƶ 0.00', 'Money in', '+Ƶ 3,952.40', 'Money out', '−Ƶ 415.00', 'Closing balance', 'Ƶ 3,537.40'])
+            ->assertSeeInOrder(['Opening balance', 'Ƶ 0', 'Money in', '+Ƶ 3,950', 'Money out', '−Ƶ 415', 'Closing balance', 'Ƶ 3,535'])
             ->assertSee('Opening balance + money in − money out = closing balance')
             ->assertSeeInOrder(['Rent', 'Activities &amp; Hobbies', 'Transfer to Maxi'], false)
-            ->assertSeeInOrder(['Where the money went', 'Needs', 'Ƶ 300.00', 'Wants', 'Ƶ 75.00', 'Transfers to others', 'Ƶ 40.00']);
+            ->assertSeeInOrder(['Where the money went', 'Needs', 'Ƶ 300', 'Wants', 'Ƶ 75', 'Transfers to others', 'Ƶ 40']);
     }
 
     public function test_the_statement_picks_a_month_from_the_old_links_and_never_shows_another_students(): void

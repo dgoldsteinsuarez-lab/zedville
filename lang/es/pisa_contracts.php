@@ -34,8 +34,8 @@ return [
         ],
         [
             'text' => 'Mia quiere donar 5,00 Ƶ cada mes a ZedPaws, una ONG de protección animal. ¿Qué forma es segura?',
-            'options' => ['Una transferencia periódica desde su banco a la cuenta que aparece en la web oficial de ZedPaws', 'Dar el número de su tarjeta a alguien que la llama y dice que es de ZedPaws', 'Pagar con un enlace de un SMS de un número que no conoce', 'Enviar el dinero a una cuenta que un desconocido publica en las redes sociales'],
-            'why' => 'Lo seguro es donar a través de la web oficial de la ONG, que buscas tú, o con una transferencia o una transferencia periódica a la cuenta que aparece allí. Así donas a tu ONG en Zedville: con una transferencia periódica desde Universal Bank.',
+            'options' => ['Una transferencia periódica desde su banco a la cuenta que aparece en la web oficial de ZedPaws', 'Dar el número de su tarjeta a la persona de ZedPaws que la llama por teléfono', 'Pagar con el enlace de un SMS que firma ZedPaws', 'Una transferencia a la cuenta que aparece en una publicación muy compartida en las redes sociales'],
+            'why' => 'Lo seguro es donar a través de la web oficial de la ONG, que buscas tú, o con una transferencia o una transferencia periódica a la cuenta que aparece allí. Una llamada, un SMS o una publicación pueden usar el nombre de la ONG sin ser de ella. Así donas a tu ONG en Zedville: con una transferencia periódica desde Universal Bank.',
             'alt' => 'La web oficial de ZedPaws, www.zedpaws.zv: para donar, una transferencia a su cuenta ZV41 2000 7310.',
         ],
         [

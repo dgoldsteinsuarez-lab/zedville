@@ -16,6 +16,11 @@ class SchoolMonthSetting extends Model
         'end_month',
     ];
 
+    protected static function booted()
+    {
+        static::saving(fn (self $months) => SchoolYear::whole($months));
+    }
+
     /**
      * Which progression month (1-12, matching a `months` row's position)
      * a year that starts in $startMonth (a calendar month, 1-12) is in

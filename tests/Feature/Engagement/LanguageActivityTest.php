@@ -122,7 +122,7 @@ class LanguageActivityTest extends TestCase
 
         $this->actingAs($student)->get(route('education.educational_finance_department'))->assertOk()
             ->assertSee('Bankwörter')->assertSee(route('easy.words', $activity), false);
-        $activities = $this->actingAs($student)->get(route('dashboard'))->viewData('activities');
+        $activities = array_merge(...array_column($this->actingAs($student)->get(route('dashboard'))->viewData('activities'), 'items'));
         $this->assertContains(route('easy.words', $activity), array_column($activities, 'url'));
         $this->actingAs($student)->get(route('easy.words', $activity))->assertSee('Ordne jedem Wort seine Bedeutung auf Englisch zu.');
     }

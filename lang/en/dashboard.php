@@ -14,6 +14,9 @@ return [
     'education_finance_department_hy' => 'Financial Education',
 
     'activities_to_do' => 'Activities to do',
+    'todo_required' => 'Required',
+    'todo_optional' => 'Optional',
+    'todo_more' => 'and :n more',
     'overdue' => 'Overdue',
     'due' => 'Due :day',
     'no_activities_right_now' => 'No activities right now',

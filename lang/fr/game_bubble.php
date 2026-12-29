@@ -31,7 +31,7 @@ return [
     'fallen_say' => 'Aujourd’hui, tout le monde veut vendre et personne ne veut acheter.',
     'fallen_go' => 'Voir ce qu’il me reste',
 
-    'pop' => 'En un jour, de :from à :to',
+    'pop' => 'En un jour, Comète passe de :from à :to',
     'pop_rows' => ['began' => 'Tu as commencé avec', 'now' => 'Maintenant, tu as'],
     'pop_say' => [
         'in' => 'Tu as vu jusqu’à :top à l’écran. Un gain n’est pas à toi tant que tu n’as pas vendu.',
@@ -53,7 +53,7 @@ return [
     'who_firm' => 'Une entreprise, elle, vend quelque chose : avec ce qu’elle gagne, elle peut payer tous ses propriétaires.',
     'who_firm_hy' => 'Une entreprise vend quelque chose : tous ses propriétaires peuvent gagner.',
 
-    'signs' => 'Attention, ou bon signe ?',
+    'signs' => 'Cinq messages : attention, ou bon signe ?',
     'signs_opts' => ['bad' => 'Attention', 'good' => 'Bon signe'],
     'signs_says' => [
         'sure' => '« Tu doubles ton argent en une semaine, garanti. »',
@@ -73,7 +73,7 @@ return [
     'signs_real' => 'En 2022, une personne très célèbre aux États-Unis a accepté de payer 1,26 million de dollars : elle avait fait la publicité d’une cryptomonnaie sans dire qu’elle était payée pour ça.',
     'signs_real_hy' => 'En 2022, une personne célèbre a payé 1,26 million de dollars pour ne pas avoir dit qu’une publicité était payée.',
 
-    'past' => 'C’est vraiment arrivé',
+    'past' => 'D’autres bulles qui ont vraiment éclaté',
     'past_says' => [
         'sea' => 'À Londres, les actions de la Compagnie des mers du Sud sont passées de 1 000 livres à moins de 200.',
         'sea_hy' => 'Une compagnie de Londres est passée de 1 000 livres à moins de 200.',

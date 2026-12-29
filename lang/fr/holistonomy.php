@@ -6,7 +6,7 @@
 return [
     'name' => 'Holistonomie',
     'sub' => 'L\'effet domino de l\'économie',
-    'lead' => 'Tout est lié. Pousse une chose et regarde ce qui tombe.',
+    'lead' => 'Dans l\'économie, tout est lié : un changement en provoque un autre.',
     'word' => 'Holistique + économie : regarder l\'ensemble, pas une seule pièce.',
     'parts' => [
         'world' => 'Le monde',
@@ -14,8 +14,8 @@ return [
         'choose' => 'Bien choisir',
         'future' => 'Penser à long terme',
     ],
-    'pick' => 'Choisis quelque chose. Que lui arrive-t-il ?',
-    'found' => ':n sur :all découvertes',
+    'pick' => 'Choisis un sujet : tu verras un changement et ce qu\'il provoque.',
+    'found' => ':n chaînes sur :all découvertes',
     'groups' => [
         'food' => 'Alimentation et agriculture',
         'energy' => 'Énergie et transport',
@@ -23,21 +23,21 @@ return [
         'money' => 'Argent et gouvernement',
         'mining' => 'Mines',
     ],
-    'next' => 'Qu\'est-ce qui tombe ensuite ?',
+    'next' => 'Qu\'est-ce que cela provoque ?',
     'yes' => 'Oui !',
-    'later' => 'Il tombe aussi, mais plus tard. Qu\'est-ce qui vient avant ?',
-    'side' => 'Bien vu ! Celui-ci tombe aussi.',
-    'no' => 'Non, celui-là reste debout. Regarde le dernier domino.',
-    'done' => 'Toute la rangée est tombée !',
-    'path' => 'De « :a » à « :b ».',
-    'more' => 'D\'autres dominos tombés',
+    'later' => 'Cela arrive aussi, mais plus tard. Qu\'est-ce qui vient avant ?',
+    'side' => 'Bien vu ! Cela arrive aussi.',
+    'no' => 'Non, cela n\'arrive pas. Relis le dernier domino.',
+    'done' => 'Tu as complété la chaîne !',
+    'path' => 'Tout a commencé par « :a » et fini par « :b ».',
+    'more' => 'Cela arrive aussi',
     'again' => 'Rejouer',
     'other' => 'Choisir autre chose',
     'case' => 'Le détective',
-    'case_text' => 'Voilà ce qui s\'est passé. Où tout a-t-il commencé ?',
+    'case_text' => 'Voici les deux dernières conséquences. Par quoi tout a-t-il commencé ?',
     'case_yes' => 'Affaire résolue ! Tout a commencé ici.',
     'case_no' => 'Non, ce n\'était pas ça. Essaie encore.',
-    'case_see' => 'Voir les dominos',
+    'case_see' => 'Voir la chaîne',
     'case_new' => 'Une autre affaire',
     'real' => 'La plupart de ces chaînes sont vraiment arrivées.',
     'chains' => [
@@ -48,7 +48,7 @@ return [
                 ['L\'engrais coûte plus cher', 'On le fabrique avec du gaz.'],
                 ['Les agriculteurs mettent moins d\'engrais', 'Il est trop cher pour eux.'],
                 ['Il pousse moins de maïs et de blé', 'Les plantes ont besoin de cette nourriture.'],
-                ['Le pain et la viande augmentent', 'Le blé donne le pain et le maïs nourrit les animaux.'],
+                ['Le pain et la viande coûtent plus cher', 'Le blé donne le pain et le maïs nourrit les animaux.'],
             ],
             'also' => [
                 ['Les sodas manquent de bulles', 'Leur CO₂ vient des usines d\'engrais.'],
@@ -61,7 +61,7 @@ return [
             'falls' => [
                 ['Le gel brûle les caféiers', 'Le café ne supporte pas la glace.'],
                 ['L\'année suivante, il y a moins de café', 'Un caféier abîmé met des années à se remettre.'],
-                ['Le café en grains augmente', 'On veut autant de café et il y en a moins.'],
+                ['Le café en grains coûte plus cher', 'On veut autant de café et il y en a moins.'],
                 ['Ta tasse de café coûte plus cher', 'Le bar doit acheter ces grains.'],
                 ['Certains passent au thé', 'Quand un prix monte, on cherche autre chose.'],
             ],
@@ -77,7 +77,7 @@ return [
                 ['La pluie et une maladie touchent les cacaoyers', 'La plus grande partie du cacao du monde pousse là-bas.'],
                 ['La récolte est bien plus petite', 'Les arbres malades donnent moins de fruits.'],
                 ['Le cacao atteint un prix record', 'Tous les chocolatiers veulent le peu qu\'il y a.'],
-                ['Le chocolat augmente', 'Le cacao est son ingrédient principal.'],
+                ['Le chocolat coûte plus cher', 'Le cacao est son ingrédient principal.'],
                 ['Les tablettes rapetissent', 'Les marques ne veulent pas trop augmenter le prix.'],
             ],
             'also' => [
@@ -92,8 +92,8 @@ return [
                 ['La grippe aviaire arrive dans les élevages', 'Les oiseaux sauvages passent le virus aux poules.'],
                 ['Il y a des millions de poules en moins', 'Les élevages doivent arrêter le virus.'],
                 ['Il y a beaucoup moins d\'œufs', 'Une jeune poule met des mois à pondre.'],
-                ['Les œufs augmentent beaucoup', 'Presque tout le monde continue d\'en acheter.'],
-                ['Les gâteaux augmentent', 'Les pâtisseries mettent des œufs presque partout.'],
+                ['Les œufs coûtent beaucoup plus cher', 'Presque tout le monde continue d\'en acheter.'],
+                ['Les gâteaux coûtent plus cher', 'Les pâtisseries mettent des œufs presque partout.'],
             ],
             'also' => [
                 ['Des œufs arrivent d\'autres pays', 'Ceux du pays ne suffisent pas.'],
@@ -107,8 +107,8 @@ return [
                 ['Beaucoup d\'abeilles meurent', 'Pesticides, parasites et maladies leur font du mal.'],
                 ['Moins de fleurs reçoivent du pollen', 'Les abeilles le portent de fleur en fleur.'],
                 ['Amandiers et pommiers donnent moins', 'Une fleur sans pollen ne donne pas de fruit.'],
-                ['Amandes et pommes augmentent', 'Il y en a moins pour tout le monde.'],
-                ['La boisson à l\'amande augmente', 'On la fait avec des amandes.'],
+                ['Amandes et pommes coûtent plus cher', 'Il y en a moins pour tout le monde.'],
+                ['La boisson à l\'amande coûte plus cher', 'On la fait avec des amandes.'],
             ],
             'also' => [
                 ['Les agriculteurs louent des ruches', 'En Californie, des camions amènent les abeilles aux amandiers.'],
@@ -119,15 +119,15 @@ return [
         'oil' => [
             'name' => 'Pétrole', 'when' => 'C\'est arrivé plusieurs fois',
             'falls' => [
-                ['Le pétrole augmente', 'Les pays qui le produisent en sortent moins.'],
-                ['L\'essence augmente', 'On la fait avec du pétrole.'],
+                ['Le pétrole coûte plus cher', 'Les pays qui le produisent en sortent moins.'],
+                ['L\'essence coûte plus cher', 'On la fait avec du pétrole.'],
                 ['Transporter coûte plus cher', 'Camions, bateaux et avions brûlent du carburant.'],
-                ['Presque tout augmente un peu', 'Ce que tu achètes a voyagé jusqu\'au magasin. C\'est l\'inflation.'],
+                ['Presque tout coûte un peu plus cher', 'Ce que tu achètes a voyagé jusqu\'au magasin. C\'est l\'inflation.'],
                 ['La banque centrale relève les taux d\'intérêt', 'Elle veut freiner l\'inflation.'],
             ],
             'also' => [
                 ['Plus de gens prennent le bus', 'C\'est moins cher que la voiture.'],
-                ['Les vols augmentent', 'Les avions volent avec du carburant tiré du pétrole.'],
+                ['Les vols coûtent plus cher', 'Les avions volent avec du carburant tiré du pétrole.'],
             ],
             'stays' => 'Les colis voyagent gratuitement',
         ],
@@ -149,10 +149,10 @@ return [
         'rhine' => [
             'name' => 'Fleuve', 'when' => 'Allemagne, 2018 et 2022',
             'falls' => [
-                ['Le Rhin est très bas', 'L\'été est très sec.'],
+                ['Le Rhin a très peu d\'eau', 'L\'été est très sec.'],
                 ['Les bateaux ne chargent qu\'une partie', 'Trop pleins, ils touchent le fond.'],
                 ['Transporter du carburant par le fleuve coûte plus', 'Il faut plus de voyages pour la même charge.'],
-                ['L\'essence augmente dans le sud de l\'Allemagne', 'Il y arrive moins de carburant.'],
+                ['L\'essence coûte plus cher dans le sud de l\'Allemagne', 'Il y arrive moins de carburant.'],
                 ['Certaines usines produisent moins', 'Leurs matériaux n\'arrivent pas à temps.'],
             ],
             'also' => [
@@ -165,16 +165,16 @@ return [
             'name' => 'Lithium', 'when' => 'Imagine',
             'falls' => [
                 ['On découvre une énorme mine de lithium', 'Les batteries ont besoin de ce métal.'],
-                ['Des années plus tard, le lithium baisse', 'La mine est ouverte et il y en a beaucoup plus.'],
-                ['Les batteries baissent', 'Le lithium est une part importante de leur coût.'],
-                ['Les voitures électriques baissent', 'La batterie est l\'une de leurs pièces les plus chères.'],
+                ['Des années plus tard, le lithium coûte moins cher', 'La mine est ouverte et il y en a beaucoup plus.'],
+                ['Les batteries coûtent moins cher', 'Le lithium est une part importante de leur coût.'],
+                ['Les voitures électriques coûtent moins cher', 'La batterie est l\'une de leurs pièces les plus chères.'],
                 ['On achète moins d\'essence', 'Plus de gens roulent à l\'électrique.'],
             ],
             'also' => [
                 ['La ville près de la mine grandit', 'Emplois et routes arrivent. Il faut protéger l\'eau.'],
                 ['Du courant solaire même la nuit', 'Les batteries le gardent jusque-là.'],
             ],
-            'stays' => 'Les batteries augmentent',
+            'stays' => 'Les batteries coûtent plus cher',
         ],
         'heat' => [
             'name' => 'Canicule', 'when' => 'Un été très chaud',
@@ -182,7 +182,7 @@ return [
                 ['Une canicule arrive', 'Des jours très chauds, pendant des semaines.'],
                 ['Tout le monde allume la climatisation', 'Il fait trop chaud chez soi et dans les magasins.'],
                 ['On utilise bien plus d\'électricité', 'Des millions d\'appareils marchent en même temps.'],
-                ['L\'électricité augmente aux heures de pointe', 'Il faut démarrer des centrales plus chères.'],
+                ['L\'électricité coûte plus cher aux heures de pointe', 'Il faut démarrer des centrales plus chères.'],
                 ['Certaines usines ralentissent', 'À ce prix, ça ne vaut pas la peine.'],
             ],
             'also' => [
@@ -197,7 +197,7 @@ return [
                 ['La meilleure usine de puces s\'arrête', 'Un séisme ou une panne de courant suffit.'],
                 ['Les puces manquent', 'Presque personne d\'autre ne sait les faire.'],
                 ['On fabrique moins de voitures neuves', 'Une voiture contient des centaines de puces.'],
-                ['Les voitures d\'occasion augmentent', 'Faute d\'en trouver une neuve, on en cherche une d\'occasion.'],
+                ['Les voitures d\'occasion coûtent plus cher', 'Faute d\'en trouver une neuve, on en cherche une d\'occasion.'],
                 ['Les familles attendent pour changer de voiture', 'Elles sont chères et mettent des mois à arriver.'],
             ],
             'also' => [
@@ -211,22 +211,22 @@ return [
             'falls' => [
                 ['Le fondateur d\'une entreprise de puces s\'en va', 'C\'est lui qui unissait toutes les équipes.'],
                 ['Les investisseurs commencent à douter', 'Qui va diriger l\'entreprise maintenant ?'],
-                ['Ses actions baissent', 'Leur prix montre ce que l\'entreprise devrait gagner.'],
+                ['Les actions de l\'entreprise baissent', 'Leur prix montre ce que l\'entreprise devrait gagner.'],
                 ['Les fonds d\'investissement valent moins', 'Ils possèdent une part de l\'entreprise.'],
                 ['Certaines épargnes retraite diminuent', 'Cet argent est placé dans ces fonds.'],
             ],
             'also' => [
                 ['Les fournisseurs demandent des contrats écrits', 'Avec le fondateur, la parole suffisait.'],
-                ['Ses clients conçoivent leurs propres puces', 'Ils ne veulent pas dépendre d\'elle.'],
+                ['Les clients de l\'entreprise conçoivent leurs propres puces', 'Ils ne veulent pas dépendre d\'elle.'],
             ],
-            'stays' => 'Ses actions atteignent un record',
+            'stays' => 'Les actions de l\'entreprise atteignent un record',
         ],
         'ai' => [
             'name' => 'Intelligence artificielle', 'when' => 'Aujourd\'hui',
             'falls' => [
                 ['Une IA fait en minutes le travail de plusieurs jours', 'Elle a appris de millions de textes.'],
                 ['Il faut moins de monde pour ces tâches', 'La machine en fait une partie.'],
-                ['On cherche des gens qui savent vérifier l\'IA', 'Elle fait des erreurs.'],
+                ['Les entreprises cherchent des gens qui savent vérifier l\'IA', 'Elle fait des erreurs.'],
                 ['Plus de gens suivent des formations', 'Ils se préparent aux nouveaux emplois.'],
                 ['De nouveaux métiers apparaissent', 'Chaque technologie en apporte.'],
             ],
@@ -241,22 +241,22 @@ return [
             'falls' => [
                 ['Une célébrité porte ces baskets', 'Des millions de personnes la suivent.'],
                 ['Les baskets deviennent virales', 'Les réseaux répandent une mode en quelques jours.'],
-                ['Elles sont épuisées', 'La marque en a fait autant que d\'habitude.'],
-                ['Elles se revendent le double', 'Il y a plus d\'acheteurs que de paires.'],
+                ['Les baskets sont épuisées', 'La marque en a fait autant que d\'habitude.'],
+                ['Elles se revendent au double du prix', 'Il y a plus d\'acheteurs que de paires.'],
                 ['La marque en fabrique beaucoup plus', 'Mais les usines mettent des mois.'],
             ],
             'also' => [
                 ['Des contrefaçons et des arnaques apparaissent', 'Certains profitent de la précipitation.'],
-                ['Elles finissent en solde', 'La mode est passée et il reste des paires.'],
+                ['Les baskets finissent en solde', 'La mode est passée et il reste des paires.'],
             ],
-            'stays' => 'La marque les offre',
+            'stays' => 'La marque offre les baskets',
         ],
         'cotton' => [
             'name' => 'Coton', 'when' => 'Quand il ne pleut pas',
             'falls' => [
                 ['La sécheresse abîme le coton', 'Le coton a besoin de beaucoup d\'eau.'],
-                ['Le coton augmente', 'Il y en a moins.'],
-                ['T-shirts et jeans augmentent', 'Ils sont en coton.'],
+                ['Le coton coûte plus cher', 'Il y en a moins.'],
+                ['T-shirts et jeans coûtent plus cher', 'Ils sont en coton.'],
                 ['Les marques utilisent plus de polyester', 'Il est moins cher et ne pousse pas dans les champs.'],
                 ['Il faut plus de pétrole', 'Le polyester vient du pétrole.'],
             ],
@@ -284,9 +284,9 @@ return [
         'zed' => [
             'name' => 'Le Zed', 'when' => 'Zedland',
             'falls' => [
-                ['Le Zed s\'affaiblit', 'Par exemple, parce que les taux d\'intérêt baissent.'],
+                ['Le Zed vaut moins face aux autres monnaies', 'Par exemple, parce que les taux d\'intérêt baissent.'],
                 ['Téléphones et carburant importés coûtent plus', 'On les paie en monnaie étrangère.'],
-                ['Les magasins augmentent ces prix', 'Eux aussi les paient plus cher.'],
+                ['Les magasins augmentent le prix de ces produits', 'Eux aussi les paient plus cher.'],
                 ['Zedland est moins chère pour les touristes', 'Avec leur argent, ils achètent plus de Zeds.'],
                 ['Les hôtels se remplissent et embauchent', 'Plus de touristes viennent.'],
             ],
@@ -294,14 +294,14 @@ return [
                 ['Zedland vend plus à l\'étranger', 'Là-bas, ses produits sont moins chers.'],
                 ['Voyager à l\'étranger coûte plus cher', 'Là-bas, tes Zeds achètent moins.'],
             ],
-            'stays' => 'Les téléphones importés baissent',
+            'stays' => 'Les téléphones importés coûtent moins cher',
         ],
         'sugar' => [
             'name' => 'Sodas', 'when' => 'Royaume-Uni, 2018',
             'falls' => [
                 ['Une taxe sur les boissons très sucrées', 'Le gouvernement veut qu\'on prenne moins de sucre.'],
-                ['Ces boissons augmentent', 'Le fabricant ajoute la taxe au prix.'],
-                ['Les gens en achètent moins', 'On achète moins ce qui augmente.'],
+                ['Ces boissons coûtent plus cher', 'Le fabricant ajoute la taxe au prix.'],
+                ['Les gens achètent moins de sodas', 'Quand le prix augmente, on achète moins.'],
                 ['Les fabricants enlèvent du sucre', 'Avec moins de sucre, ils ne paient pas la taxe.'],
                 ['Les gens prennent moins de sucre', 'Les mêmes boissons en contiennent moins.'],
             ],
@@ -317,7 +317,7 @@ return [
                 ['Le salaire minimum augmente', 'Le plus petit salaire doit suffire pour vivre.'],
                 ['Chaque employé coûte plus cher à l\'entreprise', 'Elle paie plus ceux qui touchaient le minimum.'],
                 ['Certains restaurants augmentent leurs prix', 'Leurs clients paient une partie du coût.'],
-                ['D\'autres installent des écrans pour commander', 'Il faut moins de monde pour le même travail.'],
+                ['D\'autres restaurants installent des écrans pour commander', 'Il faut moins de monde pour le même travail.'],
                 ['Les magasins vendent plus', 'Ceux qui touchent le minimum ont plus à dépenser.'],
             ],
             'also' => [
@@ -331,8 +331,8 @@ return [
             'falls' => [
                 ['La guerre bloque les ports', 'Le blé partait en bateau.'],
                 ['Beaucoup moins de blé arrive dans le monde', 'Il ne peut pas sortir du pays.'],
-                ['Le blé augmente partout', 'Beaucoup de pays l\'achetaient là-bas.'],
-                ['Le pain et les pâtes augmentent', 'Ils sont faits avec du blé.'],
+                ['Le blé coûte plus cher partout', 'Beaucoup de pays l\'achetaient là-bas.'],
+                ['Le pain et les pâtes coûtent plus cher', 'Ils sont faits avec du blé.'],
                 ['Des familles n\'ont plus assez pour manger', 'Dans les pays pauvres, la nourriture prend presque tout leur argent.'],
             ],
             'also' => [
@@ -346,8 +346,8 @@ return [
             'falls' => [
                 ['Une taxe sur les lave-linge étrangers', 'Un droit de douane est une taxe sur ce qui vient d\'autres pays.'],
                 ['Les lave-linge étrangers coûtent plus cher', 'Le magasin paie la taxe et l\'ajoute au prix.'],
-                ['Ceux du pays augmentent aussi', 'Avec moins de concurrence, leurs usines peuvent vendre plus cher.'],
-                ['Même les sèche-linge augmentent', 'On les vend avec les lave-linge.'],
+                ['Ceux fabriqués dans le pays coûtent aussi plus cher', 'Avec moins de concurrence, leurs usines peuvent vendre plus cher.'],
+                ['Même les sèche-linge coûtent plus cher', 'On les vend avec les lave-linge.'],
                 ['Chaque nouvel emploi coûte une fortune', 'Environ 1 800 emplois, et près de 815 000 dollars par an pour chacun, payés par les acheteurs.'],
             ],
             'also' => [
@@ -361,7 +361,7 @@ return [
             'falls' => [
                 ['Une grande mine de cuivre ferme', 'La Cour juge son contrat contraire à la Constitution.'],
                 ['Des milliers de personnes perdent leur emploi', 'La mine et ses fournisseurs en faisaient travailler environ 40 000.'],
-                ['Le Panama vend beaucoup moins à l\'étranger', 'La mine représentait 5 % de toute son économie.'],
+                ['Le Panama vend beaucoup moins aux autres pays', 'La mine représentait 5 % de toute son économie.'],
                 ['La note de crédit du pays baisse', 'Moins d\'impôts rentrent et les prêteurs doutent davantage.'],
                 ['Emprunter coûte plus cher au pays', 'Les prêteurs demandent plus d\'intérêts.'],
             ],
@@ -376,9 +376,9 @@ return [
             'falls' => [
                 ['Grève dans la plus grande mine de cuivre du monde', 'Ouvriers et entreprise ne sont pas d\'accord sur le salaire.'],
                 ['La mine s\'arrête', 'Personne ne sort le cuivre.'],
-                ['Le cuivre augmente', 'Les acheteurs ont peur d\'en manquer.'],
+                ['Le cuivre coûte plus cher', 'Les acheteurs ont peur d\'en manquer.'],
                 ['L\'économie du Chili ne grandit presque plus', 'Le cuivre est ce qu\'il vend le plus à l\'étranger.'],
-                ['Les deux camps perdent de l\'argent', 'Au bout de 43 jours, ils reprennent avec l\'ancien contrat.'],
+                ['L\'entreprise et les travailleurs perdent de l\'argent', 'Au bout de 43 jours, ils reprennent avec l\'ancien contrat.'],
             ],
             'also' => [
                 ['Le prix rebaisse vite', 'Il y avait beaucoup de cuivre dans les entrepôts.'],
@@ -392,7 +392,7 @@ return [
                 ['Le barrage d\'une mine de fer se rompt', 'Plus de 270 personnes meurent. C\'était un type de barrage bon marché et moins sûr.'],
                 ['Le gouvernement interdit ces barrages', 'L\'entreprise doit arrêter plusieurs mines.'],
                 ['Beaucoup moins de fer sort du Brésil', 'L\'entreprise était le premier producteur du monde.'],
-                ['Le fer augmente beaucoup', 'De 70 à plus de 120 dollars la tonne.'],
+                ['Le fer coûte beaucoup plus cher', 'De 70 à plus de 120 dollars la tonne.'],
                 ['Les mines d\'Australie gagnent plus', 'Elles vendent le même fer plus cher.'],
             ],
             'also' => [
@@ -408,10 +408,10 @@ return [
                 ['Les usines de batteries veulent plus de lithium', 'Ouvrir une nouvelle mine prend des années.'],
                 ['Le lithium coûte dix fois plus cher', 'Tous veulent le peu qu\'il y a.'],
                 ['De nouvelles mines ouvrent', 'À ce prix, le lithium rapporte beaucoup.'],
-                ['Son prix chute de presque 90 %', 'Tout le nouveau lithium arrive en même temps.'],
+                ['Le prix du lithium chute de presque 90 %', 'Tout le nouveau lithium arrive en même temps.'],
             ],
             'also' => [
-                ['Les batteries augmentent', 'Pour la première fois depuis 2010 (2022).'],
+                ['Les batteries coûtent plus cher', 'Pour la première fois depuis 2010 (2022).'],
                 ['Des mines ferment', 'À ce prix, elles perdent de l\'argent (2024).'],
             ],
             'stays' => 'Personne ne veut de lithium',

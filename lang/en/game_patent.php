@@ -23,13 +23,13 @@ return [
     'price_ask' => 'Move the price. Who can pay it?',
     'price_set' => 'I’ll sell it for :price',
     'years_ask' => 'The patent lasts',
-    'years_set' => 'I’ll leave it at :years',
+    'years_set' => 'I choose :years',
     'good' => 'The good side',
     'bad' => 'The bad side',
     'again' => 'Another answer',
     'other' => 'Another decision',
     'inventor' => [
-        'name' => 'You invent it',
+        'name' => 'You invent a medicine',
         'note' => 'What inventing a medicine costs is real. The rest is an example.',
         'line' => 'It works! Do you share it or protect it?',
         'lesson' => 'Somebody has to pay for inventing.',
@@ -42,7 +42,7 @@ return [
             'share' => ['Give it to everyone', 'Any factory may make it.'],
         ],
         'outcomes' => [
-            'low' => ['title' => 'You don’t get your money back', 'good' => 'At your price, :has out of 20 people have it.', 'bad' => 'You get back :back out of 1,000. There is no money for the next medicine.'],
+            'low' => ['title' => 'You don’t get your money back', 'good' => 'At your price, :has out of 20 people have it.', 'bad' => 'You get back :back out of the 1,000 million you spent. There is no money for the next medicine.'],
             'fair' => ['title' => 'You get your money back', 'good' => 'There is money for the next medicine, and :has out of 20 people have it.', 'bad' => ':without out of 20 can’t pay. They wait until the patent ends.'],
             'high' => ['title' => 'You earn a fortune', 'good' => 'There is money for several new medicines.', 'bad' => ':without out of 20 can’t pay, and many ask whether that is fair.', 'bad_hy' => ':without out of 20 can’t pay.'],
             'secret' => ['title' => 'Two years later, someone copies it', 'good' => 'For two years only you sold it.', 'bad' => 'Another laboratory studied a pill. You have got back Ƶ 300 million out of 1,000.'],
@@ -72,10 +72,10 @@ return [
         ],
     ],
     'years' => [
-        'name' => 'You write the rule',
+        'name' => 'You decide how long a patent lasts',
         'note' => 'These numbers are an example.',
         'line' => 'How many years should a patent last?',
-        'lesson' => 'Too short: nobody invents. Too long: few can pay.',
+        'lesson' => 'If the patent is too short, hardly anyone invents. If it is too long, few can pay for the medicine.',
         'story' => 'Every country will use your rule. While a patent lasts, the medicine is dear; afterwards, anyone can make it.',
         'story_hy' => 'Every country will use your rule.',
         'outcomes' => [

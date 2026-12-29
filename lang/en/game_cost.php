@@ -16,7 +16,7 @@ return [
     'pick' => 'You have one free afternoon',
     'pick_sub' => 'There is only time for one plan. Which do you like most?',
     'pick_sub_hy' => 'There is only time for one plan: which do you like most?',
-    'second' => 'And if you couldn’t do that?',
+    'second' => 'And if you couldn’t do that plan?',
     'second_sub' => 'Which of these two would you do?',
     'plans' => ['cinema' => 'Go to the cinema', 'match' => 'Play a match', 'guitar' => 'Play the guitar'],
     'name' => 'What does your plan cost you?',

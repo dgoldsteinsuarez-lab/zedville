@@ -50,8 +50,8 @@ return [
     'same_q' => '¿Quién recuerda más una semana después?',
     'who' => ['mei' => 'Mei', 'ben' => 'Ben', 'both' => 'Los dos igual'],
     'after' => ['now' => 'A los 5 minutos', 'later' => 'Una semana después'],
-    'same_says' => 'Releer gana hoy. Recordar sin mirar gana a la larga.',
-    'same_says_hy' => 'Recordar sin mirar gana a la larga.',
+    'same_says' => 'Releer funciona mejor hoy. Escribir lo que recuerdas funciona mejor a la larga.',
+    'same_says_hy' => 'Escribir lo que recuerdas funciona mejor a la larga.',
 
     'habits' => '¿Cuánto rinden tus horas?',
     'habits_sub' => 'Toca lo que haces casi siempre.',
@@ -71,10 +71,10 @@ return [
     'all_done_hy' => 'Lo haces todo: enséñaselo a alguien.',
 
     'free' => 'Lo mismo en menos tiempo',
-    'free_sub' => 'Si tu estudio rindiera como el de Ben, :study serían :less.',
+    'free_sub' => 'Estudiando como Ben, lo que haces en :study te llevaría :less.',
     'free_have' => 'Ya estudias como Ben: lo que haces en :study, a Mei le llevaría :more.',
-    'free_left' => ':n libres cada semana. ¿Para qué?',
-    'free_left_hy' => ':n libres cada semana: ¿para qué?',
+    'free_left' => '¿Qué harías con :n más cada semana?',
+    'free_left_hy' => '¿Qué harías con :n más cada semana?',
     'for' => ['sleep' => 'Dormir más', 'sport' => 'Hacer deporte', 'new' => 'Aprender algo nuevo', 'friends' => 'Estar con amigos'],
 
     'card' => 'Tu semana',

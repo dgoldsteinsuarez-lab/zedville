@@ -37,6 +37,12 @@ class Grade extends Model
         'tax_month' => 'integer',
     ];
 
+    protected static function booted()
+    {
+        static::saving(fn (self $grade) => \App\Support\SchoolYear::whole($grade));
+        static::deleted(fn (self $grade) => SchoolHoliday::where('grade_id', $grade->id)->delete());
+    }
+
     /** The Grade's language choice, as SchoolClass language columns. */
     public function languageSettings(): array
     {

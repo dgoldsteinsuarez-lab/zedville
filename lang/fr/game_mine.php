@@ -4,8 +4,8 @@
 // _hy : ce que lit une classe hybride, dans les deux langues, au lieu du texte plus long.
 return [
     'start' => 'Ton pays est pauvre, mais il a du cuivre',
-    'start_sub' => 'Le même kilo de cuivre vaut plus à chaque marche. Tu as 50 ans pour monter.',
-    'start_sub_hy' => 'Le même cuivre vaut plus à chaque marche.',
+    'start_sub' => 'Plus on travaille un kilo de cuivre, du minerai au ventilateur, plus il vaut cher. Tu as 50 ans pour monter ces marches.',
+    'start_sub_hy' => 'Plus on travaille le cuivre, plus il vaut cher.',
     'rungs' => ['ore' => 'Minerai', 'copper' => 'Cuivre', 'cable' => 'Câble', 'motor' => 'Moteurs', 'fan' => "Ventila\u{00AD}teurs", 'brand' => 'Ta marque'],
     'kilo' => 'À combien se vend un kilo de cuivre',
     'year' => 'Année :n',
@@ -59,7 +59,7 @@ return [
         ],
         'first' => [
             'title' => 'Le premier argent',
-            'story' => 'Il y en a assez pour deux choses. Lesquelles ?',
+            'story' => 'L’argent de la mine suffit pour deux choses. Lesquelles ?',
             'choices' => [
                 'schools' => ['name' => 'Des écoles techniques', 'good' => 'Dans quelques années, tu auras des gens qui savent faire des choses nouvelles.', 'good_hy' => 'Les gens apprendront des choses nouvelles.'],
                 'power' => ['name' => 'L’électricité et un port', 'good' => 'Sans électricité, pas d’usines. Maintenant, il peut y en avoir.', 'good_hy' => 'Maintenant, il peut y avoir des usines.'],
@@ -118,7 +118,7 @@ return [
             ],
         ],
         'brand' => [
-            'title' => 'Quel nom sur la boîte ?',
+            'title' => 'Quelle marque sur le ventilateur ?',
             'story' => 'Une marque célèbre te paie :buys par ventilateur et le vend :sells.',
             'choices' => [
                 'own' => ['name' => 'Créer ta propre marque', 'good' => 'Tu gardes ce que gagnait la marque célèbre.', 'good_hy' => 'Tu gardes ce que gagnait la marque.', 'bad' => 'Personne ne te connaît : le design, la publicité et les magasins prennent des années.', 'bad_hy' => 'Au début, personne ne te connaît.'],

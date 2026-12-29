@@ -8,15 +8,15 @@
       "questions": [
         {
           "month": 1,
-          "question": "Your bank statement starts with a balance of Ƶ 150. Then your salary of Ƶ 3,952.40 comes in by direct deposit, and the electricity bill of Ƶ 75 goes out by auto-debit. What is the balance at the end?",
+          "question": "Your bank statement starts with a balance of Ƶ 150. Then your salary of Ƶ 3,950 comes in by direct deposit, and the electricity bill of Ƶ 75 goes out by auto-debit. What is the balance at the end?",
           "options": [
-            "Ƶ 4,177.40",
-            "Ƶ 4,027.40",
-            "Ƶ 3,877.40",
-            "Ƶ 3,727.40"
+            "Ƶ 4,175",
+            "Ƶ 4,025",
+            "Ƶ 3,875",
+            "Ƶ 3,725"
           ],
           "correct": 1,
-          "explanation": "Direct deposit is money in and auto-debit is money out: 150 + 3,952.40 − 75 = 4,027.40, so the balance at the end is Ƶ 4,027.40.",
+          "explanation": "Direct deposit is money in and auto-debit is money out: 150 + 3,950 − 75 = 4,025, so the balance at the end is Ƶ 4,025.",
           "source": "Log In month 1 (direct deposit = money in, auto-debit = money out; reading the balance); Library lib_junior_3 'Money In, Money Out' (the statement lists money in, money out and the balance)"
         },
         {
@@ -210,15 +210,15 @@
       "questions": [
         {
           "month": 1,
-          "question": "Your salary of Ƶ 3,952.40 arrives by direct deposit. Then your monthly Emergency Fund transfer goes out, and auto-debits pay the rent (Ƶ 580) and the School Fees (Ƶ 1,000). How much of the salary is left?",
+          "question": "Your salary of Ƶ 3,950 arrives by direct deposit. Then your monthly Emergency Fund transfer goes out, and auto-debits pay the rent (Ƶ 580) and the School Fees (Ƶ 1,000). How much of the salary is left?",
           "options": [
-            "Ƶ 2,372.40 left",
-            "Ƶ 1,897.92 left",
-            "Ƶ 2,293.35 left",
-            "Ƶ 1,581.92 left"
+            "Ƶ 2,370 left",
+            "Ƶ 1,896 left",
+            "Ƶ 2,291 left",
+            "Ƶ 1,580 left"
           ],
           "correct": 3,
-          "explanation": "In the Rookie level, the Emergency Fund gets 20% of the salary: Ƶ 3,952.40 × 20% = Ƶ 790.48. Then Ƶ 3,952.40 − Ƶ 790.48 − Ƶ 580 − Ƶ 1,000 = Ƶ 1,581.92.",
+          "explanation": "In the Rookie level, the Emergency Fund gets 20% of the salary: Ƶ 3,950 × 20% = Ƶ 790. Then Ƶ 3,950 − Ƶ 790 − Ƶ 580 − Ƶ 1,000 = Ƶ 1,580.",
           "source": "Log In month 1 (Citizen Activation: direct deposit, auto-debit, the Emergency Fund's 20%); Library task_5 'Introduction to Banking'; the bank: salary on the 6th, 20% to the Emergency Fund right after it, rent and School Fees by auto-debit on the 7th"
         },
         {
@@ -392,7 +392,7 @@
         },
         {
           "month": 10,
-          "question": "Your salary is Ƶ 3,952.40. In the bank, you set up a standing order for your monthly donation to a charity. Which of these amounts can you choose?",
+          "question": "Your salary is Ƶ 3,950. In the bank, you set up a standing order for your monthly donation to a charity. Which of these amounts can you choose?",
           "options": [
             "Ƶ 150 a month",
             "Ƶ 250 a month",
@@ -400,8 +400,8 @@
             "Ƶ 790 a month"
           ],
           "correct": 2,
-          "explanation": "In Zedville the donation is 4% to 6% of the salary: from Ƶ 158.10 to Ƶ 237.14 a month. Only Ƶ 210 is in that range.",
-          "source": "Log In month 10; Library lib_rookie_5 (a standing order of 4% to 6% of the salary, set up in the bank); the Donation Center and the bank's donation form (DonationService::range: Ƶ 158.10 to Ƶ 237.14)"
+          "explanation": "In Zedville the donation is 4% to 6% of the salary: from Ƶ 158 to Ƶ 237 a month. Only Ƶ 210 is in that range.",
+          "source": "Log In month 10; Library lib_rookie_5 (a standing order of 4% to 6% of the salary, set up in the bank); the Donation Center and the bank's donation form (DonationService::range: Ƶ 158 to Ƶ 237)"
         }
       ]
     },
@@ -649,7 +649,7 @@
           ],
           "correct": 3,
           "explanation": "Ƶ 350 + Ƶ 477.23 = Ƶ 827.23, over the Ƶ 790 limit, so the bank refuses 6 months. Of the other two, 12 months costs less interest: about Ƶ 119, against about Ƶ 231 over 24 months.",
-          "source": "The bank's Loans tab (all instalments at most 20% of the salary, Ƶ 790.48; LoanService::refusal and LoanService::quote for Ƶ 2,800: 477.23 / 243.21 / 126.28, checked with tinker); Library lib_advance_2 'Borrowing: What It Really Costs' (a longer term means more interest); FinHero tasks 16 and 27; Log In month 2"
+          "source": "The bank's Loans tab (all instalments at most 20% of the salary, Ƶ 790; LoanService::refusal and LoanService::quote for Ƶ 2,800: 477.23 / 243.21 / 126.28, checked with tinker); Library lib_advance_2 'Borrowing: What It Really Costs' (a longer term means more interest); FinHero tasks 16 and 27; Log In month 2"
         },
         {
           "month": 2,

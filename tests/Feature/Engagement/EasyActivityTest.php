@@ -92,7 +92,7 @@ class EasyActivityTest extends TestCase
         $this->assertDatabaseHas('calendar_events', ['classId' => $class->id, 'title' => 'easy-Transfer money to a friend', 'position' => 'required']);
 
         $this->actingAs($admin)->withSession(['selected_school' => 1])->get(route('admin.engagement.easy-activities'))
-            ->assertSeeInOrder(['Transfer money to a friend', 'at least Ƶ 20.00', '9A', 'Required', '0 of 1 students']);
+            ->assertSeeInOrder(['Transfer money to a friend', 'at least Ƶ 20', '9A', 'Required', '0 of 1 students']);
 
         // two activities can't have the same title (the calendar finds them by it)
         $this->actingAs($admin)->post(route('admin.engagement.easy-activities.store'), ['type' => 'bank_transfer', 'title' => 'Transfer money to a friend'])
@@ -189,7 +189,7 @@ class EasyActivityTest extends TestCase
         $this->actingAs($ana)->get(route('bank.index'))->assertOk()
             ->assertDontSee('Easy activity')->assertDontSee('Counts for your Engagement badge')
             ->assertSeeInOrder(['Transfer money to a friend',
-                'Ask a classmate for their account number', 'Send them at least Ƶ 20.00', 'under Reference write what the money is for', 'Check the summary and confirm.', 'Make the transfer']);
+                'Ask a classmate for their account number', 'Send them at least Ƶ 20', 'under Reference write what the money is for', 'Check the summary and confirm.', 'Make the transfer']);
         // while it runs, the reference is required on the form
         $this->actingAs($ana)->get(route('bank.transfer', ['to' => 'friend']))->assertSee('Transfer money to a friend')
             ->assertSee('Your activity needs it: write what the money is for.')
@@ -211,7 +211,7 @@ class EasyActivityTest extends TestCase
         $this->assigned($class, 'required');
         $ana->update(['preferred_language' => 'es']);
 
-        $activities = $this->actingAs($ana)->get(route('dashboard'))->viewData('activities');
+        $activities = array_merge(...array_column($this->actingAs($ana)->get(route('dashboard'))->viewData('activities'), 'items'));
         $this->assertContains('Haz una transferencia a un amigo o amiga', array_column($activities, 'title'));
         $this->assertContains(route('bank.transfer', ['to' => 'friend']), array_column($activities, 'url'));
 

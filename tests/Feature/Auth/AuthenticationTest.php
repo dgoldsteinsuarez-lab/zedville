@@ -42,7 +42,7 @@ class AuthenticationTest extends TestCase
         $student = User::factory()->create(['role' => 4]);
         BankAccount::create([
             'student_id' => $student->id, 'student_name' => $student->name, 'student_email' => $student->email,
-            'primary_savings_account_amount' => 3952.40,
+            'primary_savings_account_amount' => 3950.0,
         ]);
         DB::table('auto_debit_requests')->insert(['user_id' => $student->id, 'created_at' => now(), 'updated_at' => now()]);
         DB::table('consumer_surveys')->insert(['user_id' => $student->id, 'created_at' => now(), 'updated_at' => now()]);

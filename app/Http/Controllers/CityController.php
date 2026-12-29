@@ -149,7 +149,10 @@ class CityController extends Controller
             ['key' => 'camp', 'name' => 'Camping Cabins', 'district' => 'garden-homes', 'route' => null],
 
             // 8. Education Hub
-            ['key' => 'school', 'name' => 'School', 'district' => 'education-hub', 'route' => null],
+            // the school opens the Academy, and one of its wings is the Language School (Daniel, 2026-12-29: "la escuela de
+            // idiomas ... puedes ponerlo en la misma escuela"); their names always show, like the Kiosk's
+            ['key' => 'school', 'name' => 'School', 'district' => 'education-hub', 'route' => route('academy.index'), 'sign' => true, 'spots' => ['overview' => [38.3, 59.5, 9.8, 6.5], 'district' => [42, 30, 10, 12]]],
+            ['key' => 'language-school', 'name' => 'Language School', 'district' => 'education-hub', 'route' => route('academy.talks'), 'sign' => true, 'spots' => ['overview' => [45.3, 54.2, 2.6, 8.8], 'district' => [54.6, 33.8, 8.6, 10]]],
             // vocational training, the other road at 16 (Daniel, 2026-11-15); no spot on the renders yet
             ['key' => 'vocational-school', 'name' => 'Vocational Training Centre', 'district' => 'education-hub', 'route' => route('vocational.index')],
             ['key' => 'aqua-park', 'name' => 'Aqua Park', 'district' => 'education-hub', 'route' => null],

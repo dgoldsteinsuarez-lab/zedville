@@ -29,7 +29,7 @@ return [
         ],
         [
             'text' => 'Strawberries: a 250 g punnet costs Ƶ 1.50 and a 1 kg box Ƶ 4.00. Leo only needs 250 g for a cake, and strawberries go bad in two days. What is the best buy?',
-            'options' => ['The 250 g punnet', 'The 1 kg box, because a kilo is cheaper', 'Four 250 g punnets', 'The 1 kg box, and throw away what he doesn\'t use'],
+            'options' => ['The 250 g punnet', 'The 1 kg box, because a kilo is cheaper', 'Four 250 g punnets', 'Two 250 g punnets, just in case'],
             'why' => 'The box is cheaper per kilo (Ƶ 4.00 against Ƶ 6.00), but Leo would pay Ƶ 4.00 and throw away 750 g. The Ƶ 1.50 punnet is all he needs.',
             'alt' => 'A 250 g punnet of strawberries for Ƶ 1.50 and a 1 kg box for Ƶ 4.00.',
         ],

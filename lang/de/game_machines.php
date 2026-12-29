@@ -49,7 +49,7 @@ return [
     'lee_told' => 'Diese Szene erzählt man sich seit dem 19. Jahrhundert: Vielleicht hat sie es anders gesagt.',
 
     'frames' => 'War das das Ende der Strickmaschinen?',
-    'frames_sub' => 'Als Lee starb, kehrten seine Arbeiter mit ihnen nach England zurück.',
+    'frames_sub' => 'Als Lee starb, kehrten seine Arbeiter mit den Maschinen nach England zurück.',
     'frames_ask' => 'Wie viele gab es 1812 im Land?',
     'frames_opts' => ['none' => 'Keine', 'some' => '300', 'many' => '29.000'],
     'frames_found' => ['right' => 'Ja! Rund 29.000', 'wrong' => 'Rund 29.000'],
@@ -115,10 +115,10 @@ return [
     'world_say' => 'Das ist eine Prognose: Sicher weiß es niemand.',
 
     'end' => 'Dieselbe Frage seit 2.000 Jahren',
-    'end_first' => ['take' => 'Am Anfang hast du gesagt: Ja, das tun sie.', 'make' => 'Am Anfang hast du gesagt: Sie bringen neue.', 'both' => 'Am Anfang hast du gesagt: beides.'],
+    'end_first' => ['take' => 'Am Anfang hast du gesagt: Maschinen nehmen Arbeit weg.', 'make' => 'Am Anfang hast du gesagt: Maschinen bringen neue Arbeit.', 'both' => 'Am Anfang hast du gesagt: Maschinen nehmen Arbeit weg und bringen neue.'],
     'end_say' => 'Eine Maschine nimmt Arbeit weg und bringt neue. Aber nicht zur gleichen Zeit und nicht für dieselben Menschen.',
     'end_say_hy' => 'Eine Maschine nimmt Arbeit weg und bringt neue, aber nicht für dieselben Menschen.',
-    'end_ask' => 'Und du, was würdest du sagen?',
+    'end_ask' => 'Und was würdest du zu einer neuen Maschine sagen?',
     'mine' => ['learn' => 'Ich lerne, was die Maschine nicht kann.', 'all' => 'Sie soll uns allen Arbeit sparen.', 'help' => 'Niemand soll zurückbleiben.'],
     'tap' => 'Tippe auf eine Person, um sie noch einmal zu hören.',
     'idea' => ['tech' => 'Technologische Arbeitslosigkeit', 'destruction' => 'Schöpferische Zerstörung', 'structural' => 'Strukturelle Arbeitslosigkeit'],

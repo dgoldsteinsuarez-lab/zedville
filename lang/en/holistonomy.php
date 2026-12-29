@@ -6,7 +6,7 @@
 return [
     'name' => 'Holistonomy',
     'sub' => 'The domino effect of the economy',
-    'lead' => 'Everything is connected. Push one thing and see what falls.',
+    'lead' => 'In the economy everything is connected: one change causes another.',
     'word' => 'Holistic + economy: looking at the whole, not at one piece.',
     'parts' => [
         'world' => 'The world',
@@ -14,8 +14,8 @@ return [
         'choose' => 'Choose well',
         'future' => 'Think long term',
     ],
-    'pick' => 'Choose something. What happens to it?',
-    'found' => ':n of :all discovered',
+    'pick' => 'Choose a topic: you will see one change and what it causes.',
+    'found' => ':n of :all chains discovered',
     'groups' => [
         'food' => 'Food and farming',
         'energy' => 'Energy and transport',
@@ -23,21 +23,21 @@ return [
         'money' => 'Money and government',
         'mining' => 'Mining',
     ],
-    'next' => 'What falls next?',
+    'next' => 'What does this cause?',
     'yes' => 'Yes!',
-    'later' => 'That falls too, but later. What comes first?',
-    'side' => 'Well spotted! This one falls too.',
-    'no' => 'No, that one stays up. Look at the last domino.',
-    'done' => 'The whole row is down!',
-    'path' => 'From “:a” to “:b”.',
-    'more' => 'Other dominoes that fell',
+    'later' => 'That happens too, but later. What comes first?',
+    'side' => 'Well spotted! This happens too.',
+    'no' => 'No, that doesn\'t happen. Read the last domino again.',
+    'done' => 'You have completed the chain!',
+    'path' => 'It began with “:a” and ended with “:b”.',
+    'more' => 'This happens too',
     'again' => 'Play it again',
     'other' => 'Choose something else',
     'case' => 'The detective',
-    'case_text' => 'This has happened. Where did it start?',
+    'case_text' => 'These are the last two effects. What started it all?',
     'case_yes' => 'Case solved! It started here.',
     'case_no' => 'No, it wasn\'t that. Try another.',
-    'case_see' => 'See the dominoes',
+    'case_see' => 'See the chain',
     'case_new' => 'Another case',
     'real' => 'Most of these chains really happened.',
     'chains' => [
@@ -122,7 +122,7 @@ return [
                 ['Oil costs more', 'The countries that produce it pump less.'],
                 ['Petrol costs more', 'It is made from oil.'],
                 ['Moving things costs more', 'Lorries, ships and planes burn fuel.'],
-                ['Almost everything goes up a bit', 'What you buy has travelled to the shop. This is inflation.'],
+                ['Almost everything costs a bit more', 'What you buy has travelled to the shop. This is inflation.'],
                 ['The central bank raises interest rates', 'It wants to slow inflation down.'],
             ],
             'also' => [
@@ -149,7 +149,7 @@ return [
         'rhine' => [
             'name' => 'River', 'when' => 'Germany, 2018 and 2022',
             'falls' => [
-                ['The river Rhine is very low', 'The summer is very dry.'],
+                ['The river Rhine has very little water', 'The summer is very dry.'],
                 ['Ships carry only part of their load', 'A full ship would touch the bottom.'],
                 ['Moving fuel by river costs more', 'The same load needs more trips.'],
                 ['Petrol costs more in southern Germany', 'Less fuel arrives there.'],
@@ -211,22 +211,22 @@ return [
             'falls' => [
                 ['The founder of a chip company leaves', 'This person held all the teams together.'],
                 ['Investors start to doubt', 'Who will lead the company now?'],
-                ['Its shares fall', 'A share\'s price shows what people expect the company to earn.'],
+                ['The company\'s shares fall', 'A share\'s price shows what people expect the company to earn.'],
                 ['Investment funds are worth less', 'They own a part of the company.'],
                 ['Some pension savings shrink', 'That money is invested in those funds.'],
             ],
             'also' => [
                 ['Suppliers ask for written contracts', 'With the founder, a handshake was enough.'],
-                ['Its customers design their own chips', 'They don\'t want to depend on it.'],
+                ['The company\'s customers design their own chips', 'They don\'t want to depend on it.'],
             ],
-            'stays' => 'Its shares reach a record',
+            'stays' => 'The company\'s shares reach a record',
         ],
         'ai' => [
             'name' => 'Artificial intelligence', 'when' => 'Now',
             'falls' => [
                 ['An AI does days of work in minutes', 'It has learned from millions of texts.'],
                 ['Companies need fewer people for those tasks', 'The machine does a part of them.'],
-                ['They look for people who can check the AI', 'It makes mistakes.'],
+                ['Companies look for people who can check the AI', 'It makes mistakes.'],
                 ['More people take courses', 'They train for the new jobs.'],
                 ['New jobs appear', 'Every new technology brings some.'],
             ],
@@ -241,15 +241,15 @@ return [
             'falls' => [
                 ['Someone famous wears these trainers', 'Millions of people follow them.'],
                 ['The trainers go viral', 'Social media spreads a fashion in days.'],
-                ['They sell out', 'The brand made as many as always.'],
-                ['They are resold for double', 'More people want them than there are pairs.'],
+                ['The trainers sell out', 'The brand made as many as always.'],
+                ['They are resold for double the price', 'More people want them than there are pairs.'],
                 ['The brand makes many more', 'But it takes the factories months.'],
             ],
             'also' => [
                 ['Fakes and scams appear', 'Some people take advantage of the hurry.'],
-                ['They end up in the sales', 'The fashion is over and there are pairs left.'],
+                ['The trainers end up in the sales', 'The fashion is over and there are pairs left.'],
             ],
-            'stays' => 'The brand gives them away',
+            'stays' => 'The brand gives the trainers away',
         ],
         'cotton' => [
             'name' => 'Cotton', 'when' => 'When it doesn\'t rain',
@@ -284,9 +284,9 @@ return [
         'zed' => [
             'name' => 'The Zed', 'when' => 'Zedland',
             'falls' => [
-                ['The Zed gets weaker', 'For example, because interest rates fall.'],
+                ['The Zed is worth less against other currencies', 'For example, because interest rates fall.'],
                 ['Phones and fuel from abroad cost more', 'They are paid for in foreign money.'],
-                ['Shops raise those prices', 'They pay more for them too.'],
+                ['Shops raise the price of those products', 'They pay more for them too.'],
                 ['Zedland is cheaper for tourists', 'Their money buys more Zeds.'],
                 ['Hotels fill up and hire more people', 'More tourists come.'],
             ],
@@ -301,7 +301,7 @@ return [
             'falls' => [
                 ['A tax on very sugary drinks', 'The government wants people to take less sugar.'],
                 ['Those drinks cost more', 'The maker adds the tax to the price.'],
-                ['People buy fewer of them', 'We buy less of what goes up.'],
+                ['People buy fewer fizzy drinks', 'When the price goes up, we buy less.'],
                 ['Makers take sugar out', 'With less sugar, they don\'t pay the tax.'],
                 ['People take less sugar', 'The same drinks have less in them.'],
             ],
@@ -317,7 +317,7 @@ return [
                 ['The minimum wage goes up', 'The lowest pay should be enough to live on.'],
                 ['Each worker costs the company more', 'It pays more to those on the minimum.'],
                 ['Some restaurants raise their prices', 'Their customers pay a part of the cost.'],
-                ['Others put in screens to order', 'They need fewer people for the same work.'],
+                ['Other restaurants put in screens to order', 'They need fewer people for the same work.'],
                 ['Shops sell more', 'People on the minimum wage have more to spend.'],
             ],
             'also' => [
@@ -345,9 +345,9 @@ return [
             'name' => 'Washing machines', 'when' => 'United States, 2018',
             'falls' => [
                 ['A tax on foreign washing machines', 'A tariff is a tax on what comes from other countries.'],
-                ['The foreign ones cost more', 'The shop pays the tax and adds it to the price.'],
-                ['The local ones go up too', 'With less competition, their makers can charge more.'],
-                ['Even dryers go up', 'They are sold together with washing machines.'],
+                ['Foreign washing machines cost more', 'The shop pays the tax and adds it to the price.'],
+                ['Those made in the country cost more too', 'With less competition, their makers can charge more.'],
+                ['Even dryers cost more', 'They are sold together with washing machines.'],
                 ['Each new job costs buyers a fortune', 'About 1,800 jobs, and some 815,000 dollars a year for each one.'],
             ],
             'also' => [
@@ -361,7 +361,7 @@ return [
             'falls' => [
                 ['A big copper mine closes', 'The court says its contract is against the constitution.'],
                 ['Thousands of people lose their jobs', 'The mine and its suppliers gave work to about 40,000.'],
-                ['Panama sells much less abroad', 'The mine was 5% of its whole economy.'],
+                ['Panama sells much less to other countries', 'The mine was 5% of its whole economy.'],
                 ['The country gets a lower credit rating', 'Less tax comes in, and lenders have more doubts.'],
                 ['Borrowing costs the country more', 'Lenders ask for more interest.'],
             ],
@@ -378,7 +378,7 @@ return [
                 ['The mine stops', 'Nobody takes the copper out.'],
                 ['Copper costs more', 'Buyers are afraid it will run short.'],
                 ['Chile\'s economy hardly grows', 'Copper is what it sells most abroad.'],
-                ['Both sides lose money', 'After 43 days, they go back with the old contract.'],
+                ['The company and the workers lose money', 'After 43 days, they go back with the old contract.'],
             ],
             'also' => [
                 ['The price soon falls again', 'There was a lot of copper in the warehouses.'],
@@ -408,7 +408,7 @@ return [
                 ['Battery makers need more lithium', 'Opening a new mine takes years.'],
                 ['Lithium costs ten times more', 'Everyone wants the little there is.'],
                 ['New mines open', 'At that price, lithium makes a lot of money.'],
-                ['Its price falls by almost 90%', 'All the new lithium arrives at the same time.'],
+                ['The price of lithium falls by almost 90%', 'All the new lithium arrives at the same time.'],
             ],
             'also' => [
                 ['Batteries cost more', 'For the first time since 2010 (2022).'],

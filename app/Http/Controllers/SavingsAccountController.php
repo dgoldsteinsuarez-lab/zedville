@@ -30,7 +30,7 @@ class SavingsAccountController extends Controller
     {
         $user = Auth::user();
 
-        $salaryamount = config('zedville.monthly_salary', 3952.40);
+        $salaryamount = config('zedville.monthly_salary', 3950);
         $savingsPct = config('zedville.emargency_fund_persentage', 20);
         $savingsAmount = round($salaryamount * ($savingsPct / 100), 2);
 
@@ -70,7 +70,7 @@ class SavingsAccountController extends Controller
         app(ParticipationService::class)->award($user->id, 'emergency_fund_open');
         app(\App\Services\ActivityCompletionService::class)->complete($user->id, 'emergency_fund', 'Emergency Fund');
 
-        return redirect()->back()->with('success', '
+        return redirect()->route('dashboard')->with('success', '
         <div class="p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-900">
         <p class="font-semibold">' . e(__('flash.ef_updated')) . '</p>
 

@@ -50,12 +50,11 @@ return [
     |--------------------------------------------------------------------------
     |
     | The default virtual monthly salary credited to students. Previously
-    | hardcoded independently across multiple files with inconsistent values
-    | (3952.40 in most places, 4250 in BankController::creditMonthlySalary).
-    | Confirmed canonical value: 3952.40.
+    | hardcoded independently across multiple files with inconsistent values.
+    | A round 3,950 since 2026-12-29 (Daniel: "redondea el sueldo"); it was 3,952.40.
     |
     */
-    'monthly_salary' => 3952.40,
+    'monthly_salary' => 3950.00,
 
 
     /*

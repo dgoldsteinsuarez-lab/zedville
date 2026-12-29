@@ -14,6 +14,9 @@ return [
     'education_finance_department_hy' => 'Educación Financiera',
 
     'activities_to_do' => 'Actividades por hacer',
+    'todo_required' => 'Obligatorias',
+    'todo_optional' => 'Opcionales',
+    'todo_more' => 'y :n más',
     'overdue' => 'Atrasado',
     'due' => 'Vence :day',
     'no_activities_right_now' => 'No hay actividades por ahora',

@@ -49,7 +49,7 @@ return [
     'lee_told' => 'Esta escena se cuenta desde el siglo XIX: quizá ella no usara estas palabras.',
 
     'frames' => '¿Se acabaron las máquinas de medias?',
-    'frames_sub' => 'Cuando murió Lee, sus trabajadores volvieron a Inglaterra con ellas.',
+    'frames_sub' => 'Cuando murió Lee, sus trabajadores volvieron a Inglaterra con las máquinas.',
     'frames_ask' => '¿Cuántas había en el país en 1812?',
     'frames_opts' => ['none' => 'Ninguna', 'some' => '300', 'many' => '29.000'],
     'frames_found' => ['right' => '¡Sí! Unas 29.000', 'wrong' => 'Unas 29.000'],
@@ -115,10 +115,10 @@ return [
     'world_say' => 'Es una previsión: nadie lo sabe seguro.',
 
     'end' => 'La misma pregunta desde hace 2.000 años',
-    'end_first' => ['take' => 'Al empezar dijiste que los quitan.', 'make' => 'Al empezar dijiste que traen otros.', 'both' => 'Al empezar dijiste que las dos cosas.'],
+    'end_first' => ['take' => 'Al empezar dijiste que las máquinas quitan trabajos.', 'make' => 'Al empezar dijiste que las máquinas traen otros trabajos.', 'both' => 'Al empezar dijiste que las máquinas quitan trabajos y traen otros.'],
     'end_say' => 'Una máquina quita unos trabajos y trae otros. Pero no a la vez, ni para las mismas personas.',
     'end_say_hy' => 'Una máquina quita unos trabajos y trae otros, pero no para las mismas personas.',
-    'end_ask' => '¿Y tú, qué dirías?',
+    'end_ask' => 'Y tú, ¿qué dirías de una máquina nueva?',
     'mine' => ['learn' => 'Aprenderé lo que la máquina no sabe.', 'all' => 'Que nos ahorre trabajo a todos.', 'help' => 'Que nadie se quede atrás.'],
     'tap' => 'Toca a cada persona para oírla otra vez.',
     'idea' => ['tech' => 'Desempleo tecnológico', 'destruction' => 'Destrucción creativa', 'structural' => 'Desempleo estructural'],

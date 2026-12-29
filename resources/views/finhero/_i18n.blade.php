@@ -17,7 +17,7 @@
     return Number(n).toLocaleString(ZV_LANG, options);
   }
 
-  // An amount of zeds: whole ones as they are (4,000), with cents always two digits (3,952.40).
+  // An amount of zeds: whole ones as they are (4,000), with cents always two digits (3,950).
   function zvMoney(n) {
     return zvNum(n, Number.isInteger(Number(n)) ? 0 : 2);
   }

@@ -61,7 +61,7 @@ class UnitPricesReceiptsPayslipTest extends TestCase
         // loose: the price is per kilo, and the cart counts kilos
         $this->assertSame(['price' => "7,72\u{A0}Ƶ/kg", 'note' => 'Precio por kilo', 'qty' => 'kg'], UnitPrice::label('kg', null, 7.72));
         // a pack: its price, what it holds and its price per kilo
-        $this->assertSame(['price' => "3,00\u{A0}Ƶ", 'note' => "250 g · 12,00\u{A0}Ƶ/kg", 'qty' => null], UnitPrice::label('kg', 0.25, 3.00));
+        $this->assertSame(['price' => "3\u{A0}Ƶ", 'note' => "250 g · 12\u{A0}Ƶ/kg", 'qty' => null], UnitPrice::label('kg', 0.25, 3.00));
         // "L", not "l": a lowercase l reads like a 1 on a receipt ("1 l")
         $this->assertSame("1 L · 1,06\u{A0}Ƶ/L", UnitPrice::label('l', 1, 1.06)['note']);
         $this->assertSame("6 unidades · 0,42\u{A0}Ƶ/ud.", UnitPrice::label('unit', 6, 2.50)['note']);
@@ -87,7 +87,7 @@ class UnitPricesReceiptsPayslipTest extends TestCase
         $json = fn (string $text) => trim(json_encode($text), '"');
         $this->actingAs($student)->get(route('supermarket.supermarket', 'omnivore'))->assertOk()
             ->assertSee('Junto a cada precio verás el precio por kilo')
-            ->assertSee($json("250 g · 12,00\u{A0}Ƶ/kg"), false)
+            ->assertSee($json("250 g · 12\u{A0}Ƶ/kg"), false)
             ->assertSee($json("7,72\u{A0}Ƶ/kg"), false)
             ->assertSee('zvReceiptLink', false);
     }
@@ -105,7 +105,7 @@ class UnitPricesReceiptsPayslipTest extends TestCase
         $this->actingAs($student)->get($url)->assertOk()
             ->assertSeeInOrder(['Tique de compra', 'Supermercado', 'Tique n.º ' . $order->json('order_id'),
                 "2 kg × 7,72\u{A0}Ƶ/kg", "15,44\u{A0}Ƶ",
-                "3 × 3,00\u{A0}Ƶ (250 g · 12,00\u{A0}Ƶ/kg)", "9,00\u{A0}Ƶ",
+                "3 × 3\u{A0}Ƶ (250 g · 12\u{A0}Ƶ/kg)", "9\u{A0}Ƶ",
                 'Total', "24,44\u{A0}Ƶ",
                 // the VAT is inside the total: 24,44 × 10/110 = 2,22
                 "IVA incluido (10\u{A0}%)", "2,22\u{A0}Ƶ", 'Base imponible', "22,22\u{A0}Ƶ",
@@ -148,13 +148,13 @@ class UnitPricesReceiptsPayslipTest extends TestCase
         // the Intermediate: the youth tax withheld (App\Services\YouthTax)
         $this->actingAs($intermediate)->get(route('bank.payslip'))->assertOk()
             ->assertSee('href="' . route('bank.payslip') . '"', false)
-            ->assertSeeInOrder(['Pay slip', 'Zedville City Hall', 'Monthly salary', 'Ƶ 3,952.40', 'Gross pay', 'Ƶ 3,952.40',
-                'Youth tax withheld (2%)', '−Ƶ 79.05', 'Total deductions', 'Ƶ 79.05', 'Net pay', 'Ƶ 3,873.35'])
+            ->assertSeeInOrder(['Pay slip', 'Zedville City Hall', 'Monthly salary', 'Ƶ 3,950', 'Gross pay', 'Ƶ 3,950',
+                'Youth tax withheld (2%)', '−Ƶ 79', 'Total deductions', 'Ƶ 79', 'Net pay', 'Ƶ 3,871'])
             ->assertSee('payment in advance');
 
         // the Rookie: nothing withheld, gross = net
         $this->actingAs($rookie)->get(route('bank.payslip'))->assertOk()
-            ->assertSeeInOrder(['Ƶ 3,952.40', 'Nothing is withheld from your salary.', 'Net pay', 'Ƶ 3,952.40'])
+            ->assertSeeInOrder(['Ƶ 3,950', 'Nothing is withheld from your salary.', 'Net pay', 'Ƶ 3,950'])
             ->assertDontSee('payment in advance');
 
         // before the first salary

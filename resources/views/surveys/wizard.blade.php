@@ -226,7 +226,7 @@ function surveyWizard(config) {
             return text;
         },
         money(amount) {
-            return 'Ƶ' + Number(amount || 0).toLocaleString(config.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            return 'Ƶ' + Number(amount || 0).toLocaleString(config.lang, { minimumFractionDigits: Math.round((amount || 0) * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 });
         },
         topic() {
             return this.texts[['intro', 'diet', 'groceries', 'lunch', 'transport', 'activities', 'restaurants', 'results'][this.step - 1] + '_title'];

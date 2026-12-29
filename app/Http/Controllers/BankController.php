@@ -85,7 +85,7 @@ class BankController extends Controller
             'bills' => $statements->bills($bankAccount),
             'recent' => $statements->recent($bankAccount),
             // the account-opening pop-ups
-            'emmsavingsAmount' => round(config('zedville.monthly_salary', 3952.40) * SaverService::fundPercent($user, $bankAccount) / 100, 2),
+            'emmsavingsAmount' => round(config('zedville.monthly_salary', 3950) * SaverService::fundPercent($user, $bankAccount) / 100, 2),
             // the Intermediate and after: what they have saved month by month and their share for the fund
             'saver' => Level::saver($user),
             'savedMonths' => Level::saver($user) ? SaverService::history([$user->id])[$user->id] : [],
@@ -228,6 +228,8 @@ class BankController extends Controller
             'frequency' => $type === 'recurring' ? $data['frequency'] : null,
         ]);
 
+        $done = fn () => DB::table('activity_completions')->where('student_id', $user->id)->count();
+        $before = $done();
         $result = $first ? $bank->schedule($transfer, $first) : $bank->execute($transfer);
         if (!$result['ok']) {
             $transfer->update(['status' => 'failed', 'failure' => $result['error']]);
@@ -250,7 +252,8 @@ class BankController extends Controller
             $message .= ' ' . __('flash.mm_fee_charged', ['fee' => zeds($result['fee'])]);
         }
 
-        return redirect()->route('bank.transfer', ['to' => $data['to']])->with('success', e($message));
+        // it was an activity of the class: on to what is left to do
+        return redirect()->to($done() > $before ? route('dashboard') : route('bank.transfer', ['to' => $data['to']]))->with('success', e($message));
     }
 
     /** Runs one transfer now (kept for callers of the old method; BankTransferService does it). */
@@ -327,7 +330,7 @@ class BankController extends Controller
     {
         $data = $request->validate([
             'npo' => 'required|integer',
-            'amount' => 'required|numeric|min:0.01|max:1000000',
+            'amount' => 'required|integer|min:1|max:1000000',
             'start_date' => 'required|date|after_or_equal:today',
         ]);
         $user = $request->user();
@@ -357,7 +360,8 @@ class BankController extends Controller
             default => __('flash.donation_first_failed'),
         };
 
-        return redirect()->route('bank.transfer', ['to' => 'donation'])->with($result['ok'] || $first->gt(now()) ? 'success' : 'error', e($message));
+        // done: on to what is left to do (Daniel, 2026-12-29)
+        return redirect()->route('dashboard')->with($result['ok'] || $first->gt(now()) ? 'success' : 'error', e($message));
     }
 
     /**
@@ -384,9 +388,15 @@ class BankController extends Controller
     /** Moves the monthly donation to another charity: it can't be cancelled. */
     public function donation_change(Request $request, DonationService $donations)
     {
-        $data = $request->validate(['npo' => 'required|integer']);
+        $data = $request->validate(['npo' => 'required_without:keep|integer', 'keep' => 'nullable|boolean']);
         $user = $request->user();
         $donation = DonationService::active($user->id);
+        // asked in the months about another cause: they stay with theirs, and aren't asked again this month
+        if ($donation && $request->boolean('keep')) {
+            $donation->update(['donation_moved_at' => now()]);
+
+            return redirect()->route('dashboard')->with('success', e(__('flash.donation_kept', ['name' => $donation->targetLabel(BankAccount::where('student_id', $user->id)->first())])));
+        }
         $npo = DonationService::charities()->firstWhere('id', (int) $data['npo']);
         if (!$donation || !$npo) {
             return redirect()->route('bank.transfer', ['to' => 'donation'])->with('error', __('flash.not_a_charity'));
@@ -523,7 +533,7 @@ class BankController extends Controller
         $bankAccount = BankAccount::where('student_id', $user->id)->first();
 
         if ($bankAccount) {
-            $salary = config('zedville.monthly_salary', 3952.40); // or dynamic amount
+            $salary = config('zedville.monthly_salary', 3950); // or dynamic amount
 
             $bankAccount->update([
                 'primary_savings_account_amount' => $salary
@@ -656,7 +666,7 @@ class BankController extends Controller
         // balance every screen shows - so no line drops out of it.
         // =========================================================
 
-        $amount = (float) config('zedville.monthly_salary', 3952.40);
+        $amount = (float) config('zedville.monthly_salary', 3950);
 
         $transaction = DB::transaction(function () use ($userId, $account, $amount, $salaryDate, $businessNow) {
             $locked = BankAccount::whereKey($account->id)->lockForUpdate()->first();

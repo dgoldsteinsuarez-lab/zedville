@@ -42,7 +42,7 @@ class DonationTest extends TestCase
         Npo::whereIn('id', [$this->shelter->id, $this->library->id])->update(['status' => 1]);
     }
 
-    private function student(float $balance = 3952.40): User
+    private function student(float $balance = 3950.0): User
     {
         $class = SchoolClass::create(['sid' => '1', 'name' => 'Class ' . uniqid()]);
         $user = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id, 'created_at' => '2026-10-01']);
@@ -53,9 +53,29 @@ class DonationTest extends TestCase
         return $user;
     }
 
+    /** Daniel, 2026-12-29: «al terminar de hacer la donación … debería volver a la página Dashboard». */
+    public function test_it_goes_back_to_the_dashboard_and_only_in_whole_zeds(): void
+    {
+        $user = $this->student();
+        $send = fn ($amount) => $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => $amount, 'start_date' => '2026-12-07']);
+        $send(160.5)->assertSessionHasErrors('amount');
+        $send(160)->assertRedirect(route('dashboard'))->assertSessionHas('success');
+    }
+
+    /** After the plan of the month, a class with the donation goes on to choose its charity. */
+    public function test_it_waits_for_the_students_whose_class_has_it(): void
+    {
+        $user = $this->student();
+        $this->assertFalse(DonationService::waiting($user));
+        \App\Models\CalendarEvent::create(['sid' => '1', 'classId' => $user->grade, 'title' => DonationService::ACTIVITY, 'position' => 'required', 'start' => now()->startOfMonth(), 'end' => now()->addWeek()]);
+        $this->assertTrue(DonationService::waiting($user));
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 160, 'start_date' => '2026-12-07']);
+        $this->assertFalse(DonationService::waiting($user));
+    }
+
     public function test_four_to_six_percent_of_the_salary(): void
     {
-        $this->assertSame([158.10, 237.14], DonationService::range());
+        $this->assertSame([158.0, 237.0], DonationService::range());
     }
 
     /** Daniel, 2026-12-22: "the Bank is not giving me the Info to easy choose". */
@@ -80,7 +100,7 @@ class DonationTest extends TestCase
             ->assertSessionHas('error');
         $this->assertNull(DonationService::active($user->id));
 
-        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 197.62, 'start_date' => '2026-12-07'])
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 198, 'start_date' => '2026-12-07'])
             ->assertSessionHas('success');
 
         $order = DonationService::active($user->id);
@@ -91,13 +111,13 @@ class DonationTest extends TestCase
         $this->assertSame('2027-01-07', $order->next_run_at->toDateString());
 
         $line = Transaction1::where('user_id', $user->id)->where('type', 'debit')->latest('id')->first();
-        $this->assertSame(['Donation', 'Donation to Animal Shelter', 197.62], [$line->category, $line->description, (float) $line->amount]);
+        $this->assertSame(['Donation', 'Donation to Animal Shelter', 198.0], [$line->category, $line->description, (float) $line->amount]);
         $this->assertSame(1, Donation::where('user_id', $user->id)->where('npo_name', 'Animal Shelter')->count());
 
         $letter = Mailbox::where('student_id', $user->id)->where('template', 'npo-thanks')->firstOrFail();
         app()->setLocale('es');
         $this->assertStringContainsString('Soy Luna', $letter->content);
-        $this->assertStringContainsString('197,62', $letter->content);
+        $this->assertStringContainsString('198', $letter->content);
         $this->assertStringContainsString('Refugio de animales', $letter->content);
         $this->assertSame('Gracias por tu donación de diciembre de 2026', $letter->subject);
 
@@ -131,10 +151,10 @@ class DonationTest extends TestCase
     public function test_it_goes_every_month_with_a_new_story(): void
     {
         $user = $this->student();
-        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 158.10, 'start_date' => '2026-12-07']);
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 159, 'start_date' => '2026-12-07']);
 
         Carbon::setTestNow(Carbon::create(2027, 1, 7, 10, 0, 0, 'Europe/Berlin'));
-        LedgerService::post($user->id, 'credit', 'Income', 3952.40, 'Monthly Salary Credit - January 2027', ['sid' => '1']);
+        LedgerService::post($user->id, 'credit', 'Income', 3950.0, 'Monthly Salary Credit - January 2027', ['sid' => '1']);
         $this->artisan('transfers:run-due')->assertSuccessful();
 
         $this->assertSame(2, Donation::where('user_id', $user->id)->count());
@@ -154,7 +174,7 @@ class DonationTest extends TestCase
 
         foreach (['2027-01-07', '2027-02-07', '2027-03-07', '2027-04-07'] as $day) {
             Carbon::setTestNow(Carbon::parse($day . ' 10:00', 'Europe/Berlin'));
-            LedgerService::post($user->id, 'credit', 'Income', 3952.40, 'Monthly Salary Credit', ['sid' => '1']);
+            LedgerService::post($user->id, 'credit', 'Income', 3950.0, 'Monthly Salary Credit', ['sid' => '1']);
             $this->artisan('transfers:run-due')->assertSuccessful();
         }
 
@@ -171,7 +191,7 @@ class DonationTest extends TestCase
     public function test_without_money_it_waits_for_next_month(): void
     {
         $user = $this->student(100);
-        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 158.10, 'start_date' => '2026-12-07'])
+        $this->actingAs($user)->post(route('bank.donation_store'), ['npo' => $this->shelter->id, 'amount' => 159, 'start_date' => '2026-12-07'])
             ->assertSessionHas('error');
 
         $order = DonationService::active($user->id);

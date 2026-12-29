@@ -14,6 +14,9 @@ return [
     'education_finance_department_hy' => 'Finanzbildung',
 
     'activities_to_do' => 'Offene Aktivitäten',
+    'todo_required' => 'Pflicht',
+    'todo_optional' => 'Freiwillig',
+    'todo_more' => 'und :n weitere',
     'overdue' => 'Überfällig',
     'due' => 'Fällig am :day',
     'no_activities_right_now' => 'Gerade keine Aktivitäten',

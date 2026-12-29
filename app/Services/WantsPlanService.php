@@ -86,7 +86,7 @@ class WantsPlanService
 
     public static function salary(): float
     {
-        return (float) config('zedville.monthly_salary', 3952.40);
+        return (float) config('zedville.monthly_salary', 3950);
     }
 
     /**

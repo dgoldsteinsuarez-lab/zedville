@@ -87,9 +87,9 @@ class MoneyFactoryFinishTest extends TestCase
             ->assertViewHas('finishTo', $calendar);
     }
 
-    public function test_with_no_page_before_the_tracker_finishes_at_the_department(): void
+    public function test_with_no_page_before_the_tracker_finishes_at_the_dashboard(): void
     {
         $this->actingAs($this->student())->get(route('education.money-factory'))
-            ->assertOk()->assertViewHas('finishTo', route('education.educational_finance_department'));
+            ->assertOk()->assertViewHas('finishTo', route('dashboard'));
     }
 }

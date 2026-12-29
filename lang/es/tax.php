@@ -52,7 +52,7 @@ return [
         'q_withholding' => '«La parte de tu sueldo que se guarda para Hacienda cada día de cobro, por adelantado.» ¿Qué palabra es?',
         'q_refund' => '«El dinero que Hacienda te devuelve si pagaste por adelantado más de lo que te tocaba.» ¿Qué palabra es?',
         'q_vat' => 'Compras una camiseta en el City Mall. Parte de su precio es IVA. ¿Qué tipo de impuesto es el IVA?',
-        'q_youth' => 'Tu impuesto joven sale de tu sueldo: depende de lo que ganas. ¿Qué tipo de impuesto es?',
+        'q_youth' => 'Cada día de cobro se retiene una parte de tu sueldo para el impuesto joven. ¿Qué tipo de impuesto es?',
         'q_amount' => 'Tu sueldo es de :salary. ¿Cuánto se retiene cada día de cobro para tu impuesto joven (:rate)?',
         'why_direct' => 'Directo: lo pagas tú, según lo que ganas o lo que tienes.',
         'why_indirect' => 'Indirecto: lo pagas al comprar y la tienda se lo da a Hacienda.',

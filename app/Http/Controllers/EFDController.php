@@ -161,7 +161,7 @@ class EFDController extends Controller
     private function simulatedStatement($user)
     {
         $salary = (float) (Transaction1::where('user_id', $user->id)->where('category', 'Income')->where('type', 'credit')
-            ->latest('id')->value('amount') ?: config('zedville.monthly_salary', 3952.40));
+            ->latest('id')->value('amount') ?: config('zedville.monthly_salary', 3950));
 
         // Mixed order, like a real statement - grouped by column it would
         // give the answers away.
@@ -248,7 +248,7 @@ class EFDController extends Controller
         $bankAccount = BankAccount::where('student_id', $user->id)->first();
         $isBankAccountOpen = $bankAccount !== null;
         //Emmargency Fund
-        $salaryamount = config('zedville.monthly_salary', 3952.40);
+        $salaryamount = config('zedville.monthly_salary', 3950);
         $emmsavingsPct = 20;
         $emmsavingsAmount = round($salaryamount * ($emmsavingsPct / 100), 2);
         // The fund's own interest and movements (bank review, 2026-10-29: this read
@@ -305,7 +305,9 @@ class EFDController extends Controller
             ->whereYear('completed_at', now()->year)
             ->whereMonth('completed_at', now()->month)
             ->pluck('activity_type')
-            ->toArray();
+            // and what was done of an activity that began last month
+            ->merge(DB::table('activity_completions')->where('student_id', $user->id)->whereIn('activity_id', \App\Services\Finished::ids($user))->pluck('activity_type'))
+            ->unique()->values()->all();
         // The class's missions still to do (Engagement): the Required ones leave the board once the student did one of them.
         $easyActivities = app(\App\Services\EasyActivityService::class)->toDo($user);
         // the city's referendum, while it waits for the student (App\Services\ReferendumActivity)

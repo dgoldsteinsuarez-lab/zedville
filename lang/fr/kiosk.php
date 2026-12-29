@@ -47,7 +47,7 @@ return [
     'label' => ['taxes' => 'Impôts', 'state' => 'L\'État paie', 'says' => 'Il dit', 'weak' => 'Son point faible', 'paper' => 'Son journal'],
     'parties' => [
         'opportunity' => ['name' => 'Opportunités', 'motto' => 'Les mêmes règles pour tous', 'taxes' => 'Bas', 'state' => 'Ordre public, défense, justice et école de base', 'says' => 'Avec plus d\'argent à eux, les gens créent des entreprises et des emplois.', 'weak' => 'Ceux qui n\'ont pas de chance reçoivent moins d\'aide.'],
-        'solidarity' => ['name' => 'Solidarité', 'motto' => 'Ceux qui en ont besoin sont aidés', 'taxes' => 'Plus élevés, surtout pour ceux qui gagnent le plus', 'state' => 'Aussi la santé, le logement et les aides', 'says' => 'Sans aide, tout le monde ne part pas du même point.', 'weak' => 'Cela coûte plus cher et peut freiner ceux qui investissent.'],
+        'solidarity' => ['name' => 'Solidarité', 'motto' => 'Ceux qui en ont besoin sont aidés', 'taxes' => 'Plus élevés, surtout pour ceux qui gagnent le plus', 'state' => 'Tout cela, et aussi la santé, le logement et les aides', 'says' => 'Sans aide, tout le monde ne part pas du même point.', 'weak' => 'Cela coûte plus cher et peut freiner ceux qui investissent.'],
     ],
     'papers' => ['free' => 'Zedville Libre', 'public' => 'Zedville Public', 'daily' => 'Le Quotidien de Zedville'],
     // the trick, and what to ask to see it
@@ -209,11 +209,11 @@ return [
             'why' => 'Il donne le prix et ce que dit chaque parti, sans opinion.',
             'others' => ['free' => 'Le train commence à se payer lui-même', 'public' => 'Aller au travail coûte encore plus cher'],
         ],
-        'police' => [
-            'head' => 'Des rues plus sûres, des gens plus libres',
-            'lines' => ['200 nouveaux policiers commencent en mai.', '{L\'ordre et la justice : voilà à quoi sert l\'État.}'],
-            'why' => 'Pour Opportunités, l\'État sert à l\'ordre, à la défense et à la justice.',
-            'others' => ['public' => 'Plus de police, la même pauvreté', 'daily' => '200 nouveaux policiers commencent en mai'],
+        'pool' => [
+            'head' => 'Une meilleure piscine, sans nouvel impôt',
+            'lines' => ['Une entreprise privée gérera la piscine municipale à partir de mai.', '{L’État, seulement pour le nécessaire. Le reste, les entreprises le font mieux.}'],
+            'why' => 'Les deux partis paient la police et les juges. Mais seul Opportunités veut que l’État ne fasse guère plus.',
+            'others' => ['public' => 'La piscine était à tous. Et maintenant ?', 'daily' => 'Une entreprise gérera la piscine municipale à partir de mai'],
         ],
         'wage' => [
             'head' => 'Un salaire pour pouvoir vivre',

@@ -73,7 +73,7 @@ class AdminSpendingCatalogTest extends TestCase
     {
         $admin = $this->admin();
 
-        // a High Spending 4 plan must be more than 6% of the salary on its own (Ƶ 237.14)
+        // a High Spending 4 plan must be more than 6% of the salary on its own (Ƶ 237)
         $this->actingAs($admin)->from(route('admin.spending.plans'))->post(route('admin.spending.plans.store'), [
             'kind' => 'high', 'name' => 'Weekend away', 'description' => 'A short trip.', 'cost' => 200, 'times_per_month' => 1,
         ])->assertSessionHasErrors('cost');
@@ -126,9 +126,9 @@ class AdminSpendingCatalogTest extends TestCase
             'required' => (int) $required, 'optional' => (int) !$required, 'end_date' => $end, 'created_at' => now(), 'updated_at' => now()]);
         $salary = \App\Services\MonthEndPenaltyService::salary();
 
-        // bills 1,720 + the fund 790.48 + the usual shopping 415 + the cheapest Low plan 240
+        // bills 1,720 + the fund 790 + the usual shopping 415 + the cheapest Low plan 240
         $month = SpendingForecast::for($class->fresh());
-        $this->assertEqualsWithDelta(1720 + 790.48 + 415 + 240, $month['total'], 0.01);
+        $this->assertEqualsWithDelta(1720 + 790 + 415 + 240, $month['total'], 0.01);
         $this->assertFalse($month['reached']);
         $this->assertSame(['donation', 'plan', 'low', 'high'], array_keys($month['add']));
         $this->assertEquals([130.0], $month['add']['plan']);
@@ -140,7 +140,7 @@ class AdminSpendingCatalogTest extends TestCase
         $month = SpendingForecast::for($class->fresh());
         $this->assertNull($month['low']);
         $this->assertFalse($month['high']['required']);
-        $this->assertEqualsWithDelta(3165.48 + 158.10, $month['total'], 0.01);
+        $this->assertEqualsWithDelta(3165 + 158, $month['total'], 0.01);
         $this->assertSame(['plan', 'low', 'high'], array_keys($month['add']));
 
         // Required: over the 91%

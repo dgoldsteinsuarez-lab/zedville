@@ -39,7 +39,7 @@ return [
         'nuts' => ['TR' => 'Zwei von drei auf der Welt kommen von hier.', 'US' => 'Fast alle wachsen in Oregon.', 'IT' => 'Die aus dem Piemont sind berühmt.'],
         'cotton' => ['BR' => 'Das Land, das am meisten Baumwolle verkauft.', 'BJ' => 'Nichts verkauft dieses Land mehr.', 'IN' => 'Gleich nebenan.'],
         'dye' => ['CN' => 'Indigo aus einer Fabrik.', 'IN' => 'Indigo aus einer Pflanze, wie früher.'],
-        'zip' => ['CN' => 'Der billigste.', 'JP' => 'YKK: Steht das auf deinem?'],
+        'zip' => ['CN' => 'Der billigste.', 'JP' => 'YKK stellt sie her: Steht das auf deinem?'],
         'chip' => ['KR' => 'Billiger, aber ein Tag mehr.', 'TW' => 'Stellt 7 von 10 der modernsten Chips her.'],
         'screen' => ['CN' => 'Billiger, aber ein Tag mehr.', 'KR' => 'Teurer, aber früher da.'],
         'magnets' => ['CN' => 'Stellt 94 von 100 auf der Welt her.', 'JP' => 'Eines der wenigen Länder, die auch welche herstellen.'],
@@ -56,7 +56,7 @@ return [
 
     // alles gekauft
     'ready' => 'Alles gekauft!',
-    'slowest' => 'Die Teile reisen gleichzeitig: Das langsamste entscheidet.',
+    'slowest' => 'Die Teile reisen gleichzeitig: Man muss auf das langsamste warten.',
     'change' => 'Tippe auf ein Teil, um es zu ändern.',
     'on_time' => 'Ankunft an Tag :n, pünktlich.',
     'late' => ':n Tage zu spät: Du bekommst :less weniger.',
@@ -74,11 +74,11 @@ return [
     ],
     'safe' => [
         'lipstick' => 'Deine Hülsen kommen dort nicht vorbei. In der Nähe zu kaufen war teurer, und heute schützt es dich.', 'lipstick_hy' => 'Deine Hülsen kommen dort nicht vorbei.',
-        'jeans' => 'Deine kommt nicht aus Indien: Sie ist weiter unterwegs.', 'phone' => 'Deine kommen aus Japan. Du hast :two mehr bezahlt, und heute geht es mit deinem Handy weiter.', 'phone_hy' => 'Deine kommen aus Japan.',
+        'jeans' => 'Deine Baumwolle kommt nicht aus Indien: Sie ist weiter unterwegs.', 'phone' => 'Deine Magnete kommen aus Japan. Du hast :two mehr bezahlt, und heute geht es mit deinem Handy weiter.', 'phone_hy' => 'Deine Magnete kommen aus Japan.',
     ],
     'do' => 'Was machst du?',
     'choices' => [
-        'lipstick' => ['wait' => 'Auf das Schiff warten', 'plane' => 'Mit dem Flugzeug schicken'], 'spread' => ['pay' => 'Den neuen Preis zahlen', 'fewer' => 'Weniger Haselnüsse nehmen'],
+        'lipstick' => ['wait' => 'Auf das Schiff warten', 'plane' => 'Die Hülsen mit dem Flugzeug schicken'], 'spread' => ['pay' => 'Den neuen Preis zahlen', 'fewer' => 'Weniger Haselnüsse nehmen'],
         'jeans' => ['wait' => 'Auf Indien warten', 'recycled' => 'Recycelte Baumwolle nehmen'], 'phone' => ['wait' => 'Auf die Genehmigung warten', 'design' => 'Ein Handy ohne Magnete entwickeln'],
     ],
     'buy_in' => ['BR' => 'In Brasilien kaufen', 'JP' => 'In Japan kaufen', 'TR' => 'In der Türkei kaufen', 'US' => 'In den USA kaufen'],
@@ -103,8 +103,8 @@ return [
     'earn' => 'Du verdienst :zeds!',
     'lose' => 'Du verlierst :zeds',
     'rows' => ['pays' => 'Der Laden zahlt', 'late' => 'Für die Verspätung', 'work' => 'Die Fabrik', 'parts' => 'Die Teile', 'event' => 'Der Zwischenfall'],
-    'best' => ':zeds waren möglich. Versuchst du es noch einmal?',
-    'best_hy' => ':zeds waren möglich.',
+    'best' => 'Du konntest :zeds verdienen. Versuchst du es noch einmal?',
+    'best_hy' => 'Du konntest :zeds verdienen.',
     'most' => 'Mehr war nicht möglich.',
 
     // ein Land allein

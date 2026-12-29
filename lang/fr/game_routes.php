@@ -39,7 +39,7 @@ return [
         'nuts' => ['TR' => 'Deux sur trois dans le monde viennent d’ici.', 'US' => 'Elles poussent presque toutes dans l’Oregon.', 'IT' => 'Celles du Piémont sont célèbres.'],
         'cotton' => ['BR' => 'Le pays qui vend le plus de coton.', 'BJ' => 'C’est ce que ce pays vend le plus.', 'IN' => 'C’est juste à côté.'],
         'dye' => ['CN' => 'De l’indigo fait en usine.', 'IN' => 'L’indigo d’une plante, comme autrefois.'],
-        'zip' => ['CN' => 'La moins chère.', 'JP' => 'YKK : est-ce écrit sur la tienne ?'],
+        'zip' => ['CN' => 'La moins chère.', 'JP' => 'YKK les fabrique : est-ce écrit sur la tienne ?'],
         'chip' => ['KR' => 'Moins chère, mais un jour de plus.', 'TW' => 'Il en fabrique 7 sur 10 parmi les plus avancées.'],
         'screen' => ['CN' => 'Moins cher, mais un jour de plus.', 'KR' => 'Plus cher, mais il arrive plus tôt.'],
         'magnets' => ['CN' => 'Elle en fabrique 94 sur 100 dans le monde.', 'JP' => 'L’un des rares pays qui en fabriquent aussi.'],
@@ -56,7 +56,7 @@ return [
 
     // tout est acheté
     'ready' => 'Tout est acheté !',
-    'slowest' => 'Les éléments voyagent en même temps : le plus lent décide.',
+    'slowest' => 'Les éléments voyagent en même temps : il faut attendre le plus lent.',
     'change' => 'Touche un élément pour le changer.',
     'on_time' => 'Arrivée le jour :n, à temps.',
     'late' => ':n jours de retard : on te paie :less de moins.',
@@ -74,11 +74,11 @@ return [
     ],
     'safe' => [
         'lipstick' => 'Tes tubes ne passent pas par là. Acheter près t’a coûté plus cher, et aujourd’hui cela te protège.', 'lipstick_hy' => 'Tes tubes ne passent pas par là.',
-        'jeans' => 'Le tien ne vient pas d’Inde : il continue sa route.', 'phone' => 'Les tiens viennent du Japon. Tu as payé :two de plus, et aujourd’hui ton téléphone avance.', 'phone_hy' => 'Les tiens viennent du Japon.',
+        'jeans' => 'Ton coton ne vient pas d’Inde : il continue sa route.', 'phone' => 'Tes aimants viennent du Japon. Tu as payé :two de plus, et aujourd’hui ton téléphone avance.', 'phone_hy' => 'Tes aimants viennent du Japon.',
     ],
     'do' => 'Que fais-tu ?',
     'choices' => [
-        'lipstick' => ['wait' => 'Attendre le navire', 'plane' => 'Les envoyer par avion'], 'spread' => ['pay' => 'Payer le nouveau prix', 'fewer' => 'Mettre moins de noisettes'],
+        'lipstick' => ['wait' => 'Attendre le navire', 'plane' => 'Envoyer les tubes par avion'], 'spread' => ['pay' => 'Payer le nouveau prix', 'fewer' => 'Mettre moins de noisettes'],
         'jeans' => ['wait' => 'Attendre l’Inde', 'recycled' => 'Utiliser du coton recyclé'], 'phone' => ['wait' => 'Attendre le permis', 'design' => 'Concevoir un téléphone sans aimants'],
     ],
     'buy_in' => ['BR' => 'Acheter au Brésil', 'JP' => 'Acheter au Japon', 'TR' => 'Acheter en Turquie', 'US' => 'Acheter aux États-Unis'],
@@ -103,8 +103,8 @@ return [
     'earn' => 'Tu gagnes :zeds !',
     'lose' => 'Tu perds :zeds',
     'rows' => ['pays' => 'Le magasin paie', 'late' => 'Pour le retard', 'work' => 'L’usine', 'parts' => 'Les éléments', 'event' => 'L’imprévu'],
-    'best' => 'On pouvait arriver à :zeds. Tu réessaies ?',
-    'best_hy' => 'On pouvait arriver à :zeds.',
+    'best' => 'On pouvait gagner :zeds. Tu réessaies ?',
+    'best_hy' => 'On pouvait gagner :zeds.',
     'most' => 'On ne pouvait pas gagner plus.',
 
     // un seul pays

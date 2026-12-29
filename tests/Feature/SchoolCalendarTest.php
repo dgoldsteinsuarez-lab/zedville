@@ -141,19 +141,64 @@ class SchoolCalendarTest extends TestCase
             ->assertRedirect(url('/admin/spending-automation') . '#school-' . $this->school->id)
             ->assertSessionHas('calendar_saved', 'German School: its school year goes from September to July.');
         $this->assertSame([9, 7], [SchoolMonthSetting::schoolStartMonth($this->school->id), SchoolMonthSetting::schoolEndMonth($this->school->id)]);
-        $page()->assertDontSee('Its school year is missing.')->assertSee('Holidays 2026-2027')->assertSee('None yet.')->assertSee('August, by itself');
+        $page()->assertDontSee('Its school year is missing.')->assertSee('August, by itself:');
 
         $this->post(route('admin.school-calendar.holidays.store', $this->school), ['name' => 'Christmas', 'start_date' => '2026-12-23', 'end_date' => '2027-01-07'])
             ->assertSessionHas('calendar_saved', 'German School: Christmas, 23 December 2026 – 7 January 2027.');
         $this->post(route('admin.school-calendar.holidays.store', $this->school), ['name' => 'Christmas', 'start_date' => '2026-12-23', 'end_date' => '2027-01-07']); // twice: once
         $this->assertSame(1, SchoolHoliday::count());
-        $page()->assertSee('Christmas')->assertSee('23 December 2026 – 7 January 2027')->assertDontSee('None yet.');
+        $page()->assertSee('value="Christmas"', false)->assertSee('value="2026-12-23"', false)->assertSee('value="2027-01-07"', false);
 
         // the same box in School year and holidays
-        $this->withSession(['selected_school' => $this->school->id])->get(route('admin.school-month-settings'))->assertOk()->assertSee('23 December 2026 – 7 January 2027');
+        $this->withSession(['selected_school' => $this->school->id])->get(route('admin.school-month-settings'))->assertOk()->assertSee('value="2026-12-23"', false);
 
         $this->delete(route('admin.school-calendar.holidays.destroy', SchoolHoliday::sole()))->assertSessionHas('calendar_saved', 'German School: Christmas taken out.');
         $this->assertSame(0, SchoolHoliday::count());
+    }
+
+    /** Daniel, 2026-12-29: "holidays should be in the same page to manage each" school, grade or class. */
+    public function test_holidays_can_be_for_a_grade_or_a_class_and_are_changed_where_they_are(): void
+    {
+        $this->year();
+        $class = $this->classAt();
+        $sister = SchoolClass::create(['sid' => (string) $this->school->id, 'name' => '9Z', 'grade_id' => $class->grade_id]);
+        $other = $this->classAt('Rookie', '8A');
+        $this->actingAs($this->admin());
+        $trip = ['name' => 'Trip', 'start_date' => '2027-02-08', 'end_date' => '2027-02-12'];
+        $has = fn (?SchoolClass $one) => SchoolCalendar::breaks($one, $this->school->id, Carbon::parse('2027-02-01'), Carbon::parse('2027-02-28'))->pluck('name')->all();
+
+        $this->post(route('admin.school-calendar.holidays.store', $this->school), $trip + ['whose' => 'grade-' . $class->grade_id])
+            ->assertSessionHas('calendar_saved', 'German School: Trip (Grade of 9A), 8 February – 12 February 2027.');
+        $this->assertSame([['Trip'], ['Trip'], [], []], [$has($class), $has($sister->load('grade')), $has($other), $has(null)]);
+
+        // the same one, now only for 9Z and a day longer
+        $trip['end_date'] = '2027-02-13';
+        $holiday = SchoolHoliday::sole();
+        $this->put(route('admin.school-calendar.holidays.change', $holiday), $trip + ['whose' => 'class-' . $sister->id])->assertSessionHasNoErrors();
+        $this->assertSame([1, '2027-02-13', [], ['Trip']], [SchoolHoliday::count(), SchoolHoliday::sole()->end_date->toDateString(), $has($class), $has($sister)]);
+        $this->assertCount(22, SchoolCalendar::classDays($sister, $sister->sid, Carbon::parse('2027-02-01'), Carbon::parse('2027-02-28')));
+
+        // the grade's own page has the same box, and another grade's doesn't show them
+        $this->get(route('admin.grades.general-information', $class->grade_id))->assertOk()->assertSee('Holidays of Grade of 9A')->assertSee('value="Trip"', false);
+        $this->get(route('admin.grades.general-information', $other->grade_id))->assertOk()->assertDontSee('value="Trip"', false);
+
+        // nobody else's class
+        $far = SchoolClass::create(['sid' => '999', 'name' => 'Far', 'grade_id' => $class->grade_id]);
+        $this->post(route('admin.school-calendar.holidays.store', $this->school), $trip + ['whose' => 'class-' . $far->id])->assertNotFound();
+        $sister->delete();
+        $this->assertSame(0, SchoolHoliday::count());
+    }
+
+    /** "Why does it show a holiday between January and November, I didn't do that": December to December. */
+    public function test_a_year_from_a_month_to_the_same_one_is_a_whole_year(): void
+    {
+        $class = $this->classAt();
+        $this->actingAs($this->admin())->put(route('admin.school-calendar.update', $this->school), ['start_month' => 12, 'end_month' => 12])
+            ->assertSessionHas('calendar_saved', 'German School: its school year goes from December to November.');
+        $this->assertSame([11, 12], [SchoolMonthSetting::schoolEndMonth($this->school->id), SchoolCalendar::monthsInYear($class->grade, $class->sid)]);
+        $class->grade->update(['start_month' => 1, 'end_month' => 1]);
+        $this->assertSame([12, 12], [$class->grade->fresh()->end_month, SchoolCalendar::monthsInYear($class->grade->fresh(), $class->sid)]);
+        $this->get(route('admin.spending.automation', ['level' => $class->grade->grade_level_id]))->assertOk()->assertDontSee('zsc-by-itself">', false);
     }
 
     public function test_what_is_wrong_with_some_holidays(): void
@@ -211,7 +256,7 @@ class SchoolCalendarTest extends TestCase
 
         // the holidays: the fund's fine comes back
         $this->actingAs($this->admin())->post(route('admin.school-calendar.holidays.store', $this->school), ['name' => 'Christmas', 'start_date' => '2026-12-23', 'end_date' => '2027-01-07'])
-            ->assertSessionHas('calendar_saved', fn ($text) => str_contains($text, '1 fine of those days given back (Ƶ 50.00).'));
+            ->assertSessionHas('calendar_saved', fn ($text) => str_contains($text, '1 fine of those days given back (Ƶ 50).'));
         $this->assertSame(2950.0, $this->balance($student));
 
         // ...and with the holidays put before, there was none

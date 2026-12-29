@@ -30,7 +30,7 @@
 <div class="themeCard card card-custom card-stretch gutter-b mab-15">
     <div class="card-body pall-30">
         <h2 class="fs-18 fw-700 mb-1">Holidays</h2>
-        <p class="text-muted small">The days without class, once for the whole school. In them no activities are given, nobody is fined and the students see them on their calendar.</p>
+        <p class="text-muted small">The days without class, for the whole school, a Grade or a class. In them no activities are given, nobody is fined and the students see them on their calendar.</p>
         @foreach ($schools as $school)@include('admin.partials.school-calendar', ['holidaysOnly' => true])@endforeach
     </div>
 </div>

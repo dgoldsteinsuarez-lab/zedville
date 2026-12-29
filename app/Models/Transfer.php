@@ -31,7 +31,7 @@ class Transfer extends Model
         'last_run_at',
         'runs',
         'failure',     // the flash.* key of why the last run failed
-        'donation_moved_at', // the last time a monthly donation went to another charity (App\Services\DonationService)
+        'donation_moved_at', // the last time the student moved their monthly donation to another charity, or chose to keep it (App\Services\DonationService)
     ];
 
     protected $casts = [

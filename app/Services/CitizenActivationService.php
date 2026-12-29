@@ -57,7 +57,7 @@ class CitizenActivationService
         $bankAccount = BankAccount::where('student_id', $user->id)->first();
 
         if (!$bankAccount) {
-            $salary = config('zedville.monthly_salary', 3952.40);
+            $salary = config('zedville.monthly_salary', 3950);
 
             $bankAccount = BankAccount::create([
                 'student_id' => $user->id,
@@ -92,7 +92,7 @@ class CitizenActivationService
         }
 
         if (($bankAccount->primary_savings_account_amount ?? 0) <= 0) {
-            $bankAccount->update(['primary_savings_account_amount' => config('zedville.monthly_salary', 3952.40)]);
+            $bankAccount->update(['primary_savings_account_amount' => config('zedville.monthly_salary', 3950)]);
         }
 
         // Mandatory auto-debits only (Rent, City School) - same two every

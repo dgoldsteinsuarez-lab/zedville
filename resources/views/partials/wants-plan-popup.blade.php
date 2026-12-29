@@ -7,7 +7,10 @@
      once the mood and the question of the day are done; it can't be closed
      without a choice. From the Intermediate on a choice is also: no plan, the money
      is saved (2026-12-22). A new citizen gets it once the activation is finished.
+     Then, if the class has the monthly donation and the student hasn't set it up, choosing a charity is
+     the next step (2026-12-29: "tras el registro y el Plan de Entretenimiento, debía buscar una ONG para donar").
      Expects $wantsPlanBox, $hasMoodToday, $hasQuizToday. --}}
+@php $givesNext = \App\Services\DonationService::waiting(auth()->user()); @endphp
 <div x-data="wantsPlanPopup()" x-init="init()">
     <div x-show="open" x-transition.opacity class="fixed w-full h-full z-100 overflow-y-auto top-0 left-0 overflow-x-hidden themeModal" style="display:none;">
         <div class="fixed inset-0 bg-black bg-opacity-50"></div>
@@ -71,7 +74,16 @@
                         </div>
                     </template>
                     {{-- __planDone: what comes after it waits for it (the fraud call, partials/fraud-call) --}}
-                    <button type="button" class="zv-plan-choose" @click="open = false; window.__planDone = true">{{ __('plans.ok') }}</button>
+                    @if ($givesNext)
+                        <div class="zv-plan-next">
+                            <span aria-hidden="true">💚</span>
+                            <p><b>{{ __('plans.donate_title') }}</b> {{ __('plans.donate_text') }}</p>
+                        </div>
+                        <a class="zv-plan-choose" href="{{ route('bank.transfer', ['to' => 'donation']) }}">{{ __('plans.donate_go') }} →</a>
+                        <button type="button" class="zv-plan-later" @click="open = false; window.__planDone = true">{{ __('plans.donate_later') }}</button>
+                    @else
+                        <button type="button" class="zv-plan-choose" @click="open = false; window.__planDone = true">{{ __('plans.ok') }}</button>
+                    @endif
                 </div>
             </div>
         </div>
@@ -120,6 +132,10 @@
     .zv-plan-done .zv-plan-wait { display: flex; gap: 10px; align-items: flex-start; max-width: 470px; margin: 12px auto 0; padding: 10px 14px;
         border: 1px solid #FED7AA; border-radius: 12px; background: #FFF7ED; color: #7C2D12; line-height: 1.45; text-align: left; }
     .zv-plan-done .zv-plan-choose { margin-top: 10px; max-width: 260px; }
+    .zv-plan-done a.zv-plan-choose { display: block; margin-left: auto; margin-right: auto; text-align: center; }
+    .zv-plan-next { display: flex; align-items: center; gap: 14px; margin: 16px 0 4px; padding: 12px 18px; border-radius: 14px; background: #EEF9F5; text-align: left; }
+    .zv-plan-next span { font-size: 30px; line-height: 1; } .zv-plan-done .zv-plan-next p { margin: 0; font-size: 15px; line-height: 1.45; } .zv-plan-next b { display: block; font-weight: 800; color: #014A38; }
+    .zv-plan-later { margin-top: 8px; border: 0; background: none; font-size: 14px; color: #4B5B55; text-decoration: underline; cursor: pointer; }
     @media (max-width: 1100px) { .zv-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) { .zv-plan-grid { grid-template-columns: 1fr; } .zv-plan-none { flex-wrap: wrap; } .zv-plan-none button { width: 100%; } }
 </style>

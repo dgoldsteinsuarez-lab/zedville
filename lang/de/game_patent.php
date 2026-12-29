@@ -29,7 +29,7 @@ return [
     'again' => 'Andere Antwort',
     'other' => 'Andere Entscheidung',
     'inventor' => [
-        'name' => 'Du erfindest es',
+        'name' => 'Du erfindest ein Medikament',
         'note' => 'Was die Erfindung eines Medikaments kostet, ist echt. Der Rest ist ein Beispiel.',
         'line' => 'Es wirkt! Teilst oder schützt du es?',
         'lesson' => 'Irgendjemand muss das Erfinden bezahlen.',
@@ -42,7 +42,7 @@ return [
             'share' => ['An alle verschenken', 'Jede Fabrik darf es herstellen.'],
         ],
         'outcomes' => [
-            'low' => ['title' => 'Du bekommst dein Geld nicht zurück', 'good' => 'Bei deinem Preis haben es :has von 20 Menschen.', 'bad' => 'Du bekommst :back von 1.000 zurück. Für das nächste Medikament ist kein Geld da.'],
+            'low' => ['title' => 'Du bekommst dein Geld nicht zurück', 'good' => 'Bei deinem Preis haben es :has von 20 Menschen.', 'bad' => 'Du bekommst :back von 1.000 Millionen zurück. Für das nächste Medikament ist kein Geld da.'],
             'fair' => ['title' => 'Du bekommst dein Geld zurück', 'good' => 'Es gibt Geld für das nächste Medikament, und :has von 20 Menschen haben es.', 'bad' => ':without von 20 können es nicht bezahlen. Sie warten, bis das Patent endet.'],
             'high' => ['title' => 'Du verdienst ein Vermögen', 'good' => 'Es gibt Geld für mehrere neue Medikamente.', 'bad' => ':without von 20 können es nicht bezahlen, und viele fragen sich, ob das gerecht ist.', 'bad_hy' => ':without von 20 können es nicht bezahlen.'],
             'secret' => ['title' => 'Zwei Jahre später macht es jemand nach', 'good' => 'Zwei Jahre lang hast nur du es verkauft.', 'bad' => 'Ein anderes Labor hat eine Tablette untersucht. Du hast 300 Millionen Ƶ von 1.000 zurück.'],
@@ -72,10 +72,10 @@ return [
         ],
     ],
     'years' => [
-        'name' => 'Du schreibst die Regel',
+        'name' => 'Du legst fest, wie lange ein Patent gilt',
         'note' => 'Diese Zahlen sind ein Beispiel.',
         'line' => 'Wie viele Jahre soll ein Patent gelten?',
-        'lesson' => 'Zu kurz: Niemand erfindet. Zu lang: Wenige können bezahlen.',
+        'lesson' => 'Gilt das Patent zu kurz, erfindet kaum jemand etwas. Gilt es zu lang, können wenige das Medikament bezahlen.',
         'story' => 'Alle Länder übernehmen deine Regel. Solange das Patent gilt, ist das Medikament teuer; danach darf es jeder herstellen.',
         'story_hy' => 'Alle Länder übernehmen deine Regel.',
         'outcomes' => [

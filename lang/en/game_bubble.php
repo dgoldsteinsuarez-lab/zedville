@@ -31,7 +31,7 @@ return [
     'fallen_say' => 'Today everyone wants to sell and nobody wants to buy.',
     'fallen_go' => 'See what I have left',
 
-    'pop' => 'In one day, from :from to :to',
+    'pop' => 'In one day, Comet goes from :from to :to',
     'pop_rows' => ['began' => 'You started with', 'now' => 'Now you have'],
     'pop_say' => [
         'in' => 'You once saw :top on the screen. A gain isn’t yours until you sell.',
@@ -53,7 +53,7 @@ return [
     'who_firm' => 'A company does sell things: with what it earns, it can pay all of its owners.',
     'who_firm_hy' => 'A company does sell things: all of its owners can win.',
 
-    'signs' => 'Watch out, or a good sign?',
+    'signs' => 'Five messages: watch out, or a good sign?',
     'signs_opts' => ['bad' => 'Watch out', 'good' => 'Good sign'],
     'signs_says' => [
         'sure' => '“You’ll double your money in a week, guaranteed.”',
@@ -73,7 +73,7 @@ return [
     'signs_real' => 'In 2022, a very famous person in the United States agreed to pay $1.26 million: they had advertised a cryptocurrency without saying they were paid to do it.',
     'signs_real_hy' => 'In 2022, a famous person paid $1.26 million for not saying that they were paid for an advert.',
 
-    'past' => 'It has really happened',
+    'past' => 'Other bubbles that really burst',
     'past_says' => [
         'sea' => 'Shares in the South Sea Company, in London, fell from £1,000 to less than £200.',
         'sea_hy' => 'A company in London fell from £1,000 to less than £200.',

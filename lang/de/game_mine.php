@@ -4,8 +4,8 @@
 // _hy: was eine Hybridklasse in beiden Sprachen liest, statt des längeren Textes.
 return [
     'start' => 'Dein Land ist arm, aber es hat Kupfer',
-    'start_sub' => 'Dasselbe Kilo Kupfer ist auf jeder Stufe mehr wert. Du hast 50 Jahre Zeit, um aufzusteigen.',
-    'start_sub_hy' => 'Dasselbe Kupfer ist auf jeder Stufe mehr wert.',
+    'start_sub' => 'Je mehr man aus einem Kilo Kupfer macht, vom Erz bis zum Ventilator, desto mehr ist es wert. Du hast 50 Jahre Zeit für diese Stufen.',
+    'start_sub_hy' => 'Je mehr man aus Kupfer macht, desto mehr ist es wert.',
     'rungs' => ['ore' => 'Erz', 'copper' => 'Kupfer', 'cable' => 'Kabel', 'motor' => 'Motoren', 'fan' => "Ventila\u{00AD}toren", 'brand' => 'Deine Marke'],
     'kilo' => 'So viel bringt ein Kilo Kupfer',
     'year' => 'Jahr :n',
@@ -59,7 +59,7 @@ return [
         ],
         'first' => [
             'title' => 'Das erste Geld',
-            'story' => 'Es reicht für zwei Dinge. Für welche?',
+            'story' => 'Das Geld aus der Mine reicht für zwei Dinge. Für welche?',
             'choices' => [
                 'schools' => ['name' => 'Technische Schulen', 'good' => 'In ein paar Jahren hast du Leute, die Neues können.', 'good_hy' => 'Deine Leute werden Neues lernen.'],
                 'power' => ['name' => 'Strom und ein Hafen', 'good' => 'Ohne Strom gibt es keine Fabriken. Jetzt kann es welche geben.', 'good_hy' => 'Jetzt kann es Fabriken geben.'],
@@ -118,7 +118,7 @@ return [
             ],
         ],
         'brand' => [
-            'title' => 'Welcher Name steht drauf?',
+            'title' => 'Welcher Name steht auf dem Ventilator?',
             'story' => 'Eine berühmte Marke zahlt dir :buys pro Ventilator und verkauft ihn für :sells.',
             'choices' => [
                 'own' => ['name' => 'Eine eigene Marke gründen', 'good' => 'Du behältst, was vorher die berühmte Marke verdient hat.', 'good_hy' => 'Du behältst, was die Marke verdient hat.', 'bad' => 'Niemand kennt dich: Design, Werbung und Läden brauchen Jahre.', 'bad_hy' => 'Am Anfang kennt dich niemand.'],

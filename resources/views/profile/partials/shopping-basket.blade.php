@@ -38,7 +38,7 @@
             <div class="zv-basket-item" :class="item.blocked ? 'is-out' : ''">
                 <div class="min-w-0">
                     <div class="zv-basket-name" x-text="item.name"></div>
-                    <div class="zv-basket-price" x-text="item.total_price.toFixed(2) + ' Ƶ'"></div>
+                    <div class="zv-basket-price" x-text="zeds(item.total_price)"></div>
                     <template x-if="item.blocked">
                         <span class="zv-basket-chip">{{ __('shop.basket.out_of_stock') }}</span>
                     </template>
@@ -52,7 +52,7 @@
     </div>
 
     <div class="mt-3 font-semibold" x-show="loaded && items.length > 0">
-        {{ __('shop.basket.total') }} <span x-text="basketCost.toFixed(2) + ' Ƶ'"></span>
+        {{ __('shop.basket.total') }} <span x-text="zeds(basketCost)"></span>
     </div>
 
     {{-- Swap pop-up --}}
@@ -73,7 +73,7 @@
                 <select class="form-control mb-4" x-model="chosenOptionId">
                     <option value="">{{ __('shop.basket.select_substitute') }}</option>
                     <template x-for="option in options" :key="option.id">
-                        <option :value="option.id" x-text="(option.label || option.product_name) + ' (' + parseFloat(option.price).toFixed(2) + ' Ƶ)'"></option>
+                        <option :value="option.id" x-text="(option.label || option.product_name) + ' (' + zeds(option.price) + ')'"></option>
                     </template>
                 </select>
 
@@ -122,6 +122,14 @@ function shoppingBasket() {
         options: [],
         chosenOptionId: '',
         swapError: '',
+
+        // as App\Support\Money: with cents only when there are some
+        zeds(amount) {
+            const style = @json(\App\Support\Money::style());
+            const [whole, cents] = Number(amount).toFixed(2).split('.');
+            const number = whole.replace(/\B(?=(\d{3})+(?!\d))/g, style.thou) + (cents === '00' ? '' : style.dec + cents);
+            return style.before ? 'Ƶ ' + number : number + '\u00A0Ƶ';
+        },
 
         blockedCount() {
             return this.items.filter(item => item.blocked).length;
@@ -179,7 +187,7 @@ function shoppingBasket() {
                                 + (data.engagement_point_awarded ? '<p style="margin:0;font-weight:700;color:#016950">' + @json(__('shop.basket.engagement_point')) + '</p>' : ''),
                             confirmButtonText: @json(__('shop.basket.great')),
                             confirmButtonColor: '#00A47D'
-                        });
+                        }).then(() => { location = @json(route('dashboard')); });
                     }
                     this.load();
                 })

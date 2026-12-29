@@ -2,15 +2,15 @@
 
 // "Behind a share", the game of the news and nine companies that buy from each other (App\Support\Shares).
 return [
-    'pick' => 'News arrives. Who goes up, and who goes down?',
-    'pick_hy' => 'Who goes up, and who goes down?',
+    'pick' => 'News arrives: which shares go up, and which go down?',
+    'pick_hy' => 'Which shares go up, and which go down?',
     'pick_sub' => 'A share is a small piece of a company. It is worth more when people think the company will earn more.',
     'pick_sub_hy' => 'A share is a small piece of a company.',
     'table' => 'Nobody knows tomorrow’s news. That is why many people spread their money over several companies.',
     'table_hy' => 'Nobody knows tomorrow’s news: spread your money.',
     'news' => 'News',
     'buys' => 'buys from',
-    'ask' => 'What will its share do?',
+    'ask' => 'What happens to the price of its share?',
     'up' => 'Goes up',
     'down' => 'Goes down',
     'same' => 'Hardly changes',
@@ -20,7 +20,7 @@ return [
     'no_down' => 'No, it goes down.',
     'rest' => 'See all the companies',
     'tap' => 'Tap a company: why does it move?',
-    'why_same' => 'This news hardly reaches it.',
+    'why_same' => 'This news hardly changes what it earns.',
     'other' => 'Other news',
     'approx' => 'Real shares also depend on what people already expected.',
     'companies' => [
@@ -39,7 +39,7 @@ return [
             'name' => 'Everyone wants AI',
             'line' => 'Dozens of data centres are being built for artificial intelligence.',
             'why' => [
-                'fab' => 'It makes those chips, and its factory is full.',
+                'fab' => 'It makes the chips for AI, and its factory is full.',
                 'phone' => 'The memory chips go to AI. The ones left for phones cost more.',
                 'power' => 'An AI data centre can use as much electricity as 100,000 homes.',
                 'cloud' => 'More people pay to use its AI.',
@@ -70,7 +70,7 @@ return [
         ],
         'magnets' => [
             'name' => 'A country stops selling its magnets',
-            'line' => 'Almost all the strong magnets come from there.',
+            'line' => 'That country makes almost all the world’s strong magnets.',
             'notes' => [
                 'magnet' => 'It is in another country.',
             ],
@@ -78,7 +78,7 @@ return [
                 'car' => 'Without magnets there is no motor, and the factory stops.',
                 'magnet' => 'It is in another country: now everyone wants to buy from it.',
                 'phone' => 'It has small magnets in the loudspeaker and the camera.',
-                'mine' => 'It has what you need to make magnets, and few others do.',
+                'mine' => 'It digs up the metals that magnets are made of, and few mines do.',
                 'power' => 'Its wind turbines already have their magnets.',
                 'design' => 'A chip has no magnets.',
             ],
@@ -96,7 +96,7 @@ return [
                 'phone' => 'It can’t make all the phones people order.',
                 'design' => 'There are few chips, so it sells each one for more.',
                 'machine' => 'Everyone wants to open new chip factories.',
-                'mine' => 'Fewer magnets: less of its metal is needed.',
+                'mine' => 'Fewer magnets are made: the mine sells less metal.',
                 'cloud' => 'It waits a little longer for its new computers.',
             ],
             'lesson' => 'When something is scarce, whoever has it wins. And a new factory takes years.',
@@ -106,13 +106,13 @@ return [
         ],
         'motor' => [
             'name' => 'A motor without rare earths',
-            'line' => 'A car company says its next motor doesn’t need any.',
+            'line' => 'A car company’s next motor won’t need rare earths, the metals in strong magnets.',
             'notes' => [
                 'car' => 'It is the company with the new motor.',
             ],
             'why' => [
                 'mine' => 'Its best customers may stop buying.',
-                'car' => 'Its motor will be cheaper, and nobody can leave it without magnets.',
+                'car' => 'Its motor will be cheaper, and it no longer depends on whoever sells magnets.',
                 'magnet' => 'The new motor doesn’t use its magnets.',
             ],
             'lesson' => 'An invention can leave another company without customers.',
@@ -121,9 +121,9 @@ return [
         ],
         'mine' => [
             'name' => 'A huge mine',
-            'line' => 'In another country a mine opens with rare earths for fifty years.',
+            'line' => 'A new mine abroad has fifty years of rare earths, the metals in magnets.',
             'notes' => [
-                'mine' => 'It is the old mine.',
+                'mine' => 'It is the old mine, not the new one.',
             ],
             'why' => [
                 'mine' => 'Now there are two sellers, and the price goes down.',

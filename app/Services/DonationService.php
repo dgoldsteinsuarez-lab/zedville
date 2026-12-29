@@ -34,18 +34,25 @@ class DonationService
     public const MIN = 0.04;
     public const MAX = 0.06;
 
-    /** The least and the most a month's donation may be, in Ƶ. */
+    /** The least and the most a month's donation may be, in whole zeds: 4% of the salary up, 6% down. */
     public static function range(): array
     {
         $salary = MonthEndPenaltyService::salary();
 
-        return [ceil(round(self::MIN * $salary * 100, 6)) / 100, floor(round(self::MAX * $salary * 100, 6)) / 100];
+        return [ceil(round(self::MIN * $salary, 6)), floor(round(self::MAX * $salary, 6))];
     }
 
     /** The student's standing donation, if they have one. */
     public static function active(int $userId): ?Transfer
     {
         return Transfer::where('user_id', $userId)->where('kind', self::KIND)->where('status', 'scheduled')->latest('id')->first();
+    }
+
+    /** Whether the student's class has the monthly donation now and the student hasn't set theirs up. */
+    public static function waiting(?User $user): bool
+    {
+        return $user && $user->grade && !self::active($user->id)
+            && \App\Models\CalendarEvent::where('classId', $user->grade)->where('title', self::ACTIVITY)->where('start', '<=', now())->where('end', '>', now())->exists();
     }
 
     /** Whether a standing donation was running in a month: what the badge of that month asks. */

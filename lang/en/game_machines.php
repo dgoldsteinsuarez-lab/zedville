@@ -115,10 +115,10 @@ return [
     'world_say' => 'It is a forecast: nobody knows for sure.',
 
     'end' => 'The same question for 2,000 years',
-    'end_first' => ['take' => 'At the start you said they take jobs away.', 'make' => 'At the start you said they bring new ones.', 'both' => 'At the start you said both things.'],
+    'end_first' => ['take' => 'At the start you said machines take jobs away.', 'make' => 'At the start you said machines bring new jobs.', 'both' => 'At the start you said machines take jobs away and bring new ones.'],
     'end_say' => 'A machine takes some jobs away and brings others. But not at the same time, nor for the same people.',
     'end_say_hy' => 'A machine takes some jobs and brings others, but not for the same people.',
-    'end_ask' => 'And you, what would you say?',
+    'end_ask' => 'And what would you say about a new machine?',
     'mine' => ['learn' => 'I’ll learn what the machine can’t do.', 'all' => 'It should save work for all of us.', 'help' => 'Nobody should be left behind.'],
     'tap' => 'Tap each person to hear them again.',
     'idea' => ['tech' => 'Technological unemployment', 'destruction' => 'Creative destruction', 'structural' => 'Structural unemployment'],

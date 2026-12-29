@@ -6,7 +6,8 @@ namespace App\Support;
  * An amount of zeds written one way across the bank, the way the student's
  * language writes money (bank review, 2026-10-29: the bank showed "Ƶ 2,269.91",
  * "2,269.91 ZEDS" and "Ƶ 0" side by side): en "Ƶ 1,234.56", es/de
- * "1.234,56 Ƶ", fr "1 234,56 Ƶ".
+ * "1.234,56 Ƶ", fr "1 234,56 Ƶ". A whole amount has no cents, "1.200 Ƶ"
+ * (Daniel, 2026-12-29: «evita los decimales en todo»).
  */
 class Money
 {
@@ -38,7 +39,7 @@ class Money
     {
         [$decimal, $thousands, $before] = self::STYLES[$locale ?? app()->getLocale()] ?? self::STYLES['en'];
         $value = round((float) $amount, 2);
-        $number = number_format(abs($value), 2, $decimal, $thousands);
+        $number = number_format(abs($value), $value === round($value) ? 0 : 2, $decimal, $thousands);
         $prefix = $value < 0 ? '−' : ($sign && $value > 0 ? '+' : '');
 
         return $before ? $prefix . 'Ƶ ' . $number : $prefix . $number . "\u{00A0}Ƶ";

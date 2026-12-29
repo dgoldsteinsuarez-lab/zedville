@@ -133,8 +133,8 @@ class ScheduledFinanceSidTest extends TestCase
             'description' => 'Monthly Salary Credit - test setup',
             'type' => 'credit',
             'category' => 'Income',
-            'amount' => 3952.40,
-            'balance' => 3952.40,
+            'amount' => 3950.0,
+            'balance' => 3950.0,
             'is_penalty' => false,
         ]);
 

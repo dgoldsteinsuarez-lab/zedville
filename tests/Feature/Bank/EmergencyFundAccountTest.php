@@ -42,7 +42,7 @@ class EmergencyFundAccountTest extends TestCase
             'is_penalty' => false,
         ]);
 
-        $expectedSavings = round(config('zedville.monthly_salary', 3952.40) * (config('zedville.emargency_fund_persentage', 20) / 100), 2);
+        $expectedSavings = round(config('zedville.monthly_salary', 3950.0) * (config('zedville.emargency_fund_persentage', 20) / 100), 2);
 
         $response = $this->actingAs($user)->post('/bank-account/emengercy-fund-account');
 

@@ -1047,17 +1047,16 @@
             renderItems();
         }
 
+        // a number the way the student's language writes it, with cents only when there are some (App\Support\Money)
+        const MONEY = @json(\App\Support\Money::style());
         function formatZed(amount) {
-            return Number(amount).toFixed(2);
+            const [whole, cents] = Number(amount).toFixed(2).split('.');
+            return whole.replace(/\B(?=(\d{3})+(?!\d))/g, MONEY.thou) + (cents === '00' ? '' : MONEY.dec + cents);
+        }
+        function zeds(amount) {
+            return MONEY.before ? 'Ƶ ' + formatZed(amount) : formatZed(amount) + '\u00A0Ƶ';
         }
 
-        // an amount the way the student's language writes money (App\Support\Money)
-        const MONEY = @json(\App\Support\Money::style());
-        function zeds(amount) {
-            const [whole, cents] = Number(amount).toFixed(2).split('.');
-            const number = whole.replace(/\B(?=(\d{3})+(?!\d))/g, MONEY.thou) + MONEY.dec + cents;
-            return MONEY.before ? 'Ƶ ' + number : number + '\u00A0Ƶ';
-        }
 
         const INITIAL_BALANCE = {{ $lastBalance }};
         let storeItems = @json($storeItems);

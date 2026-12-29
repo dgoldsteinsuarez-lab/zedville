@@ -29,7 +29,7 @@ return [
         ],
         [
             'text' => 'Erdbeeren: Eine 250-g-Schale kostet 1,50 Ƶ, eine 1-kg-Kiste 4,00 Ƶ. Leo braucht nur 250 g für einen Kuchen, und Erdbeeren werden nach zwei Tagen schlecht. Was kauft er am besten?',
-            'options' => ['Die 250-g-Schale', 'Die 1-kg-Kiste, weil das Kilo günstiger ist', 'Vier 250-g-Schalen', 'Die 1-kg-Kiste, und den Rest wegwerfen'],
+            'options' => ['Die 250-g-Schale', 'Die 1-kg-Kiste, weil das Kilo günstiger ist', 'Vier 250-g-Schalen', 'Zwei 250-g-Schalen, für alle Fälle'],
             'why' => 'Die Kiste ist pro Kilo günstiger (4,00 Ƶ statt 6,00 Ƶ), aber Leo würde 4,00 Ƶ zahlen und 750 g wegwerfen. Mit der Schale für 1,50 Ƶ hat er genau, was er braucht.',
             'alt' => 'Eine 250-g-Schale Erdbeeren für 1,50 Ƶ und eine 1-kg-Kiste für 4,00 Ƶ.',
         ],

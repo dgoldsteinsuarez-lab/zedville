@@ -65,6 +65,7 @@
             ✓ {{ __('engagement.words_done') }}
             <span x-show="counted">{{ __('engagement.words_counted') }}</span>
         </p>
+        <div x-show="finished" x-cloak>@include('partials.finish')</div>
     </div>
 </div>
 

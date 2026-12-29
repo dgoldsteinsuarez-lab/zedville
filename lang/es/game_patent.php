@@ -23,13 +23,13 @@ return [
     'price_ask' => 'Mueve el precio. ¿Quién puede pagarlo?',
     'price_set' => 'La vendo por :price',
     'years_ask' => 'La patente dura',
-    'years_set' => 'La dejo en :years',
+    'years_set' => 'Elijo :years',
     'good' => 'Lo bueno',
     'bad' => 'Lo malo',
     'again' => 'Otra respuesta',
     'other' => 'Otra decisión',
     'inventor' => [
-        'name' => 'La inventas tú',
+        'name' => 'Inventas una medicina',
         'note' => 'Lo que cuesta inventar una medicina es real. Lo demás es un ejemplo.',
         'line' => '¡Funciona! ¿La compartes o la proteges?',
         'lesson' => 'Alguien tiene que pagar lo que cuesta inventar.',
@@ -42,7 +42,7 @@ return [
             'share' => ['Regalarla a todos', 'Cualquier fábrica puede hacerla.'],
         ],
         'outcomes' => [
-            'low' => ['title' => 'No recuperas tu dinero', 'good' => 'Con tu precio, la tienen :has de cada 20 personas.', 'bad' => 'Recuperas :back de los 1.000. No queda dinero para la próxima medicina.'],
+            'low' => ['title' => 'No recuperas tu dinero', 'good' => 'Con tu precio, la tienen :has de cada 20 personas.', 'bad' => 'Recuperas :back de los 1.000 millones que gastaste. No queda dinero para la próxima medicina.'],
             'fair' => ['title' => 'Recuperas tu dinero', 'good' => 'Hay dinero para la próxima medicina, y la tienen :has de cada 20 personas.', 'bad' => ':without de cada 20 no pueden pagarla. Esperan a que acabe la patente.'],
             'high' => ['title' => 'Ganas una fortuna', 'good' => 'Hay dinero para varias medicinas nuevas.', 'bad' => ':without de cada 20 no pueden pagarla, y muchos se preguntan si es justo.', 'bad_hy' => ':without de cada 20 no pueden pagarla.'],
             'secret' => ['title' => 'Dos años después, alguien la copia', 'good' => 'Durante dos años solo la vendiste tú.', 'bad' => 'Otro laboratorio analizó una pastilla. Has recuperado 300 millones de Ƶ de los 1.000.'],
@@ -72,10 +72,10 @@ return [
         ],
     ],
     'years' => [
-        'name' => 'Escribes la regla',
+        'name' => 'Decides cuánto dura una patente',
         'note' => 'Estos números son un ejemplo.',
         'line' => '¿Cuántos años debe durar una patente?',
-        'lesson' => 'Muy corta: nadie inventa. Muy larga: pocos pueden pagar.',
+        'lesson' => 'Si la patente es muy corta, casi nadie inventa. Si es muy larga, pocos pueden pagar la medicina.',
         'story' => 'Todos los países usarán tu regla. Mientras dura la patente, la medicina es cara; después la puede hacer cualquiera.',
         'story_hy' => 'Todos los países usarán tu regla.',
         'outcomes' => [

@@ -39,10 +39,10 @@ return [
             'alt' => 'Sara\'s pay slip for March at the Zedville Café: 160 hours at Ƶ 10.00, gross pay Ƶ 1,600.00, income tax −Ƶ 192.00, social security contributions −Ƶ 128.00, total deductions −Ƶ 320.00, net pay Ƶ 1,280.00.',
         ],
         [
-            'text' => 'From the Intermediate on, Zedville\'s youth tax withholds 2% of your salary on payday. Your salary is Ƶ 3,952.40. How much is withheld, and how much is left?',
-            'options' => ['Ƶ 79.05 withheld: Ƶ 3,873.35 left', 'Ƶ 7.90 withheld: Ƶ 3,944.50 left', 'Ƶ 790.48 withheld: Ƶ 3,161.92 left', 'Ƶ 79.05 withheld: Ƶ 4,031.45 left'],
-            'why' => '2% of Ƶ 3,952.40 is Ƶ 3,952.40 × 0.02 = Ƶ 79.05 (rounded). Ƶ 3,952.40 − Ƶ 79.05 = Ƶ 3,873.35.',
-            'alt' => 'Your Universal Bank current account on payday: Monthly Salary Credit +Ƶ 3,952.40, then the youth tax withheld (2%).',
+            'text' => 'From the Intermediate on, Zedville\'s youth tax withholds 2% of your salary on payday. Your salary is Ƶ 3,950. How much is withheld, and how much is left?',
+            'options' => ['Ƶ 79 withheld: Ƶ 3,871 left', 'Ƶ 7.90 withheld: Ƶ 3,942.10 left', 'Ƶ 790 withheld: Ƶ 3,160 left', 'Ƶ 79 withheld: Ƶ 4,029 left'],
+            'why' => '2% of Ƶ 3,950 is Ƶ 3,950 × 0.02 = Ƶ 79. Ƶ 3,950 − Ƶ 79 = Ƶ 3,871.',
+            'alt' => 'Your Universal Bank current account on payday: Monthly Salary Credit +Ƶ 3,950, then the youth tax withheld (2%).',
         ],
         [
             'text' => 'Next month, Sara\'s gross pay goes up to Ƶ 1,800.00, and her deductions stay the same share of her gross pay. What will her net pay be?',

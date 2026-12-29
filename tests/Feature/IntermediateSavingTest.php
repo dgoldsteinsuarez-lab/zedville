@@ -86,7 +86,7 @@ class IntermediateSavingTest extends TestCase
         $this->actingAs($user)->post(route('bank.fund_percent'), ['percent' => 33])->assertSessionHasErrors('percent');
 
         app(BankController::class)->creditMonthlySalary($user->id);
-        $this->assertSame(1383.34, $this->fundTransfer($user));   // 35% of Ƶ 3,952.40
+        $this->assertSame(1382.50, $this->fundTransfer($user));   // 35% of Ƶ 3,950
     }
 
     public function test_none_at_all_is_a_choice_too(): void
@@ -105,7 +105,7 @@ class IntermediateSavingTest extends TestCase
         $this->actingAs($user)->post(route('bank.fund_percent'), ['percent' => 35])->assertForbidden();
         app(BankController::class)->creditMonthlySalary($user->id);
 
-        $this->assertSame(790.48, $this->fundTransfer($user));
+        $this->assertSame(790.0, $this->fundTransfer($user));
     }
 
     /** From the Intermediate (2026-11-08), and since the plan costs a third at every level (2026-11-15). */

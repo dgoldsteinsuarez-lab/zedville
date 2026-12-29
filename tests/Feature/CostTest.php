@@ -85,7 +85,7 @@ class CostTest extends TestCase
     public function test_the_sums_are_right_and_are_the_ones_the_texts_tell(): void
     {
         $student = $this->student();
-        // 40 hours of lessons and 5 of homework (Daniel), a month of 4.33 weeks and the salary of everyone: 3,952.40 ÷ 195
+        // 40 hours of lessons and 5 of homework (Daniel), a month of 4.33 weeks and the salary of everyone: 3,950 ÷ 195
         $this->assertSame([45, 195, 20], [array_sum(Cost::WEEK), Cost::month(), Cost::hour($student)]);
         // the far shop saves less than an hour of study is worth: "next door" is the right answer
         $this->assertLessThan(Cost::hour($student), Cost::SHOES['near'] - Cost::SHOES['far']);
@@ -99,7 +99,7 @@ class CostTest extends TestCase
             $has('nia_sub', 9, 30);
             $has('nia_say', 39);
             $has('asks.omar.say.two', 0, 15, 30);
-            $has('sum_n.hour', 20.27);
+            $has('sum_n.hour', 20.26);
             $has('hour_say', 20);
             $has('asks.shoes0.say.far', 60, 52);
             $has('asks.shoes0.say.save', 8);

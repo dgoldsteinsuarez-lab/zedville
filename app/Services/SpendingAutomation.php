@@ -576,7 +576,7 @@ class SpendingAutomation
      */
     public static function daysByMonth(SchoolClass $class, Carbon $from, Carbon $to): array
     {
-        $days = SchoolCalendar::classDays($class->grade, $class->sid, $from, $to);
+        $days = SchoolCalendar::classDays($class, $class->sid, $from, $to);
         $students = $days ? DB::table('users')->where('role', 4)->where('grade', $class->id)->pluck('id') : collect();
         $periods = $students->isEmpty() ? collect() : AutopilotPeriod::where('status', 'active')->whereIn('student_id', $students)
             ->where('start_date', '<=', $to->toDateString())->where('end_date', '>=', $from->toDateString())->get();

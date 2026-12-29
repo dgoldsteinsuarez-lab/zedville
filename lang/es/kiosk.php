@@ -47,7 +47,7 @@ return [
     'label' => ['taxes' => 'Impuestos', 'state' => 'El Estado paga', 'says' => 'Dice', 'weak' => 'Su punto débil', 'paper' => 'Su periódico'],
     'parties' => [
         'opportunity' => ['name' => 'Oportunidad', 'motto' => 'Las mismas reglas para todos', 'taxes' => 'Bajos', 'state' => 'Orden público, defensa, justicia y escuela básica', 'says' => 'Con más dinero propio, la gente crea empresas y empleo.', 'weak' => 'Quien tiene mala suerte recibe menos ayuda.'],
-        'solidarity' => ['name' => 'Solidaridad', 'motto' => 'Quien lo necesita, lo recibe', 'taxes' => 'Más altos, sobre todo para quien gana más', 'state' => 'También sanidad, vivienda y ayudas', 'says' => 'Sin ayuda, no todos empiezan desde el mismo sitio.', 'weak' => 'Cuesta más y puede frenar a quien invierte.'],
+        'solidarity' => ['name' => 'Solidaridad', 'motto' => 'Quien lo necesita, lo recibe', 'taxes' => 'Más altos, sobre todo para quien gana más', 'state' => 'Todo eso y, además, sanidad, vivienda y ayudas', 'says' => 'Sin ayuda, no todos empiezan desde el mismo sitio.', 'weak' => 'Cuesta más y puede frenar a quien invierte.'],
     ],
     'papers' => ['free' => 'Zedville Libre', 'public' => 'Zedville Público', 'daily' => 'El Diario de Zedville'],
     // the trick, and what to ask to see it
@@ -209,11 +209,11 @@ return [
             'why' => 'Da el precio y lo que dice cada partido, sin opinar.',
             'others' => ['free' => 'El tren empieza a pagarse solo', 'public' => 'Ir a trabajar vuelve a ser más caro'],
         ],
-        'police' => [
-            'head' => 'Calles más seguras, personas más libres',
-            'lines' => ['En mayo empiezan 200 policías nuevos.', '{Orden y justicia: para eso está el Estado.}'],
-            'why' => 'Para Oportunidad, el Estado está para el orden, la defensa y la justicia.',
-            'others' => ['public' => 'Más policía, la misma pobreza', 'daily' => 'En mayo empiezan 200 policías nuevos'],
+        'pool' => [
+            'head' => 'Una piscina mejor, sin más impuestos',
+            'lines' => ['Una empresa privada llevará la piscina municipal desde mayo.', '{El Estado, solo para lo necesario. Lo demás lo hacen mejor las empresas.}'],
+            'why' => 'Los dos partidos pagan la policía y los jueces. Pero solo Oportunidad quiere que el Estado haga poco más que eso.',
+            'others' => ['public' => 'La piscina era de todos. ¿Y ahora?', 'daily' => 'Una empresa llevará la piscina municipal desde mayo'],
         ],
         'wage' => [
             'head' => 'Un sueldo para poder vivir',

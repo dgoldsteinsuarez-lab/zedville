@@ -56,10 +56,49 @@ class DashboardTodoAndSkippedSurveyTest extends TestCase
             'completed_at' => now(), 'created_at' => now(), 'updated_at' => now(),
         ]);
 
-        $activities = $this->actingAs($student)->get(route('dashboard'))->assertOk()->viewData('activities');
+        $activities = array_merge(...array_column($this->actingAs($student)->get(route('dashboard'))->assertOk()->viewData('activities'), 'items'));
 
         $this->assertSame(['Emergency Fund'], array_column($activities, 'title'));
         $this->assertSame(now()->addDays(7)->toDateString(), $activities[0]['date']);   // not "Overdue"
+    }
+
+    /** Daniel, 2026-12-29: «ya hice la donación y abrí el fondo de emergencia, pero aún aparece como hacer». */
+    public function test_an_open_emergency_fund_and_a_running_donation_leave_the_list(): void
+    {
+        $student = $this->student();
+        $this->event($student, 'Emergency Fund');
+        $this->event($student, 'Monthly Donation');
+        $this->event($student, 'Needs, Wants & Savings Match');
+        $titles = fn () => array_column(array_merge(...array_column($this->actingAs($student)->get(route('dashboard'))->assertOk()->viewData('activities'), 'items')), 'title');
+        $this->assertCount(3, $titles());
+
+        // done in another month, or before the class had them: no completion of this month says so
+        DB::table('bank_accounts')->updateOrInsert(['student_id' => $student->id], ['sid' => '1', 'is_open_emergency_account' => 1]);
+        \App\Models\Transfer::create(['user_id' => $student->id, 'sid' => '1', 'from_account' => 'Current Account', 'account_number' => '1234-5678-9012', 'beneficiary_name' => 'Animal Shelter',
+            'amount' => 160, 'type' => 'recurring', 'kind' => \App\Services\DonationService::KIND, 'status' => 'scheduled', 'start_date' => now(), 'end_date' => now()->addMonths(3), 'frequency' => 'monthly']);
+        $this->assertCount(1, $titles());
+    }
+
+    /** Daniel, 2026-12-29: «debería verse claramente qué actividades son obligatorias y cuáles optativas». */
+    public function test_the_required_activities_and_the_optional_ones_are_two_lists(): void
+    {
+        $student = $this->student();
+        foreach (['game-world', 'game-mine', 'game-pact', 'game-hours', 'game-cost', 'game-later'] as $title) {
+            $this->event($student, $title);
+        }
+        foreach (['talk-party', 'talk-match'] as $title) {
+            DB::table('calendar_events')->where('id', $this->event($student, $title))->update(['position' => 'optional']);
+        }
+
+        $page = $this->actingAs($student)->get(route('dashboard'))->assertOk()->assertSeeInOrder(['Activities to do', 'zv-todo--required', 'Required', 'zv-todo--optional', 'Optional'], false);
+        $lists = $page->viewData('activities');
+        // six lines in all, and the Optional ones always have one
+        $this->assertSame([5, 1, 1, 1], [count($lists['required']['items']), $lists['required']['more'], count($lists['optional']['items']), $lists['optional']['more']]);
+        $page->assertSee('and 1 more');
+
+        DB::table('calendar_events')->where('position', 'required')->delete();
+        $lists = $this->get(route('dashboard'))->assertDontSee('id="zv-todo-required"', false)->viewData('activities');
+        $this->assertSame(['optional'], array_keys($lists));
     }
 
     /** Daniel, 2026-10-25: "no puede clicar sobre actividades e ir a la actividad". */
@@ -79,7 +118,7 @@ class DashboardTodoAndSkippedSurveyTest extends TestCase
         }
 
         $response = $this->actingAs($student)->get(route('dashboard'))->assertOk();
-        $links = array_column($response->viewData('activities'), 'url', 'title');
+        $links = array_column(array_merge(...array_column($response->viewData('activities'), 'items')), 'url', 'title');
 
         $this->assertCount(4, $links);
         $this->assertSame(route('education.educational_finance_department', ['open' => 'emergency-fund']), $links['Emergency Fund']);
@@ -87,6 +126,18 @@ class DashboardTodoAndSkippedSurveyTest extends TestCase
         $this->assertSame(route('task.page', ['task' => 'task-2']), $links['Budget Calculations']);
         $this->assertSame(route('library.page', ['key' => 'task-5']), $links['Introduction to Banking']);
         $response->assertSee('href="' . route('task.page', ['task' => 'task-2']) . '"', false);
+    }
+
+    public function test_every_finhero_task_has_a_name_a_student_understands(): void
+    {
+        foreach (['es', 'fr', 'de'] as $locale) {
+            app()->setLocale($locale);
+            foreach (\App\Support\FinheroTaskCatalog::TASKS as [$name]) {
+                $this->assertNotSame($name, \App\Support\CalendarTitle::forStudent('task-' . $name), "$locale: $name");
+            }
+        }
+        app()->setLocale('en');
+        $this->assertSame('Budget Reality Check', \App\Support\CalendarTitle::forStudent('task-IT TASK 4 Budgeting'));
     }
 
     public function test_a_survey_skipped_in_activation_can_still_be_taken_for_that_month(): void

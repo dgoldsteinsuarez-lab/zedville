@@ -50,8 +50,8 @@ return [
     'same_q' => 'Qui en sait le plus une semaine après ?',
     'who' => ['mei' => 'Mei', 'ben' => 'Ben', 'both' => 'Autant tous les deux'],
     'after' => ['now' => 'Après 5 minutes', 'later' => 'Une semaine après'],
-    'same_says' => 'Relire gagne aujourd’hui. Se rappeler sans regarder gagne à la longue.',
-    'same_says_hy' => 'Se rappeler sans regarder gagne à la longue.',
+    'same_says' => 'Relire marche mieux aujourd’hui. Écrire ce dont on se souvient marche mieux à la longue.',
+    'same_says_hy' => 'Écrire ce dont on se souvient marche mieux à la longue.',
 
     'habits' => 'Tes heures sont-elles efficaces ?',
     'habits_sub' => 'Touche ce que tu fais presque toujours.',
@@ -71,10 +71,10 @@ return [
     'all_done_hy' => 'Tu fais déjà tout : apprends-le à quelqu’un.',
 
     'free' => 'Autant en moins de temps',
-    'free_sub' => 'Si tes révisions étaient aussi efficaces que celles de Ben, :study deviendraient :less.',
+    'free_sub' => 'En révisant comme Ben, ce qui te prend :study te prendrait :less.',
     'free_have' => 'Tu révises déjà comme Ben : ce que tu fais en :study prendrait :more à Mei.',
-    'free_left' => ':n libres chaque semaine. Pour quoi faire ?',
-    'free_left_hy' => ':n libres chaque semaine : pour quoi faire ?',
+    'free_left' => 'Que ferais-tu avec :n de plus par semaine ?',
+    'free_left_hy' => 'Que ferais-tu avec :n de plus par semaine ?',
     'for' => ['sleep' => 'Dormir plus', 'sport' => 'Faire du sport', 'new' => 'Apprendre autre chose', 'friends' => 'Voir des amis'],
 
     'card' => 'Ta semaine',

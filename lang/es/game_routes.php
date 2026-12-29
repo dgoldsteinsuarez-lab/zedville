@@ -39,10 +39,10 @@ return [
         'nuts' => ['TR' => 'Dos de cada tres del mundo son de aquí.', 'US' => 'Crecen casi todas en Oregón.', 'IT' => 'Las del Piamonte son famosas.'],
         'cotton' => ['BR' => 'El país que más algodón vende.', 'BJ' => 'Es lo que más vende este país.', 'IN' => 'Está al lado.'],
         'dye' => ['CN' => 'Índigo hecho en una fábrica.', 'IN' => 'Índigo de una planta, como antes.'],
-        'zip' => ['CN' => 'La más barata.', 'JP' => 'YKK: ¿lo pone en la tuya?'],
+        'zip' => ['CN' => 'La más barata.', 'JP' => 'Las fabrica YKK: ¿lo pone en la tuya?'],
         'chip' => ['KR' => 'Más barato, pero un día más.', 'TW' => 'Hace 7 de cada 10 de los más avanzados.'],
         'screen' => ['CN' => 'Más barata, pero un día más.', 'KR' => 'Más cara, pero llega antes.'],
-        'magnets' => ['CN' => 'Hace 94 de cada 100 del mundo.', 'JP' => 'De los pocos que también los hacen.'],
+        'magnets' => ['CN' => 'Hace 94 de cada 100 del mundo.', 'JP' => 'Uno de los pocos países que también los hacen.'],
     ],
     'buy' => 'Comprar',
 
@@ -56,7 +56,7 @@ return [
 
     // todo comprado
     'ready' => '¡Todo comprado!',
-    'slowest' => 'Las partes viajan a la vez: manda la más lenta.',
+    'slowest' => 'Las partes viajan a la vez: hay que esperar a la más lenta.',
     'change' => 'Toca una parte para cambiarla.',
     'on_time' => 'Llega el día :n, a tiempo.',
     'late' => 'Llega :n días tarde: te pagan un :less menos.',
@@ -74,11 +74,11 @@ return [
     ],
     'safe' => [
         'lipstick' => 'Tus tubos no pasan por allí. Comprar cerca te costó más, y hoy te protege.', 'lipstick_hy' => 'Tus tubos no pasan por allí.',
-        'jeans' => 'El tuyo no viene de la India: sigue su camino.', 'phone' => 'Los tuyos vienen de Japón. Pagaste :two más, y hoy tu móvil sigue adelante.', 'phone_hy' => 'Los tuyos vienen de Japón.',
+        'jeans' => 'Tu algodón no viene de la India: sigue su camino.', 'phone' => 'Tus imanes vienen de Japón. Pagaste :two más, y hoy tu móvil sigue adelante.', 'phone_hy' => 'Tus imanes vienen de Japón.',
     ],
     'do' => '¿Qué haces?',
     'choices' => [
-        'lipstick' => ['wait' => 'Esperar al barco', 'plane' => 'Enviarlos en avión'], 'spread' => ['pay' => 'Pagar el nuevo precio', 'fewer' => 'Poner menos avellanas'],
+        'lipstick' => ['wait' => 'Esperar al barco', 'plane' => 'Enviar los tubos en avión'], 'spread' => ['pay' => 'Pagar el nuevo precio', 'fewer' => 'Poner menos avellanas'],
         'jeans' => ['wait' => 'Esperar a la India', 'recycled' => 'Usar algodón reciclado'], 'phone' => ['wait' => 'Esperar el permiso', 'design' => 'Diseñar un móvil sin imanes'],
     ],
     'buy_in' => ['BR' => 'Comprar en Brasil', 'JP' => 'Comprar en Japón', 'TR' => 'Comprar en Turquía', 'US' => 'Comprar en Estados Unidos'],
@@ -103,8 +103,8 @@ return [
     'earn' => '¡Ganas :zeds!',
     'lose' => 'Pierdes :zeds',
     'rows' => ['pays' => 'La tienda paga', 'late' => 'Por llegar tarde', 'work' => 'La fábrica', 'parts' => 'Las partes', 'event' => 'El imprevisto'],
-    'best' => 'Se podía llegar a :zeds. ¿Lo intentas otra vez?',
-    'best_hy' => 'Se podía llegar a :zeds.',
+    'best' => 'Se podían ganar :zeds. ¿Lo intentas otra vez?',
+    'best_hy' => 'Se podían ganar :zeds.',
     'most' => 'No se podía ganar más.',
 
     // un solo país

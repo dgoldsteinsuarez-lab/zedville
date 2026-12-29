@@ -29,7 +29,7 @@ return [
         ],
         [
             'text' => 'Fresas: una tarrina de 250 g cuesta 1,50 Ƶ y una caja de 1 kg, 4,00 Ƶ. Leo solo necesita 250 g para un pastel, y las fresas se estropean en dos días. ¿Qué le conviene comprar?',
-            'options' => ['La tarrina de 250 g', 'La caja de 1 kg, porque el kilo sale más barato', 'Cuatro tarrinas de 250 g', 'La caja de 1 kg, y tirar lo que no use'],
+            'options' => ['La tarrina de 250 g', 'La caja de 1 kg, porque el kilo sale más barato', 'Cuatro tarrinas de 250 g', 'Dos tarrinas de 250 g, por si acaso'],
             'why' => 'La caja sale más barata por kilo (4,00 Ƶ frente a 6,00 Ƶ), pero Leo pagaría 4,00 Ƶ y tiraría 750 g. Con la tarrina de 1,50 Ƶ tiene justo lo que necesita.',
             'alt' => 'Una tarrina de fresas de 250 g por 1,50 Ƶ y una caja de 1 kg por 4,00 Ƶ.',
         ],

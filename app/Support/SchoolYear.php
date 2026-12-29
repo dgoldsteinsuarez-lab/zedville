@@ -102,6 +102,17 @@ class SchoolYear
         return Carbon::create(2000, $month, 1)->locale($locale ?? app()->getLocale())->isoFormat('MMMM');
     }
 
+    /**
+     * "From December to December" is a whole year, that ends the month before; as it was, it was a year of one month with
+     * eleven of holidays (Daniel, 2026-12-29). $months: a school's or a Grade's, before it is saved.
+     */
+    public static function whole(object $months): void
+    {
+        if ($months->start_month && (int) $months->start_month === (int) $months->end_month) {
+            $months->end_month = self::wrap((int) $months->start_month - 1);
+        }
+    }
+
     private static function wrap(int $month): int
     {
         return ($month - 1 + 120) % 12 + 1;

@@ -186,7 +186,7 @@ return [
         'more' => 'MORE',
         'less' => 'LESS',
         'exactly_right' => 'EXACTLY RIGHT',
-        'diff_question' => 'The 50/30/20 rule says :category should be :ideal zeds (:pct%). Your actual :category is :actual zeds. What is the difference?',
+        'diff_question' => 'The 50/30/20 rule says :category should be :pct% of your salary. Your actual :category is :actual zeds. How many zeds is the difference?',
         'diff_hint' => 'Subtract the smaller from the bigger: :big − :small',
         'diff_tag' => ':emoji :category: Ideal vs Actual',
         'dir_question_needs' => 'Are you spending MORE or LESS on Needs than the 50/30/20 rule recommends?',

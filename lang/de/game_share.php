@@ -2,15 +2,15 @@
 
 // „Hinter der Aktie“, das Spiel mit den Nachrichten und neun Unternehmen, die beieinander einkaufen (App\Support\Shares).
 return [
-    'pick' => 'Eine Nachricht kommt. Wer steigt, und wer fällt?',
-    'pick_hy' => 'Wer steigt, und wer fällt?',
+    'pick' => 'Eine Nachricht kommt: Welche Aktien steigen, welche fallen?',
+    'pick_hy' => 'Welche Aktien steigen, welche fallen?',
     'pick_sub' => 'Eine Aktie ist ein kleines Stück eines Unternehmens. Sie ist mehr wert, wenn die Leute glauben, dass das Unternehmen mehr verdienen wird.',
     'pick_sub_hy' => 'Eine Aktie ist ein kleines Stück eines Unternehmens.',
     'table' => 'Niemand kennt die Nachricht von morgen. Deshalb verteilen viele ihr Geld auf mehrere Unternehmen.',
     'table_hy' => 'Niemand kennt die Nachricht von morgen: Verteile dein Geld.',
     'news' => 'Nachricht',
     'buys' => 'kauft bei',
-    'ask' => 'Was macht die Aktie?',
+    'ask' => 'Was passiert mit dem Preis der Aktie?',
     'up' => 'Steigt',
     'down' => 'Fällt',
     'same' => 'Kaum verändert',
@@ -20,7 +20,7 @@ return [
     'no_down' => 'Nein, sie fällt.',
     'rest' => 'Alle Unternehmen ansehen',
     'tap' => 'Tippe auf ein Unternehmen: Warum bewegt es sich?',
-    'why_same' => 'Diese Nachricht betrifft es kaum.',
+    'why_same' => 'Diese Nachricht ändert am Gewinn kaum etwas.',
     'other' => 'Eine andere Nachricht',
     'approx' => 'An der echten Börse zählt auch, was die Leute schon erwartet haben.',
     'companies' => [
@@ -39,7 +39,7 @@ return [
             'name' => 'Alle wollen KI',
             'line' => 'Dutzende Rechenzentren für künstliche Intelligenz werden gebaut.',
             'why' => [
-                'fab' => 'Es stellt diese Chips her, und seine Fabrik ist ausgelastet.',
+                'fab' => 'Es stellt die Chips für die KI her, und seine Fabrik ist ausgelastet.',
                 'phone' => 'Die Speicherchips gehen an die KI. Die übrigen für die Handys kosten mehr.',
                 'power' => 'Ein KI-Rechenzentrum kann so viel Strom verbrauchen wie 100.000 Haushalte.',
                 'cloud' => 'Mehr Leute bezahlen für seine KI.',
@@ -70,7 +70,7 @@ return [
         ],
         'magnets' => [
             'name' => 'Ein Land verkauft keine Magnete mehr',
-            'line' => 'Fast alle starken Magnete kommen von dort.',
+            'line' => 'Dieses Land macht fast alle starken Magnete der Welt.',
             'notes' => [
                 'magnet' => 'Sie steht in einem anderen Land.',
             ],
@@ -78,7 +78,7 @@ return [
                 'car' => 'Ohne Magnete kein Motor: Die Fabrik steht still.',
                 'magnet' => 'Sie steht in einem anderen Land: Jetzt wollen alle bei ihr kaufen.',
                 'phone' => 'Im Lautsprecher und in der Kamera stecken kleine Magnete.',
-                'mine' => 'Sie hat, was man für Magnete braucht, und kaum eine andere hat es.',
+                'mine' => 'Sie fördert die Metalle für Magnete, und das tun nur wenige Minen.',
                 'power' => 'In seinen Windrädern stecken die Magnete schon.',
                 'design' => 'Ein Chip hat keine Magnete.',
             ],
@@ -96,7 +96,7 @@ return [
                 'phone' => 'Es kann nicht alle bestellten Handys bauen.',
                 'design' => 'Es gibt wenige Chips, also verkauft es jeden teurer.',
                 'machine' => 'Alle wollen neue Chipfabriken bauen.',
-                'mine' => 'Weniger Magnete: Man braucht weniger von ihrem Metall.',
+                'mine' => 'Es werden weniger Magnete gemacht: Die Mine verkauft weniger Metall.',
                 'cloud' => 'Es wartet etwas länger auf seine neuen Computer.',
             ],
             'lesson' => 'Wenn etwas knapp ist, gewinnt, wer es hat. Und eine neue Fabrik braucht Jahre.',
@@ -106,13 +106,13 @@ return [
         ],
         'motor' => [
             'name' => 'Ein Motor ohne Seltene Erden',
-            'line' => 'Eine Automarke sagt: Unser nächster Motor braucht keine.',
+            'line' => 'Der nächste Motor einer Automarke braucht keine Seltenen Erden, die Metalle in starken Magneten.',
             'notes' => [
                 'car' => 'Das ist die Marke mit dem neuen Motor.',
             ],
             'why' => [
                 'mine' => 'Ihre besten Kunden kaufen vielleicht nicht mehr.',
-                'car' => 'Der Motor wird billiger, und fehlende Magnete halten die Marke nicht mehr auf.',
+                'car' => 'Der Motor wird billiger, und die Marke hängt nicht mehr von Magnetverkäufern ab.',
                 'magnet' => 'Der neue Motor braucht ihre Magnete nicht.',
             ],
             'lesson' => 'Eine Erfindung kann einem anderen Unternehmen die Kunden nehmen.',
@@ -121,9 +121,9 @@ return [
         ],
         'mine' => [
             'name' => 'Eine riesige Mine',
-            'line' => 'In einem anderen Land öffnet eine Mine mit Seltenen Erden für fünfzig Jahre.',
+            'line' => 'Eine neue Mine im Ausland hat Seltene Erden für fünfzig Jahre, die Metalle für Magnete.',
             'notes' => [
-                'mine' => 'Das ist die alte Mine.',
+                'mine' => 'Das ist die alte Mine, nicht die neue.',
             ],
             'why' => [
                 'mine' => 'Jetzt gibt es zwei Verkäufer, und der Preis sinkt.',

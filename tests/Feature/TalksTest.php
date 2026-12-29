@@ -112,14 +112,16 @@ class TalksTest extends TestCase
     {
         $figures = fn ($scene) => collect(Talks::texts($scene, 'easy', 'en')['options']);
         // the pack that costs less per kilo or litre
-        $this->assertSame([["150\u{00A0}g", "Ƶ\u{00A0}1.50", "Ƶ\u{00A0}10.00/kg"], ["300\u{00A0}g", "Ƶ\u{00A0}2.40", "Ƶ\u{00A0}8.00/kg"]], array_column($figures('party')[0], 'tag'));
-        $this->assertEqualsWithDelta(10, 1.5 / .15, .001);
-        $this->assertEqualsWithDelta(8, 2.4 / .3, .001);
+        $this->assertSame([["Ƶ\u{00A0}1.20", "150\u{00A0}g", "Ƶ\u{00A0}8.00/kg"], ["Ƶ\u{00A0}2.70", "300\u{00A0}g", "Ƶ\u{00A0}9.00/kg"]], array_column($figures('party')[0], 'tag'));
+        $this->assertEqualsWithDelta(8, 1.2 / .15, .001);
+        $this->assertEqualsWithDelta(9, 2.7 / .3, .001);
+        $this->assertLessThan(2 * 2.7, 4 * 1.2);
+        $this->assertEqualsWithDelta(1.4, .7 / .5, .001);
         $this->assertEqualsWithDelta(1.27, 1.9 / 1.5, .005);
-        $this->assertSame("1,90\u{00A0}Ƶ", Talks::texts('match', 'easy', 'es')['options'][0][1]['tag'][1]);
-        $this->assertSame("1,5\u{00A0}L", Talks::texts('match', 'easy', 'es')['options'][0][1]['tag'][0]);
+        $this->assertSame("1,90\u{00A0}Ƶ", Talks::texts('match', 'easy', 'es')['options'][0][1]['tag'][0]);
+        $this->assertSame("1,5\u{00A0}L", Talks::texts('match', 'easy', 'es')['options'][0][1]['tag'][1]);
         // what fits in the budget, what is enough to pay, 25% off, a year of insurance
-        $this->assertSame([1, 1, 1], Talks::right('party'));
+        $this->assertSame([0, 1, 1], Talks::right('party'));
         $this->assertSame([5], $figures('match')[1][Talks::right('match')[1]]['money']);
         $this->assertSame("Ƶ\u{00A0}30", $figures('jacket')[0][Talks::right('jacket')[0]]['label']);
         $this->assertSame("Ƶ\u{00A0}72", $figures('bike')[0][Talks::right('bike')[0]]['label']);

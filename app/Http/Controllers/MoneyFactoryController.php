@@ -62,8 +62,8 @@ class MoneyFactoryController extends Controller
             'hybrid' => Hybrid::on(),
             'money' => Money::style(),
             'now' => now()->getTimestamp(), // the board runs on the server's clock
-            // the tracker's Finish: back to where the student came from before the Money Factory
-            'finishTo' => CameFrom::url($request, route('education.educational_finance_department'), ['/education/money-factory']),
+            // Finish: a mission of the class, to the Dashboard and what is left to do; else, back to where the student came from
+            'finishTo' => $missions->contains(fn ($m) => !$m->done) ? route('dashboard') : CameFrom::url($request, route('dashboard'), ['/education/money-factory']),
         ]);
     }
 
@@ -270,12 +270,12 @@ class MoneyFactoryController extends Controller
             'icon' => $activity['icon'],
             'advanced' => $activity['advanced'],
             'title' => EasyActivity::where('type', $type)->first()?->studentTitle() ?? __('money_tasks.' . $activity['key'] . '.title'),
-            'task' => $easy->forStudent($user, $type)->first(),
+            'task' => $task = $easy->forStudent($user, $type)->first(),
             'stage' => Activities::stage($type, (int) $user->id),
             'questions' => Activities::forPage(Activities::questions($type, (int) $user->id)),
             'hybrid' => Hybrid::on(),
             'ownCounts' => $this->ownCounts($request),
-            'finishTo' => CameFrom::url($request, $inBank ? route('bank.index') : route('education.money-factory')),
+            'finishTo' => $task ? route('dashboard') : CameFrom::url($request, $inBank ? route('bank.index') : route('education.money-factory')),
         ]);
     }
 

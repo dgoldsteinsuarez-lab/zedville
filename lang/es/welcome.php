@@ -13,7 +13,7 @@ return [
         'live' => 'Zedville TV · En directo',
         'headline' => 'Atención, :name. Zedville te necesita.',
         'sub' => 'El Ayuntamiento tiene un anuncio importante para ti. Y va a cambiar cómo ves el dinero.',
-        'play' => '▶ Escuchar el anuncio',
+        'play' => '▶ Ver el anuncio',
     ],
 
     'mayor' => [
@@ -49,7 +49,7 @@ return [
         'org' => 'Ayuntamiento de Zedville',
         'doc' => 'Notificación oficial de ciudadanía',
         'citizen_no' => 'Ciudadano/a nº :id',
-        'dear' => 'Querido/a :name:',
+        'dear' => 'Hola, :name:',
         'p1' => 'Tengo el placer de comunicarte que, a partir de hoy, eres <b>ciudadano/a de pleno derecho de Zedville</b>. Como todo ciudadano adulto, recibirás un salario mensual y serás responsable de gestionarlo: pagar tu vivienda, tu educación y tus facturas, alimentarte, moverte por la ciudad… y decidir qué haces con lo que te quede.',
         'p2' => 'No siempre será fácil. Habrá facturas que llegan puntuales, tentaciones en el centro comercial e imprevistos que nadie espera. Exactamente igual que en la vida real. La diferencia es que aquí puedes equivocarte, aprender y volver a intentarlo.',
         'table_title' => 'Tus ingresos y obligaciones mensuales',
@@ -86,11 +86,11 @@ return [
     ],
 
     'mission' => [
-        'stamp' => 'Briefing de misión',
-        'title' => ':name, tu misión: <span>dominar la vida adulta.</span>',
-        'sub' => 'Has sido elegido/a como nuevo/a ciudadano/a de Zedville. Recibirás un salario mensual para pagar todos tus gastos como estudiante. Cada decisión cuenta.',
+        'stamp' => 'Tu misión',
+        'title' => ':name, tu misión: <span>aprender a manejar tu dinero.</span>',
+        'sub' => 'Ya formas parte de Zedville. Recibirás un salario mensual para pagar todos tus gastos como estudiante. Cada decisión cuenta.',
         'card_city' => 'Ciudad de Zedville',
-        'card_id' => 'ID ciudadano',
+        'card_id' => 'Número en la ciudad',
         'card_salary' => 'Salario mensual',
         'stages_title' => 'Fases de la misión',
         'stages' => [
@@ -100,7 +100,7 @@ return [
             ['Crea tu perfil de consumo', '¿Qué comes, cómo te mueves, en qué gastas?'],
             ['Ciudadano/a activo/a', 'La ciudad entera se abre para ti.'],
         ],
-        'skills_title' => 'Habilidades que vas a subir de nivel · y para qué te servirán',
+        'skills_title' => 'Lo que vas a aprender · y para qué te servirá',
         'skills' => [
             ['📊', 'Presupuesto', 'En la vida real: llegar a fin de mes con tu primer sueldo y tu primer piso.'],
             ['🐷', 'Ahorro', 'En la vida real: tener un colchón para imprevistos y cumplir tus metas.'],
@@ -109,7 +109,7 @@ return [
             ['📈', 'Inversión', 'En la vida real: hacer crecer tu dinero y entender el riesgo.'],
             ['🛡️', 'Protección', 'En la vida real: leer un extracto, evitar fraudes y deudas que no puedes pagar.'],
         ],
-        'start' => 'INICIAR MISIÓN ▶',
+        'start' => 'EMPEZAR ▶',
         'time' => 'Fase 1 de 5 · Unos 10 minutos',
     ],
 ];

@@ -59,7 +59,7 @@ class Town
      */
     public static function month(Carbon $month, int $students, float $rise = 0.0, ?int $day = null): array
     {
-        $salary = (float) config('zedville.monthly_salary', 3952.40);
+        $salary = (float) config('zedville.monthly_salary', 3950);
         $groups = array_map(fn ($group) => [self::PEOPLE['workers'] / count(self::WORKERS), ...$group], self::WORKERS);
         array_push($groups, [self::PEOPLE['retired'], ...self::RETIRED], [self::PEOPLE['unemployed'], ...self::UNEMPLOYED], [$students, ...self::STUDENT]);
 

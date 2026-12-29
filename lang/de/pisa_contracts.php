@@ -34,8 +34,8 @@ return [
         ],
         [
             'text' => 'Mia möchte jeden Monat 5,00 Ƶ an ZedPaws spenden, einen Tierschutzverein. Welcher Weg ist sicher?',
-            'options' => ['Ein Dauerauftrag von ihrer Bank auf das Konto, das auf der offiziellen Website von ZedPaws steht', 'Ihre Kartennummer jemandem geben, der anruft und sagt, er sei von ZedPaws', 'Über einen Link in einer SMS von einer unbekannten Nummer bezahlen', 'Das Geld auf ein Konto schicken, das eine fremde Person in sozialen Netzwerken postet'],
-            'why' => 'Sicher spendest du über die offizielle Website der Organisation, die du selbst suchst, oder per Überweisung oder Dauerauftrag auf das Konto, das dort steht. So spendest du in Zedville an deine Organisation: mit einem Dauerauftrag bei Universal Bank.',
+            'options' => ['Ein Dauerauftrag von ihrer Bank auf das Konto, das auf der offiziellen Website von ZedPaws steht', 'Ihre Kartennummer der Person von ZedPaws geben, die bei ihr anruft', 'Über den Link in einer SMS bezahlen, die mit ZedPaws unterschrieben ist', 'Eine Überweisung auf das Konto aus einem Beitrag, den viele in sozialen Netzwerken teilen'],
+            'why' => 'Sicher spendest du über die offizielle Website der Organisation, die du selbst suchst, oder per Überweisung oder Dauerauftrag auf das Konto, das dort steht. Ein Anruf, eine SMS oder ein Beitrag kann den Namen der Organisation benutzen, ohne von ihr zu sein. So spendest du in Zedville an deine Organisation: mit einem Dauerauftrag bei Universal Bank.',
             'alt' => 'Die offizielle Website von ZedPaws, www.zedpaws.zv: Spenden per Überweisung auf das Konto ZV41 2000 7310.',
         ],
         [

@@ -134,13 +134,13 @@ class EasyActivityService
         return ['right' => $right, 'done' => $done, 'own' => $own];
     }
 
-    /** Done since this run of the activity started (not again next month). */
+    /** Done since the month this run of the activity started in (not again next month). */
     public function isDone(int $studentId, EasyActivity $activity): bool
     {
         return DB::table('activity_completions')
             ->where('student_id', $studentId)
             ->where('activity_type', $activity->key())
-            ->when($activity->from, fn ($q) => $q->where('completed_at', '>=', Carbon::parse($activity->from)->startOfDay()))
+            ->when($activity->from, fn ($q) => $q->where('completed_at', '>=', Carbon::parse($activity->from)->startOfMonth()))
             ->exists();
     }
 

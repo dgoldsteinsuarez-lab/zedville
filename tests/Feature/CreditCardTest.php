@@ -51,7 +51,7 @@ class CreditCardTest extends TestCase
         ZedDirecto::flush();
     }
 
-    private function student(string $level = 'Intermediate', float $money = 3952.40): User
+    private function student(string $level = 'Intermediate', float $money = 3950.0): User
     {
         $grade = Grade::create(['sid' => '1', 'name' => 'Grade ' . uniqid(), 'grade_level_id' => GradeLevel::where('name', $level)->value('id')]);
         $class = SchoolClass::create(['sid' => '1', 'name' => 'Class ' . uniqid(), 'grade_id' => $grade->id]);
@@ -134,7 +134,7 @@ class CreditCardTest extends TestCase
         $this->assertSame(['pending', 600.0], [CardStatement::where('user_id', $full->id)->value('status'), (float) CardStatement::where('user_id', $full->id)->value('balance')]);
         $this->setDay('2026-07-07');
         foreach ([$full, $minimum] as $student) {
-            LedgerService::post($student->id, 'credit', 'Income', 3952.40, 'Monthly Salary Credit', ['sid' => '1']);
+            LedgerService::post($student->id, 'credit', 'Income', 3950.0, 'Monthly Salary Credit', ['sid' => '1']);
             CreditCardService::settle($student);
         }
         $card = CreditCardService::card($full->id);

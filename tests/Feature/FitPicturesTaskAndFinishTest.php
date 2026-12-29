@@ -92,13 +92,13 @@ class FitPicturesTaskAndFinishTest extends TestCase
         $student = $this->student();
         $this->surveyDone($student);
         $activity = Activity::where('title', 'Birthday Party Budget')->first();
-        $department = route('education.educational_finance_department');
+        $dashboard = route('dashboard');
 
         foreach (['/spending-activities/omnivore?activity_id=' . $activity->id, '/spending-activities/spending-tracker/tech-hub?activity_id=' . $activity->id] as $url) {
             $this->actingAs($student)->get($url)->assertOk()
                 ->assertSee('onclick="zvOpenTask()">📋 Task</button>', false)
                 ->assertSeeInOrder(['Items in cart', 'id="cartItemCount"', 'id="checkoutTotal"'], false)
-                ->assertSeeInOrder(['class="zv-finish"', 'href="' . $department . '" class="themeBtn zv-finish-btn">Finish</a>',
+                ->assertSeeInOrder(['class="zv-finish"', 'href="' . $dashboard . '" class="themeBtn zv-finish-btn">Finish</a>',
                     'id="zvTask"', 'Low Spending · Activity 1 of 12', 'Birthday Party Budget', 'Your shopping list', '3 proteins', 'Goes to a Friend'], false)
                 ->assertDontSee('class="zv-task-go"', false); // no "Start shopping" while already shopping
         }
@@ -132,6 +132,6 @@ class FitPicturesTaskAndFinishTest extends TestCase
     public function test_needs_wants_and_savings_ends_with_finish(): void
     {
         $this->actingAs($this->student())->get(route('education.index'))->assertOk()
-            ->assertSee('href="' . route('education.educational_finance_department') . '" class="themeBtn zv-finish-btn">Finish</a>', false);
+            ->assertSee('href="' . route('dashboard') . '" class="themeBtn zv-finish-btn">Finish</a>', false);
     }
 }

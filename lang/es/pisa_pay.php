@@ -39,10 +39,10 @@ return [
             'alt' => 'La nómina de marzo de Sara en el Zedville Café: 160 horas a 10,00 Ƶ, salario bruto 1.600,00 Ƶ, impuesto sobre la renta −192,00 Ƶ, cotizaciones a la Seguridad Social −128,00 Ƶ, total deducciones −320,00 Ƶ, salario neto 1.280,00 Ƶ.',
         ],
         [
-            'text' => 'Desde el Intermedio, el impuesto joven de Zedville retiene el 2 % de tu sueldo cada día de cobro. Tu sueldo es de 3.952,40 Ƶ. ¿Cuánto se retiene y cuánto te queda?',
-            'options' => ['Se retienen 79,05 Ƶ: te quedan 3.873,35 Ƶ', 'Se retienen 7,90 Ƶ: te quedan 3.944,50 Ƶ', 'Se retienen 790,48 Ƶ: te quedan 3.161,92 Ƶ', 'Se retienen 79,05 Ƶ: te quedan 4.031,45 Ƶ'],
-            'why' => 'El 2 % de 3.952,40 Ƶ es 3.952,40 Ƶ × 0,02 = 79,05 Ƶ (redondeado). 3.952,40 Ƶ − 79,05 Ƶ = 3.873,35 Ƶ.',
-            'alt' => 'Tu cuenta corriente de Universal Bank el día de cobro: abono de nómina +3.952,40 Ƶ y después el impuesto joven (retención del 2 %).',
+            'text' => 'Desde el Intermedio, el impuesto joven de Zedville retiene el 2 % de tu sueldo cada día de cobro. Tu sueldo es de 3.950 Ƶ. ¿Cuánto se retiene y cuánto te queda?',
+            'options' => ['Se retienen 79 Ƶ: te quedan 3.871 Ƶ', 'Se retienen 7,90 Ƶ: te quedan 3.942,10 Ƶ', 'Se retienen 790 Ƶ: te quedan 3.160 Ƶ', 'Se retienen 79 Ƶ: te quedan 4.029 Ƶ'],
+            'why' => 'El 2 % de 3.950 Ƶ es 3.950 Ƶ × 0,02 = 79 Ƶ. 3.950 Ƶ − 79 Ƶ = 3.871 Ƶ.',
+            'alt' => 'Tu cuenta corriente de Universal Bank el día de cobro: abono de nómina +3.950 Ƶ y después el impuesto joven (retención del 2 %).',
         ],
         [
             'text' => 'El mes que viene, el salario bruto de Sara sube a 1.800,00 Ƶ y sus deducciones siguen siendo el mismo porcentaje de su bruto. ¿Cuál será su salario neto?',

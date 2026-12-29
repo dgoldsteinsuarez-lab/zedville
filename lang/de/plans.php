@@ -42,4 +42,9 @@ return [
     'saved_text_hy' => 'Dir bleiben mindestens :amount: Überweise sie in der Bank auf eins deiner Sparkonten.',
     // the plan of the month as an activity: its fine when it isn't chosen (MonthEndPenaltyService)
     'activity' => 'Monatsplan',
+    // the next step when the class has the monthly donation (2026-12-29)
+    'donate_title' => 'Und jetzt: Wähle eine Hilfsorganisation.',
+    'donate_text' => 'Jeden Monat gibst du ihr einen kleinen Teil deines Gehalts.',
+    'donate_go' => 'Hilfsorganisation wählen',
+    'donate_later' => 'Später',
 ];

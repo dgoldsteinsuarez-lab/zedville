@@ -52,7 +52,7 @@ return [
         'q_withholding' => '„Der Teil deines Gehalts, der an jedem Zahltag im Voraus für das Finanzamt einbehalten wird.“ Welches Wort ist das?',
         'q_refund' => '„Das Geld, das dir das Finanzamt zurückgibt, wenn du im Voraus mehr gezahlt hast, als du musstest.“ Welches Wort ist das?',
         'q_vat' => 'Du kaufst im City Mall ein T-Shirt. Ein Teil des Preises ist Mehrwertsteuer. Welche Art von Steuer ist die Mehrwertsteuer?',
-        'q_youth' => 'Deine Jugendsteuer wird von deinem Gehalt abgezogen: Sie hängt davon ab, was du verdienst. Welche Art von Steuer ist sie?',
+        'q_youth' => 'An jedem Zahltag wird ein Teil deines Gehalts für die Jugendsteuer einbehalten. Welche Art von Steuer ist sie?',
         'q_amount' => 'Dein Gehalt beträgt :salary. Wie viel wird an jedem Zahltag für deine Jugendsteuer (:rate) einbehalten?',
         'why_direct' => 'Direkt: Du zahlst sie selbst, nach dem, was du verdienst oder besitzt.',
         'why_indirect' => 'Indirekt: Du zahlst sie beim Einkaufen, und das Geschäft gibt sie an das Finanzamt weiter.',

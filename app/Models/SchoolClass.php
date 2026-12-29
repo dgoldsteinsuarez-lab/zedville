@@ -47,6 +47,7 @@ class SchoolClass extends Model
 
     protected static function booted()
     {
+        static::deleted(fn (self $class) => SchoolHoliday::where('class_id', $class->id)->delete());
         // its texts get simple or stop being so: the months of its automation that haven't begun go with them
         static::updated(function (self $class) {
             if ($class->wasChanged('language_level') && LanguageLevel::isSimple($class->getOriginal('language_level')) !== $class->readsSimply()) {

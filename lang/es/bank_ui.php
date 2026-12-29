@@ -160,6 +160,7 @@ return [
     'donation_set' => 'Programar la donación',
     'donation_move_to' => '¿A qué ONG quieres pasarla?',
     'donation_change' => 'Cambiar de ONG',
+    'donation_keep' => 'Seguir con :name',
     // the charity the class's automation is about this month (App\Services\DonationService::cause)
     'donation_cause' => 'La ONG del mes',
     'donation_invite' => 'La ONG del mes: :name. Puedes pasarle tu donación o dejarla como está.',

@@ -160,6 +160,7 @@ return [
     'donation_set' => 'Programmer le don',
     'donation_move_to' => 'À quelle association veux-tu le verser ?',
     'donation_change' => 'Changer d\'association',
+    'donation_keep' => 'Rester avec :name',
     // the charity the class's automation is about this month (App\Services\DonationService::cause)
     'donation_cause' => 'L\'association du mois',
     'donation_invite' => 'L\'association du mois : :name. Tu peux lui verser ton don ou le laisser tel quel.',

@@ -42,4 +42,9 @@ return [
     'saved_text_hy' => 'Te guardas al menos :amount: pásalos a tu ahorro en el banco.',
     // the plan of the month as an activity: its fine when it isn't chosen (MonthEndPenaltyService)
     'activity' => 'Plan del mes',
+    // the next step when the class has the monthly donation (2026-12-29)
+    'donate_title' => 'Y ahora, elige una ONG.',
+    'donate_text' => 'Cada mes le darás una pequeña parte de tu sueldo.',
+    'donate_go' => 'Elegir una ONG',
+    'donate_later' => 'Más tarde',
 ];

@@ -276,7 +276,7 @@
                 const v = Math.round((Number(n) || 0) * 100) / 100;
                 const [whole, cents] = Math.abs(v).toFixed(2).split('.');
                 const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, money.thou);
-                const s = grouped + money.dec + cents;
+                const s = grouped + (cents === '00' ? '' : money.dec + cents);
                 return (v < 0 ? '−' : '') + (money.before ? 'Ƶ ' + s : s + ' Ƶ');
             },
             fromKey() {

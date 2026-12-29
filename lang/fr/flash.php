@@ -82,6 +82,7 @@ return [
     'donation_paid' => 'Merci ! Ton premier don est parti : regarde ta boîte aux lettres.',
     'donation_first_failed' => 'Don programmé, mais tu n\'avais pas assez d\'argent aujourd\'hui : il sera réessayé le mois prochain.',
     'donation_moved' => 'Désormais, ton don va à « :name ».',
+    'donation_kept' => 'Ton don va toujours à :name.',
     'donation_no_cancel' => 'Le don mensuel ne peut pas être annulé, mais tu peux changer d\'association.',
     'charity_closed' => 'Cette association n\'accepte plus de dons : choisis-en une autre.',
     'fund_percent_saved' => 'C\'est fait : à partir du prochain salaire, :percent % ira sur ton livret d\'épargne de précaution.',

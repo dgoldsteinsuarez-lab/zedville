@@ -27,7 +27,7 @@ return [
         'holiday_add' => 'Añadir vacaciones',
         'holiday_remove' => 'Quitar estas vacaciones',
         // written by the school as it calls them; these are only suggested
-        'holiday_names' => ['Navidad', 'Carnaval', 'Semana Santa', 'Vacaciones de invierno', 'Vacaciones de primavera', 'Vacaciones de otoño', 'Eid al-Fitr', 'Eid al-Adha', 'Año Nuevo Lunar', 'Diwali'],
+        'holiday_names' => ['Vacaciones de invierno', 'Carnaval', 'Semana Santa', 'Vacaciones de primavera', 'Vacaciones de otoño', 'Eid al-Fitr', 'Eid al-Adha', 'Año Nuevo Lunar', 'Diwali'],
         'domain' => 'Correo del alumnado: después de la @',
         'domain_example' => 'Por ejemplo, micolegio.org',
         'no_domain' => 'Nuestro alumnado no tiene correo del centro',

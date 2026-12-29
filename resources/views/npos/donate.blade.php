@@ -556,7 +556,7 @@
             // Display the donated amount
             const amount = document.getElementById('donationAmount').value || '0.00';
             document.getElementById('donatedAmount').textContent = parseFloat(amount)
-                .toLocaleString(document.documentElement.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                .toLocaleString(document.documentElement.lang, { minimumFractionDigits: Math.round(amount * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 });
 
             checkoutForm.classList.add('hidden');
             thankYouScreen.classList.remove('hidden');

@@ -50,8 +50,8 @@ return [
     'same_q' => 'Who remembers more a week later?',
     'who' => ['mei' => 'Mei', 'ben' => 'Ben', 'both' => 'Both the same'],
     'after' => ['now' => 'After 5 minutes', 'later' => 'A week later'],
-    'same_says' => 'Reading again wins today. Remembering without looking wins in the long run.',
-    'same_says_hy' => 'Remembering without looking wins in the long run.',
+    'same_says' => 'Reading again works better today. Writing what you remember works better in the long run.',
+    'same_says_hy' => 'Writing what you remember works better in the long run.',
 
     'habits' => 'How much do your hours give?',
     'habits_sub' => 'Tap what you almost always do.',
@@ -71,10 +71,10 @@ return [
     'all_done_hy' => 'You do it all: teach it to somebody.',
 
     'free' => 'The same in less time',
-    'free_sub' => 'If your study gave as much as Ben’s, :study would be :less.',
+    'free_sub' => 'If you studied like Ben, what takes you :study would take :less.',
     'free_have' => 'You already study like Ben: Mei would need :more for your :study.',
-    'free_left' => ':n free every week. What for?',
-    'free_left_hy' => ':n free every week: what for?',
+    'free_left' => 'What would you do with :n more every week?',
+    'free_left_hy' => 'What would you do with :n more every week?',
     'for' => ['sleep' => 'Sleep more', 'sport' => 'Do sport', 'new' => 'Learn something new', 'friends' => 'Be with friends'],
 
     'card' => 'Your week',

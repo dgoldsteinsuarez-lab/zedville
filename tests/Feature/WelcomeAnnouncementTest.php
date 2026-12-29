@@ -43,7 +43,7 @@ class WelcomeAnnouncementTest extends TestCase
             ->assertSee('The Mayor of Zedville')
             ->assertSee('Lucia Ferrer')
             ->assertSee('Your rights')
-            ->assertSee('START MISSION')
+            ->assertSee('START ▶')
             ->assertSee(route('CitizenActivation.welcome.accept'), false);
     }
 
@@ -96,7 +96,7 @@ class WelcomeAnnouncementTest extends TestCase
         app()->setLocale('es');
 
         $this->assertSame('Atención, Lucia. Zedville te necesita.', __('welcome.tv.headline', ['name' => 'Lucia']));
-        $this->assertSame('INICIAR MISIÓN ▶', __('welcome.mission.start'));
+        $this->assertSame('EMPEZAR ▶', __('welcome.mission.start'));
         $this->assertCount(5, __('welcome.mission.stages'));
         $this->assertCount(6, __('welcome.mission.skills'));
     }

@@ -29,7 +29,7 @@ return [
     'again' => 'Une autre réponse',
     'other' => 'Une autre décision',
     'inventor' => [
-        'name' => 'Tu l’inventes',
+        'name' => 'Tu inventes un médicament',
         'note' => 'Ce que coûte l’invention d’un médicament est réel. Le reste est un exemple.',
         'line' => 'Ça marche ! Tu le partages ou tu le protèges ?',
         'lesson' => 'Il faut bien que quelqu’un paie pour inventer.',
@@ -42,7 +42,7 @@ return [
             'share' => ['L’offrir à tous', 'N’importe quelle usine peut le faire.'],
         ],
         'outcomes' => [
-            'low' => ['title' => 'Tu ne récupères pas ton argent', 'good' => 'À ton prix, :has personnes sur 20 l’ont.', 'bad' => 'Tu récupères :back sur 1 000. Il n’y a plus d’argent pour le prochain médicament.'],
+            'low' => ['title' => 'Tu ne récupères pas ton argent', 'good' => 'À ton prix, :has personnes sur 20 l’ont.', 'bad' => 'Tu récupères :back sur 1 000 millions dépensés. Il n’y a plus d’argent pour le prochain médicament.'],
             'fair' => ['title' => 'Tu récupères ton argent', 'good' => 'Il y a de l’argent pour le prochain médicament, et :has personnes sur 20 l’ont.', 'bad' => ':without sur 20 ne peuvent pas le payer. Elles attendent la fin du brevet.'],
             'high' => ['title' => 'Tu gagnes une fortune', 'good' => 'Il y a de l’argent pour plusieurs nouveaux médicaments.', 'bad' => ':without sur 20 ne peuvent pas le payer, et beaucoup se demandent si c’est juste.', 'bad_hy' => ':without sur 20 ne peuvent pas le payer.'],
             'secret' => ['title' => 'Deux ans plus tard, quelqu’un le copie', 'good' => 'Pendant deux ans, personne d’autre ne l’a vendu.', 'bad' => 'Un autre laboratoire a analysé un comprimé. Tu as récupéré 300 millions de Ƶ sur 1 000.'],
@@ -72,10 +72,10 @@ return [
         ],
     ],
     'years' => [
-        'name' => 'Tu écris la règle',
+        'name' => 'Tu décides de la durée d’un brevet',
         'note' => 'Ces chiffres sont un exemple.',
         'line' => 'Combien d’années doit durer un brevet ?',
-        'lesson' => 'Trop court : personne n’invente. Trop long : peu de gens peuvent payer.',
+        'lesson' => 'Si le brevet est trop court, presque personne n’invente. S’il est trop long, peu de gens peuvent payer le médicament.',
         'story' => 'Tous les pays suivront ta règle. Tant que le brevet dure, le médicament est cher ; ensuite, tout le monde peut le faire.',
         'story_hy' => 'Tous les pays suivront ta règle.',
         'outcomes' => [

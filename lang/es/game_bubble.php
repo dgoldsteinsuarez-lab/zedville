@@ -31,7 +31,7 @@ return [
     'fallen_say' => 'Hoy todos quieren vender y nadie quiere comprar.',
     'fallen_go' => 'Ver qué me queda',
 
-    'pop' => 'En un día, de :from a :to',
+    'pop' => 'En un día, Cometa pasa de :from a :to',
     'pop_rows' => ['began' => 'Empezaste con', 'now' => 'Ahora tienes'],
     'pop_say' => [
         'in' => 'Llegaste a ver :top en la pantalla. Una ganancia no es tuya hasta que vendes.',
@@ -53,7 +53,7 @@ return [
     'who_firm' => 'Una empresa sí vende cosas: con lo que gana puede pagar a todos sus dueños.',
     'who_firm_hy' => 'Una empresa sí vende cosas: pueden ganar todos sus dueños.',
 
-    'signs' => '¿Cuidado o buena señal?',
+    'signs' => 'Cinco mensajes: ¿cuidado o buena señal?',
     'signs_opts' => ['bad' => 'Cuidado', 'good' => 'Buena señal'],
     'signs_says' => [
         'sure' => '«Doblas tu dinero en una semana, garantizado».',
@@ -73,7 +73,7 @@ return [
     'signs_real' => 'En 2022, una persona muy famosa de Estados Unidos aceptó pagar 1,26 millones de dólares: anunció una criptomoneda sin decir que cobraba por hacerlo.',
     'signs_real_hy' => 'En 2022, una persona famosa pagó 1,26 millones de dólares por no decir que cobraba por un anuncio.',
 
-    'past' => 'Ya ha pasado de verdad',
+    'past' => 'Otras burbujas que estallaron de verdad',
     'past_says' => [
         'sea' => 'Las acciones de la Compañía de los Mares del Sur, en Londres, bajaron de 1.000 libras a menos de 200.',
         'sea_hy' => 'Una compañía de Londres bajó de 1.000 libras a menos de 200.',

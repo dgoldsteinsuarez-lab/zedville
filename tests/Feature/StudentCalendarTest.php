@@ -84,12 +84,12 @@ class StudentCalendarTest extends TestCase
                 'done' => false, 'done_on' => null, 'url' => route('education.money-factory') . '#missions'],
         ], array_values(array_filter(StudentCalendar::activities($student), fn ($a) => $a['required'])));
         $this->assertCount(2, StudentCalendar::activities($student));
-        $this->assertContains('Zedville mission: choose one', array_column($this->actingAs($student)->get(route('dashboard'))->viewData('activities'), 'title'));
+        $this->assertContains('Zedville mission: choose one', array_column(array_merge(...array_column($this->actingAs($student)->get(route('dashboard'))->viewData('activities'), 'items')), 'title'));
 
         $this->completed($student, $tokyo, '2026-11-03 09:00');
         $this->assertSame(['The story of money' => false, 'Visiting a pen friend in Tokyo' => true],
             collect(StudentCalendar::activities($student))->sortBy('title')->pluck('done', 'title')->all());
-        $titles = array_column($this->actingAs($student)->get(route('dashboard'))->viewData('activities'), 'title');
+        $titles = array_column(array_merge(...array_column($this->actingAs($student)->get(route('dashboard'))->viewData('activities'), 'items')), 'title');
         $this->assertNotContains('A weekend in Paris', $titles);
         $this->assertNotContains('Zedville mission: choose one', $titles);
     }

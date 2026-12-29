@@ -1,38 +1,45 @@
 {{-- A school's year and its holidays (App\Http\Controllers\Admin\SchoolCalendarController). Expects $school (SchoolDomain);
-     $holidaysOnly where the year is in a table of its own (School year and holidays). Also in Automation. --}}
+     $holidaysOnly where the year is in a table of its own (School year and holidays, a Grade's page), and $forGrade for what a
+     Grade's students have. Also in Automation. Each holiday is a line whose name, days and who has them - the whole school, a
+     grade or a class - are changed where they are, and the last line adds another (Daniel, 2026-12-29: "holidays should be in
+     the same page to manage each, improve how to manage"). --}}
 @php
     use App\Services\SchoolCalendar;
     use App\Support\SchoolYear;
 
+    $forGrade ??= null;
     $own = \App\Models\SchoolMonthSetting::where('school_id', $school->id)->first();
     $month = fn ($n) => date('F', mktime(0, 0, 0, (int) $n, 1));
-    $start = SchoolYear::startMonth(null, $school->id);
+    $start = SchoolYear::startMonth($forGrade, $school->id);
     $year = SchoolYear::startOfYear($start, now());
-    $length = SchoolCalendar::monthsInYear(null, $school->id);
-    $next = $year->copy()->addYear();
-    // this school year's, and the next one's as soon as there are some or it is about to begin
-    $holidays = SchoolCalendar::holidays($school->id, $year, $next->copy()->addYear()->subDay());
-    $years = collect([$year, $next])->filter(fn ($one, $i) => $i === 0 || now()->diffInDays($one) < 90 || $holidays->contains(fn ($h) => $h->end_date->gte($one)));
+    $length = SchoolCalendar::monthsInYear($forGrade, $school->id);
+    // this school year's and the next one's
+    $holidays = SchoolCalendar::holidays($school->id, $year, $year->copy()->addYears(2)->subDay(), $forGrade);
+    $grades = $forGrade ? collect([$forGrade->loadMissing('classes')]) : \App\Models\Grade::with('classes')->where('sid', $school->id)->orderBy('name')->get();
     $failed = (string) old('calendar_school') === (string) $school->id;
+    $failedLine = $failed ? (string) old('calendar_line') : null;
     $holidaysOnly = $holidaysOnly ?? false;
 @endphp
 @once
 <style>
     .zsc { border: 1px solid #DDE5E1; border-radius: 12px; padding: 14px 18px 16px; scroll-margin-top: 80px; } .zsc ~ .zsc { margin-top: 12px; }
-    .zsc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .zsc-row + .zsc-row, .zsc-row + .zsc-add { margin-top: 12px; }
-    .zsc h3 { margin: 0 0 10px; font-size: 17px; font-weight: 700; } .zsc b.zsc-what { flex: 0 0 150px; font-size: 14px; line-height: 1.4; }
-    .zsc select { width: auto; min-width: 140px; } .zsc-row form { display: contents; }
-    .zsc-day { display: inline-flex; align-items: center; gap: 8px; padding: 5px 6px 5px 12px; border-radius: 99px; background: #E3F1FB; color: #12395C; font-size: 14px; line-height: 1.4; }
-    .zsc-day.is-over { background: #EEF1F0; color: #4C5F58; } .zsc-day.is-own { padding-right: 12px; background: #FFF3DC; color: #6B3D00; }
-    .zsc-day button { width: 24px; height: 24px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .7); color: inherit; font-size: 16px; line-height: 1; } .zsc-day button:hover { background: #fff; }
-    .zsc-add { padding: 12px 14px; border-radius: 10px; background: #F5F8F7; display: flex; flex-wrap: wrap; align-items: end; gap: 10px 12px; } .zsc-add[hidden] { display: none; }
-    .zsc-add label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; } .zsc-add input { width: auto; } .zsc-add input[type=text] { width: 210px; }
+    .zsc h3 { margin: 0 0 10px; font-size: 17px; font-weight: 700; }
+    .zsc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; } .zsc-row form { display: contents; } .zsc-row select { width: auto; min-width: 140px; }
+    .zsc b.zsc-what { flex: 0 0 110px; font-size: 14px; line-height: 1.4; }
+    .zsc-line { display: grid; grid-template-columns: minmax(150px, 1.3fr) 150px 150px minmax(140px, 1fr) 150px; gap: 6px 10px; align-items: center; padding: 6px 0; border-top: 1px solid #E9EFEC; }
+    .zsc-line.is-head { padding: 0 0 4px; border: 0; font-size: 13px; font-weight: 600; color: #44564F; } .zsc-line.is-over { opacity: .65; }
+    .zsc-line.is-new { margin-top: 8px; padding: 10px 12px; border: 0; border-radius: 10px; background: #F1F8F5; }
+    .zsc-line .form-select, .zsc-line .form-control { width: 100%; min-width: 0; } .zsc-do { display: flex; gap: 6px; align-items: center; }
+    .zsc-line:not(.is-new):not(.is-changed) .zsc-save { display: none; }
+    .zsc-line label { display: none; } .zsc-error { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+    .zsc-by-itself { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: #44564F; }
     .zsc-note { margin: 0 0 10px; padding: 9px 14px; border-radius: 10px; background: #FFF3DC; color: #6B3D00; font-size: 14px; line-height: 1.5; } .zsc-note.is-done { background: #DFF5EC; color: #075E45; }
+    @media (max-width: 900px) { .zsc-line { grid-template-columns: 1fr 1fr; padding: 10px 0; } .zsc-line.is-head { display: none; } .zsc-line label { display: block; margin: 0 0 2px; font-size: 13px; font-weight: 600; } .zsc-do { align-self: end; } }
 </style>
-<datalist id="zsc-names">@foreach (['Christmas', 'New Year', 'Winter holidays', 'Carnival', 'Spring holidays', 'Easter', 'Pentecost', 'Autumn holidays', 'Eid al-Fitr', 'Eid al-Adha', 'Lunar New Year', 'Diwali', 'Mid-term break'] as $name)<option value="{{ $name }}">@endforeach</datalist>
+<datalist id="zsc-names">@foreach (['Winter holidays', 'Carnival', 'Spring holidays', 'Easter', 'Pentecost', 'Summer holidays', 'Autumn holidays', 'Eid al-Fitr', 'Eid al-Adha', 'Lunar New Year', 'Diwali', 'Mid-term break'] as $name)<option value="{{ $name }}">@endforeach</datalist>
 @endonce
 <section class="zsc" id="school-{{ $school->id }}">
-    <h3>{{ $school->school_name }}</h3>
+    <h3>{{ $forGrade ? 'Holidays of ' . $forGrade->name : $school->school_name }}</h3>
     @if ((string) session('calendar_school') === (string) $school->id)
         <p class="zsc-note is-done">{{ session('calendar_saved') }}</p>
         @if (session('calendar_kept'))<p class="zsc-note">{{ session('calendar_kept') }}</p>@endif
@@ -61,48 +68,52 @@
         </form>
     </div>
     @endunless
-    @foreach ($years as $i => $from)
+    @if ($length < 12)
+        <p class="zsc-by-itself"><strong>{{ $month($year->copy()->addMonths($length)->month) }}{{ $length < 11 ? ' – ' . $month($year->copy()->addMonths(11)->month) : '' }}, by itself:</strong> there is no class after the last month of the school year, {{ $month($year->copy()->addMonths($length - 1)->month) }}, until the next one begins. You don’t have to add it.</p>
+    @endif
+    <div class="zsc-line is-head" aria-hidden="true"><span>Holidays</span><span>First day without class</span><span>Last day without class</span><span>Who has them</span><span></span></div>
+    @foreach ($holidays->concat([null]) as $holiday)
         @php
-            $to = $from->copy()->addYear()->subDay();
-            $list = $holidays->filter(fn ($h) => $h->start_date->lte($to) && $h->end_date->gte($from) && ($i === 0 || $h->start_date->gte($from)));
+            $id = $holiday ? $holiday->id : 'new-' . $school->id;
+            $wrong = $failed && $failedLine === (string) ($holiday->id ?? '');
+            $value = fn (string $key, $saved) => $wrong ? old($key) : $saved;
+            $whose = $value('whose', !$holiday ? '' : ($holiday->class_id ? 'class-' . $holiday->class_id : ($holiday->grade_id ? 'grade-' . $holiday->grade_id : '')));
         @endphp
-        <div class="zsc-row">
-            <b class="zsc-what">Holidays {{ SchoolYear::label($start, $from->month, $from->year) }}</b>
-            @forelse ($list as $holiday)
-                <span @class(['zsc-day', 'is-over' => $holiday->end_date->isPast()])><span><strong>{{ $holiday->name }}</strong> {{ \App\Http\Controllers\Admin\SchoolCalendarController::days($holiday->start_date, $holiday->end_date) }}</span>
-                    <form method="POST" action="{{ route('admin.school-calendar.holidays.destroy', $holiday) }}" onsubmit="return confirm(@js($holiday->name . ' is no longer holidays: the activities and the fines of those days are as in any other. Take it out?'))">@csrf @method('DELETE')<button aria-label="Take out {{ $holiday->name }}" title="Take out">×</button></form></span>
-            @empty
-                <span class="text-muted">None yet.</span>
-            @endforelse
-            @if ($length < 12)
-                <span class="zsc-day is-own" title="After its last month: nobody has to put them"><span><strong>Between school years</strong> {{ $month($from->copy()->addMonths($length)->month) }}{{ $length < 11 ? ' – ' . $month($from->copy()->addMonths(11)->month) : '' }}, by itself</span></span>
-            @endif
-            @if ($loop->first)<button type="button" class="btn btn-sm btn-outline-primary" data-zsc-open="{{ $school->id }}">+ Add holidays</button>@endif
-        </div>
+        <form method="POST" action="{{ $holiday ? route('admin.school-calendar.holidays.change', $holiday) : route('admin.school-calendar.holidays.store', $school) }}" @class(['zsc-line', 'is-new' => !$holiday, 'is-over' => $holiday?->end_date->isPast(), 'is-changed' => $wrong])>
+            @csrf @if ($holiday) @method('PUT') @endif
+            <input type="hidden" name="calendar_school" value="{{ $school->id }}"><input type="hidden" name="calendar_line" value="{{ $holiday?->id }}">
+            <div><label for="zsc-name-{{ $id }}">Name</label><input class="form-control form-control-sm" type="text" id="zsc-name-{{ $id }}" name="name" aria-label="Name" list="zsc-names" maxlength="80" placeholder="{{ $holiday ? '' : 'Add holidays: their name' }}" value="{{ $value('name', $holiday?->name) }}" required></div>
+            <div><label for="zsc-first-{{ $id }}">First day</label><input class="form-control form-control-sm" type="date" id="zsc-first-{{ $id }}" name="start_date" aria-label="First day without class" value="{{ $value('start_date', $holiday?->start_date->toDateString()) }}" required></div>
+            <div><label for="zsc-last-{{ $id }}">Last day</label><input class="form-control form-control-sm" type="date" id="zsc-last-{{ $id }}" name="end_date" aria-label="Last day without class" value="{{ $value('end_date', $holiday?->end_date->toDateString()) }}" required></div>
+            <div><label for="zsc-whose-{{ $id }}">Who has them</label><select class="form-select form-select-sm" id="zsc-whose-{{ $id }}" name="whose" aria-label="Who has them">
+                <option value="">Whole school</option>
+                @foreach ($grades as $one)
+                    <option value="grade-{{ $one->id }}" @selected($whose === 'grade-' . $one->id)>{{ $one->name }}{{ $one->classes->count() > 1 ? ', all its classes' : '' }}</option>
+                    @if ($one->classes->count() > 1)@foreach ($one->classes->sortBy('name') as $class)<option value="class-{{ $class->id }}" @selected($whose === 'class-' . $class->id)>{{ $one->name }} · {{ $class->name }}</option>@endforeach @endif
+                @endforeach
+            </select></div>
+            <div class="zsc-do">
+                @if ($holiday)
+                    <button class="btn btn-sm btn-primary zsc-save">Save</button>
+                    <button class="btn btn-sm btn-outline-danger" form="zsc-out-{{ $holiday->id }}" aria-label="Take out {{ $holiday->name }}">Take out</button>
+                @else
+                    <button class="btn btn-sm btn-primary">+ Add</button>
+                @endif
+            </div>
+            @if ($wrong && $errors->any())<p class="zsc-error text-danger">{{ $errors->first() }}</p>@endif
+        </form>
+        @if ($holiday)<form method="POST" id="zsc-out-{{ $holiday->id }}" action="{{ route('admin.school-calendar.holidays.destroy', $holiday) }}" onsubmit="return confirm(@js($holiday->name . ' is no longer holidays: the activities and the fines of those days are as in any other. Take it out?'))">@csrf @method('DELETE')</form>@endif
     @endforeach
-    <form method="POST" action="{{ route('admin.school-calendar.holidays.store', $school) }}" class="zsc-add" data-zsc-add="{{ $school->id }}" @unless ($failed) hidden @endunless>
-        @csrf
-        <input type="hidden" name="calendar_school" value="{{ $school->id }}">
-        <div><label for="zsc-name-{{ $school->id }}">Name</label><input class="form-control form-control-sm" type="text" id="zsc-name-{{ $school->id }}" name="name" list="zsc-names" maxlength="80" value="{{ $failed ? old('name') : '' }}" required></div>
-        <div><label for="zsc-first-{{ $school->id }}">First day without class</label><input class="form-control form-control-sm" type="date" id="zsc-first-{{ $school->id }}" name="start_date" value="{{ $failed ? old('start_date') : '' }}" required></div>
-        <div><label for="zsc-last-{{ $school->id }}">Last day without class</label><input class="form-control form-control-sm" type="date" id="zsc-last-{{ $school->id }}" name="end_date" value="{{ $failed ? old('end_date') : '' }}" required></div>
-        <button class="btn btn-sm btn-primary">Add</button>
-        @if ($failed && $errors->any())<p class="w-100 mb-0 text-danger">{{ $errors->first() }}</p>@endif
-    </form>
 </section>
 @once
 <script>
-    document.addEventListener('click', function (e) {
-        const open = e.target.closest('[data-zsc-open]');
-        if (!open) return;
-        const form = document.querySelector('[data-zsc-add="' + open.dataset.zscOpen + '"]');
-        form.hidden = !form.hidden;
-        if (!form.hidden) form.querySelector('[name="name"]').focus();
-    });
-    // the last day begins on the first one's
-    document.addEventListener('change', function (e) {
-        if (!e.target.matches('[data-zsc-add] [name="start_date"]')) return;
-        const last = e.target.form.elements.end_date;
+    document.addEventListener('input', function (e) {
+        const line = e.target.closest('.zsc-line');
+        if (!line) return;
+        line.classList.add('is-changed');
+        // the last day begins on the first one's
+        if (e.target.name !== 'start_date') return;
+        const last = line.elements.end_date;
         last.min = e.target.value;
         if (!last.value) last.value = e.target.value;
     });

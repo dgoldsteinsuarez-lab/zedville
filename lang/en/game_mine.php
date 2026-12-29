@@ -4,8 +4,8 @@
 // _hy: what a hybrid class reads, in both languages, instead of the longer text.
 return [
     'start' => 'Your country is poor, but it has copper',
-    'start_sub' => 'The same kilo of copper is worth more on every step. You have 50 years to climb.',
-    'start_sub_hy' => 'The same copper is worth more on every step.',
+    'start_sub' => 'The more you make of a kilo of copper, from ore to fans, the more it is worth. You have 50 years to climb those steps.',
+    'start_sub_hy' => 'The more you make of copper, the more it is worth.',
     'rungs' => ['ore' => 'Ore', 'copper' => 'Copper', 'cable' => 'Cable', 'motor' => 'Motors', 'fan' => 'Fans', 'brand' => 'Your brand'],
     'kilo' => 'What one kilo of copper sells for',
     'year' => 'Year :n',
@@ -59,7 +59,7 @@ return [
         ],
         'first' => [
             'title' => 'The first money',
-            'story' => 'There is enough for two things. Which ones?',
+            'story' => 'The money from the mine is enough for two things. Which ones?',
             'choices' => [
                 'schools' => ['name' => 'Technical schools', 'good' => 'In a few years you will have people who can do new things.', 'good_hy' => 'Your people will learn new things.'],
                 'power' => ['name' => 'Electricity and a port', 'good' => 'Without electricity there are no factories. Now there can be.', 'good_hy' => 'Now there can be factories.'],
@@ -118,7 +118,7 @@ return [
             ],
         ],
         'brand' => [
-            'title' => 'Whose name is on the box?',
+            'title' => 'Whose name is on the fan?',
             'story' => 'A famous brand pays you :buys for each fan and sells it for :sells.',
             'choices' => [
                 'own' => ['name' => 'Create your own brand', 'good' => 'You keep what the famous brand used to earn.', 'good_hy' => 'You keep what the brand earned.', 'bad' => 'Nobody knows you: design, adverts and shops take years.', 'bad_hy' => 'At first, nobody knows you.'],

@@ -74,7 +74,7 @@
     @else
     @if ($schools->isNotEmpty())
     <div class="card mb-4">
-        <div class="card-header"><strong>1. The school year and its holidays</strong> <span class="text-muted">For the whole school. A plan follows them: change them here and its months are shared out again.</span></div>
+        <div class="card-header"><strong>1. The school year and its holidays</strong> <span class="text-muted">For the whole school, a Grade or a class. A plan follows them: change them here and its months are shared out again.</span></div>
         <div class="card-body">@foreach ($schools as $school)@include('admin.partials.school-calendar')@endforeach</div>
     </div>
     @endif

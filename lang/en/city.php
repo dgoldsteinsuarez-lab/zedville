@@ -86,6 +86,7 @@ return [
         'gas-station' => 'Gas Station',
         'camp' => 'Camping Cabins',
         'school' => 'School',
+        'language-school' => 'Language School',
         'aqua-park' => 'Aqua Park',
         'bus-station' => 'Bus Station',
         'vocational-school' => 'Vocational Training Centre',

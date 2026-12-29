@@ -3,7 +3,7 @@
      (App\Support\Learning), $state (App\Services\LearningActivities::state) and maybe $sub, a line under
      the name ('' for none), and $back, [where, what it says] (the games by default). A game says zgPiece('lipstick') when
      a piece of it is done; the server keeps it and the bar moves on. The Academy's maths and graphs, marked
-     by the server, move the bar with zgState(state). A game or a talk of a single piece has nothing to count: the
+     by the server, move the bar with zgState(state). An activity of the class, once done, turns the way back into the way to the Dashboard. A game or a talk of a single piece has nothing to count: the
      bar says only until when it is and, in the end, that it is done. --}}
 @php $words = ['count' => __('learning.count', ['n' => '#n', 'all' => '#all']), 'done' => __('learning.done'), 'done_now' => __('learning.done_now'), 'not_saved' => __('learning.not_saved')]; @endphp
 <header class="zg-top">
@@ -51,6 +51,7 @@
     (function () {
         const words = @js($words), url = @js(($zgTo = ['game' => 'holistonomy.piece', 'talk' => 'academy.talks.piece', 'invest' => 'invest.piece', 'news' => 'kiosk.piece'][$one->kind] ?? null) ? route($zgTo, explode('-', $one->key, 2)[1]) : null);
         let wasDone = @js($state->done);
+        const home = @js($state->position && !$state->done ? [route('dashboard'), \App\Support\Hybrid::without(fn () => __('learning.home'))] : null);
         /** An amount and a number the way the page's language writes them. */
         const style = @js(\App\Support\Money::style());
         window.zgNumber = (value) => (value < 0 ? '−' : '') + stMoney(style, Math.abs(value), Number.isInteger(value) ? 0 : 2);
@@ -63,6 +64,7 @@
             box.querySelector('b').textContent = state.done ? '✓ ' + words.done : words.count.replaceAll('#n', state.count).replaceAll('#all', state.needs);
             box.classList.toggle('is-done', state.done);
             if (!wasDone) toast(state.done ? '🎉 ' + words.done_now : '✓ ' + words.count.replaceAll('#n', state.count).replaceAll('#all', state.needs));
+            if (state.done && !wasDone && home) { const back = document.querySelector('.zg-top > .st-btn'); back.href = home[0]; back.textContent = home[1] + ' →'; back.classList.remove('st-btn--soft'); }
             wasDone = state.done;
         };
         window.zgFailed = () => toast(words.not_saved, true);

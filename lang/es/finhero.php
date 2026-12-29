@@ -184,7 +184,7 @@ return [
         'more' => 'MÁS',
         'less' => 'MENOS',
         'exactly_right' => 'JUSTO LO CORRECTO',
-        'diff_question' => 'Según la regla 50/30/20, la categoría :category debería ser de :ideal zeds (:pct %). En realidad, la categoría :category es de :actual zeds. ¿Cuál es la diferencia?',
+        'diff_question' => 'Según la regla 50/30/20, la categoría :category debería ser el :pct % de tu sueldo. En realidad es de :actual zeds. ¿Cuántos zeds hay de diferencia?',
         'diff_hint' => 'Resta el número pequeño del grande: :big − :small',
         'diff_tag' => ':emoji :category: ideal frente a real',
         'dir_question_needs' => '¿Gastas MÁS o MENOS en Necesidades de lo que recomienda la regla 50/30/20?',

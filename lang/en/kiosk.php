@@ -47,7 +47,7 @@ return [
     'label' => ['taxes' => 'Taxes', 'state' => 'The state pays for', 'says' => 'It says', 'weak' => 'Its weak point', 'paper' => 'Its newspaper'],
     'parties' => [
         'opportunity' => ['name' => 'Opportunity', 'motto' => 'The same rules for everyone', 'taxes' => 'Low', 'state' => 'Order, defence, justice and basic schooling', 'says' => 'With more money of their own, people create companies and jobs.', 'weak' => 'Whoever has bad luck gets less help.'],
-        'solidarity' => ['name' => 'Solidarity', 'motto' => 'Whoever needs it, gets it', 'taxes' => 'Higher, above all for those who earn most', 'state' => 'Also health, housing and benefits', 'says' => 'Without help, not everyone starts from the same place.', 'weak' => 'It costs more, and it can put investors off.'],
+        'solidarity' => ['name' => 'Solidarity', 'motto' => 'Whoever needs it, gets it', 'taxes' => 'Higher, above all for those who earn most', 'state' => 'All of that, and also health, housing and benefits', 'says' => 'Without help, not everyone starts from the same place.', 'weak' => 'It costs more, and it can put investors off.'],
     ],
     'papers' => ['free' => 'Free Zedville', 'public' => 'Public Zedville', 'daily' => 'Zedville Daily'],
     // the trick, and what to ask to see it
@@ -209,11 +209,11 @@ return [
             'why' => 'It gives the price and what each party says, without an opinion.',
             'others' => ['free' => 'The train starts to pay its own way', 'public' => 'Going to work is more expensive again'],
         ],
-        'police' => [
-            'head' => 'Safer streets, freer people',
-            'lines' => ['200 new police officers start in May.', '{Order and justice: that is what a state is for.}'],
-            'why' => 'For Opportunity, the state is there for order, defence and justice.',
-            'others' => ['public' => 'More police, the same poverty', 'daily' => '200 new police officers start in May'],
+        'pool' => [
+            'head' => 'A better pool, with no new taxes',
+            'lines' => ['A private company will run the city’s swimming pool from May.', '{A state should do only what is necessary. The rest, companies do better.}'],
+            'why' => 'Both parties pay for the police and the courts. But only Opportunity wants the state to do little more than that.',
+            'others' => ['public' => 'The pool belonged to everyone. And now?', 'daily' => 'A company will run the city pool from May'],
         ],
         'wage' => [
             'head' => 'A wage you can live on',

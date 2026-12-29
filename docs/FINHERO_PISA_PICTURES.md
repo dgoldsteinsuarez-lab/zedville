@@ -56,7 +56,7 @@ pictures inside the questions, which are drawn as SVG with the exact numbers.
 - `grossnet` (+ `.es`, `.fr`, `.de`): Ana's pay: gross pay Ƶ 2,400.00, deductions Ƶ 600.00, net pay to work out
 - `payslip` (+ `.es`, `.fr`, `.de`): Sara's pay slip for March, Zedville Café: 160 hours × Ƶ 10.00, gross pay Ƶ 1,600.00, income tax −Ƶ 192.00, social security contributions −Ƶ 128.00, total deductions −Ƶ 320.00, net pay Ƶ 1,280.00
 - `shifts` (+ `.es`, `.fr`, `.de`): Omar's week: 5 hours on Friday, Saturday and Sunday evenings, Ƶ 8.00 an hour, and about Ƶ 60.00 a week in tips
-- `youthtax` (+ `.es`, `.fr`, `.de`): Universal Bank current account on payday: Monthly Salary Credit +Ƶ 3,952.40, then Youth tax withheld (2%). How much is withheld, and how much is left?
+- `youthtax` (+ `.es`, `.fr`, `.de`): Universal Bank current account on payday: Monthly Salary Credit +Ƶ 3,950, then Youth tax withheld (2%). How much is withheld, and how much is left?
 
 ## Task 23, «Contracts and safe giving»: `contracts`
 

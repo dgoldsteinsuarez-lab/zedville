@@ -77,7 +77,7 @@ class StatementGenerator
 
             //Monthaly Gurd
             $config = $this->getActiveBudgetConfig();
-            $monthlySalary = $config->monthly_salary ?? config('zedville.monthly_salary', 3952.40);
+            $monthlySalary = $config->monthly_salary ?? config('zedville.monthly_salary', 3950);
 
             // get grocery cost based on diet type
             /*$dietType = $user->diet_type ?? (['vegetarian','vegan','omnivore','pescatarian'][array_rand(range(0,3))]);

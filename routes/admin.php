@@ -280,6 +280,7 @@ Route::middleware('role:super_admin,school_admin')->group(function () {
     // a school's year and its holidays (Daniel, 2026-12-26), in the same page and in Automation
     Route::put('/school-calendar/{school}', [\App\Http\Controllers\Admin\SchoolCalendarController::class, 'update'])->name('school-calendar.update');
     Route::post('/school-calendar/{school}/holidays', [\App\Http\Controllers\Admin\SchoolCalendarController::class, 'store'])->name('school-calendar.holidays.store');
+    Route::put('/school-calendar/holidays/{holiday}', [\App\Http\Controllers\Admin\SchoolCalendarController::class, 'change'])->name('school-calendar.holidays.change');
     Route::delete('/school-calendar/holidays/{holiday}', [\App\Http\Controllers\Admin\SchoolCalendarController::class, 'destroy'])->name('school-calendar.holidays.destroy');
 });
 

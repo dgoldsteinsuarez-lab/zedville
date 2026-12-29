@@ -131,7 +131,7 @@
             @if ($until)<p class="st-p">{{ $t('when', ['date' => $day($event->end)]) }}</p>@endif
         @endif
         <p class="st-note">{{ $t('play') }}</p>
-        <div class="zg-buttons"><a class="st-btn" href="{{ route('kiosk.index') }}">{{ __('kiosk.finish') }}</a><button type="button" class="st-btn st-btn--soft" @click="step = 'campaign'; settle()">{{ $t('again') }}</button></div>
+        <div class="zg-buttons"><a class="st-btn" href="{{ $state->position ? route('dashboard') : route('kiosk.index') }}">{{ __('kiosk.finish') }}</a><button type="button" class="st-btn st-btn--soft" @click="step = 'campaign'; settle()">{{ $t('again') }}</button></div>
     </section>
 </div>
 <script>

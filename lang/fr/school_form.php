@@ -27,7 +27,7 @@ return [
         'holiday_add' => "Ajouter des vacances",
         'holiday_remove' => "Retirer ces vacances",
         // written by the school as it calls them; these are only suggested
-        'holiday_names' => ["Vacances de la Toussaint", "Vacances de Noël", "Vacances d'hiver", "Vacances de printemps", "Vacances de Pâques", "Pont de l'Ascension", "Aïd el-Fitr", "Aïd el-Adha", "Nouvel An lunaire", "Diwali"],
+        'holiday_names' => ["Vacances de la Toussaint", "Vacances d'hiver", "Vacances de printemps", "Vacances de Pâques", "Pont de l'Ascension", "Aïd el-Fitr", "Aïd el-Adha", "Nouvel An lunaire", "Diwali"],
         'domain' => "E-mail des élèves : après le @",
         'domain_example' => "Par exemple, moncollege.org",
         'no_domain' => "Nos élèves n'ont pas d'e-mail de l'établissement",

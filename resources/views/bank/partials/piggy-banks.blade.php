@@ -22,7 +22,7 @@
                 <img src="{{ $p['image'] }}" alt="" width="400" height="318">
                 <p>{{ __('pigs.' . $pig) }}</p>
                 <b>{{ $pct($p['percent']) }}</b>
-                <span>{{ zeds($p['amount']) }}</span>
+                <span>{{ zeds(round($p['amount'])) }}</span>
                 @if ($pig === 'saved')
                     <small class="{{ $pigs['reached'] ? 'is-on' : '' }}">{{ $pigs['reached'] ? '✅ ' . __('pigs.reached') : __('pigs.goal', ['percent' => $pct($pigs['goal'])]) }}</small>
                 @endif

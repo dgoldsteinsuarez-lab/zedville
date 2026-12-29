@@ -30,6 +30,9 @@ class CalendarTitle
         'Monthly Donation' => 'npos.activity',
     ];
 
+    // a FinHero task kept under its old working name: the student reads the name its page has (2026-12-29)
+    private const RENAMED = ['task-IT TASK 4 Budgeting' => 'finhero.task4.title'];
+
     /** Whether the app itself puts the activity on the calendar, from one of its own Admin screens. */
     public static function builtIn(?string $title): bool
     {
@@ -42,6 +45,10 @@ class CalendarTitle
 
         if (isset(self::BUILT_IN[$title])) {
             return __(self::BUILT_IN[$title]);
+        }
+
+        if (isset(self::RENAMED[$title])) {
+            return __(self::RENAMED[$title]);
         }
 
         // a Holistonomy game, a maths lesson or an IB graph topic: its key is the title

@@ -27,7 +27,7 @@ class SavingsCheckTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const SALARY = 3952.40;
+    private const SALARY = 3950.0;
 
     protected function setUp(): void
     {

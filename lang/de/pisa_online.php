@@ -16,8 +16,8 @@ return [
     'questions' => [
         [
             'text' => 'Kai kauft online Fußballschuhe. Welches Zeichen zeigt, dass diese Bezahlseite sicher ist?',
-            'options' => ['Die Adresse beginnt mit https und hat ein Schloss-Symbol', 'Der Bezahl-Button ist groß und grün', 'Die Seite fragt auch nach der PIN der Karte', 'Der Preis steht in großer Schrift da'],
-            'why' => 'https und das Schloss-Symbol zeigen, dass die Daten zwischen Kai und dem Shop verschlüsselt übertragen werden. Die Farbe eines Buttons beweist nichts, und kein Shop fragt jemals nach der PIN.',
+            'options' => ['Die Adresse beginnt mit https und hat ein Schloss-Symbol', 'Sie zeigt das Logo des Shops und Fotos der Schuhe', 'Die Seite fragt auch nach der PIN der Karte', 'Neben dem Button steht „100 % sichere Zahlung“'],
+            'why' => 'https und das Schloss-Symbol zeigen, dass die Daten zwischen Kai und dem Shop verschlüsselt übertragen werden. Ein Logo kopieren oder „100 % sicher“ schreiben kann jeder, und kein Shop fragt jemals nach der PIN.',
             'alt' => 'Eine Bezahlseite. In der Adresszeile ein Schloss-Symbol und https://www.zedshop.zv/bezahlen. Fußballschuhe, 45,00 Ƶ. Bezahlen mit: Karte, ZedPay (Bezahldienst) oder Überweisung. Ein Feld für die Kartennummer und ein Button: 45,00 Ƶ bezahlen.',
         ],
         [
@@ -28,7 +28,7 @@ return [
         ],
         [
             'text' => 'Wieder zu Hause bezahlt Kai die Schuhe. Welche Zahlungsart ist für ihn am sichersten?',
-            'options' => ['ZedPay, ein bekannter Bezahldienst: Der Shop sieht seine Kartennummer nie', 'Seine Kartennummer und auch seine PIN eingeben', 'Dem Shop ein Foto seiner Karte per Nachricht schicken', 'Vorkasse per Überweisung an einen Shop, den er nicht kennt'],
+            'options' => ['Mit ZedPay, einem bekannten Bezahldienst', 'Mit seiner Kartennummer und seiner PIN', 'Mit einem Foto seiner Karte, das er dem Shop schickt', 'Per Überweisung an den Shop, im Voraus'],
             'why' => 'Mit einem bekannten Bezahldienst (oder einer virtuellen Karte seiner Bank) bekommt der Shop seine echte Kartennummer nie. Kein Shop braucht seine PIN, ein Foto einer Karte ist leicht zu stehlen, und eine Überweisung an einen unbekannten Shop bekommt man nur schwer zurück.',
             'alt' => 'Eine Bezahlseite. In der Adresszeile ein Schloss-Symbol und https://www.zedshop.zv/bezahlen. Fußballschuhe, 45,00 Ƶ. Bezahlen mit: Karte, ZedPay (Bezahldienst) oder Überweisung. Ein Feld für die Kartennummer und ein Button: 45,00 Ƶ bezahlen.',
         ],

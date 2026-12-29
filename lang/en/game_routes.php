@@ -39,10 +39,10 @@ return [
         'nuts' => ['TR' => 'Two of every three in the world are from here.', 'US' => 'Almost all of them grow in Oregon.', 'IT' => 'The ones from Piedmont are famous.'],
         'cotton' => ['BR' => 'The country that sells the most cotton.', 'BJ' => 'It is what this country sells most.', 'IN' => 'It is next door.'],
         'dye' => ['CN' => 'Indigo made in a factory.', 'IN' => 'Indigo from a plant, as in the past.'],
-        'zip' => ['CN' => 'The cheapest one.', 'JP' => 'YKK: is it on yours?'],
+        'zip' => ['CN' => 'The cheapest one.', 'JP' => 'YKK makes them: is it on yours?'],
         'chip' => ['KR' => 'Cheaper, but one day more.', 'TW' => 'It makes 7 of every 10 of the most advanced.'],
         'screen' => ['CN' => 'Cheaper, but one day more.', 'KR' => 'More expensive, but it comes sooner.'],
-        'magnets' => ['CN' => 'It makes 94 of every 100 in the world.', 'JP' => 'One of the few that make them too.'],
+        'magnets' => ['CN' => 'It makes 94 of every 100 in the world.', 'JP' => 'One of the few countries that make them too.'],
     ],
     'buy' => 'Buy',
 
@@ -56,7 +56,7 @@ return [
 
     // all of it bought
     'ready' => 'All bought!',
-    'slowest' => 'The parts travel at the same time: the slowest one decides.',
+    'slowest' => 'The parts travel at the same time: you have to wait for the slowest.',
     'change' => 'Tap a part to change it.',
     'on_time' => 'It arrives on day :n, on time.',
     'late' => 'It arrives :n days late: they pay you :less less.',
@@ -74,11 +74,11 @@ return [
     ],
     'safe' => [
         'lipstick' => 'Your tubes do not go through there. Buying near cost you more, and today it protects you.', 'lipstick_hy' => 'Your tubes do not go through there.',
-        'jeans' => 'Yours does not come from India: it is still on its way.', 'phone' => 'Yours come from Japan. You paid :two more, and today your phone goes ahead.', 'phone_hy' => 'Yours come from Japan.',
+        'jeans' => 'Your cotton does not come from India: it is still on its way.', 'phone' => 'Your magnets come from Japan. You paid :two more, and today your phone goes ahead.', 'phone_hy' => 'Your magnets come from Japan.',
     ],
     'do' => 'What do you do?',
     'choices' => [
-        'lipstick' => ['wait' => 'Wait for the ship', 'plane' => 'Send them by plane'], 'spread' => ['pay' => 'Pay the new price', 'fewer' => 'Put fewer hazelnuts in it'],
+        'lipstick' => ['wait' => 'Wait for the ship', 'plane' => 'Send the tubes by plane'], 'spread' => ['pay' => 'Pay the new price', 'fewer' => 'Put fewer hazelnuts in it'],
         'jeans' => ['wait' => 'Wait for India', 'recycled' => 'Use recycled cotton'], 'phone' => ['wait' => 'Wait for the permit', 'design' => 'Design a phone without magnets'],
     ],
     'buy_in' => ['BR' => 'Buy in Brazil', 'JP' => 'Buy in Japan', 'TR' => 'Buy in Turkey', 'US' => 'Buy in the United States'],

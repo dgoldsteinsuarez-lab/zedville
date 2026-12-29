@@ -90,6 +90,15 @@
                 font-family: 'Manrope', sans-serif;
             }
 
+            /* what is left to do: the Required ones in amber, the Optional ones in green, each under its own heading */
+            .zvHome .zv-todo { padding: 5px 6px 3px 10px; border-left: 5px solid #F2A33A; border-radius: 10px; background: #FFF8EC; }
+            .zvHome .zv-todo + .zv-todo { margin-top: 7px; }
+            .zvHome .zv-todo--optional { border-color: #00A47D; background: #F0FBF7; }
+            .zvHome .zv-todo h3 { display: flex; align-items: baseline; gap: 6px; margin: 0; padding: 0 8px; font: 800 14px/1.5 'Manrope', sans-serif; color: #7A3E00; text-transform: none; }
+            .zvHome .zv-todo--optional h3 { color: #016950; }
+            .zvHome .zv-todo h3 a { margin-left: auto; font-size: 12px; color: inherit; text-decoration: underline; }
+            .zvHome .zv-todo li + li { border-top: 1px solid rgba(15, 42, 34, .07); }
+
             /* the three glass piggy banks (Daniel, 2026-12-25), one low band at the foot of the page */
             .zvHome .zv-pigs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 6px 20px; }
             .zvHome .zv-pigs-head { flex: 0 0 auto; }
@@ -164,12 +173,14 @@
         {{-- Row 1: Activities | My bank --}}
         <section class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Tasks and money">
 
-            {{-- Activities to do --}}
+            {{-- Activities to do: the Required ones and the Optional ones apart, each with its sign (Daniel, 2026-12-29) --}}
             <div class="zv-card px-5 py-4">
                 <h2 class="zv-section-label mb-2">{{ __('dashboard.activities_to_do') }}</h2>
-                @if(count($activities))
-                    <ul class="divide-y divide-gray-100">
-                        @foreach($activities as $a)
+                @forelse ($activities as $kind => $list)
+                    <section class="zv-todo zv-todo--{{ $kind }}" aria-labelledby="zv-todo-{{ $kind }}">
+                        <h3 id="zv-todo-{{ $kind }}"><span aria-hidden="true">{{ $kind === 'required' ? '❗' : '⭐' }}</span> {{ __('dashboard.todo_' . $kind) }}@if ($list['more'])<a href="{{ route('education.calendar') }}">{{ __('dashboard.todo_more', ['n' => $list['more']]) }} &rsaquo;</a>@endif</h3>
+                        <ul>
+                        @foreach ($list['items'] as $a)
                             @php
                                 $due = null;
                                 if (!empty($a['date'])) {
@@ -180,14 +191,14 @@
                                     } elseif ($diff <= 3) {
                                         $due = [__('dashboard.due', ['day' => $d->locale(app()->getLocale())->isoFormat('ddd')]), 'text-red-600'];
                                     } else {
-                                        $due = [$d->locale(app()->getLocale())->isoFormat(app()->getLocale() === 'en' ? 'MMM D' : 'D MMM'), 'text-gray-400'];
+                                        $due = [$d->locale(app()->getLocale())->isoFormat(app()->getLocale() === 'en' ? 'MMM D' : 'D MMM'), 'text-gray-500'];
                                     }
                                 }
                             @endphp
                             <li>
                                 {{-- Daniel, 2026-10-25: each activity opens its own page. --}}
                                 <a @if(!empty($a['url'])) href="{{ $a['url'] }}" @endif
-                                   class="flex items-center justify-between py-1.5 gap-3 rounded-md -mx-2 px-2 {{ !empty($a['url']) ? 'hover:bg-emerald-50 group cursor-pointer' : '' }}">
+                                   class="flex items-center justify-between py-1.5 gap-3 rounded-md px-2 {{ !empty($a['url']) ? 'hover:bg-emerald-50 group cursor-pointer' : '' }}">
                                     <span class="text-sm {{ !empty($a['url']) ? 'group-hover:text-emerald-700' : '' }}">{{ $a['title'] }}</span>
                                     <span class="flex items-center gap-2">
                                         @if($due)
@@ -200,13 +211,14 @@
                                 </a>
                             </li>
                         @endforeach
-                    </ul>
-                @else
+                        </ul>
+                    </section>
+                @empty
                     <div class="text-center py-6">
                         <p class="text-sm font-medium text-gray-700">{{ __('dashboard.no_activities_right_now') }}</p>
                         <p class="text-sm text-gray-500 mt-1">{{ __('dashboard.no_activities_hint') }}</p>
                     </div>
-                @endif
+                @endforelse
             </div>
 
             {{-- My bank: the statement row at the foot of the card, level with the
@@ -354,7 +366,7 @@
                         <div>
                             <p>{{ __('pigs.' . $pig) }}@if ($pig === 'saved' && $pigs['reached']) <span title="{{ __('pigs.reached') }}" aria-label="{{ __('pigs.reached') }}">✅</span>@endif</p>
                             <b>{{ \App\Services\PiggyBanks::pct($p['percent']) }}</b>
-                            <p>{{ zeds($p['amount']) }}</p>
+                            <p>{{ zeds(round($p['amount'])) }}</p>
                         </div>
                     </div>
                 @endforeach
@@ -362,7 +374,7 @@
                     <div class="zv-pigs-left">
                         <p>{{ __('pigs.left') }}</p>
                         <b>{{ \App\Services\PiggyBanks::pct($pigs['left_percent']) }}</b>
-                        <p>{{ zeds($pigs['left']) }}</p>
+                        <p>{{ zeds(round($pigs['left'])) }}</p>
                     </div>
                 @endif
             </section>
