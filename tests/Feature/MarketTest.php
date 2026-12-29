@@ -101,8 +101,8 @@ class MarketTest extends TestCase
         // with a bit of each, more than the 7 % of Zed Directo; and one school year of the three goes badly
         $basket = function (string $from, string $to) {
             $value = 0;
-            foreach (MarketNews::EXAMPLE as $place => $eggs) {
-                $value += $eggs / 10 * Market::price($place, 'quarter', Carbon::parse($to)) / Market::price($place, 'quarter', Carbon::parse($from));
+            foreach (MarketNews::EXAMPLE as $place => $zeds) {
+                $value += $zeds / 100 * Market::price($place, 'quarter', Carbon::parse($to)) / Market::price($place, 'quarter', Carbon::parse($from));
             }
 
             return $value;

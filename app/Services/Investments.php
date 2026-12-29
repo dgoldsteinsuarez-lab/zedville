@@ -19,9 +19,9 @@ use Illuminate\Support\Facades\DB;
  *  - first the emergency fund, then only a part of what is left: with a month of expenses saved, at most half of the rest;
  *  - what is rewarded is having the money spread, never having won: a reward for winning would teach to gamble.
  *
- * The money is ten eggs and the seven places are baskets: every purchase says in which baskets its ten eggs go, and what
- * one has is shown as ten eggs too, each a tenth of its value. Whoever can't invest yet has a practice basket, a hundred
- * pretend zeds in the same market, so everybody follows the news with something of their own.
+ * As in real life, the student writes how many zeds go to each of the seven places (Daniel, 2026-12-29: nobody shares out
+ * their money in ten equal parts). The eggs and the baskets are only the picture: the more money, the more eggs. Whoever
+ * can't invest yet has a hundred pretend zeds in the same market, so everybody follows the news with something of their own.
  *
  * The money comes out of the savings, or of the current account as it would for the Money Market (BankTransferService::
  * moneyMarketLock), and goes back to the current account, where the companies pay their dividends too.
@@ -31,24 +31,26 @@ class Investments
     /** Each purchase and each sale costs this, whatever its size: many small ones are dear. */
     public const FEE = 1;
 
+    /** The most eggs a basket can show. */
     public const EGGS = 10;
 
-    /** The least that can be invested, in steps that give every egg a whole number of zeds. */
+    /** The least that can be invested at once, and in each place; what may be invested is said in round tens. */
     public const LEAST = 50;
+    public const EACH = 10;
     public const STEP = 10;
 
     /** Of the savings above a month of expenses, the share that may be invested. */
     public const SHARE = .5;
 
-    /** Spread: an egg in this many baskets at least, and in none more than that many. */
-    public const BASKETS = 4;
-    public const MOST = 4;
+    /** Spread: money in this many places at least, and in none more than this % of it. */
+    public const PLACES = 5;
+    public const MOST = 40;
 
     /** The City Hall's prize for it on the day of the dividends - every quarter or every month -, from this much on. */
     public const PRIZE = ['quarter' => 25, 'month' => 10, 'half' => 10];
     public const PRIZE_FROM = 100;
 
-    /** What the practice basket begins with. */
+    /** The pretend zeds one begins with. */
     public const PRACTICE = 100;
 
     /** The current account's lines (lang/<locale>/transactions.php 'lines'), and the savings accounts'. */
@@ -117,7 +119,7 @@ class Investments
     /**
      * What a student has on a day, place by place and all together.
      *
-     * @return array{places: array, value: float, cost: float, gain: float, dividends: float, prizes: float, eggs: array<string, int>, baskets: int, spread: bool, heavy: ?string, since: ?Carbon}
+     * @return array{places: array, value: float, cost: float, gain: float, dividends: float, prizes: float, shares: array<string, int>, eggs: array<string, int>, count: int, spread: bool, heavy: ?string, since: ?Carbon}
      */
     public static function portfolio(User $user, bool $practice = false, ?Carbon $day = null): array
     {
@@ -132,7 +134,8 @@ class Investments
         }
         // in the market's own order, not in the one they were bought
         $places = array_replace(array_intersect_key(array_flip(array_keys(Market::PLACES)), $places), $places);
-        $eggs = self::eggs(array_map(fn ($one) => $one['value'], $places));
+        $values = array_map(fn ($one) => $one['value'], $places);
+        $shares = self::parts($values, 100);
         $value = round(array_sum(array_column($places, 'value')), 2);
         $cost = round(array_sum(array_column($places, 'cost')), 2);
 
@@ -143,10 +146,11 @@ class Investments
             'gain' => round($value - $cost, 2),
             'dividends' => round($moves->where('kind', 'dividend')->sum('amount'), 2),
             'prizes' => round($moves->where('kind', 'prize')->sum('amount'), 2),
-            'eggs' => $eggs,
-            'baskets' => count(array_filter($eggs)),
-            'spread' => self::spread($eggs),
-            'heavy' => max($eggs ?: [0]) > self::MOST ? array_search(max($eggs), $eggs, true) : null,
+            'shares' => $shares,
+            'eggs' => self::eggs($values),
+            'count' => count($places),
+            'spread' => self::spread($values),
+            'heavy' => max($shares ?: [0]) > self::MOST ? array_search(max($shares), $shares, true) : null,
             'since' => optional($moves->firstWhere('kind', 'buy'))->moved_at,
         ];
     }
@@ -159,44 +163,56 @@ class Investments
         return $user && InvestmentMove::where('user_id', $userId)->where('practice', false)->exists() ? self::portfolio($user)['value'] : 0.0;
     }
 
-    /** Values as ten eggs, each a tenth of the whole; the ones left over go to whoever is nearest to one more. */
-    public static function eggs(array $values): array
+    /** Values as whole parts of a number - 100 for their % -; what is left over goes to whoever is nearest to one more. */
+    public static function parts(array $values, int $of): array
     {
         $whole = array_sum($values);
         if ($whole <= 0) {
             return array_map(fn () => 0, $values);
         }
-        $exact = array_map(fn ($value) => self::EGGS * $value / $whole, $values);
-        $eggs = array_map(fn ($share) => (int) floor($share + 1e-9), $exact);
+        $exact = array_map(fn ($value) => $of * $value / $whole, $values);
+        $parts = array_map(fn ($share) => (int) floor($share + 1e-9), $exact);
         $rest = [];
         foreach ($exact as $place => $share) {
-            $rest[$place] = $share - $eggs[$place];
+            $rest[$place] = $share - $parts[$place];
         }
         arsort($rest);
-        foreach (array_slice(array_keys($rest), 0, self::EGGS - array_sum($eggs)) as $place) {
-            $eggs[$place]++;
+        foreach (array_slice(array_keys($rest), 0, $of - array_sum($parts)) as $place) {
+            $parts[$place]++;
         }
 
-        return $eggs;
+        return $parts;
     }
 
-    public static function spread(array $eggs): bool
+    /** The eggs each basket shows: more for whoever has more of the money, and one at least. */
+    public static function eggs(array $values): array
     {
-        return count(array_filter($eggs)) >= self::BASKETS && max($eggs) <= self::MOST;
+        $whole = array_sum($values);
+
+        return array_map(fn ($value) => $value > 0 ? max(1, (int) round(self::EGGS * $value / $whole)) : 0, $values);
     }
 
-    /** What a piece of news does to a basket with these eggs, in %. */
-    public static function effect(array $eggs, string $story): float
+    /** Whether this money is spread, by the same whole % the page shows. */
+    public static function spread(array $values): bool
+    {
+        return count(array_filter($values, fn ($value) => $value > 0)) >= self::PLACES && max(self::parts($values, 100)) <= self::MOST;
+    }
+
+    /** What a piece of news does to money shared out like this, in %. */
+    public static function effect(array $values, string $story): float
     {
         $moves = Market::moves($story);
+        $whole = array_sum($values) ?: 1;
 
-        return round(array_sum(array_map(fn ($place) => ($eggs[$place] ?? 0) / self::EGGS * $moves[$place], array_keys($moves))), 1);
+        return round(array_sum(array_map(fn ($place) => ($values[$place] ?? 0) / $whole * $moves[$place], array_keys($moves))), 1);
     }
 
-    /** The student's eggs today: the real ones, else the practice ones, else none. */
+    /** What the student has in each place today: real zeds, else the practice ones, else nothing. */
     public static function own(User $user): array
     {
-        return array_filter(self::portfolio($user)['eggs']) ?: array_filter(self::portfolio($user, true)['eggs']);
+        $values = fn ($practice) => array_map(fn ($one) => $one['value'], self::portfolio($user, $practice)['places']);
+
+        return $values(false) ?: $values(true);
     }
 
     // ── How much they may invest ────────────────────────────────────
@@ -249,36 +265,38 @@ class Investments
 
     // ── Buying and selling ──────────────────────────────────────────
 
-    /** Ten eggs, each in one of the baskets; null if they aren't. */
-    public static function tidy(array $eggs): ?array
+    /** How many whole zeds go to each place, without the empty ones; null if they aren't that. */
+    public static function tidy(array $zeds): ?array
     {
         $tidy = [];
         foreach (array_keys(Market::PLACES) as $place) {
-            $n = $eggs[$place] ?? 0;
+            $n = $zeds[$place] ?? 0;
             if (!is_numeric($n) || (int) $n != $n || $n < 0) {
                 return null;
             }
             $tidy[$place] = (int) $n;
         }
 
-        return array_sum($tidy) === self::EGGS ? array_filter($tidy) : null;
+        return array_filter($tidy) ?: null;
     }
 
-    /** Invests an amount, an egg here and an egg there. Null when done, else why not (a flash.* key). */
-    public function buy(User $user, array $eggs, int $amount, string $from): ?string
+    /** Invests these zeds, so many in each place. Null when done, else why not (a flash.* key). */
+    public function buy(User $user, array $zeds, string $from): ?string
     {
         if (!self::offered($user)) {
             return 'invest_not_yours';
         }
-        if (!$eggs = self::tidy($eggs)) {
-            return 'invest_eggs';
+        $zeds = self::tidy($zeds);
+        if (!$zeds || min($zeds) < self::EACH) {
+            return 'invest_each';
         }
-        if ($amount < self::LEAST || $amount % self::STEP) {
+        $amount = array_sum($zeds);
+        if ($amount < self::LEAST) {
             return 'invest_amount';
         }
         self::changePace($user);
 
-        return DB::transaction(function () use ($user, $eggs, $amount, $from) {
+        return DB::transaction(function () use ($user, $zeds, $amount, $from) {
             $account = BankAccount::where('student_id', $user->id)->lockForUpdate()->first();
             if (!$account) {
                 return 'account_not_found';
@@ -306,28 +324,37 @@ class Investments
                 }
                 SavingsLedger::post($account, $from, 'debit', 'Own Transfer', $paid, self::BOUGHT);
             }
-            $this->fill($user, $eggs, $amount, false, $from);
+            $this->fill($user, $zeds, $amount, false, $from);
 
             return null;
         });
     }
 
-    /** The practice basket: its ten eggs placed for the first time, or changed at today's prices. */
-    public function practise(User $user, array $eggs): ?string
+    /** The whole zeds of practice money there are to share out: the first hundred, or what they are worth today. */
+    public static function pretend(array $portfolio): int
     {
-        if (!$eggs = self::tidy($eggs)) {
-            return 'invest_eggs';
+        return (int) round($portfolio['value'] ?: self::PRACTICE);
+    }
+
+    /** The practice money, all of it: shared out for the first time, or changed at today's prices. */
+    public function practise(User $user, array $zeds): ?string
+    {
+        if (!$zeds = self::tidy($zeds)) {
+            return 'invest_whole';
         }
         self::changePace($user);
 
-        return DB::transaction(function () use ($user, $eggs) {
+        return DB::transaction(function () use ($user, $zeds) {
             User::whereKey($user->id)->lockForUpdate()->first();   // one at a time: a double click
             $now = self::portfolio($user, true);
+            if (array_sum($zeds) !== self::pretend($now)) {
+                return 'invest_whole';
+            }
             foreach ($now['places'] as $place => $one) {
                 $this->write($user, 'sell', $place, ['units' => $one['units'], 'price' => $one['price'], 'amount' => $one['value'], 'cost' => $one['cost'], 'practice' => true]);
             }
             // what it had gained or lost stays: only its place changes
-            $this->fill($user, $eggs, $now['value'] ?: self::PRACTICE, true, null, $now['cost'] ?: self::PRACTICE);
+            $this->fill($user, $zeds, $now['value'] ?: self::PRACTICE, true, null, $now['cost'] ?: self::PRACTICE);
 
             return null;
         });
@@ -357,16 +384,17 @@ class Investments
         });
     }
 
-    /** Puts an amount into baskets, a tenth for every egg. */
-    private function fill(User $user, array $eggs, float $amount, bool $practice, ?string $from, ?float $cost = null): void
+    /** Puts an amount into the places, in the proportion of these zeds. */
+    private function fill(User $user, array $zeds, float $amount, bool $practice, ?string $from, ?float $cost = null): void
     {
         $pace = Market::pace($user);
         $fee = $practice ? 0 : self::FEE;
-        foreach ($eggs as $place => $n) {
-            $part = round($amount * $n / self::EGGS, 2);
+        $whole = array_sum($zeds);
+        foreach ($zeds as $place => $n) {
+            $part = round($amount * $n / $whole, 2);
             $price = Market::price($place, $pace);
             $this->write($user, 'buy', $place, ['units' => round($part / $price, 6), 'price' => $price, 'amount' => $part,
-                'cost' => round(($cost ?? $amount) * $n / self::EGGS, 2), 'fee' => $fee, 'account' => $from, 'practice' => $practice]);
+                'cost' => round(($cost ?? $amount) * $n / $whole, 2), 'fee' => $fee, 'account' => $from, 'practice' => $practice]);
             $fee = 0;   // once for the whole purchase
         }
     }
@@ -413,7 +441,7 @@ class Investments
 
     /**
      * The dividends of this piece of news, once its day has come, to whoever had the shares that morning; and the City Hall's
-     * prize to whoever had their eggs spread. Both once: every night (App\Console\Kernel) and when the page opens.
+     * prize to whoever had their money spread. Both once: every night (App\Console\Kernel) and when the page opens.
      *
      * @return array{dividends: float, prize: float} what has just been paid with real zeds
      */
@@ -457,7 +485,7 @@ class Investments
                 foreach ($had as $place => $one) {
                     $values[$place] = $one['units'] * Market::price($place, $pace, $day);
                 }
-                if ($values && array_sum($values) >= self::PRIZE_FROM && self::spread(self::eggs($values)) && !$given->where('kind', 'prize')->count()) {
+                if ($values && array_sum($values) >= self::PRIZE_FROM && self::spread($values) && !$given->where('kind', 'prize')->count()) {
                     InvestmentMove::create(['user_id' => $user->id, 'kind' => 'prize', 'amount' => self::PRIZE[$pace], 'pace' => $pace, 'period' => $period, 'moved_at' => now()]);
                     LedgerService::post($user->id, 'credit', 'Bonus', self::PRIZE[$pace], self::SPREAD_PRIZE, $bank);
                     app(ParticipationService::class)->award($user->id, 'investments_spread', $pace . $period);

@@ -165,11 +165,11 @@
         <div class="card-body zts-saving">
             <div>
                 @if ($basket['places'])
-                    <p class="zts-plain">{{ $investing->practice ? 'Practice basket, with pretend money' : 'Real zeds' }}: ten eggs, each a tenth of the money.</p>
-                    <ul class="zts-eggs">@foreach ($basket['eggs'] as $place => $eggs)<li><img src="{{ \App\Support\Icon::url(\App\Support\Market::PLACES[$place][4]) }}" alt=""><span>{{ __("invest.places.$place", [], 'en') }}<small>Ƶ {{ number_format($basket['places'][$place]['value'], 2) }}</small></span><b>{{ $eggs }}</b></li>@endforeach</ul>
-                    <p class="zts-plain"><strong>{{ $basket['spread'] ? 'Well spread.' : ($basket['baskets'] < \App\Services\Investments::BASKETS ? 'Only in ' . $basket['baskets'] . ' ' . \Illuminate\Support\Str::plural('basket', $basket['baskets']) . '.' : 'Too much in ' . __('invest.places.' . $basket['heavy'], [], 'en') . '.') }}</strong></p>
+                    <p class="zts-plain">{{ $investing->practice ? 'Practice money, which is pretend' : 'Real zeds' }}, and how much of it is in each place.</p>
+                    <ul class="zts-eggs">@foreach ($basket['shares'] as $place => $share)<li><img src="{{ \App\Support\Icon::url(\App\Support\Market::PLACES[$place][4]) }}" alt=""><span>{{ __("invest.places.$place", [], 'en') }}<small>Ƶ {{ number_format($basket['places'][$place]['value'], 2) }}</small></span><b>{{ $share }}%</b></li>@endforeach</ul>
+                    <p class="zts-plain"><strong>{{ $basket['spread'] ? 'Well spread.' : ($basket['count'] < \App\Services\Investments::PLACES ? 'Only in ' . $basket['count'] . ' ' . \Illuminate\Support\Str::plural('place', $basket['count']) . '.' : 'Too much in ' . __('invest.places.' . $basket['heavy'], [], 'en') . '.') }}</strong></p>
                 @else
-                    <p class="zts-plain">{{ $who }} hasn't put any eggs yet, not even for practice.</p>
+                    <p class="zts-plain">{{ $who }} hasn't invested yet, not even practice money.</p>
                 @endif
             </div>
             <dl>

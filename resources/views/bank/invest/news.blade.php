@@ -6,7 +6,7 @@
 {{-- «Market news» (InvestController::news, App\Support\MarketNews::all), another one every quarter or every month: what has
      happened; in the Advance, what kind of moment it is for the economy, and in the Advance Economist also which curve moves;
      whose price goes up and whose goes down; the seven with their why, the surprises and the rule, that is right about
-     eight times in ten; what it did to the student's own eggs; and when it really happened. --}}
+     eight times in ten; what it did to the student's own money; and when it really happened. --}}
 @section('content')
 @include('partials.story')
 @php
@@ -123,7 +123,7 @@
                 <div class="zn-foot"><p>{{ $n('rule', $rule) }}</p><button type="button" class="st-btn" @click="next()">{{ $n($game['own'] ? 'yours' : 'yours_example') }}</button></div>
             </div></template>
 
-            {{-- what it does to the student's own eggs, and to all in one basket --}}
+            {{-- what it does to the student's own money, and to all of it in one place --}}
             <template x-if="screen === 'yours'"><div class="zn-yours">
                 <h2 class="st-h zp-big">{{ $n($game['own'] ? 'yours' : 'yours_example') }}</h2>
                 <dl>

@@ -37,13 +37,15 @@ use Tests\TestCase;
 /**
  * Investing from the Intermediate on (Daniel, 2026-12-29: «Construye las inversiones»), as agreed: first a month of expenses
  * saved and then at most half of the rest; a prize for having the money spread and none for winning; news every quarter, or
- * every month in the Advance levels; a practice basket for whoever can't invest yet; and each school turns it on or off.
+ * every month in the Advance levels; practice money for whoever can't invest yet; and each school turns it on or off.
  */
 class InvestmentsTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const SPREAD = ['food' => 2, 'energy' => 2, 'bank' => 1, 'tech' => 2, 'health' => 2, 'gold' => 1];
+    /** 200 zeds in six places; a hundred of practice are the half of each. */
+    private const SPREAD = ['food' => 40, 'energy' => 40, 'bank' => 20, 'tech' => 40, 'health' => 40, 'gold' => 20];
+    private const SHARES = ['food' => 20, 'energy' => 20, 'bank' => 10, 'tech' => 20, 'health' => 20, 'gold' => 10];
 
     protected function setUp(): void
     {
@@ -99,9 +101,9 @@ class InvestmentsTest extends TestCase
         return BankAccount::where('student_id', $user->id)->first();
     }
 
-    private function buy(User $user, int $amount = 200, array $eggs = self::SPREAD, string $from = 'emergency'): ?string
+    private function buy(User $user, array $zeds = self::SPREAD, string $from = 'emergency'): ?string
     {
-        return app(Investments::class)->buy($user, $eggs, $amount, $from);
+        return app(Investments::class)->buy($user, $zeds, $from);
     }
 
     public function test_who_can_invest(): void
@@ -144,22 +146,22 @@ class InvestmentsTest extends TestCase
         $student = $this->student(fund: $month + 1002);
         $room = Investments::room($student);
         $this->assertSame([true, 501.0, 500], [$room['ready'], $room['limit'], $room['room']]);
-        $this->assertSame('invest_too_much', $this->buy($student, 510));
-        $this->assertNull($this->buy($student, 300));
+        $this->assertSame('invest_too_much', $this->buy($student, ['food' => 510]));
+        $this->assertNull($this->buy($student, ['food' => 300]));
         // what is invested counts as saved (only the zed it cost is gone), so 200 more is still the most
         $this->assertSame(200, Investments::room($student)['room']);
-        $this->assertSame('invest_too_much', $this->buy($student, 210));
-        $this->assertNull($this->buy($student, 200));
+        $this->assertSame('invest_too_much', $this->buy($student, ['food' => 105, 'gold' => 105]));
+        $this->assertNull($this->buy($student, ['food' => 163, 'gold' => 37]));
         $this->assertSame(0, Investments::room($student)['room']);
 
-        // nor fewer than ten eggs, nor amounts that don't divide by ten, nor from an account that isn't there
+        // nor nothing, nor less than ten in a place or than fifty in all, nor from an account that isn't there
         $rich = $this->student(fund: 9000);
-        $this->assertSame('invest_eggs', $this->buy($rich, 100, ['food' => 9]));
-        $this->assertSame('invest_eggs', $this->buy($rich, 100, ['food' => 12, 'gold' => -2]));
-        $this->assertSame('invest_eggs', $this->buy($rich, 100, ['food' => 5.5, 'gold' => 4.5]));
-        $this->assertSame(['invest_amount', 'invest_amount'], [$this->buy($rich, 40), $this->buy($rich, 105)]);
-        $this->assertSame('invest_account', $this->buy($rich, 100, self::SPREAD, 'zd_savings'));
-        $this->assertSame('invest_account', $this->buy($rich, 100, self::SPREAD, 'nothing'));
+        foreach ([[], ['food' => 0], ['food' => 100, 'gold' => 9], ['food' => 120, 'gold' => -20], ['food' => 55.5, 'gold' => 44.5], ['food' => 'x'], ['bitcoin' => 100]] as $zeds) {
+            $this->assertSame('invest_each', $this->buy($rich, $zeds));
+        }
+        $this->assertSame('invest_amount', $this->buy($rich, ['food' => 20, 'gold' => 20]));
+        $this->assertSame('invest_account', $this->buy($rich, self::SPREAD, 'zd_savings'));
+        $this->assertSame('invest_account', $this->buy($rich, self::SPREAD, 'nothing'));
         $this->assertSame(0, InvestmentMove::where('user_id', $rich->id)->count());
     }
 
@@ -172,8 +174,9 @@ class InvestmentsTest extends TestCase
 
         $basket = Investments::portfolio($student);
         $this->assertEqualsWithDelta(200, $basket['value'], .05);
-        $this->assertSame([200.0, 6, true, null], [$basket['cost'], $basket['baskets'], $basket['spread'], $basket['heavy']]);
-        $this->assertEquals(self::SPREAD, $basket['eggs']);
+        $this->assertSame([200.0, 6, true, null], [$basket['cost'], $basket['count'], $basket['spread'], $basket['heavy']]);
+        $this->assertEquals(self::SHARES, $basket['shares']);
+        $this->assertEquals(['food' => 2, 'energy' => 2, 'bank' => 1, 'tech' => 2, 'health' => 2, 'gold' => 1], $basket['eggs']);
         $this->assertSame(array_values(array_intersect(array_keys(Market::PLACES), array_keys(self::SPREAD))), array_keys($basket['places']), 'in the market’s order');
         $this->assertSame(1.0, (float) InvestmentMove::where('user_id', $student->id)->sum('fee'), 'one fee for the whole purchase');
         $this->assertEqualsWithDelta(40 / Market::price('tech', 'quarter'), $basket['places']['tech']['units'], .00001);
@@ -192,23 +195,28 @@ class InvestmentsTest extends TestCase
         $this->assertSame(['Own Transfer'], Transaction1::where('user_id', $student->id)->where('description', Investments::SOLD)->distinct()->pluck('category')->all());
 
         // through the page, in the student's language
-        $this->actingAs($student)->post(route('invest.buy'), ['eggs' => ['food' => 10], 'amount' => 50, 'from' => 'emergency'])->assertRedirect(route('invest.index'))->assertSessionHas('success');
+        $this->actingAs($student)->post(route('invest.buy'), ['zeds' => ['food' => '50', 'gold' => ''], 'from' => 'emergency'])->assertRedirect(route('invest.index'))->assertSessionHas('success');
         $this->post(route('invest.sell'), ['place' => 'food', 'part' => 'all'])->assertRedirect(route('invest.index'))->assertSessionHas('success');
         $this->post(route('invest.sell'), ['place' => 'food', 'part' => 'all'])->assertSessionHas('error');
-        $this->post(route('invest.buy'), ['eggs' => ['food' => 10], 'amount' => 45, 'from' => 'emergency'])->assertSessionHas('error');
+        $this->post(route('invest.buy'), ['zeds' => ['food' => 45], 'from' => 'emergency'])->assertSessionHas('error');
+        $this->post(route('invest.buy'), ['zeds' => ['food' => 60.5], 'from' => 'emergency'])->assertSessionHasErrors('zeds.food');
         $this->post(route('invest.sell'), ['place' => 'bitcoin', 'part' => 'all'])->assertSessionHasErrors('place');
     }
 
-    public function test_the_ten_eggs_say_how_the_money_is_shared_out(): void
+    public function test_what_being_spread_is_and_how_it_is_drawn(): void
     {
-        $this->assertSame(['food' => 5, 'gold' => 5], Investments::eggs(['food' => 100, 'gold' => 100]));
-        $this->assertSame(['food' => 3, 'tech' => 3, 'gold' => 4], Investments::eggs(['food' => 100, 'tech' => 100, 'gold' => 110]));
-        $this->assertSame([10, 10, 10], array_map(fn ($values) => array_sum(Investments::eggs($values)), [[1, 1, 1], [7, 93, 11, 2], [.01, 900]]));
-        $this->assertSame(['food' => 0], Investments::eggs(['food' => 0]));
-        // four baskets at least and no more than four eggs in any
-        $this->assertTrue(Investments::spread(['a' => 4, 'b' => 2, 'c' => 2, 'd' => 2]));
-        $this->assertFalse(Investments::spread(['a' => 4, 'b' => 3, 'c' => 3]));
-        $this->assertFalse(Investments::spread(['a' => 5, 'b' => 2, 'c' => 2, 'd' => 1]));
+        // whole parts that always add up, and more eggs for whoever has more of the money
+        $this->assertSame(['food' => 32, 'tech' => 32, 'gold' => 36], Investments::parts(['food' => 100, 'tech' => 100, 'gold' => 110], 100));
+        $this->assertSame([100, 100, 107], [array_sum(Investments::parts([1, 1, 1], 100)), array_sum(Investments::parts([7, 93, 11, 2], 100)), array_sum(Investments::parts([.01, 900], 107))]);
+        $this->assertSame([['food' => 0], ['food' => 0]], [Investments::parts(['food' => 0], 100), Investments::eggs(['food' => 0])]);
+        $this->assertSame(['food' => 6, 'gold' => 4, 'bank' => 1], Investments::eggs(['food' => 600, 'gold' => 390, 'bank' => 10]));
+        // the prize's example, as the page says it: five places at least and no more than 40 % in any
+        $this->assertTrue(Investments::spread([100, 100, 100, 100, 100]));
+        $this->assertFalse(Investments::spread([300, 50, 50, 50, 50]));
+        $this->assertFalse(Investments::spread([250, 250]));
+        $this->assertTrue(Investments::spread([200, 75, 75, 75, 75]));
+        $this->assertFalse(Investments::spread([210, 75, 75, 70, 70]));
+        $this->assertFalse(Investments::spread([125, 125, 125, 125]));
         // all in one, or a bit in five, when a virus empties the streets
         $this->assertSame([-26.0, -2.6], [Investments::effect(MarketNews::BASKETS['one'], 'virus'), Investments::effect(MarketNews::BASKETS['many'], 'virus')]);
     }
@@ -219,8 +227,8 @@ class InvestmentsTest extends TestCase
         $single = $this->student();
         $small = $this->student();
         $this->buy($spread);
-        $this->buy($single, 200, ['energy' => 10]);
-        $this->buy($small, 50, ['food' => 3, 'energy' => 3, 'bank' => 2, 'gold' => 2]);
+        $this->buy($single, ['energy' => 200]);
+        $this->buy($small, ['food' => 10, 'energy' => 10, 'bank' => 10, 'health' => 10, 'gold' => 10]);
 
         // the oil's quarter pays on 1 March: the day before, nothing
         $this->setDay('2027-02-28');
@@ -256,7 +264,7 @@ class InvestmentsTest extends TestCase
     {
         $student = $this->student();
         $this->buy($student);
-        app(Investments::class)->practise($student, ['food' => 10]);
+        app(Investments::class)->practise($student, ['food' => 100]);
         $this->setDay('2027-05-20');
         $before = Investments::portfolio($student);
         $practice = Investments::portfolio($student, true)['value'];
@@ -268,7 +276,7 @@ class InvestmentsTest extends TestCase
         $this->assertSame('month', Market::pace($student));
         $after = Investments::portfolio($student);
         $this->assertEqualsWithDelta($before['value'], $after['value'], .1);
-        $this->assertSame([$before['cost'], $before['eggs']], [$after['cost'], $after['eggs']]);
+        $this->assertSame([$before['cost'], $before['shares']], [$after['cost'], $after['shares']]);
         $this->assertEqualsWithDelta($practice, Investments::portfolio($student, true)['value'], .05);
         $this->assertSame(7, InvestmentMove::where(['user_id' => $student->id, 'kind' => 'convert'])->count());
         Investments::portfolio($student);
@@ -282,8 +290,8 @@ class InvestmentsTest extends TestCase
     public function test_the_practice_basket_follows_the_market_and_keeps_what_it_has_won(): void
     {
         $student = $this->student('Intermediate', 0, 100);
-        $this->assertSame('invest_eggs', app(Investments::class)->practise($student, ['food' => 3]));
-        $this->assertNull(app(Investments::class)->practise($student, ['travel' => 10]));
+        $this->assertSame(['invest_whole', 'invest_whole'], [app(Investments::class)->practise($student, ['food' => 30]), app(Investments::class)->practise($student, ['food' => 130])]);
+        $this->assertNull(app(Investments::class)->practise($student, ['travel' => 100]));
         $this->assertEqualsWithDelta(100, Investments::portfolio($student, true)['value'], .05);
         $this->assertSame([[], 100.0], [Investments::portfolio($student)['places'], LedgerService::currentBalance($student->id)], 'nothing of their own is touched');
 
@@ -291,10 +299,13 @@ class InvestmentsTest extends TestCase
         $this->setDay('2027-05-20');
         $value = Investments::portfolio($student, true)['value'];
         $this->assertGreaterThan(105, $value);
-        $this->assertNull(app(Investments::class)->practise($student, ['gold' => 5, 'food' => 5]));
+        $whole = Investments::pretend(Investments::portfolio($student, true));
+        $this->assertSame((int) round($value), $whole);
+        $this->assertSame('invest_whole', app(Investments::class)->practise($student, ['gold' => 50, 'food' => 50]), 'what it has won is shared out too');
+        $this->assertNull(app(Investments::class)->practise($student, ['gold' => $whole - 50, 'food' => 50]));
         $basket = Investments::portfolio($student, true);
         $this->assertEqualsWithDelta($value, $basket['value'], .1);
-        $this->assertSame([100.0, ['food' => 5, 'gold' => 5]], [$basket['cost'], $basket['eggs']]);
+        $this->assertSame([100.0, ['food', 'gold']], [round($basket['cost'], 1), array_keys($basket['places'])]);
         // its dividends are pretend as well
         $this->setDay('2027-07-01');
         $this->setDay('2027-09-02');
@@ -323,7 +334,7 @@ class InvestmentsTest extends TestCase
     {
         [$real, $practice, $none, $rookie] = [$this->student(class: ['default_language' => 'es']), $this->student(), $this->student(), $this->student('Rookie')];
         $this->buy($real);
-        app(Investments::class)->practise($practice, ['food' => 10]);
+        app(Investments::class)->practise($practice, ['food' => 100]);
         $told = fn () => AppNotification::where('type', 'market_news')->orderBy('user_id')->pluck('user_id')->all();
         $this->setDay('2027-01-28');
         Investments::daily();
@@ -352,7 +363,7 @@ class InvestmentsTest extends TestCase
                 if ($i % 2) {
                     $this->buy($student);
                 } elseif ($i) {
-                    app(Investments::class)->practise($student, ['tech' => 6, 'gold' => 4]);
+                    app(Investments::class)->practise($student, ['tech' => 63, 'gold' => 37]);
                 }
                 foreach (['invest.index', 'invest.start', 'invest.news', 'bank.index'] as $page) {
                     $where = "$level, $page, " . json_encode($class);
@@ -388,14 +399,14 @@ class InvestmentsTest extends TestCase
         $this->assertSame('1er janv.', $first('fr'));
     }
 
-    public function test_your_first_investment_puts_the_practice_eggs_and_is_done(): void
+    public function test_your_first_investment_shares_out_the_practice_money_and_is_done(): void
     {
         $student = $this->student(class: ['default_language' => 'es']);
         LearningActivities::give($student->gradeRelation, 'invest-start', 'required', Carbon::parse('2027-01-01'), Carbon::parse('2027-01-31'));
-        $this->actingAs($student)->get(route('invest.start'))->assertOk()->assertSee('Una acción es un trocito de una empresa');
-        $this->postJson(route('invest.practise'), ['eggs' => ['food' => 4]])->assertStatus(422)->assertJsonStructure(['error']);
-        $this->postJson(route('invest.practise'), ['eggs' => self::SPREAD])->assertOk()->assertJson(['ok' => true]);
-        $this->assertEquals(self::SPREAD, Investments::portfolio($student, true)['eggs']);
+        $this->actingAs($student)->get(route('invest.start'))->assertOk()->assertSee('Una acción es un trocito de una empresa')->assertSee('No pongas todos los huevos en la misma cesta');
+        $this->postJson(route('invest.practise'), ['zeds' => ['food' => 40]])->assertStatus(422)->assertJsonStructure(['error']);
+        $this->postJson(route('invest.practise'), ['zeds' => self::SHARES])->assertOk()->assertJson(['ok' => true]);
+        $this->assertEquals(self::SHARES, Investments::portfolio($student, true)['shares']);
         $this->postJson(route('invest.piece', 'start'))->assertOk()->assertJson(['done' => true]);
         $this->assertNotNull(LearningProgress::where(['student_id' => $student->id, 'activity' => 'invest-start'])->value('completed_at'));
         $this->assertDatabaseCount('activity_completions', 1);

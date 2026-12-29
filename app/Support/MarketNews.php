@@ -11,10 +11,11 @@ use Carbon\Carbon;
  * The two activities about investing (App\Support\Learning 'invest-start' and 'invest-news'), in the bank's «Invest» tab.
  *
  * «Your first investment»: what a share is, the two ways of earning with one, a company that grows and one that shares out,
- * why the eggs go in several baskets, what has to be saved first; and the student's ten practice eggs in the market.
+ * why the money goes to several places - «don't put all your eggs in one basket» -, what has to be saved first; and the
+ * student's first hundred practice zeds in the market.
  *
  * «Market news», another one every quarter or every month (App\Support\Market): what has happened, whose shares go up and
- * down because of it - and who does the opposite of what is usual -, what it has done to the student's own eggs, and when
+ * down because of it - and who does the opposite of what is usual -, what it has done to the student's own money, and when
  * it really happened. The Advance also says what kind of moment it is for the economy, and the Advance Economist which
  * curve moves and what a central bank does.
  *
@@ -46,14 +47,14 @@ class MarketNews
         'houses' => 'ad-left', 'virus' => 'ad-left', 'borders' => 'ad-left',
     ];
 
-    /** A basket with a bit of each, for whoever has no eggs yet. */
-    public const EXAMPLE = ['food' => 2, 'energy' => 1, 'bank' => 1, 'tech' => 2, 'health' => 2, 'travel' => 1, 'gold' => 1];
+    /** A hundred zeds with a bit of each, for whoever has nothing yet. */
+    public const EXAMPLE = ['food' => 20, 'energy' => 10, 'bank' => 10, 'tech' => 20, 'health' => 20, 'travel' => 10, 'gold' => 10];
 
     /** «Your first investment»: the price a share is bought at in the example, the one it is sold at and a lower one. */
     public const EARN = ['buy' => 24, 'sell' => 27, 'low' => 21];
 
-    /** Its hundred zeds, all in one basket or an even part in five, when a virus empties the streets. */
-    public const BASKETS = ['story' => 'virus', 'one' => ['travel' => 10], 'many' => ['food' => 2, 'tech' => 2, 'health' => 2, 'bank' => 2, 'travel' => 2]];
+    /** Its hundred zeds, all in one place or an even part in five, when a virus empties the streets. */
+    public const BASKETS = ['story' => 'virus', 'one' => ['travel' => 100], 'many' => ['food' => 20, 'tech' => 20, 'health' => 20, 'bank' => 20, 'travel' => 20]];
 
     /** The piece of news a student has now. */
     public static function now(User $user, ?Carbon $day = null): object
@@ -127,7 +128,6 @@ class MarketNews
         $level = Level::order($user);
         $moves = Market::moves($now->story);
         $own = Investments::own($user);
-        $eggs = $own ?: self::EXAMPLE;
         [$best, $worst] = [array_search(max($moves), $moves, true), array_search(min($moves), $moves, true)];
 
         return [
@@ -139,8 +139,7 @@ class MarketNews
             'curve' => self::CURVES[$now->story],
             'sources' => self::SOURCES[$now->story],
             'own' => (bool) $own,
-            'eggs' => $eggs,
-            'effect' => Investments::effect($eggs, $now->story),
+            'effect' => Investments::effect($own ?: self::EXAMPLE, $now->story),
             'best' => $best,
             'worst' => $worst,
         ];
@@ -153,7 +152,8 @@ class MarketNews
         $room = Investments::room($user);
         $day = Carbon::now();
         $dividend = fn ($place) => round(Market::price($place, $pace, $day) * Market::PLACES[$place][1], 2);
-        $eggs = array_filter(Investments::portfolio($user, true)['eggs']);
+        $practice = Investments::portfolio($user, true);
+        $whole = Investments::pretend($practice);
 
         return [
             'pace' => $pace,
@@ -162,13 +162,26 @@ class MarketNews
             'room' => $room,
             'have' => min($room['savings'], $room['month']),
             'offered' => Investments::offered($user),
-            'eggs' => $eggs ?: null,
+            'whole' => $whole,
+            'zeds' => self::zeds($practice, $whole),
             'one' => Investments::effect(self::BASKETS['one'], self::BASKETS['story']),
             'many' => Investments::effect(self::BASKETS['many'], self::BASKETS['story']),
         ];
     }
 
-    /** The practice basket's hundred zeds after what has happened to it: 74, 97. */
+    /** What there is in each place, in whole zeds that add up to this. */
+    public static function zeds(array $portfolio, int $whole): array
+    {
+        return Investments::parts(array_map(fn ($one) => $one['value'], $portfolio['places']), $whole);
+    }
+
+    /** A % inside a text, in each of the languages of whoever reads two (App\Support\HybridTranslator). */
+    public static function percent(int $share): \Closure
+    {
+        return fn (string $locale) => Money::percent($share / 100, $locale);
+    }
+
+    /** The practice's hundred zeds after what has happened to it: 74, 97. */
     public static function left(float $effect): float
     {
         return round(Investments::PRACTICE * (1 + $effect / 100));

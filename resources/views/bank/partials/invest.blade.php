@@ -1,5 +1,5 @@
 {{-- The investments in the bank's overview (App\Services\Investments), from the Intermediate and while the school wants them:
-     what they are worth - or the practice basket, or how to begin - and the piece of news that moves the prices now. --}}
+     what they are worth - or the practice money, or how to begin - and the piece of news that moves the prices now. --}}
 @php
     $inNow = \App\Support\MarketNews::now($user);
     $inReal = \App\Services\Investments::portfolio($user);

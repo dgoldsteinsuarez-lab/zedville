@@ -143,7 +143,7 @@ class TutorStudentController extends Controller
             'freedom' => FinancialFreedom::of($studentId, $account),
         ] : null;
 
-        // the investments, or the practice basket, and the last moves (App\Services\Investments)
+        // the investments, or the practice money, and the last moves (App\Services\Investments)
         $investing = null;
         if (Investments::tab($student)) {
             $real = Investments::portfolio($student);

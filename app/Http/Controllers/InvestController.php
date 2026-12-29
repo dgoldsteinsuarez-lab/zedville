@@ -17,8 +17,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * The bank's «Invest» tab (Daniel, 2026-12-29): seven baskets - six companies and gold - and the student's ten eggs in them,
- * with the piece of news that moves the prices now (App\Services\Investments, App\Support\Market). With its two activities,
+ * The bank's «Invest» tab (Daniel, 2026-12-29): seven places - six companies and gold - and the student's money in them,
+ * drawn as baskets with eggs, with the piece of news that moves the prices now (App\Services\Investments, App\Support\Market). With its two activities,
  * «Your first investment» and «Market news» (App\Support\MarketNews), which also open for whoever can't invest yet.
  */
 class InvestController extends Controller
@@ -52,7 +52,7 @@ class InvestController extends Controller
         ]);
     }
 
-    /** The seven baskets, each with its price, what the news has done to it and a year of prices for its panel. */
+    /** The seven places, each with its price, what the news has done to it and a year of prices for its panel. */
     private function places(User $user, array $basket, bool $practice): array
     {
         $pace = Market::pace($user);
@@ -68,6 +68,7 @@ class InvestController extends Controller
                 'dividend' => round($price * $yield, 2),
                 'own' => $basket['places'][$place] ?? null,
                 'eggs' => $basket['eggs'][$place] ?? 0,
+                'share' => $basket['shares'][$place] ?? 0,
                 'chart' => $this->chart($place, $pace),
             ];
         }
@@ -94,19 +95,19 @@ class InvestController extends Controller
 
     public function buy(Request $request)
     {
-        $data = $request->validate(['eggs' => 'required|array', 'amount' => 'required|integer|min:1|max:1000000', 'from' => 'required|string|max:20']);
-        $error = app(Investments::class)->buy(Auth::user(), $data['eggs'], (int) $data['amount'], $data['from']);
+        $data = $request->validate(['zeds' => 'required|array', 'zeds.*' => 'nullable|integer|min:0|max:1000000', 'from' => 'required|string|max:20']);
+        $error = app(Investments::class)->buy(Auth::user(), $data['zeds'], $data['from']);
         if ($error) {
             return redirect()->route('invest.index')->with('error', $this->message($error));
         }
 
-        return redirect()->route('invest.index')->with('success', e(__('flash.invest_bought', ['amount' => Money::said((float) $data['amount'])])));
+        return redirect()->route('invest.index')->with('success', e(__('flash.invest_bought', ['amount' => Money::said((float) array_sum($data['zeds']))])));
     }
 
     public function practise(Request $request)
     {
-        $data = $request->validate(['eggs' => 'required|array']);
-        $error = $this->isStudent() ? app(Investments::class)->practise(Auth::user(), $data['eggs']) : null;
+        $data = $request->validate(['zeds' => 'required|array', 'zeds.*' => 'nullable|integer|min:0|max:1000000']);
+        $error = $this->isStudent() ? app(Investments::class)->practise(Auth::user(), $data['zeds']) : null;
         if ($request->expectsJson()) {
             return $error ? response()->json(['error' => $this->message($error)], 422) : response()->json(['ok' => true]);
         }
@@ -167,7 +168,8 @@ class InvestController extends Controller
     private function message(string $error): string
     {
         return match ($error) {
-            'invest_amount', 'invest_small' => __('flash.' . $error, ['least' => Money::said(Investments::LEAST), 'step' => Money::said(Investments::STEP)]),
+            'invest_amount' => __('flash.invest_amount', ['least' => Money::said(Investments::LEAST)]),
+            'invest_each' => __('flash.invest_each', ['least' => Money::said(Investments::EACH)]),
             'insufficient_balance' => __('flash.invest_no_money'),
             default => __('flash.' . $error),
         };
