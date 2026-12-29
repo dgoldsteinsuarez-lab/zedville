@@ -219,6 +219,10 @@
                 </div>
             </article>
         @else
+            @if ($referendum->changesMoney())
+                @include('education.city-hall._windows-story')
+                <button type="button" class="rf-link rw-again">↺ {{ __('windows.again') }}</button>
+            @endif
             <form class="rf-vote" action="{{ route('education.referendum.vote', $referendum->id) }}" method="POST">
                 <div class="rf-paper">
                     <div class="rf-top"><span>{{ __('referendums.ballot') }}</span>@if ($referendum->end_date)<span>{{ \App\Support\Hybrid::text('cityhall.closes', $day($referendum->end_date)) }}</span>@endif</div>
@@ -237,7 +241,7 @@
                 <div class="rf-urn"><x-icon3d e="🗳️" />
                     <button class="rf-btn" disabled>{{ __('referendums.cast') }}</button>
                     <p>🔒 {{ __('referendums.secret') }}</p>
-                    <p>{{ __('referendums.opinion') }}</p>
+                    <p>{{ __($referendum->changesMoney() ? 'referendums.opinion_money' : 'referendums.opinion') }}</p>
                     <p class="rf-error" role="alert" hidden></p></div>
             </form>
         @endif

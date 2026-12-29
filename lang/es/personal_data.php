@@ -64,6 +64,7 @@ return [
         'loan_instalments' => 'Cuotas de los préstamos',
         'insurance_policies' => 'Seguros',
         'emergencies' => 'Gastos imprevistos',
+        'vandalism_effects' => 'Lo que costó el referéndum de las ventanas rotas',
         'frauds' => 'Mensajes de fraude del juego',
         'currency_exchanges' => 'Cambios de moneda',
         'tax_returns' => 'Declaración de la renta',

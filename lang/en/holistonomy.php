@@ -13,6 +13,7 @@ return [
         'firms' => 'Companies and inventions',
         'choose' => 'Choose well',
         'future' => 'Think long term',
+        'city' => 'Living together',
     ],
     'pick' => 'Choose a topic: you will see one change and what it causes.',
     'found' => ':n of :all chains discovered',

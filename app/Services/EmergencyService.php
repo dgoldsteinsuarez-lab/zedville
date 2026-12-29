@@ -41,6 +41,10 @@ class EmergencyService
         'phone' => ['cost' => 300.0, 'health' => false, 'dentist' => false, 'icon' => '📱'],
         'bike' => ['cost' => 200.0, 'health' => false, 'dentist' => false, 'icon' => '🚲'],
         'trip' => ['cost' => 600.0, 'health' => false, 'dentist' => false, 'icon' => '🚆'],
+        // not ones that arrive: what is broken at home when a class votes against the city's repairs (BrokenWindows)
+        'vandal_window' => ['cost' => 180.0, 'health' => false, 'dentist' => false, 'icon' => '🪟'],
+        'vandal_lock' => ['cost' => 150.0, 'health' => false, 'dentist' => false, 'icon' => '🔐'],
+        'vandal_door' => ['cost' => 120.0, 'health' => false, 'dentist' => false, 'icon' => '🚪'],
         // not one that arrives: what falling for a fraud cost, paid the same way (FraudService), its cost the loss
         'fraud' => ['cost' => 0.0, 'health' => false, 'dentist' => false, 'icon' => '🎣'],
     ];
@@ -53,6 +57,9 @@ class EmergencyService
         'phone' => 'Unexpected expense: phone screen',
         'bike' => 'Unexpected expense: bike',
         'trip' => 'Unexpected expense: family trip',
+        'vandal_window' => 'Vandalism at home: broken window',
+        'vandal_lock' => 'Vandalism at home: broken lock',
+        'vandal_door' => 'Vandalism at home: painted door',
         'fraud' => 'Fraud: money stolen',
     ];
 
@@ -139,13 +146,17 @@ class EmergencyService
         }
         $i = array_search($month, $settings[IntermediateClassService::scenarioFor($user)] ?? [], true);
 
+        if ($i === 1 && BrokenWindows::replacesEmergency($user)) {
+            return null; // the class voted against the city's repairs: what is broken at home is this one
+        }
+
         return $i === false ? null : ['number' => $i + 1, 'month' => $month];
     }
 
     /** Which one: seeded by the student and the number, never one they already had. */
     public static function kindFor(User $user, int $number): string
     {
-        $all = array_values(array_diff(array_keys(self::KINDS), [self::FRAUD]));
+        $all = array_values(array_diff(array_keys(self::KINDS), [self::FRAUD], array_keys(BrokenWindows::DAMAGE)));
         $had = Emergency::where('user_id', $user->id)->pluck('kind')->all();
         $kinds = array_values(array_diff($all, $had)) ?: $all;
 

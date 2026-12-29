@@ -64,6 +64,7 @@ return [
         'loan_instalments' => 'Kreditraten',
         'insurance_policies' => 'Versicherungen',
         'emergencies' => 'Unerwartete Ausgaben',
+        'vandalism_effects' => 'Was das Referendum über die zerbrochenen Fenster gekostet hat',
         'frauds' => 'Betrugsnachrichten im Spiel',
         'currency_exchanges' => 'Währungstausch',
         'tax_returns' => 'Steuererklärung',

@@ -5,11 +5,15 @@ namespace App\Support;
 /**
  * Zedville's own referendums (Daniel, 2026-12-24: "haz 3 al año, pero haz 6 por si una clase está dos años
  * haciendo un nivel ... Zedville los pone, lo que haga el tutor es su decisión"). Each level has three months
- * of its year with one, and two questions for each: the first, and another for a class that stays a second year.
+ * of its year with one, and two questions for each (three in the months with vandalism): the first, and another for a class that stays a second year.
  *
  * On the ballot there is only the question and how things are today: what would happen with a Yes and with a
  * No, and a real place that tried it, are read after voting ("los referéndums deben estar escritos para el
- * voto, después de votar, pueden leer las consecuencias de tal voto"). The result changes nothing in the city.
+ * voto, después de votar, pueden leer las consecuencias de tal voto"). The result changes nothing in the city, but for
+ * 'windows' (Daniel, 2026-12-29: «tiene efecto real, sí, los sustituye»): the Rookies' and the Intermediates' «Broken
+ * windows», whose result is paid (App\Services\BrokenWindows). It takes the place of its month's first question, which
+ * goes to the next year; whoever voted on it as a Rookie gets another one in the Intermediate. The Advance's 'prevent' is
+ * about vandalism too, without a charge.
  *
  * Each question is a decision, not a test with one good answer (Daniel, 2026-12-25: "que no suenen a suposiciones,
  * sino a verdaderas preguntas de decisión"): it says what the city would do and, if that costs something, who pays;
@@ -21,12 +25,12 @@ namespace App\Support;
  */
 class ReferendumCatalogue
 {
-    /** The level (grade_levels.sort_order) => the month of its year => [first year, second year]. */
+    /** The level (grade_levels.sort_order) => the month of its year => [first year, second year, third year if there is one]. */
     public const LEVELS = [
         1 => [2 => ['bags', 'lights'], 5 => ['saturdays', 'deposit'], 9 => ['cash', 'cents']],
-        2 => [2 => ['burgers', 'holidays'], 4 => ['pension', 'baby'], 8 => ['bus', 'pool']],
-        3 => [2 => ['wages', 'bread'], 5 => ['storm', 'scooters'], 9 => ['scholarships', 'flat']],
-        4 => [2 => ['stadium', 'interest'], 6 => ['water', 'toll'], 9 => ['donors', 'books']],
+        2 => [2 => ['burgers', 'holidays'], 4 => ['windows', 'pension', 'baby'], 8 => ['bus', 'pool']],
+        3 => [2 => ['wages', 'bread'], 5 => ['windows', 'storm', 'scooters'], 9 => ['scholarships', 'flat']],
+        4 => [2 => ['prevent', 'stadium', 'interest'], 6 => ['water', 'toll'], 9 => ['donors', 'books']],
         5 => [1 => ['metro', 'olympics'], 4 => ['sugar', 'solar'], 8 => ['internet', 'bikes']],
     ];
 
@@ -62,6 +66,11 @@ class ReferendumCatalogue
             'https://www.imf.org/en/Publications/selected-issues-papers/Issues/2023/03/03/Wage-Indexation-and-International-Competitiveness-in-Belgium-An-Uneasy-Coexistence-Belgium-530512'],
         'bread' => ['🍞', 'Price caps', 'International Monetary Fund, 2023',
             'https://www.imf.org/-/media/files/publications/selected-issues-papers/2023/english/sipea2023004.pdf'],
+        'windows' => ['🪟', 'Broken windows: repair now or later. This result is paid: Ƶ 50 with a Yes, more with a No', 'Sloan-Howitt & Kelling, 1990',
+            'https://popcenter.asu.edu/sites/default/files/171-sloan-howitt_kelling-subway_graffiti_in_new_york_city_.pdf'],
+        'prevent' => ['🌳', 'Vandalism: watching or preventing with the same money', 'PNAS, 2018',
+            'https://pubmed.ncbi.nlm.nih.gov/29483246/'],
+
         'storm' => ['🌊', 'Sharing a risk among everyone', 'La Moncloa, 2026',
             'https://www.lamoncloa.gob.es/info-dana/paginas/2026/210926-datos-seguimiento-actuaciones-gobierno.aspx'],
         'scooters' => ['🛴', 'Compulsory insurance', 'Autohaus, 2026',
@@ -109,7 +118,7 @@ class ReferendumCatalogue
         return array_keys(self::ITEMS);
     }
 
-    /** The level's months, each with its two questions. @return array<int, array{0: string, 1: string}> */
+    /** The level's months, each with its two or three questions. @return array<int, string[]> */
     public static function months(int $level): array
     {
         return self::LEVELS[$level] ?? [];

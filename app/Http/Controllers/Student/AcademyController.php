@@ -160,7 +160,7 @@ class AcademyController extends Controller
             $question->options->makeHidden('is_correct');
             if ($question->options->count() > 2) {   // a true/false stays in its order
                 $question->setRelation('options', $question->options
-                    ->sortBy(fn ($option) => hash('crc32b', $student . '.' . $try . '.' . $option->id))->values());
+                    ->sortBy(fn ($option) => md5($student . '.' . $try . '.' . $option->id))->values());
             }
 
             return $question;

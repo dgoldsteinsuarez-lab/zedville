@@ -18,7 +18,7 @@ class IbEconomics
     /** Topic => [its name in the guide, HL only, its activities besides its graphs]. */
     public const TOPICS = [
         '1.1' => ['What is economics?', false, ['learn:game-cost']], // choice and opportunity cost
-        '1.2' => ['How do economists approach the world?', false, ['library:lib_advance_8']],
+        '1.2' => ['How do economists approach the world?', false, ['library:lib_advance_8', 'learn:game-proof']],
         '2.1' => ['Demand', false, ['task:task_14', 'library:lib_economist_1']],
         '2.2' => ['Supply', false, ['task:task_14', 'library:lib_economist_1']],
         '2.3' => ['Competitive market equilibrium', false, ['learn:game-domino', 'library:lib_advance_6', 'library:lib_economist_1']],
@@ -26,7 +26,7 @@ class IbEconomics
         '2.5' => ['Elasticities of demand', false, ['library:lib_economist_2']],
         '2.6' => ['Elasticity of supply', false, ['library:lib_economist_2']],
         '2.7' => ['Role of government in microeconomics', false, ['task:task_18', 'library:lib_economist_4']],
-        '2.8' => ['Market failure: externalities and common pool resources', false, ['library:lib_economist_3']],
+        '2.8' => ['Market failure: externalities and common pool resources', false, ['library:lib_economist_3', 'learn:game-proof']],
         '2.9' => ['Market failure: public goods', false, ['library:lib_economist_3']],
         '2.10' => ['Market failure: asymmetric information', true, ['task:task_15', 'task:task_26', 'library:lib_advance_1']],
         '2.11' => ['Market failure: market power', true, ['learn:game-pact', 'learn:game-patent']],

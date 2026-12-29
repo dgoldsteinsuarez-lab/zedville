@@ -168,6 +168,20 @@ return [
         'costs' => 'Ce que ça coûte :',
         'link' => 'Voir le résultat à la Chambre civique',
     ],
+    // what is broken at home after a class votes against the city's repairs (App\Services\BrokenWindows), and what its result says
+    'vandalism' => [
+        'subject' => 'Le vandalisme est arrivé chez toi',
+        'taken' => 'La réparation coûte :amount. L\'argent a été prélevé sur ton compte courant.',
+        'choose' => 'La réparation coûte :amount. Tu as jusqu\'au :date : choisis comment la payer dans « :activity ».',
+        'why_title' => 'Pourquoi est-ce arrivé ?',
+        'why' => 'Ta ville n\'a pas approuvé les réparations : les lampadaires cassés et les graffitis sont restés. Un lieu qui semble abandonné invite probablement à casser davantage.',
+        'maybe' => 'Personne ne peut en être sûr : on casse aussi des choses dans des rues bien entretenues.',
+        'compare' => 'Avec le oui, tu aurais payé :fee. Ceci t\'a coûté :more de plus. Réparer à temps revient souvent moins cher.',
+        'after_yes' => 'Le :date, :fee sortiront de ton compte courant, une seule fois. Avec l\'argent de tous, la ville répare les lampadaires, les bancs et l\'abribus et nettoie les murs.',
+        'after_no' => 'Le plan est abandonné, donc personne ne paie. Les lampadaires cassés et les graffitis restent, et le maire prévient : il peut y avoir d\'autres dégâts, aussi dans les logements.',
+        'after_tie' => 'Un plan a besoin de plus de oui que de non.',
+        'sign' => 'Service de réparation de Zedville',
+    ],
     'price-rise' => [
         'subject' => "Les prix ont augmenté à Zedville",
         'what' => "L'Office statistique de Zedville a publié son indice des prix : depuis :month, ce que nous achetons coûte en moyenne :index de plus.",

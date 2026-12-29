@@ -7,6 +7,7 @@ use App\Models\BankAccount;
 use App\Services\LearningActivities;
 use App\Services\MonthlyPurchase;
 use App\Support\Bubble;
+use App\Support\Cases;
 use App\Support\Cost;
 use App\Support\Dominoes;
 use App\Support\Freedom;
@@ -157,6 +158,18 @@ class HolistonomyController extends Controller
     private function monthly(): array
     {
         return ['game' => Monthly::all(Auth::user())];
+    }
+
+    /** The broken bus stop: who pays for it, what it comes to in a year and what else that money buys. */
+    private function stop(): array
+    {
+        return ['game' => Cases::all('stop')];
+    }
+
+    /** Does it prove it?: whether cleaning New York's trains lowered crime, and how one could know. */
+    private function proof(): array
+    {
+        return ['game' => Cases::all('proof')];
     }
 
     /** Now or later?: the student resists six offers and then governs a country for four years. */

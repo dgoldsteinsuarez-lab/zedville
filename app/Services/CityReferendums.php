@@ -27,7 +27,7 @@ class CityReferendums
     /** With fewer days left in the month, it stays open the next month too. */
     public const MIN_DAYS = 10;
 
-    /** The class's months with a referendum, each with its two questions; none without a level. */
+    /** The class's months with a referendum, each with its two or three questions; none without a level. */
     private static function months(SchoolClass $class): array
     {
         return ReferendumCatalogue::months((int) optional(optional($class->grade)->level)->sort_order);
@@ -71,7 +71,7 @@ class CityReferendums
     }
 
     /**
-     * Which of a month's two questions the class gets: the one fewer of its students have voted on - in
+     * Which of a month's questions the class gets: the one fewer of its students have voted on - in
      * this class or another -, then one it never had or had longer ago, then the first.
      */
     private static function pick(SchoolClass $class, array $keys): string
@@ -147,7 +147,7 @@ class CityReferendums
     // ── What the tutor can do with them ─────────────────────────────
 
     /**
-     * The class's six, in order: 'key', 'month' (null: on Autopilot from its month to the next referendum), 'row'
+     * All of the class's, in order: 'key', 'month' (null: on Autopilot from its month to the next referendum), 'row'
      * (this year's, or null), 'turn' (this year's question; the others are for another year) and 'state': a
      * Referendum state, or 'missed' when its month passed without it.
      */
@@ -179,13 +179,13 @@ class CityReferendums
         return $next ? $next['month'] : null;
     }
 
-    /** One of the class's six questions. */
+    /** One of the class's questions. */
     public static function belongs(SchoolClass $class, string $key): bool
     {
         return in_array($key, array_merge([], ...array_values(self::months($class))), true);
     }
 
-    /** Opens one of the six today, whatever its month. */
+    /** Opens one of them today, whatever its month. */
     public static function openNow(SchoolClass $class, string $key, ?int $by = null): Referendum
     {
         $row = self::thisYear($class, self::yearStart($class))->get($key);

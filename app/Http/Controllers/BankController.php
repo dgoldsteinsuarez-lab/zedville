@@ -65,6 +65,7 @@ class BankController extends Controller
         // the month's unexpected expense after the salary and the bills, if it is due (App\Services\EmergencyService)
         \App\Services\EmergencyService::chargeDue($user);
         \App\Services\EmergencyService::arrive($user);
+        \App\Services\BrokenWindows::settle($user);
         $bankAccount->refresh();
         $savings = app(SavingsAccountController::class);
         // the three piggy banks: the latest month with a salary, or the one asked for (App\Services\PiggyBanks)

@@ -13,6 +13,7 @@ return [
         'firms' => 'Empresas e inventos',
         'choose' => 'Elegir bien',
         'future' => 'Pensar a largo plazo',
+        'city' => 'Vivir juntos',
     ],
     'pick' => 'Elige un tema: verás un cambio y lo que provoca.',
     'found' => ':n de :all cadenas descubiertas',

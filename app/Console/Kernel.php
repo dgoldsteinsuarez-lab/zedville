@@ -176,6 +176,7 @@ class Kernel extends ConsoleKernel
                             // need be); and on the month's last day, its emergency for whoever didn't come in
                             \App\Services\EmergencyService::chargeDue($student);
                             \App\Services\EmergencyService::arrive($student, true);
+                            \App\Services\BrokenWindows::settle($student);
                             // 4. The youth tax's automatic return in the school's tax month (App\Services\YouthTax)
                             \App\Services\YouthTax::fileDue($student);
                             // (The month-end penalty is not here: it ran for everyone at

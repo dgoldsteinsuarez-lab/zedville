@@ -70,6 +70,12 @@ class Referendum extends Model
         };
     }
 
+    /** «Broken windows», the only one whose result is paid (App\Services\BrokenWindows). */
+    public function changesMoney(): bool
+    {
+        return $this->key === \App\Services\BrokenWindows::KEY;
+    }
+
     // ── What it says ────────────────────────────────────────────────
 
     /** One of Zedville's own. */

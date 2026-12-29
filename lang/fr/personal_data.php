@@ -64,6 +64,7 @@ return [
         'loan_instalments' => 'Mensualités des prêts',
         'insurance_policies' => 'Assurances',
         'emergencies' => 'Dépenses imprévues',
+        'vandalism_effects' => 'Ce qu\'a coûté le référendum des vitres cassées',
         'frauds' => 'Messages frauduleux du jeu',
         'currency_exchanges' => 'Opérations de change',
         'tax_returns' => 'Déclaration de revenus',

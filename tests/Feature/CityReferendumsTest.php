@@ -65,16 +65,16 @@ class CityReferendumsTest extends TestCase
 
     // ── The questions ───────────────────────────────────────────────
 
-    public function test_each_level_has_three_months_with_two_questions_and_none_is_repeated(): void
+    public function test_each_level_has_three_months_with_two_or_three_questions_and_none_is_repeated(): void
     {
         $given = collect(ReferendumCatalogue::LEVELS)->each(function ($months) {
             $this->assertCount(3, $months);
             foreach ($months as $questions) {
-                $this->assertCount(2, $questions);
+                $this->assertContains(count($questions), [2, 3]);
             }
         })->flatten();
 
-        $this->assertCount(30, $given);
+        $this->assertCount(33, $given); // «Broken windows» is for the Rookies and for the Intermediates
         $this->assertEqualsCanonicalizing(ReferendumCatalogue::keys(), $given->unique()->all());
         $this->assertSame(GradeLevel::orderBy('sort_order')->pluck('sort_order')->map(fn ($n) => (int) $n)->all(), array_keys(ReferendumCatalogue::LEVELS));
     }
@@ -141,7 +141,7 @@ class CityReferendumsTest extends TestCase
         $this->student($class);
         $this->student($noLevel);
 
-        $this->assertSame(['pension'], CityReferendums::openAll()->pluck('key')->all(), 'only the class with a level and students');
+        $this->assertSame(['windows'], CityReferendums::openAll()->pluck('key')->all(), 'only the class with a level and students');
         $this->assertCount(0, CityReferendums::openAll(), 'once');
         $row = Referendum::sole();
         $this->assertSame(['2026-12-01', '2026-12-31', $class->id, null], [$row->start_date->toDateString(), $row->end_date->toDateString(), $row->class_id, $row->created_by]);
@@ -174,15 +174,17 @@ class CityReferendumsTest extends TestCase
         foreach ([2026, 2027, 2028] as $year) {
             Carbon::setTestNow("$year-12-01 09:00");
             $keys[] = CityReferendums::openDue($class)->key;
+            if ($year === 2026) {
+                $this->vote(Referendum::sole(), $student, 'yes')->assertOk();
+            }
         }
-        $this->assertSame(['pension', 'baby', 'pension'], $keys);
+        $this->assertSame(['windows', 'pension', 'baby'], $keys);
 
         // whoever repeats the year in another class gets the ones they haven't voted on
-        $this->vote(Referendum::where('key', 'pension')->latest('start_date')->first(), $student, 'yes')->assertOk();
         $new = $this->classAt('Rookie', '8B');
         $student->update(['grade' => $new->id]);
         Carbon::setTestNow('2029-12-01 09:00');
-        $this->assertSame('baby', CityReferendums::openDue($new)->key);
+        $this->assertSame('pension', CityReferendums::openDue($new)->key);
     }
 
     public function test_a_month_on_autopilot_passes_it_to_the_next_one(): void
@@ -194,7 +196,7 @@ class CityReferendumsTest extends TestCase
         $this->assertNull(CityReferendums::openDue($class));
         $this->assertSame('2027-01-01', CityReferendums::next($class)->toDateString());
         Carbon::setTestNow('2027-01-04 09:00');
-        $this->assertSame(['pension', '2027-01-31'], [CityReferendums::openDue($class)->key, Referendum::sole()->end_date->toDateString()]);
+        $this->assertSame(['windows', '2027-01-31'], [CityReferendums::openDue($class)->key, Referendum::sole()->end_date->toDateString()]);
     }
 
     public function test_an_intermediate_class_counts_its_months_from_the_one_it_started_in(): void
@@ -211,7 +213,7 @@ class CityReferendumsTest extends TestCase
     {
         $class = $this->classAt();
         [$me, $other] = [$this->student($class), $this->student($class)];
-        $text = ReferendumCatalogue::text('pension', 'en');
+        $text = ReferendumCatalogue::text('windows', 'en');
         $after = array_map(fn ($line) => e($line), [$text['yes'][0], $text['yes'][1], $text['no'][0], $text['no'][1], $text['where'], $text['real'][0]]);
 
         $page = $this->actingAs($me)->get('/education/civic-chamber')->assertOk()->assertSee($text['q'])->assertSee($text['now']);
@@ -273,14 +275,14 @@ class CityReferendumsTest extends TestCase
         $notice = AppNotification::where('user_id', $student->id)->where('type', 'vote_cast')->sole();
         $this->assertStringNotContainsString('"no"', $notice->body);
         app()->setLocale('es');
-        $this->assertSame(['Voto guardado', 'Hemos guardado tu voto en «' . ReferendumCatalogue::text('pension', 'es')['q'] . '». Es secreto.'], NotificationText::for($notice->fresh()));
+        $this->assertSame(['Voto guardado', 'Hemos guardado tu voto en «' . ReferendumCatalogue::text('windows', 'es')['q'] . '». Es secreto.'], NotificationText::for($notice->fresh()));
     }
 
     public function test_it_waits_on_the_dashboard_until_the_student_votes(): void
     {
         $class = $this->classAt();
         $student = $this->student($class);
-        $line = 'Vote: ' . ReferendumCatalogue::text('pension', 'en')['q'];
+        $line = 'Vote: ' . ReferendumCatalogue::text('windows', 'en')['q'];
 
         $this->actingAs($student)->get('/dashboard')->assertOk()->assertSee($line);
         $this->vote(Referendum::sole(), $student, 'yes')->assertOk();
@@ -288,7 +290,7 @@ class CityReferendumsTest extends TestCase
     }
 
     /** @dataProvider languages */
-    public function test_the_thirty_can_be_voted_and_read_in_every_language(string $locale, string $level): void
+    public function test_all_of_them_can_be_voted_and_read_in_every_language(string $locale, string $level): void
     {
         $class = $this->classAt('Rookie', '8A', ['default_language' => $locale, 'language_mode' => 'locked', 'language_level' => $level]);
         $student = $this->student($class);
@@ -299,11 +301,11 @@ class CityReferendumsTest extends TestCase
             $this->vote($referendum, $student, 'yes')->assertOk();
             $read = $this->actingAs($student)->get('/education/civic-chamber?read=' . $referendum->id)->assertOk()->getContent();
             $text = ReferendumCatalogue::text($key, $locale);
-            $this->assertStringContainsString(e($text['q']), $ballot, "$locale $key");
-            $this->assertStringContainsString(e($text['now']), $ballot, "$locale $key");
+            $this->assertTrue(str_contains($ballot, e($text["q"])), "$locale $key Q");
+            $this->assertTrue(str_contains($ballot, e($text["now"])), "$locale $key NOW");
             foreach (array_merge($text['yes'], $text['no'], $text['real']) as $line) {
-                $this->assertStringNotContainsString(e($line), $ballot, "$locale $key: read before voting");
-                $this->assertStringContainsString(e($line), $read, "$locale $key");
+                $this->assertFalse(str_contains($ballot, e($line)), "$locale $key: read before voting" . ": $line");
+                $this->assertTrue(str_contains($read, e($line)), "$locale $key: $line");
             }
             $this->assertDoesNotMatchRegularExpression('/zvhy|referendums\.|cityhall\./', strip_tags(preg_replace('~<(script|style)\b.*?</\1>~s', '', $ballot . $read)), "$locale $key");
         }
@@ -323,15 +325,15 @@ class CityReferendumsTest extends TestCase
         $tutor = $this->tutor($class);
         $do = fn (string $key, string $do) => $this->actingAs($tutor)->post("/admin/referendum/zedville/{$class->id}/{$key}/{$do}");
 
-        $this->actingAs($tutor)->get('/admin/referendum')->assertOk()->assertSee('Should everyone have to save')->assertSee('0 of 1 have voted')->assertSee('For a second year at this level (3)');
+        $this->actingAs($tutor)->get('/admin/referendum')->assertOk()->assertSee('Should everyone pay')->assertSee('0 of 1 have voted')->assertSee('For a second year at this level (4)');
         $this->vote(Referendum::sole(), $student, 'yes')->assertOk();
 
-        $do('pension', 'out')->assertRedirect();
+        $do('windows', 'out')->assertRedirect();
         $this->assertSame([Referendum::SKIPPED, 0, 0], [Referendum::sole()->state(), ReferendumVote::count(), AppNotification::where('type', 'vote_cast')->count()]);
         $this->assertNull(CityReferendums::openDue($class), 'it stays out');
         $this->actingAs($student)->get('/education/civic-chamber')->assertDontSee('name="vote"', false)->assertSee('The next referendum opens on April 1, 2027.');
 
-        $do('pension', 'back')->assertRedirect();
+        $do('windows', 'back')->assertRedirect();
         $this->assertSame(Referendum::OPEN, Referendum::sole()->state());
 
         // April's, today; in April there isn't another
@@ -341,7 +343,7 @@ class CityReferendumsTest extends TestCase
         $this->assertNull(CityReferendums::openDue($class));
 
         $do('metro', 'open')->assertNotFound(); // another level's
-        $this->assertSame(['pension', 'bus'], CityReferendums::plan($class)->whereNotNull('row')->pluck('key')->all());
+        $this->assertSame(['windows', 'bus'], CityReferendums::plan($class)->whereNotNull('row')->pluck('key')->all());
     }
 
     public function test_a_question_of_the_tutors_own(): void
@@ -408,10 +410,10 @@ class CityReferendumsTest extends TestCase
         // the School Admin looks and touches nothing
         $this->actingAs($admin)->get('/admin/referendum')->assertDontSee('Open now')->assertDontSee('Take out')->assertDontSee('Ask your own question');
         $this->actingAs($admin)->post("/admin/referendum/close/{$grade->id}")->assertForbidden();
-        $this->actingAs($tutor)->post("/admin/referendum/zedville/{$sister->id}/pension/open")->assertNotFound();
+        $this->actingAs($tutor)->post("/admin/referendum/zedville/{$sister->id}/windows/open")->assertNotFound();
 
         // of Zedville's only the last day changes, and deleting it takes it out of the class
-        $zedvilles = Referendum::where('class_id', $mine->id)->where('key', 'pension')->sole();
+        $zedvilles = Referendum::where('class_id', $mine->id)->where('key', 'windows')->sole();
         $this->actingAs($tutor)->put("/admin/referendum/update/{$zedvilles->id}", ['question' => 'Other?', 'end_date' => '2026-12-15'])->assertRedirect();
         $this->assertSame(['2026-12-15', false], [$zedvilles->fresh()->end_date->toDateString(), $zedvilles->fresh()->question === 'Other?']);
         $this->actingAs($tutor)->delete("/admin/referendum/delete/{$zedvilles->id}")->assertRedirect();

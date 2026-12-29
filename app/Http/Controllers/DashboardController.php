@@ -36,6 +36,8 @@ class DashboardController extends Controller
         \App\Services\FraudService::arrive($user);
         // how the class's referendum ended (App\Services\ReferendumResult)
         \App\Services\ReferendumResult::announce($user);
+        // and what «Broken windows» costs after its result, the only one that does
+        \App\Services\BrokenWindows::settle($user);
         // in the school's tax month, the Intermediate's automatic tax return (App\Services\YouthTax)
         \App\Services\YouthTax::fileDue($user);
 

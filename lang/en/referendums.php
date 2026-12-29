@@ -1,7 +1,7 @@
 <?php
 
 // Referendums (the Civic Chamber; App\Support\ReferendumCatalogue): the ballot, what is read after voting, and
-// Zedville's thirty questions. In 'items', 'q' is the question on the ballot: a decision, with its price or who would
+// Zedville's questions. In 'items', 'q' is the question on the ballot: a decision, with its price or who would
 // pay for it; 'now' is how things are today, with what is at stake on the other side, so that both votes make sense.
 // The rest is only read after voting: with a Yes and with a No, [what is won, what it costs], and a real place that
 // tried it.
@@ -13,6 +13,7 @@ return [
     'cast' => 'Put my vote in the ballot box',
     'secret' => 'Your vote is secret, and you can\'t change it.',
     'opinion' => 'The result won\'t change your money: it shows what your city thinks.',
+    'opinion_money' => 'This result does change your money, and that of your whole class.',
     'voted' => 'You have voted.',
     'result_on' => 'The result comes out on :date.',
     'result_when' => 'The result comes out when the vote closes.',
@@ -190,6 +191,26 @@ return [
             'no_not' => ['Bread costs the same all year.', 'Bakeries have to sell at a loss.'],
             'where' => 'Hungary, 2022 and 2023',
             'real' => ['The government set a maximum price for some basic foods.', 'Shops raised other prices, and food prices rose the most in the EU.'],
+        ],
+        'windows' => [
+            'q' => 'Should everyone pay Ƶ 50, once, to repair all the damage right away?',
+            'now' => 'broken lamps and graffiti stay for weeks, and every month there are more.',
+            'yes' => ['The city repairs lamps, benches and walls within a few days.', 'Ƶ 50 leave your account, even if you voted no.'],
+            'no' => ['Nobody pays anything now.', 'The damage stays, and repairing something at home costs more than Ƶ 50.'],
+            'yes_not' => ['Nobody will ever paint a wall again.', 'You pay Ƶ 50 every month.'],
+            'no_not' => ['The city repairs everything for free.', 'You pay the Ƶ 50 anyway.'],
+            'where' => 'The New York subway, 1984 to 1989',
+            'real' => ['It cleaned the trains one by one: after new graffiti, they did not run.', 'On 12 May 1989, the last painted train was taken away to be cleaned.'],
+        ],
+        'prevent' => [
+            'q' => 'Should the money for night guards turn empty plots into small parks instead?',
+            'now' => 'guards watch the streets at night, and the empty plots are full of rubbish.',
+            'yes' => ['Neighbours get clean places where they can meet.', 'At night, nobody stops someone who is breaking a lamp.'],
+            'no' => ['Guards can stop someone who is breaking something.', 'The plots stay full of rubbish, and the guards are paid every year.'],
+            'yes_not' => ['The city pays for the guards and for the parks.', 'The neighbours have to plant the trees themselves.'],
+            'no_not' => ['The rubbish on the plots disappears by itself.', 'The city loses all its guards.'],
+            'where' => 'Philadelphia, study of 2018',
+            'real' => ['541 empty plots took part: chance decided which ones were cleaned.', 'Neighbours of the clean ones said they saw about 39% less vandalism.'],
         ],
         'storm' => [
             'q' => 'Should everyone pay Ƶ 5 a month into a fund for floods and storms?',

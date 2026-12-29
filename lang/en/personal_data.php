@@ -64,6 +64,7 @@ return [
         'loan_instalments' => 'Loan payments',
         'insurance_policies' => 'Insurance',
         'emergencies' => 'Unexpected expenses',
+        'vandalism_effects' => 'What the «Broken windows» referendum cost',
         'frauds' => 'Fraud messages of the game',
         'currency_exchanges' => 'Currency exchanges',
         'tax_returns' => 'Tax return',

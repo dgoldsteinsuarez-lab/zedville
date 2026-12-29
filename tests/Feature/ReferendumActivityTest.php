@@ -118,7 +118,7 @@ class ReferendumActivityTest extends TestCase
         $referendum = CityReferendums::openDue($this->class);
 
         $this->assertSame([['optional', '2026-12-01', '2026-12-31']], $this->onCalendar());
-        $question = ReferendumCatalogue::text('pension', 'es')['q'];
+        $question = ReferendumCatalogue::text('windows', 'es')['q'];
         $this->assertEquals([$question, 'optional', '2026-12-31'], [$this->onBoard($student)->question, $this->onBoard($student)->position, $this->onBoard($student)->until->toDateString()]);
         $this->actingAs($student)->get('/education/educational-finance-department')->assertSee($question);
         app()->setLocale('es');
@@ -132,7 +132,7 @@ class ReferendumActivityTest extends TestCase
         $this->assertSame(['Nueva actividad', 'Referéndum: ' . $question . ' · Opcional'], NotificationText::for($notice));
 
         // taken out, nothing of it is left
-        CityReferendums::takeOut($this->class, 'pension');
+        CityReferendums::takeOut($this->class, 'windows');
         $this->assertSame([[], 0], [$this->onCalendar(), AppNotification::where('type', 'activity_assigned')->count()]);
         $this->assertSame(Referendum::SKIPPED, $referendum->fresh()->state());
     }
@@ -155,7 +155,7 @@ class ReferendumActivityTest extends TestCase
     {
         $student = $this->student();
         $referendum = CityReferendums::openDue($this->class);
-        $text = ReferendumCatalogue::text('pension', 'en');
+        $text = ReferendumCatalogue::text('windows', 'en');
         $this->think($referendum, $student)->assertNotFound(); // not before voting
 
         $this->vote($referendum, $student, 'no');
@@ -244,7 +244,7 @@ class ReferendumActivityTest extends TestCase
         $fined = Transaction1::where('category', 'Fine')->orderBy('user_id')->get();
         $this->assertSame([$onlyVotes->id, $nothing->id], $fined->pluck('user_id')->map(fn ($id) => (int) $id)->all());
         app()->setLocale('es');
-        $this->assertStringContainsString(ReferendumCatalogue::text('pension', 'es')['q'], TransactionText::forStudent($fined->last()->description));
+        $this->assertStringContainsString(ReferendumCatalogue::text('windows', 'es')['q'], TransactionText::forStudent($fined->last()->description));
         $this->assertStringNotContainsString('referendum-', TransactionText::forStudent($fined->last()->description));
     }
 
@@ -283,7 +283,7 @@ class ReferendumActivityTest extends TestCase
         $this->assertSame([], $this->onCalendar());
         $this->assertNull($this->onBoard($student));
         $this->assertSame(0, AppNotification::where('type', 'activity_assigned')->count(), 'nor announced');
-        $this->actingAs($student)->get('/dashboard')->assertSee('Vote: ' . ReferendumCatalogue::text('pension', 'en')['q']);
+        $this->actingAs($student)->get('/dashboard')->assertSee('Vote: ' . ReferendumCatalogue::text('windows', 'en')['q']);
         $this->does(Referendum::sole(), $student);
         $this->assertSame(0, $this->completions($student)->count());
 
@@ -344,7 +344,7 @@ class ReferendumActivityTest extends TestCase
     {
         [$a, $b, $c] = [$this->student(null, ['preferred_language' => 'es']), $this->student(), $this->student()];
         $this->class->update(['default_language' => 'es']);
-        $referendum = CityReferendums::openDue($this->class);
+        $referendum = CityReferendums::openNow($this->class, 'pension'); // «Broken windows» has a letter of its own (BrokenWindowsTest)
         foreach ([[$a, 'yes'], [$b, 'yes'], [$c, 'no']] as [$student, $vote]) {
             $this->vote($referendum, $student, $vote);
         }

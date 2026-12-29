@@ -13,6 +13,7 @@ return [
         'firms' => 'Firmen und Erfindungen',
         'choose' => 'Gut entscheiden',
         'future' => 'Langfristig denken',
+        'city' => 'Zusammenleben',
     ],
     'pick' => 'Wähle ein Thema: Du siehst eine Veränderung und was sie auslöst.',
     'found' => ':n von :all Ketten entdeckt',

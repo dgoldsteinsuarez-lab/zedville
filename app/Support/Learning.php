@@ -31,6 +31,9 @@ class Learning
         'game-pact' => [[1, 2, 3, 4, 5], 12, 1, 'game-pact'],
         'game-hours' => [[1, 2, 3, 4, 5], 8, 1, 'game-hours'],
         'game-cost' => [[1, 2, 3, 4, 5], 8, 1, 'game-cost'],
+        // vandalism without a vote (App\Support\Cases): the Junior's bill and the Economist's proof
+        'game-stop' => [[1], 7, 1, 'game-stop'],
+        'game-proof' => [[5], 8, 1, 'game-proof'],
         // sets up a purchase in the bank (App\Services\MonthlyPurchase): from the Intermediate on, that money is for saving
         'game-monthly' => [[1, 2], 6, 1, 'game-monthly'],
         'game-later' => [[1, 2, 3, 4, 5], 10, 1, 'game-later'],
@@ -46,6 +49,7 @@ class Learning
         'firms' => ['game-share', 'game-patent', 'game-pact', 'game-machines'],
         'choose' => ['game-hours', 'game-cost', 'game-monthly'],
         'future' => ['game-later', 'game-freedom', 'game-bubble'],
+        'city' => ['game-stop', 'game-proof'],
     ];
 
     /** The investments', from the Intermediate: key => [minutes, icon]. The news is another one every quarter or every month. */

@@ -14,6 +14,13 @@
         'percent' => \App\Services\PriceRise::pct($count[$count['result'] . '_pct'] ?? 0, false),
         'votes' => trans_choice('cityhall.votes', $count['total']),
     ]) !!}</p>
+    @if ($item->changesMoney())
+        {{-- «Broken windows»: what happens now, and not what would happen --}}
+        @if ($count['result'] === 'tie')<p>{{ __('mail.vandalism.after_tie') }}</p>@endif
+        <p>{{ $count['result'] === 'yes'
+            ? \App\Support\Hybrid::text('mail.vandalism.after_yes', fn ($l) => ['date' => \App\Services\BrokenWindows::payDay($item)->locale($l)->isoFormat('LL'), 'fee' => zeds(\App\Services\BrokenWindows::FEE)])
+            : __('mail.vandalism.after_no') }}</p>
+    @else
     @foreach ($sides as $side)
         <p><strong>{{ __('mail.referendum-result.would_' . $side) }}</strong><br>
             @if (count($texts[$side]) > 1)
@@ -24,6 +31,7 @@
             @endif</p>
     @endforeach
     <p>{{ __('referendums.opinion') }}</p>
+    @endif
 @endif
 <p><a href="{{ route('education.civic-chamber') }}">{{ __('mail.referendum-result.link') }}</a></p>
 <br>
