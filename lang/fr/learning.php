@@ -67,7 +67,7 @@ return [
     ],
     'what' => [
         'game-domino' => 'Choisis un produit et devine ce qui tombe ensuite.',
-        'game-routes' => 'Trouve sur la carte chaque partie d\'un produit.',
+        'game-routes' => 'Achète partout les éléments d\'un produit.',
         'game-tariff' => 'Change le droit de douane : qui gagne et qui perd ?',
         'game-share' => 'Une nouvelle arrive. Quelles entreprises montent, lesquelles baissent ?',
         'game-patent' => 'Tu as inventé un médicament. Tu le protèges ou tu le partages ?',

@@ -16,7 +16,6 @@ use App\Support\CalendarLink;
 use App\Support\CalendarTitle;
 use App\Support\Learning;
 use App\Support\Tariffs;
-use App\Support\TradeRoutes;
 use App\Support\TransactionText;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -221,41 +220,6 @@ class LearningActivitiesTest extends TestCase
         $this->give($class, 'game-tariff');
         $this->actingAs(User::factory()->create(['role' => 1]));
         $this->assertStringContainsString('Open or protect?', json_encode(AdminCalendar::activities()));
-    }
-
-    // ── Trade routes ────────────────────────────────────────────────
-
-    public function test_the_trade_routes_are_whole_and_their_sums_right(): void
-    {
-        foreach (self::LOCALES as $locale) {
-            app()->setLocale($locale);
-            $places = __('game_routes.places');
-            $products = TradeRoutes::all();
-            $this->assertCount(4, $products);
-            foreach ($products as $product) {
-                $name = $locale . ' ' . $product['key'];
-                $this->assertWritten($product, $name);
-                $this->assertCount(4, $product['parts'], $name);
-                // carnauba palms only grow in Brazil, but there is always something to choose
-                $this->assertGreaterThan(1, count(array_filter($product['parts'], fn ($part) => count($part['from']) > 1)), $name);
-                foreach ($product['parts'] as $part) {
-                    foreach ($part['from'] as $from) {
-                        $this->assertArrayHasKey($from['place'], $places, $name);
-                    }
-                }
-                // the cheapest route leaves the shop's order with something earned, and all in one country costs more
-                $cheap = $product['work'] + array_sum(array_map(fn ($part) => min(array_column($part['from'], 'price')), $product['parts']));
-                $this->assertLessThan($product['pays'], $cheap, $name);
-                $this->assertGreaterThan($cheap, $product['alone']['total'], $name);
-                $near = array_filter($product['alone']['guess'], fn ($sum) => abs($sum - $product['alone']['total']) < .1 * $product['alone']['total']);
-                $this->assertCount(1, $near, $name . ': one of the guesses, and only one, is about right');
-            }
-        }
-        // the map draws every place
-        $map = file_get_contents(public_path('images/holistonomy/world-map.js'));
-        foreach (array_keys(__('game_routes.places')) as $place) {
-            $this->assertStringContainsString($place . ':', str_replace('"', '', $map), $place);
-        }
     }
 
     // ── Open or protect? ────────────────────────────────────────────

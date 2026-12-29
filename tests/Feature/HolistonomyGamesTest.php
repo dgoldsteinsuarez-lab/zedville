@@ -54,7 +54,7 @@ class HolistonomyGamesTest extends TestCase
     public function test_every_text_of_the_games_is_there_in_every_language(): void
     {
         $games = [
-            'routes' => fn () => TradeRoutes::all(true), 'tariff' => fn () => Tariffs::all(), 'share' => fn () => [Shares::all(), Shares::companies()],
+            'routes' => fn () => TradeRoutes::all(1), 'tariff' => fn () => Tariffs::all(), 'share' => fn () => [Shares::all(), Shares::companies()],
             'patent' => fn () => Patents::all(), 'mine' => fn () => Mine::all(),
         ];
         foreach ($games as $name => $game) {
@@ -76,8 +76,8 @@ class HolistonomyGamesTest extends TestCase
                     continue;
                 }
                 foreach ($texts as $i => [$key, $text]) {
-                    // a sentence that is the same in another language was left in English; addresses and names may be the same
-                    if (substr_count($text, ' ') > 2 && !str_contains($text, '://') && !is_numeric($key)) {
+                    // a sentence that is the same in another language was left in English; addresses, names and the ways of the map (d) may be the same
+                    if (substr_count($text, ' ') > 2 && !str_contains($text, '://') && !is_numeric($key) && $key !== 'd') {
                         $this->assertNotSame($english[$i][1], $text, "$name $locale: $key");
                     }
                 }

@@ -68,7 +68,7 @@ return [
     ],
     'what' => [
         'game-domino' => 'Choose a product and guess what falls next.',
-        'game-routes' => 'Find each part of a product on the map.',
+        'game-routes' => 'Buy the parts of a product around the world.',
         'game-tariff' => 'Move the tariff: who wins and who loses?',
         'game-share' => 'News arrives. Which companies go up, and which go down?',
         'game-patent' => 'You have invented a medicine. Do you protect it or share it?',

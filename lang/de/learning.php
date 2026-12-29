@@ -67,7 +67,7 @@ return [
     ],
     'what' => [
         'game-domino' => 'Wähle ein Produkt und errate, was als Nächstes fällt.',
-        'game-routes' => 'Finde auf der Karte jedes Teil eines Produkts.',
+        'game-routes' => 'Kauf die Teile eines Produkts weltweit ein.',
         'game-tariff' => 'Verschiebe den Zoll: Wer gewinnt und wer verliert?',
         'game-share' => 'Eine Nachricht kommt. Welche Firmen steigen, welche fallen?',
         'game-patent' => 'Du hast ein Medikament erfunden. Schützt du es oder teilst du es?',

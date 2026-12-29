@@ -80,10 +80,10 @@ class HolistonomyController extends Controller
         ];
     }
 
-    /** The trade routes: where each part of a product comes from, on the map. */
+    /** The trade routes: a shop orders a product and the student buys its parts around the world. */
     private function routes(): array
     {
-        return ['products' => TradeRoutes::all(!Hybrid::on())];
+        return ['game' => TradeRoutes::all(Level::order(Auth::user()))];
     }
 
     /** Open or protect?: the student moves a tariff and sees who wins and who loses. */
