@@ -8,6 +8,10 @@ return [
     'sub' => 'The domino effect of the economy',
     'lead' => 'Everything is connected. Push one thing and see what falls.',
     'word' => 'Holistic + economy: looking at the whole, not at one piece.',
+    'parts' => [
+        'world' => 'The world',
+        'firms' => 'Companies and inventions',
+    ],
     'pick' => 'Choose something. What happens to it?',
     'found' => ':n of :all discovered',
     'groups' => [

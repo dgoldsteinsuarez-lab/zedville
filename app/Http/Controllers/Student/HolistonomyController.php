@@ -9,6 +9,7 @@ use App\Support\Hybrid;
 use App\Support\Learning;
 use App\Support\Level;
 use App\Support\Mine;
+use App\Support\Pact;
 use App\Support\Patents;
 use App\Support\PlacePicture;
 use App\Support\Shares;
@@ -40,7 +41,9 @@ class HolistonomyController extends Controller
         $games = collect($all)->each(fn ($game) => $game->state = $states[$game->key])
             ->filter(fn ($game) => !$level || in_array($level, $game->levels, true) || $game->state->position);
 
-        return view('education.holistonomy.index', ['games' => $games, 'image' => PlacePicture::url('holistonomy')]);
+        $parts = collect(Learning::PARTS)->map(fn ($keys) => $games->only($keys))->filter->isNotEmpty();
+
+        return view('education.holistonomy.index', ['games' => $games, 'parts' => $parts, 'image' => PlacePicture::url('holistonomy')]);
     }
 
     public function game(string $game)
@@ -101,5 +104,11 @@ class HolistonomyController extends Controller
     private function mine(): array
     {
         return ['game' => Mine::all(), 'rungs' => Mine::rungs()];
+    }
+
+    /** The pact: two cafés agree on the same price every month, and each one may cheat. */
+    private function pact(): array
+    {
+        return ['game' => Pact::all(Level::order(Auth::user()))];
     }
 }

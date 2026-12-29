@@ -8,6 +8,10 @@ return [
     'sub' => 'Der Dominoeffekt der Wirtschaft',
     'lead' => 'Alles hängt zusammen. Stoß etwas an und sieh, was fällt.',
     'word' => 'Holistisch + Ökonomie: das Ganze sehen, nicht nur ein Teil.',
+    'parts' => [
+        'world' => 'Die Welt',
+        'firms' => 'Firmen und Erfindungen',
+    ],
     'pick' => 'Wähle etwas aus. Was passiert damit?',
     'found' => ':n von :all entdeckt',
     'groups' => [

@@ -8,6 +8,10 @@ return [
     'sub' => 'L\'effet domino de l\'économie',
     'lead' => 'Tout est lié. Pousse une chose et regarde ce qui tombe.',
     'word' => 'Holistique + économie : regarder l\'ensemble, pas une seule pièce.',
+    'parts' => [
+        'world' => 'Le monde',
+        'firms' => 'Entreprises et inventions',
+    ],
     'pick' => 'Choisis quelque chose. Que lui arrive-t-il ?',
     'found' => ':n sur :all découvertes',
     'groups' => [

@@ -29,7 +29,7 @@ class IbEconomics
         '2.8' => ['Market failure: externalities and common pool resources', false, ['library:lib_economist_3']],
         '2.9' => ['Market failure: public goods', false, ['library:lib_economist_3']],
         '2.10' => ['Market failure: asymmetric information', true, ['task:task_15', 'task:task_26', 'library:lib_advance_1']],
-        '2.11' => ['Market failure: market power', true, ['learn:game-patent']],
+        '2.11' => ['Market failure: market power', true, ['learn:game-pact', 'learn:game-patent']],
         '2.12' => ['The market’s inability to achieve equity', true, ['learn:graphs-3_4', 'library:lib_advance_9']],
         '3.1' => ['Measuring economic activity and illustrating its variations', false, ['library:lib_advance_8']],
         '3.2' => ['Aggregate demand and aggregate supply', false, []],

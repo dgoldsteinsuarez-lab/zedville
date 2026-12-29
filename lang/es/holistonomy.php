@@ -8,6 +8,10 @@ return [
     'sub' => 'El efecto dominó de la economía',
     'lead' => 'Todo está conectado. Empuja una cosa y mira qué cae.',
     'word' => 'Holístico + economía: mirar el conjunto, no una sola pieza.',
+    'parts' => [
+        'world' => 'El mundo',
+        'firms' => 'Empresas e inventos',
+    ],
     'pick' => 'Elige algo. ¿Qué le pasa?',
     'found' => ':n de :all descubiertas',
     'groups' => [

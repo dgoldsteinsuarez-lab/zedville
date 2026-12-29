@@ -3,12 +3,14 @@
      (App\Support\Learning), $state (App\Services\LearningActivities::state) and maybe $sub, a line under
      the name ('' for none), and $back, [where, what it says] (the games by default). A game says zgPiece('lipstick') when
      a piece of it is done; the server keeps it and the bar moves on. The Academy's maths and graphs, marked
-     by the server, move the bar with zgState(state). --}}
+     by the server, move the bar with zgState(state). A game or a talk of a single piece has nothing to count: the
+     bar says only until when it is and, in the end, that it is done. --}}
 @php $words = ['count' => __('learning.count', ['n' => '#n', 'all' => '#all']), 'done' => __('learning.done'), 'done_now' => __('learning.done_now'), 'not_saved' => __('learning.not_saved')]; @endphp
 <header class="zg-top">
     <img src="{{ $one->picture }}" alt="">
     <div class="zg-name"><h1>{{ \App\Support\Learning::name($one->key) }}</h1>@if (($sub ?? null) !== '')<p>{{ $sub ?? \App\Support\Learning::what($one->key) }}</p>@endif</div>
-    <div @class(['zg-state', 'is-done' => $state->done]) id="zg-state" role="status">
+    @php $single = $one->needs === 1 && in_array($one->kind, ['game', 'talk']); @endphp
+    <div @class(['zg-state', 'is-done' => $state->done, 'is-single' => $single, 'is-free' => $single && !$state->position]) id="zg-state" role="status">
         <span class="zg-pips" aria-hidden="true">@for ($i = 0; $i < $one->needs; $i++)<i @class(['is-on' => $i < $state->count])></i>@endfor</span>
         <span><b>{{ $state->done ? '✓ ' . $words['done'] : __('learning.count', ['n' => $state->count, 'all' => $one->needs]) }}</b>
             @if ($state->position)<small>{{ __('learning.yours') }} · {{ __('calendar.' . ($state->position === 'required' ? 'required' : 'optional') . '_one') }}@unless ($state->done) · {{ __('learning.until', ['date' => $state->until->locale(app()->getLocale())->isoFormat('D MMM')]) }}@endunless</small>@endif</span>
@@ -23,7 +25,7 @@
     .zg-name { flex: 1; min-width: 0; } .zg-top h1 { margin: 0; font: 800 23px/1.15 "Manrope", "Open Sans", sans-serif; letter-spacing: -.01em; color: #0F2A22; text-transform: none; } .zg-top p { margin: 2px 0 0; font-size: 16px; line-height: 1.3; color: #33443E; }
     .zg-top .st-btn { padding: 9px 16px; font-size: 15px; flex: none; }
     .zg-state { display: flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 18px; background: #F1F6F4; font-size: 14px; line-height: 1.25; color: #0F2A22; } .zg-state b { font: 800 15px/1.2 "Manrope", "Open Sans", sans-serif; } .zg-state small { display: block; font-size: 13px; color: #44564F; }
-    .zg-state.is-done { background: #DDF6EC; color: #016950; } .zg-pips { display: inline-flex; gap: 5px; } .zg-pips i { width: 13px; height: 13px; border-radius: 99px; border: 2px solid #9DB5AD; transition: .3s; } .zg-pips i.is-on { border-color: #00A47D; background: #00A47D; } .zg-pips i:only-child { display: none; }
+    .zg-state.is-done { background: #DDF6EC; color: #016950; } .zg-pips { display: inline-flex; gap: 5px; } .zg-pips i { width: 13px; height: 13px; border-radius: 99px; border: 2px solid #9DB5AD; transition: .3s; } .zg-pips i.is-on { border-color: #00A47D; background: #00A47D; } .zg-pips i:only-child, .zg-state.is-single:not(.is-done) b, .zg-state.is-free:not(.is-done) { display: none; }
     .zg-toast { position: fixed; z-index: 80; left: 50%; top: 74px; transform: translateX(-50%); padding: 12px 24px; border-radius: 99px; background: #016950; color: #fff; font: 800 17px/1.3 "Manrope", "Open Sans", sans-serif; box-shadow: 0 18px 40px -14px rgba(1, 60, 46, .8); animation: zg-in .4s cubic-bezier(.3, 1.6, .5, 1); } .zg-toast.is-bad { background: #9A3412; }
     @keyframes zg-in { from { opacity: 0; transform: translate(-50%, -18px); } }
     /* what the games share: options with their figures, the end and the real case */
@@ -39,8 +41,9 @@
     .zg-card > img { width: 104px; height: 104px; object-fit: contain; transition: transform .25s cubic-bezier(.3, 1.7, .5, 1); } .zg-card:hover > img { transform: scale(1.1) rotate(-4deg); } .zg-card > b { font: 800 18px/1.2 "Manrope", "Open Sans", sans-serif; color: #0F2A22; } .zg-card > span { text-wrap: balance; }
     .zg-card.is-found::after { content: "✓"; position: absolute; right: 12px; top: 10px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 99px; background: #00A47D; color: #fff; font: 800 17px/1 "Manrope", "Open Sans", sans-serif; } .zg-card.is-found { background: #EAF9F3; border-color: #9BDCC6; }
     .zg-news { animation: zg-news .6s cubic-bezier(.3, 1.7, .5, 1); } @keyframes zg-news { from { transform: scale(.3) rotate(-20deg); } }
-    .zg-top ~ .st-part:first-of-type { min-height: calc(var(--st-screen) - 108px); padding-top: 0; scroll-snap-align: none; }
-    @media (max-width: 760px) { .zg-top { flex-wrap: wrap; gap: 10px; } .zg-top > img { width: 46px; height: 46px; } .zg-top h1 { font-size: 20px; } .zg-top p { font-size: 15px; } .zg-name { flex: 1 1 60%; } .zg-top .st-btn { order: 4; padding: 7px 14px; font-size: 14px; } }
+    /* 118: also with a line that needs two rows under the name */
+    .zg-top ~ .st-part:first-of-type { min-height: calc(var(--st-screen) - 118px); padding-top: 0; scroll-snap-align: none; }
+    @media (max-width: 760px) { .zg-top { flex-wrap: wrap; gap: 10px; } .zg-top > img { width: 46px; height: 46px; } .zg-top h1 { font-size: 20px; } .zg-top p { font-size: 15px; } .zg-name { flex: 1 1 60%; } .zg-top .st-btn { order: 4; padding: 7px 14px; font-size: 14px; } .zg-top ~ .st-part:first-of-type { min-height: 0; } }
     @media (max-width: 900px) { .zg-end { grid-template-columns: 1fr; gap: 12px; } .zg-result { padding: 16px; } .zg-result img { width: 80px; height: 80px; } .zg-pick { padding: 7px 6px; font-size: 15px; } .zg-pick i { padding: 1px 7px; font-size: 13px; } .zg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .zg-card { padding: 12px 8px; font-size: 14px; } .zg-card > img { width: 70px; height: 70px; } .zg-card > b { font-size: 16px; } }
     @media (prefers-reduced-motion: reduce) { .zg-toast, .zg-news { animation: none; } }
 </style>

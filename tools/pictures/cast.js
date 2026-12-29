@@ -18,6 +18,11 @@ export const C = {
   zoe: { kid: 1, s: .86, hair: 'pony', color: '#B05E30', skin: '#FBD2B4', eyes: '#4B8A62', top: T('#34B394', 'round', { trim: '#FFFFFF' }), legs: L('#4A72B0') },
   max: { kid: 1, s: .86, sex: 'm', hair: 'short', color: '#30201A', skin: '#F0BC96', eyes: '#6B4020', top: T('#FF7F7F', 'round', { stripes: '#FFF6E3' }), legs: L('#4A72B0') },
   worker: { sex: 'm', hair: 'short', color: '#30201A', skin: '#D69B70', eyes: '#6B4020', top: T('#4A8CD0', 'round', { sleeve: 'long' }), legs: L('#35588A'), vest: '#FF9F2E', hat: { kind: 'helmet', color: '#FFCB3D', trim: '#F0AE20' }, shoes: '#8A5A34' },
+  // «The pact»: the café opposite, the player's mother, the friend who spies and the inspector
+  otto: { sex: 'm', hair: 'curly', color: '#6B4226', skin: '#F2C3A0', eyes: '#5A6B3A', moustache: 1, top: T('#FFFFFF', 'shirt', { sleeve: 'long' }), apron: '#E2473C', legs: L('#3E4E6E') },
+  mother: { hair: 'bun', color: '#A9A6A2', tie: '#4E7FC4', skin: '#EDB994', eyes: '#6B4A2A', age: .5, top: T('#F4EEE2', 'round', { sleeve: 'long' }), jacket: '#3F74BD', legs: L('#4A5A72', 'skirt', { len: .4, tights: '#6A5A50' }), shoes: '#7A4A34' },
+  spy: { sex: 'm', hair: 'crop', color: '#8A5A34', skin: '#F0BE98', eyes: '#4F87B4', shades: '#1B242A', hat: { kind: 'cap', color: '#FFCB3D' }, top: T('#7FA8C9', 'shirt', { sleeve: 'long' }), jacket: '#B98A55', legs: L('#4A5A72') },
+  inspector: { hair: 'fringe', color: '#1E1A1C', skin: '#D9A47C', eyes: '#4A3420', top: T('#FFFFFF', 'shirt', { sleeve: 'long' }), jacket: '#5F7A90', legs: L('#4F687C'), shoes: '#2B2F3A', sole: '#1B1F28' },
   guard: { sex: 'm', hair: 'short', color: '#30201A', skin: '#9A6040', eyes: '#5A3420', top: T('#34558C', 'shirt', { sleeve: 'long' }), legs: L('#28406C'), tie: '#1B2A48', badge: '#F2B02E', hat: { kind: 'police' }, shoes: '#22262C', sole: '#15181C' },
 };
 export const who = (n, o = {}) => ({ ...C[n], ...o, top: { ...(C[n].top || {}), ...(o.top || {}) }, legs: { ...(C[n].legs || {}), ...(o.legs || {}) } });

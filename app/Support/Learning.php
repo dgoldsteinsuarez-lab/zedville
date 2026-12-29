@@ -26,6 +26,13 @@ class Learning
         'game-share' => [[3, 4, 5], 8, 4, 'chip'],
         'game-patent' => [[3, 4, 5], 8, 3, 'game-patent'],
         'game-mine' => [[3, 4, 5], 10, 1, 'ore'],
+        'game-pact' => [[1, 2, 3, 4, 5], 12, 1, 'game-pact'],
+    ];
+
+    /** The parts of Holistonomy's menu (named in holistonomy.parts) and the games of each. */
+    public const PARTS = [
+        'world' => ['game-domino', 'game-routes', 'game-tariff', 'game-mine'],
+        'firms' => ['game-share', 'game-patent', 'game-pact'],
     ];
 
     private static ?array $all = null;

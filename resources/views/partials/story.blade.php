@@ -41,6 +41,8 @@
     .st-btn:hover { background: var(--st-deep); color: #fff; transform: translateY(-1px); }
     .st-btn--soft { background: #fff; color: var(--st-deep); border: 1px solid #B9D3CB; box-shadow: none; }
     .st-btn--soft:hover { background: #EEF9F5; color: var(--st-deep); }
+    /* the theme takes the ring off every button: here whoever uses the keyboard sees where they are */
+    .st button:focus-visible, .st a:focus-visible, .st summary:focus-visible { outline: 3px solid #0F2A22; outline-offset: 3px; }
     .st-card { padding: 20px 22px; border: 1px solid #D9E4E0; border-radius: 22px; background: #fff; box-shadow: 0 14px 34px -26px rgba(15, 42, 34, .5); }
 
     /* choices to tap: a big picture-icon and a few words */

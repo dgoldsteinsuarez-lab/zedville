@@ -1,0 +1,125 @@
+//// g_street
+streetP(s); terrace(s, -4.5, 1.75, GREENC, .5); terrace(s, 4.5, 1.75, REDC, -.5);
+await crowd(s, [
+  [who('lola', { ...SITP, mouth: 'open' }), ...seatP(-4.5, 1.75, .5, -1)], [who('max', { ...SITP, s: 1 }), ...seatP(-4.5, 1.75, .5, 1)],
+  [who('grandma', { ...SITP }), ...seatP(4.5, 1.75, -.5, -1)], [who('omar', { ...SITP, mouth: 'open' }), ...seatP(4.5, 1.75, -.5, 1)],
+  [who('nia', { ...WALK, turn: [.35, 0, 0] }), -1.35, 2.75, .95], [who('ben', { ...WALK2, turn: [-.35, 0, 0] }), 1.45, 2.2, -.95],
+  [who('aisha', { hands: { r: [-.1, 1.2, .3, { dir: [.2, .8, .3], palm: [0, 0, -1], curl: .9 }], l: [.14, .98, .28, {}] }, turn: [.45, -.04, .06], look: [.02, .01], brow: -.4 }), .12, 3.0, .05]]);
+cam = { from: [0, 3.2, 18.5], at: [0, 2.42, 0], fov: 23, sun: [-5, 10, 12], sunI: 3.2, skyI: .7, sat: 1.18 };
+
+//// g_deal
+wall(s, 16, 5, '#F9E4D8', 0, -2.6, 0, { dado: '#C8473D' }); [1.95, 2.75].forEach(y => bx(s, 6, .07, .34, WOOD(), 0, y, -2.4, .015)); for (let i = 0; i < 15; i++) if (i !== 5) put(s, mugP(['#EF6F6F', '#FFFFFF', '#F6B73C', '#4E8FD6'][i % 4], { saucer: 0, coffee: 0 }), -2.8 + i * .4, -2.38, .5, 1.3, i % 2 ? 2.02 : 2.82); { const p = pad(.46, .16, REDC); put(s, p, -.8, -2.3, .3, 1, 2.02); }
+put(s, counter(6, 1.02, .62, { n: 5, panel: '#F6E0D2' }), 0, 0); put(s, mugP('#E2473C', { steam: 1 }), 1.42, .1, .4, 1.35, 1.02); put(s, mugP(GREENC, { steam: 1 }), -1.0, .1, 2.6, 1.35, 1.02);
+await crowd(s, [[who('otto', { hands: { r: [-.16, 1.06, .56, { dir: [-.42, .06, .9], palm: [.9, 0, .4], curl: .5, thumb: -1 }], l: [.3, .92, .3, { dir: [.1, -.1, 1], curl: .4 }] }, turn: [-.2, .06, .03], look: [-.01, .004] }), .74, -.5, -.42, .06]]);
+await handP(s, { at: [.12, 1.3, .3], dir: [.94, -.12, -.3], palm: [.28, 0, .95], curl: .55, from: [-1.9, 2.0, 1.05], k: 1.2 });
+cam = { from: [0, 2.05, 4.9], at: [.06, 1.6, -.6], fov: 21, sun: [-4, 6, 7], sunI: 2.8, skyI: .75, sat: 1.18 };
+
+//// g_secret
+{ const W = '#6E6AA6', z = -2.7; bx(s, 4.6, 6, .16, W, -4.05, 0, z, .01); bx(s, 4.6, 6, .16, W, 4.05, 0, z, .01); bx(s, 3.6, 1.42, .16, W, 0, 0, z, .01); bx(s, 3.6, 2.2, .16, W, 0, 3.42, z, .01); const F = WOOD('#C08A58', '#93622F'); [-1, 1].forEach(k => bx(s, .13, 2.14, .24, F, k * 1.74, 1.36, z + .05, .02)); [1.32, 3.36].forEach(y => bx(s, 3.6, .13, .24, F, 0, y, z + .05, .02)); bx(s, .06, 2.0, .1, F, 0, 1.4, z + .02, .01); }
+plane(s, 40, 20, new THREE.MeshStandardMaterial({ color: '#22356B', emissive: '#22356B', emissiveIntensity: .9 }), 0, 5, -20); for (let i = 0; i < 26; i++) ball(s, .035, new THREE.MeshStandardMaterial({ color: '#FFF6D8', emissive: '#FFF6D8', emissiveIntensity: 2 }), -5 + (i * 37 % 100) / 10, 4.4 + (i * 53 % 40) / 12, -18); ball(s, .42, new THREE.MeshStandardMaterial({ color: '#FFEDBE', emissive: '#FFEDBE', emissiveIntensity: 1.1 }), 2.6, 5.5, -17.5);
+bx(s, 40, .2, 14, '#4A5A86', 0, -.2, -11, .01); put(s, cafeFront({ out: -1, awn: REDC, c: '#A79FC9', dim: 1 }), .1, -10.5, 0, .92); put(s, tree(3, 0), -3.9, -10); put(s, tree(3, 0), 4.2, -10.4);
+const y0 = 1.0; bx(s, 8, .12, 1.5, WOOD('#C98A52', '#9A6334'), 0, y0 - .12, -.2, .03); bx(s, 8, 2.4, 1.35, '#A06B42', 0, -1.54, -.22, .02);
+{ const b = slate(1.15, .9); b.rotation.set(-.2, .2, 0); b.position.set(-1.15, y0 + .01, -.4); s.add(b); } put(s, mugP('#F6B73C', { steam: 1 }), -.28, .1, .7, 1.35, y0);
+{ const d = G(), w = 1.35; bx(d, w, .04, 1.0, '#C78E58', 0, 0, 0, .01); [-1, 1].forEach(k => bx(d, .05, .3, 1.0, '#B57B48', k * (w / 2), 0, 0, .012)); bx(d, w + .16, .36, .07, WOOD('#D39A61', '#A9713F'), 0, -.03, .5, .03); bx(d, .4, .06, .09, GOLD, 0, .13, .56, .03); const p = pad(.66, .2, GREENC); put(d, p, -.16, .02, .18, 1, .06); [[.36, .1, .5, .12], [.34, .24, -.4, .15], [.3, -.14, .9, .13]].forEach(([x, z, r, y]) => { const v = voucher(.46, GREENC, .06); v.rotation.set(-PI2, 0, r); v.position.set(x, y + .06, z); d.add(v); }); d.position.set(1.2, y0 - .36, .86); s.add(d); }
+cam = { from: [0, 3.2, 5.7], at: [0, 1.2, -.75], fov: 31, sun: [-3.5, 6, 6], sunI: 2.5, sunC: '#FFD3A0', skyI: .38, bg: '#22356B', sat: 1.18 };
+
+//// g_otto
+wall(s, 16, 5, '#F9E4D8', 0, -2.4, 0, { dado: '#C8473D' }); [1.95, 2.75].forEach(y => bx(s, 6, .07, .34, WOOD(), .2, y, -2.2, .015)); for (let i = 0; i < 15; i++) put(s, mugP(['#EF6F6F', '#FFFFFF', '#F6B73C', '#4E8FD6'][i % 4], { saucer: 0, coffee: 0 }), -2.6 + i * .4, -2.18, .5, 1.3, i % 2 ? 2.02 : 2.82);
+put(s, counter(6, 1.02, .7, { n: 5, panel: '#F6E0D2' }), 0, .35); put(s, espresso(REDC), -1.42, .3, .18, 1.1, 1.02); put(s, cakes(1.1), 1.38, .38, 0, 1, 1.02); put(s, mugP('#FFFFFF'), .86, .52, .4, 1.3, 1.02);
+await crowd(s, [[who('otto', { hands: { l: [.12, .98, .42, { dir: [-.85, .2, .3], palm: [0, .1, -1], curl: 1.0 }], r: [-.15, .92, .44, { dir: [.8, .1, .2], palm: [0, .2, -1], curl: .8 }] }, turn: [.05, .02, -.05], look: [0, .004] }), 0, -.36, 0, .2]]);
+{ const m = mugP('#FFFFFF', { saucer: 0, coffee: 0 }); m.scale.setScalar(1.5); m.position.set(.02, 1.28, .3); m.rotation.set(.25, .4, .35); s.add(m); const c = new THREE.PlaneGeometry(.4, .42, 26, 26), P = c.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, Math.sin(x * 26 + y * 5) * .022 * (.9 - y) + .04 * Math.cos(x * 6)); P.setX(i, x * (.45 + .75 * (.21 - y) * 1.4)); } c.computeVertexNormals(); const t = tex(256, 256, (k, W, H) => { k.fillStyle = '#FFFDF6'; k.fillRect(0, 0, W, H); k.fillStyle = '#2F9BD8'; [40, 72, 196, 226].forEach(q => k.fillRect(0, q - 6, W, 10)); }); const o = new THREE.Mesh(c, new THREE.MeshPhysicalMaterial({ map: t, side: 2, roughness: .9 })); o.position.set(-.17, 1.16, .43); o.rotation.set(-.1, .1, .08); s.add(o); }
+cam = { from: [0, 2.0, 7.0], at: [0, 1.66, 0], fov: 16.5, sun: [-5, 7, 8], sunI: 2.8, skyI: .72, sat: 1.18 };
+
+//// g_mother
+bx(s, 40, .1, 20, '#EADBC2', 0, -.1, 4, .01); put(s, cafeFront({ out: 1, awn: GREENC }), -.75, -2.3, .0, 1.12); put(s, tree(3.2, 0), 5.3, -3.6); sky(s, -26); lawn(s, '#8FD07E', 90, 40, -24);
+put(s, flowerbed(1.2), -1.7, -.15, 0, 1.2);
+await crowd(s, [[who('mother', { hands: { r: [-.25, 1.33, .41, { dir: [.12, .96, .1], palm: [.95, 0, -.25], curl: .1 }], l: [.36, .98, .24, { dir: [0, -1, .1], curl: 1.3 }] }, turn: [-.3, .1, .14], look: [.026, .002], brow: -.35, mouth: 'open' }), .62, .55, .12]]);
+put(s, bag('#F6B73C', .52, .56, .26), 1.02, .82, -.15, 1, .2); { [['#7CC46B', -.1, .1, .3], ['#EF5A5A', .1, .07, .1]].forEach(([c, x, r, y]) => ball(s, r, c, 1.02 + x, .72 + y * .4, .82)); const l = G(); for (let i = 0; i < 5; i++) { const q = ball(l, .05, '#5DB95F', (i - 2) * .035, .1 + (i % 2) * .05, 0, .5, 3, .5); q.rotation.z = (2 - i) * .14; } put(s, l, .9, .82, 0, 1.2, .72); }
+cam = { from: [.1, 2.0, 8.6], at: [.12, 1.42, 0], fov: 19.5, sun: [-6, 8, 9], sunI: 3.0, skyI: .72, sat: 1.18 };
+
+//// g_spy
+sky(s, -30); cloud(s, -4.5, 6.2, -22, .6); cloud(s, 5, 5.8, -22, .55); lawn(s, '#8FD07E'); pave(s, 1.0, 3.4); [[-4.6, '#CFE3F5', '#4F7FA8'], [4.9, '#F6E08F', '#2F9E86']].forEach(([x, c, r]) => put(s, house(3, 3.6, 2.4, c, r), x, -5.4)); put(s, cafeFront({ out: -1, awn: REDC, c: '#F4E3E0' }), .9, -5.2, -.06, .8);
+{ const T = G(); add(T, new THREE.CylinderGeometry(.3, .42, 4.4, 36), pm('#8A5E3E', { roughness: .95 }), 0, 2.2, 0); for (let i = 0; i < 14; i++) { const b = bx(T, .03, .5 + (i % 3) * .2, .03, '#6E4830', Math.sin(i * 1.9) * .36, .2 + i * .24, Math.cos(i * 1.9) * .36, .01); } T.position.set(-.82, 0, .3); s.add(T); const c = tree(5.2, 0); c.position.set(-.9, 1.35, -.5); s.add(c); } put(s, bush(), -2.6, .3, 0, 1.3); put(s, bush('#6CC27A'), 2.9, -.6, 0, 1.2);
+await crowd(s, [[who('spy', { hands: { l: [.3, 1.16, .44, { dir: [-.3, .5, .6], palm: [-.8, 0, .4], curl: 1 }], r: [-.36, 1.16, .46, { dir: [0, .8, .4], palm: [.3, 0, 1], curl: .9 }] }, turn: [.14, .02, .12], brow: -.3 }), .02, .02, .1]]);
+{ const n = G(), t = tex(1024, 640, (k, W, H) => { k.fillStyle = '#F7F3E8'; k.fillRect(0, 0, W, H); k.fillStyle = '#C9C6BC'; for (let c = 0; c < 4; c++) for (let i = 0; i < 16; i++) k.fillRect(40 + c * 245 + (c > 1 ? 14 : 0), 60 + i * 34, 190 - (i % 5 === 4 ? 70 : 0), 13); k.fillStyle = '#9FB6C4'; k.fillRect(40, 60, 190, 190); k.fillStyle = '#E3B58A'; k.fillRect(545, 330, 190, 220); k.fillStyle = '#1D2B33'; [[380, 250], [660, 250]].forEach(([x, y]) => { k.beginPath(); k.ellipse(x, y, 62, 56, 0, 0, 7); k.fill(); }); }); const e = new THREE.PlaneGeometry(1.0, .62, 30, 1), P = e.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, -Math.abs(P.getX(i)) * .3); e.computeVertexNormals(); n.add(new THREE.Mesh(e, new THREE.MeshPhysicalMaterial({ map: t, side: 2, roughness: .9 }))); n.position.set(.42, 1.12, .66); n.rotation.set(-.12, .12, -.05); s.add(n); }
+{ const c = coin(.17); c.position.set(-.3, 1.47, .8); c.rotation.set(.1, .15, 0); s.add(c); }
+cam = { from: [.1, 2.0, 9.4], at: [.12, 1.42, 0], fov: 17.5, sun: [-6, 9, 9], sunI: 3.1, skyI: .72, sat: 1.18 };
+
+//// g_inspector
+streetP(s, { coinSun: null }); terrace(s, -4.7, 1.55, GREENC, .5); terrace(s, 4.7, 1.55, REDC, -.5);
+await crowd(s, [[who('inspector', { hands: { l: [.27, .98, .42, { dir: [-.35, .25, .85], palm: [-.6, .7, 0], curl: .5 }], r: [-.27, .98, .42, { dir: [.35, .25, .85], palm: [.6, .7, 0], curl: .5 }] }, turn: [0, .08, 0], brow: .25, mouth: 'flat' }), 0, 5.4, 0]]);
+{ const f = G(); [-1, 1].forEach(k => { const h = G(); bx(h, .36, .5, .02, pm('#12A765', { roughness: .45 }), k * .18, 0, 0, .008); bx(h, .31, .44, .012, '#FFFFFF', k * .172, .04, -.018, .004); h.rotation.y = k * .3; f.add(h); }); f.position.set(0, .99, 6.0); f.rotation.x = -.5; s.add(f); }
+cam = { from: [0, 2.9, 17], at: [0, 1.75, 0], fov: 18.5, sun: [-5, 9, 9], sunI: 2.7, skyI: .85, sat: 1.18 };
+
+//// g_full
+cafeRoom(s); const P2 = ['lola', 'ben', 'grandma', 'grandpa', 'nia', 'omar', 'mei', 'leo', 'aisha', 'max', 'zoe', 'boss'], T2 = i => ({ ...SITP, mouth: i % 3 ? 'smile' : 'open', ...(i % 4 === 1 ? { mood: 'happy' } : {}) });
+SIX.forEach(([x, z], i) => { put(s, mugP(['#EF6F6F', '#F6B73C'][i % 2], { steam: i > 2 ? 1 : 0 }), x - .16, z + .12, .4, 1.1, .745); put(s, mugP('#FFFFFF'), x + .18, z - .06, 2, 1.1, .745); });
+await crowd(s, [...SIX.flatMap(([x, z], i) => [[who(P2[i * 2], T2(i * 2)), ...seatP(x, z, 0, -1)], [who(P2[i * 2 + 1], T2(i * 2 + 1)), ...seatP(x, z, 0, 1)]]),
+  [who('suit', { ...WALK, turn: [.2, 0, 0] }), 1.45, -2.05, 2.3], [who('girl', {}), 2.25, -2.1, 2.5], [who('worker', { hat: null, vest: null, top: { color: '#8E6BD0' } }), 3.05, -2.05, 2.7],
+  [who('clerk', { apron: '#1D9C7B', top: { color: '#FFFFFF', sleeve: 'short' }, tie: null, mouth: 'open', hands: { r: [-.42, 1.32, .26, { dir: [-.2, .3, .9], palm: [0, 1, 0], curl: .1 }] } }), -1.62, .72, .25]]);
+{ const t = G(); cyl(t, .34, .34, .03, '#C9D2D8', 0, 0, 0); [[-.14, .08, '#FFFFFF'], [.12, .1, '#EF6F6F'], [0, -.13, '#F6B73C']].forEach(([x, z, c]) => put(t, mugP(c, { saucer: 0 }), x, z, .5, 1.1, .03)); put(s, t, -2.02, 1.12, 0, 1, 1.46); }
+cam = { from: [0, 4.9, 15.5], at: [0, 1.5, 0], fov: 20.5, sun: [-7, 8, 7], sunI: 3.1, sunC: '#FFE2B0', skyI: .75, sat: 1.2 };
+
+//// g_normal
+cafeRoom(s); [[0, -1], [0, 1], [2, -1], [2, 1], [3, -1], [4, -1], [4, 1]].forEach(([t, k], i) => put(s, mugP(['#EF6F6F', '#FFFFFF', '#F6B73C'][i % 3], { steam: t > 2 ? 1 : 0 }), SIX[t][0] + k * .2, SIX[t][1] + .06, .4, 1.1, .745));
+await crowd(s, [[who('grandma', { ...SITP, mouth: 'open' }), ...seatP(...SIX[0], 0, -1)], [who('grandpa', { ...SITP }), ...seatP(...SIX[0], 0, 1)], [who('nia', { ...SITP }), ...seatP(...SIX[2], 0, -1)], [who('omar', { ...SITP, mouth: 'open' }), ...seatP(...SIX[2], 0, 1)],
+  [who('mei', { ...SITP, hands: { l: [.2, .88, .36, { dir: [-.3, .7, .5], curl: .8 }], r: [-.2, .88, .36, { dir: [.3, .7, .5], curl: .8 }] }, turn: [0, .22, 0], look: [0, -.02] }), ...seatP(...SIX[3], 0, -1)], [who('lola', { ...SITP, mouth: 'open' }), ...seatP(...SIX[4], 0, -1)], [who('ben', { ...SITP }), ...seatP(...SIX[4], 0, 1)],
+  [who('clerk', { apron: '#1D9C7B', top: { color: '#FFFFFF', sleeve: 'short' }, tie: null, hands: { l: [.24, 1.2, .34], r: [-.24, 1.2, .34] } }), 2.2, -3.6, 0]]);
+{ const b = G(); [-1, 1].forEach(k => { const p = bx(b, .2, .28, .02, '#4E8FD6', k * .1, 0, 0, .006); p.rotation.y = k * .3; }); const [x, z, r] = seatP(...SIX[3], 0, -1); b.position.set(x + .38 * Math.sin(r), .86, z + .38 * Math.cos(r)); b.rotation.set(0, r + Math.PI, 0); s.add(b); }
+cam = { from: [0, 4.9, 15.5], at: [0, 1.5, 0], fov: 20.5, sun: [-7, 9, 8], sunI: 2.9, skyI: .78, sat: 1.18 };
+
+//// g_weak
+cafeRoom(s); put(s, mugP('#FFFFFF'), SIX[5][0] - .1, SIX[5][1] + .06, .4, 1.1, .745);
+await crowd(s, [[who('grandpa', { ...SITP, mouth: 'flat' }), ...seatP(...SIX[5], 0, -1)],
+  [who('clerk', { apron: '#1D9C7B', top: { color: '#FFFFFF', sleeve: 'short' }, tie: null, mouth: 'flat', brow: -.7, hands: { l: [.16, 1.34, .4, { dir: [-.4, .8, .1], palm: [-.4, .2, -.9], curl: .9 }], r: [-.22, 1.2, .42, { dir: [1, 0, .2], palm: [0, -1, 0], curl: .3 }] }, turn: [-.55, -.02, .1], look: [-.02, .008] }), 1.95, -3.55, -.35]]);
+cam = { from: [0, 4.9, 15.5], at: [0, 1.5, 0], fov: 20.5, sun: [-7, 9, 8], sunI: 1.9, sunC: '#E4EEFF', skyI: .82, sat: 1.05 };
+
+//// g_till2
+{ const g = registerP(2); g.rotation.y = -.32; s.add(g); }
+cam = { from: [0, 6.6, 13], at: [0, .86, .7], fov: 15.6, sun: [-6, 11, 9], sunI: 3.2, skyI: .9, sat: 1.16, clear: true };
+
+//// g_till1
+{ const g = registerP(1); g.rotation.y = -.32; s.add(g); }
+cam = { from: [0, 6.6, 13], at: [0, .86, .7], fov: 15.6, sun: [-6, 11, 9], sunI: 3.2, skyI: .9, sat: 1.16, clear: true };
+
+//// g_till0
+{ const g = registerP(0); g.rotation.y = -.32; s.add(g); }
+cam = { from: [0, 6.6, 13], at: [0, .86, .7], fov: 15.6, sun: [-6, 11, 9], sunI: 3.2, skyI: .9, sat: 1.16, clear: true };
+
+//// g_alliance
+streetP(s, { top: '#F08A5D', low: '#FFE0B0', grass: '#A9C877', coinSun: [0, 4.6, -16], sunR: 1.15 }); [[-4.5, 1.75, GREENC, .5], [4.5, 1.75, REDC, -.5]].forEach(a => { terrace(s, ...a); [-1, 1].forEach(k => put(s, mugP(['#FFFFFF', '#F6B73C'][(k + 1) / 2]), a[0] + k * .18, a[1] + .08, .4, 1.1, .745)); });
+await crowd(s, [[who('lola', { ...SITP, mood: 'happy', mouth: 'open' }), ...seatP(-4.5, 1.75, .5, -1)], [who('max', { ...SITP, s: 1 }), ...seatP(-4.5, 1.75, .5, 1)], [who('grandma', { ...SITP }), ...seatP(4.5, 1.75, -.5, -1)], [who('nia', { ...SITP, mood: 'happy', mouth: 'open' }), ...seatP(4.5, 1.75, -.5, 1)],
+  [who('otto', { mood: 'open', mouth: 'open', hands: { r: [-.4, 1.62, .32, { dir: [.2, .4, .8], palm: [.6, 0, .2], curl: .9 }] }, turn: [-.2, -.04, 0] }), 2.35, .35, -.35]]);
+{ const m = mugP(REDC, { saucer: 0 }); put(s, m, 1.88, .82, 1, 1.5, 1.6); }
+await handP(s, { at: [-1.35, 2.0, 12.92], dir: [.78, .4, -.3], palm: [.3, -.3, .9], curl: 1.15, from: [-2.3, 1.2, 13.7], k: .8 }); { const m = mugP(GREENC, { saucer: 0, steam: 1 }); put(s, m, -1.1, 12.8, 3.3, 1.35, 1.89); }
+cam = { from: [0, 3.2, 18.5], at: [0, 2.42, 0], fov: 23, sun: [-8, 6, 9], sunI: 3.1, sunC: '#FFC48A', skyI: .62, sat: 1.2 };
+
+//// g_win
+streetP(s, { right: { shut: 1 }, top: '#5E8FC4', low: '#CFE0EC', coinSun: null }); terrace(s, -4.5, 1.75, GREENC, .5); [-1, 1].forEach(k => put(s, mugP('#FFFFFF'), -4.5 + k * .18, 1.8, .4, 1.1, .745));
+await crowd(s, [[who('lola', { ...SITP, mouth: 'open' }), ...seatP(-4.5, 1.75, .5, -1)], [who('max', { ...SITP, s: 1 }), ...seatP(-4.5, 1.75, .5, 1)], [who('ben', { ...WALK2 }), -1.5, 1.7, -1.0],
+  [who('otto', { ...WALK, apron: null, mouth: 'sad', brow: -.8, hands: { l: [.24, 1.02, .4, { dir: [-.2, .2, 1], curl: .5 }], r: [-.24, 1.02, .4, { dir: [.2, .2, 1], curl: .5 }] }, turn: [-.3, .1, .03], look: [-.01, -.012] }), 3.3, 3.2, .95]]);
+{ const b = G(); bx(b, .62, .42, .46, pm('#C99A64', { roughness: .95 }), 0, 0, 0, .012); bx(b, .64, .06, .1, '#E8D4AE', 0, .38, .0, .005); put(b, mugP(REDC, { saucer: 0, coffee: 0 }), -.14, .02, .5, 1.2, .4); put(b, mugP('#FFFFFF', { saucer: 0, coffee: 0 }), .13, .06, 2, 1.2, .4); { const p = plant(.5, '#F6B73C', 0, 8); p.position.set(.05, .3, -.1); p.scale.setScalar(.5); b.add(p); } b.position.set(3.3 + .5 * Math.sin(.95), 1.0, 3.2 + .5 * Math.cos(.95)); b.rotation.y = .95; s.add(b); }
+cam = { from: [0, 3.2, 18.5], at: [0, 2.42, 0], fov: 23, sun: [-6, 9, 11], sunI: 2.4, sunC: '#FFF0DC', skyI: .8, sat: 1.1 };
+
+//// g_lose
+streetP(s, { left: { shut: 1 }, top: '#7F93AB', low: '#D5DEE6', grass: '#94BF8C', coinSun: null }); terrace(s, 4.5, 1.75, REDC, -.5); [-1, 1].forEach(k => put(s, mugP('#FFFFFF'), 4.5 + k * .18, 1.8, .4, 1.1, .745)); { const c = G(); [0, 1, 2, 3].forEach(i => { const q = chairP(GREENC); q.position.set(0, i * .16, -i * .02); c.add(q); }); put(s, c, -4.6, 1.5, .5, 1.05); const d = G(); [0, 1].forEach(i => { const q = chairP(GREENC); q.position.set(0, i * .16, -i * .02); d.add(q); }); put(s, d, -3.75, 1.75, .9, 1.05); }
+await crowd(s, [[who('grandma', { ...SITP, mouth: 'open' }), ...seatP(4.5, 1.75, -.5, -1)], [who('omar', { ...SITP, mouth: 'open' }), ...seatP(4.5, 1.75, -.5, 1)], [who('nia', { ...WALK }), .75, 2.35, 1.0], [who('ben', { ...WALK2 }), -.55, 2.8, 1.05], [who('otto', { hands: { r: [-.22, 1.0, .3], l: [.24, 1.0, .3] }, turn: [-.2, 0, 0] }), 2.45, .3, -.4]]);
+await handP(s, { at: [-1.0, 2.13, 12.9], dir: [.35, .45, -.75], palm: [0, 1, .3], curl: .75, from: [-2.2, 1.15, 14.3], k: .8 }); { const K = G(), M = pm('#F2B02E', { metalness: .5, roughness: .25, clearcoat: .5 }); torus(K, .06, .012, M, 0, 0, 0); [[-.25, 0], [.2, 1]].forEach(([r, i]) => { const k = G(); torus(k, .036, .013, M, 0, -.09, 0); bx(k, .02, .17, .014, M, 0, -.3, 0, .004); bx(k, .05, .022, .014, M, .025, -.29, 0, .003); bx(k, .04, .022, .014, M, .02, -.245, 0, .003); k.rotation.z = r; K.add(k); }); K.position.set(-.9, 2.15, 12.72); K.rotation.y = .25; K.scale.setScalar(.95); s.add(K); }
+cam = { from: [0, 3.2, 18.5], at: [0, 2.42, 0], fov: 23, sun: [-6, 10, 9], sunI: 1.5, sunC: '#EAF0FA', skyI: .95, sat: .98 };
+
+//// g_ruin
+streetP(s, { left: { shut: 1 }, right: { shut: 1 }, top: '#D98B62', low: '#FFE2BE', grass: '#A6BD79', coinSun: [0, 3.9, -16], sunR: 1.1 }); put(s, bench(1.9), 3.75, 2.55, -.42, 1.05);
+{ let k = 11; const R = () => (k = (k * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 46; i++) { const fly = i < 17, v = voucher(.38, i % 2 ? GREENC : REDC, .22), x = (R() - .5) * (fly ? 8 : 9.5), z = -1.5 + R() * 7.5; if (fly ? x > 2.9 : Math.abs(x - 3.75) < 1.2 && z < 3.4 && z > 1.7) continue; v.position.set(x, fly ? .5 + R() * 2.6 : .03 + R() * .02, z); v.rotation.set(fly ? (R() - .5) * 2.2 : -PI2 + (R() - .5) * .12, fly ? (R() - .5) * 2 : 0, R() * 6.3); s.add(v); } }
+await crowd(s, [[who('otto', { sit: .5, mouth: 'sad', brow: -.9, hands: { l: [.13, .72, .36, {}], r: [-.13, .72, .36, {}] }, feet: { l: [.1, 0, .36], r: [-.1, 0, .36] }, turn: [-.1, .2, .02], look: [0, -.015] }), 4.12, 2.75, -.42]]);
+cam = { from: [0, 3.2, 18.5], at: [0, 2.42, 0], fov: 23, sun: [-8, 5, 9], sunI: 2.7, sunC: '#FFC08A', skyI: .55, sat: 1.14 };
+
+//// g_cold
+streetP(s, { right: { blinds: 1, seat: 1 }, top: '#5E86A8', low: '#CBDCE6', grass: '#86B796', coinSun: null }); terrace(s, -4.5, 1.75, GREENC, .5); put(s, mugP('#FFFFFF'), -4.6, 1.8, .4, 1.1, .745); bx(s, 60, .2, 60, '#FFFFFF', -30.02, 17, 0, .01);
+await crowd(s, [[who('ben', { ...SITP, mouth: 'flat' }), ...seatP(-4.5, 1.75, .5, -1)], [who('lola', { ...WALK, mouth: 'flat' }), 1.35, 2.9, .95], [who('mei', { ...WALK2, mouth: 'flat' }), -1.3, 2.2, -1.0]]);
+// Otto inside, behind the blinds: almost flat, between the wall and the slats
+{ const [o] = await people([who('otto', { brow: .5, mouth: 'flat', turn: [-.3, 0, 0], look: [-.028, 0] })]), k = G(), w = G(); k.add(o); k.scale.set(.95, .95, .3); k.position.set(.5, .3, 1.68); w.add(k); w.position.set(4.55, 0, -1.55); w.rotation.y = -.5; s.add(w); }
+cam = { from: [0, 3.2, 18.5], at: [0, 2.42, 0], fov: 23, sun: [-1.2, 11, 4.5], sunI: 2.5, sunC: '#E8F0FF', skyI: .62, sat: .96 };
+
+//// ipact
+{ const a = mugP(GREENC, { saucer: 1, steam: 0 }), b = mugP(REDC, { saucer: 1, steam: 0 }); a.scale.setScalar(6.4); b.scale.setScalar(6.4); a.position.set(-1.0, 0, 0); a.rotation.y = 2.5; b.position.set(1.05, 0, 0); b.rotation.y = .6; s.add(a, b); const v = voucher(1.35, REDC, .1); v.position.set(1.15, .62, 1.02); v.rotation.set(-.25, .12, .12); s.add(v); }
+cam = { from: [0, 4.3, 14], at: [0, .55, 0], fov: 16.6, sun: [-6, 11, 9], sunI: 3.2, skyI: .9, sat: 1.16, clear: true };
