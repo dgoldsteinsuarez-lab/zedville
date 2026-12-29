@@ -47,6 +47,7 @@
             @if ($class->students->isNotEmpty())
                 @include('tutor.partials.student-languages', ['class' => $class])
             @endif
+            @php $saves = \App\Support\Level::saverClass($class); @endphp
             <div class="card-body p-0">
                 @if ($class->students->isEmpty())
                     <p class="text-muted p-3 mb-0">No students in this class yet. Send them the sign-up link: they make their own accounts, with their school e-mail.</p>
@@ -59,6 +60,7 @@
                                 <th>Last visit</th>
                                 <th>This month</th>
                                 <th>Balance</th>
+                                @if ($saves)<th>Saved</th>@endif
                                 <th>Engagement</th>
                                 <th>FinHero</th>
                                 <th>PISA practice</th>
@@ -85,6 +87,8 @@
                                         @if ($work['optional'])<br><small class="text-muted">{{ $work['optional_done'] }} of {{ $work['optional'] }} optional</small>@endif
                                     </td>
                                     <td class="text-nowrap">{{ number_format($s['balance'], 2) }} zeds</td>
+                                    {{-- without a fixed 20%: whether they save, and how much (App\Services\SaverService) --}}
+                                    @if ($saves)<td class="text-nowrap">@include('tutor.partials.saved', ['months' => $s['saved']])</td>@endif
                                     <td>
                                         <span class="badge" style="background:{{ $s['engagement_meta']['color'] }}; color:{{ $s['engagement_meta']['text'] }};">
                                             {{ $s['engagement_meta']['emoji'] }} {{ $s['engagement_meta']['label'] }}

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\SchoolClass;
 use App\Models\User;
 
 /**
@@ -34,6 +35,12 @@ class Level
     public static function saver(?User $user): bool
     {
         return self::order($user) >= self::INTERMEDIATE;
+    }
+
+    /** The same for a whole class. */
+    public static function saverClass(?SchoolClass $class): bool
+    {
+        return (int) optional(optional(optional($class)->grade)->level)->sort_order >= self::INTERMEDIATE;
     }
 
     /**

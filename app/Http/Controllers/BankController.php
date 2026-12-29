@@ -86,9 +86,9 @@ class BankController extends Controller
             'recent' => $statements->recent($bankAccount),
             // the account-opening pop-ups
             'emmsavingsAmount' => round(config('zedville.monthly_salary', 3952.40) * SaverService::fundPercent($user, $bankAccount) / 100, 2),
-            // the Intermediate and after: what they saved this month and their share for the fund
+            // the Intermediate and after: what they have saved month by month and their share for the fund
             'saver' => Level::saver($user),
-            'saved' => SaverService::savedThisMonth($user->id),
+            'savedMonths' => Level::saver($user) ? SaverService::history([$user->id])[$user->id] : [],
             'fundPercent' => SaverService::fundPercent($user, $bankAccount),
             // how many months they could live on their savings, once the Holistonomy activity has told them
             'freedom' => \App\Services\FinancialFreedom::forBank($user->id, $bankAccount),
@@ -362,7 +362,8 @@ class BankController extends Controller
 
     /**
      * The share of the salary that goes to the Emergency Fund, from the next
-     * payday: the Intermediate and after choose it every month (SaverService).
+     * payday: the Intermediate and after choose it every month (SaverService),
+     * in the bank or at the end of "How much have I saved?" (as JSON).
      */
     public function fund_percent(Request $request)
     {
@@ -373,6 +374,9 @@ class BankController extends Controller
         $account = BankAccount::where('student_id', $user->id)->firstOrFail();
         $account->emergency_fund_percent = (int) $data['percent'];
         $account->save();
+        if ($request->expectsJson()) {
+            return response()->json(['percent' => (int) $data['percent']]);
+        }
 
         return redirect()->route('bank.index')->with('success', e(__('flash.fund_percent_saved', ['percent' => $data['percent']])));
     }

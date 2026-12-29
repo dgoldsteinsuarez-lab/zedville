@@ -165,16 +165,17 @@ class FreedomTest extends TestCase
         $student = $this->student();
         $this->assertNull(FinancialFreedom::of($student->id), 'without a bank account there is nothing to count');
 
-        // with no month behind, what a month is meant to cost
+        // with no month behind, the salary less the fifth the fund starts with
         $account = $this->account($student, ['emergency_fund_account_amount' => 3000, 'money_market_account_amount' => 5000]);
-        $month = round(MonthEndPenaltyService::salary() * MonthEndPenaltyService::ENOUGH, 2);
+        $month = round(MonthEndPenaltyService::salary() * .8, 2);
         $this->assertSame([3000.0, $month], [FinancialFreedom::of($student->id)['savings'], FinancialFreedom::of($student->id)['spend']], 'an account that isn’t open doesn’t count');
 
-        // the last three complete months, neither this one nor a fine
+        // the last three complete months, neither this one nor a fine nor what went to the fund by itself
         foreach ([[2000, '2026-11-05'], [500, '2026-11-20'], [1500, '2026-10-05'], [9000, '2026-08-05'], [700, '2026-12-02']] as [$amount, $date]) {
             $this->spent($student, $amount, $date);
         }
         $this->spent($student, 300, '2026-10-30', 'Penalty', true);
+        $this->spent($student, 790.48, '2026-11-06', 'Savings');
         $freedom = FinancialFreedom::of($student->id, $account->fresh());
         $this->assertSame(['months' => 1.5, 'savings' => 3000.0, 'spend' => 2000.0, 'goal' => 3, 'missing' => 3000.0], $freedom);
 

@@ -13,9 +13,12 @@ use App\Models\User;
 use App\Models\WantsPlanChoice;
 use App\Services\BadgeCalculatorService;
 use App\Services\CityMood;
+use App\Services\FinancialFreedom;
 use App\Services\FinheroBadgeCalculatorService;
+use App\Services\SaverService;
 use App\Services\StudentWork;
 use App\Services\WantsPlanService;
+use App\Support\Level;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -30,8 +33,8 @@ class TutorStudentController extends Controller
      * Roles & Permissions doc) — never shown to students themselves.
      *
      * Each student also gets a one-glance summary (last visit, activities
-     * of this month done and late, Engagement badge, FinHero badge, PISA)
-     * batch-loaded for the whole class at once — not per student — so a Tutor
+     * of this month done and late, what they save from the Intermediate on,
+     * Engagement badge, FinHero badge, PISA) batch-loaded for the whole class at once — not per student — so a Tutor
      * can scan the table and only click into a student when something looks off.
      */
     public function index(Request $request, BadgeCalculatorService $engagementCalc, FinheroBadgeCalculatorService $finheroCalc)
@@ -130,6 +133,13 @@ class TutorStudentController extends Controller
             }
         }
 
+        // from the Intermediate on nobody has to save a fixed 20%: whether they do, and how much (Daniel, 2026-12-29)
+        $saving = $account && Level::saver($student) ? [
+            'months' => SaverService::history([$studentId])[$studentId],
+            'share' => \App\Services\SavingsLedger::isOpen($account, 'emergency') ? SaverService::fundPercent($student, $account) : null,
+            'freedom' => FinancialFreedom::of($studentId, $account),
+        ] : null;
+
         // "Evidence of learning" (bugs.md, 2026-10-21) - a real exam locks
         // to one attempt (AcademyController::submit()), so this is always
         // the student's one and only result for that exam, not a "best of."
@@ -157,6 +167,7 @@ class TutorStudentController extends Controller
             'balance',
             'budget',
             'savingsAccounts',
+            'saving',
             'realExamAttempts'
         ));
     }
@@ -209,6 +220,10 @@ class TutorStudentController extends Controller
 
         $pisa = $this->pisaPractice($studentIds)->groupBy('student_id');
 
+        // month by month, only where the 50/30/20 no longer says how much
+        $savers = $students->filter(fn ($student) => Level::saverClass($student->gradeRelation))->pluck('id');
+        $saved = $savers->isNotEmpty() ? SaverService::history($savers) : [];
+
         // Latest balance per student in one query: the row with the max id
         // per user_id (MySQL-safe "latest per group" via a correlated max).
         $latestTxnIds = Transaction1::whereIn('user_id', $studentIds)
@@ -233,6 +248,7 @@ class TutorStudentController extends Controller
                 'mood' => $mood->mood ?? null,
                 'mood_logged_at' => $mood->created_at ?? null,
                 'balance' => (float) ($balances[$id] ?? 0),
+                'saved' => $saved[$id] ?? [],
             ];
         }
 
@@ -251,6 +267,7 @@ class TutorStudentController extends Controller
             'mood' => null,
             'mood_logged_at' => null,
             'balance' => 0,
+            'saved' => [],
         ];
     }
 }

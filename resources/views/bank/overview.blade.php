@@ -49,8 +49,9 @@
                 @else
                     <div class="zb-amount zb-amount--off">{{ __('bank_ui.not_open') }}</div>
                 @endif
-                {{-- the Money Market's rate is the student's: 5 % from the Intermediate's third month (ZedDirecto) --}}
-                <p class="zb-muted" style="margin:0">{{ __('bank_ui.' . $key . '_hint', ['rate' => \App\Services\PriceRise::pct(\App\Services\SavingsLedger::rate('money_market', $user) * 100, false)]) }}</p>
+                {{-- the Money Market's rate is the student's: 5 % from the Intermediate's third month (ZedDirecto); and so is
+                     the share of the salary that goes to the fund (SaverService) --}}
+                <p class="zb-muted" style="margin:0">{{ __('bank_ui.' . $key . ($key === 'emergency' && $fundPercent <= 0 ? '_hint_none' : '_hint'), ['rate' => \App\Services\PriceRise::pct(\App\Services\SavingsLedger::rate('money_market', $user) * 100, false), 'share' => \App\Services\PriceRise::pct($fundPercent, false)]) }}</p>
                 @if ($key !== 'current' && $open[$key])
                     <p class="zb-small" style="margin:0">
                         {{-- the Money Market's contract: money taken out this month, no interest this month --}}

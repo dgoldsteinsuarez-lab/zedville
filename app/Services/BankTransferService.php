@@ -122,14 +122,17 @@ class BankTransferService
         return [$account, self::CURRENT];
     }
 
-    /** This month's spending: debits except the NOT_SPENDING ones. */
-    public static function spentThisMonth(int $userId, ?Carbon $month = null): float
+    /**
+     * This month's spending: debits except the NOT_SPENDING ones. The salary's share for the Emergency Fund counts, as the
+     * month-end fine wants it, unless $fund is false: then it is only what the month cost.
+     */
+    public static function spentThisMonth(int $userId, ?Carbon $month = null, bool $fund = true): float
     {
         $month ??= now();
 
         return (float) Transaction1::where('user_id', $userId)
             ->where('type', 'debit')
-            ->whereNotIn('category', self::NOT_SPENDING)
+            ->whereNotIn('category', $fund ? self::NOT_SPENDING : [...self::NOT_SPENDING, 'Savings'])
             ->where('is_penalty', 0)
             ->whereYear('transaction_date', $month->year)
             ->whereMonth('transaction_date', $month->month)

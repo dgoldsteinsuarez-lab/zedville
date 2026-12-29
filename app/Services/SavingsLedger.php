@@ -102,6 +102,12 @@ class SavingsLedger
         return (int) $account->{self::ACCOUNTS[$key]['open']} === 1;
     }
 
+    /** What there is in all the savings accounts together. */
+    public static function total(BankAccount $account): float
+    {
+        return round(collect(self::ACCOUNTS)->keys()->sum(fn ($key) => self::isOpen($account, $key) ? max(0, self::balance($account, $key)) : 0), 2);
+    }
+
     public static function post(
         BankAccount $account,
         string $key,

@@ -187,7 +187,7 @@ class IntermediateSavingTest extends TestCase
 
         $this->assertSame(['amount' => 600.0, 'percent' => 15.2], SaverService::savedThisMonth($user->id));
         $this->actingAs($user)->get(route('task.page', ['task' => 'task-5']))->assertOk()
-            ->assertSee(__('savings_check.q1'))->assertSee(zeds(600));
+            ->assertSee(__('savings_check.saved'))->assertSee(zeds(600));   // more in SavingsCheckTest
         $this->actingAs($user)->get(route('bank.index'))->assertOk()->assertSee(__('bank_ui.saver_title'))->assertSee(zeds(600));
         $this->actingAs($this->student('Rookie'))->get(route('bank.index'))->assertOk()->assertDontSee(__('bank_ui.saver_title'));
     }

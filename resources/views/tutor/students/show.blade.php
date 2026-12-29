@@ -25,6 +25,9 @@
     .zts-state { display: inline-block; padding: 2px 11px; border-radius: 99px; font-size: 13px; font-weight: 700; white-space: nowrap; }
     .zts-scroll { max-height: 330px; overflow: auto; } .zts-scroll thead th { position: sticky; top: 0; background: #fff; }
     .zts td, .zts th { vertical-align: middle; } .zts summary { cursor: pointer; padding: 10px 16px; font-weight: 600; }
+    .zts-saving { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: center; } .zts-saving dl { margin: 0; }
+    .zts-saving dl > div { padding: 9px 0; border-bottom: 1px solid #E3EAE7; } .zts-saving dl > div:last-of-type { border: 0; } .zts-saving dt { font-weight: 400; font-size: 14px; line-height: 1.5; color: #5B6470; } .zts-saving dd { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 700; }
+    .zts-saving p { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: #FCE1DF; color: #8C1D18; font-weight: 700; } @media (max-width: 800px) { .zts-saving { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
     .zts-chips { display: flex; flex-wrap: wrap; gap: 8px; } .zts-chips span { padding: 4px 12px; border-radius: 99px; background: #EEF3F1; font-size: 14px; }
 </style>
 <div class="container-fluid zts">
@@ -136,6 +139,22 @@
             </details>
         @endif
     </div>
+
+    @if ($saving)
+    @php $idle = \App\Services\SaverService::idle($saving['months']); @endphp
+    <div class="card mb-4" id="savings">
+        <div class="card-header">Savings, month by month <span class="text-muted small">(how much of the salary was put aside: from the Intermediate on, each student decides)</span></div>
+        <div class="card-body zts-saving">
+            <div style="--tall: 180px">@include('partials.saved-months', ['months' => $saving['months'], 'share' => $saving['share'], 'in' => 'en', 'caption' => 'What ' . $who . ' chose to save'])</div>
+            <dl>
+                <div><dt>In savings now</dt><dd>Ƶ {{ number_format($saving['freedom']['savings'], 2) }}</dd></div>
+                <div><dt>{{ $who }} chose to save</dt><dd>{{ $saving['share'] === null ? 'nothing yet: the Emergency Fund isn\'t open' : \App\Support\Money::percent($saving['share'] / 100, 'en') . ' of the salary, on payday' }}</dd></div>
+                <div><dt>Could live without a salary for</dt><dd>{{ $saving['freedom']['months'] == 1 ? '1 month' : \App\Support\Money::number($saving['freedom']['months'], $saving['freedom']['months'] == floor($saving['freedom']['months']) ? 0 : 1, 'en') . ' months' }}</dd></div>
+                @if ($idle >= \App\Services\SaverService::IDLE)<p>Nothing put aside for {{ $idle }} months</p>@endif
+            </dl>
+        </div>
+    </div>
+    @endif
 
     <div class="card mb-4" id="learned">
         <div class="card-header">Everything {{ $who }} has done</div>

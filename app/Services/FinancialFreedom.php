@@ -13,7 +13,7 @@ use Carbon\Carbon;
  * works it out with them (App\Support\Freedom) and, once it is done, the bank goes on showing it.
  *
  * A month's spending is the average of the last complete months, three at most, so one dear month doesn't change it
- * much; without any yet, the share of the salary a month is meant to cost.
+ * much, without what went to savings; without any yet, the salary less the fifth the fund starts with.
  */
 class FinancialFreedom
 {
@@ -30,8 +30,8 @@ class FinancialFreedom
         if (!$account) {
             return null;
         }
-        $savings = round(collect(SavingsLedger::ACCOUNTS)->keys()->sum(fn ($key) => SavingsLedger::isOpen($account, $key) ? max(0, SavingsLedger::balance($account, $key)) : 0), 2);
-        $spend = self::spend($userId);
+        $savings = SavingsLedger::total($account);
+        $spend = self::usual($userId) ?? round(MonthEndPenaltyService::salary() * (1 - config('zedville.emargency_fund_persentage', 20) / 100), 2);
 
         return [
             'months' => $spend > 0 ? floor(10 * $savings / $spend) / 10 : 0.0,
@@ -42,14 +42,14 @@ class FinancialFreedom
         ];
     }
 
-    /** What a month costs the student. */
-    private static function spend(int $userId): float
+    /** What a month costs the student: null in their first one, with nothing to go by. */
+    public static function usual(int $userId): ?float
     {
         $months = collect(range(1, self::LOOKS_AT))
-            ->map(fn ($ago) => BankTransferService::spentThisMonth($userId, Carbon::now()->startOfMonth()->subMonths($ago)))
+            ->map(fn ($ago) => BankTransferService::spentThisMonth($userId, Carbon::now()->startOfMonth()->subMonths($ago), false))
             ->filter(fn ($spent) => $spent > 0);
 
-        return round($months->isNotEmpty() ? $months->avg() : MonthEndPenaltyService::salary() * MonthEndPenaltyService::ENOUGH, 2);
+        return $months->isNotEmpty() ? round($months->avg(), 2) : null;
     }
 
     /** "1,8 meses", "1 mes", "12 meses": with a decimal while they are few. */

@@ -60,7 +60,7 @@ class AutomationActivities
     public const SPENDING = 10;
 
     /** About how long each takes, in minutes («Cuánto tarda cada actividad» in the monthly plan). */
-    private const TASK_MINUTES = ['task_1' => 3, 'task_2' => 8, 'task_3' => 8, 'task_4' => 6, 'task_5' => 2, 'task_15' => 8, 'task_19' => 6, 'task_32' => 5, 'task_31' => 5];
+    private const TASK_MINUTES = ['task_1' => 3, 'task_2' => 8, 'task_3' => 8, 'task_4' => 6, 'task_5' => 3, 'task_15' => 8, 'task_19' => 6, 'task_32' => 5, 'task_31' => 5];
     private const MISSION_MINUTES = ['bank_transfer' => 3, 'bank_gift' => 5, 'bank_charges' => 7];
 
     // ── A month's list ──────────────────────────────────────────────
