@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use App\Services\LearningActivities;
 use App\Support\Dominoes;
+use App\Support\Freedom;
 use App\Support\Hours;
 use App\Support\Hybrid;
 use App\Support\Later;
@@ -33,7 +34,7 @@ class HolistonomyController extends Controller
     {
     }
 
-    /** The games of the student's level, and any other their class has now. */
+    /** The games of the student's level, and any other their class has now or they have done. */
     public function index()
     {
         $user = Auth::user();
@@ -41,7 +42,7 @@ class HolistonomyController extends Controller
         $all = Learning::all('game');
         $states = $this->activities->states($user, array_keys($all));
         $games = collect($all)->each(fn ($game) => $game->state = $states[$game->key])
-            ->filter(fn ($game) => !$level || in_array($level, $game->levels, true) || $game->state->position);
+            ->filter(fn ($game) => !$level || in_array($level, $game->levels, true) || $game->state->position || $game->state->done);
 
         $parts = collect(Learning::PARTS)->map(fn ($keys) => $games->only($keys))->filter->isNotEmpty();
 
@@ -124,5 +125,11 @@ class HolistonomyController extends Controller
     private function later(): array
     {
         return ['game' => Later::all(Level::order(Auth::user()))];
+    }
+
+    /** Financial freedom: how many months one could live on what is saved, in a life with real prices and in Zedville. */
+    private function freedom(): array
+    {
+        return ['game' => Freedom::all(Auth::user(), Level::order(Auth::user()))];
     }
 }

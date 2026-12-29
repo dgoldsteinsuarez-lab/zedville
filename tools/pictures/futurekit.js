@@ -1,8 +1,8 @@
 // the clocks, the books and the desks of the activities to think in the long term (scenes/future.txt)
 import * as THREE from 'three';
-import { bx, pm, add, tex, coin, stack, slab, shape, win, door, tick, GOLD, WOOD, STEEL, GLASS } from './k2.js';
-import { put, G, cyl, ball, torus, prism } from './kit.js';
-import { tube, rod, shiny, lathe } from './pkit.js';
+import { bx, pm, add, tex, coin, stack, slab, shape, win, door, tick, glow, piggy, plane, GOLD, WOOD, STEEL, GLASS } from './k2.js';
+import { put, G, cyl, ball, torus, prism, rnd } from './kit.js';
+import { tube, rod, shiny, dull, lathe } from './pkit.js';
 import { flag, sky, cloud, hill, lawn, tree, bush, flowerbed, crowd } from './out.js';
 import { who, H } from './cast.js';
 import { WALK, WALK2 } from './pactkit.js';
@@ -198,4 +198,94 @@ export const countryL = async (s, good) => {
   if (good) await crowd(s, [[who('girl', { ...WALK2 }), -5.15, 1.0, -.5], [who('boy', { hands: H.wave, mouth: 'open' }), -4.2, .95, .1], [who('clerk', { jacket: '#FFFFFF', tie: null, top: { color: '#3DBE8B' }, hands: { l: [.3, 1.0, .36, { dir: [.3, .1, 1], curl: .4 }] }, turn: [.3, .05, 0] }), 5.1, .95, .2], [who('grandma', { hands: H.front, turn: [-.35, 0, 0] }), 6.2, 1.0, -.3], [who('omar', { ...WALK }), -.75, 2.75, 1.3, .92], [who('mei', { ...WALK2 }), .7, 2.4, -1.3, .92]]);
   else { put(s, barrier(1.7), -2.3, 2.75, 1.15, 1, .3); put(s, barrier(1.7), 2.3, 2.75, -1.15, 1, .3); }
   return { from: [0, 6.4, 22], at: [0, 2.75, 0], fov: 26, sun: [-6, 11, 12], sunI: 3.1, skyI: .76, sat: 1.18 };
+};
+
+// ---- financial freedom: the months one can live without a salary are stones over the water
+// one month: a green stone with its coin once it is saved, or only a ring on the water
+export const monthStone = (saved = 1, r = .36) => {
+  const g = G(); if (!saved) { torus(g, r * .9, .02, pm('#F2FBFF', { roughness: .5 }), 0, .03, 0, PI / 2); return g; }
+  lathe(g, [[0, -.05], [r * .98, -.05], [r * 1.02, .04], [r * .98, .13], [r * .86, .175], [0, .18]], shiny('#13B083', { roughness: .4, clearcoat: .4 }), 0, 0, 0, 56);
+  const c = coin(r * .6, r * .12); c.rotation.x = -PI / 2; c.position.y = .2; g.add(c); return g;
+};
+// one leaf of a palm: a strip that bends down, cut at its edges
+const frond = (L, w, drop) => {
+  const n = 26, P = [], I = []; for (let i = 0; i <= n; i++) { const t = i / n, x = L * (t - .16 * t * t), y = L * (.42 * t - drop * t * t), q = w * sin(PI * Math.min(1, .1 + t * .9)) ** .6 * (i % 2 ? 1 : .5); P.push(x, y, 0, x + q * .3, y - q * .5, q, x + q * .3, y - q * .5, -q); }
+  for (let i = 0; i < n; i++) { const a = i * 3, b = a + 3; I.push(a, b, a + 1, b, b + 1, a + 1, a, a + 2, b, b, a + 2, b + 2); }
+  const e = new THREE.BufferGeometry(); e.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); e.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3 * 2), 2)); e.setIndex(I); e.computeVertexNormals(); return e;
+};
+export const palmT = (h = 3.2, lean = .5, seed = 0) => {
+  const g = G(), T = dull('#BE9060'), D = dull('#9C7146'), n = 18;
+  for (let i = 0; i < n; i++) { const t = i / n, r = .17 - .07 * t, c = cyl(g, r * .84, r * 1.08, h / n * 1.14, i % 2 ? T : D, lean * t * t, h * t, 0); c.rotation.z = -Math.atan(2 * lean * t / h); }
+  const top = G(); top.position.set(lean, h - .02, 0); for (let i = 0; i < 11; i++) { const o = add(top, frond(h * (.46 + (i * 7 % 3) * .035), h * .062, .74 + (i % 3) * .2), pm(i % 2 ? '#37A052' : '#5CC163', { roughness: .55, side: 2 })); o.rotation.y = i * 2 * PI / 11 + seed; }
+  [[.12, .1], [-.1, .13], [.02, -.15]].forEach(([x, z]) => ball(top, .1, '#7A4B2A', x, -.1, z)); g.add(top); return g;
+};
+// a bag for the road, on the back of whoever stands in the same place; f makes it as big as the people
+export const rucksack = (c = '#E2574C', f = 1.25) => {
+  const g = G(), k = G(), M = pm(c, { roughness: .7, clearcoat: .15 }), D = pm('#B9433A', { roughness: .7 });
+  bx(k, .5, .56, .26, M, 0, .62, -.3, .11); bx(k, .38, .24, .12, D, 0, .66, -.46, .05); bx(k, .46, .16, .3, D, 0, 1.08, -.3, .07); const r = cyl(k, .085, .085, .52, '#F6B73C', 0, 1.02, -.32); r.rotation.z = PI / 2;
+  [-1, 1].forEach(q => tube(k, [[q * .15, 1.1, -.22], [q * .165, 1.17, -.04], [q * .175, 1.1, .12], [q * .19, .92, .185], [q * .235, .74, .08], [q * .2, .68, -.2]], .028, D, 40)); k.scale.setScalar(f); g.add(k); return g;
+};
+// the lake with twelve months across: only the first ones saved, or all of them and somebody on the island
+export const lakeF = async (s, saved, there) => {
+  sky(s, -34, { a: '#2A8FE0', b: '#C6EAFA' }); bx(s, 120, .4, 70, pm('#46B4E6', { roughness: .16, clearcoat: .9 }), 0, -.44, -4, .01); cloud(s, -5.6, 5.3, -27, .8); cloud(s, 1.6, 6.3, -28, .62); cloud(s, 8.2, 5.2, -28, .85);
+  [[-12, -25, 7.5, 2.7, '#8CCB97'], [-3.2, -28, 6.5, 1.7, '#A9DCB4'], [4.6, -28, 7, 2.1, '#A9DCB4'], [13.5, -25, 7, 2.9, '#8CCB97']].forEach(a => hill(s, ...a));
+  // the shore: its edge goes softly through these points
+  const land = (edge, c, y) => { const q = new THREE.CatmullRomCurve3(edge.map(([x, z]) => new THREE.Vector3(x, 0, z))).getPoints(60).map(v => [v.x, -v.z]), o = slab(s, shape([[-16, 9], ...q, [-16, -9]]), .16, c, 0, y, 0, .05); o.rotation.x = -PI / 2; };
+  land([[-9.4, -9], [-7.4, -6.2], [-5.2, -3.6], [-4.05, -1.4], [-3.72, .5], [-4.1, 2.4], [-5.2, 4.4], [-6.6, 6.6], [-8.4, 9]], '#F1DFB4', -.08); land([[-9.9, -9], [-8.0, -6.0], [-5.95, -3.6], [-4.8, -1.4], [-4.45, .5], [-4.85, 2.3], [-5.95, 4.2], [-7.4, 6.4], [-9.2, 9]], '#8FD07E', .0);
+  ball(s, 1, '#F1DFB4', 4.95, -.32, -.3, 1.95, .6, 1.6); ball(s, 1, '#8FD07E', 5.2, -.3, -.6, 1.4, .78, 1.05); put(s, palmT(3.0, -.5, .2), 5.75, -.85, 0, 1, .28); put(s, palmT(2.35, .28, .5), 5.95, -.25, 0, 1, .24); { const f = G(); flag(f, 0, 0, 0, '#E2473C', 1.75); put(s, f, 4.15, -.95, 0, 1.15, .2); }
+  [[-6.3, -4.6, 3.3, 0], [-7.7, -2.6, 3.6, 1], [-5.7, -6.6, 2.5, 0]].forEach(([x, z, h, k]) => put(s, tree(h, k), x, z)); put(s, flowerbed(1.2), -5.75, 2.75, .3); put(s, bush('#5DB95F', .8), -6.6, 1.9);
+  for (let i = 0; i < 12; i++) { const t = i / 11, x = -3.3 + 6.35 * t, z = .62 * sin(t * PI * 2.05) + .55 - .55 * t; put(s, monthStone(i < saved, .27), x, z); }
+  if (there) { await crowd(s, [[who('nia', { hands: H.up, turn: [0, -.05, 0], look: [0, .008], mouth: 'open' }), 4.45, .6, -.2, .2]]); put(s, rucksack(), 5.35, .85, .5, .72, -.32); }
+  else { const at = [-4.75, .95, .95]; await crowd(s, [[who('nia', { hands: { local: 1, r: [-.21, .96, .2, { dir: [.4, .8, .1], palm: [0, 0, -1], curl: .9 }], l: [.21, .96, .2, { dir: [-.4, .8, .1], palm: [0, 0, -1], curl: .9 }] }, turn: [.1, .06, 0], look: [.012, .003], mouth: 'smile' }), at[0], at[1], at[2], .08]]); put(s, rucksack(), at[0], at[1], at[2], 1, .08); }
+  return { from: [0, 3.9, 15.4], at: [0, 1.75, 0], fov: 24.6, sun: [-6, 10, 10], sunI: 3.0, skyI: .78, sat: 1.18 };
+};
+
+// a low sports car that looks at +x
+export const sportF = (c = '#E2372C') => {
+  const g = G(), M = pm(c, { roughness: .14, clearcoat: 1 }), K = pm('#1C242A', { roughness: .4 }), W = pm('#223747', { roughness: .05, clearcoat: 1 });
+  slab(g, shape([[-1.9, .3], [-1.96, .56], [-1.86, .8], [-1.5, .87], [-.95, .9], [-.42, 1.2], [.18, 1.22], [.62, 1.05], [1.02, .82], [1.62, .68], [1.96, .5], [1.98, .3]]), 1.18, M, 0, 0, 0, .09); bx(g, 3.7, .12, 1.4, K, 0, .2, 0, .04);
+  slab(g, shape([[-.86, .92], [-.4, 1.14], [.16, 1.16], [.54, 1.02], [.8, .88]]), 1.4, W, 0, 0, 0, .004); [-1, 1].forEach(k => bx(g, .05, .3, .012, M, .02, .88, k * .706, .003));
+  [[-1.16], [1.2]].forEach(([x]) => [-1, 1].forEach(k => { add(g, new THREE.CylinderGeometry(.35, .35, .1, 48), K, x, .34, k * .645, PI / 2); add(g, new THREE.CylinderGeometry(.3, .3, .22, 48), '#2B3238', x, .3, k * .6, PI / 2); add(g, new THREE.CylinderGeometry(.19, .19, .25, 36), STEEL, x, .3, k * .6, PI / 2); }));
+  bx(g, .34, .05, 1.42, M, -1.82, 1.02, 0, .02); [-1, 1].forEach(k => bx(g, .2, .2, .05, M, -1.8, .84, k * .5, .01)); [-1, 1].forEach(k => { ball(g, .1, glow('#FFF6D2', .8), 1.88, .6, k * .5, .7, .7, 1.4); bx(g, .04, .1, .34, glow('#FF4538', .7), -1.98, .62, k * .42, .015); }); return g;
+};
+export const pool = (w = 3, d = 1.7) => {
+  const g = G(); bx(g, w + .44, .12, d + .44, '#FFF4DE', 0, 0, 0, .04); bx(g, w, .05, d, pm('#38B3EA', { roughness: .05, clearcoat: 1 }), 0, .085, 0, .02);
+  [-.16, .16].forEach(z => tube(g, [[w / 2 + .2, .1, z], [w / 2 + .18, .62, z], [w / 2 - .02, .66, z], [w / 2 - .12, .1, z]], .025, STEEL, 24)); const r = torus(g, .3, .1, shiny('#FF8FAE'), -w * .18, .2, .1, PI / 2); return g;
+};
+// a bed for the sun
+export const lounger = (c = '#FFC23D') => { const g = G(), L = WOOD('#E3B07A', '#C48C52'); bx(g, .72, .06, 1.25, L, 0, .3, .2, .02); [-1, 1].forEach(k => [-.3, .7].forEach(z => cyl(g, .03, .03, .3, L, k * .3, 0, z))); bx(g, .66, .1, 1.2, c, 0, .35, .22, .045); const b = G(); bx(b, .72, .8, .06, L, 0, 0, -.04, .02); bx(b, .66, .78, .1, c, 0, 0, .03, .045); b.position.set(0, .36, -.36); b.rotation.x = -.62; g.add(b); return g; };
+// rows of lettuces and tomatoes
+export const veg = (w = 2.4, d = 1.5) => {
+  const g = G(); bx(g, w, .16, d, WOOD('#C98A52', '#A86B38'), 0, 0, 0, .03); bx(g, w - .14, .05, d - .14, '#6E4A33', 0, .13, 0, .02);
+  for (let i = 0; i < 5; i++) { const x = -w / 2 + .34 + i * (w - .68) / 4; for (let k = 0; k < 7; k++) { const a = k * .9; ball(g, .11, k % 2 ? '#7CCB5E' : '#5DB95F', x + cos(a) * .08, .23, d * .27 + sin(a) * .08, 1, .8, 1); } ball(g, .09, '#A6DE7A', x, .28, d * .27);
+    rod(g, [x, .15, -d * .2], [x, .95, -d * .2], .014, '#C98A52'); for (let k = 0; k < 5; k++) ball(g, .13, k % 2 ? '#4FAE57' : '#5DB95F', x + (k % 2 ? .07 : -.06), .3 + k * .13, -d * .2 + (k % 3 - 1) * .06, 1, .75, 1); [[.1, .42, .1], [-.09, .6, .12], [.04, .78, .1]].forEach(([a, y, z]) => ball(g, .065, shiny('#E8432F'), x + a, y, -d * .2 + z)); }
+  return g;
+};
+export const waterCan = (c = '#4E8FD6') => { const g = G(), M = shiny(c, { roughness: .35 }); lathe(g, [[0, 0], [.17, 0], [.18, .02], [.16, .3], [.13, .33], [0, .33]], M, 0, 0, 0, 48); rod(g, [.13, .08, 0], [.42, .36, 0], .03, M, .022); const r = cyl(g, .07, .03, .06, M, .44, .34, 0); r.rotation.z = -.8; tube(g, [[-.12, .3, 0], [-.1, .5, 0], [.08, .5, 0], [.12, .3, 0]], .02, M, 24); return g; };
+
+// ---- a private jet that never flies: a set in a studio, hired by the hour
+export const jetSet = (w = 5.2) => {
+  const g = G(), I = pm('#FBF6EC', { roughness: .4, clearcoat: .3 }), R = 3.1, p = [], q = [], A = Math.asin(1.0 / R); for (let i = 0; i <= 26; i++) { const a = i / 26 * 1.12; p.push([R - cos(a) * R, .62 + sin(a) * R]); } p.unshift([0, 0]); for (let i = p.length - 1; i >= 0; i--) q.push([p[i][0] - .1, p[i][1] + (i > 1 ? .06 : 0)]);
+  { const o = slab(g, shape([...p, ...q].map(([x, y]) => [x, y])), w, I, 0, 0, 0, 0); o.rotation.y = -PI / 2; }
+  const S = new THREE.MeshStandardMaterial({ emissive: '#ffffff', emissiveIntensity: .95, map: null }), t = tex(256, 340, (c, W, H) => { const l = c.createLinearGradient(0, 0, 0, H); l.addColorStop(0, '#2F8FE4'); l.addColorStop(.62, '#BFE6FB'); l.addColorStop(1, '#FFFFFF'); c.fillStyle = l; c.fillRect(0, 0, W, H); c.fillStyle = '#FFFFFF'; [[40, 270, 60], [120, 290, 70], [215, 265, 62], [70, 320, 70], [180, 330, 80]].forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }); }); S.map = S.emissiveMap = t;
+  for (let i = 0; i < 4; i++) { const x = -w / 2 + w / 4 * (i + .5), o = new THREE.Shape(); o.absellipse(0, 0, .3, .43, 0, PI * 2); const F = G(); add(F, new THREE.ShapeGeometry(o, 40), S, 0, 0, .012).geometry.computeBoundingBox(); { const e = F.children[0].geometry, P = e.attributes.position, u = e.attributes.uv; for (let k = 0; k < P.count; k++) u.setXY(k, P.getX(k) / .6 + .5, P.getY(k) / .86 + .5); }
+    const n = new THREE.Shape(); n.absellipse(0, 0, .38, .51, 0, PI * 2); const c = new THREE.Path(); c.absellipse(0, 0, .3, .43, 0, PI * 2); n.holes.push(c); slab(F, n, .05, '#FFFFFF', 0, 0, .02, .02); F.position.set(x, 1.62, R - cos(A) * R + .03); F.rotation.x = A; g.add(F); }
+  return g;
+};
+export const jetSeat = (c = '#E9D3AE') => { const g = G(), M = pm(c, { roughness: .42, clearcoat: .25 }), K = WOOD('#6E3F24', '#4E2A17'); bx(g, .84, .34, .82, M, 0, .26, .04, .12); bx(g, .7, .14, .66, '#F5E6CB', 0, .56, .08, .06); const b = bx(g, .8, 1.15, .26, M, 0, .5, -.36, .12); b.rotation.x = -.14; const p = bx(g, .5, .26, .14, '#F5E6CB', 0, 1.36, -.36, .06); p.rotation.x = -.14; [-1, 1].forEach(k => { bx(g, .15, .34, .78, M, k * .46, .5, .06, .06); bx(g, .11, .03, .6, K, k * .46, .84, .1, .012); }); cyl(g, .3, .34, .26, '#3C464C', 0, 0, 0); return g; };
+export const flute = (k = 1) => { const g = G(); lathe(g, [[0, 0], [.1, 0], [.1, .008], [.012, .02], [.011, .2], [.05, .26], [.062, .38], [.055, .52], [.05, .52], [.056, .38], [.045, .27], [0, .22]], pm('#E8F6FB', { roughness: .03, opacity: .4, transparent: true, clearcoat: 1, side: 2 })); lathe(g, [[0, .225], [.043, .272], [.054, .38], [.052, .44], [0, .44]], pm('#FFD45E', { roughness: .1, clearcoat: 1 })); g.scale.setScalar(k); return g; };
+export const ringLight = (h = 2.0, r = .46) => { const g = G(), K = '#2B3238'; cyl(g, .025, .025, h, K, 0, .2, 0); for (let i = 0; i < 3; i++) { const a = i * 2.1 + .4; rod(g, [0, .5, 0], [cos(a) * .48, 0, sin(a) * .48], .02, K); } torus(g, r, .07, glow('#FFF4D6', 1.7), 0, h + .2 + r, 0); torus(g, r, .085, '#F4F7F8', 0, h + .2 + r, -.03); return g; };
+export const filmCam = (h = 1.35) => { const g = G(), K = pm('#262E34', { roughness: .4, clearcoat: .3 }); for (let i = 0; i < 3; i++) { const a = i * 2.1 + .5; rod(g, [0, h, 0], [cos(a) * .55, 0, sin(a) * .55], .03, '#5C6B72', .022); } bx(g, .16, .12, .16, K, 0, h, 0, .03); bx(g, .36, .4, .74, K, 0, h + .12, 0, .06); const l = add(g, new THREE.CylinderGeometry(.15, .13, .34, 48), K, 0, h + .32, -.5, PI / 2); add(g, new THREE.CylinderGeometry(.125, .125, .02, 48), pm('#4E7FC4', { roughness: .05, clearcoat: 1 }), 0, h + .32, -.675, PI / 2); bx(g, .05, .24, .34, '#3A464E', .24, h + .18, .16, .015); ball(g, .035, glow('#FF3B30', 2), .1, h + .56, .3); return g; };
+// a board with the price: so much an hour
+export const perHour = (w = 1.15, h = .62) => { const g = G(); bx(g, w + .08, h + .08, .05, '#2B3238', 0, 0, 0, .03); const t = tex(690, 372, (c, W, H) => { c.fillStyle = '#FFD84D'; c.fillRect(0, 0, W, H); c.fillStyle = '#1F2B32'; c.font = '900 210px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('/ h', W * .67, H * .54); c.fillStyle = '#00A47D'; c.beginPath(); c.arc(W * .26, H * .5, H * .33, 0, 7); c.fill(); c.strokeStyle = '#FFFFFF'; c.lineWidth = 26; c.lineJoin = 'round'; const x = W * .26, y = H * .5, r = 56; c.beginPath(); c.moveTo(x - r, y - r); c.lineTo(x + r, y - r); c.lineTo(x - r, y + r); c.lineTo(x + r, y + r); c.moveTo(x - r * .6, y); c.lineTo(x + r * .6, y); c.stroke(); }); add(g, new THREE.PlaneGeometry(w, h), new THREE.MeshPhysicalMaterial({ map: t, roughness: .5, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .25 }), 0, h / 2 + .04, .027); return g; };
+
+// ---- the office
+export const papers = (h = .8, w = .46) => { const g = G(), n = Math.round(h / .034); for (let i = 0; i < n; i++) { const c = i % 9 === 5 ? ['#F6B73C', '#4E8FD6', '#E2473C'][(i / 9 | 0) % 3] : ['#FFFFFF', '#F1ECDF', '#FFFBF0'][i % 3], b = bx(g, w, .032, w * 1.3, c, (rnd() - .5) * .07, i * .034, (rnd() - .5) * .07, .004); b.rotation.y = (rnd() - .5) * .34; } return g; };
+
+// ---- a balloon with a passenger
+export const airBalloon = (R = 1.2, cs = ['#00A47D', '#FFFDF6', '#FFC23D', '#FFFDF6']) => {
+  const g = G(), n = 12, y0 = 1.0 + R * 1.5, p = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * PI * .88, l = Math.max(0, (a - PI / 2) / (PI * .38)); p.push(new THREE.Vector2(Math.max(0, R * sin(a) * (1 - .06 * l)), R * cos(a) * (1 + .2 * l))); }
+  for (let i = 0; i < n; i++) { const e = new THREE.LatheGeometry(p, 10, i * 2 * PI / n, 2 * PI / n); add(g, e, pm(cs[i % cs.length], { roughness: .35, clearcoat: .5, side: 2 }), 0, y0, 0); } const e = p[p.length - 1]; torus(g, e.x, .03, '#8A5A34', 0, y0 + e.y, 0, PI / 2);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => rod(g, [a * .36, .6, b * .27], [a * e.x * .72, y0 + e.y, b * e.x * .72], .018, '#8A5A34'));
+  const W = '#D9A15F', D = '#B97C3E'; bx(g, .86, .1, .66, D, 0, 0, 0, .03); for (let r = 0; r < 5; r++) for (const [L, x, z, y] of [[.86, 0, .33, 0], [.86, 0, -.33, 0], [.66, .43, 0, 1], [.66, -.43, 0, 1]]) bx(g, y ? .07 : L, .1, y ? L : .07, r % 2 ? W : D, x, .08 + r * .1, z, .03); bx(g, .98, .08, .1, '#8A5A34', 0, .57, .35, .035); bx(g, .98, .08, .1, '#8A5A34', 0, .57, -.35, .035); [-1, 1].forEach(k => bx(g, .1, .08, .78, '#8A5A34', k * .45, .57, 0, .035)); return g;
 };

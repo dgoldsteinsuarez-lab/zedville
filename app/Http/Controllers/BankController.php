@@ -90,6 +90,8 @@ class BankController extends Controller
             'saver' => Level::saver($user),
             'saved' => SaverService::savedThisMonth($user->id),
             'fundPercent' => SaverService::fundPercent($user, $bankAccount),
+            // how many months they could live on their savings, once the Holistonomy activity has told them
+            'freedom' => \App\Services\FinancialFreedom::forBank($user->id, $bankAccount),
             'bankUserName' => $user->name,
             // the bank's missions still to do: transfers, the gift, "Who charged me this?"
             'easyActivities' => app(EasyActivityService::class)->toDo($user, \App\Models\EasyActivity::SECTIONS['transfer']),

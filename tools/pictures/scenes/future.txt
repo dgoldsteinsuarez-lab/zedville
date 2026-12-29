@@ -53,3 +53,45 @@ cam = { from: [0, 3.4, 16.5], at: [0, 2.2, 0], fov: 23.5, sun: [-6, 10, 11], sun
 //// ilater
 { const h = hourglass(3.3); h.position.set(-.35, 0, 0); s.add(h); const c = dish(.98, '#7CC9E8'); c.position.set(1.42, 0, 1.15); s.add(c); const k = cookie(.72); k.position.set(1.42, .12, 1.15); k.rotation.y = .5; s.add(k); }
 cam = { from: [0, 4.6, 14], at: [.42, 1.6, 0], fov: 19.8, sun: [-6, 11, 9], sunI: 3.2, skyI: .9, sat: 1.16, clear: true };
+
+//// f_start
+cam = await lakeF(s, 3, 0);
+
+//// f_end
+cam = await lakeF(s, 12, 1);
+
+//// f_vera
+sky(s, -30); lawn(s, '#8FD07E', 90, 50, -8); cloud(s, -6.4, 7.6, -25, .9); cloud(s, 6.2, 8.1, -25, .8); [[-7.6, -6, 3.8, 1], [7.4, -6.2, 4.0, 0], [5.9, -4.4, 2.9, 1]].forEach(([x, z, h, k]) => put(s, tree(h, k), x, z)); bx(s, 60, .05, 2.6, '#E9DCC4', 0, -.03, 3.4, .01); bx(s, 3.6, .05, 5.4, '#E9DCC4', -4.1, -.025, .2, .01);
+put(s, house(6.0, 3.7, 2.6, '#FFF6E6', '#3F6FB5', { floors: 2 }), .7, -3.8, 0, 1.05); [-.9, 2.3].forEach(x => put(s, column(1.55, .12), x, -2.2)); bx(s, 3.7, .12, .95, '#FFFDF6', .7, 1.62, -2.1, .03);
+put(s, sportF('#E2372C'), -3.45, 1.5, .5, .95); put(s, carB('#3F4C58'), -4.1, -1.0, .32, 1.0); put(s, pool(3.0, 1.75), 3.25, .6, -.12, 1.02); put(s, lounger('#FFC23D'), 2.15, -.75, .5, .95); put(s, palmT(2.9, .3, .3), 5.0, -1.4); put(s, flowerbed(1.4), .7, -1.5);
+await crowd(s, [[who('lola', { shades: '#1B242A', jacket: '#7A5FC4', top: { color: '#FFFFFF' }, hands: { ...H.wave, l: [.12, .84, .3, { dir: [-.5, .2, .8], curl: .6 }] }, turn: [.05, .04, .04], mouth: 'open' }), -.55, 2.0, .06]]); put(s, bag('#F0577A', .46, .5, .2), .28, 2.15, -.2);
+cam = { from: [0, 3.5, 15.9], at: [0, 1.95, 0], fov: 22.8, sun: [-6, 10, 11], sunI: 3.1, skyI: .74, sat: 1.18 };
+
+//// f_sam
+sky(s, -30); lawn(s, '#8FD07E', 90, 50, -8); cloud(s, -6.0, 7.9, -25, .8); cloud(s, 5.6, 7.4, -25, .95); hill(s, 5, -19, 9, 2.8); [[-6.6, -5.4, 3.7, 0], [6.6, -5.6, 3.6, 1], [4.7, -6.4, 3.0, 0]].forEach(([x, z, h, k]) => put(s, tree(h, k), x, z)); bx(s, 60, .05, 2.6, '#E9DCC4', 0, -.03, 3.4, .01);
+put(s, house(3.3, 1.95, 2.2, '#FFE09A', '#E2734A', { floors: 1 }), -1.7, -2.6, .08, 1.12); put(s, veg(2.7, 1.6), 2.95, .25, -.1, 1.05); put(s, bike('#4E8FD6'), -3.85, .75, .28, 1.28); put(s, flowerbed(1.4), -.5, -.85, .08); put(s, bush('#5DB95F', 1), -4.5, -1.6);
+await crowd(s, [[who('ben', { hands: { r: [-.47, 1.38, .16, { dir: [-.2, 1, .1], palm: [0, 0, 1], curl: .1 }], local: 1, l: [.3, .72, .2, { dir: [.1, -.8, .5], palm: [-1, 0, 0], curl: .95 }] }, turn: [.04, .02, .03], mouth: 'open' }), .1, 1.95, .1]]); { const c = waterCan('#2F9E86'); c.scale.setScalar(1.15); c.position.set(.5, .36, 2.32); c.rotation.y = -.3; s.add(c); }
+cam = { from: [0, 3.5, 15.5], at: [0, 1.95, 0], fov: 22.5, sun: [-6, 10, 11], sunI: 3.1, skyI: .74, sat: 1.18 };
+
+//// f_guru
+floor(s, MARBLE('#A9B0B5', '#989FA4', .5)); wall(s, 26, 7, '#77828A', 0, -3.4, 0, { skirt: '#626C73' }); for (let i = 0; i < 5; i++) bx(s, .06, 7, .05, '#6B767E', -5.2 + i * 2.6, 0, -3.36, .005);
+put(s, jetSet(5.2), 0, -1.5); bx(s, 5.2, .06, 2.9, '#F0E3CC', 0, 0, -.1, .02); [-1, 1].forEach(k => { const W = WOOD('#C98A52', '#A86B38'); bx(s, .1, 2.6, .1, W, k * 2.68, 0, -1.72, .01); rod(s, [k * 2.72, 2.2, -1.75], [k * 2.95, 0, -3.0], .045, W); bx(s, .1, .1, 1.5, W, k * 2.7, 0, -2.4, .01); });
+put(s, jetSeat(), -.16, -.35, .12, 1.12); put(s, jetSeat(), 1.86, -.5, -.42, 1.08); { const W = WOOD('#6E3F24', '#4E2A17'); bx(s, .8, .06, .7, W, .98, .84, -.45, .03); cyl(s, .06, .06, .84, STEEL, .98, 0, -.45); } put(s, flute(1.0), 1.1, -.4, 0, 1, .9);
+await crowd(s, [[who('leo', { ...SITP, sit: .74, shades: '#1B242A', jacket: '#FFFFFF', top: { color: '#F0577A' }, feet: { l: [.14, .02, .5], r: [-.14, .02, .5] }, hands: { r: [-.56, 1.12, .5, { dir: [.2, .75, .5], palm: [.8, 0, .3], curl: .9 }], l: [.58, 1.02, .46, { dir: [.45, .25, .9], palm: [0, 1, .2], curl: .25 }] }, turn: [.02, .04, .06], mouth: 'open' }), -.16, -.1, 0, .06]]); { const f = G(); for (let i = 0; i < 5; i++) { const q = G(), b = note(.62, '#7FC9A4', '#2F8F6B', .05); b.position.set(0, .31, i * .006); b.rotation.z = Math.PI / 2; q.add(b); q.rotation.z = .62 - i * .25; f.add(q); } f.position.set(-.8, 1.2, .6); f.rotation.x = -.12; s.add(f); }
+put(s, ringLight(1.75, .5), -2.7, 1.7, .75); put(s, filmCam(1.2), 2.55, 2.2, .72, 1.0); { const b = perHour(1.35, .74), p = G(); b.position.set(0, 2.35, 0); p.add(b); cyl(p, .035, .035, 2.4, '#2B3238', 0, 0, -.05); cyl(p, .3, .34, .05, '#2B3238', 0, 0, -.05); put(s, p, 3.72, -.2, -.22); }
+{ const L = G(), A = shiny('#C9D2D8', { metalness: .4 }); [-1, 1].forEach(k => { rod(L, [k * .32, 0, .35], [k * .22, 2.1, 0], .035, A); rod(L, [k * .32, 0, -.4], [k * .22, 2.1, -.02], .03, '#F6B73C'); }); for (let i = 1; i < 6; i++) bx(L, .5 - i * .02, .05, .16, A, 0, i * .35, .35 - i * .058, .01); put(s, L, -4.2, -1.2, .5, 1.05); } { const B = WOOD('#D9B07C', '#C2945C'); bx(s, 1.0, .75, .8, B, 4.6, 0, -2.4, .02); bx(s, .8, .6, .7, B, 4.5, .75, -2.45, .02); }
+cam = { from: [0, 2.35, 13.2], at: [0, 1.85, 0], fov: 22.5, sun: [-4, 7, 9], sunI: 2.5, skyI: .72, sat: 1.18 };
+
+//// f_boss
+floor(s, PLANKS('#9A7A5C', '#7E6047')); wall(s, 26, 5.4, '#7F93B8', 0, -3, 0, { dado: '#5F739B' });
+{ const N = new THREE.MeshStandardMaterial({ color: '#1F2F63', emissive: '#1F2F63', emissiveIntensity: .9 }); put(s, win(2.3, 1.7, '#FFFDF6', 2, 1), .55, -2.95, 0, 1, 1.75); plane(s, 2.3, 1.7, N, .55, 2.6, -2.9); moon(s, 1.15, 2.95, -2.84, .27); [[-.2, 3.15], [.2, 2.75], [-.35, 2.35], [.62, 3.2], [1.45, 2.35], [.35, 2.15]].forEach(([x, y], i) => star(s, x, y, -2.86, .05 + (i % 3) * .015)); bx(s, .045, 1.7, .06, '#FFFDF6', .55, 1.75, -2.85, .01); }
+{ const k = clock(.42, 10, 0, { rim: '#E2473C' }); k.position.set(-1.6, 3.05, -2.86); s.add(k); }
+{ const D = G(), W = WOOD('#D79A5E', '#B27540'); [-1, 1].forEach(k => bx(D, .14, 2.95, .2, W, k * .78, 0, 0, .02)); bx(D, 1.7, .16, .2, W, 0, 2.88, 0, .02); plane(D, 1.45, 2.9, glow('#FFD98A', 1.15), 0, 1.45, -.02); const h = G(); bx(h, 1.4, 2.8, .07, W, .7, 0, 0, .02); ball(h, .06, GOLD, 1.24, 1.35, .08); h.position.set(-.7, 0, .06); h.rotation.y = -1.15; D.add(h); put(s, D, 4.0, -2.9); }
+put(s, schoolDesk(3.5, 1.15, 1.0), .75, .35); put(s, papers(1.25, .5), 1.9, .3, .1, 1.05, 1.0); put(s, papers(.55, .5), 1.2, .15, -.2, 1.0, 1.0); { const l = laptop(screen((g, W, H) => { g.fillStyle = '#DCEBF7'; g.fillRect(0, 0, W, H); }, 256, 160)); l.rotation.y = Math.PI; l.scale.setScalar(1.75); l.position.set(-.02, 1.0, .5); l.rotation.y += .22; s.add(l); } put(s, lampT('#F6B73C', 1.25), -.62, .12, .1, 1, 1.0);
+await crowd(s, [[who('nia', { hands: { r: [-.36, 1.12, .4, { dir: [.35, -.2, .9], palm: [0, -1, 0], curl: .4 }], l: [.24, 1.62, .3, { dir: [-.35, .9, .1], palm: [-.3, 0, -.9], curl: .9 }] }, turn: [-.06, .1, .1], look: [-.014, -.002], brow: -.7, mouth: 'flat' }), .42, -.55, 0, .0],
+  [who('suit', { hands: { local: 1, l: [.46, 1.22, .42, { dir: [.75, .2, .6], palm: [0, 0, -1], curl: .15 }], r: [-.44, 1.34, .2, { dir: [-.15, .95, .2], palm: [.6, 0, .6], curl: .95 }] }, turn: [.35, .05, .04], look: [.02, 0], brow: .9, mouth: 'open' }), -2.25, .35, .85, .02]]);
+cam = { from: [.6, 2.7, 11.2], at: [.75, 1.72, -.2], fov: 21.5, sun: [-3, 6, 9], sunI: 1.9, sunC: '#FFE3BE', skyI: .55, sat: 1.18 };
+
+//// ifreedom
+{ const b = airBalloon(1.2); const p = piggy('#F49BAE', false); p.scale.setScalar(1.5); p.rotation.y = -.8; p.position.set(-.02, .5, -.03); b.add(p); b.rotation.y = .12; s.add(b); [[-1.4, 1.2, .42], [1.42, .6, .38]].forEach(([x, y, k]) => cloud(s, x, y, -.4, k)); }
+cam = { from: [0, 2.8, 14], at: [0, 2.02, 0], fov: 19.6, sun: [-6, 11, 9], sunI: 3.2, skyI: .9, sat: 1.16, clear: true };

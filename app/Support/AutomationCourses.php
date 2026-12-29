@@ -171,7 +171,8 @@ class AutomationCourses
                 7 => ['learn:pisa-insurance' => 30, 'library:lib_int_8' => 30, self::FRIEND => 30, 'learn:pisa-pin' => 45, self::MATCH => 45, 'learn:game-domino' => 60, 'learn:game-pact' => 0, 'task:task_29' => 0, self::PARIS => 0, self::LONDON => 0],
                 8 => ['library:lib_int_10' => 30, 'learn:pisa-risk' => 30, self::BASKET => 30, 'learn:game-share' => 45, 'learn:pisa-online' => 60, self::ALPS => 60, self::CANADA => 60, 'learn:maths-shares' => 0, 'task:task_30' => 0],
                 9 => ['learn:maths-compound' => 30, 'learn:pisa-scams' => 30, self::HISTORY => 30, self::FAKE => 30, 'learn:talk-fraud' => 0, 'library:lib_int_4' => 45, 'learn:game-domino' => 45, 'task:task_17' => 60, self::MATCH => 60, self::BASKET => 0],
-                10 => [self::BASKET => 30, 'learn:pisa-debt' => 45, 'task:task_7' => 60, self::FRIEND => 60, 'learn:game-routes' => 0, self::LONDON => 0],
+                // Daniel, 2026-12-29: «libertad financiera ... se tendría que añadir al segundo año ... al final»
+                10 => ['learn:game-freedom' => 30, 'learn:pisa-debt' => 45, 'task:task_7' => 60, self::FRIEND => 60, self::BASKET => 0, 'learn:game-routes' => 0, self::LONDON => 0],
             ],
             self::ONLY => [
                 1 => [self::FUND => 30, self::FRIEND => 30, 'library:task_5' => 45, self::BASKET => 45, 'learn:maths-discount' => 60, 'learn:talk-account' => 0, self::NEW_YORK => 0, 'learn:maths-change' => 0],
@@ -183,7 +184,7 @@ class AutomationCourses
                 7 => ['library:task_8' => 30, 'learn:pisa-loans' => 30, self::FRIEND => 30, 'learn:pisa-debt' => 45, self::MATCH => 45, 'learn:maths-statement' => 60, self::BASKET => 60, 'learn:talk-lost' => 0, 'task:task_24' => 0, 'library:lib_rookie_5' => 0],
                 8 => ['library:lib_int_8' => 30, self::CHARGES => 30, 'learn:talk-fraud' => 0, 'learn:pisa-pin' => 45, 'learn:pisa-statement' => 60, 'learn:game-domino' => 60, 'learn:pisa-print' => 0, 'task:task_29' => 0, self::BASKET => 0],
                 9 => ['library:lib_int_11' => 30, 'learn:pisa-scams' => 30, self::PRICES => 30, self::JOURNEY => 30, 'learn:game-patent' => 45, 'learn:pisa-insurance' => 60, self::MATCH => 60, 'learn:talk-bike' => 0, 'learn:maths-excess' => 0, 'library:lib_int_10' => 0],
-                10 => [self::GIFT => 30, 'learn:maths-pisa' => 45, 'learn:pisa-risk' => 60, self::BASKET => 60, 'learn:game-routes' => 0, self::FRIEND => 0, self::LONDON => 0],
+                10 => [self::GIFT => 30, 'learn:maths-pisa' => 45, 'learn:pisa-risk' => 60, self::BASKET => 60, 'learn:game-freedom' => 0, 'learn:game-routes' => 0, self::FRIEND => 0, self::LONDON => 0],
             ],
             // the last one is the exam's: with five months, the fifth is left out
             self::HALF => [

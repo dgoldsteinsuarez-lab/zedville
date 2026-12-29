@@ -82,6 +82,9 @@
     @if ($saver)
         @include('bank.partials.saver')
     @endif
+    @if ($freedom)
+        @include('bank.partials.freedom')
+    @endif
     @if (\App\Services\InsuranceService::offered($user))
         @include('bank.partials.insurance')
     @endif

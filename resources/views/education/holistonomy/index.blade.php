@@ -4,7 +4,7 @@
 @section('no_page_back', '1'){{-- its own goes always to the city: the page before this one is often one of its games --}}
 
 {{-- Holistonomy's menu of games (Student\HolistonomyController::index, App\Support\Learning): the ones of the
-     student's level and any other their class has now, by parts, each with its question, its minutes and - given by
+     student's level and any other their class has now or they have done, by parts, each with its question, its minutes and - given by
      the class - whether it is Required. All of it on one screen, so a new game goes in a part of Learning::PARTS. --}}
 @section('content')
 @include('partials.story')
