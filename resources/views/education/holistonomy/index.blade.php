@@ -8,8 +8,11 @@
      the class - whether it is Required. All of it on one screen, so a new game goes in a part of Learning::PARTS. --}}
 @section('content')
 @include('partials.story')
-@php $t = fn ($key, $with = []) => __('holistonomy.' . $key, $with); @endphp
-<div class="st zg-menu{{ \App\Support\Hybrid::on() ? ' is-hybrid' : '' }}">
+@php
+    $t = fn ($key, $with = []) => __('holistonomy.' . $key, $with);
+    $rows = $parts->max->count();
+@endphp
+<div @class(['st zg-menu', 'is-hybrid' => \App\Support\Hybrid::on(), 'is-low' => $rows < 3, 'is-full' => $rows > 3])>
     <section class="st-part">
         <header class="zg-lead">
             <div>
@@ -19,7 +22,7 @@
             </div>
             @if ($image)<img src="{{ $image }}" alt="{{ $t('sub') }}">@endif
         </header>
-        <div @class(['zg-parts', 'is-low' => $parts->max->count() < 3]) style="--n: {{ $parts->count() }}">
+        <div class="zg-parts" style="--n: {{ $parts->count() }}">
             @foreach ($parts as $part => $some)
                 <section class="zg-part" aria-labelledby="zg-{{ $part }}">
                     <h2 id="zg-{{ $part }}">{{ $t('parts.' . $part) }}</h2>
@@ -58,8 +61,10 @@
     .zg-game > img { width: 74px; height: 74px; object-fit: contain; flex: none; transition: transform .25s cubic-bezier(.3, 1.7, .5, 1); } .zg-game:hover > img { transform: scale(1.09) rotate(-3deg); }
     .zg-about { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14.5px; line-height: 1.3; } .zg-about b { font: 800 17px/1.2 "Manrope", "Open Sans", sans-serif; color: #0F2A22; }
     .is-low .zg-game { min-height: 124px; } .is-low .zg-game > img { width: 100px; height: 100px; } .is-low .zg-about { font-size: 16px; gap: 3px; } .is-low .zg-about b { font-size: 20px; }
-    .zg-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; } .zg-tags i { padding: 2px 9px; border-radius: 99px; background: #E4EEEA; font: 700 12.5px/1.35 "Manrope", "Open Sans", sans-serif; color: #33443E; } .zg-tags .is-done { background: #C9F0E1; color: #016950; } .zg-tags .is-on { background: #DCEEFB; color: #12507F; } .zg-tags .is-class { background: #FFE3A3; color: #6B4300; }
-    .st.is-hybrid .zg-lead h1.st-h { font-size: 20px; } .is-hybrid .zg-game { gap: 9px; padding: 6px 10px 6px 7px; } .is-hybrid .zg-game > img { width: 60px; height: 60px; } .is-hybrid .zg-about { font-size: 13.5px; line-height: 1.25; } .is-hybrid .zg-about b { font-size: 16px; }
+    .is-full .zg-part { gap: 7px; } .is-full .zg-game { min-height: 88px; padding-top: 4px; padding-bottom: 4px; } .is-full .zg-about { gap: 1px; } 
+    .zg-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; } .zg-tags i { padding: 2px 9px; border-radius: 99px; background: #E4EEEA; font: 700 12.5px/1.35 "Manrope", "Open Sans", sans-serif; color: #33443E; } .is-full .zg-tags { margin-top: 2px; } .zg-tags .is-done { background: #C9F0E1; color: #016950; } .zg-tags .is-on { background: #DCEEFB; color: #12507F; } .zg-tags .is-class { background: #FFE3A3; color: #6B4300; }
+    .st.is-hybrid .zg-lead h1.st-h { font-size: 20px; } .is-hybrid .zg-game { gap: 9px; padding: 6px 10px 6px 7px; } .is-hybrid .zg-game > img { width: 60px; height: 60px; } .is-hybrid .zg-about { font-size: 13.5px; line-height: 1.25; } .is-hybrid .zg-about b { font-size: 16px; } .st.is-hybrid .zg-part h2 { font-size: 15.5px; } .is-hybrid .zg-game .zg-about > span .zv-hy-e { font-size: 12px; letter-spacing: -.01em; }
+    .st.is-hybrid.is-full .zg-lead { min-height: 78px; padding-top: 8px; padding-bottom: 8px; } .is-hybrid.is-full .zg-lead .st-note { display: none; } .is-hybrid.is-full .zg-game { gap: 7px; } .is-hybrid.is-full .zg-game > img { width: 50px; height: 50px; } .is-hybrid.is-full .zg-about { font-size: 13px; }
     @media (max-width: 1000px) { .st.zg-menu > .st-part:first-child { min-height: 0; margin: 0; } .zg-parts { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { .is-low .zg-game { min-height: 96px; } .is-low .zg-game > img { width: 78px; height: 78px; } .is-low .zg-about { font-size: 15px; } .is-low .zg-about b { font-size: 18px; } .zg-lead { padding: 14px 18px; } .zg-lead > img { display: none; } .st .zg-lead h1.st-h { font-size: 21px; } }
 </style>

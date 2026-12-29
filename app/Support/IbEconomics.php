@@ -37,7 +37,7 @@ class IbEconomics
         '3.4' => ['Economics of inequality and poverty', false, ['task:task_28', 'library:lib_advance_9', 'library:lib_economist_9']],
         '3.5' => ['Demand management: monetary policy', false, ['task:task_13', 'library:lib_advance_5', 'library:lib_economist_6']],
         '3.6' => ['Demand management: fiscal policy', false, ['library:lib_advance_7', 'library:lib_economist_7']],
-        '3.7' => ['Supply-side policies', false, []],
+        '3.7' => ['Supply-side policies', false, ['learn:game-hours']], // labour productivity and human capital
         '4.1' => ['Benefits of international trade', false, ['learn:game-routes', 'library:lib_economist_8']],
         '4.2' => ['Types of trade protection', false, ['learn:game-tariff', 'library:lib_economist_8']],
         '4.3' => ['Arguments for and against trade protection', false, ['learn:game-tariff', 'learn:game-share']],

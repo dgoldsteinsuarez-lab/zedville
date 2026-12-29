@@ -37,11 +37,12 @@ const out = {
     ifan: ['holistonomy/fan', ...ICON],
     ibrand: ['holistonomy/brand', ...ICON],
     ipact: ['holistonomy/game-pact', ...ICON],
+    ihours: ['holistonomy/game-hours', ...ICON],
     clerk: ['', 870, 844, 0],   // City Hall's receptionist: drawn here, put behind her desk by city-hall/make.py
 };
 // the posters of the poster room (p_...) and of the Wellbeing Room (w_...): also a small one, "-s", this wide
 const poster = name => ({ p: ['posters', 300], w: ['wellbeing', 480] })[(name.match(/^([pw])_/) || [])[1]];
-const target = name => out[name] || (/^g_/.test(name) ? [`holistonomy/pact-${name.slice(2)}`, ...(/^g_till/.test(name) ? ICON : PACT)] : null) || (/^t_/.test(name) ? [`language-school/${name.slice(2).replace('_', '-')}`, ...(/^t_i_/.test(name) ? ICON : TALK)] : null) || (poster(name) ? [`${poster(name)[0]}/${name.slice(2)}`, ...POSTER] : /^mf./.test(name) ? [`money-factory/${name.slice(2)}`, ...STORY] : [`finhero/${name}/scene`, ...BAND]);
+const target = name => out[name] || (/^g_/.test(name) ? [`holistonomy/pact-${name.slice(2)}`, ...(/^g_till/.test(name) ? ICON : PACT)] : null) || (/^h_/.test(name) ? [`holistonomy/hours-${name.slice(2)}`, ...PACT] : null) || (/^t_/.test(name) ? [`language-school/${name.slice(2).replace('_', '-')}`, ...(/^t_i_/.test(name) ? ICON : TALK)] : null) || (poster(name) ? [`${poster(name)[0]}/${name.slice(2)}`, ...POSTER] : /^mf./.test(name) ? [`money-factory/${name.slice(2)}`, ...STORY] : [`finhero/${name}/scene`, ...BAND]);
 
 const texts = readdirSync('scenes').filter(f => f.endsWith('.txt'));
 if (!names.length) {

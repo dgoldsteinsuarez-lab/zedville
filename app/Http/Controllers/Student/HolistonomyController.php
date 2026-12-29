@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use App\Services\LearningActivities;
 use App\Support\Dominoes;
+use App\Support\Hours;
 use App\Support\Hybrid;
 use App\Support\Learning;
 use App\Support\Level;
@@ -110,5 +111,11 @@ class HolistonomyController extends Controller
     private function pact(): array
     {
         return ['game' => Pact::all(Level::order(Auth::user()))];
+    }
+
+    /** What is your hour worth?: the student counts their week, prices an hour and makes it give more. */
+    private function hours(): array
+    {
+        return ['game' => Hours::all(Auth::user(), Level::order(Auth::user()))];
     }
 }

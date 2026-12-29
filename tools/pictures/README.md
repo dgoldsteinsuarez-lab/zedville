@@ -20,6 +20,7 @@ picture: the website only loads that picture (30 to 200 KB), never the 3D.
    | `wellbeing.txt` | `w_...`, one for each article of City Hall's Wellbeing Room (words: `lang/<language>/wellbeing.php`) | `wellbeing/<name without w_>`, and small in `<name>-s` |
    | `talks.txt` | `t_<conversation>_<1, 2 or 3>`, the three pictures of each conversation of the Language School, and `t_i_...`, the small things one chooses (words: `lang/<language>/talks.php`) | `language-school/<conversation>-<number>`, `language-school/i-...` |
    | `pact.txt` | `g_<name>`, the pictures of the game «The pact» (words: `lang/<language>/game_pact.php`), `g_till0`...`2`, the till that says how it goes, and `ipact`, the game in the menu | `holistonomy/pact-<name>`, `holistonomy/game-pact` |
+   | `future.txt` | «Think long term»: `h_<name>`, the pictures of «What is your hour worth?» (words: `lang/<language>/game_hours.php`), and `ihours`, the activity in the menu | `holistonomy/hours-<name>`, `holistonomy/game-hours` |
    | `city-hall.txt` | `clerk`, the receptionist of City Hall (see below) | |
    | `piggy-banks.js` | `pigs`, the three glass piggy banks at fifteen levels, all in ten seconds | `piggy-banks/<pig>-<level>` |
 
@@ -35,7 +36,7 @@ It needs Google Chrome and a graphics card.
 - `cast.js`: the people with a name (zoe, omar, nia, grandma...): hair, skin, eyes and clothes. `people.js` sculpts them,
   in the style of the supermarket's and the Educational Finance Department's; `sdf.js` has the shapes they are sculpted
   from and `worker.js` makes several at once.
-- `kit.js`, `k2.js`, `out.js`, `mfkit.js`, `wkit.js`, `pkit.js`, `tkit.js` and `pactkit.js`: the furniture, animals, shops, money, machines, goods, houses, trees and
+- `kit.js`, `k2.js`, `out.js`, `mfkit.js`, `wkit.js`, `pkit.js`, `tkit.js`, `pactkit.js` and `futurekit.js`: the furniture, animals, shops, money, machines, goods, houses, trees and
   vehicles the scenes share. `all.js` puts them all together.
 - `world.js`: the countries of the globe (Natural Earth, public domain).
 - `ic/`: the little colour pictures on some things (Fluent Emoji, MIT: see `public/images/icons/LICENSE.txt`).

@@ -18,6 +18,7 @@
 @endphp
 <div class="st zp{{ \App\Support\Hybrid::on() ? ' is-hybrid' : '' }}" x-data="zpPact(@js($game))">
     @include('education.holistonomy._shell')
+    @include('education.holistonomy._desk')
     <section class="st-part"><div class="zp-desk" :class="['is-' + screen, view && 'is-month']">
         <figure class="zp-pic" x-show="picture()">
             <img src="{{ $game['pictures']['street']['src'] }}" alt="{{ $game['pictures']['street']['alt'] }}" width="1280" height="720" x-show="picture() === 'street'">
@@ -141,20 +142,15 @@
     </div></section>
 </div>
 <style>
-    .zp-desk { display: grid; grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr); gap: 32px; align-items: center; width: 100%; min-height: 430px; } .zp-desk.is-story, .zp-desk.is-numbers, .zp-desk.is-terms { grid-template-columns: minmax(0, 1fr); } .zp-desk.is-victim, .zp-desk.is-change, .zp-desk.is-who { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); }
-    .zp-desk.is-month { align-items: start; align-content: center; } .zp-side { min-width: 0; outline: none; } .zp-side .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .zp-pic { position: relative; margin: 0; border-radius: 28px; overflow: hidden; background: #DDEBE7; box-shadow: 0 24px 48px -28px rgba(15, 42, 34, .6); } .zp-pic img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; animation: zp-in .45s ease; } @keyframes zp-in { from { opacity: 0; transform: scale(1.03); } }
+    .zp-desk.is-story, .zp-desk.is-numbers, .zp-desk.is-terms { grid-template-columns: minmax(0, 1fr); } .zp-desk.is-victim, .zp-desk.is-change, .zp-desk.is-who { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); }
+    .zp-desk.is-month { align-items: start; align-content: center; }
     .zp-spot { position: absolute; padding: 0; border: 4px solid transparent; border-radius: 18px; background: none; cursor: pointer; transition: .2s; } .zp-spot.is-hot { border-color: #FFD166; box-shadow: 0 0 34px 6px rgba(255, 209, 102, .55), inset 0 0 30px rgba(255, 209, 102, .35); } .zp-spot.is-keep { left: 20.5%; top: 30%; width: 22%; height: 30%; } .zp-spot.is-cheat { left: 57.5%; top: 67%; width: 35%; height: 30%; }
-    .st .zp-big { margin: 0 0 12px; font-size: 38px; line-height: 1.12; } .st .zp-side .st-h { margin: 0 0 12px; } .st .zp-side .st-h:not(.zp-big) { font-size: 27px; line-height: 1.18; } .st .zp-side .st-p { margin: 0 0 16px; font-size: 18px; line-height: 1.45; }
     .zp-now { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; font: 800 16px/1.2 "Manrope", "Open Sans", sans-serif; } .zp-now > b { padding: 8px 18px; border-radius: 99px; background: #0F2A22; color: #fff; font: inherit; white-space: nowrap; }
     .zp-till { display: inline-flex; align-items: center; gap: 8px; color: #0F2A22; } .zp-till img { width: 62px; height: 62px; margin: -8px 0; object-fit: contain; }
     .zp-says { position: relative; margin-bottom: 18px; padding: 18px 22px; border-radius: 24px; background: #fff; border: 2px solid #D9E4E0; box-shadow: 0 18px 34px -26px rgba(15, 42, 34, .7); } .zp-says::before { content: ""; position: absolute; left: -11px; top: 34px; width: 18px; height: 18px; background: #fff; border: solid #D9E4E0; border-width: 0 0 2px 2px; transform: rotate(45deg); }
     .zp-says > b { font: 800 14px/1.3 "Manrope", "Open Sans", sans-serif; color: #016950; } .st .zp-says p { margin: 4px 0 0; font: 700 20px/1.38 "Manrope", "Open Sans", sans-serif; color: #0F2A22; text-wrap: pretty; }
-    .st .zp-did { display: flex; align-items: center; gap: 10px; margin: -2px 0 14px; font-size: 16px; line-height: 1.35; color: #33443E; } .zp-did img { width: 28px; height: 28px; } .st .zp-asks { margin: 0 0 9px; font: 800 17px/1.3 "Manrope", "Open Sans", sans-serif; color: #0F2A22; }
-    .zp-picks { display: grid; gap: 9px; } .zp-picks .st-choice { width: 100%; min-height: 58px; } .zp-picks .st-choice img { width: 36px; height: 36px; object-fit: contain; } .zp-picks .st-choice > span { min-width: 0; } .zp-picks small { display: block; margin-top: 1px; font: 600 14px/1.3 "Open Sans", sans-serif; color: #44564F; }
-    .zp-picks--row { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 14px; } .zp-picks--row .st-choice { padding: 8px 12px; gap: 9px; font-size: 16px; } .zp-picks--two { grid-template-columns: 1fr 1fr; } .zp-picks--two .st-choice { padding: 8px 13px; gap: 11px; font-size: 16px; } .st .zp-side .st-note { margin-top: 12px; }
-    .zp-bars { display: grid; gap: 12px; margin: 0 0 20px; } .zp-bars dt { margin-bottom: 4px; font: 700 15px/1.3 "Open Sans", sans-serif; color: #33443E; } .zp-bars dd { display: flex; align-items: center; gap: 10px; margin: 0; } .zp-bars i { min-width: 6px; height: 26px; border-radius: 8px; background: #00A47D; transition: width .8s cubic-bezier(.2, .8, .2, 1); } .zp-bars .is-both i { background: #A9C4BB; } .zp-bars dd b { font: 800 20px/1 "Manrope", "Open Sans", sans-serif; color: #0F2A22; white-space: nowrap; }
-    .st .zp-side .st-answer { margin: 0 0 14px; } .st .zp-guessed { margin: 0 0 16px; font: 700 16px/1.4 "Manrope", "Open Sans", sans-serif; color: #0F2A22; }
+    .st .zp-did { display: flex; align-items: center; gap: 10px; margin: -2px 0 14px; font-size: 16px; line-height: 1.35; color: #33443E; } .zp-did img { width: 28px; height: 28px; }
+    .st .zp-guessed { margin: 0 0 16px; font: 700 16px/1.4 "Manrope", "Open Sans", sans-serif; color: #0F2A22; }
     .zp-scroll { overflow-x: auto; } .zp-months { width: 100%; border-collapse: separate; border-spacing: 6px; table-layout: fixed; } .zp-months thead td, .zp-months tbody th, .zp-months .is-more td:first-child { width: 92px; } .zp-months th { font: 800 16px/1.2 "Manrope", "Open Sans", sans-serif; color: #44564F; text-align: center; } .zp-months tbody th { text-align: left; color: #0F2A22; font-size: 18px; } .zp-months tbody tr:not(.is-more) td { height: 66px; border-radius: 18px; background: #F1F6F4; text-align: center; } .zp-months .is-more td { height: 38px; text-align: center; }
     .zp-months img { display: inline-block; width: 46px; height: 46px; padding: 6px; object-fit: contain; border-radius: 99px; } .zp-months .is-more img { width: 34px; height: 34px; padding: 2px; } img.is-keep { background: #CDEFE2; } img.is-cheat { background: #FFD9CC; }
     .st .zp-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 4px 0 14px; font-size: 15px; line-height: 1.3; color: #33443E; } .zp-legend > span { display: inline-flex; align-items: center; gap: 8px; } .zp-legend img { width: 28px; height: 28px; padding: 3px; object-fit: contain; border-radius: 99px; }
@@ -164,17 +160,16 @@
     .zp-matrix small { display: block; font: 700 14px/1.2 "Open Sans", sans-serif; color: #33443E; } .zp-matrix td b { font: 800 28px/1.2 "Manrope", "Open Sans", sans-serif; color: #016950; } .zp-matrix td b.is-less { color: #B3380F; }
     .st .zp-side .zp-step { min-height: 104px; font-size: 20px; line-height: 1.42; color: #0F2A22; animation: zp-in .4s ease; } .zp-dots { display: flex; gap: 7px; margin: 0 0 16px; } .zp-dots i { width: 11px; height: 11px; border-radius: 99px; background: #CADBD5; transition: .3s; } .zp-dots .is-on { background: #00A47D; }
     .zp-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 6px 0 22px; } .zp-terms > div { padding: 24px 22px; border-radius: 28px; background: linear-gradient(170deg, #E6F4FD, #F0FAF5); } .zp-terms img { width: 66px; height: 66px; object-fit: contain; } .zp-terms b { display: block; margin: 12px 0 6px; font: 800 21px/1.2 "Manrope", "Open Sans", sans-serif; color: #0F2A22; } .st .zp-terms p { margin: 0; font-size: 17px; line-height: 1.45; color: #33443E; }
-    .st .is-victim .st-p { font-size: 16.5px; line-height: 1.42; margin-bottom: 12px; } .is-victim .zg-real { margin-bottom: 14px; padding: 11px 16px; } .st .is-victim .zg-real p { font-size: 15px; line-height: 1.4; } .zp-side .zg-buttons { margin-top: 18px; } .st .is-change .zp-side .st-answer { margin-top: 16px; }
-    .st.is-hybrid .zp-big { font-size: 29px; } .st.is-hybrid .zp-side .st-h:not(.zp-big) { font-size: 22px; } .st.is-hybrid .zp-side .st-p, .st.is-hybrid .zp-says p { font-size: 17px; } .is-hybrid .zp-picks .st-choice { min-height: 52px; padding: 6px 14px; font-size: 15.5px; } .st.is-hybrid .zp-side .zp-step { font-size: 18px; } .st.is-hybrid .zp-terms p { font-size: 16px; } .is-hybrid .zp-matrix th { font-size: 14px; } .is-hybrid .zp-matrix tbody td { height: 104px; } .st.is-hybrid .zp-notes li { font-size: 15px; }
+    .st .is-victim .st-p { font-size: 16.5px; line-height: 1.42; margin-bottom: 12px; } .is-victim .zg-real { margin-bottom: 14px; padding: 11px 16px; } .st .is-victim .zg-real p { font-size: 15px; line-height: 1.4; } .st .is-change .zp-side .st-answer { margin-top: 16px; }
+    .st.is-hybrid .zp-says p { font-size: 17px; } .st.is-hybrid .zp-side .zp-step { font-size: 18px; } .st.is-hybrid .zp-terms p { font-size: 16px; } .is-hybrid .zp-matrix th { font-size: 14px; } .is-hybrid .zp-matrix tbody td { height: 104px; } .st.is-hybrid .zp-notes li { font-size: 15px; }
     @media (max-width: 900px) {
-        .zp-desk, .zp-desk.is-victim, .zp-desk.is-change, .zp-desk.is-who { grid-template-columns: minmax(0, 1fr); gap: 14px; min-height: 0; } .zp-pic { border-radius: 20px; } .st .zp-big { font-size: 27px; } .st .zp-side .st-h:not(.zp-big) { font-size: 21px; margin-bottom: 9px; } .st .zp-side .st-p { font-size: 16px; margin-bottom: 12px; }
+        .zp-desk.is-victim, .zp-desk.is-change, .zp-desk.is-who { grid-template-columns: minmax(0, 1fr); }
         .zp-now { margin-bottom: 11px; font-size: 15px; } .zp-now > b { padding: 6px 14px; } .zp-till img { width: 50px; height: 50px; } .zp-says { margin-bottom: 12px; padding: 13px 16px; } .zp-says::before { left: 30px; top: -11px; border-width: 2px 0 0 2px; } .st .zp-says p { font-size: 17px; }
-        .zp-picks .st-choice { min-height: 52px; padding: 7px 12px; } .zp-picks--row .st-choice { flex-direction: column; gap: 4px; font-size: 14px; text-align: center; } .zp-picks--two .st-choice { font-size: 15px; }
         .zp-both { grid-template-columns: minmax(0, 1fr); gap: 12px; } .zp-matrix { border-spacing: 5px; } .zp-matrix th { font-size: 13px; } .zp-matrix th img { width: 26px; height: 26px; } .zp-matrix tbody td { height: 84px; border-radius: 16px; } .zp-matrix td > span { min-width: 44px; } .zp-matrix td b { font-size: 21px; } .zp-matrix small { font-size: 13px; } .st .zp-side .zp-step { min-height: 88px; font-size: 17px; }
         .zp-terms { grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; } .zp-terms > div { display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; padding: 13px 16px; border-radius: 20px; } .zp-terms img { width: 46px; height: 46px; grid-row: span 2; } .zp-terms b { margin: 0 0 2px; font-size: 17px; } .st .zp-terms p { font-size: 15px; }
         .zp-months { border-spacing: 3px; min-width: 330px; } .zp-months thead td, .zp-months tbody th, .zp-months .is-more td:first-child { width: 42px; } .zp-months tbody th { font-size: 14px; } .zp-months tbody tr:not(.is-more) td { height: 46px; border-radius: 10px; } .zp-months img { width: 28px; height: 28px; padding: 3px; } .zp-months .is-more img { width: 24px; height: 24px; } .st .zp-legend { gap: 6px 14px; font-size: 14px; } .zp-notes { gap: 7px; margin-bottom: 14px; } .zp-notes li { padding: 8px 12px; font-size: 15px; }
     }
-    @media (prefers-reduced-motion: reduce) { .zp-pic img, .st .zp-side .zp-step { animation: none; } .zp-bars i { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .st .zp-side .zp-step { animation: none; } }
 </style>
 <script src="{{ asset('asset/front/js/pact.js') }}?v={{ filemtime(public_path('asset/front/js/pact.js')) }}"></script>
 <script>
@@ -199,11 +194,7 @@
         };
 
         return {
-            cfg, screen: 'start', view: null, game: null, guess: null, told: false, hot: null, chosen: null, step: 0, steps: ['kept', 'cheated', 'both', 'name', 'again'],
-            init() { addEventListener('load', () => Object.values(cfg.pictures).forEach((one) => { new Image().src = one.src; })); },
-            /** A text of the game, with its values. */
-            say(key, values = {}) { return Object.entries(values).reduce((text, [name, value]) => text.replaceAll('#' + name, value), cfg.texts[key] ?? ''); },
-            plain(key) { const box = document.createElement('div'); box.innerHTML = this.say(key); return box.textContent; },
+            ...zpDesk(cfg), screen: 'start', view: null, game: null, guess: null, told: false, hot: null, chosen: null, step: 0, steps: ['kept', 'cheated', 'both', 'name', 'again'],
             picture() { return this.view?.picture ?? { start: 'street', end: this.game?.end, who: 'otto', victim: 'street', change: this.game?.end }[this.screen]; },
             begin() { this.game = pact.start(cfg.rules); this.guess = null; this.go('deal'); },
             go(screen) {
@@ -212,8 +203,6 @@
                 if (screen === 'change') zgPiece('end');
                 this.settle();
             },
-            /** The keyboard goes on from what has just come up. */
-            settle() { const side = this.$refs.side; this.$nextTick(() => { side.focus({ preventScroll: true }); if (innerWidth < 900) document.querySelector('.zv-main')?.scrollTo({ top: 0 }); }); },
 
             now() { return this.game.months[this.game.months.length - 1]; },
             number() { return this.game.months.length + (['deal', 'advice', 'guess', 'decide'].includes(this.screen) ? 1 : 0); },

@@ -11,6 +11,7 @@ return [
     'parts' => [
         'world' => 'El mundo',
         'firms' => 'Empresas e inventos',
+        'future' => 'Pensar a largo plazo',
     ],
     'pick' => 'Elige algo. ¿Qué le pasa?',
     'found' => ':n de :all descubiertas',

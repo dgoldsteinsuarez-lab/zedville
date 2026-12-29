@@ -11,6 +11,7 @@ return [
     'parts' => [
         'world' => 'The world',
         'firms' => 'Companies and inventions',
+        'future' => 'Think long term',
     ],
     'pick' => 'Choose something. What happens to it?',
     'found' => ':n of :all discovered',
