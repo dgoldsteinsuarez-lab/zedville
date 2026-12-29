@@ -112,6 +112,12 @@ return [
         'off' => "La question n'apparaît pas.",
     ],
 
+    // les placements, dès l'Intermédiaire (App\Services\Investments)
+    'investments' => "Permettre aux élèves de s'exercer à investir, dès le niveau Intermédiaire",
+    'investments_help' => "Avec des entreprises inventées et l'argent de Zedville. Vous pouvez l'arrêter quand vous voulez.",
+    'yes' => "Oui",
+    'no' => "Non",
+
     'notes' => "Y a-t-il autre chose que nous devrions savoir ?",
     'notes_help' => "Par exemple : deux élèves qui ont besoin d'une autre langue.",
     'privacy' => "N'écrivez le nom d'aucun élève. Ces réponses servent uniquement à préparer Zedville dans votre établissement.",

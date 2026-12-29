@@ -21,7 +21,9 @@ use App\Models\User;
  *  - insurance_choice: choosing the health plan (FinHero Task 15); without it
  *    the City Hall gives the Basic plan from the first bills;
  *  - youth_tax: Zedville's youth tax, 2 % withheld on payday and an automatic
- *    tax return (App\Services\YouthTax) - the Intermediate's.
+ *    tax return (App\Services\YouthTax) - the Intermediate's;
+ *  - investments: the bank's «Invest» tab (App\Services\Investments), which
+ *    each school can also switch off for its own students (school_domains.investments).
  */
 class LevelFeatures
 {
@@ -32,6 +34,7 @@ class LevelFeatures
         'zd_deposit' => [[4, 5], 'Zed Directo 6-month deposit «IPC + 3 %» (the savings account is always there).'],
         'insurance_choice' => [[4, 5], 'Choose the health plan (FinHero Task 15). Off: the City Hall gives the Basic plan from the first bills.'],
         'youth_tax' => [[3], 'Youth tax: 2 % of the salary withheld on payday and an automatic tax return with the refund.'],
+        'investments' => [[3, 4, 5], 'Investments (bank tab «Invest»: six companies and gold). A school can switch them off for its students in School Domain.'],
     ];
 
     private static array $levels = [];

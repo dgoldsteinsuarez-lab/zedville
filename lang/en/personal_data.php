@@ -69,6 +69,7 @@ return [
         'tax_returns' => 'Tax return',
         'salary_bonuses' => 'Extra pay',
         'activity_fines' => 'Fines of the game',
+        'investment_moves' => 'Investments of the game',
         'orders' => 'Purchases',
         'order_items' => 'What was bought',
         'wants_plan_choices' => 'Plans of the month',

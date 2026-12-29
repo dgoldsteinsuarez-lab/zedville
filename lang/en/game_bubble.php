@@ -1,0 +1,106 @@
+<?php
+
+// "The bubble": a digital coin that does nothing goes up every week, until it bursts (App\Support\Bubble).
+// _hy: what a hybrid class reads, in both languages, instead of the longer text.
+return [
+    'start' => 'Everyone is talking about Comet',
+    'start_sub' => 'It’s a new digital coin. You can’t do anything with it: it’s only worth what someone else will pay for it.',
+    'start_sub_hy' => 'It’s a new digital coin: it’s only worth what someone else will pay.',
+    'start_have' => 'You have :zeds of pretend money. What will you do?',
+    'go' => 'Continue',
+
+    'week' => 'Week :n',
+    'price' => '1 Comet is worth',
+    'chart' => 'Price of Comet each week: :all.',
+    'have' => ['account' => 'In your account', 'coin' => 'In Comet'],
+    'do' => ['buy' => 'Buy :zeds', 'sell' => 'Sell it all', 'wait' => 'Wait'],
+    'ad' => 'Advert',
+    'stranger' => 'Unknown number',
+    'chat' => [
+        'new' => 'Comet comes out today. I’ve already got some, have you?',
+        'cousin' => 'My cousin put in :from a week ago. It’s already worth :to!',
+        'singer' => 'I’ve already got Comet. What are you waiting for?',
+        'scam' => 'Send me :zeds and in a week I’ll give you back double. Guaranteed.',
+        'loan' => 'My neighbour has taken out a loan to buy more.',
+        'different' => 'This time it’s different: it can’t go down!',
+        'work' => 'With Comet, nobody needs to work any more.',
+    ],
+    'scam_do' => ['send' => 'Send :zeds', 'block' => 'Block'],
+    'scam_out' => ['send' => 'They’ve stopped answering: your :zeds are gone.', 'block' => 'Well done: nobody can guarantee a gain.'],
+    'fallen' => 'The bubble has burst!',
+    'fallen_say' => 'Today everyone wants to sell and nobody wants to buy.',
+    'fallen_go' => 'See what I have left',
+
+    'pop' => 'In one day, from :from to :to',
+    'pop_rows' => ['began' => 'You started with', 'now' => 'Now you have'],
+    'pop_say' => [
+        'in' => 'You once saw :top on the screen. A gain isn’t yours until you sell.',
+        'in_hy' => 'A gain isn’t yours until you sell.',
+        'late' => 'You bought when it was already very expensive, like almost everyone. And now nobody wants to buy it from you.',
+        'late_hy' => 'You bought when it was already very expensive, like almost everyone.',
+        'out' => 'You sold in time, but it was luck: nobody knew which week it was going to burst.',
+        'out_hy' => 'You sold in time, and it was luck.',
+        'never' => 'You didn’t buy, and you lost nothing. That’s hard when everyone says they’re winning.',
+        'never_hy' => 'You didn’t buy, and you lost nothing.',
+    ],
+    'pop_scam' => 'And whoever “guaranteed” you double kept :zeds.',
+
+    'who' => 'Where does the winners’ money come from?',
+    'who_opts' => ['sales' => 'From what Comet sells', 'later' => 'From whoever bought later', 'bank' => 'From a bank'],
+    'who_found' => ['right' => 'Yes: from whoever bought later', 'wrong' => 'No: from whoever bought later'],
+    'who_say' => 'Comet doesn’t sell anything. The money just changes hands: what :few people win is what :many people lose.',
+    'who_say_hy' => 'What :few people win is what :many people lose.',
+    'who_firm' => 'A company does sell things: with what it earns, it can pay all of its owners.',
+    'who_firm_hy' => 'A company does sell things: all of its owners can win.',
+
+    'signs' => 'Watch out, or a good sign?',
+    'signs_opts' => ['bad' => 'Watch out', 'good' => 'Good sign'],
+    'signs_says' => [
+        'sure' => '“You’ll double your money in a week, guaranteed.”',
+        'accounts' => '“We sell bread in 20 cities, and you can see our accounts.”',
+        'hurry' => '“Buy today: tomorrow will be too late.”',
+        'famous' => '“A famous singer recommends it.”',
+        'lose' => '“You could lose part of your money.”',
+    ],
+    'signs_why' => [
+        'sure' => 'Nobody can guarantee a gain.',
+        'accounts' => 'You can see how it makes money.',
+        'hurry' => 'They rush you so that you don’t think.',
+        'famous' => 'Famous people are often paid to say it.',
+        'lose' => 'It’s true, and they warn you beforehand.',
+    ],
+    'real' => 'In the real world',
+    'signs_real' => 'In 2022, a very famous person in the United States agreed to pay $1.26 million: they had advertised a cryptocurrency without saying they were paid to do it.',
+    'signs_real_hy' => 'In 2022, a famous person paid $1.26 million for not saying that they were paid for an advert.',
+
+    'past' => 'It has really happened',
+    'past_says' => [
+        'sea' => 'Shares in the South Sea Company, in London, fell from £1,000 to less than £200.',
+        'sea_hy' => 'A company in London fell from £1,000 to less than £200.',
+        'web' => 'Internet and technology companies in the United States lost 78% on the stock market. It took them 15 years to recover.',
+        'web_hy' => 'Internet companies in the United States lost 78% on the stock market.',
+        'coin' => 'The cryptocurrency LUNA went from $80 to almost nothing in a week.',
+    ],
+    'past_bitcoin' => 'From 2015 to 2022, about 3 out of 4 people who bought bitcoin through an app probably lost money.',
+    'past_bitcoin_hy' => 'From 2015 to 2022, about 3 out of 4 bitcoin buyers probably lost money.',
+
+    'end' => 'If you don’t understand how it makes money, don’t put yours in',
+    'end_say' => 'A company sells something. A bubble only goes up while new people keep coming.',
+    'end_say_hy' => 'A bubble only goes up while new people keep coming.',
+    'ideas' => ['fomo' => 'FOMO: the fear of missing out', 'fool' => 'The greater fool theory'],
+    'ideas_say' => [
+        'fomo' => 'It makes you buy just because others are buying. If you feel rushed, wait a day.',
+        'fomo_hy' => 'It makes you buy just because others are buying.',
+        'fool' => 'People pay too much because they expect someone else to pay even more. It works until nobody else comes.',
+        'fool_hy' => 'People pay too much because they expect someone else to pay even more.',
+    ],
+    'again' => 'Play again',
+    'again_say' => 'It may burst in a different week.',
+
+    'alt' => [
+        'start' => 'Four friends look up happily, two of them holding their phones; above them floats a huge bubble with a coin that has a comet on it',
+        'pop' => 'The bubble bursts: the coin is on the ground, smaller ones are falling and the four friends can’t believe it',
+        'who' => 'A man in a suit celebrates next to a sack full of zed coins; opposite him, three people each have their Comet coin and nothing else',
+        'end' => 'A girl thinks between two things: on one side, a bakery with coins at its door; on the other, a bubble with a Comet coin inside',
+    ],
+];

@@ -70,15 +70,15 @@ class LighterIntermediateTest extends TestCase
     {
         $intermediate = GradeLevel::where('name', 'Intermediate')->first();
         $advance = GradeLevel::where('name', 'Advance')->first();
-        $this->assertSame(['loan_requests' => false, 'credit_card' => false, 'zd_deposit' => false, 'insurance_choice' => false, 'youth_tax' => true],
+        $this->assertSame(['loan_requests' => false, 'credit_card' => false, 'zd_deposit' => false, 'insurance_choice' => false, 'youth_tax' => true, 'investments' => true],
             LevelFeatures::forLevel($intermediate));
-        $this->assertSame(['loan_requests' => true, 'credit_card' => true, 'zd_deposit' => true, 'insurance_choice' => true, 'youth_tax' => false],
+        $this->assertSame(['loan_requests' => true, 'credit_card' => true, 'zd_deposit' => true, 'insurance_choice' => true, 'youth_tax' => false, 'investments' => true],
             LevelFeatures::forLevel($advance));
 
         // only what differs from the default is kept; a Super Admin switches it on again
         $admin = User::factory()->create(['role' => 1]);
         $this->actingAs($admin)->get(route('admin.level-features.index', ['level' => $intermediate->id]))->assertOk()->assertSee('Level features');
-        $this->actingAs($admin)->post(route('admin.level-features.update'), ['on' => ['credit_card', 'youth_tax']])->assertRedirect();
+        $this->actingAs($admin)->post(route('admin.level-features.update'), ['on' => ['credit_card', 'youth_tax', 'investments']])->assertRedirect();
         LevelFeatures::flush();
         $this->assertSame(['credit_card' => true], json_decode($intermediate->fresh()->features, true));
         $this->assertTrue(LevelFeatures::forLevel($intermediate->fresh())['credit_card']);

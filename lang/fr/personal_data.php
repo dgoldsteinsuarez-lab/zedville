@@ -69,6 +69,7 @@ return [
         'tax_returns' => 'Déclaration de revenus',
         'salary_bonuses' => 'Primes',
         'activity_fines' => 'Amendes du jeu',
+        'investment_moves' => 'Placements du jeu',
         'orders' => 'Achats',
         'order_items' => 'Articles achetés',
         'wants_plan_choices' => 'Plans du mois',

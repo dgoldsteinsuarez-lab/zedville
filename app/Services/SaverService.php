@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\BankAccount;
+use App\Models\InvestmentMove;
 use App\Models\SavingsTransaction;
 use App\Models\User;
 use App\Support\Level;
@@ -33,6 +34,7 @@ class SaverService
     /**
      * What went into the Emergency Fund and the Money Market this month, less
      * what came out - interest isn't saving - and that as a share of the salary.
+     * What they have put in investments is still saved, at what they paid for it.
      *
      * @return array{amount: float, percent: float}
      */
@@ -43,7 +45,10 @@ class SaverService
             ->whereBetween('transaction_date', [$month->copy()->startOfMonth(), $month->copy()->endOfMonth()])
             ->where('category', '!=', 'Interest')
             ->get(['type', 'amount']);
-        $amount = round($rows->sum(fn ($t) => $t->type === 'credit' ? (float) $t->amount : -(float) $t->amount), 2);
+        $invested = InvestmentMove::where('user_id', $userId)->where('practice', false)->whereIn('kind', ['buy', 'sell'])
+            ->whereBetween('moved_at', [$month->copy()->startOfMonth(), $month->copy()->endOfMonth()])->get(['kind', 'cost']);
+        $amount = round($rows->sum(fn ($t) => $t->type === 'credit' ? (float) $t->amount : -(float) $t->amount)
+            + $invested->sum(fn ($move) => $move->kind === 'buy' ? $move->cost : -$move->cost), 2);
         $salary = MonthEndPenaltyService::salary();
 
         return ['amount' => $amount, 'percent' => $salary > 0 ? round($amount / $salary * 100, 1) : 0.0];
@@ -63,6 +68,13 @@ class SaverService
         $saved = SavingsTransaction::whereIn('user_id', $ids)->where('transaction_date', '>=', $first)->where('category', '!=', 'Interest')
             ->selectRaw("user_id, DATE_FORMAT(transaction_date, '%Y-%m') as month, SUM(CASE WHEN type = 'credit' THEN amount ELSE -amount END) as amount")
             ->groupBy('user_id', 'month')->get()->groupBy('user_id')->map(fn ($rows) => $rows->pluck('amount', 'month'));
+        $invested = InvestmentMove::whereIn('user_id', $ids)->where('practice', false)->whereIn('kind', ['buy', 'sell'])->where('moved_at', '>=', $first)
+            ->selectRaw("user_id, DATE_FORMAT(moved_at, '%Y-%m') as month, SUM(CASE WHEN kind = 'buy' THEN cost ELSE -cost END) as amount")
+            ->groupBy('user_id', 'month')->get();
+        foreach ($invested as $row) {
+            $own = $saved->get($row->user_id) ?? collect();
+            $saved->put($row->user_id, $own->put($row->month, (float) $own->get($row->month, 0) + (float) $row->amount));
+        }
         $salary = MonthEndPenaltyService::salary();
 
         return $ids->mapWithKeys(function ($id) use ($opened, $saved, $first, $salary) {

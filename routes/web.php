@@ -237,6 +237,16 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/zed-directo/move', [\App\Http\Controllers\ZedDirectoController::class, 'move'])->name('zeddirecto.move')->middleware('throttle:20,1');
     Route::post('/zed-directo/deposit', [\App\Http\Controllers\ZedDirectoController::class, 'deposit'])->name('zeddirecto.deposit')->middleware('throttle:20,1');
     Route::post('/zed-directo/deposit/cancel', [\App\Http\Controllers\ZedDirectoController::class, 'cancel'])->name('zeddirecto.cancel')->middleware('throttle:20,1');
+    // the bank's «Invest» tab, from the Intermediate, and its two activities (App\Services\Investments)
+    Route::controller(\App\Http\Controllers\InvestController::class)->prefix('invest')->name('invest.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/start', 'start')->name('start');
+        Route::get('/news', 'news')->name('news');
+        Route::post('/buy', 'buy')->name('buy')->middleware('throttle:20,1');
+        Route::post('/practice', 'practise')->name('practise')->middleware('throttle:30,1');
+        Route::post('/sell', 'sell')->name('sell')->middleware('throttle:20,1');
+        Route::post('/{activity}/piece', 'piece')->whereIn('activity', ['start', 'news'])->name('piece')->middleware('throttle:60,1');
+    });
     // «Resuelve tu imprevisto»: the Intermediate's emergencies (App\Services\EmergencyService)
     Route::get('/emergency', [\App\Http\Controllers\EmergencyController::class, 'show'])->name('emergency.show');
     Route::post('/emergency/pay', [\App\Http\Controllers\EmergencyController::class, 'pay'])->name('emergency.pay')->middleware('throttle:20,1');

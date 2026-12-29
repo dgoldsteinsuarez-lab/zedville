@@ -85,6 +85,22 @@ return [
     'zd_no_deposit' => 'No tienes ningún depósito.',
     'zd_deposit_cancelled' => 'Has sacado el dinero del depósito: está en tu cuenta de ahorro, sin intereses.',
     'zd_no_money' => 'No tienes bastante dinero para eso.',
+    // las inversiones (App\Services\Investments)
+    'invest_bought' => 'Has invertido :amount.',
+    'invest_sold' => 'Vendido. En tu cuenta corriente tienes :amount más.',
+    'invest_practised' => 'Tus huevos de prueba ya están en sus cestas.',
+    'invest_not_yours' => 'Tu nivel o tu escuela no tiene inversiones.',
+    'invest_eggs' => 'Pon los diez huevos en las cestas.',
+    'invest_amount' => 'Se invierte desde :least, de :step en :step.',
+    'invest_fund' => 'Primero necesitas un mes de gastos ahorrado.',
+    'invest_too_much' => 'Es más de lo que puedes invertir ahora.',
+    'invest_account' => 'Elige una cuenta con dinero.',
+    'invest_no_money' => 'No hay bastante dinero en esa cuenta.',
+    'invest_nothing' => 'Aquí no tienes nada que vender.',
+    'invest_small' => 'Es tan poco que no paga ni la comisión.',
+    'invest_locked_day' => 'Desde tu cuenta corriente, a partir del día 26 de cada mes.',
+    'invest_locked_tasks' => 'Desde tu cuenta corriente, cuando hayas elegido tu plan del mes y hecho las actividades obligatorias.',
+    'invest_locked_activities' => 'Desde tu cuenta corriente, cuando hayas hecho las actividades obligatorias de este mes.',
     // the Money Market's early withdrawal fee (SavingsLedger::withdrawalFee)
     'mm_fee_charged' => 'Comisión por retirada anticipada: :fee.',
     // the personal loan (App\Services\LoanService)

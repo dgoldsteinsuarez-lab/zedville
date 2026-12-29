@@ -56,6 +56,11 @@ return [
         'Fixed-term deposit ended' => 'Festgeld beendet, mit Zinsen',
         'Fixed-term deposit cancelled' => 'Festgeld vorzeitig aufgelöst, ohne Zinsen',
         'Transfer from your Emergency Fund' => 'Überweisung von deinem Notgroschen-Konto',
+        // die Geldanlagen (App\Services\Investments)
+        'Investments: purchase' => 'Geldanlage: Kauf',
+        'Investments: sale' => 'Geldanlage: Verkauf',
+        'Investments: dividends' => 'Geldanlage: Dividenden',
+        'Investments: prize for spreading them' => 'Geldanlage: Prämie fürs Verteilen',
         'Transfer from your Money Market Account' => 'Überweisung von deinem Geldmarktkonto',
         'Opening deposit' => 'Ersteinzahlung',
         'Monthly transfer from your current account' => 'Dauerauftrag von deinem Girokonto',

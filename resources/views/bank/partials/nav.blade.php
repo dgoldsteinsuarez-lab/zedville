@@ -17,6 +17,10 @@
             if (\App\Services\CreditCardService::tab(auth()->user())) {
                 $zbTabs['bank.card'] = 'bank_ui.tab_card';
             }
+            // the investments, from the Intermediate and while the school wants them (App\Services\Investments)
+            if (\App\Services\Investments::tab(auth()->user())) {
+                $zbTabs['invest.index'] = 'invest.tab';
+            }
             // the pay slip after the statements (PayslipController)
             $zbTabs += ['bank.bank_statement_show' => 'bank_ui.tab_statements', 'bank.payslip' => 'bank_ui.tab_payslip', 'bank.my_account' => 'bank_ui.tab_details'];
         @endphp

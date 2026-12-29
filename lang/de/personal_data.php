@@ -69,6 +69,7 @@ return [
         'tax_returns' => 'Steuererklärung',
         'salary_bonuses' => 'Zusätzliches Gehalt',
         'activity_fines' => 'Strafen im Spiel',
+        'investment_moves' => 'Geldanlagen im Spiel',
         'orders' => 'Einkäufe',
         'order_items' => 'Gekaufte Produkte',
         'wants_plan_choices' => 'Pläne des Monats',

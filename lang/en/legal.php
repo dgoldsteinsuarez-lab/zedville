@@ -86,7 +86,7 @@ return [
                     ['What', 'What for', 'How long'],
                     ['First name, nickname, school e-mail, class, language, and a password that nobody can read', 'To log in, and to show each person their city in their language', 'Until the school deletes the account or, for students, :student_months months without a log-in'],
                     ['Answers, results, points and badges', 'For students and their tutors to see the progress', 'As long as the account'],
-                    ['What a student does with the city’s money, which is not real (accounts, purchases, donations, loans), and a survey about food, getting around and free time, whose answers they may make up', 'The simulation', 'As long as the account'],
+                    ['What a student does with the city’s money, which is not real (accounts, purchases, donations, loans, investments), and a survey about food, getting around and free time, whose answers they may make up', 'The simulation', 'As long as the account'],
                     ['Petitions, signatures and votes', 'The life of the city. A tutor reads each petition before the class sees it, and votes are secret', 'As long as the account'],
                     ['How the student feels today, if the school allows the question and the student wants to answer', 'For the student to look back on their month', 'This month and the :mood_months before it'],
                     ['The date of each log-in, with the internet address (IP) and the browser of the device', 'Security: Zedville tells people about a log-in from a new device', 'The address and the browser, :login_days days; the date, :student_months months'],

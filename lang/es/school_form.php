@@ -112,6 +112,12 @@ return [
         'off' => 'La pregunta no aparece.',
     ],
 
+    // las inversiones, desde el Intermedio (App\Services\Investments)
+    'investments' => 'Que el alumnado practique con inversiones, desde el nivel Intermedio',
+    'investments_help' => 'Con empresas inventadas y el dinero de Zedville. Puede quitarlo cuando quiera.',
+    'yes' => 'Sí',
+    'no' => 'No',
+
     'notes' => '¿Hay algo más que debamos saber?',
     'notes_help' => 'Por ejemplo: dos alumnos que necesitan otro idioma.',
     'privacy' => 'No escriba el nombre de ningún alumno. Solo usamos estas respuestas para preparar Zedville en su centro.',

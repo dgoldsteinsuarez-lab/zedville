@@ -69,6 +69,7 @@ return [
         'tax_returns' => 'Declaración de la renta',
         'salary_bonuses' => 'Pagas extra',
         'activity_fines' => 'Multas del juego',
+        'investment_moves' => 'Inversiones del juego',
         'orders' => 'Compras',
         'order_items' => 'Lo que se compró',
         'wants_plan_choices' => 'Planes del mes',

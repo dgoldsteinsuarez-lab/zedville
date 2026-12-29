@@ -117,6 +117,7 @@ class SchoolFormController extends Controller
             'school.contact_name' => 'required|string|max:255',
             'school.contact_email' => 'required|email|max:255',
             'school.mood' => ['required', Rule::in(array_keys(SchoolDomain::MOOD))],
+            'school.investments' => 'nullable|boolean',
             'classes' => 'required|array|min:1|max:' . self::MOST,
             'classes.*.name' => 'required|string|max:60|distinct:ignore_case',
             'classes.*.level' => ['required', Rule::in([...array_keys(SchoolForm::LEVELS), 'advise'])],
@@ -146,7 +147,7 @@ class SchoolFormController extends Controller
     /** Each answer by its question, those of a class with the class. */
     private function labels(int $classes): array
     {
-        $labels = ['classes' => __('school_form.steps.classes'), 'school.mood' => __('school_form.mood')];
+        $labels = ['classes' => __('school_form.steps.classes'), 'school.mood' => __('school_form.mood'), 'school.investments' => __('school_form.investments')];
         foreach (['name', 'city', 'country', 'timezone', 'start_month', 'end_month', 'domain', 'contact_name', 'contact_email'] as $key) {
             $labels['school.' . $key] = __('school_form.school.' . $key);
         }

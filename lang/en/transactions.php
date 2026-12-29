@@ -59,6 +59,11 @@ return [
         'Fixed-term deposit ended' => 'Fixed-term deposit ended, with its interest',
         'Fixed-term deposit cancelled' => 'Fixed-term deposit cancelled early, without interest',
         'Transfer from your Emergency Fund' => 'Transfer from your Emergency Fund',
+        // the investments (App\Services\Investments)
+        'Investments: purchase' => 'Investments: purchase',
+        'Investments: sale' => 'Investments: sale',
+        'Investments: dividends' => 'Investments: dividends',
+        'Investments: prize for spreading them' => 'Investments: prize for spreading them',
         'Transfer from your Money Market Account' => 'Transfer from your Money Market Account',
         'Opening deposit' => 'Opening deposit',
         'Monthly transfer from your current account' => 'Monthly transfer from your current account',

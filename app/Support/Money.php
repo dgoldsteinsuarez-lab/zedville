@@ -19,9 +19,9 @@ class Money
     ];
 
     /** The same rules for a page's script: {dec, thou, before}. */
-    public static function style(): array
+    public static function style(?string $locale = null): array
     {
-        [$decimal, $thousands, $before] = self::STYLES[app()->getLocale()] ?? self::STYLES['en'];
+        [$decimal, $thousands, $before] = self::STYLES[$locale ?? app()->getLocale()] ?? self::STYLES['en'];
 
         return ['dec' => $decimal, 'thou' => $thousands, 'before' => $before];
     }
@@ -34,14 +34,23 @@ class Money
         return number_format(round((float) $amount, $decimals), $decimals, $decimal, $thousands);
     }
 
-    public static function format(float|int|string|null $amount, bool $sign = false): string
+    public static function format(float|int|string|null $amount, bool $sign = false, ?string $locale = null): string
     {
-        [$decimal, $thousands, $before] = self::STYLES[app()->getLocale()] ?? self::STYLES['en'];
+        [$decimal, $thousands, $before] = self::STYLES[$locale ?? app()->getLocale()] ?? self::STYLES['en'];
         $value = round((float) $amount, 2);
         $number = number_format(abs($value), 2, $decimal, $thousands);
         $prefix = $value < 0 ? '−' : ($sign && $value > 0 ? '+' : '');
 
         return $before ? $prefix . 'Ƶ ' . $number : $prefix . $number . "\u{00A0}Ƶ";
+    }
+
+    /**
+     * The same inside a text of a class that reads two languages (App\Support\HybridTranslator): each of them writes it its own
+     * way, and never in two lines. __('invest.today', ['value' => Money::said(20)])
+     */
+    public static function said(float|int|string|null $amount, bool $sign = false): \Closure
+    {
+        return fn (string $locale) => str_replace(' ', "\u{00A0}", self::format($amount, $sign, $locale));
     }
 
     /** Without cents when it has none, and with the symbol where the language puts it: "Ƶ 4", "$4.70", "4,70 €". */

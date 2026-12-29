@@ -424,7 +424,7 @@ Route::middleware('role:super_admin,school_admin,tutor')->group(function () {
 Route::middleware('role:super_admin,tutor')->group(function () {
     // The Holistonomy games, the maths, the PISA practice and the IB economics, given several at a time (App\Support\Learning, Daniel,
     // 2026-12-25): the controller lets a tutor into the economics only, with their own classes
-    Route::middleware('admin.level')->controller(\App\Http\Controllers\Admin\LearningActivityController::class)->prefix('learning/{section}')->where(['section' => 'games|maths|talks|city|pisa|economics'])->name('learning.')->group(function () {
+    Route::middleware('admin.level')->controller(\App\Http\Controllers\Admin\LearningActivityController::class)->prefix('learning/{section}')->whereIn('section', array_keys(\App\Http\Controllers\Admin\LearningActivityController::SECTIONS))->name('learning.')->group(function () {
         Route::get('/', 'index')->name('index');
         Route::post('/', 'store')->name('store');
         Route::delete('/', 'destroy')->name('destroy');

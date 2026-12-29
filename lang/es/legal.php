@@ -79,7 +79,7 @@ return [
                     ['Qué', 'Para qué', 'Cuánto tiempo'],
                     ['Nombre, apodo, correo del colegio, clase, idioma y una contraseña que nadie puede leer', 'Para entrar y para enseñar a cada persona su ciudad en su idioma', 'Hasta que el colegio borra la cuenta o, en el caso de los alumnos, :student_months meses sin entrar'],
                     ['Respuestas, resultados, puntos e insignias', 'Para que alumnos y tutores vean el progreso', 'Lo mismo que la cuenta'],
-                    ['Lo que hace el alumno con el dinero de la ciudad, que no es real (cuentas, compras, donaciones, préstamos), y una encuesta sobre comida, transporte y tiempo libre, con respuestas que puede inventarse', 'La simulación', 'Lo mismo que la cuenta'],
+                    ['Lo que hace el alumno con el dinero de la ciudad, que no es real (cuentas, compras, donaciones, préstamos, inversiones), y una encuesta sobre comida, transporte y tiempo libre, con respuestas que puede inventarse', 'La simulación', 'Lo mismo que la cuenta'],
                     ['Peticiones, firmas y votos', 'La vida de la ciudad. Un tutor lee cada petición antes de que la vea la clase, y los votos son secretos', 'Lo mismo que la cuenta'],
                     ['Cómo se siente el alumno hoy, si el colegio permite la pregunta y el alumno quiere contestar', 'Para que el alumno pueda repasar su mes', 'Este mes y los :mood_months anteriores'],
                     ['La fecha de cada entrada, con la dirección de internet (IP) y el navegador del dispositivo', 'Seguridad: Zedville avisa cuando alguien entra desde un dispositivo nuevo', 'La dirección y el navegador, :login_days días; la fecha, :student_months meses'],

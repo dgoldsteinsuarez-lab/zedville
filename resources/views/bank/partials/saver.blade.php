@@ -18,7 +18,10 @@
             <div class="zb-amount">{{ zeds($saved['amount']) }}</div>
             {{-- once Zed Directo is open (App\Services\ZedDirecto), what goes there is saved too --}}
             <p class="zb-muted" style="margin:0">{{ __(\App\Services\ZedDirecto::open($user) ? 'bank_ui.saver_saved_zd' : 'bank_ui.saver_saved', ['percent' => $pct($saved['percent'])]) }}</p>
-            <p class="zb-muted" style="margin:6px 0 0">{{ __('bank_ui.saver_total', ['amount' => zeds(\App\Services\SavingsLedger::total($bankAccount))]) }}</p>
+            <p class="zb-muted" style="margin:6px 0 0">{{ __('bank_ui.saver_total', ['amount' => \App\Support\Money::said(\App\Services\SavingsLedger::total($bankAccount))]) }}</p>
+            @if (($invested = \App\Services\Investments::worth($user->id)) > 0)
+                <p class="zb-muted" style="margin:0">{{ __('invest.saver', ['amount' => \App\Support\Money::said($invested)]) }}</p>
+            @endif
             {{-- from the Advance, a month of play is several months for saved money (App\Support\Level::turnMonths) --}}
             @if (($turn = \App\Support\Level::turnMonths($user)) > 1)
                 <p class="zb-small" style="margin:6px 0 0">{{ __('bank_ui.turn_note', ['level' => optional(optional(optional($user->gradeRelation)->grade)->level)->name, 'months' => $turn]) }}</p>

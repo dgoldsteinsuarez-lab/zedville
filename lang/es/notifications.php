@@ -40,4 +40,6 @@ return [
     // a present from a classmate, in the shops (2026-12-29)
     'present_title' => 'Te han hecho un regalo',
     'present_body' => ':name te ha hecho un regalo. Ya está en tu armario.',
+    // the news of the investments (2026-12-29)
+    'market_title' => 'Noticia en el mercado',
 ];

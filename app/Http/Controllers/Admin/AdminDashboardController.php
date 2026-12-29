@@ -409,6 +409,7 @@ public function schoolDomain(Request $request)
         'start_month' => 'required|integer|between:1,12',
         'end_month' => 'required|integer|between:1,12',
         'mood' => 'nullable|in:' . implode(',', array_keys(SchoolDomain::MOOD)),
+        'investments' => 'nullable|boolean',
     ], [], ['start_month' => 'first month of the school year', 'end_month' => 'last month of the school year']);
 
     // Extract domain name only
@@ -438,6 +439,7 @@ public function schoolDomain(Request $request)
         'timezone' => $request->timezone,
         'school_domain' => $domainOnly,
         'mood' => $request->input('mood', 'class'),
+        'investments' => $request->boolean('investments', true),
     ]);
     SchoolMonthSetting::updateOrCreate(['school_id' => $school->id], $request->only('start_month', 'end_month'));
 
@@ -469,6 +471,7 @@ public function updateschoolDomain(Request $request, $id)
         'start_month' => 'nullable|integer|between:1,12|required_with:end_month',
         'end_month' => 'nullable|integer|between:1,12|required_with:start_month',
         'mood' => 'nullable|in:' . implode(',', array_keys(SchoolDomain::MOOD)),
+        'investments' => 'nullable|boolean',
     ], [], ['start_month' => 'first month of the school year', 'end_month' => 'last month of the school year']);
 
     // Extract domain name only
@@ -503,6 +506,7 @@ public function updateschoolDomain(Request $request, $id)
         'timezone' => $request->timezone,
         'school_domain' => $domainOnly,
         'mood' => $request->input('mood') ?? $school->mood,
+        'investments' => $request->has('investments') ? $request->boolean('investments') : $school->investments,
     ]);
     if ($request->filled('start_month')) {
         SchoolMonthSetting::updateOrCreate(['school_id' => $school->id], $request->only('start_month', 'end_month'));

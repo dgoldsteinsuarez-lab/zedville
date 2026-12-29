@@ -112,6 +112,12 @@ return [
         'off' => 'Die Frage erscheint nicht.',
     ],
 
+    // die Geldanlagen, ab Intermediate (App\Services\Investments)
+    'investments' => 'Die Lernenden sollen das Investieren üben, ab der Stufe Intermediate',
+    'investments_help' => 'Mit erfundenen Unternehmen und dem Geld von Zedville. Sie können es jederzeit ausschalten.',
+    'yes' => 'Ja',
+    'no' => 'Nein',
+
     'notes' => 'Sollten wir noch etwas wissen?',
     'notes_help' => 'Zum Beispiel: zwei Lernende, die eine andere Sprache brauchen.',
     'privacy' => 'Bitte schreiben Sie keine Namen von Schülerinnen oder Schülern. Wir nutzen diese Antworten nur, um Zedville an Ihrer Schule einzurichten.',

@@ -203,6 +203,11 @@
                         <select id="s-mood" name="school[mood]" required>@foreach (__('school_form.moods') as $value => $label)<option value="{{ $value }}" data-help="{{ __("school_form.moods_help.$value") }}" @selected($mood === $value)>{{ $label }}</option>@endforeach</select>
                         <p class="sf-help" data-mood-help>{{ __('school_form.moods_help.' . $mood) }}</p>
                     </div>
+                    <div class="sf-f" style="margin-bottom: 18px">
+                        <input type="hidden" name="school[investments]" value="0">
+                        <label class="sf-check"><input type="checkbox" name="school[investments]" value="1" @checked($school['investments'] ?? true)> {{ __('school_form.investments') }}</label>
+                        <p class="sf-help">{{ __('school_form.investments_help') }}</p>
+                    </div>
                     <div class="sf-f">
                         <label for="s-notes">{{ __('school_form.notes') }} <i>({{ __('school_form.optional') }})</i></label>
                         <textarea id="s-notes" name="notes" maxlength="3000">{{ old('notes', $answers['notes'] ?? '') }}</textarea>

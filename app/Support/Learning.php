@@ -7,7 +7,7 @@ namespace App\Support;
  * games («puedes presentarlo como juegos con sus nombres»), the maths lessons («matemáticas por niveles para
  * saber resolver las actividades»), the graphs of the IB economics course, the PISA practice by topic and - since
  * 2026-12-28 - the conversations about money of the Language School (App\Support\Talks) and, since the 29th, the four visits
- * to the city (App\Support\CityVisits).
+ * to the city (App\Support\CityVisits) and the two activities of the investments (App\Support\MarketNews).
  *
  * A key ("game-domino", "maths-percent", "graphs-2_1") is also the title of the activity on the class's
  * calendar, where App\Services\LearningActivities puts it; its name in each language is in lang/<locale>/
@@ -17,7 +17,7 @@ namespace App\Support;
  */
 class Learning
 {
-    public const KINDS = ['game', 'maths', 'graphs', 'pisa', 'talk', 'city'];
+    public const KINDS = ['game', 'maths', 'graphs', 'pisa', 'talk', 'city', 'invest'];
 
     /** key => [the levels it is for (grade_levels.sort_order), minutes, how many pieces make it done, its picture] */
     private const GAMES = [
@@ -32,6 +32,7 @@ class Learning
         'game-later' => [[1, 2, 3, 4, 5], 10, 1, 'game-later'],
         // for a Rookie, only when their class has it: at the end of the second year (App\Support\AutomationCourses)
         'game-freedom' => [[3, 4, 5], 7, 1, 'game-freedom'],
+        'game-bubble' => [[3, 4, 5], 6, 1, 'game-bubble'],
         'game-machines' => [[1, 2, 3, 4, 5], 8, 1, 'game-machines'],
     ];
 
@@ -39,8 +40,11 @@ class Learning
     public const PARTS = [
         'world' => ['game-domino', 'game-routes', 'game-tariff', 'game-mine'],
         'firms' => ['game-share', 'game-patent', 'game-pact', 'game-machines'],
-        'future' => ['game-hours', 'game-later', 'game-freedom'],
+        'future' => ['game-hours', 'game-later', 'game-freedom', 'game-bubble'],
     ];
+
+    /** The investments', from the Intermediate: key => [minutes, icon]. The news is another one every quarter or every month. */
+    private const INVEST = ['invest-start' => [7, '🧺'], 'invest-news' => [4, '📰']];
 
     private static ?array $all = null;
 
@@ -92,6 +96,9 @@ class Learning
         }
         foreach (CityVisits::KEYS as $key => [$minutes, $icon]) {
             $all[$key] = (object) ['key' => $key, 'kind' => 'city', 'levels' => [1, 2, 3, 4, 5], 'minutes' => $minutes, 'needs' => 1, 'picture' => Icon::url($icon)];
+        }
+        foreach (self::INVEST as $key => [$minutes, $icon]) {
+            $all[$key] = (object) ['key' => $key, 'kind' => 'invest', 'levels' => [3, 4, 5], 'minutes' => $minutes, 'needs' => 1, 'picture' => Icon::url($icon)];
         }
 
         return $all;
@@ -160,6 +167,7 @@ class Learning
             'pisa' => route('pisa.round', substr($key, 5)),
             'talk' => route('academy.talks.talk', substr($key, 5)),
             'city' => CityVisits::url($key),
+            'invest' => route('invest.' . substr($key, 7)),
             default => null,
         };
     }

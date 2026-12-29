@@ -69,7 +69,7 @@ class AppServiceProvider extends ServiceProvider
         \Carbon\Carbon::macro('shortDay', function () {
             return str_starts_with($this->locale, 'de')
                 ? $this->day . '. ' . ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'][$this->month - 1]
-                : $this->isoFormat('D MMM');
+                : (str_starts_with($this->locale, 'fr') && $this->day === 1 ? '1er ' . $this->isoFormat('MMM') : $this->isoFormat('D MMM')); // «1er janv.»
         });
 
         // ZEDVILLE — real notification system: each Observer turns an

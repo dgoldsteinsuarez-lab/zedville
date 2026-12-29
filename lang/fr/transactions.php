@@ -56,6 +56,11 @@ return [
         'Fixed-term deposit ended' => 'Fin du dépôt à terme, avec ses intérêts',
         'Fixed-term deposit cancelled' => 'Dépôt à terme clôturé avant l\'échéance, sans intérêts',
         'Transfer from your Emergency Fund' => 'Virement depuis ton livret d\'épargne de précaution',
+        // les investissements (App\Services\Investments)
+        'Investments: purchase' => 'Placements : achat',
+        'Investments: sale' => 'Placements : vente',
+        'Investments: dividends' => 'Placements : dividendes',
+        'Investments: prize for spreading them' => 'Placements : prime de répartition',
         'Transfer from your Money Market Account' => 'Virement depuis ton compte à terme',
         'Opening deposit' => 'Versement initial',
         'Monthly transfer from your current account' => 'Virement permanent depuis ton compte courant',

@@ -9,7 +9,7 @@
 <header class="zg-top">
     <img src="{{ $one->picture }}" alt="">
     <div class="zg-name"><h1>{{ \App\Support\Learning::name($one->key) }}</h1>@if (($sub ?? null) !== '')<p>{{ $sub ?? \App\Support\Learning::what($one->key) }}</p>@endif</div>
-    @php $single = $one->needs === 1 && in_array($one->kind, ['game', 'talk']); @endphp
+    @php $single = $one->needs === 1 && in_array($one->kind, ['game', 'talk', 'invest']); @endphp
     <div @class(['zg-state', 'is-done' => $state->done, 'is-single' => $single, 'is-free' => $single && !$state->position]) id="zg-state" role="status">
         <span class="zg-pips" aria-hidden="true">@for ($i = 0; $i < $one->needs; $i++)<i @class(['is-on' => $i < $state->count])></i>@endfor</span>
         <span><b>{{ $state->done ? '✓ ' . $words['done'] : __('learning.count', ['n' => $state->count, 'all' => $one->needs]) }}</b>
@@ -49,7 +49,7 @@
 </style>
 <script>
     (function () {
-        const words = @js($words), url = @js(['game' => 'holistonomy.piece', 'talk' => 'academy.talks.piece'][$one->kind] ?? null ? route(['game' => 'holistonomy.piece', 'talk' => 'academy.talks.piece'][$one->kind], substr($one->key, 5)) : null);
+        const words = @js($words), url = @js(($zgTo = ['game' => 'holistonomy.piece', 'talk' => 'academy.talks.piece', 'invest' => 'invest.piece'][$one->kind] ?? null) ? route($zgTo, explode('-', $one->key, 2)[1]) : null);
         let wasDone = @js($state->done);
         /** An amount and a number the way the page's language writes them. */
         const style = @js(\App\Support\Money::style());

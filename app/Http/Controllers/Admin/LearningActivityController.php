@@ -13,6 +13,7 @@ use App\Support\ClassLabel;
 use App\Support\IbEconomics;
 use App\Support\Learning;
 use App\Support\Level;
+use App\Support\Market;
 use App\Support\PisaRounds;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -21,7 +22,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Admin > level > Holistonomy games, Maths, Language School, Discover the city, PISA practice and Economics (IB) (Daniel, 2026-12-25): a list to tick as many
+ * Admin > level > Holistonomy games, Maths, Language School, Discover the city, Investments, PISA practice and Economics (IB) (Daniel, 2026-12-25): a list to tick as many
  * activities as wanted and give them, all at once, to one class or more. Economics follows the IB syllabus from
  * 1.1 to 4.10, with everything Zedville has about each topic, and it is also for the class's tutor or economics
  * teacher («una forma fácil y cronológica, según el progreso del IB, para que el mismo tutor o profesor de
@@ -34,10 +35,10 @@ use Illuminate\Support\Facades\DB;
 class LearningActivityController extends Controller
 {
     /** The sections and the levels (sort_order) each is for. */
-    public const SECTIONS = ['games' => [1, 5], 'maths' => [1, 3], 'talks' => [1, 5], 'city' => [1, 5], 'pisa' => [1, 5], 'economics' => [4, 5]];
+    public const SECTIONS = ['games' => [1, 5], 'maths' => [1, 3], 'talks' => [1, 5], 'city' => [1, 5], 'invest' => [3, 5], 'pisa' => [1, 5], 'economics' => [4, 5]];
 
     /** What each kind of activity is called on the screen. */
-    public const KINDS = ['graphs' => 'Graphs', 'game' => 'Holistonomy game', 'maths' => 'Maths', 'pisa' => 'PISA practice', 'talk' => 'Language School', 'city' => 'Discover the city', 'task' => 'FinHero task', 'library' => 'Library'];
+    public const KINDS = ['graphs' => 'Graphs', 'game' => 'Holistonomy game', 'maths' => 'Maths', 'pisa' => 'PISA practice', 'talk' => 'Language School', 'city' => 'Discover the city', 'invest' => 'Investments', 'task' => 'FinHero task', 'library' => 'Library'];
 
     public function index(string $section)
     {
@@ -65,7 +66,33 @@ class LearningActivityController extends Controller
             'had' => $events->groupBy('code')->map(fn ($some) => $some->keyBy('classId')),
             'current' => $events->where('state', '!=', 'past')->sortBy([['classId', 'asc'], ['end', 'asc'], ['id', 'asc']])->values(),
             'level' => AdminLevel::current(),
+            'coming' => $section === 'invest' ? self::coming() : [],
         ]);
+    }
+
+    /**
+     * The next pieces of news of the market (App\Support\Market), for whoever plans the months: a year of them for each of the
+     * levels on the screen. A student only sees the one of the day.
+     *
+     * @return array<string, array<int, object{from: Carbon, title: string, situation: string, up: string, down: string}>>
+     */
+    private static function coming(): array
+    {
+        $order = (int) optional(AdminLevel::current())->sort_order;
+        $paces = array_filter(['quarter' => $order < Level::ADVANCE, 'month' => $order === 0 || $order >= Level::ADVANCE]);
+
+        return collect($paces)->map(function ($on, $pace) {
+            $now = Market::period($pace);
+
+            return collect(range($now, $now + ($pace === 'quarter' ? 4 : 11)))->map(function ($period) use ($pace) {
+                $moves = Market::moves($story = Market::story($pace, $period));
+                $some = fn ($way) => collect($moves)->filter(fn ($move) => $move * $way > 0)->sortByDesc(fn ($move) => abs($move))->take(3)
+                    ->map(fn ($move, $place) => __("invest.places.$place", [], 'en') . ' ' . ($move > 0 ? '+' : '−') . abs($move) . '%')->implode(', ');
+
+                return (object) ['from' => Market::begins($pace, $period), 'title' => __("invest.stories.$story.title", [], 'en'),
+                    'situation' => __('invest.situations.' . Market::situation($story), [], 'en'), 'up' => $some(1), 'down' => $some(-1)];
+            })->all();
+        })->all();
     }
 
     /** Gives the ticked activities to the ticked classes, for the same days. */
@@ -145,7 +172,7 @@ class LearningActivityController extends Controller
         if ($section === 'pisa') {
             return self::rounds();
         }
-        $all = collect(Learning::all(['games' => 'game', 'maths' => 'maths', 'talks' => 'talk', 'city' => 'city'][$section]));
+        $all = collect(Learning::all(['games' => 'game', 'maths' => 'maths', 'talks' => 'talk', 'city' => 'city', 'invest' => 'invest'][$section]));
         [$own, $others] = $all->partition(fn ($one) => !$order || in_array($order, $one->levels, true));
         $items = fn ($some) => $some->map(fn ($one) => self::item('learn:' . $one->key))->values();
 

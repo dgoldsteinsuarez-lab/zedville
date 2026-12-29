@@ -1,0 +1,106 @@
+<?php
+
+// „Die Blase“: eine digitale Münze, die nichts kann, steigt jede Woche, bis die Blase platzt (App\Support\Bubble).
+// _hy: was eine Hybridklasse in beiden Sprachen statt des längeren Textes liest.
+return [
+    'start' => 'Alle reden von Komet',
+    'start_sub' => 'Das ist eine neue digitale Münze. Sie ist zu nichts gut: Sie ist nur so viel wert, wie jemand anderes dafür bezahlt.',
+    'start_sub_hy' => 'Eine neue digitale Münze: Sie ist nur so viel wert, wie jemand anderes bezahlt.',
+    'start_have' => 'Du hast :zeds Spielgeld. Was machst du?',
+    'go' => 'Weiter',
+
+    'week' => 'Woche :n',
+    'price' => '1 Komet kostet',
+    'chart' => 'Preis von Komet in jeder Woche: :all.',
+    'have' => ['account' => 'Auf deinem Konto', 'coin' => 'In Komet'],
+    'do' => ['buy' => 'Für :zeds kaufen', 'sell' => 'Alles verkaufen', 'wait' => 'Warten'],
+    'ad' => 'Werbung',
+    'stranger' => 'Unbekannte Nummer',
+    'chat' => [
+        'new' => 'Heute startet Komet. Ich habe schon welche, und du?',
+        'cousin' => 'Mein Cousin hat vor einer Woche :from hineingesteckt. Jetzt hat er schon :to!',
+        'singer' => 'Ich habe schon Komet. Worauf wartest du?',
+        'scam' => 'Schick mir :zeds und in einer Woche bekommst du das Doppelte zurück. Garantiert.',
+        'loan' => 'Mein Nachbar hat einen Kredit aufgenommen, um mehr zu kaufen.',
+        'different' => 'Diesmal ist es anders: Der Preis kann nicht fallen!',
+        'work' => 'Mit Komet muss niemand mehr arbeiten.',
+    ],
+    'scam_do' => ['send' => ':zeds schicken', 'block' => 'Blockieren'],
+    'scam_out' => ['send' => 'Keine Antwort mehr: Deine :zeds sind weg.', 'block' => 'Gut gemacht: Niemand kann einen Gewinn garantieren.'],
+    'fallen' => 'Die Blase ist geplatzt!',
+    'fallen_say' => 'Heute wollen alle verkaufen und niemand will kaufen.',
+    'fallen_go' => 'Sehen, was mir bleibt',
+
+    'pop' => 'An einem Tag von :from auf :to',
+    'pop_rows' => ['began' => 'Angefangen hast du mit', 'now' => 'Jetzt hast du'],
+    'pop_say' => [
+        'in' => 'Auf dem Bildschirm standen einmal :top. Ein Gewinn gehört dir erst, wenn du verkaufst.',
+        'in_hy' => 'Ein Gewinn gehört dir erst, wenn du verkaufst.',
+        'late' => 'Du hast gekauft, als es schon sehr teuer war, wie fast alle. Und jetzt will dir niemand deine Münzen abkaufen.',
+        'late_hy' => 'Du hast gekauft, als es schon sehr teuer war, wie fast alle.',
+        'out' => 'Du hast rechtzeitig verkauft, aber das war Glück: Niemand wusste, in welcher Woche die Blase platzt.',
+        'out_hy' => 'Du hast rechtzeitig verkauft, und das war Glück.',
+        'never' => 'Du hast nichts gekauft und nichts verloren. Das ist schwer, wenn alle sagen, dass sie gewinnen.',
+        'never_hy' => 'Du hast nichts gekauft und nichts verloren.',
+    ],
+    'pop_scam' => 'Und wer dir das Doppelte „garantiert“ hat, hat :zeds behalten.',
+
+    'who' => 'Woher kommt das Geld der Gewinner?',
+    'who_opts' => ['sales' => 'Von dem, was Komet verkauft', 'later' => 'Von denen, die später gekauft haben', 'bank' => 'Von einer Bank'],
+    'who_found' => ['right' => 'Ja: von denen, die später gekauft haben', 'wrong' => 'Nein: von denen, die später gekauft haben'],
+    'who_say' => 'Komet verkauft nichts. Das Geld wechselt nur den Besitzer: Was :few gewinnen, verlieren :many.',
+    'who_say_hy' => 'Was :few gewinnen, verlieren :many.',
+    'who_firm' => 'Ein Unternehmen verkauft wirklich etwas: Mit dem Gewinn kann es alle Eigentümer bezahlen.',
+    'who_firm_hy' => 'Ein Unternehmen verkauft etwas: Alle Eigentümer können gewinnen.',
+
+    'signs' => 'Vorsicht oder gutes Zeichen?',
+    'signs_opts' => ['bad' => 'Vorsicht', 'good' => 'Gutes Zeichen'],
+    'signs_says' => [
+        'sure' => '„In einer Woche verdoppelst du dein Geld, garantiert.“',
+        'accounts' => '„Wir verkaufen Brot in 20 Städten und du kannst unsere Bilanz sehen.“',
+        'hurry' => '„Kauf heute: Morgen ist es zu spät.“',
+        'famous' => '„Eine berühmte Sängerin empfiehlt es.“',
+        'lose' => '„Du kannst einen Teil deines Geldes verlieren.“',
+    ],
+    'signs_why' => [
+        'sure' => 'Niemand kann einen Gewinn garantieren.',
+        'accounts' => 'Man sieht, womit es Geld verdient.',
+        'hurry' => 'Man drängt dich, damit du nicht nachdenkst.',
+        'famous' => 'Stars werden oft dafür bezahlt.',
+        'lose' => 'Das stimmt, und man sagt es dir vorher.',
+    ],
+    'real' => 'In der echten Welt',
+    'signs_real' => '2022 stimmte eine sehr berühmte Person in den USA zu, 1,26 Millionen Dollar zu zahlen: Sie hatte für eine Kryptowährung geworben, ohne zu sagen, dass sie dafür bezahlt wurde.',
+    'signs_real_hy' => '2022 zahlte eine berühmte Person 1,26 Millionen Dollar, weil sie bezahlte Werbung nicht als Werbung gezeigt hatte.',
+
+    'past' => 'Das ist wirklich passiert',
+    'past_says' => [
+        'sea' => 'Die Aktien der South Sea Company in London fielen von 1.000 Pfund auf weniger als 200.',
+        'sea_hy' => 'Eine Firma in London fiel von 1.000 Pfund auf weniger als 200.',
+        'web' => 'Internet- und Technologiefirmen in den USA verloren an der Börse 78 %. Es dauerte 15 Jahre, bis das aufgeholt war.',
+        'web_hy' => 'Internetfirmen in den USA verloren an der Börse 78 %.',
+        'coin' => 'Die Kryptowährung LUNA fiel in einer Woche von 80 Dollar auf fast nichts.',
+    ],
+    'past_bitcoin' => 'Von 2015 bis 2022 haben etwa 3 von 4 Personen, die mit einer App Bitcoins gekauft haben, wahrscheinlich Geld verloren.',
+    'past_bitcoin_hy' => 'Von 2015 bis 2022 haben etwa 3 von 4 Bitcoin-Käufern wahrscheinlich Geld verloren.',
+
+    'end' => 'Wenn du nicht verstehst, womit es Geld verdient, gib deins nicht her',
+    'end_say' => 'Ein Unternehmen verkauft etwas. Eine Blase steigt nur, solange neue Leute dazukommen.',
+    'end_say_hy' => 'Eine Blase steigt nur, solange neue Leute dazukommen.',
+    'ideas' => ['fomo' => 'FOMO: die Angst, etwas zu verpassen', 'fool' => 'Die Greater-Fool-Theorie'],
+    'ideas_say' => [
+        'fomo' => 'Du kaufst nur, weil andere kaufen. Wenn du dich gedrängt fühlst, warte einen Tag.',
+        'fomo_hy' => 'Du kaufst nur, weil andere kaufen.',
+        'fool' => 'Man zahlt zu viel, weil man hofft, dass ein noch größerer Narr noch mehr zahlt. Das geht gut, bis niemand mehr kommt.',
+        'fool_hy' => 'Man zahlt zu viel, weil man hofft, dass jemand noch mehr zahlt.',
+    ],
+    'again' => 'Noch einmal spielen',
+    'again_say' => 'Die Blase kann in einer anderen Woche platzen.',
+
+    'alt' => [
+        'start' => 'Vier Freunde schauen fröhlich nach oben, zwei von ihnen mit dem Handy in der Hand; über ihnen schwebt eine riesige Blase mit einer Münze, auf der ein Komet ist',
+        'pop' => 'Die Blase platzt: Die Münze liegt am Boden, kleinere fallen herunter und die vier Freunde können es nicht fassen',
+        'who' => 'Ein Mann im Anzug jubelt neben einem Sack voller Zed-Münzen; gegenüber haben drei Personen je eine Komet-Münze und sonst nichts',
+        'end' => 'Ein Mädchen überlegt zwischen zwei Dingen: auf der einen Seite eine Bäckerei mit Münzen vor der Tür, auf der anderen eine Blase mit einer Komet-Münze',
+    ],
+];

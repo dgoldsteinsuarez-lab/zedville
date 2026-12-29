@@ -9,7 +9,7 @@ use Carbon\Carbon;
 
 /**
  * A student's financial freedom (Daniel, 2026-12-29: «número de meses que tienes ahorrados para poder vivir sin
- * ingresos»): what they have in their savings accounts, divided by what they spend in a month. The Holistonomy activity
+ * ingresos»): what they have in their savings accounts and investments, divided by what they spend in a month. The Holistonomy activity
  * works it out with them (App\Support\Freedom) and, once it is done, the bank goes on showing it.
  *
  * A month's spending is the average of the last complete months, three at most, so one dear month doesn't change it
@@ -30,7 +30,8 @@ class FinancialFreedom
         if (!$account) {
             return null;
         }
-        $savings = SavingsLedger::total($account);
+        // what is invested is theirs too, at what it is worth today
+        $savings = round(SavingsLedger::total($account) + Investments::worth($userId), 2);
         $spend = self::usual($userId) ?? round(MonthEndPenaltyService::salary() * (1 - config('zedville.emargency_fund_persentage', 20) / 100), 2);
 
         return [

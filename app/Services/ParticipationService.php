@@ -140,6 +140,8 @@ class ParticipationService
             // Academy Monthly Questions: once per month's set (or the final
             // review) per month, same as any other Academy practice.
             case 'monthly_questions_complete':
+            // The investments spread on the day of the dividends: once for each piece of news.
+            case 'investments_spread':
                 return $q->where('action_ref', $detail)
                          ->where('month', $month)->where('year', $year)->exists();
 

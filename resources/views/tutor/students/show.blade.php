@@ -28,6 +28,7 @@
     .zts-saving { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: center; } .zts-saving dl { margin: 0; }
     .zts-saving dl > div { padding: 9px 0; border-bottom: 1px solid #E3EAE7; } .zts-saving dl > div:last-of-type { border: 0; } .zts-saving dt { font-weight: 400; font-size: 14px; line-height: 1.5; color: #5B6470; } .zts-saving dd { margin: 0; font-size: 18px; line-height: 1.4; font-weight: 700; }
     .zts-saving p { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: #FCE1DF; color: #8C1D18; font-weight: 700; } @media (max-width: 800px) { .zts-saving { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+    .zts-saving p.zts-plain { margin: 0 0 10px; padding: 0; background: none; color: inherit; font-weight: 400; } .zts-eggs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; } .zts-eggs li { display: flex; align-items: center; gap: 9px; padding: 7px 12px 7px 9px; border: 1px solid #DCE5E1; border-radius: 12px; font-weight: 600; } .zts-eggs img { width: 28px; height: 28px; } .zts-eggs small { display: block; font-size: 13px; font-weight: 400; color: #5B6470; } .zts-eggs b { display: grid; place-items: center; min-width: 26px; height: 26px; border-radius: 99px; background: #0F2A22; color: #fff; font-size: 14px; }
     .zts-chips { display: flex; flex-wrap: wrap; gap: 8px; } .zts-chips span { padding: 4px 12px; border-radius: 99px; background: #EEF3F1; font-size: 14px; }
 </style>
 <div class="container-fluid zts">
@@ -154,6 +155,45 @@
                 @if ($idle >= \App\Services\SaverService::IDLE)<p>Nothing put aside for {{ $idle }} months</p>@endif
             </dl>
         </div>
+    </div>
+    @endif
+
+    @if ($investing)
+    @php $basket = $investing->basket; @endphp
+    <div class="card mb-4" id="investments">
+        <div class="card-header">Investments <span class="text-muted small">(invented companies and gold, with Zedville's money)</span></div>
+        <div class="card-body zts-saving">
+            <div>
+                @if ($basket['places'])
+                    <p class="zts-plain">{{ $investing->practice ? 'Practice basket, with pretend money' : 'Real zeds' }}: ten eggs, each a tenth of the money.</p>
+                    <ul class="zts-eggs">@foreach ($basket['eggs'] as $place => $eggs)<li><img src="{{ \App\Support\Icon::url(\App\Support\Market::PLACES[$place][4]) }}" alt=""><span>{{ __("invest.places.$place", [], 'en') }}<small>Ƶ {{ number_format($basket['places'][$place]['value'], 2) }}</small></span><b>{{ $eggs }}</b></li>@endforeach</ul>
+                    <p class="zts-plain"><strong>{{ $basket['spread'] ? 'Well spread.' : ($basket['baskets'] < \App\Services\Investments::BASKETS ? 'Only in ' . $basket['baskets'] . ' ' . \Illuminate\Support\Str::plural('basket', $basket['baskets']) . '.' : 'Too much in ' . __('invest.places.' . $basket['heavy'], [], 'en') . '.') }}</strong></p>
+                @else
+                    <p class="zts-plain">{{ $who }} hasn't put any eggs yet, not even for practice.</p>
+                @endif
+            </div>
+            <dl>
+                @if ($basket['places'])
+                    <div><dt>Worth now</dt><dd>Ƶ {{ number_format($basket['value'], 2) }}</dd></div>
+                    <div><dt>Won or lost</dt><dd>{{ ['−', '', '+'][($basket['gain'] <=> 0) + 1] }} Ƶ {{ number_format(abs($basket['gain']), 2) }}</dd></div>
+                @endif
+                @unless ($investing->practice)<div><dt>Dividends and prizes</dt><dd>Ƶ {{ number_format($basket['dividends'] + $basket['prizes'], 2) }}</dd></div>@endunless
+                @unless ($investing->room['ready'])<div><dt>Before investing</dt><dd>Ƶ {{ number_format($investing->room['missing'], 2) }} still to save</dd></div>@endunless
+            </dl>
+        </div>
+        @if ($investing->moves->isNotEmpty())
+            <details class="border-top">
+                <summary>Last moves</summary>
+                <div class="zts-scroll"><table class="table table-sm mb-0">
+                    <thead><tr><th class="ps-3">Date</th><th>What</th><th>Where</th><th class="text-end pe-3">Amount</th></tr></thead>
+                    <tbody>
+                        @foreach ($investing->moves as $move)
+                            <tr><td class="ps-3 text-nowrap">{{ $move->moved_at->format('j M') }}</td><td>{{ ['buy' => 'Bought', 'sell' => 'Sold', 'dividend' => 'Dividend', 'prize' => 'Prize for spreading'][$move->kind] }}</td><td>{{ $move->place ? __("invest.places.{$move->place}", [], 'en') : '' }}</td><td class="text-end text-nowrap pe-3">{{ $move->kind === 'buy' ? '−' : '+' }} {{ number_format($move->amount, 2) }}</td></tr>
+                        @endforeach
+                    </tbody>
+                </table></div>
+            </details>
+        @endif
     </div>
     @endif
 

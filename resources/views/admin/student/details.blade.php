@@ -68,7 +68,7 @@
                                 <div class="userLogo">
                                     <!-- <a href="membership-privileges.php"> -->
                                         <!-- <span class="textLogo">F</span> -->
-                                        <img src="{{ asset('asset/front/images/' . $student->avatarRelation->name) }}" class="img-fluid" alt="">
+                                        <img src="{{ asset('asset/front/images/' . ($student->avatarRelation->name ?? 'default-avatar.png')) }}" class="img-fluid" alt="">
                                     <!-- </a> -->
                                 </div>
                                 <a href="#"><span class="userName fs-20 fw-bold theme-text-dark">{{ $student->name}}</span></a>

@@ -14,7 +14,7 @@
         __('school_form.school.end_month') => $month($school['end_month'] ?? null),
         __('school_form.school.domain') => ($school['domain'] ?? null) ?: __('school_form.school.no_domain'),
         __('school_form.school.contact_name') => $contact,
-    ] + (isset($school['mood']) ? [__('school_form.mood') => __('school_form.moods.' . $school['mood'])] : []) + ($holidays->isEmpty() ? [] : [__('school_form.school.holidays') => $holidays->implode(', ')]);
+    ] + (isset($school['mood']) ? [__('school_form.mood') => __('school_form.moods.' . $school['mood'])] : []) + (isset($school['investments']) ? [__('school_form.investments') => __('school_form.' . ($school['investments'] ? 'yes' : 'no'))] : []) + ($holidays->isEmpty() ? [] : [__('school_form.school.holidays') => $holidays->implode(', ')]);
 @endphp
 <style>
     .sfa { display: grid; gap: 22px; }

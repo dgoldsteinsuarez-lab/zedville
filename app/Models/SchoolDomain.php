@@ -19,6 +19,9 @@ class SchoolDomain extends Model
     /** Under the choice, in Admin. */
     public const MOOD_HELP = "Percentages appear from 5 students. For the tutors to see each student's, the families have to accept in writing.";
 
+    /** Under the switch of the investments, in Admin (App\Services\Investments). */
+    public const INVESTMENTS_HELP = "Invented companies and gold, with Zedville's money. Off: nobody can invest, and whoever already has something can still sell it.";
+
     protected $table = 'school_domains';  // explicitly set table name
 
     protected $fillable = [
@@ -29,7 +32,10 @@ class SchoolDomain extends Model
         'timezone',
         'school_domain',
         'mood',
+        'investments',
     ];
+
+    protected $casts = ['investments' => 'boolean'];
 
 }
 

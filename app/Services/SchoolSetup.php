@@ -67,6 +67,7 @@ class SchoolSetup
                 'end_month' => $end,
                 // with the families' written consent the tutors may see it too, and nobody has it yet: toDo() says when to change it
                 'mood' => ($school['mood'] ?? 'class') === 'off' ? 'off' : 'class',
+                'investments' => (bool) ($school['investments'] ?? true),
             ],
             'classes' => $classes->map(fn ($class) => $levels[$class['grade']] > 1 && $class['level']
                 ? ['grade' => $class['grade'] . ' ' . $names[$class['level']]] + $class : $class)->all(),
@@ -86,6 +87,7 @@ class SchoolSetup
                 'school_name' => $data['school']['name'], 'school_code' => $data['school']['code'], 'school_domain' => $data['school']['domain'],
                 'timezone' => $data['school']['timezone'], 'country_region' => $data['school']['country_region'] ?? null,
                 'mood' => $data['school']['mood'] ?? 'class',
+                'investments' => (bool) ($data['school']['investments'] ?? true),
             ]);
             SchoolMonthSetting::updateOrCreate(['school_id' => $school->id], ['start_month' => (int) $data['school']['start_month'], 'end_month' => (int) $data['school']['end_month']]);
             foreach ($form->answers['school']['holidays'] ?? [] as $holiday) {

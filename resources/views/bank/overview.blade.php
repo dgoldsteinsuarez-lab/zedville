@@ -92,6 +92,9 @@
     @if (\App\Services\ZedDirecto::open($user))
         @include('bank.partials.zed-directo')
     @endif
+    @if (\App\Services\Investments::tab($user))
+        @include('bank.partials.invest')
+    @endif
 
     <div class="zb-grid zb-grid--2" style="margin-top:16px">
         @if ($pigs)

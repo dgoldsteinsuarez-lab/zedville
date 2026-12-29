@@ -35,7 +35,7 @@ class PersonalData
             'direct_deposite' => 'user_id', 'pay_bills' => 'user_id', 'credit_cards' => 'user_id', 'card_movements' => 'user_id',
             'card_statements' => 'user_id', 'loans' => 'user_id', 'insurance_policies' => 'user_id', 'emergencies' => 'user_id',
             'frauds' => 'user_id', 'currency_exchanges' => 'user_id', 'tax_returns' => 'user_id', 'salary_bonuses' => 'student_id',
-            'activity_fines' => 'student_id',
+            'activity_fines' => 'student_id', 'investment_moves' => 'user_id',
         ],
         'shopping' => [
             'orders' => 'user_id', 'wants_plan_choices' => 'user_id', 'wants_plan_charges' => 'user_id', 'donations' => 'user_id',

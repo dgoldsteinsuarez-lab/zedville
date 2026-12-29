@@ -112,6 +112,13 @@ class Kernel extends ConsoleKernel
             ->name('zed-directo-deposits')
             ->withoutOverlapping();
 
+        // Zedville's market: dividends and the prize for spreading the money on their day, and
+        // a notice when a piece of news comes (App\Services\Investments)
+        $schedule->call(fn () => \App\Services\Investments::daily())
+            ->dailyAt('00:26')
+            ->name('investments')
+            ->withoutOverlapping();
+
         // ----- Monthly Salary & Bills Backfill -----
         // Salary is credited on/after the 6th, fixed bills (rent/school/electricity/
         // water/internet) on/after the 7th of every month. Previously this only ran

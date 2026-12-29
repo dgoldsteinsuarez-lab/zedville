@@ -113,6 +113,12 @@ return [
         'off' => 'The question isn’t shown.',
     ],
 
+    // the investments, from the Intermediate (App\Services\Investments)
+    'investments' => 'Let students practise investing, from the Intermediate level',
+    'investments_help' => 'With invented companies and Zedville’s money. You can switch it off whenever you like.',
+    'yes' => 'Yes',
+    'no' => 'No',
+
     'notes' => 'Is there anything else we should know?',
     'notes_help' => 'For example: two students who need another language.',
     'privacy' => 'Please do not write any student\'s name. We only use these answers to set up Zedville at your school.',

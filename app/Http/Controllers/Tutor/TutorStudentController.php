@@ -15,6 +15,7 @@ use App\Services\BadgeCalculatorService;
 use App\Services\CityMood;
 use App\Services\FinancialFreedom;
 use App\Services\FinheroBadgeCalculatorService;
+use App\Services\Investments;
 use App\Services\SaverService;
 use App\Services\StudentWork;
 use App\Services\WantsPlanService;
@@ -142,6 +143,15 @@ class TutorStudentController extends Controller
             'freedom' => FinancialFreedom::of($studentId, $account),
         ] : null;
 
+        // the investments, or the practice basket, and the last moves (App\Services\Investments)
+        $investing = null;
+        if (Investments::tab($student)) {
+            $real = Investments::portfolio($student);
+            $practice = !$real['places'];
+            $investing = (object) ['practice' => $practice, 'basket' => $practice ? Investments::portfolio($student, true) : $real, 'room' => Investments::room($student, $account),
+                'moves' => \App\Models\InvestmentMove::where('user_id', $studentId)->where('practice', false)->where('kind', '!=', 'convert')->latest('id')->limit(12)->get()];
+        }
+
         // "Evidence of learning" (bugs.md, 2026-10-21) - a real exam locks
         // to one attempt (AcademyController::submit()), so this is always
         // the student's one and only result for that exam, not a "best of."
@@ -171,6 +181,7 @@ class TutorStudentController extends Controller
             'budget',
             'savingsAccounts',
             'saving',
+            'investing',
             'realExamAttempts'
         ));
     }

@@ -80,6 +80,7 @@ class SchoolFormController extends Controller
             'school.start_month' => 'required|integer|between:1,12',
             'school.end_month' => 'required|integer|between:1,12',
             'school.mood' => ['nullable', Rule::in(array_keys(SchoolDomain::MOOD))],
+            'school.investments' => 'nullable|boolean',
             'classes' => 'required|array|min:1',
             'classes.*.name' => 'required|string|max:255|distinct:ignore_case',
             'classes.*.grade' => 'required|string|max:255',

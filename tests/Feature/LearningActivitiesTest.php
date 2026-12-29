@@ -89,7 +89,7 @@ class LearningActivitiesTest extends TestCase
         $this->give($rookies, 'game-tariff');
         $this->assertSame(['game-domino', 'game-routes', 'game-tariff', 'game-pact', 'game-hours', 'game-later', 'game-machines'], $keys($this->get(route('holistonomy.index'))->assertSee('Open or protect?')));
 
-        $this->assertCount(11, $keys($this->actingAs($this->student($this->classAt('Advance')))->get(route('holistonomy.index'))));
+        $this->assertCount(12, $keys($this->actingAs($this->student($this->classAt('Advance')))->get(route('holistonomy.index'))));
     }
 
     public function test_every_game_opens_in_every_language_and_in_a_hybrid_class(): void

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use App\Services\LearningActivities;
+use App\Support\Bubble;
 use App\Support\Dominoes;
 use App\Support\Freedom;
 use App\Support\Hours;
@@ -132,6 +133,12 @@ class HolistonomyController extends Controller
     private function freedom(): array
     {
         return ['game' => Freedom::all(Auth::user(), Level::order(Auth::user()))];
+    }
+
+    /** The bubble: a coin that does nothing goes up every week, until it bursts. */
+    private function bubble(): array
+    {
+        return ['game' => Bubble::all(Level::order(Auth::user()))];
     }
 
     /** What about my job?: eight inventions that people feared, from the first wheel to artificial intelligence. */

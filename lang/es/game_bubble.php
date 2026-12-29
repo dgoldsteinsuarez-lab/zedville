@@ -1,0 +1,106 @@
+<?php
+
+// «La burbuja»: una moneda digital que no hace nada sube cada semana, hasta que estalla (App\Support\Bubble).
+// _hy: lo que lee una clase híbrida, en los dos idiomas, en vez del texto más largo.
+return [
+    'start' => 'Todos hablan de Cometa',
+    'start_sub' => 'Es una moneda digital nueva. No sirve para nada: solo vale lo que otro quiera pagar por ella.',
+    'start_sub_hy' => 'Es una moneda digital nueva: solo vale lo que otro quiera pagar.',
+    'start_have' => 'Tienes :zeds de mentira. ¿Qué harás?',
+    'go' => 'Seguir',
+
+    'week' => 'Semana :n',
+    'price' => '1 Cometa vale',
+    'chart' => 'Precio de Cometa cada semana: :all.',
+    'have' => ['account' => 'En tu cuenta', 'coin' => 'En Cometa'],
+    'do' => ['buy' => 'Comprar :zeds', 'sell' => 'Venderlo todo', 'wait' => 'Esperar'],
+    'ad' => 'Anuncio',
+    'stranger' => 'Número desconocido',
+    'chat' => [
+        'new' => 'Hoy sale Cometa. Yo ya la tengo, ¿y tú?',
+        'cousin' => 'Mi primo puso :from hace una semana. ¡Ya tiene :to!',
+        'singer' => 'Yo ya tengo Cometa. ¿A qué esperas?',
+        'scam' => 'Mándame :zeds y en una semana te devuelvo el doble. Garantizado.',
+        'loan' => 'Mi vecino ha pedido un préstamo para comprar más.',
+        'different' => 'Esta vez es diferente: ¡no puede bajar!',
+        'work' => 'Con Cometa ya no hace falta trabajar.',
+    ],
+    'scam_do' => ['send' => 'Mandar :zeds', 'block' => 'Bloquear'],
+    'scam_out' => ['send' => 'Ya no contesta: tus :zeds han desaparecido.', 'block' => 'Bien hecho: nadie puede garantizar una ganancia.'],
+    'fallen' => '¡La burbuja ha estallado!',
+    'fallen_say' => 'Hoy todos quieren vender y nadie quiere comprar.',
+    'fallen_go' => 'Ver qué me queda',
+
+    'pop' => 'En un día, de :from a :to',
+    'pop_rows' => ['began' => 'Empezaste con', 'now' => 'Ahora tienes'],
+    'pop_say' => [
+        'in' => 'Llegaste a ver :top en la pantalla. Una ganancia no es tuya hasta que vendes.',
+        'in_hy' => 'Una ganancia no es tuya hasta que vendes.',
+        'late' => 'Compraste cuando ya estaba muy cara, como casi todos. Y ahora nadie quiere comprártela.',
+        'late_hy' => 'Compraste cuando ya estaba muy cara, como casi todos.',
+        'out' => 'Vendiste a tiempo, pero fue suerte: nadie sabía qué semana iba a estallar.',
+        'out_hy' => 'Vendiste a tiempo, y fue suerte.',
+        'never' => 'No compraste y no perdiste nada. Es difícil, cuando todos dicen que ganan.',
+        'never_hy' => 'No compraste y no perdiste nada.',
+    ],
+    'pop_scam' => 'Y quien te «garantizaba» el doble se quedó con :zeds.',
+
+    'who' => '¿De dónde sale el dinero de quien ganó?',
+    'who_opts' => ['sales' => 'De lo que vende Cometa', 'later' => 'De quien compró después', 'bank' => 'De un banco'],
+    'who_found' => ['right' => 'Sí: de quien compró después', 'wrong' => 'No: de quien compró después'],
+    'who_say' => 'Cometa no vende nada. El dinero solo cambia de manos: lo que ganan :few es lo que pierden :many.',
+    'who_say_hy' => 'Lo que ganan :few es lo que pierden :many.',
+    'who_firm' => 'Una empresa sí vende cosas: con lo que gana puede pagar a todos sus dueños.',
+    'who_firm_hy' => 'Una empresa sí vende cosas: pueden ganar todos sus dueños.',
+
+    'signs' => '¿Cuidado o buena señal?',
+    'signs_opts' => ['bad' => 'Cuidado', 'good' => 'Buena señal'],
+    'signs_says' => [
+        'sure' => '«Doblas tu dinero en una semana, garantizado».',
+        'accounts' => '«Vendemos pan en 20 ciudades y puedes ver nuestras cuentas».',
+        'hurry' => '«Compra hoy: mañana será tarde».',
+        'famous' => '«Lo recomienda una cantante famosa».',
+        'lose' => '«Puedes perder parte de tu dinero».',
+    ],
+    'signs_why' => [
+        'sure' => 'Nadie puede garantizar una ganancia.',
+        'accounts' => 'Se ve cómo gana dinero.',
+        'hurry' => 'Te meten prisa para que no pienses.',
+        'famous' => 'Muchas veces le pagan por decirlo.',
+        'lose' => 'Es verdad, y te avisan antes.',
+    ],
+    'real' => 'En el mundo real',
+    'signs_real' => 'En 2022, una persona muy famosa de Estados Unidos aceptó pagar 1,26 millones de dólares: anunció una criptomoneda sin decir que cobraba por hacerlo.',
+    'signs_real_hy' => 'En 2022, una persona famosa pagó 1,26 millones de dólares por no decir que cobraba por un anuncio.',
+
+    'past' => 'Ya ha pasado de verdad',
+    'past_says' => [
+        'sea' => 'Las acciones de la Compañía de los Mares del Sur, en Londres, bajaron de 1.000 libras a menos de 200.',
+        'sea_hy' => 'Una compañía de Londres bajó de 1.000 libras a menos de 200.',
+        'web' => 'Las empresas de internet y tecnología de Estados Unidos perdieron un 78 % en la bolsa. Tardaron 15 años en recuperarlo.',
+        'web_hy' => 'Las empresas de internet de Estados Unidos perdieron un 78 % en la bolsa.',
+        'coin' => 'La criptomoneda LUNA pasó de 80 dólares a casi nada en una semana.',
+    ],
+    'past_bitcoin' => 'De 2015 a 2022, unas 3 de cada 4 personas que compraron bitcoines con una aplicación probablemente perdieron dinero.',
+    'past_bitcoin_hy' => 'De 2015 a 2022, unos 3 de cada 4 compradores de bitcoines probablemente perdieron dinero.',
+
+    'end' => 'Si no entiendes cómo gana dinero, no pongas el tuyo',
+    'end_say' => 'Una empresa vende algo. Una burbuja solo sube mientras sigue llegando gente nueva.',
+    'end_say_hy' => 'Una burbuja solo sube mientras sigue llegando gente nueva.',
+    'ideas' => ['fomo' => 'FOMO: el miedo a quedarse fuera', 'fool' => 'La teoría del más tonto'],
+    'ideas_say' => [
+        'fomo' => 'Te hace comprar solo porque los demás compran. Si notas prisa, espera un día.',
+        'fomo_hy' => 'Te hace comprar solo porque los demás compran.',
+        'fool' => 'Se paga demasiado porque se espera que otro pague aún más. Funciona hasta que no llega nadie.',
+        'fool_hy' => 'Se paga demasiado porque se espera que otro pague aún más.',
+    ],
+    'again' => 'Jugar otra vez',
+    'again_say' => 'Puede estallar otra semana.',
+
+    'alt' => [
+        'start' => 'Cuatro amigos miran al cielo con alegría, dos de ellos con el móvil en la mano; encima flota una burbuja enorme con una moneda que lleva un cometa',
+        'pop' => 'La burbuja estalla: la moneda está en el suelo, caen otras más pequeñas y los cuatro amigos no se lo pueden creer',
+        'who' => 'Un hombre con traje celebra junto a un saco lleno de monedas de zeds; enfrente, tres personas tienen cada una su moneda Cometa y nada más',
+        'end' => 'Una chica piensa entre dos cosas: a un lado, una panadería con monedas en la puerta; al otro, una burbuja con una moneda Cometa dentro',
+    ],
+];

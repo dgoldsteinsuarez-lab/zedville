@@ -1,0 +1,106 @@
+<?php
+
+// « La bulle » : une monnaie numérique qui ne fait rien monte chaque semaine, jusqu'à ce qu'elle éclate (App\Support\Bubble).
+// _hy : ce que lit une classe hybride, dans les deux langues, à la place du texte plus long.
+return [
+    'start' => 'Tout le monde parle de Comète',
+    'start_sub' => 'C’est une nouvelle monnaie numérique. Elle ne sert à rien : elle vaut seulement ce qu’un autre veut bien payer.',
+    'start_sub_hy' => 'C’est une nouvelle monnaie numérique : elle vaut seulement ce qu’un autre veut payer.',
+    'start_have' => 'Tu as :zeds fictifs. Que vas-tu faire ?',
+    'go' => 'Continuer',
+
+    'week' => 'Semaine :n',
+    'price' => '1 Comète vaut',
+    'chart' => 'Prix de Comète chaque semaine : :all.',
+    'have' => ['account' => 'Sur ton compte', 'coin' => 'En Comète'],
+    'do' => ['buy' => 'Acheter :zeds', 'sell' => 'Tout vendre', 'wait' => 'Attendre'],
+    'ad' => 'Publicité',
+    'stranger' => 'Numéro inconnu',
+    'chat' => [
+        'new' => 'Comète sort aujourd’hui. J’en ai déjà, et toi ?',
+        'cousin' => 'Mon cousin a mis :from il y a une semaine. Il a déjà :to !',
+        'singer' => 'Moi, j’ai déjà Comète. Qu’est-ce que tu attends ?',
+        'scam' => 'Envoie-moi :zeds et dans une semaine je te rends le double. Garanti.',
+        'loan' => 'Mon voisin a fait un emprunt pour en acheter plus.',
+        'different' => 'Cette fois, c’est différent : ça ne peut pas baisser !',
+        'work' => 'Avec Comète, plus besoin de travailler.',
+    ],
+    'scam_do' => ['send' => 'Envoyer :zeds', 'block' => 'Bloquer'],
+    'scam_out' => ['send' => 'Plus de réponse : tes :zeds ont disparu.', 'block' => 'Bien joué : personne ne peut garantir un gain.'],
+    'fallen' => 'La bulle a éclaté !',
+    'fallen_say' => 'Aujourd’hui, tout le monde veut vendre et personne ne veut acheter.',
+    'fallen_go' => 'Voir ce qu’il me reste',
+
+    'pop' => 'En un jour, de :from à :to',
+    'pop_rows' => ['began' => 'Tu as commencé avec', 'now' => 'Maintenant, tu as'],
+    'pop_say' => [
+        'in' => 'Tu as vu jusqu’à :top à l’écran. Un gain n’est pas à toi tant que tu n’as pas vendu.',
+        'in_hy' => 'Un gain n’est pas à toi tant que tu n’as pas vendu.',
+        'late' => 'Tu as acheté quand c’était déjà très cher, comme presque tout le monde. Et maintenant, personne ne veut de tes pièces.',
+        'late_hy' => 'Tu as acheté quand c’était déjà très cher, comme presque tout le monde.',
+        'out' => 'Tu as vendu à temps, mais c’était de la chance : personne ne savait quelle semaine elle éclaterait.',
+        'out_hy' => 'Tu as vendu à temps, et c’était de la chance.',
+        'never' => 'Tu n’as pas acheté et tu n’as rien perdu. C’est difficile quand tout le monde dit gagner.',
+        'never_hy' => 'Tu n’as pas acheté et tu n’as rien perdu.',
+    ],
+    'pop_scam' => 'Et la personne qui te « garantissait » le double a gardé :zeds.',
+
+    'who' => 'D’où vient l’argent de ceux qui ont gagné ?',
+    'who_opts' => ['sales' => 'De ce que Comète vend', 'later' => 'De ceux qui ont acheté après', 'bank' => 'D’une banque'],
+    'who_found' => ['right' => 'Oui : de ceux qui ont acheté après', 'wrong' => 'Non : de ceux qui ont acheté après'],
+    'who_say' => 'Comète ne vend rien. L’argent change juste de mains : ce que :few personnes gagnent, :many le perdent.',
+    'who_say_hy' => 'Ce que :few personnes gagnent, :many le perdent.',
+    'who_firm' => 'Une entreprise, elle, vend quelque chose : avec ce qu’elle gagne, elle peut payer tous ses propriétaires.',
+    'who_firm_hy' => 'Une entreprise vend quelque chose : tous ses propriétaires peuvent gagner.',
+
+    'signs' => 'Attention, ou bon signe ?',
+    'signs_opts' => ['bad' => 'Attention', 'good' => 'Bon signe'],
+    'signs_says' => [
+        'sure' => '« Tu doubles ton argent en une semaine, garanti. »',
+        'accounts' => '« Nous vendons du pain dans 20 villes et tu peux voir nos comptes. »',
+        'hurry' => '« Achète aujourd’hui : demain, il sera trop tard. »',
+        'famous' => '« Une chanteuse célèbre le recommande. »',
+        'lose' => '« Tu peux perdre une partie de ton argent. »',
+    ],
+    'signs_why' => [
+        'sure' => 'Personne ne peut garantir un gain.',
+        'accounts' => 'On voit comment elle gagne de l’argent.',
+        'hurry' => 'On te presse pour que tu ne réfléchisses pas.',
+        'famous' => 'Les célébrités sont souvent payées pour le dire.',
+        'lose' => 'C’est vrai, et on te prévient avant.',
+    ],
+    'real' => 'Dans le monde réel',
+    'signs_real' => 'En 2022, une personne très célèbre aux États-Unis a accepté de payer 1,26 million de dollars : elle avait fait la publicité d’une cryptomonnaie sans dire qu’elle était payée pour ça.',
+    'signs_real_hy' => 'En 2022, une personne célèbre a payé 1,26 million de dollars pour ne pas avoir dit qu’une publicité était payée.',
+
+    'past' => 'C’est vraiment arrivé',
+    'past_says' => [
+        'sea' => 'À Londres, les actions de la Compagnie des mers du Sud sont passées de 1 000 livres à moins de 200.',
+        'sea_hy' => 'Une compagnie de Londres est passée de 1 000 livres à moins de 200.',
+        'web' => 'Les entreprises d’internet et de technologie des États-Unis ont perdu 78 % en bourse. Il leur a fallu 15 ans pour s’en remettre.',
+        'web_hy' => 'Les entreprises d’internet des États-Unis ont perdu 78 % en bourse.',
+        'coin' => 'La cryptomonnaie LUNA est passée de 80 dollars à presque rien en une semaine.',
+    ],
+    'past_bitcoin' => 'De 2015 à 2022, environ 3 personnes sur 4 qui ont acheté des bitcoins avec une application ont probablement perdu de l’argent.',
+    'past_bitcoin_hy' => 'De 2015 à 2022, environ 3 acheteurs de bitcoins sur 4 ont probablement perdu de l’argent.',
+
+    'end' => 'Si tu ne comprends pas comment ça gagne de l’argent, n’y mets pas le tien',
+    'end_say' => 'Une entreprise vend quelque chose. Une bulle ne monte que tant que de nouvelles personnes arrivent.',
+    'end_say_hy' => 'Une bulle ne monte que tant que de nouvelles personnes arrivent.',
+    'ideas' => ['fomo' => 'FOMO : la peur de rater quelque chose', 'fool' => 'La théorie du plus grand fou'],
+    'ideas_say' => [
+        'fomo' => 'Elle te fait acheter juste parce que les autres achètent. Si tu sens qu’on te presse, attends un jour.',
+        'fomo_hy' => 'Elle te fait acheter juste parce que les autres achètent.',
+        'fool' => 'On paie trop cher parce qu’on espère qu’un autre paiera encore plus. Ça marche jusqu’à ce que plus personne n’arrive.',
+        'fool_hy' => 'On paie trop cher parce qu’on espère qu’un autre paiera encore plus.',
+    ],
+    'again' => 'Rejouer',
+    'again_say' => 'Elle peut éclater une autre semaine.',
+
+    'alt' => [
+        'start' => 'Quatre amis regardent en l’air avec joie, deux d’entre eux le téléphone à la main ; au-dessus d’eux flotte une énorme bulle avec une pièce qui porte une comète',
+        'pop' => 'La bulle éclate : la pièce est par terre, d’autres plus petites tombent et les quatre amis n’en reviennent pas',
+        'who' => 'Un homme en costume fait la fête à côté d’un sac plein de pièces de zeds ; en face, trois personnes ont chacune leur pièce Comète et rien d’autre',
+        'end' => 'Une fille réfléchit entre deux choses : d’un côté, une boulangerie avec des pièces devant la porte ; de l’autre, une bulle avec une pièce Comète dedans',
+    ],
+];

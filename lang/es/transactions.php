@@ -56,6 +56,11 @@ return [
         'Fixed-term deposit ended' => 'Fin del depósito, con sus intereses',
         'Fixed-term deposit cancelled' => 'Depósito cancelado antes de tiempo, sin intereses',
         'Transfer from your Emergency Fund' => 'Transferencia desde tu fondo de emergencia',
+        // las inversiones (App\Services\Investments)
+        'Investments: purchase' => 'Inversiones: compra',
+        'Investments: sale' => 'Inversiones: venta',
+        'Investments: dividends' => 'Inversiones: dividendos',
+        'Investments: prize for spreading them' => 'Inversiones: premio por repartirlas',
         'Transfer from your Money Market Account' => 'Transferencia desde tu cuenta remunerada',
         'Opening deposit' => 'Ingreso inicial',
         'Monthly transfer from your current account' => 'Transferencia periódica desde tu cuenta corriente',

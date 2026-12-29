@@ -75,6 +75,9 @@ class NotificationText
                     ? $text('donation', ['amount' => zeds($source->amount), 'name' => ct('activities', $source->npo_name)]) : null;
             case 'present_received':
                 return $source instanceof \App\Models\User ? $text('present', ['name' => $source->display_name]) : null;
+            // the piece of news that moves the prices, by its key (App\Services\Investments)
+            case 'market_news':
+                return [__('notifications.market_title'), isset(MarketNews::SOURCES[$body]) ? __("invest.stories.$body.title") : null];
             case 'petition_submitted':
                 return $source instanceof \App\Models\Petition ? $text('petition', ['title' => $source->title]) : null;
             case 'petition_signed':

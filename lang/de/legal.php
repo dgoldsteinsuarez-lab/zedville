@@ -79,7 +79,7 @@ return [
                     ['Was', 'Wofür', 'Wie lange'],
                     ['Vorname, Spitzname, Schul-E-Mail, Klasse, Sprache und ein Passwort, das niemand lesen kann', 'Zum Anmelden und damit jede Person ihre Stadt in ihrer Sprache sieht', 'Bis die Schule das Konto löscht oder, bei Schülerinnen und Schülern, :student_months Monate ohne Anmeldung'],
                     ['Antworten, Ergebnisse, Punkte und Abzeichen', 'Damit die Lernenden und ihre Tutoren den Fortschritt sehen', 'So lange wie das Konto'],
-                    ['Was jemand mit dem Geld der Stadt macht, das nicht echt ist (Konten, Einkäufe, Spenden, Kredite), und eine Umfrage über Essen, Verkehrsmittel und Freizeit, deren Antworten auch erfunden sein dürfen', 'Die Simulation', 'So lange wie das Konto'],
+                    ['Was jemand mit dem Geld der Stadt macht, das nicht echt ist (Konten, Einkäufe, Spenden, Kredite, Geldanlagen), und eine Umfrage über Essen, Verkehrsmittel und Freizeit, deren Antworten auch erfunden sein dürfen', 'Die Simulation', 'So lange wie das Konto'],
                     ['Petitionen, Unterschriften und Stimmen', 'Das Leben der Stadt. Ein Tutor liest jede Petition, bevor die Klasse sie sieht, und Abstimmungen sind geheim', 'So lange wie das Konto'],
                     ['Wie sich jemand heute fühlt, falls die Schule die Frage erlaubt und die Person antworten möchte', 'Damit die Person auf ihren Monat zurückblicken kann', 'Dieser Monat und die :mood_months davor'],
                     ['Das Datum jeder Anmeldung, mit der Internetadresse (IP) und dem Browser des Geräts', 'Sicherheit: Zedville meldet jede Anmeldung von einem neuen Gerät', 'Adresse und Browser :login_days Tage, das Datum :student_months Monate'],
