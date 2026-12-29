@@ -85,7 +85,7 @@
 .zvcal-error { margin: 10px 0 0; color: #B42318; font-size: 13px; font-weight: 600; }
 .zvcal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
 .zvcal-screens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.zvcal-screens a { text-decoration: none; }
+.zvcal-screens a { display: inline-flex; align-items: center; text-decoration: none; }
 @media (max-width: 760px) {
     /* a phone: the days' activities as dots, as the students' one; adding from the button above */
     .zvcal--admin button.zvcal-pill { width: 10px; }
@@ -306,7 +306,7 @@
                 @endforeach
             </select>
             <div class="zvcal-screens" x-show="chooser.class_id">
-                <template x-for="screen in screens" :key="screen[0]">
+                <template x-for="screen in screens()" :key="screen[0]">
                     <a class="zvcal-small" :href="screenUrl(screen[1])" x-text="screen[0]"></a>
                 </template>
             </div>
@@ -430,9 +430,9 @@ window.zvAdminCalendarConfig = {{ \Illuminate\Support\Js::from($calendar + [
         ['Money Factory', route('admin.money-factory')],
         ['Language activities (hybrid)', route('admin.hybrid.activities')],
         ['Referendums', route('admin.referendum.index')],
-        ['Holistonomy games', route('admin.learning.index', 'games')],
-        ['Language School', route('admin.learning.index', 'talks')],
-        ['Discover the city', route('admin.learning.index', 'city')],
+        // [name, link, the levels that have it]: the investments, for example, begin in the Intermediate
+        ...collect(\App\Http\Controllers\Admin\LearningActivityController::NAMES)->map(fn ($name, $section) => [$name, route('admin.learning.index', $section),
+            \App\Models\GradeLevel::whereBetween('sort_order', \App\Http\Controllers\Admin\LearningActivityController::SECTIONS[$section])->pluck('id')->map(fn ($id) => (int) $id)->all()])->values()->all(),
     ],
 ]) }};
 
@@ -469,7 +469,10 @@ function zvAdminCalendar(config) {
         // «+ Add activity»: the class, then its level's screens (or a notice)
         showChooser: false,
         chooser: { date: null, class_id: '' },
-        screens: config.screens,
+        screens() {
+            const cls = this.classes.find((c) => c.id === Number(this.chooser.class_id));
+            return config.screens.filter((screen) => !screen[2] || (cls && screen[2].includes(cls.level)));
+        },
         removeId: null,
         removeCode: '',
         typed: '',

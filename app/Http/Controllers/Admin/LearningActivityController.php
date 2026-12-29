@@ -37,6 +37,9 @@ class LearningActivityController extends Controller
     /** The sections and the levels (sort_order) each is for. */
     public const SECTIONS = ['games' => [1, 5], 'maths' => [1, 3], 'talks' => [1, 5], 'city' => [1, 5], 'invest' => [3, 5], 'pisa' => [1, 5], 'economics' => [4, 5]];
 
+    /** What the menu by level and the calendar's «+ Add activity» call them: one list, so that neither forgets one. */
+    public const NAMES = ['games' => 'Holistonomy games', 'maths' => 'Maths', 'talks' => 'Language School', 'city' => 'Discover the city', 'invest' => 'Investments', 'pisa' => 'PISA practice', 'economics' => 'Economics (IB)'];
+
     /** What each kind of activity is called on the screen. */
     public const KINDS = ['graphs' => 'Graphs', 'game' => 'Holistonomy game', 'maths' => 'Maths', 'pisa' => 'PISA practice', 'talk' => 'Language School', 'city' => 'Discover the city', 'invest' => 'Investments', 'task' => 'FinHero task', 'library' => 'Library'];
 

@@ -55,7 +55,7 @@
                     <li class="nav-item {{ $here('admin/finhero/activities*', 'admin/education/monthly-budget-activity*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/finhero/activities')) }}"><span class="navTxt">FinHero tasks</span></a></li>
                     <li class="nav-item {{ $here('admin/finhero/task-activities*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/finhero/task-activities')) }}"><span class="navTxt">Library</span></a></li>
                     {{-- the Holistonomy games, the maths, the Language School, the visits to the city, the investments, the PISA practice and the IB economics, several at a time (Admin\LearningActivityController, 2026-12-25) --}}
-                    @foreach (['games' => 'Holistonomy games', 'maths' => 'Maths', 'talks' => 'Language School', 'city' => 'Discover the city', 'invest' => 'Investments', 'pisa' => 'PISA practice', 'economics' => 'Economics (IB)'] as $section => $sectionName)
+                    @foreach (\App\Http\Controllers\Admin\LearningActivityController::NAMES as $section => $sectionName)
                         @php [$from, $to] = \App\Http\Controllers\Admin\LearningActivityController::SECTIONS[$section]; @endphp
                         @if ((int) $level->sort_order >= $from && (int) $level->sort_order <= $to)
                             <li class="nav-item {{ $here('admin/learning/' . $section) ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.learning.index', $section)) }}"><span class="navTxt">{{ $sectionName }}</span></a></li>

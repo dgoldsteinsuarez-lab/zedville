@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\Admin\LearningActivityController;
 use App\Models\Grade;
 use App\Models\GradeLevel;
 use App\Models\SchoolClass;
@@ -61,6 +62,25 @@ class AdminCalendarTest extends TestCase
             ['Where has this banknote been?', 'easy', '2026-11-02', '2026-11-30', true, 'Class 6B']],
             array_map(fn ($row) => [$row['title'], $row['source'], $row['start'], $row['last'], $row['required'], $row['class']], $rows));
         $this->assertSame(['Class 6A', 'Class 6B'], array_column($response->viewData('calendar')['classes'], 'name'));
+    }
+
+    /** «+ Add activity» lists the screens of the class's level, the same ones as the menu: the investments were missing (2026-12-29). */
+    public function test_add_activity_offers_the_screens_of_the_level_menu(): void
+    {
+        $page = $this->actingAs(User::factory()->create(['role' => 1]))->withSession(['selected_school' => '1'])
+            ->get('/admin/calendar')->assertOk()->getContent();
+        $this->assertSame(1, preg_match("/zvAdminCalendarConfig = JSON\.parse\('(.+?)'\)/", $page, $found));
+        $screens = collect(json_decode(json_decode('"' . $found[1] . '"'), true)['screens'])->keyBy(0);
+        $ids = fn (string ...$names) => GradeLevel::whereIn('name', $names)->orderBy('id')->pluck('id')->all();
+
+        $this->assertSame(array_keys(LearningActivityController::SECTIONS), array_keys(LearningActivityController::NAMES));
+        foreach (LearningActivityController::NAMES as $section => $name) {
+            $this->assertSame(route('admin.learning.index', $section), $screens[$name][1]);
+        }
+        $this->assertEqualsCanonicalizing($ids('Intermediate', 'Advance', 'Advance Economist'), $screens['Investments'][2]);
+        $this->assertEqualsCanonicalizing($ids('Junior', 'Rookie', 'Intermediate'), $screens['Maths'][2]);
+        $this->assertCount(5, $screens['Holistonomy games'][2]);
+        $this->assertCount(2, $screens['Library']);
     }
 
     public function test_after_a_change_the_page_gets_the_activities_again(): void
