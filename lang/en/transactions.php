@@ -121,5 +121,6 @@ return [
     // a Required activity not done in time (App\Services\ActivityFineService)
     'fine' => 'Fine: activity not done – :activity',
     'monthly_plan' => 'Monthly plan: :name',
+    'monthly_purchase' => 'Monthly purchase: :name',
     'currency_exchange' => 'Currency exchange: :amount',
 ];

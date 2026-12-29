@@ -259,7 +259,7 @@ class AutomationCoursesTest extends TestCase
         // with an hour a month, the two years have the twenty-one
         $this->assertCount(count(PisaRounds::all()), array_unique(array_merge($rounds(AutomationCourses::FIRST, 60), $rounds(AutomationCourses::PISA, 60))));
         // fewer Spending activities, and never more than two of the three in a month
-        $this->assertSame([4, 2, 2, 1], array_map(fn ($course) => count(array_filter($this->months(2, $course, 30), fn ($month) => $month[0]['activity'])), array_keys($counts)));
+        $this->assertSame([2, 2, 2, 1], array_map(fn ($course) => count(array_filter($this->months(2, $course, 30), fn ($month) => $month[0]['activity'])), array_keys($counts)));
     }
 
     /** «La Automation puedes hacer cada 3 meses y algunas en optativas»: the Language School's conversations. */

@@ -90,12 +90,12 @@ class SpendingAutomationTest extends TestCase
                     $this->assertFalse($month['activity'] && (int) substr($month['month'], 5) === $end);
                 }
                 $activities = $months->pluck('activity')->filter();
-                $this->assertCount(4, $activities);
+                $this->assertCount(2, $activities); // from the sixth month on, a purchase that the bank repeats (MonthlyPurchaseTest)
                 $this->assertSame(1, $activities->where('type', 'high')->count());
                 $this->assertCount(3, $months->pluck('npo')->filter()->pluck('name')->unique());
                 $used = array_merge($used, $activities->pluck('title')->all());
             }
-            $this->assertCount(12, array_unique($used), 'no activity twice in the three plans');
+            $this->assertCount(6, array_unique($used), 'no activity twice in the three plans');
         }
     }
 
@@ -104,7 +104,7 @@ class SpendingAutomationTest extends TestCase
         $when = fn (int $plan, int $start, string $title) => optional(SpendingAutomation::months($plan, Carbon::create(2027, $start, 1), $start, 12)
             ->first(fn ($m) => optional($m['activity'])->title === $title))['month'];
 
-        $this->assertSame('2027-09', $when(1, 4, 'Back to School'));
+        $this->assertSame('2027-10', $when(1, 9, 'Back to School'));
         $this->assertSame('2027-05', $when(2, 4, 'Beach Day'));
         $this->assertNull($when(2, 9, 'Beach Day'));   // October, December...: another one instead
         $this->assertSame('2027-11', $when(3, 10, 'Cosy Winter'));
@@ -412,7 +412,7 @@ class SpendingAutomationTest extends TestCase
                         $this->assertArrayHasKey($code, $all, "$level, month $n");
                     }
                 }
-                $this->assertLessThanOrEqual(30, AutomationActivities::minutes($all, $others, in_array($n, [2, 4, 6, 8]), $n === 1), "$level, month $n");
+                $this->assertLessThanOrEqual(30, AutomationActivities::minutes($all, $others, in_array($n, [2, 4]), $n === 1), "$level, month $n");
             }
             $this->assertSame([], AutomationActivities::month($order, 11));
         }

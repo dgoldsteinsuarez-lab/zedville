@@ -84,10 +84,10 @@ class LearningActivitiesTest extends TestCase
         $rookies = $this->classAt();
         $rookie = $this->student($rookies);
         $keys = fn ($page) => $page->viewData('games')->pluck('key')->all();
-        $this->assertSame(['game-domino', 'game-routes', 'game-pact', 'game-hours', 'game-cost', 'game-later', 'game-machines'], $keys($this->actingAs($rookie)->get(route('holistonomy.index'))->assertOk()->assertSee('Trade routes')->assertDontSee('Behind a share')));
+        $this->assertSame(['game-domino', 'game-routes', 'game-pact', 'game-hours', 'game-cost', 'game-monthly', 'game-later', 'game-machines'], $keys($this->actingAs($rookie)->get(route('holistonomy.index'))->assertOk()->assertSee('Trade routes')->assertDontSee('Behind a share')));
 
         $this->give($rookies, 'game-tariff');
-        $this->assertSame(['game-domino', 'game-routes', 'game-tariff', 'game-pact', 'game-hours', 'game-cost', 'game-later', 'game-machines'], $keys($this->get(route('holistonomy.index'))->assertSee('Open or protect?')));
+        $this->assertSame(['game-domino', 'game-routes', 'game-tariff', 'game-pact', 'game-hours', 'game-cost', 'game-monthly', 'game-later', 'game-machines'], $keys($this->get(route('holistonomy.index'))->assertSee('Open or protect?')));
 
         $this->assertCount(13, $keys($this->actingAs($this->student($this->classAt('Advance')))->get(route('holistonomy.index'))));
     }
@@ -96,12 +96,12 @@ class LearningActivitiesTest extends TestCase
     {
         foreach (self::LOCALES as $locale) {
             $student = $this->student($this->classAt('Intermediate', ['default_language' => $locale]));
-            foreach (Learning::all('game') as $key => $game) {
+            foreach (array_diff_key(Learning::all('game'), ['game-monthly' => 1]) as $key => $game) {
                 $this->actingAs($student)->get(Learning::url($key))->assertOk()->assertSee(__('learning.names.' . $key, [], $locale));
             }
         }
         $student = $this->student($this->classAt('Intermediate', ['default_language' => 'es', 'language_level' => 'hybrid']));
-        foreach (Learning::all('game') as $key => $game) {
+        foreach (array_diff_key(Learning::all('game'), ['game-monthly' => 1]) as $key => $game) {
             $this->actingAs($student)->get(Learning::url($key))->assertOk()->assertSee(__('learning.names.' . $key, [], 'es'));
         }
         $this->get('/holistonomy/unknown')->assertNotFound();
@@ -118,7 +118,7 @@ class LearningActivitiesTest extends TestCase
                 }
                 $this->assertNotEmpty(Learning::url($key), $key);
                 $this->assertGreaterThan(0, $one->needs, $key);
-                if ($one->kind === 'game') {
+                if ($one->kind === 'game' && $key !== 'game-monthly') { // that one is the bank's (MonthlyPurchaseTest)
                     $this->assertGreaterThanOrEqual($one->needs, count(Learning::pieces($key)), $key);
                 }
                 $this->assertLessThanOrEqual(40, strlen($key), 'learning_progress.activity');

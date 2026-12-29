@@ -198,6 +198,9 @@ class BankTransferService
 
                 return app(DonationService::class)->pay($transfer, $sender, $senderBank, $amount);
             }
+            if ($transfer->kind === MonthlyPurchase::KIND) {
+                return app(MonthlyPurchase::class)->pay($transfer, BankAccount::whereKey($senderId)->lockForUpdate()->first(), $amount);
+            }
 
             $found = $this->findAccount($transfer->account_number);
             if (!$found || !self::sameName($transfer->beneficiary_name, $found[0]->student_name)) {

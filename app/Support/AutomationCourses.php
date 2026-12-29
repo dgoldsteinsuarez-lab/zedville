@@ -60,8 +60,12 @@ class AutomationCourses
         ],
     ];
 
-    /** The months of the course (1 is its first) with a Spending activity: ten minutes that the PISA courses give to PISA. */
-    private const SPENDING = [self::FIRST => [2, 4, 6, 8], self::PISA => [2, 6], self::ONLY => [4, 8], self::HALF => [3]];
+    /**
+     * The months of the course (1 is its first) with a Spending activity: ten minutes that the PISA courses give to PISA. In a
+     * first year, the ones of months 6 and 8 are one purchase that the bank repeats (Daniel, 2026-12-29; App\Services\MonthlyPurchase):
+     * it is set up in month 6 with the game «A treat every month», and month 8 has a game more.
+     */
+    private const SPENDING = [self::FIRST => [2, 4], self::PISA => [2, 6], self::ONLY => [4, 8], self::HALF => [3]];
 
     /** The months with a donation, each time another cause: whoever has no monthly donation sets it up; whoever has one may move it. */
     private const DONATIONS = [1, 5, 9];
@@ -139,9 +143,9 @@ class AutomationCourses
                 3 => ['task:task_2' => 30, 'library:lib_junior_3' => 30, 'learn:game-later' => 30, 'learn:talk-match' => 0, 'learn:pisa-budget' => 45, self::LONDON => 60, self::TOKYO => 60, 'learn:maths-unit' => 60, self::MATCH => 0, self::FRIEND => 0],
                 4 => ['learn:maths-round' => 30, self::BASKET => 30, self::FRIEND => 0, 'library:lib_junior_4' => 45, 'task:task_19' => 45, 'learn:pisa-prices' => 60, self::TOKYO => 0, self::ALPS => 0, self::CANADA => 0, 'learn:news-bias-1' => 30],
                 5 => ['library:lib_junior_5' => 30, 'task:task_31' => 30, 'learn:maths-percent' => 30, self::ALPS => 30, self::CANADA => 30, 'learn:maths-discount' => 45, 'learn:game-domino' => 45, 'task:task_21' => 60, self::MATCH => 60, 'learn:talk-jacket' => 0, 'learn:maths-part' => 0, self::FRIEND => 0],
-                6 => ['learn:maths-interest' => 30, 'learn:game-hours' => 30, 'learn:talk-account' => 0, 'library:lib_junior_6' => 45, 'learn:maths-goal' => 45, 'learn:pisa-saving' => 60, self::FRIEND => 60, self::BASKET => 0, self::CANADA => 0, self::FAKE => 0],
+                6 => ['learn:game-monthly' => 30, 'learn:maths-interest' => 30, 'learn:game-hours' => 30, 'learn:talk-account' => 0, 'library:lib_junior_6' => 45, 'learn:maths-goal' => 45, 'learn:pisa-saving' => 60, self::FRIEND => 60, self::BASKET => 0, self::CANADA => 0, self::FAKE => 0],
                 7 => ['library:lib_junior_7' => 30, self::CHARGES => 0, 'learn:game-pact' => 30, 'task:task_24' => 45, 'learn:maths-statement' => 60, self::BASKET => 60, 'library:lib_rookie_4' => 0, self::FRIEND => 0, self::FAKE => 0, self::HISTORY => 0, 'learn:news-line-1' => 30],
-                8 => ['task:task_4' => 30, 'library:lib_junior_8' => 30, 'learn:pisa-bills' => 60, 'learn:game-cost' => 45, self::PRICES => 0, 'library:lib_rookie_5' => 60, 'learn:talk-lost' => 0, self::MATCH => 0, self::BASKET => 0, self::FRIEND => 0],
+                8 => ['task:task_4' => 30, 'library:lib_junior_8' => 30, 'learn:pisa-bills' => 45, 'learn:game-cost' => 30, self::PRICES => 0, 'library:lib_rookie_5' => 60, 'learn:talk-lost' => 0, self::MATCH => 0, self::BASKET => 0, self::FRIEND => 60],
                 9 => ['library:lib_junior_9' => 30, self::HISTORY => 30, self::FAKE => 30, 'learn:game-machines' => 30, 'learn:talk-fraud' => 0, 'library:lib_int_8' => 45, 'learn:pisa-pin' => 45, 'learn:maths-vat' => 60, self::MATCH => 60, self::BASKET => 0, self::NEW_YORK => 0, self::LONDON => 0],
                 10 => ['library:lib_junior_10' => 30, 'learn:maths-currency' => 30, self::JOURNEY => 30, self::GIFT => 30, 'learn:maths-pisa' => 45, 'learn:game-routes' => 60, 'task:task_32' => 0, self::BASKET => 60, self::MATCH => 0, self::LONDON => 0, self::PRICES => 0, 'learn:news-bias-2' => 30],
             ],
@@ -162,11 +166,11 @@ class AutomationCourses
                 3 => ['task:task_2' => 30, 'library:task_2' => 30, 'task:task_19' => 30, 'learn:pisa-prices' => 45, self::PRICES => 45, 'learn:talk-party' => 0, 'learn:maths-unit' => 60, 'learn:game-domino' => 60, 'library:lib_rookie_3' => 0, self::PARIS => 0],
                 4 => ['library:task_3' => 30, 'task:task_25' => 30, self::TOKYO => 45, self::LONDON => 45, self::MATCH => 45, 'learn:pisa-saving' => 60, 'learn:maths-goal' => 0, 'library:lib_rookie_2' => 0, self::FRIEND => 0],
                 5 => ['task:task_3' => 30, 'library:task_4' => 30, 'learn:maths-part' => 30, 'learn:maths-discount' => 45, self::ALPS => 45, self::CANADA => 45, 'learn:pisa-secondhand' => 60, self::BASKET => 0, 'task:task_21' => 0, 'learn:news-bias-1' => 30],
-                6 => ['library:task_6' => 30, 'learn:game-hours' => 30, 'learn:talk-jacket' => 0, 'learn:maths-vat' => 45, self::FAKE => 45, self::JOURNEY => 45, 'learn:pisa-invoices' => 60, 'task:task_20' => 0, self::FRIEND => 0],
+                6 => ['library:task_6' => 30, 'learn:game-monthly' => 30, 'learn:game-hours' => 30, 'learn:talk-jacket' => 0, 'learn:maths-vat' => 45, self::FAKE => 45, self::JOURNEY => 45, 'learn:pisa-invoices' => 60, 'task:task_20' => 0, self::FRIEND => 0],
                 7 => ['library:task_8' => 30, 'learn:maths-statement' => 30, self::CHARGES => 30, 'library:lib_rookie_4' => 45, self::BASKET => 45, 'library:lib_rookie_5' => 60, 'learn:game-routes' => 0, 'task:task_24' => 0, 'task:task_23' => 0, 'learn:news-line-1' => 30],
-                8 => ['task:task_4' => 30, 'library:task_7' => 30, self::FRIEND => 30, 'learn:pisa-bills' => 45, 'learn:pisa-print' => 60, 'learn:talk-match' => 0, self::MATCH => 0, self::BASKET => 0, self::HISTORY => 0, self::PRICES => 0],
+                8 => ['task:task_4' => 30, 'library:task_7' => 30, 'learn:game-cost' => 30, self::FRIEND => 30, 'learn:pisa-bills' => 45, 'learn:pisa-print' => 60, 'learn:talk-match' => 0, self::MATCH => 0, self::BASKET => 0, self::HISTORY => 0, self::PRICES => 0],
                 9 => ['task:task_32' => 30, self::PARIS => 30, self::NEW_YORK => 30, 'learn:game-pact' => 30, 'learn:talk-card' => 0, 'learn:maths-pisa' => 45, 'learn:pisa-phone' => 60, self::MATCH => 60, self::PRICES => 0, self::TOKYO => 0, self::JOURNEY => 0],
-                10 => ['learn:game-cost' => 60, 'learn:game-domino' => 0, 'learn:pisa-receipts' => 45, self::BASKET => 60, 'learn:game-machines' => 0, self::MATCH => 0, self::GIFT => 0, self::LONDON => 0, 'learn:news-bias-2' => 30],
+                10 => ['learn:game-routes' => 60, 'learn:game-domino' => 0, 'learn:pisa-receipts' => 45, self::BASKET => 60, 'learn:game-machines' => 0, self::MATCH => 0, self::GIFT => 0, self::LONDON => 0, 'learn:news-bias-2' => 30],
             ],
             self::PISA => [
                 1 => ['learn:pisa-statement' => 30, 'library:lib_rookie_1' => 30, self::FRIEND => 30, 'learn:game-later' => 45, 'task:task_22' => 60, self::MATCH => 60, 'learn:talk-account' => 0, self::BASKET => 0, 'task:task_24' => 0],

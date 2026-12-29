@@ -84,6 +84,7 @@ return [
     'donation_moved' => 'From now on, your donation goes to :name.',
     'donation_kept' => 'Your donation still goes to :name.',
     'donation_no_cancel' => 'The monthly donation can\'t be cancelled, but you can switch charity.',
+    'purchase_no_cancel' => 'Your monthly purchase runs until the end of the school year: you can change it for another one, but not cancel it.',
     'charity_closed' => 'That charity no longer takes donations: choose another one.',
     'fund_percent_saved' => 'Done: from your next salary, :percent% goes to your Emergency Fund.',
     // Zed Directo, the Intermediate's second bank (App\Services\ZedDirecto)

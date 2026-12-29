@@ -244,6 +244,7 @@
         </div>
         <div class="card-body small text-muted za-foot">
             The percentage is what a student spends of the salary that month: the bills, the Emergency Fund, the usual shopping, the donation already set up and the least of what the plan gives.
+            In a first year, students also set up a small purchase that repeats every month from month 6 (“A treat every month”, {{ collect(\App\Services\MonthlyPurchase::OPTIONS)->min(0) }} to {{ collect(\App\Services\MonthlyPurchase::OPTIONS)->max(0) }} Ƶ, their choice), which is not counted here.
             It is a guide: around 85–90% leaves little money in the account. The month's charity is marked in the bank, and students choose the one they want; whoever already donates is invited to switch.
         </div>
     </div>

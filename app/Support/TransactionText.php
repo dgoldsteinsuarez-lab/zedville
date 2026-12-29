@@ -53,6 +53,7 @@ class TransactionText
             '/^Entertainment: (?<items>.+?)(?<more> & more)?$/' => fn ($m) => __('transactions.entertainment', [
                 'items' => implode(', ', array_map(fn ($item) => ct('products', trim($item)), explode(', ', $m['items']))),
             ]) . (!empty($m['more']) ? ' ' . __('transactions.and_more') : ''),
+            '/^Monthly purchase: (?<name>.+)$/' => fn ($m) => __('transactions.monthly_purchase', ['name' => \App\Services\MonthlyPurchase::translated($m['name'])]),
             '/^Monthly plan: (?<name>.+)$/' => fn ($m) => __('transactions.monthly_plan', ['name' => \App\Models\WantsPlan::translatedName($m['name'])]),
             // the Money Factory (CurrencyExchangeService::lineText): "Currency exchange: 1,234.56 USD"
             '/^Currency exchange: (?<amount>[\d,]+(?:\.\d+)?) (?<code>[A-Z]{3})$/' => fn ($m) => __('transactions.currency_exchange', [

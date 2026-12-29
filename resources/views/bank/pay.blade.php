@@ -235,6 +235,8 @@
                         @if ($order->kind === \App\Services\DonationService::KIND)
                             {{-- the monthly donation can't be cancelled, only moved to another charity --}}
                             <a href="{{ route('bank.transfer', ['to' => 'donation']) }}" class="zb-copy" title="{{ __('bank_ui.donation_lock') }}"><span aria-hidden="true">🔒</span> {{ __('bank_ui.donation_change') }}</a>
+                        @elseif ($order->kind === \App\Services\MonthlyPurchase::KIND)
+                            <a href="{{ route('holistonomy.game', 'monthly') }}" class="zb-copy" title="{{ __('flash.purchase_no_cancel') }}"><span aria-hidden="true">🔁</span> {{ __('bank_ui.purchase_change') }}</a>
                         @else
                             <form method="POST" action="{{ route('bank.transfer_cancel', $order) }}">
                                 @csrf

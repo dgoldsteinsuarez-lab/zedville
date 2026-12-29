@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use App\Models\BankAccount;
 use App\Services\LearningActivities;
+use App\Services\MonthlyPurchase;
 use App\Support\Bubble;
 use App\Support\Cost;
 use App\Support\Dominoes;
@@ -15,6 +17,7 @@ use App\Support\Learning;
 use App\Support\Level;
 use App\Support\Machines;
 use App\Support\Mine;
+use App\Support\Monthly;
 use App\Support\Pact;
 use App\Support\Patents;
 use App\Support\PlacePicture;
@@ -23,6 +26,7 @@ use App\Support\Tariffs;
 use App\Support\TradeRoutes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 /**
  * Holistonomy: how everything in the economy is connected (Daniel, 2026-12-23: "Can you put a globe in the
@@ -56,6 +60,9 @@ class HolistonomyController extends Controller
     {
         $one = Learning::get('game-' . $game);
         abort_unless($one, 404);
+        if ($game === 'monthly' && (int) Auth::user()->role === 4 && !BankAccount::where('student_id', Auth::id())->exists()) {
+            return redirect()->route('bank.index'); // the bank pays for it: the account first
+        }
 
         return view('education.holistonomy.' . $game, ['one' => $one, 'state' => $this->activities->state(Auth::user(), $one->key)] + $this->{$game}());
     }
@@ -70,6 +77,22 @@ class HolistonomyController extends Controller
         $state = (int) $user->role === 4 ? $this->activities->piece($user, $key, $data['piece'], (bool) ($data['right'] ?? true)) : $this->activities->state($user, $key);
 
         return response()->json(['count' => $state->count, 'needs' => $state->needs, 'done' => $state->done, 'pieces' => $state->pieces]);
+    }
+
+    /** A treat every month: the bank gets the student's standing order, or its change, and with that the game is done. */
+    public function order(Request $request, MonthlyPurchase $purchases)
+    {
+        $one = Learning::get('game-monthly');
+        $user = Auth::user();
+        $state = $this->activities->state($user, $one->key);
+        abort_unless((int) $user->role === 4 && (in_array(Level::order($user), $one->levels, true) || $state->position), 403);
+        $data = $request->validate(['option' => ['required', Rule::in(array_keys(MonthlyPurchase::OPTIONS))]]);
+        $bank = BankAccount::where('student_id', $user->id)->firstOrFail();
+
+        [$what, $order] = $purchases->choose($user, $bank, $data['option']);
+        $state = $this->activities->piece($user, $one->key, 'end');
+
+        return response()->json(['count' => $state->count, 'needs' => $state->needs, 'done' => $state->done, 'result' => Monthly::result($what, $order), 'ok' => $what !== 'failed']);
     }
 
     /** The domino effect: the student chooses a product, sees what happens to it and guesses what falls next. */
@@ -128,6 +151,12 @@ class HolistonomyController extends Controller
     private function cost(): array
     {
         return ['game' => Cost::all(Auth::user(), Level::order(Auth::user()))];
+    }
+
+    /** A treat every month: a purchase that the bank repeats, chosen after seeing what it comes to. */
+    private function monthly(): array
+    {
+        return ['game' => Monthly::all(Auth::user())];
     }
 
     /** Now or later?: the student resists six offers and then governs a country for four years. */

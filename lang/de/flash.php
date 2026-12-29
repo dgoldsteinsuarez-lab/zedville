@@ -84,6 +84,7 @@ return [
     'donation_moved' => 'Ab jetzt geht deine Spende an „:name“.',
     'donation_kept' => 'Deine Spende geht weiter an :name.',
     'donation_no_cancel' => 'Die monatliche Spende kann nicht gelöscht werden, aber du kannst die Organisation wechseln.',
+    'purchase_no_cancel' => 'Dein monatlicher Kauf läuft bis zum Ende des Schuljahres: Du kannst etwas anderes wählen, ihn aber nicht löschen.',
     'charity_closed' => 'Diese Organisation nimmt keine Spenden mehr an: Wähle eine andere.',
     'fund_percent_saved' => 'Erledigt: Ab dem nächsten Gehalt gehen :percent % auf dein Notgroschen-Konto.',
     // Zed Directo, the Intermediate's second bank (App\Services\ZedDirecto)

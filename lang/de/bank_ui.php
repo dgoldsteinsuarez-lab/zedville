@@ -160,6 +160,7 @@ return [
     'donation_set' => 'Dauerauftrag einrichten',
     'donation_move_to' => 'Auf welche Organisation möchtest du sie umstellen?',
     'donation_change' => 'Organisation wechseln',
+    'purchase_change' => 'Wechseln',
     'donation_keep' => 'Bei :name bleiben',
     // the charity the class's automation is about this month (App\Services\DonationService::cause)
     'donation_cause' => 'Organisation des Monats',

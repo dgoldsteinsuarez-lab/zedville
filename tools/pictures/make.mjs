@@ -43,6 +43,8 @@ const out = {
     imachines: ['holistonomy/game-machines', ...ICON],
     ibubble: ['holistonomy/game-bubble', ...ICON],
     icost: ['holistonomy/game-cost', ...ICON],
+    imonthly: ['holistonomy/game-monthly', ...ICON],
+    y_start: ['holistonomy/monthly-start', ...PACT],
     k_scene: ['kiosk/scene', 2160, 900, 1440],   // the Kiosk of Civic Plaza, and the two that are its place on the map
     k_bias: ['kiosk/bias', ...ICON],
     k_line: ['kiosk/line', ...ICON],

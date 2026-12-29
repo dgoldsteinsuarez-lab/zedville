@@ -84,6 +84,7 @@ return [
     'donation_moved' => 'Désormais, ton don va à « :name ».',
     'donation_kept' => 'Ton don va toujours à :name.',
     'donation_no_cancel' => 'Le don mensuel ne peut pas être annulé, mais tu peux changer d\'association.',
+    'purchase_no_cancel' => 'Ton achat mensuel dure jusqu’à la fin de l’année scolaire : tu peux en changer, mais pas l’annuler.',
     'charity_closed' => 'Cette association n\'accepte plus de dons : choisis-en une autre.',
     'fund_percent_saved' => 'C\'est fait : à partir du prochain salaire, :percent % ira sur ton livret d\'épargne de précaution.',
     // Zed Directo, the Intermediate's second bank (App\Services\ZedDirecto)

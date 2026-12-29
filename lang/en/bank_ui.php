@@ -160,6 +160,7 @@ return [
     'donation_set' => 'Set up the donation',
     'donation_move_to' => 'Which charity do you want to move it to?',
     'donation_change' => 'Switch charity',
+    'purchase_change' => 'Change',
     'donation_keep' => 'Stay with :name',
     // the charity the class's automation is about this month (App\Services\DonationService::cause)
     'donation_cause' => 'This month\'s charity',

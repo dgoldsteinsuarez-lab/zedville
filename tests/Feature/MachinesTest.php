@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\BankAccount;
 use App\Models\LearningProgress;
 use App\Models\SchoolClass;
 use App\Models\User;
@@ -165,6 +166,9 @@ class MachinesTest extends TestCase
         // «when finishing an activity, the student should see a tap to go back to the main page of Holistonomia»: once over
         // the game and once at its end
         $student = $this->student();
+        // «A treat every month» needs an account to pay from
+        BankAccount::firstOrCreate(['student_id' => $student->id], ['sid' => 1, 'student_name' => $student->name, 'student_email' => $student->email,
+            'card_pin' => '1234', 'is_open_emergency_account' => 0, 'is_open_money_market_account' => 0]);
         foreach (Learning::all('game') as $key => $game) {
             $page = $this->actingAs($student)->get(Learning::url($key))->assertOk()->getContent();
             $this->assertSame(2, substr_count($page, '<a class="st-btn st-btn--soft" href="' . route('holistonomy.index') . '">'), $key);

@@ -280,6 +280,7 @@ class LegalPagesTest extends TestCase
         $this->assertNotNull(SchoolContract::sole()->ended_at);
 
         $this->travel(CleanPersonalData::KEEP['trace_years'])->years();
+        $this->travel(-1)->days(); // the clock goes on during the test: on the very day, a slow second would count
         $this->artisan('privacy:clean --write');
         $this->assertDatabaseCount('school_contracts', 1);
         $this->travel(2)->days();

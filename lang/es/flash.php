@@ -67,6 +67,7 @@ return [
     'donation_moved' => 'Desde ahora, tu donación va a «:name».',
     'donation_kept' => 'Tu donación sigue siendo para :name.',
     'donation_no_cancel' => 'La donación mensual no se puede cancelar, pero puedes cambiar de ONG.',
+    'purchase_no_cancel' => 'Tu compra mensual dura hasta el final del curso: puedes cambiarla por otra, pero no cancelarla.',
     'charity_closed' => 'Esa ONG ya no recibe donaciones: elige otra.',
     'fund_percent_saved' => 'Hecho: desde el próximo sueldo, el :percent % irá a tu fondo de emergencia.',
     // Zed Directo, the Intermediate's second bank (App\Services\ZedDirecto)

@@ -118,5 +118,6 @@ return [
     // a Required activity not done in time (App\Services\ActivityFineService)
     'fine' => "Amende : activité non faite – :activity",
     'monthly_plan' => 'Plan du mois : :name',
+    'monthly_purchase' => 'Achat mensuel : :name',
     'currency_exchange' => 'Change de devises : :amount',
 ];

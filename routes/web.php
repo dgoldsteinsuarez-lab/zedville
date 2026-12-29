@@ -230,6 +230,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/{game}', 'game')->where('game', '[a-z]+')->name('game');
         Route::post('/{game}/piece', 'piece')->where('game', '[a-z]+')->name('piece')->middleware('throttle:60,1');
+        Route::post('/monthly/order', 'order')->name('order')->middleware('throttle:20,1');
     });
     // the Kiosk of Civic Plaza: three newspapers and their tricks (Daniel, 2026-12-29)
     Route::controller(\App\Http\Controllers\Student\KioskController::class)->prefix('kiosk')->name('kiosk.')->group(function () {

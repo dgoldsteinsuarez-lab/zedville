@@ -118,5 +118,6 @@ return [
     // a Required activity not done in time (App\Services\ActivityFineService)
     'fine' => 'Strafgebühr: Aktivität nicht erledigt – :activity',
     'monthly_plan' => 'Monatsplan: :name',
+    'monthly_purchase' => 'Monatlicher Kauf: :name',
     'currency_exchange' => 'Geldwechsel: :amount',
 ];

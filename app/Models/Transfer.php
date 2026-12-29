@@ -25,7 +25,7 @@ class Transfer extends Model
         'frequency',
         // 2026-10-29 bank review: a scheduled or recurring one runs when it's
         // due, once per date (App\Services\BankTransferService::runDue)
-        'kind',        // transfer | bill
+        'kind',        // transfer | bill | donation | purchase
         'status',      // scheduled | done | failed | cancelled
         'next_run_at',
         'last_run_at',
@@ -48,11 +48,14 @@ class Transfer extends Model
         return $this->belongsTo(User::class);
     }
 
-    /** Who or where it goes, for the student: a bill's payee, a charity, one of their own accounts, or the friend's name. */
+    /** Who or where it goes, for the student: a bill's payee, a charity, their monthly purchase, one of their own accounts, or the friend's name. */
     public function targetLabel(?BankAccount $own): string
     {
         if ($this->kind === \App\Services\DonationService::KIND) {
             return (string) ct('activities', $this->beneficiary_name);
+        }
+        if ($this->kind === \App\Services\MonthlyPurchase::KIND) {
+            return \App\Services\MonthlyPurchase::translated($this->beneficiary_name);
         }
         if ($this->kind !== 'bill' && $own) {
             foreach (['current' => 'primary_savings_account_number', 'emergency' => 'emergency_fund_account_number', 'money_market' => 'money_market_account_number'] as $key => $column) {

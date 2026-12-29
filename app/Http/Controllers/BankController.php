@@ -275,6 +275,9 @@ class BankController extends Controller
         if ($transfer->kind === DonationService::KIND) {
             return redirect()->route('bank.transfer', ['to' => 'donation'])->with('error', __('flash.donation_no_cancel'));
         }
+        if ($transfer->kind === \App\Services\MonthlyPurchase::KIND) {
+            return redirect()->route('holistonomy.game', 'monthly')->with('error', __('flash.purchase_no_cancel'));
+        }
         if ($transfer->status === 'scheduled') {
             $transfer->update(['status' => 'cancelled', 'next_run_at' => null]);
         }
