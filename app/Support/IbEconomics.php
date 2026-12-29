@@ -22,7 +22,7 @@ class IbEconomics
         '2.1' => ['Demand', false, ['task:task_14', 'library:lib_economist_1']],
         '2.2' => ['Supply', false, ['task:task_14', 'library:lib_economist_1']],
         '2.3' => ['Competitive market equilibrium', false, ['learn:game-domino', 'library:lib_advance_6', 'library:lib_economist_1']],
-        '2.4' => ['Critique of the maximizing behaviour of consumers and producers', true, ['learn:pisa-print']], // a free trial that renews by itself: the default option
+        '2.4' => ['Critique of the maximizing behaviour of consumers and producers', true, ['learn:pisa-print', 'learn:game-later']], // a free trial that renews by itself: the default option; and present bias
         '2.5' => ['Elasticities of demand', false, ['library:lib_economist_2']],
         '2.6' => ['Elasticity of supply', false, ['library:lib_economist_2']],
         '2.7' => ['Role of government in microeconomics', false, ['task:task_18', 'library:lib_economist_4']],
@@ -36,7 +36,7 @@ class IbEconomics
         '3.3' => ['Macroeconomic objectives', false, ['task:task_9', 'task:task_11', 'library:lib_advance_4', 'library:lib_economist_5']],
         '3.4' => ['Economics of inequality and poverty', false, ['task:task_28', 'library:lib_advance_9', 'library:lib_economist_9']],
         '3.5' => ['Demand management: monetary policy', false, ['task:task_13', 'library:lib_advance_5', 'library:lib_economist_6']],
-        '3.6' => ['Demand management: fiscal policy', false, ['library:lib_advance_7', 'library:lib_economist_7']],
+        '3.6' => ['Demand management: fiscal policy', false, ['learn:game-later', 'library:lib_advance_7', 'library:lib_economist_7']], // the game: what an election does to a budget
         '3.7' => ['Supply-side policies', false, ['learn:game-hours']], // labour productivity and human capital
         '4.1' => ['Benefits of international trade', false, ['learn:game-routes', 'library:lib_economist_8']],
         '4.2' => ['Types of trade protection', false, ['learn:game-tariff', 'library:lib_economist_8']],

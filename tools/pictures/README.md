@@ -20,7 +20,7 @@ picture: the website only loads that picture (30 to 200 KB), never the 3D.
    | `wellbeing.txt` | `w_...`, one for each article of City Hall's Wellbeing Room (words: `lang/<language>/wellbeing.php`) | `wellbeing/<name without w_>`, and small in `<name>-s` |
    | `talks.txt` | `t_<conversation>_<1, 2 or 3>`, the three pictures of each conversation of the Language School, and `t_i_...`, the small things one chooses (words: `lang/<language>/talks.php`) | `language-school/<conversation>-<number>`, `language-school/i-...` |
    | `pact.txt` | `g_<name>`, the pictures of the game «The pact» (words: `lang/<language>/game_pact.php`), `g_till0`...`2`, the till that says how it goes, and `ipact`, the game in the menu | `holistonomy/pact-<name>`, `holistonomy/game-pact` |
-   | `future.txt` | «Think long term»: `h_<name>`, the pictures of «What is your hour worth?» (words: `lang/<language>/game_hours.php`), and `ihours`, the activity in the menu | `holistonomy/hours-<name>`, `holistonomy/game-hours` |
+   | `future.txt` | «Think long term»: `h_<name>`, the pictures of «What is your hour worth?» (words: `lang/<language>/game_hours.php`), and `ihours`, the activity in the menu; `l_<name>` and `ilater`, the ones of «Now or later?» (words: `game_later.php`; `l_good` and `l_bad` are the same country and the page lays one over the other by zones, `.zl-lasts` in later.blade.php: move something in one and it moves in both) | `holistonomy/hours-<name>`, `holistonomy/game-hours`, `holistonomy/later-<name>`, `holistonomy/game-later` |
    | `city-hall.txt` | `clerk`, the receptionist of City Hall (see below) | |
    | `piggy-banks.js` | `pigs`, the three glass piggy banks at fifteen levels, all in ten seconds | `piggy-banks/<pig>-<level>` |
 

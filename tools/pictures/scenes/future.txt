@@ -24,3 +24,32 @@ cam = { from: [0, 1.7, 9.4], at: [0, 1.72, 0], fov: 21, sun: [-6, 8, 9], sunI: 3
 //// ihours
 { const a = alarm(1.25, 7, 10, '#00A47D', { ink: '#14463A' }); a.rotation.y = -.16; a.position.set(-.42, 0, 0); s.add(a); const c = coin(.74); c.position.set(1.26, .74, 1.0); c.rotation.set(-.1, -.35, 0); s.add(c); }
 cam = { from: [0, 4.1, 14], at: [0, 1.5, 0], fov: 19.5, sun: [-6, 11, 9], sunI: 3.2, skyI: .9, sat: 1.16, clear: true };
+
+//// l_start
+homeRoom(s, '#FFE2BF', '#F4B98A', 2.0); { const k = clock(.5, 4, 15, { slice: 15, tint: '#FFD9A0', rim: '#E2734A' }); k.position.set(-1.5, 2.55, -2.84); s.add(k); }
+put(s, schoolDesk(4.9, 1.2, 1.0, undefined, WOOD('#F0CDA0', '#D9A872')), 0, .4);
+{ const p = dish(.42, '#7CC9E8'); put(p, cookie(.27), 0, 0, .4, 1, .035); put(s, p, -.98, .62, 0, 1, 1.0); }
+{ const p = dish(.52, '#7CC9E8'); put(p, cookie(.24), -.2, .04, .2, 1, .035); put(p, cookie(.24), .19, -.05, 1.4, 1, .035); const d = dome(.47, .6); d.position.y = .04; p.add(d); put(s, p, 1.12, .6, 0, 1, 1.0); }
+put(s, hourglass(3.3), 1.95, .35, .3, .23, 1.0);
+await crowd(s, [[who('nia', { hands: { r: [-.5, 1.13, .46, { dir: [-.5, 0, .85], palm: [0, -1, 0], curl: .25 }], l: [.24, 1.15, .4, { dir: [-.6, .1, .8], palm: [0, -1, 0], curl: .5 }] }, turn: [-.4, .2, .1], look: [-.015, -.014], brow: -.5, mouth: 'open' }), 0, -.5, 0, -.12]]);
+cam = { from: [0, 2.55, 8.8], at: [0, 1.74, -.2], fov: 17.6, sun: [-5, 7, 8], sunI: 2.8, skyI: .76, sat: 1.18 };
+
+//// l_bad
+cam = await countryL(s, 0);
+
+//// l_good
+cam = await countryL(s, 1);
+
+//// l_vote
+sky(s, -30); lawn(s, '#8FD07E', 90, 40, -6); cloud(s, -6.2, 8.2, -24, .8); cloud(s, 6.6, 8.6, -24, .9); [[-8.6, -5, 3.6, 0], [8.6, -5, 3.8, 1], [-10.2, -7.5, 3.4, 1], [10.4, -7.5, 3.3, 0]].forEach(([x, z, h, k]) => put(s, tree(h, k), x, z)); bx(s, 60, .06, 12, '#F0E2C8', 0, -.03, 2.2, .01);
+put(s, cityHall(), 0, -4.2, 0, 1.05); [-1, 1].forEach(k => put(s, lamp(3), k * 5.6, -.8));
+{ const st = G(); bx(st, 4.4, .34, 2.0, '#FFF6E6', 0, 0, 0, .04); bx(st, 4.5, .08, 2.1, '#00A47D', 0, .3, 0, .03); put(s, st, 0, -.3); bx(s, 1.5, .3, .9, '#FFF6E6', 0, .38, -.5, .03); put(s, lectern(), 0, .28, 0, .98, .38); [-1.7, 1.7].forEach((x, i) => { const f = G(); flag(f, 0, 0, 0, ['#F6B73C', '#4E8FD6'][i], 2.0); put(s, f, x, -.7, 0, 1.15, .38); }); }
+put(s, urn(), 3.35, 1.55, -.35, 1.35);
+await crowd(s, [[who('mei', { jacket: '#3F74BD', top: { color: '#FFFFFF' }, hands: { r: [-.62, 1.62, .12, { dir: [-.35, 1, .1], palm: [0, 0, 1], curl: .1 }], l: [.3, 1.02, .4, { dir: [0, -.2, 1], curl: .3 }] }, turn: [0, .06, 0], mouth: 'open' }), 0, -.42, 0, .68],
+  [who('ben', { hands: H.up }), -4.2, 2.4, 2.4], [who('grandma', { hands: H.front }), -2.75, 2.9, 2.7], [who('omar', { hands: H.wave }), -1.5, 3.3, 2.8], [who('lola', { hands: H.up }), 1.3, 3.2, -2.85],
+  [who('leo', { hands: { r: [-.3, 1.22, .36, { dir: [.1, .2, 1], palm: [0, -1, 0], curl: .5 }] }, turn: [.1, .1, 0] }), 2.55, 2.75, 1.55]]);
+cam = { from: [0, 3.4, 16.5], at: [0, 2.2, 0], fov: 23.5, sun: [-6, 10, 11], sunI: 3.1, skyI: .74, sat: 1.18 };
+
+//// ilater
+{ const h = hourglass(3.3); h.position.set(-.35, 0, 0); s.add(h); const c = dish(.98, '#7CC9E8'); c.position.set(1.42, 0, 1.15); s.add(c); const k = cookie(.72); k.position.set(1.42, .12, 1.15); k.rotation.y = .5; s.add(k); }
+cam = { from: [0, 4.6, 14], at: [.42, 1.6, 0], fov: 19.8, sun: [-6, 11, 9], sunI: 3.2, skyI: .9, sat: 1.16, clear: true };

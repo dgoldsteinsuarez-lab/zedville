@@ -7,6 +7,7 @@ use App\Services\LearningActivities;
 use App\Support\Dominoes;
 use App\Support\Hours;
 use App\Support\Hybrid;
+use App\Support\Later;
 use App\Support\Learning;
 use App\Support\Level;
 use App\Support\Mine;
@@ -117,5 +118,11 @@ class HolistonomyController extends Controller
     private function hours(): array
     {
         return ['game' => Hours::all(Auth::user(), Level::order(Auth::user()))];
+    }
+
+    /** Now or later?: the student resists six offers and then governs a country for four years. */
+    private function later(): array
+    {
+        return ['game' => Later::all(Level::order(Auth::user()))];
     }
 }
