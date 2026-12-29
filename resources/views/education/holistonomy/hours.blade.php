@@ -174,8 +174,8 @@
 </div>
 <style>
     /* what the hours go to: colours that are told apart with any sight (also in the drawing's small squares) */
-    .zh { --lessons: #2C5FC4; --study: #00936F; --extra: #FFB238; --work: #E07BA8; --sleep: #C3CEDC; --free: #E6EFEB; }
-    .zh .is-lessons { --c: var(--lessons); } .zh .is-study { --c: var(--study); } .zh .is-extra { --c: var(--extra); } .zh .is-work { --c: var(--work); } .zh .is-sleep { --c: var(--sleep); } .zh .is-free { --c: var(--free); }
+    .zh { --lessons: #2C5FC4; --study: #00936F; --extra: #FFB238; --sleep: #C3CEDC; --free: #E6EFEB; }
+    .zh .is-lessons { --c: var(--lessons); } .zh .is-study { --c: var(--study); } .zh .is-extra { --c: var(--extra); } .zh .is-sleep { --c: var(--sleep); } .zh .is-free { --c: var(--free); }
     .zh .zp-desk.is-wide { grid-template-columns: minmax(0, 1fr); } .st.zh .is-things .st-p, .st.zh .is-habits .st-p { max-width: none; } .zh-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 48px; align-items: center; } .zh .is-step .zh-two { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
     .zh svg { display: block; width: 100%; height: auto; } .zh rect { fill: var(--c); transition: fill .25s; }
     .st .zh-kind { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 1px 12px; align-items: center; margin: 0 0 13px; cursor: pointer; } .zh-kind img { width: 38px; height: 38px; object-fit: contain; grid-row: span 2; } .zh-kind > span { font: 800 17px/1.2 "Manrope", "Open Sans", sans-serif; color: #0F2A22; } .zh-kind small { margin-left: 8px; font: 400 14px/1.2 "Open Sans", sans-serif; color: #44564F; } .zh-kind > b { font: 800 20px/1.1 "Manrope", "Open Sans", sans-serif; color: #0F2A22; }

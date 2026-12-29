@@ -73,8 +73,10 @@ class HoursTest extends TestCase
 
     public function test_the_hours_fit_in_a_week_and_the_figures_are_the_ones_of_their_sources(): void
     {
-        // the most one can put in is every hour awake: the drawing always has a square for each one
-        $this->assertSame(7 * (24 - Hours::SLEEP), array_sum(array_column(Hours::KINDS, 1)));
+        // everything one can put in fits in the hours awake: the drawing always has a square for each one
+        $this->assertLessThanOrEqual(7 * (24 - Hours::SLEEP), array_sum(array_column(Hours::KINDS, 1)));
+        // only learning is counted, not helping at home (Daniel, 2026-12-29)
+        $this->assertSame(['lessons', 'study', 'extra'], array_keys(Hours::KINDS));
         foreach (Hours::KINDS as $kind => [, $most, $days]) {
             $this->assertLessThanOrEqual($days * (24 - Hours::SLEEP), $most, $kind);
         }
@@ -93,6 +95,11 @@ class HoursTest extends TestCase
         $this->assertStringContainsString('58 horas', $texts['finland']);
         $this->assertMatchesRegularExpression('/9\s?%/u', $texts['year']);
         $this->assertStringContainsString('4,33', $texts['month_is']);
+        foreach (['en' => 'hourly wage', 'es' => 'salario por hora', 'fr' => 'salaire horaire', 'de' => 'Stundenlohn'] as $locale => $term) {
+            foreach (['worth', 'rows.price', 'yours'] as $key) {
+                $this->assertStringContainsStringIgnoringCase($term, __("game_hours.$key", [], $locale), "$locale: $key");
+            }
+        }
     }
 
     public function test_it_opens_with_the_students_salary_and_its_last_screen_makes_it_done(): void

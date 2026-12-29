@@ -24,6 +24,21 @@ export const drink = (h = .5, c = '#FFB23D') => { const g = G(), r = h * .16; co
 export const cake = (k = 1) => { const g = G(); cyl(g, .3, .3, .03, '#FFFDF6', 0, 0, 0); cyl(g, .24, .24, .16, '#F9C7D3', 0, .03, 0, { roughness: .5 }); cyl(g, .245, .245, .045, '#FFFDF6', 0, .165, 0, { roughness: .4 }); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; ball(g, .032, '#E5484D', Math.cos(a) * .18, .225, Math.sin(a) * .18); } [-.07, .07].forEach((x, i) => { cyl(g, .013, .013, .13, ['#4E8FD6', '#F6B73C'][i], x, .2, 0); ball(g, .02, new THREE.MeshStandardMaterial({ color: '#FFC23D', emissive: '#FF9E2E', emissiveIntensity: 1.2 }), x, .355, 0, .8, 1.4, .8); }); g.scale.setScalar(k); return g; };
 /** A football of radius r: white, with a dark patch at each corner of an icosahedron. */
 export const football = (r = .16) => { const g = G(), f = (1 + Math.sqrt(5)) / 2, n = Math.hypot(1, f), K = pm('#22303A', { roughness: .45 }); ball(g, r, pm('#FFFFFF', { roughness: .4, clearcoat: .4 }), 0, r, 0); [-1, 1].forEach(a => [-1, 1].forEach(b => [[0, a, b * f], [a, b * f, 0], [b * f, 0, a]].forEach(([x, y, z]) => ball(g, r * .4, K, x / n * r * .645, r + y / n * r * .645, z / n * r * .645)))); return g; };
+/** A real football of radius r, sewn from 12 pentagons and 20 hexagons. paint(face, q) gives the colour of a point: face = 5 or 6 (sides),
+ *  q = { edge: how far from the seam, r and a: distance and angle from the middle of its panel, seam }. */
+export const sewnBall = (r, paint, o = {}) => {
+  const f = (1 + Math.sqrt(5)) / 2, V = (x, y, z) => new THREE.Vector3(x, y, z).normalize(), five = [], six = [];
+  [-1, 1].forEach(a => [-1, 1].forEach(b => five.push(V(0, a, b * f), V(a, b * f, 0), V(b * f, 0, a))));
+  // a hexagon lies between three pentagons that are neighbours
+  for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) for (let k = j + 1; k < 12; k++) if ([[i, j], [j, k], [i, k]].every(([p, q]) => five[p].dot(five[q]) > .4)) six.push(five[i].clone().add(five[j]).add(five[k]).normalize());
+  // each panel is a flat face of the truncated icosahedron: the point belongs to the face its ray meets first
+  const D5 = 2.3274, D6 = 2.2673, faces = [...five.map(n => ({ n, d: D5, k: 5 })), ...six.map(n => ({ n, d: D6, k: 6 }))].map(m => { const up = Math.abs(m.n.y) > .9 ? V(1, 0, 0) : V(0, 1, 0), t = up.sub(m.n.clone().multiplyScalar(up.dot(m.n))).normalize(); return { ...m, t, b: m.n.clone().cross(t) }; });
+  faces.forEach(m => { { const near = five.filter(q => q !== m.n && q.dot(m.n) > .4)[0], t = near.clone().sub(m.n.clone().multiplyScalar(near.dot(m.n))).normalize(); m.t = t; m.b = m.n.clone().cross(t); } });
+  const at = (x, y, z) => { let one = null, best = 0, next = 0; for (const m of faces) { const h = (x * m.n.x + y * m.n.y + z * m.n.z) / m.d; if (h > best) { next = best; best = h; one = m; } else if (h > next) next = h; } const u = x * one.t.x + y * one.t.y + z * one.t.z, v = x * one.b.x + y * one.b.y + z * one.b.z; return { k: one.k, edge: (best - next) / best, r: Math.hypot(u, v), a: Math.atan2(v, u) }; };
+  const W = 3072, Hh = 1536, map = tex(W, Hh, (g) => { const im = g.createImageData(W, Hh); for (let py = 0; py < Hh; py++) for (let px = 0; px < W; px++) { const u = (px + .5) / W * 2 * Math.PI, v = (py + .5) / Hh * Math.PI, q = at(-Math.cos(u) * Math.sin(v), Math.cos(v), Math.sin(u) * Math.sin(v)), c = paint(q.k, q), i = 4 * (py * W + px); im.data[i] = c[0]; im.data[i + 1] = c[1]; im.data[i + 2] = c[2]; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); });
+  const geo = new THREE.SphereGeometry(1, 620, 420), P = geo.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), q = at(x, y, z), h = 1 - (o.seam ?? .02) * Math.exp(-q.edge / (o.soft ?? .012)); P.setXYZ(i, x * h, y * h, z * h); } geo.computeVertexNormals();
+  const g = G(); add(g, geo, new THREE.MeshPhysicalMaterial({ map, roughness: o.roughness ?? .42, clearcoat: o.clearcoat ?? .35, clearcoatRoughness: .35 }), 0, r, 0).scale.setScalar(r); return g;
+};
 export const balloon = (s, x, y, z, c, r = .2) => { const g = G(); ball(g, r, pm(c, { roughness: .15, clearcoat: 1 }), 0, 0, 0, 1, 1.18, 1); ball(g, r * .13, c, 0, -r * 1.22, 0); cyl(g, .004, .004, 1.1, '#FFFFFF', 0, -r * 1.22 - 1.1, 0); g.position.set(x, y, z); s.add(g); return g; };
 
 // papers and cards

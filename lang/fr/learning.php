@@ -78,7 +78,7 @@ return [
         'game-patent' => 'Tu as inventé un médicament. Tu le protèges ou tu le partages ?',
         'game-mine' => 'Ton pays a du cuivre. Rends-le riche, étape par étape.',
         'game-pact' => 'Otto promet de ne pas baisser ses prix : tu lui fais confiance ?',
-        'game-hours' => 'Compte ta semaine et donne un prix à une heure.',
+        'game-hours' => 'Compte ta semaine et calcule ton salaire horaire.',
         'game-later' => 'Résiste à six offres et gouverne un pays.',
         'game-freedom' => 'Les mois que tu pourrais vivre sans salaire.',
         'game-machines' => 'Les inventions qui ont fait peur, jusqu’à l’IA.',

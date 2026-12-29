@@ -21,8 +21,12 @@ use Illuminate\Support\Arr;
  */
 class Hours
 {
-    /** What the hours of a week go to: [icon, the most one can put, days it is spread over]. Together they fill every hour awake. */
-    public const KINDS = ['lessons' => ['🏫', 40, 5], 'study' => ['📝', 35, 7], 'extra' => ['🎹', 15, 5], 'work' => ['🧹', 22, 7]];
+    /**
+     * What the hours of a week go to: [icon, the most one can put, days it is spread over]. Only learning, which is what the
+     * salary pays: helping at home isn't counted (Daniel, 2026-12-29: «no hay que añadir las horas que ayuda a la familia, sí
+     * los deberes o horas de estudio»).
+     */
+    public const KINDS = ['lessons' => ['🏫', 40, 5], 'study' => ['📝', 35, 7], 'extra' => ['🎹', 15, 5]];
 
     /** The hours of sleep the week's drawing begins with, every night. */
     public const SLEEP = 8;
@@ -89,7 +93,7 @@ class Hours
         return collect(self::THINGS)->map(fn ($price, $name) => [
             'name' => Hybrid::fragment(e(ContentTranslations::get('products', $name))),
             'price' => (float) ($shop[$name]->price ?? $price),
-            'image' => isset($shop[$name]) ? asset('uploads/products/' . $shop[$name]->image) : null,
+            'image' => isset($shop[$name]) ? ProductImage::url($shop[$name]) : null,
         ])->values()->all();
     }
 

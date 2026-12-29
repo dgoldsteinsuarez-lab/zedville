@@ -78,7 +78,7 @@ return [
         'game-patent' => 'Du hast ein Medikament erfunden. Schützt du es oder teilst du es?',
         'game-mine' => 'Dein Land hat Kupfer. Mach es Schritt für Schritt reich.',
         'game-pact' => 'Otto verspricht, den Preis nicht zu senken: Vertraust du ihm?',
-        'game-hours' => 'Zähl deine Woche und gib einer Stunde einen Preis.',
+        'game-hours' => 'Zähl deine Woche und berechne deinen Stundenlohn.',
         'game-later' => 'Widersteh sechs Angeboten und regiere ein Land.',
         'game-freedom' => 'Wie lange du ohne Lohn leben könntest.',
         'game-machines' => 'Erfindungen, die Angst machten, bis zur KI.',

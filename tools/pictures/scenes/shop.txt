@@ -35,3 +35,15 @@ const P = new THREE.SphereGeometry(1, 140, 110), p = P.attributes.position; for 
 for (let q = 0; q < 6; q++) { const a = (q + .5) * Math.PI / 3; tube(g, Array.from({ length: 22 }, (_, i) => at(.05 + i * .93 / 21, a, .004)), .011, S, 120); }
 add(g, new THREE.TorusGeometry(.12, .035, 12, 40), S, 0, 2.1, -.27); g.rotation.y = -.38; s.add(g); }
 cam = { from: [0, 3.0, 12], at: [0, 1.04, 0], fov: 14.6, sun: [-5, 8, 8], sunI: 2.7, skyI: .95, clear: true };
+
+//// s_football
+{ const W = [250, 250, 247], K = [28, 32, 38], S = [96, 102, 108], mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * Math.max(0, Math.min(1, t)));
+const b = sewnBall(1.05, (k, q) => mix(k === 5 ? K : W, k === 5 ? [10, 12, 15] : S, 1 - (q.edge - .003) / .006)); b.rotation.set(.32, .5, .12); const h = G(); h.add(b); b.position.set(0, 0, 0); s.add(h); }
+cam = { from: [0, 1.75, 12], at: [0, 1.05, 0], fov: 11.4, sun: [-5, 8, 8], sunI: 2.7, skyI: .95, clear: true };
+
+//// s_matchball
+{ const W = [252, 252, 250], K = [18, 62, 140], A = [0, 164, 125], Y = [255, 184, 46], S = [186, 196, 204], mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * Math.max(0, Math.min(1, t))), step = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+// a pinwheel turns around the middle of each pentagon, over the seams
+const b = sewnBall(1.05, (k, q) => { let c = W; if (k === 5) { c = mix(W, K, 1); const turn = q.a + q.r * 3.4, arm = Math.cos(5 * turn) * .5 + .5; c = mix(c, Y, step(.62, .68, arm) * step(.07, .09, q.r)); c = mix(c, A, step(.88, .93, arm) * step(.12, .14, q.r)); c = mix(W, c, step(.0, .004, q.edge)); } else { const band = Math.cos(3 * (q.a - Math.PI / 3) + (q.r - .2) * 7) * .5 + .5; c = mix(c, A, step(.9, .94, band) * step(.09, .13, q.r) * step(.3, .27, q.r)); }
+return mix(c, S, 1 - (q.edge - .0015) / .0035); }, { seam: .011, soft: .008, roughness: .26, clearcoat: .8 }); b.rotation.set(.32, .5, .12); s.add(b); }
+cam = { from: [0, 1.75, 12], at: [0, 1.05, 0], fov: 11.4, sun: [-5, 8, 8], sunI: 2.7, skyI: .95, clear: true };

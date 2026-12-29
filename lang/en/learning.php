@@ -79,7 +79,7 @@ return [
         'game-patent' => 'You have invented a medicine. Do you protect it or share it?',
         'game-mine' => 'Your country has copper. Make it rich, step by step.',
         'game-pact' => 'Otto promises not to cut his price: do you trust him?',
-        'game-hours' => 'Count your week and put a price on an hour.',
+        'game-hours' => 'Count your week and work out your hourly wage.',
         'game-later' => 'Resist six offers, then govern a country.',
         'game-freedom' => 'How many months you could live without pay.',
         'game-machines' => 'Inventions people feared, from Rome to AI.',

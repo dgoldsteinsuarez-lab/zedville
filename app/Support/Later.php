@@ -110,7 +110,7 @@ class Later
             'key' => $key,
             'price' => (float) ($shop[$offer[1]]->price ?? $offer[0]),
             'saves' => $offer[2],
-            'image' => isset($shop[$offer[1]]) ? asset('uploads/products/' . $shop[$offer[1]]->image) : Icon::url($offer[1]),
+            'image' => isset($shop[$offer[1]]) ? ProductImage::url($shop[$offer[1]]) : Icon::url($offer[1]),
         ])->values()->all();
     }
 

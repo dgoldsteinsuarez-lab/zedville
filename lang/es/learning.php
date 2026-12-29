@@ -78,7 +78,7 @@ return [
         'game-patent' => 'Has inventado una medicina. ¿La proteges o la compartes?',
         'game-mine' => 'Tu país tiene cobre. Hazlo rico paso a paso.',
         'game-pact' => 'Otto promete no bajar el precio: ¿te fías de él?',
-        'game-hours' => 'Cuenta tu semana y ponle precio a una hora.',
+        'game-hours' => 'Cuenta tu semana y calcula tu salario por hora.',
         'game-later' => 'Resiste seis ofertas y gobierna un país.',
         'game-freedom' => 'Cuántos meses podrías vivir sin cobrar.',
         'game-machines' => 'Inventos que dieron miedo, de Roma a la IA.',

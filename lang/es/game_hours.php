@@ -11,7 +11,7 @@ return [
 
     'week' => '¿En qué se te van las horas?',
     'week_sub' => 'Piensa en una semana normal y mueve cada barra.',
-    'kinds' => ['lessons' => 'Clases', 'study' => 'Deberes y estudio', 'extra' => 'Otras clases', 'work' => 'Trabajar o ayudar en casa'],
+    'kinds' => ['lessons' => 'Clases', 'study' => 'Deberes y estudio', 'extra' => 'Otras clases'],
     'extra_eg' => 'idiomas, música, refuerzo…',
     'total' => ':n horas a la semana',
     'grid' => 'Cada fila es un día; cada cuadro, una hora.',
@@ -30,7 +30,7 @@ return [
     ],
     'a_month' => 'Un mes',
     'month_is' => 'Un mes son unas :weeks semanas: :week × :weeks = :month horas.',
-    'worth' => 'Una hora tuya vale',
+    'worth' => 'Tu salario por hora',
 
     'things' => 'Un precio también es tiempo',
     'things_sub' => 'Toca algo: ¿cuántas horas tuyas cuesta?',
@@ -78,7 +78,7 @@ return [
     'for' => ['sleep' => 'Dormir más', 'sport' => 'Hacer deporte', 'new' => 'Aprender algo nuevo', 'friends' => 'Estar con amigos'],
 
     'card' => 'Tu semana',
-    'rows' => ['hours' => 'Trabajas', 'price' => 'Una hora', 'change' => 'Esta semana', 'free' => 'Tu tiempo libre'],
+    'rows' => ['hours' => 'Trabajas', 'price' => 'Salario por hora', 'change' => 'Esta semana', 'free' => 'Tu tiempo libre'],
     'ideas' => ['cost' => 'Coste de oportunidad', 'output' => 'Productividad', 'labour' => 'Productividad laboral'],
     'ideas_say' => [
         'cost' => 'La hora que das a una cosa ya no la tienes para otra.',
@@ -89,7 +89,7 @@ return [
     ],
     'year' => 'Un año más de estudios sube el sueldo un :more de media en el mundo.',
     'year_hy' => 'Un año más de estudios sube el sueldo un :more de media.',
-    'yours' => 'Tu hora pasaría de :price a :then.',
+    'yours' => 'Tu salario por hora pasaría de :price a :then.',
     'again' => 'Contar otra vez',
 
     'alt' => [

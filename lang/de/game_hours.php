@@ -11,7 +11,7 @@ return [
 
     'week' => 'Wohin gehen deine Stunden?',
     'week_sub' => 'Denk an eine normale Woche und verschieb jeden Balken.',
-    'kinds' => ['lessons' => 'Unterricht', 'study' => 'Hausaufgaben und Lernen', 'extra' => 'Andere Kurse', 'work' => 'Arbeiten oder zu Hause helfen'],
+    'kinds' => ['lessons' => 'Unterricht', 'study' => 'Hausaufgaben und Lernen', 'extra' => 'Andere Kurse'],
     'extra_eg' => 'Sprachen, Musik, Nachhilfe …',
     'total' => ':n Stunden pro Woche',
     'grid' => 'Jede Zeile ist ein Tag, jedes Kästchen eine Stunde.',
@@ -30,7 +30,7 @@ return [
     ],
     'a_month' => 'Ein Monat',
     'month_is' => 'Ein Monat hat etwa :weeks Wochen: :week × :weeks = :month Stunden.',
-    'worth' => 'So viel ist deine Stunde wert',
+    'worth' => 'Dein Stundenlohn',
 
     'things' => 'Ein Preis ist auch Zeit',
     'things_sub' => 'Tippe etwas an: Wie viele deiner Stunden kostet es?',
@@ -78,7 +78,7 @@ return [
     'for' => ['sleep' => 'Mehr schlafen', 'sport' => 'Sport machen', 'new' => 'Etwas Neues lernen', 'friends' => 'Freunde treffen'],
 
     'card' => 'Deine Woche',
-    'rows' => ['hours' => 'Du arbeitest', 'price' => 'Eine Stunde', 'change' => 'Diese Woche', 'free' => 'Deine freie Zeit'],
+    'rows' => ['hours' => 'Du arbeitest', 'price' => 'Stundenlohn', 'change' => 'Diese Woche', 'free' => 'Deine freie Zeit'],
     'ideas' => ['cost' => 'Opportunitätskosten', 'output' => 'Produktivität', 'labour' => 'Arbeitsproduktivität'],
     'ideas_say' => [
         'cost' => 'Die Stunde, die du einer Sache gibst, fehlt dir für eine andere.',
@@ -89,7 +89,7 @@ return [
     ],
     'year' => 'Ein Jahr mehr Ausbildung erhöht das Gehalt weltweit im Durchschnitt um :more.',
     'year_hy' => 'Ein Jahr mehr Ausbildung erhöht das Gehalt im Durchschnitt um :more.',
-    'yours' => 'Deine Stunde stiege von :price auf :then.',
+    'yours' => 'Dein Stundenlohn stiege von :price auf :then.',
     'again' => 'Noch einmal zählen',
 
     'alt' => [

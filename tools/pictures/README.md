@@ -24,7 +24,7 @@ picture: the website only loads that picture (30 to 200 KB), never the 3D.
    | `machines.txt` | `m_<name>`, the pictures of «What about my job?» (words: `lang/<language>/game_machines.php`), and `imachines`, the game in the menu. Whoever speaks over a picture is in `App\Support\Machines::SPEAKERS`, in percent of it, and the seven of `m_end` in `VOICES`: if somebody moves, those numbers move too | `holistonomy/machines-<name>`, `holistonomy/game-machines` |
    | `routes.txt` | `r_<name>`, the pictures of «Trade routes»: the shop (`r_call`, `r_full`, `r_late`), what happens on the way (`r_suez`, `r_frost`, `r_cotton`, `r_magnet`) and `r_alone_<product>`, one country making all of it (words: `lang/<language>/game_routes.php`; its map isn't a picture: the ports and the ways are in `App\Support\TradeMap`) | `holistonomy/routes-<name>` |
    | `closet.txt` | `closet`, the student's closet, empty: the page puts in it what each student has bought (see below) | `closet/scene` |
-   | `shop.txt` | `s_<name>`, products of the shops that had no photo: cushion, blanket, curtains, rug, bean bag | `shop/<name without s_>` |
+   | `shop.txt` | `s_<name>`, products of the shops that had no photo: cushion, blanket, curtains, rug, bean bag; and the two footballs (`sewnBall` in `tkit.js` paints a real one, panel by panel) | `shop/<name without s_>` |
    | `city-hall.txt` | `clerk`, the receptionist of City Hall (see below) | |
    | `piggy-banks.js` | `pigs`, the three glass piggy banks at fifteen levels, all in ten seconds | `piggy-banks/<pig>-<level>` |
 

@@ -11,7 +11,7 @@ return [
 
     'week' => 'Where do your hours go?',
     'week_sub' => 'Think of a normal week and move each bar.',
-    'kinds' => ['lessons' => 'Lessons', 'study' => 'Homework and study', 'extra' => 'Other classes', 'work' => 'Work or helping at home'],
+    'kinds' => ['lessons' => 'Lessons', 'study' => 'Homework and study', 'extra' => 'Other classes'],
     'extra_eg' => 'languages, music, tutoring…',
     'total' => ':n hours a week',
     'grid' => 'Each row is a day; each square, an hour.',
@@ -30,7 +30,7 @@ return [
     ],
     'a_month' => 'One month',
     'month_is' => 'A month is about :weeks weeks: :week × :weeks = :month hours.',
-    'worth' => 'One hour of yours is worth',
+    'worth' => 'Your hourly wage',
 
     'things' => 'A price is time too',
     'things_sub' => 'Tap something: how many of your hours does it cost?',
@@ -78,7 +78,7 @@ return [
     'for' => ['sleep' => 'Sleep more', 'sport' => 'Do sport', 'new' => 'Learn something new', 'friends' => 'Be with friends'],
 
     'card' => 'Your week',
-    'rows' => ['hours' => 'You work', 'price' => 'One hour', 'change' => 'This week', 'free' => 'Your free time'],
+    'rows' => ['hours' => 'You work', 'price' => 'Hourly wage', 'change' => 'This week', 'free' => 'Your free time'],
     'ideas' => ['cost' => 'Opportunity cost', 'output' => 'Productivity', 'labour' => 'Labour productivity'],
     'ideas_say' => [
         'cost' => 'The hour you give to one thing can’t go to another.',
@@ -89,7 +89,7 @@ return [
     ],
     'year' => 'One more year of studies raises a salary by :more on average in the world.',
     'year_hy' => 'One more year of studies raises a salary by :more on average.',
-    'yours' => 'Your hour would go from :price to :then.',
+    'yours' => 'Your hourly wage would go from :price to :then.',
     'again' => 'Count again',
 
     'alt' => [
