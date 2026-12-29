@@ -1409,7 +1409,8 @@
                     total: totalSpent,
                     catalog: 'supermarkets',
                     activity_id: @json($activity->id ?? null),
-                    pay_with: window.zvPayWith ? zvPayWith() : 'account'
+                    pay_with: window.zvPayWith ? zvPayWith() : 'account',
+                    ...zvShipping()
                 })
             })
                 .then(res => res.json())

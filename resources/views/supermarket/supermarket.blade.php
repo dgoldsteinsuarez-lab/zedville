@@ -1305,7 +1305,8 @@
                     pin: pin,
                     cart: cart,
                     total: totalSpent,
-                    catalog: 'supermarkets'
+                    catalog: 'supermarkets',
+                    ...zvShipping()
                 })
             })
                 .then(res => res.json())

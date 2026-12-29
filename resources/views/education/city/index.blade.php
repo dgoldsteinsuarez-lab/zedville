@@ -26,6 +26,7 @@
             @endforeach
             @include('education.city._building-spots')
             @include('education.city._street-labels')
+            <x-slot:aside>@include('education.city._visits')</x-slot:aside>
     </x-city-scene>
     <style>
         .zv-district { border: 2px solid transparent; border-radius: 6px; transition: background .15s, border-color .15s; }
@@ -163,6 +164,9 @@
             <div class="modalContent bg-white py-8 px-10 rounded-lg border border-[#D2DDDB]">
                 <h4 class="text-xl font-semibold text-black mb-3" x-text="modalTitle"></h4>
                 <p class="text-gray-600" x-text="modalBody"></p>
+                @if ($monthStreet)
+                    <div x-show="modalTitle === @js($monthStreet->name)">@include('education.city._street-question')</div>
+                @endif
                 <button type="button" @click="showModal = false" class="themeBtn w-full mt-6">{{ __('city.close') }}</button>
             </div>
         </div>

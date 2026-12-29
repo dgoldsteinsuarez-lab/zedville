@@ -4,11 +4,8 @@ use App\Http\Controllers\ClosetController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->prefix('closet')->name('closet.')->group(function () {
-    // Closet page
-    Route::get('/', function () {
-        app(\App\Services\ParticipationService::class)->award(auth()->id(), 'closet_enter');
-        return view('closet.index');
-    })->name('index');
+    // Closet page (?student= for their tutor)
+    Route::get('/',                    [ClosetController::class, 'index'])->name('index');
 
     // ── Student: own closet ──────────────────────────────────
     Route::get('/mine',                [ClosetController::class, 'mine'])->name('mine');

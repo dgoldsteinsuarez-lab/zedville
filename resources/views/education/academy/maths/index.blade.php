@@ -13,7 +13,7 @@
         if ($state->done) {
             $tags[] = '<i class="is-done">✓ ' . e(__('learning.done')) . '</i>';
         } elseif ($state->position) {
-            $tags[] = '<i class="is-class">' . e(__('learning.yours')) . ' · ' . e(__('learning.until', ['date' => $state->until->locale(app()->getLocale())->isoFormat('D MMM')])) . '</i>';
+            $tags[] = '<i class="is-class">' . e(__('learning.yours')) . ' · ' . e(__('learning.until', ['date' => $state->until->locale(app()->getLocale())->shortDay()])) . '</i>';
         }
         if ($state->count && !$state->done) {
             $tags[] = '<i class="is-on">' . e(__('learning.count', ['n' => $state->count, 'all' => $state->needs])) . '</i>';

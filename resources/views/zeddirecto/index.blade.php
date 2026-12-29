@@ -103,7 +103,7 @@
                         <tbody>
                             @foreach ($movements as $movement)
                                 <tr>
-                                    <td class="zd-nowrap">{{ \Carbon\Carbon::parse($movement->transaction_date)->locale(app()->getLocale())->isoFormat('D MMM') }}</td>
+                                    <td class="zd-nowrap">{{ \Carbon\Carbon::parse($movement->transaction_date)->locale(app()->getLocale())->shortDay() }}</td>
                                     <td>{{ __($movement->account === \App\Services\ZedDirecto::DEPOSIT ? 'zeddirecto.deposit_title' : 'zeddirecto.savings_title') }} · {{ $line($movement->description) }}</td>
                                     <td class="zd-num {{ $movement->type === 'credit' ? 'zd-in' : '' }}">{{ zeds($movement->type === 'credit' ? (float) $movement->amount : -(float) $movement->amount, true) }}</td>
                                 </tr>

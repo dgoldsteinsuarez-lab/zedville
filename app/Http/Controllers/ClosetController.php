@@ -1,30 +1,33 @@
 <?php
 
-// ============================================================
-// ZEDVILLE — CLOSET (DURABLE GOODS) — Laravel Controller
-// File: app/Http/Controllers/ClosetController.php
-//
-// HOW TO INTEGRATE:
-//   1. Register routes in routes/web.php (see closet_routes.php)
-//   2. Auth: uses Laravel's auth()->user() — role must be on the
-//      users table as a string: 'student' | 'tutor' | 'admin'
-//
-// KEY INTEGRATION POINT:
-//   When a student completes a spending activity that purchases
-//   a durable good, call ClosetController::addItem() from your
-//   existing checkout/purchase logic:
-//
-//     use App\Http\Controllers\ClosetController;
-//     ClosetController::addItem($studentId, $catalogItemId, $pricePaid);
-// ============================================================
-
 namespace App\Http\Controllers;
 
+use App\Models\User;
+use App\Services\ParticipationService;
+use App\Services\Wardrobe;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * The closet of a student: the things that last which they have bought in the shops (App\Services\Wardrobe reads them from
+ * the orders, so nothing has to be added here when something is bought). The catalogue below is an older list, of its own.
+ */
 class ClosetController extends Controller
 {
+    /** GET /closet: one's own; with ?student=, for their tutor or their school, a student's. */
+    public function index(Request $request)
+    {
+        $user = $request->user();
+        if ($request->filled('student')) {
+            abort_unless($user->isAdminOrTutor() && $user->canManageStudent($request->integer('student')), 403);
+
+            return view('closet.index', ['wardrobe' => Wardrobe::page(User::where('role', 4)->findOrFail($request->integer('student')), false)]);
+        }
+        app(ParticipationService::class)->award($user->id, 'closet_enter');
+
+        return view('closet.index', ['wardrobe' => Wardrobe::page($user)]);
+    }
+
     // ── AUTH HELPERS ──────────────────────────────────────────
 
     private function requireAuth()
@@ -48,29 +51,6 @@ class ClosetController extends Controller
         }
     }
 
-    // ── SHARED HELPER — also callable statically from other controllers ──
-
-    /**
-     * addItem($studentId, $catalogItemId, $pricePaidZeds)
-     *
-     * Call this from your existing purchase/checkout logic when a student
-     * buys a durable good.
-     *
-     * Example (from another controller):
-     *   use App\Http\Controllers\ClosetController;
-     *   ClosetController::addItem('student_001', 3, 320);
-     */
-    public static function addItem(string $studentId, int $catalogItemId, int $pricePaidZeds): int
-    {
-        return DB::table('student_closet')->insertGetId([
-            'student_id' => $studentId,
-            'catalog_item_id' => $catalogItemId,
-            'price_paid_zeds' => $pricePaidZeds,
-            'purchase_date' => now()->toDateString(),
-            'purchased_at' => now(),
-        ]);
-    }
-
     // ── STUDENT ROUTES ────────────────────────────────────────
 
     /**
@@ -82,15 +62,8 @@ class ClosetController extends Controller
     public function mine()
     {
         $this->requireAuth();
-        $studentId = auth()->id();     // TODO: adjust if your PK differs
 
-        $rows = $this->fetchCloset($studentId);
-        $items = $rows->map(fn($r) => $this->formatClosetItem($r));
-
-        return response()->json([
-            'items' => $items,
-            'totalValue' => $items->sum('pricePaidZeds'),
-        ]);
+        return $this->json(auth()->user());
     }
 
     /**
@@ -104,13 +77,7 @@ class ClosetController extends Controller
         // Staff only see students in their own scope (Tutor = own classes, School Admin = own school).
         abort_unless(auth()->user()->canManageStudent($studentId), 403);
 
-        $rows = $this->fetchCloset($studentId);
-        $items = $rows->map(fn($r) => $this->formatClosetItem($r));
-
-        return response()->json([
-            'items' => $items,
-            'totalValue' => $items->sum('pricePaidZeds'),
-        ]);
+        return $this->json(User::findOrFail($studentId));
     }
 
     // ── CATALOG ROUTES ────────────────────────────────────────
@@ -214,54 +181,20 @@ class ClosetController extends Controller
 
     // ── PRIVATE HELPERS ───────────────────────────────────────
 
-    private function fetchCloset($studentId)
+    private function json(User $student)
     {
-        return DB::table('orders')
-            ->join('order_items', 'orders.id', '=', 'order_items.order_id')
-            ->join('products', 'products.product_name', '=', 'order_items.name')
-            ->where('orders.user_id', $studentId)
-            ->where('products.goods_type', 'Durable Goods')
-            ->select([
-                'products.id',
-                'products.product_name as name',
-                'products.category',
-                'products.image',
-                'orders.created_at as purchase_date',
-                'order_items.price as price_paid_zeds',
-                DB::raw('3 as lifespan_years'),
-                DB::raw('"" as description'),
-                DB::raw('ROUND(TIMESTAMPDIFF(MONTH, orders.created_at, CURDATE()) / 12,1) as age_years')
-            ])
-            ->get();
-    }
-    private function formatClosetItem(object $row): array
-    {
-        $ageYears = (float) ($row->age_years ?? 0);
-        $lifespanYears = (int) ($row->lifespan_years ?? 3); // Default 3 years
+        $items = Wardrobe::things($student)->map(fn ($thing) => [
+            'id' => $thing->id,
+            'name' => $thing->name,
+            'icon' => $thing->picture,
+            'purchaseDate' => $thing->bought->toDateString(),
+            'pricePaidZeds' => $thing->price,
+            'lifespanYears' => $thing->years,
+            'lifeUsedPct' => (int) round($thing->used * 100),
+            'costPerYear' => $thing->year,
+        ]);
 
-        $lifeUsedPct = min(
-            100,
-            (int) round(($ageYears / max($lifespanYears, 1)) * 100)
-        );
-
-        $costPerYear = (int) round(($row->price_paid_zeds ?? 0) / max($lifespanYears, 1));
-
-        return [
-            'id' => $row->id,
-            'purchaseDate' => $row->purchase_date,
-            'pricePaidZeds' => (int) ($row->price_paid_zeds ?? 0),
-            'ageYears' => $ageYears,
-            'name' => \App\Support\ContentTranslations::get('products', $row->name),
-            'category' => $row->category,
-
-            // Your products table has "image", not "icon"
-            'icon' => $row->image ?? '',
-
-            'lifespanYears' => $lifespanYears,
-            'description' => $row->description ?? '',
-            'lifeUsedPct' => $lifeUsedPct,
-            'costPerYear' => $costPerYear,
-        ];
+        return response()->json(['items' => $items, 'totalValue' => $items->sum('pricePaidZeds')]);
     }
 
     private function formatCatalogItem(object $row): array

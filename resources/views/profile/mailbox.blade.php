@@ -52,7 +52,7 @@
                                                 </div>
                                                 <div class="datepanel text-xs text-[#5C5C5C]">
                                                     <span class="time block">{{ $mail->created_at->isoFormat('LT') }}</span>
-                                                    <span class="date block">{{ $mail->created_at->isoFormat('D MMM') }}</span>
+                                                    <span class="date block">{{ $mail->created_at->shortDay() }}</span>
                                                 </div>
                                             </div>
                                         </div>

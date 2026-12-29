@@ -65,6 +65,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // the day and the month of a date, short: "31 Dec", «31 dic.», and in German with its two dots, "31. Dez."
+        \Carbon\Carbon::macro('shortDay', function () {
+            return str_starts_with($this->locale, 'de')
+                ? $this->day . '. ' . ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'][$this->month - 1]
+                : $this->isoFormat('D MMM');
+        });
+
         // ZEDVILLE — real notification system: each Observer turns an
         // existing model write into a notification row, without touching
         // the controller that performs the original action.

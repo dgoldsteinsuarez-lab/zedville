@@ -298,6 +298,11 @@
                 display: flex;
             }
 
+            .item-card.is-wanted {
+                border-color: #00A47D;
+                box-shadow: 0 0 0 4px rgba(0, 164, 125, .28);
+            }
+
             .item-card:hover {
                 border-color: var(--primary-teal);
                 background: #EEF9F5;
@@ -907,13 +912,15 @@
             renderItems(); // Re-render items to match layout
         }
 
+        // from the closet (?product=, App\Services\Wardrobe): the thing the student was looking at stands out
+        const wanted = Number(new URLSearchParams(location.search).get('product'));
         function renderItems() {
             const container = document.getElementById('itemsContainer');
             container.innerHTML = '';
 
             storeItems.forEach(item => {
                 const itemCard = document.createElement('div');
-                itemCard.className = 'item-card';
+                itemCard.className = 'item-card' + (item.id === wanted ? ' is-wanted' : '');
 
                 // Different HTML structure based on view to optimize density
                 if (currentView === 'list') {
@@ -1104,7 +1111,8 @@
                     pin: pin,
                     cart: cart,
                     total: totalSpent,
-                    pay_with: window.zvPayWith ? zvPayWith() : 'account'
+                    pay_with: window.zvPayWith ? zvPayWith() : 'account',
+                    ...zvShipping()
                 })
             })
                 .then(res => res.json())
@@ -1148,6 +1156,7 @@
 
         // Initialize
         renderItems();
+        document.querySelector('.item-card.is-wanted')?.scrollIntoView({ block: 'center' });
         updateDisplay();
 
         document.addEventListener('DOMContentLoaded', () => {

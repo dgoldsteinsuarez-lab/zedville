@@ -25,6 +25,8 @@ Route::get('/civic-chamber', [EFDController::class, 'civic_chamber'])->name('civ
 // and street-plaque hotspots, split into an overview + 9 district pages.
 Route::get('/city', [\App\Http\Controllers\CityController::class, 'index'])->name('city');
 Route::get('/city/{district}', [\App\Http\Controllers\CityController::class, 'district'])->name('city.district');
+// «Discover the city» (Daniel, 2026-12-29): a visit done, in the place itself (App\Support\CityVisits)
+Route::post('/city/visit/{visit}', [\App\Http\Controllers\Student\CityVisitController::class, 'store'])->where('visit', 'street|closet|posters|wellbeing')->name('city.visit');
 Route::get('/well-being-room', [EFDController::class, 'well_being_room'])->name('well-being-room');
 
 // The Money Factory (Daniel, 2026-11-02): where Zedland prints its money, the

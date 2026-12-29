@@ -16,11 +16,26 @@ class ProductImage
         'Personal Care & Household' => '🧴', 'Home & Comfort' => '🛋️',
     ];
 
+    /** The products that never had a photo, drawn by code (tools/pictures, "s_<name>"): images/shop. */
+    private const DRAWN = ['Cushion' => 'cushion', 'Throw Blanket' => 'blanket', 'Curtains' => 'curtains', 'Rug' => 'rug', 'Bean Bag' => 'beanbag'];
+
+    /** The drawing of a product without a photo, if there is one. */
+    public static function drawn(object $product): ?string
+    {
+        $name = self::DRAWN[$product->product_name ?? ''] ?? null;
+
+        return $name ? $name . '.webp' : null;
+    }
+
     /** $folder: 'products' (the mall shops) or 'supermarket'. */
     public static function url(object $product, string $folder = 'products'): string
     {
         if (!empty($product->image)) {
             return url("public/uploads/{$folder}/" . $product->image);
+        }
+
+        if ($drawn = self::drawn($product)) {
+            return asset('images/shop/' . $drawn);
         }
 
         $icon = self::ICONS[$product->category ?? ''] ?? '🛒';

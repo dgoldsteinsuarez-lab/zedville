@@ -283,7 +283,7 @@
 
     <div class="adminHeading">
         <h1>Product Management</h1>
-        <p>Manage products – add, edit, delete.</p>
+        <p>Manage products – add, edit, delete. What lasts 3 years or more appears in the closet of the student who buys it; write 0 for what is used up.</p>
     </div>
 
     {{-- ================= PRODUCT LIST VIEW ================= --}}
@@ -310,7 +310,8 @@
                             <th>Name</th>
                             <th>Store</th>
                             <th>Category</th>
-                            <th>Goods Type</th>
+                            <th>Need or want</th>
+                            <th title="0 = used up within a year. From 3 years on, it is in the closet of the student who buys it.">Lasts (years)</th>
                             <th>Price</th>
                             <th>Image</th>
                             <th>Actions</th>
@@ -346,7 +347,8 @@
                             <th>Name</th>
                             <th>Store</th>
                             <th>Category</th>
-                            <th>Goods Type</th>
+                            <th>Need or want</th>
+                            <th title="0 = used up within a year. From 3 years on, it is in the closet of the student who buys it.">Lasts (years)</th>
                             <th>Price</th>
                             <th>Image</th>
                             <th></th>
@@ -369,6 +371,13 @@
     <script src="{{ asset('libs/sweetalert2/sweetalert2-11.26.34.all.min.js') }}"></script>
     <script>
         const stores = @json($stores);
+        const categories = @json($categories), goods = @json($goods);
+        const esc = (text) => String(text ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+        // a select with the product's own value kept, also when it isn't one of the list
+        const choices = (list, value) => (value && !list.some(([one]) => one === value) ? [[value, value], ...list] : list)
+            .map(([one, says]) => `<option value="${esc(one)}" ${one === value ? 'selected' : ''}>${esc(says)}</option>`).join('');
+        const categoryChoices = (value) => choices(categories.map((one) => [one, one]), value);
+        const goodsChoices = (value) => choices(Object.entries(goods), value);
         /* ================= VIEW SWITCH ================= */
         function showAddProduct() {
             document.getElementById('productListView').style.display = 'none';
@@ -394,9 +403,10 @@
 
             <td><input class="grid-input"></td>
             <td><select class="grid-select">${storeOptions}</select></td>
-            <td><select class="grid-select"><option>Needs</option><option>Wants</option></select></td>
-            <td><select class="grid-select"><option></option><option>Durable Goods</option><option>Not Durable Goods</option></select></td>
-            <td><input type="number" class="grid-input"></td>
+            <td><select class="grid-select">${categoryChoices()}</select></td>
+            <td><select class="grid-select">${goodsChoices('Wants')}</select></td>
+            <td><input type="number" min="0" max="50" value="0" class="grid-input" data-lasts></td>
+            <td><input type="number" class="grid-input" data-price></td>
             <td><label class="file-btn mr-1">
                             <span class="file-text">Choose File</span>
                             <input type="file" accept="image/*" style="display: none;" onchange="updateFileLabel(this)">
@@ -414,7 +424,7 @@
             rows.forEach((r, i) => {
                 const nameInput = r.querySelector('.grid-input');
                 const selects = r.querySelectorAll('select');
-                const price = r.querySelector('input[type="number"]');
+                const price = r.querySelector('[data-price]');
                 const fileInput = r.querySelector('input[type="file"]');
 
                 if (!nameInput || !nameInput.value.trim()) return;
@@ -423,6 +433,7 @@
                 fd.append(`products[${i}][type]`, selects[0].value);
                 fd.append(`products[${i}][category]`, selects[1].value);
                 fd.append(`products[${i}][goods_type]`, selects[2].value);
+                fd.append(`products[${i}][lasts_years]`, r.querySelector('[data-lasts]').value || 0);
                 fd.append(`products[${i}][price]`, price.value);
 
                 if (fileInput && fileInput.files.length > 0) {
@@ -449,14 +460,13 @@
 
 
         /* ================= LIST / SEARCH / PAGINATION ================= */
-        let allProducts = [], currentPage = 1, perPage = 20;
+        let everyProduct = [], allProducts = [], currentPage = 1, perPage = 20;
 
         function loadProductList() {
             fetch("{{ url('admin/education/products-list') }}")
                 .then(r => r.json()).then(d => {
-                    allProducts = d;
-                    currentPage = 1;
-                    renderProducts();
+                    everyProduct = d;
+                    filterProducts();
                 });
         }
 
@@ -483,7 +493,7 @@
                 <td>${p.id}</td>
 
                 <td>
-                    <input class="grid-input" value="${p.product_name}" disabled>
+                    <input class="grid-input" value="${esc(p.product_name)}" disabled>
                 </td>
 
                 <td>
@@ -493,31 +503,21 @@
                 </td>
 
                 <td>
-                    <select class="grid-select" disabled>
-                        <option ${p.category == 'Needs' ? 'selected' : ''}>Needs</option>
-                        <option ${p.category == 'Wants' ? 'selected' : ''}>Wants</option>
-                    </select>
+                    <select class="grid-select" disabled>${categoryChoices(p.category)}</select>
                 </td>
                 <td>
-                    <select class="grid-select" disabled>
-                        <option></option>
-                        <option ${p.goods_type == 'Durable Goods' ? 'selected' : ''}>
-                            Durable Goods
-                        </option>
-                        <option ${p.goods_type == 'Not Durable Goods' ? 'selected' : ''}>
-                            Not Durable Goods
-                        </option>
-                    </select>
+                    <select class="grid-select" disabled>${goodsChoices(p.goods_type)}</select>
+                </td>
+                <td>
+                    <input type="number" min="0" max="50" class="grid-input" value="${Number(p.lasts_years)}" data-lasts disabled>
                 </td>
 
                 <td>
-                    <input  class="grid-input" value="${parseFloat(p.price).toFixed(2)}" disabled>
+                    <input class="grid-input" value="${parseFloat(p.price).toFixed(2)}" data-price disabled>
                 </td>
 
                 <td>
-                    ${p.image ? `
-                        <img src="{{ url('public/uploads/products') }}/${p.image}" width="40">
-                    ` : ''}
+                    <img src="${esc(p.image_url)}" width="40" alt="">
                     <label class="file-btn mr-1">
                         <span class="file-text">Choose File</span>
                         <input type="file" accept="image/*" style="display:none" onchange="updateFileLabel(this)">
@@ -553,7 +553,7 @@
 
         function filterProducts() {
             const q = document.getElementById('searchInput').value.toLowerCase();
-            allProducts = allProducts.filter(p => p.product_name.toLowerCase().includes(q));
+            allProducts = everyProduct.filter(p => p.product_name.toLowerCase().includes(q));
             currentPage = 1;
             renderProducts();
         }
@@ -573,13 +573,14 @@
             const fileInput = r.querySelector('input[type="file"]');
 
             const nameInput = inputs[0]; // product name
-            const priceInput = inputs[1]; // price (20.00)
+            const priceInput = r.querySelector('[data-price]'); // price (20.00)
 
             let fd = new FormData();
             fd.append('product_name', nameInput.value);
             fd.append('type', selects[0].value);
             fd.append('category', selects[1].value);
             fd.append('goods_type', selects[2].value);
+            fd.append('lasts_years', r.querySelector('[data-lasts]').value || 0);
             fd.append('price', priceInput.value);
 
             if (fileInput && fileInput.files.length > 0) {

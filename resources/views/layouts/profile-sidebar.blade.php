@@ -185,7 +185,7 @@
                     <span class="sidebarLabel flex-1 min-w-0" :class="{ 'lg:hidden': !isSidebarOpen }">{{ __('messages.nav_bank_account') }}</span>
                 </a>
             </li>
-            <li x-data="{ open: {{ Route::is(['education.city', 'education.city-mall', 'education.spending-tracker*','supermarket*', 'education.npos','city-mood','education.city-hall', 'education.main-hall', 'education.civic-chamber', 'education.well-being-room']) ? 'true' : 'false' }}  }" class="relative">
+            <li x-data="{ open: {{ Route::is(['education.city', 'education.city-mall', 'education.spending-tracker*','supermarket*', 'education.npos','city-mood','closet.index','education.city-hall', 'education.main-hall', 'education.civic-chamber', 'education.well-being-room']) ? 'true' : 'false' }}  }" class="relative">
 
                 <!-- Parent -->
                 <button
@@ -254,6 +254,12 @@
                         <a href="{{ url('education/npos') }}"
                         class="block px-3 py-2 text-[15px] leading-[22px] rounded-md hover:bg-[#E9F0E9]">
                             {{ __('messages.nav_npos') }}
+                        </a>
+                    </li>
+                    <li class="{{ Route::is('closet.index') ? 'active' : '' }}">
+                        <a href="{{ route('closet.index') }}"
+                        class="block px-3 py-2 text-[15px] leading-[22px] rounded-md hover:bg-[#E9F0E9]">
+                            {{ __('closet.my_closet') }}
                         </a>
                     </li>
                     @if (\App\Services\CityMood::asks(auth()->user()))

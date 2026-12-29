@@ -99,6 +99,12 @@ class AutomationCourses
         self::PRICES, self::TOKYO, self::JOURNEY, self::ALPS, self::CANADA];
 
     /**
+     * A visit to the city every month, another one each time and always Optional (Daniel, 2026-12-29: «en Opcionales, para
+     * que vean todo lo que hay en la página ... actividades para descubrir la ciudad»; App\Support\CityVisits).
+     */
+    private const CITY = ['learn:city-street', 'learn:city-closet', 'learn:city-posters', 'learn:city-wellbeing'];
+
+    /**
      * The months, one of every three, whose conversation is Required for a class that reads in simple words or mixed with
      * English, and what is Optional in its place, so that the month still fits in its minutes: never what teaches
      * something that comes later (the maths of the excess, in month 6, is also in that month's Library module).
@@ -228,6 +234,9 @@ class AutomationCourses
             foreach ($month as $code => $place) {
                 $month[$code] = self::isTalk($code) ? 'required' : (in_array($code, $instead, true) ? 'optional' : $place);
             }
+        }
+        if ($month) {
+            $month[self::CITY[($n - 1) % count(self::CITY)]] = 'optional';
         }
         $missing = $month ? BadgeCalculatorService::OPTIONAL_THRESHOLDS['PLATINUM'] - count(array_keys($month, 'optional', true)) : 0;
         for ($i = 3 * ($n - 1); $missing > 0; $i++) {

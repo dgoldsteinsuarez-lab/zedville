@@ -1220,7 +1220,7 @@
                     'Content-Type': 'application/json',
                     'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 },
-                body: JSON.stringify({ pin, cart, total: totalSpent, activity_id: @json($activity->id ?? null), pay_with: window.zvPayWith ? zvPayWith() : 'account' })
+                body: JSON.stringify({ pin, cart, total: totalSpent, activity_id: @json($activity->id ?? null), pay_with: window.zvPayWith ? zvPayWith() : 'account', ...zvShipping() })
             })
                 .then(res => res.json())
                 .then(res => {

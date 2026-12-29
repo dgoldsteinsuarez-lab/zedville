@@ -41,7 +41,7 @@
                         <a class="zq-next" href="{{ \App\Support\Learning::url($next->key) }}">
                             <img src="{{ $next->picture }}" alt="">
                             <small>{{ __($next->state->count ? 'graphs.go_on' : 'graphs.begin') }}</small><b>{{ $next->code }}@if ($next->hl) {{ __('graphs.hl') }}@endif · {{ $says($next) }}</b>
-                            @if ($next->state->position)<em>{{ __('learning.yours') }} · {{ __('learning.until', ['date' => $next->state->until->locale(app()->getLocale())->isoFormat('D MMM')]) }}</em>@endif
+                            @if ($next->state->position)<em>{{ __('learning.yours') }} · {{ __('learning.until', ['date' => $next->state->until->locale(app()->getLocale())->shortDay()]) }}</em>@endif
                         </a>
                     @endif
                 </div>

@@ -11,6 +11,9 @@ return [
     'next' => 'Nächstes Poster',
     'count' => ':n von :total',
     'school' => 'Poster deiner Schule',
+    'choose' => 'Das ist mein Lieblingsposter',
+    'chosen' => 'Dein Lieblingsposter',
+    'chosen_where' => 'Es hängt jetzt neben deinem Kleiderschrank.',
     'items' => [
         'hay' => [
             'text' => 'Such nicht die Nadel im Heuhaufen. **Kauf einfach den ganzen Heuhaufen!**',

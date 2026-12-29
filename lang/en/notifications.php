@@ -37,4 +37,7 @@ return [
     'password_body' => 'You changed your password on :date.',
     'device_title' => 'New device',
     'device_body' => 'Someone logged in to your account from a new device. If it wasn’t you, change your password.',
+    // a present from a classmate, in the shops (2026-12-29)
+    'present_title' => 'You have a present',
+    'present_body' => ':name has given you a present. It is already in your closet.',
 ];

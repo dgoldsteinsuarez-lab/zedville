@@ -11,6 +11,9 @@ return [
     'next' => 'Affiche suivante',
     'count' => ':n sur :total',
     'school' => 'Affiche de ton école',
+    'choose' => 'C\'est mon affiche préférée',
+    'chosen' => 'Ton affiche préférée',
+    'chosen_where' => 'Elle est maintenant accrochée à côté de ta garde-robe.',
     'items' => [
         'hay' => [
             'text' => 'Ne cherche pas l\'aiguille dans la botte de foin. **Achète toute la botte !**',

@@ -73,6 +73,8 @@ class NotificationText
             case 'donation_sent':
                 return $source instanceof \App\Models\Donation
                     ? $text('donation', ['amount' => zeds($source->amount), 'name' => ct('activities', $source->npo_name)]) : null;
+            case 'present_received':
+                return $source instanceof \App\Models\User ? $text('present', ['name' => $source->display_name]) : null;
             case 'petition_submitted':
                 return $source instanceof \App\Models\Petition ? $text('petition', ['title' => $source->title]) : null;
             case 'petition_signed':

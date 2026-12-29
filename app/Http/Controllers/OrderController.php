@@ -94,12 +94,22 @@ class OrderController extends Controller
             // from the Intermediate, the City Mall and the spending activities take the
             // credit card too (App\Services\CreditCardService, partials/pay-with)
             'pay_with' => 'nullable|in:account,card',
+            // who it is for (zvShipping, partials/receipt-link)
+            'ship_to' => 'nullable|in:self,discretionary,classmate,npo',
+            'recipient_id' => 'nullable|integer',
         ]);
         $byCard = $request->input('pay_with') === 'card';
 
         $catalogTable = $request->input('catalog') === 'supermarkets' ? 'supermarkets' : 'products';
 
         $user = Auth::user();
+
+        // a present: for which classmate, of the ones the shop lists
+        $present = $request->input('ship_to') === 'classmate';
+        $mate = $present ? \App\Models\User::where('role', 4)->where('sid', $user->sid)->where('grade', $user->grade)->whereKeyNot($user->id)->find($request->input('recipient_id')) : null;
+        if ($present && !$mate) {
+            return response()->json(['status' => false, 'message' => __('shop.select_classmate')], 422);
+        }
 
         // 1. Get bank account
         $bankAccount = DB::table('bank_accounts')
@@ -194,6 +204,8 @@ class OrderController extends Controller
                 'total' => $serverTotal,
                 'status' => 'paid',
                 'activity_id' => $activity->id ?? null,
+                'ship_to' => $request->input('ship_to'),
+                'recipient_id' => $mate?->id,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -259,6 +271,13 @@ class OrderController extends Controller
 
             app(ParticipationService::class)->award($user->id, 'shopping', $catalogTable);
 
+            // what lasts is in a closet now: the student's own, or the classmate's (App\Services\Wardrobe)
+            $lasts = $request->input('ship_to') !== 'npo' && collect($validatedCart)->contains(fn ($line) => ($line['product']->lasts_years ?? 0) >= \App\Services\Wardrobe::DURABLE);
+            if ($lasts && $mate) {
+                // stored without the name, that App\Support\NotificationText adds in the reader's language
+                app(\App\Services\NotificationService::class)->log((int) $mate->id, 'Mailbox', 'present_received', 'You have a present', 'A classmate has given you a present. It is already in your closet.', 'gift', 'green', $user);
+            }
+
             // Checking out the Spending Activity assigned to the student's
             // class finishes it (blackboard + Engagement badge) - with a
             // shopping list, once the whole list is bought (it can take two
@@ -285,6 +304,8 @@ class OrderController extends Controller
                 'order_id' => $orderId,
                 // the receipt, linked under the payment message (partials/receipt-link)
                 'receipt_url' => route('order.receipt', $orderId),
+                'closet' => !$lasts ? null : ($mate ? ['text' => __('closet.gift_sent', ['name' => $mate->display_name])]
+                    : ['text' => __('closet.in_closet'), 'url' => route('closet.index'), 'see' => __('closet.see')]),
                 'balance' => $runningBalance,
                 'total' => $serverTotal,
                 // written like the bank writes money, in the student's language

@@ -33,7 +33,7 @@ class StudentWork
     private const AREAS = [
         'library_' => 'Library', 'task_' => 'FinHero', 'easy_' => 'Mission', 'exam_' => 'Exam', 'referendum' => 'City Hall',
         'game-' => 'Holistonomy', 'maths-' => 'Maths', 'graphs-' => 'Economics graphs', 'pisa-' => 'PISA practice',
-        'talk-' => 'Language School',
+        'talk-' => 'Language School', 'city-' => 'Discover the city',
     ];
 
     /**
@@ -132,12 +132,13 @@ class StudentWork
 
         $done = DB::table('activity_completions')->leftJoin('calendar_events', 'calendar_events.id', '=', 'activity_completions.activity_id')
             ->where('student_id', $student->id)->orderByDesc('completed_at')->get(['activity_type', 'completed_at', 'title'])
-            ->map(function ($row) use ($modules, $points, $progress) {
+            ->map(function ($row) use ($modules, $points, $progress, $student) {
                 $key = preg_replace('/^own:/', '', (string) $row->activity_type);
                 $module = str_starts_with($key, 'library_') ? $modules->get(substr($key, 8)) : null;
                 $result = match (true) {
                     $module && $points->has('library:' . $module->id) => $points['library:' . $module->id] . '/' . min(10, $module->questions_count) . ' right',
                     $points->has('task:' . $key) => $points['task:' . $key] . ' points',
+                    $key === 'city-posters' => 'their favourite: ' . (Wardrobe::poster($student)['text'] ?? 'not chosen'),
                     Learning::is($key) && $progress->has($key) => self::right($key, $progress[$key]),
                     default => '',
                 };
@@ -168,10 +169,10 @@ class StudentWork
         ];
     }
 
-    /** "8 of 10 right at the first try"; a game only counts what was played. */
+    /** "8 of 10 right at the first try"; a game only counts what was played, and of the Wellbeing Room only the visit is kept. */
     private static function right(string $key, LearningProgress $progress): string
     {
-        return str_starts_with($key, 'game-') ? '' : $progress->right() . ' of ' . $progress->done()->count() . ' right at the first try';
+        return str_starts_with($key, 'game-') || $key === 'city-wellbeing' ? '' : $progress->right() . ' of ' . $progress->done()->count() . ' right at the first try';
     }
 
     private static function area(string $key): string

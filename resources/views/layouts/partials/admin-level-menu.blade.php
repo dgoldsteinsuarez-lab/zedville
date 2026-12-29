@@ -54,8 +54,8 @@
                     {{-- Needs, Wants & Savings Match is a tab of FinHero tasks, not an entry of its own (Daniel, 2026-10-31 and 2026-11-03) --}}
                     <li class="nav-item {{ $here('admin/finhero/activities*', 'admin/education/monthly-budget-activity*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/finhero/activities')) }}"><span class="navTxt">FinHero tasks</span></a></li>
                     <li class="nav-item {{ $here('admin/finhero/task-activities*') ? 'active' : '' }}"><a class="nav-link" href="{{ $at(url('admin/finhero/task-activities')) }}"><span class="navTxt">Library</span></a></li>
-                    {{-- the Holistonomy games, the maths, the Language School, the PISA practice and the IB economics, several at a time (Admin\LearningActivityController, 2026-12-25) --}}
-                    @foreach (['games' => 'Holistonomy games', 'maths' => 'Maths', 'talks' => 'Language School', 'pisa' => 'PISA practice', 'economics' => 'Economics (IB)'] as $section => $sectionName)
+                    {{-- the Holistonomy games, the maths, the Language School, the visits to the city, the PISA practice and the IB economics, several at a time (Admin\LearningActivityController, 2026-12-25) --}}
+                    @foreach (['games' => 'Holistonomy games', 'maths' => 'Maths', 'talks' => 'Language School', 'city' => 'Discover the city', 'pisa' => 'PISA practice', 'economics' => 'Economics (IB)'] as $section => $sectionName)
                         @php [$from, $to] = \App\Http\Controllers\Admin\LearningActivityController::SECTIONS[$section]; @endphp
                         @if ((int) $level->sort_order >= $from && (int) $level->sort_order <= $to)
                             <li class="nav-item {{ $here('admin/learning/' . $section) ? 'active' : '' }}"><a class="nav-link" href="{{ $at(route('admin.learning.index', $section)) }}"><span class="navTxt">{{ $sectionName }}</span></a></li>

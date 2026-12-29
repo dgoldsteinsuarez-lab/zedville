@@ -18,6 +18,7 @@ use App\Services\FinheroBadgeCalculatorService;
 use App\Services\SaverService;
 use App\Services\StudentWork;
 use App\Services\WantsPlanService;
+use App\Services\Wardrobe;
 use App\Support\Level;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -110,6 +111,7 @@ class TutorStudentController extends Controller
         $balance = $movements->first()->balance ?? 0;
         $plan = WantsPlanChoice::with('plan')->where('user_id', $studentId)->where('month', WantsPlanService::month())->first();
         $planPending = !$plan && WantsPlanService::needsChoice($student);
+        $owned = Wardrobe::things($student);
 
         // This month's budget from the bank's own statement (bank review,
         // 2026-10-29: it read bank_statements, which only the first month
@@ -162,6 +164,7 @@ class TutorStudentController extends Controller
             'movements',
             'plan',
             'planPending',
+            'owned',
             'moodHistory',
             'seesMoods',
             'balance',

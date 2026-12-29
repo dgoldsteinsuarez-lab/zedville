@@ -42,7 +42,7 @@
         'missionDone' => $missionDone,
         'done' => [],
         'history' => $history->map(fn ($e) => [
-            'date' => $e->created_at->locale(app()->getLocale())->isoFormat('D MMM'),
+            'date' => $e->created_at->locale(app()->getLocale())->shortDay(),
             'zeds' => zeds($e->zeds),
             'foreign' => \App\Http\Controllers\MoneyFactoryController::foreign($e->foreign_amount, $e->currency),
         ])->values(),

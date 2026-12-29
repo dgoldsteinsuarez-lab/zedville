@@ -37,4 +37,7 @@ return [
     'password_body' => 'Cambiaste tu contraseña el :date.',
     'device_title' => 'Dispositivo nuevo',
     'device_body' => 'Se ha entrado en tu cuenta desde un dispositivo nuevo. Si no has sido tú, cambia tu contraseña.',
+    // a present from a classmate, in the shops (2026-12-29)
+    'present_title' => 'Te han hecho un regalo',
+    'present_body' => ':name te ha hecho un regalo. Ya está en tu armario.',
 ];

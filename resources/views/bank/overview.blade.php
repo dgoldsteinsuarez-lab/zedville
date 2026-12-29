@@ -26,7 +26,7 @@
     ];
     // the bar is the month's salary (or what went out, if more): each colour its share, the grey rest not spent
     $spent = max(0.01, $summary['salary'], $summary['needs'] + $summary['wants'] + $summary['savings'] + $summary['other']);
-    $date = fn ($d) => $d->copy()->locale(app()->getLocale())->isoFormat('D MMM');
+    $date = fn ($d) => $d->copy()->locale(app()->getLocale())->shortDay();
 @endphp
 <div class="zb-page" x-data="{ openEmergencyModal: false, openAccountModal: false }">
     @include('bank.partials.nav')

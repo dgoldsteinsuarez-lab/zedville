@@ -31,5 +31,7 @@
         background: var(--zv-road); padding: .15em .3em; border-radius: 3px; cursor: pointer; }
     .zv-street:hover, .zv-street:focus { color: #016950; text-shadow: none;
         background: rgba(255, 255, 255, .92); outline: none; }
+    /* read it before you tap it: the name under the pointer grows */
+    .zv-street { transition: scale .14s; } .zv-street:hover, .zv-street:focus-visible { z-index: 4; scale: 1.8; }
 </style>
 @endonce

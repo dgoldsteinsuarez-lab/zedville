@@ -11,6 +11,9 @@ return [
     'next' => 'Póster siguiente',
     'count' => ':n de :total',
     'school' => 'Póster de tu escuela',
+    'choose' => 'Este es mi favorito',
+    'chosen' => 'Tu favorito',
+    'chosen_where' => 'Ahora está colgado junto a tu armario.',
     'items' => [
         'hay' => [
             'text' => 'No busques la aguja en el pajar. **¡Compra el pajar entero!**',

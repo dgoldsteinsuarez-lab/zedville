@@ -37,7 +37,7 @@
                                     <i>{{ __('learning.minutes', ['n' => $game->minutes]) }}</i>
                                     @if ($state->done)<i class="is-done">✓ {{ __('learning.done') }}</i>
                                     @elseif ($state->position)
-                                        <i class="is-class">{{ __('learning.yours') }} · {{ __('calendar.' . ($state->position === 'required' ? 'required' : 'optional') . '_one') }} · {{ __('learning.until', ['date' => $state->until->locale(app()->getLocale())->isoFormat('D MMM')]) }}</i>
+                                        <i class="is-class">{{ __('learning.yours') }} · {{ __('calendar.' . ($state->position === 'required' ? 'required' : 'optional') . '_one') }} · {{ __('learning.until', ['date' => $state->until->locale(app()->getLocale())->shortDay()]) }}</i>
                                     @endif
                                     @if ($state->count && !$state->done)<i class="is-on">{{ __('learning.count', ['n' => $state->count, 'all' => $state->needs]) }}</i>@endif
                                 </span>

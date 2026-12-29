@@ -11,6 +11,7 @@ class Product extends Model
         'type',
         'category',
         'goods_type',
+        'lasts_years',
         'price',
         'image',
     ];

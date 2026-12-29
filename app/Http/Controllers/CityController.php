@@ -247,6 +247,9 @@ class CityController extends Controller
             'streets' => $streets,
             'streetLabels' => self::streetLabels('overview'),
             'buildingSpots' => self::buildingSpots('overview'),
+            // «Discover the city», beside the map: the four visits and the street of the month
+            'visits' => app(\App\Services\LearningActivities::class)->states($user, array_keys(\App\Support\CityVisits::KEYS)),
+            'monthStreet' => \App\Support\CityVisits::street(),
         ]);
     }
 

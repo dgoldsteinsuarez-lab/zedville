@@ -15,11 +15,16 @@ use Illuminate\Support\Facades\DB;
  */
 class SpendBudgetProductController extends Controller
 {
+    /** What a product is in a budget (products.goods_type), as the form says it. */
+    public const GOODS = ['Needs-Fixed' => 'Need (fixed)', 'Needs-Variable' => 'Need (variable)', 'Wants' => 'Want'];
+
     public function spandBudget()
     {
         $stores = Store::orderBy('id', 'ASC')->get();
 
-        return view('admin.education.spand-budget', compact('stores'));
+        $categories = Product::whereNotNull('category')->distinct()->orderBy('category')->pluck('category')->diff(['Needs', 'Wants'])->values();
+
+        return view('admin.education.spand-budget', ['stores' => $stores, 'categories' => $categories, 'goods' => self::GOODS]);
     }
 
     public function productStore(Request $request)
@@ -29,7 +34,9 @@ class SpendBudgetProductController extends Controller
             'products.*.product_name' => 'required|string',
             'products.*.type' => 'required|string',
             'products.*.category' => 'required|string',
-            'products.*.goods_type' => 'required|string',
+            'products.*.goods_type' => 'nullable|string',
+            // how long it lasts: from three years on, it is in the closet of whoever buys it (App\Services\Wardrobe)
+            'products.*.lasts_years' => 'nullable|integer|min:0|max:50',
             'products.*.price' => 'required|numeric',
             'products.*.image' => 'nullable|image|max:2048',
         ]);
@@ -54,7 +61,8 @@ class SpendBudgetProductController extends Controller
                     'product_name' => $item['product_name'],
                     'type' => $item['type'],
                     'category' => $item['category'],
-                    'goods_type' => $item['goods_type'],
+                    'goods_type' => $item['goods_type'] ?? null,
+                    'lasts_years' => (int) ($item['lasts_years'] ?? 0),
                     'price' => $item['price'],
                     'image' => $imageName,
                 ]);
@@ -80,20 +88,24 @@ class SpendBudgetProductController extends Controller
 
     public function productList()
     {
-        $products = Product::latest()->get();
+        $products = Product::latest()->get()->each(fn ($product) => $product->setAttribute('image_url', \App\Support\ProductImage::url($product)));
 
         return response()->json($products);
     }
 
     public function productUpdate(Request $request, $id)
     {
+        $request->validate(['lasts_years' => 'nullable|integer|min:0|max:50']);
         $sid = session('selected_school');
         $product = Product::findOrFail($id);
 
         $product->product_name = $request->product_name;
         $product->type = $request->type;
         $product->category = $request->category;
-        $product->goods_type = $request->goods_type; // New field
+        $product->goods_type = $request->goods_type;
+        if ($request->filled('lasts_years')) {
+            $product->lasts_years = $request->integer('lasts_years');
+        }
         $product->price = $request->price;
         // ✅ Update SID only if session exists
         if ($sid) {

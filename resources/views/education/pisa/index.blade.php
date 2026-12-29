@@ -32,7 +32,7 @@
             </div>
             <p class="zp-next">
                 @if ($mine)
-                    {{ __('learning.yours') }} · {{ __('calendar.' . ($mine->position === 'required' ? 'required' : 'optional') . '_one') }} · {{ __('learning.until', ['date' => $mine->end->copy()->subDay()->locale(app()->getLocale())->isoFormat('D MMM')]) }}
+                    {{ __('learning.yours') }} · {{ __('calendar.' . ($mine->position === 'required' ? 'required' : 'optional') . '_one') }} · {{ __('learning.until', ['date' => $mine->end->copy()->subDay()->locale(app()->getLocale())->shortDay()]) }}
                 @elseif ($next)
                     {{ __('pisa.next_up') }}: <strong>{{ ct('curriculum', $next->title) }}</strong> · {{ ct('activities', $next->pisaLevel->name) }}
                 @else

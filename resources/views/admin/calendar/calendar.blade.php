@@ -432,6 +432,7 @@ window.zvAdminCalendarConfig = {{ \Illuminate\Support\Js::from($calendar + [
         ['Referendums', route('admin.referendum.index')],
         ['Holistonomy games', route('admin.learning.index', 'games')],
         ['Language School', route('admin.learning.index', 'talks')],
+        ['Discover the city', route('admin.learning.index', 'city')],
     ],
 ]) }};
 

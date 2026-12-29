@@ -198,6 +198,7 @@ class AutomationActivities
             'Holistonomy games' => $learn('game'),
             'Maths' => $learn('maths'),
             'Language School' => $learn('talk'),
+            'Discover the city' => $learn('city'),
             'PISA practice' => $learn('pisa'),
             'Class activities' => array_map(fn ($fixed) => [$fixed[0], $fixed[2], 'class'], self::FIXED),
             'Zedville missions' => EasyActivity::whereNull('sid')->orderBy('id')->get()->filter(fn ($mission) => AdminLevel::covers($mission->levels, $levelId))

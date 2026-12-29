@@ -34,6 +34,7 @@ class PosterWall
         foreach ($this->uploaded($user->sid) as $poster) {
             $wall[] = [
                 'key' => null,
+                'ref' => 'own-' . $poster->id,
                 'text' => $poster->poster_name,
                 'picture' => $poster->picture(),
                 'small' => $poster->picture(),
@@ -44,11 +45,22 @@ class PosterWall
         $new = $this->arrivals($month);
         foreach ($this->keys($month) as $place => $key) {
             if ($key && $place >= count($wall)) {
-                $wall[$place] = Posters::get($key) + ['new' => in_array($key, $new, true)];
+                $wall[$place] = Posters::get($key) + ['ref' => $key, 'new' => in_array($key, $new, true)];
             }
         }
 
         return $wall;
+    }
+
+    /** One poster by its 'ref', also when it doesn't hang any more: the student's favourite is in their closet (App\Services\Wardrobe). */
+    public static function find(string $ref): ?array
+    {
+        if (Posters::exists($ref)) {
+            return Posters::get($ref) + ['ref' => $ref];
+        }
+        $own = str_starts_with($ref, 'own-') ? RoomPoster::uploaded()->find((int) substr($ref, 4)) : null;
+
+        return $own ? ['key' => null, 'ref' => $ref, 'text' => $own->poster_name, 'picture' => $own->picture(), 'small' => $own->picture()] : null;
     }
 
     /** Months since the first wall. */

@@ -19,7 +19,7 @@
 <div class="wr {{ $hybrid ? 'is-hybrid' : '' }}">
     <header class="wr-top">
         <a href="{{ route('education.city-hall') }}" class="zvBackBtn inline-flex items-center gap-2 py-2 px-4 text-sm font-semibold"><span aria-hidden="true">&larr;</span> {{ __('cityhall.back_to_city_hall') }}</a>
-        <div class="wr-name"><h1>{{ __('cityhall.wellbeing_room') }}</h1><p>{{ $t('lead') }}</p></div>
+        <div class="wr-name"><h1>{{ __('cityhall.wellbeing_room') }}</h1> @include('partials.city-visit', ['visit' => 'wellbeing'])<p>{{ $t('lead') }}</p></div>
     </header>
 
     <div class="wr-tabs" role="tablist" aria-label="{{ __('cityhall.wellbeing_room') }}">
@@ -119,7 +119,7 @@
     .wr { --font: "Manrope", "Open Sans", sans-serif; --poster: clamp(150px, calc((100svh - 372px) * .7), 300px); max-width: 1440px; margin: 0 auto; color: #24332E; font-family: "Open Sans", sans-serif; }
     .wr.is-hybrid { --poster: clamp(150px, calc((100svh - 398px) * .7), 300px); }
     .wr-top { display: flex; align-items: center; gap: 20px; margin-bottom: 12px; }
-    .wr-name { flex: 1; min-width: 0; } .wr-name h1 { margin: 0; font: 800 25px/1.15 var(--font); letter-spacing: -.015em; color: #0F2A22; } .wr-name p { margin: 2px 0 0; font-size: 16px; line-height: 1.35; color: #33443E; }
+    .wr-name { flex: 1; min-width: 0; } .wr-name h1 { display: inline-block; margin: 0 10px 0 0; font: 800 25px/1.15 var(--font); letter-spacing: -.015em; color: #0F2A22; } .wr-name p { margin: 2px 0 0; font-size: 16px; line-height: 1.35; color: #33443E; }
 
     .wr-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
     .wr-tab { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 6px 14px; border: 2px solid #DCE6E2; border-radius: 20px; background: #fff; color: #24332E; font: 800 17px/1.2 var(--font); text-align: left; cursor: pointer; transition: background-color .2s, border-color .2s, transform .15s; }
@@ -233,6 +233,13 @@
             });
         });
 
+        // «Discover the city»: something read for a while, watched or opened in its own page is the visit; which one it was isn't kept
+        let visited = document.querySelector('.zv-visit[data-visit="wellbeing"]').classList.contains('is-done'), clock = null;
+        const visit = () => { if (!visited) { visited = true; zvVisit('wellbeing', {}, true).then((kept) => { visited = !!kept; }); } };
+        const visitAfter = (seconds) => { clearTimeout(clock); clock = setTimeout(visit, seconds * 1000); };
+        all('dialog.wr-window').forEach((box) => box.addEventListener('close', () => clearTimeout(clock)));
+        document.addEventListener('click', (e) => { if (e.target.closest('.wr-watch a, .wr-text footer a, .wr-credits a')) visit(); });
+
         // an article, in its window
         function read(key) {
             const box = document.getElementById('read-' + key);
@@ -241,6 +248,7 @@
             all('dialog[open]').forEach((other) => other.close());
             all('img[data-src]', box).forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
             box.showModal();
+            visitAfter(15);
             return true;
         }
         document.addEventListener('click', (e) => {
@@ -260,6 +268,7 @@
             cinema.querySelector('a').href = card.dataset.watch;
             cinema.setAttribute('aria-label', card.dataset.title);
             cinema.showModal();
+            visitAfter(45);
         }));
         cinema.addEventListener('close', () => screen.replaceChildren());
 

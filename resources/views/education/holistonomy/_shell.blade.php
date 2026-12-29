@@ -13,7 +13,7 @@
     <div @class(['zg-state', 'is-done' => $state->done, 'is-single' => $single, 'is-free' => $single && !$state->position]) id="zg-state" role="status">
         <span class="zg-pips" aria-hidden="true">@for ($i = 0; $i < $one->needs; $i++)<i @class(['is-on' => $i < $state->count])></i>@endfor</span>
         <span><b>{{ $state->done ? '✓ ' . $words['done'] : __('learning.count', ['n' => $state->count, 'all' => $one->needs]) }}</b>
-            @if ($state->position)<small>{{ __('learning.yours') }} · {{ __('calendar.' . ($state->position === 'required' ? 'required' : 'optional') . '_one') }}@unless ($state->done) · {{ __('learning.until', ['date' => $state->until->locale(app()->getLocale())->isoFormat('D MMM')]) }}@endunless</small>@endif</span>
+            @if ($state->position)<small>{{ __('learning.yours') }} · {{ __('calendar.' . ($state->position === 'required' ? 'required' : 'optional') . '_one') }}@unless ($state->done) · {{ __('learning.until', ['date' => $state->until->locale(app()->getLocale())->shortDay()]) }}@endunless</small>@endif</span>
     </div>
     @php [$backTo, $backSays] = $back ?? [route('holistonomy.index'), __('learning.back')]; @endphp
     <a class="st-btn st-btn--soft" href="{{ $backTo }}">← {{ $backSays }}</a>

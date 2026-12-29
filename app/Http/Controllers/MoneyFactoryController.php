@@ -186,7 +186,7 @@ class MoneyFactoryController extends Controller
             ]),
             'balance' => LedgerService::currentBalance($user->id),
             'line' => [
-                'date' => $exchange->created_at->locale(app()->getLocale())->isoFormat('D MMM'),
+                'date' => $exchange->created_at->locale(app()->getLocale())->shortDay(),
                 'zeds' => zeds($exchange->zeds),
                 'foreign' => self::foreign($exchange->foreign_amount, $exchange->currency),
             ],

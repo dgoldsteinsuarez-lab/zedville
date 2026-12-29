@@ -98,7 +98,7 @@ class PersonalData
     /** Without the secrets and without the columns that are empty in every row. */
     private function readable(Collection $rows): Collection
     {
-        $rows = $rows->map(fn ($row) => array_diff_key((array) $row, array_flip([...self::SECRET, 'user_id', 'student_id', 'updated_at'])));
+        $rows = $rows->map(fn ($row) => array_diff_key((array) $row, array_flip([...self::SECRET, 'user_id', 'student_id', 'recipient_id', 'updated_at'])));
         $used = collect($rows->first())->keys()->filter(fn ($column) => $rows->contains(fn ($row) => ($row[$column] ?? null) !== null && $row[$column] !== ''));
 
         return $rows->map(fn ($row) => array_intersect_key($row, $used->flip()->all()))->values();
@@ -118,6 +118,8 @@ class PersonalData
             // the house is free for the next citizen, and the city keeps the name or the motto it already chose
             DB::table('addresses')->where('student_id', $person->id)->update(['student_id' => null]);
             DB::table('city_proposals')->where('proposed_by', $person->id)->where('status', 'approved')->update(['proposed_by' => 0]);
+            // what a classmate bought for them stays among the classmate's purchases, without saying for whom it was
+            DB::table('orders')->where('recipient_id', $person->id)->update(['recipient_id' => null]);
             foreach (collect(self::TABLES)->collapse()->except('addresses') as $table => $column) {
                 DB::table($table)->where($column, $person->id)->delete();
             }

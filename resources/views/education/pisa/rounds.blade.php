@@ -24,7 +24,7 @@
                             $mine = $round->state->position && !$round->state->done;
                         @endphp
                         <a @class(['zr-round', 'is-done' => $did >= $round->one->needs, 'is-mine' => $mine]) href="{{ route('pisa.round', $round->key) }}"
-                            @if ($mine) title="{{ __('learning.yours') }} · {{ __('learning.until', ['date' => $round->state->until->locale(app()->getLocale())->isoFormat('D MMM')]) }}" @endif>
+                            @if ($mine) title="{{ __('learning.yours') }} · {{ __('learning.until', ['date' => $round->state->until->locale(app()->getLocale())->shortDay()]) }}" @endif>
                             <img src="{{ $round->one->picture }}" alt="">
                             <b>{{ \App\Support\Hybrid::side(\App\Support\Learning::name($round->one->key), 'target') }}</b>
                             <span>

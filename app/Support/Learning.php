@@ -6,7 +6,8 @@ namespace App\Support;
  * What a student learns by playing and practising, one activity each (Daniel, 2026-12-25): the Holistonomy
  * games («puedes presentarlo como juegos con sus nombres»), the maths lessons («matemáticas por niveles para
  * saber resolver las actividades»), the graphs of the IB economics course, the PISA practice by topic and - since
- * 2026-12-28 - the conversations about money of the Language School (App\Support\Talks).
+ * 2026-12-28 - the conversations about money of the Language School (App\Support\Talks) and, since the 29th, the four visits
+ * to the city (App\Support\CityVisits).
  *
  * A key ("game-domino", "maths-percent", "graphs-2_1") is also the title of the activity on the class's
  * calendar, where App\Services\LearningActivities puts it; its name in each language is in lang/<locale>/
@@ -16,7 +17,7 @@ namespace App\Support;
  */
 class Learning
 {
-    public const KINDS = ['game', 'maths', 'graphs', 'pisa', 'talk'];
+    public const KINDS = ['game', 'maths', 'graphs', 'pisa', 'talk', 'city'];
 
     /** key => [the levels it is for (grade_levels.sort_order), minutes, how many pieces make it done, its picture] */
     private const GAMES = [
@@ -89,6 +90,9 @@ class Learning
             $all['talk-' . $scene] = (object) ['key' => 'talk-' . $scene, 'kind' => 'talk', 'levels' => [1, 2, 3, 4, 5], 'minutes' => 5,
                 'needs' => Talks::ASKS, 'picture' => PlacePicture::url('language-school', $scene . '-s')];
         }
+        foreach (CityVisits::KEYS as $key => [$minutes, $icon]) {
+            $all[$key] = (object) ['key' => $key, 'kind' => 'city', 'levels' => [1, 2, 3, 4, 5], 'minutes' => $minutes, 'needs' => 1, 'picture' => Icon::url($icon)];
+        }
 
         return $all;
     }
@@ -155,6 +159,7 @@ class Learning
             'graphs' => route('academy.graphs.topic', substr($key, 7)),
             'pisa' => route('pisa.round', substr($key, 5)),
             'talk' => route('academy.talks.talk', substr($key, 5)),
+            'city' => CityVisits::url($key),
             default => null,
         };
     }

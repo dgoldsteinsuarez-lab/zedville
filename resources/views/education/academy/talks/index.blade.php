@@ -24,7 +24,7 @@
                     <b lang="{{ $lang }}">{{ $lang === app()->getLocale() ? \App\Support\Learning::name($one->key) : __('learning.names.' . $one->key, [], $lang) }}</b>
                     @unless ($hybrid)<span>{{ \App\Support\Learning::what($one->key) }}</span>@endunless
                     @if ($one->state->done)<i class="is-done">✓ {{ __('learning.done') }}</i>
-                    @elseif ($one->state->position)<i class="is-class">{{ __('learning.yours') }} · {{ __('learning.until', ['date' => $one->state->until->locale(app()->getLocale())->isoFormat('D MMM')]) }}</i>
+                    @elseif ($one->state->position)<i class="is-class">{{ __('learning.yours') }} · {{ __('learning.until', ['date' => $one->state->until->locale(app()->getLocale())->shortDay()]) }}</i>
                     @elseif ($one->state->count)<i class="is-on">{{ __('learning.count', ['n' => $one->state->count, 'all' => $one->state->needs]) }}</i>@endif
                 </a>
             @endforeach

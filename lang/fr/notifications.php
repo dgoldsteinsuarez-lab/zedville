@@ -37,4 +37,7 @@ return [
     'password_body' => 'Tu as modifié ton mot de passe le :date.',
     'device_title' => 'Nouvel appareil',
     'device_body' => 'Quelqu’un s’est connecté à ton compte depuis un nouvel appareil. Si ce n’est pas toi, change ton mot de passe.',
+    // a present from a classmate, in the shops (2026-12-29)
+    'present_title' => 'Tu as reçu un cadeau',
+    'present_body' => ':name t\'a fait un cadeau. Il est déjà dans ta garde-robe.',
 ];

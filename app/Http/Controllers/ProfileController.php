@@ -82,29 +82,6 @@ class ProfileController extends Controller
         $moodData = app(MoodController::class)->getMoodData();
         // the Badges tab: the latest badge earned, this month so far, the year (App\Services\BadgeOverview)
         $badges = app(\App\Services\BadgeOverview::class)->forStudent((int) $user->id);
-        //Durable goods / Non Durable 
-        $userId = Auth::id();
-
-        // Durable Goods
-        $durableProducts = DB::table('orders')
-            ->join('order_items', 'orders.id', '=', 'order_items.order_id')
-            ->join('products', 'products.product_name', '=', 'order_items.name')
-            ->where('orders.user_id', $userId)
-            ->where('products.goods_type', 'Durable Goods')
-            ->select('products.product_name')
-            ->distinct()
-            ->pluck('product_name');
-        //dd($durableProducts);
-        // Non Durable Goods
-        $nonDurableProducts = DB::table('orders')
-            ->join('order_items', 'orders.id', '=', 'order_items.order_id')
-            ->join('products', 'products.product_name', '=', 'order_items.name')
-            ->where('orders.user_id', $userId)
-            ->where('products.goods_type', 'Not Durable Goods')
-            ->select('products.product_name')
-            ->distinct()
-            ->pluck('product_name');
-        //Durable goods / Non Durable goods
 
         // Settings > Notifications tab: existing prefs, defaulting to
         // enabled for any category the user hasn't touched yet.
@@ -138,8 +115,7 @@ class ProfileController extends Controller
             'todayMyLog' => $moodData['todayMyLog'],
             'cityMonths' => $moodData['cityMonths'],
             'badges' => $badges,
-            'durableProducts' => $durableProducts, // ✅ ADD THIS
-            'nonDurableProducts' => $nonDurableProducts, // ✅ ADD THIS
+            'wardrobe' => \App\Services\Wardrobe::page($user), // the Closet tab
 
         ]);
     }

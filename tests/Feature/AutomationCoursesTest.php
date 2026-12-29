@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Services\AutomationActivities;
 use App\Services\SpendingAutomation;
 use App\Support\AutomationCourses;
+use App\Support\CityVisits;
 use App\Support\PisaRounds;
 use App\Support\Talks;
 use Carbon\Carbon;
@@ -26,7 +27,7 @@ use Tests\TestCase;
  * hacer el segundo año de Rookie con un peso mayor en PISA ... podríamos hacer una automatización, como la de 30
  * minutos, pero para 45 y 60 minutos, es decir, con dos o tres entradas al mes»), and half a year for a class that begins
  * in the second semester (2026-12-26: «si empiezo a partir de febrero, solo el segundo semestre»). And the Language
- * School's conversations (2026-12-29: «la Automation puedes hacer cada 3 meses y algunas en optativas»).
+ * School's conversations (2026-12-29: «la Automation puedes hacer cada 3 meses y algunas en optativas») and the visits to the city.
  */
 class AutomationCoursesTest extends TestCase
 {
@@ -287,6 +288,22 @@ class AutomationCoursesTest extends TestCase
         // in its two years, a Rookie class has the eight
         $years = $talks(2, AutomationCourses::FIRST, true)->merge($talks(2, AutomationCourses::PISA, true))->flatMap(fn ($month) => array_keys($month));
         $this->assertSame(array_map(fn ($scene) => 'learn:talk-' . $scene, Talks::keys()), collect(Talks::keys())->map(fn ($scene) => 'learn:talk-' . $scene)->filter(fn ($code) => $years->contains($code))->values()->all());
+    }
+
+    /** «En Opcionales, para que vean todo lo que hay en la página»: Discover the city, one visit a month (Daniel, 2026-12-29). */
+    public function test_a_visit_to_the_city_every_month(): void
+    {
+        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which, bool $simple) {
+            $before = null;
+            $seen = [];
+            foreach ($this->months($order, $course, $minutes, $simple) as $n => [$month]) {
+                $city = array_filter($month['others'], fn ($code) => str_starts_with($code, 'learn:city-'), ARRAY_FILTER_USE_KEY);
+                $this->assertSame(['optional'], array_values($city), "$which, month $n");
+                $this->assertNotSame($before, key($city), "$which, month $n: the same as last month");
+                $seen[] = $before = key($city);
+            }
+            $this->assertEqualsCanonicalizing(array_map(fn ($key) => 'learn:' . $key, array_keys(CityVisits::KEYS)), array_values(array_unique($seen)), "$which: the four places");
+        });
     }
 
     public function test_a_class_has_the_conversations_of_its_language_level(): void

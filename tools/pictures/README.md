@@ -23,6 +23,8 @@ picture: the website only loads that picture (30 to 200 KB), never the 3D.
    | `future.txt` | «Think long term»: `h_<name>`, the pictures of «What is your hour worth?» (words: `lang/<language>/game_hours.php`), and `ihours`, the activity in the menu; `l_<name>` and `ilater`, the ones of «Now or later?» (words: `game_later.php`; `l_good` and `l_bad` are the same country and the page lays one over the other by zones, `.zl-lasts` in later.blade.php: move something in one and it moves in both); `f_<name>` and `ifreedom`, the ones of «Financial freedom» (words: `game_freedom.php`; `f_guru` is seen first through a phone, and `.is-phone` in freedom.blade.php says which part: if the presenter moves, that moves too) | `holistonomy/hours-<name>`, `holistonomy/game-hours`, `holistonomy/later-<name>`, `holistonomy/game-later`, `holistonomy/freedom-<name>`, `holistonomy/game-freedom` |
    | `machines.txt` | `m_<name>`, the pictures of «What about my job?» (words: `lang/<language>/game_machines.php`), and `imachines`, the game in the menu. Whoever speaks over a picture is in `App\Support\Machines::SPEAKERS`, in percent of it, and the seven of `m_end` in `VOICES`: if somebody moves, those numbers move too | `holistonomy/machines-<name>`, `holistonomy/game-machines` |
    | `routes.txt` | `r_<name>`, the pictures of «Trade routes»: the shop (`r_call`, `r_full`, `r_late`), what happens on the way (`r_suez`, `r_frost`, `r_cotton`, `r_magnet`) and `r_alone_<product>`, one country making all of it (words: `lang/<language>/game_routes.php`; its map isn't a picture: the ports and the ways are in `App\Support\TradeMap`) | `holistonomy/routes-<name>` |
+   | `closet.txt` | `closet`, the student's closet, empty: the page puts in it what each student has bought (see below) | `closet/scene` |
+   | `shop.txt` | `s_<name>`, products of the shops that had no photo: cushion, blanket, curtains, rug, bean bag | `shop/<name without s_>` |
    | `city-hall.txt` | `clerk`, the receptionist of City Hall (see below) | |
    | `piggy-banks.js` | `pigs`, the three glass piggy banks at fifteen levels, all in ten seconds | `piggy-banks/<pig>-<level>` |
 
@@ -82,6 +84,13 @@ After drawing `t_...` pictures again, run `python talk-faces.py`: it cuts from t
 A new conversation needs its three scenes here, its words in `lang/<language>/talks.php` (the four languages, each line in
 simple words and at native level) and who says what and the options in `App\Support\Talks::SCENES`; its name is in
 `lang/<language>/learning.php`.
+
+## The closet
+
+`App\Services\Wardrobe` puts each thing in a free place of `closet/scene`: `BOXES` has the places in percent of the picture (move them
+if the scene changes) and `PLACES` says which things go on the floor, below or on a hanger. A product added in Admin appears by
+itself, with the shop's photo, if it lasts three years or more. To cut its white background away, so that it looks like the others:
+`python closet-things.py <list.tsv>`, with one product a line (id, name and photo, separated by tabs).
 
 ## A new poster
 

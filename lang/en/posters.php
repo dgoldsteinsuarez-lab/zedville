@@ -13,6 +13,9 @@ return [
     'next' => 'Next poster',
     'count' => ':n of :total',
     'school' => 'Your school\'s poster',
+    'choose' => 'This is my favourite',
+    'chosen' => 'Your favourite',
+    'chosen_where' => 'It now hangs beside your closet.',
     'items' => [
         'hay' => [
             'text' => 'Don\'t look for the needle in the haystack. **Just buy the haystack!**',
