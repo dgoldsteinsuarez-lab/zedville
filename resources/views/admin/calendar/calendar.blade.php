@@ -387,7 +387,7 @@
             'exam' => 'Academy > Real exam',
             'easy' => 'Zedville missions',
             'referendum' => 'City Hall > Civic Chamber Referendums',
-            'learning' => 'Holistonomy, Maths or Economics (IB)',
+            'learning' => 'Holistonomy, Maths, Language School or Economics (IB)',
             'screen' => 'its own Admin screen',
         ],
         'source_note' => 'It comes from :source. Changing its days or whether it is required here changes it there too, and deleting it here takes it off there.',
@@ -431,6 +431,7 @@ window.zvAdminCalendarConfig = {{ \Illuminate\Support\Js::from($calendar + [
         ['Language activities (hybrid)', route('admin.hybrid.activities')],
         ['Referendums', route('admin.referendum.index')],
         ['Holistonomy games', route('admin.learning.index', 'games')],
+        ['Language School', route('admin.learning.index', 'talks')],
     ],
 ]) }};
 

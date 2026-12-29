@@ -87,7 +87,10 @@ class AcademyController extends Controller
             $graphs = collect();
         }
 
-        return view('education.academy.index', compact('categories', 'gradeLevel', 'hasMonthlyQuestions', 'maths', 'mathsDone', 'graphs'));
+        // the Language School's conversations (App\Support\Talks), for every level
+        $talks = collect($learning->states(Auth::user(), array_keys(\App\Support\Learning::all('talk'))));
+
+        return view('education.academy.index', compact('categories', 'gradeLevel', 'hasMonthlyQuestions', 'maths', 'mathsDone', 'graphs', 'talks'));
     }
 
     public function category(CurriculumCategory $category)

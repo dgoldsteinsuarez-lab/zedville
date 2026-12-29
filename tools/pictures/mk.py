@@ -1,7 +1,7 @@
 # mk.py scenes.txt : cuts the file into one script per scene ("//// name")
 import re,sys
 names=set()
-for f in ('k2.js','out.js','mfkit.js','wkit.js','pkit.js'):
+for f in ('k2.js','out.js','mfkit.js','wkit.js','pkit.js','tkit.js'):
     t=open(f,encoding='utf-8').read(); names|=set(re.findall(r'^export const (\w+)',t,re.M))|set(re.findall(r'(?:;|\s)export const (\w+)',t))
     m=re.search(r'^export \{([^}]*)\};',t,re.M)
     if m: names|={x.strip() for x in m.group(1).split(',')}

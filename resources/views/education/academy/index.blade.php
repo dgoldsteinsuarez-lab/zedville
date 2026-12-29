@@ -2,7 +2,7 @@
 
 @section('title', __('academy.title'))
 
-{{-- The Academy: the maths (App\Support\Maths), the IB course's graphs (App\Support\Graphs), the month's questions and what the level's curriculum has - only the
+{{-- The Academy: the maths (App\Support\Maths), the IB course's graphs (App\Support\Graphs), the Language School (App\Support\Talks), the month's questions and what the level's curriculum has - only the
      boxes with something in them (AcademyController::index). --}}
 @section('content')
 @include('partials.story')
@@ -13,6 +13,7 @@
         // first of all for whoever does the IB course
         array_unshift($cards, [route('academy.graphs'), '📈', __('graphs.title'), __('graphs.card'), __('learning.count', ['n' => $graphs->where('done', true)->count(), 'all' => $graphs->count()]), 'is-sun']);
     }
+    $cards[] = [route('academy.talks'), '💬', __('talks.title'), __('talks.card'), __('learning.count', ['n' => $talks->where('done', true)->count(), 'all' => $talks->count()]), 'is-blue'];
     if ($hasMonthlyQuestions) {
         $cards[] = [route('academy.monthly'), '📅', __('academy.monthly_title'), __('academy.monthly_card_text'), null, 'is-blue'];
     }
@@ -24,7 +25,7 @@
     <section class="st-part">
         @if ($gradeLevel)<span class="st-kicker">{{ __('academy.level', ['level' => $gradeLevel->name]) }}</span>@endif
         <h1 class="st-h">{{ __('academy.title') }}</h1>
-        <div class="za-cards">
+        <div @class(['za-cards', 'is-many' => count($cards) > 4])>
             @foreach ($cards as [$url, $icon, $title, $text, $note, $tone])
                 <a class="za-card {{ $tone }}" href="{{ $url }}">
                     <img src="{{ \App\Support\Icon::url($icon) }}" alt="">
@@ -43,6 +44,9 @@
     .za-card img { width: 92px; height: 92px; flex: none; object-fit: contain; transition: transform .25s cubic-bezier(.3, 1.7, .5, 1); } .za-card:hover img { transform: scale(1.08) rotate(-4deg); }
     .za-card > span { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; } .za-card b { font: 800 23px/1.2 "Manrope", "Open Sans", sans-serif; color: #0F2A22; } .za-card span span { font-size: 16px; line-height: 1.4; color: #33443E; }
     .za-card i { margin-top: 3px; padding: 3px 12px; border-radius: 99px; background: rgba(255, 255, 255, .85); font: 700 14px/1.4 "Manrope", "Open Sans", sans-serif; color: #016950; }
-    @media (max-width: 860px) { .za-cards { grid-template-columns: 1fr; gap: 12px; } .za-card { min-height: 0; gap: 14px; padding: 14px 16px; border-radius: 22px; } .za-card img { width: 62px; height: 62px; } .za-card b { font-size: 19px; } .za-card span span { font-size: 15px; } }
+    /* five or six cards still fit on one screen */
+    .za-cards.is-many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .is-many .za-card { gap: 15px; min-height: 172px; padding: 18px; } .is-many .za-card img { width: 72px; height: 72px; } .is-many .za-card b { font-size: 20px; } .is-many .za-card span span { font-size: 15px; }
+    @media (max-width: 1100px) { .za-cards.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 860px) { .za-cards, .za-cards.is-many { grid-template-columns: 1fr; gap: 12px; } .za-card { min-height: 0; gap: 14px; padding: 14px 16px; border-radius: 22px; } .za-card img { width: 62px; height: 62px; } .za-card b { font-size: 19px; } .za-card span span { font-size: 15px; } }
 </style>
 @endsection

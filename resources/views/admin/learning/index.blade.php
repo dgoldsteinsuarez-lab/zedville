@@ -1,10 +1,11 @@
 @extends('layouts.admin')
 
 @php
-    $titles = ['games' => 'Holistonomy games', 'maths' => 'Maths', 'pisa' => 'PISA practice', 'economics' => 'Economics (IB)'];
+    $titles = ['games' => 'Holistonomy games', 'maths' => 'Maths', 'talks' => 'Language School', 'pisa' => 'PISA practice', 'economics' => 'Economics (IB)'];
     $intro = [
         'games' => 'Games about how the economy is connected. They are in the city, at the globe, for every student of the level; give one to a class and it is also on its calendar and in Education, with a last day.',
         'maths' => 'Short lessons with exercises: the maths that each FinHero task, the PISA questions and everyday money need.',
+        'talks' => 'Short illustrated conversations about money, at the shop, at the bank and on the phone: two people talk and the student decides three times what happens. They are in the School for every student, in the four languages, in simple words (A2) and at native level: each student begins with the language and the level of their class, and can change both.',
         'pisa' => 'The PISA practice by topic: each round has three things to know and two cases like the ones in PISA, about 12 minutes in all. A student finishes it by handing in both cases, with any mark. Give first what it says under “Teach first”, so that nothing is asked that the class hasn’t seen.',
         'economics' => 'The IB course in order, from 1.1 to 4.10, with everything Zedville has about each topic. Go to the topic you are teaching, tick what you want and give it to your class: it appears on its calendar and in Education.',
     ];
@@ -27,7 +28,7 @@
     .zl-item { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 2px solid #DCE5E1; border-radius: 16px; background: #fff; cursor: pointer; margin: 0; } .zl-item:hover { border-color: #8FBFAF; } .zl-item:has(input:checked) { border-color: #016950; background: #F0FAF6; }
     .zl-item input { width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: #016950; } .zl-item img { width: 58px; height: 58px; object-fit: contain; flex: none; } .zl-item b { display: block; font-size: 16px; line-height: 1.3; } .zl-item p { margin: 2px 0 6px; font-size: 14px; line-height: 1.4; color: #42514C; }
     .zl-tags { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; } .zl-tag { font-style: normal; padding: 1px 9px; border-radius: 99px; font-size: 13px; line-height: 1.55; background: #ECF1EF; color: #33443E; } .zl-now { background: #C9F0E1; color: #04503C; } .zl-soon { background: #DCEEFB; color: #12507F; } .zl-hl { background: #EDE7FB; color: #4C2A92; font-weight: 700; } .zl-next { background: #F2B844; color: #3D2A00; font-weight: 700; }
-    .zl-graphs { background: #E0ECFF; color: #1E3A8A; } .zl-game { background: #DFF5EC; color: #075E45; } .zl-maths { background: #FFF1DC; color: #8A4B06; } .zl-task { background: #E0ECFF; color: #1E3A8A; } .zl-library { background: #EDE7FB; color: #4C2A92; } .zl-pisa { background: #FFE8EE; color: #9B1C47; }
+    .zl-graphs { background: #E0ECFF; color: #1E3A8A; } .zl-game { background: #DFF5EC; color: #075E45; } .zl-maths { background: #FFF1DC; color: #8A4B06; } .zl-task { background: #E0ECFF; color: #1E3A8A; } .zl-library { background: #EDE7FB; color: #4C2A92; } .zl-talk { background: #E3F1FB; color: #12507F; } .zl-pisa { background: #FFE8EE; color: #9B1C47; }
     @media (max-width: 991px) { .zl-bar { position: static; } .zl-go { margin-left: 0; width: 100%; justify-content: space-between; } .zl-items { grid-template-columns: 1fr; } }
 </style>
 @php

@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Admin > level > Holistonomy games, Maths, PISA practice and Economics (IB) (Daniel, 2026-12-25): a list to tick as many
+ * Admin > level > Holistonomy games, Maths, Language School, PISA practice and Economics (IB) (Daniel, 2026-12-25): a list to tick as many
  * activities as wanted and give them, all at once, to one class or more. Economics follows the IB syllabus from
  * 1.1 to 4.10, with everything Zedville has about each topic, and it is also for the class's tutor or economics
  * teacher («una forma fácil y cronológica, según el progreso del IB, para que el mismo tutor o profesor de
@@ -34,10 +34,10 @@ use Illuminate\Support\Facades\DB;
 class LearningActivityController extends Controller
 {
     /** The sections and the levels (sort_order) each is for. */
-    public const SECTIONS = ['games' => [1, 5], 'maths' => [1, 3], 'pisa' => [1, 5], 'economics' => [4, 5]];
+    public const SECTIONS = ['games' => [1, 5], 'maths' => [1, 3], 'talks' => [1, 5], 'pisa' => [1, 5], 'economics' => [4, 5]];
 
     /** What each kind of activity is called on the screen. */
-    public const KINDS = ['graphs' => 'Graphs', 'game' => 'Holistonomy game', 'maths' => 'Maths', 'pisa' => 'PISA practice', 'task' => 'FinHero task', 'library' => 'Library'];
+    public const KINDS = ['graphs' => 'Graphs', 'game' => 'Holistonomy game', 'maths' => 'Maths', 'pisa' => 'PISA practice', 'talk' => 'Language School', 'task' => 'FinHero task', 'library' => 'Library'];
 
     public function index(string $section)
     {
@@ -145,7 +145,7 @@ class LearningActivityController extends Controller
         if ($section === 'pisa') {
             return self::rounds();
         }
-        $all = collect(Learning::all($section === 'games' ? 'game' : 'maths'));
+        $all = collect(Learning::all(['games' => 'game', 'maths' => 'maths', 'talks' => 'talk'][$section]));
         [$own, $others] = $all->partition(fn ($one) => !$order || in_array($order, $one->levels, true));
         $items = fn ($some) => $some->map(fn ($one) => self::item('learn:' . $one->key))->values();
 

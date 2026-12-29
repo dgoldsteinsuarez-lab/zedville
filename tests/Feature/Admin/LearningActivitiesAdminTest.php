@@ -151,7 +151,7 @@ class LearningActivitiesAdminTest extends TestCase
         // a month's list changed by the admin: the game is offered and kept
         SpendingAutomation::turnOn($class, 1, Carbon::parse('2026-12-01'));
         $admin = User::factory()->create(['role' => 1]);
-        $this->actingAs($admin)->get(route('admin.spending.automation', ['level' => $this->level('Rookie')]))->assertOk()->assertSee('value="learn:game-routes"', false)->assertSee('Holistonomy and maths');
+        $this->actingAs($admin)->get(route('admin.spending.automation', ['level' => $this->level('Rookie')]))->assertOk()->assertSee('value="learn:game-routes"', false)->assertSee('Holistonomy, maths and Language School');
         $this->put(route('admin.spending.automation.update', $class), ['months' => ['2026-12' => ['spending4' => 'high', 'others' => ['none' => '', 'learn:game-routes' => 'required']]]])->assertSessionHas('success');
         $this->assertDatabaseHas('calendar_events', ['classId' => $class->id, 'title' => 'game-routes', 'position' => 'required']);
     }

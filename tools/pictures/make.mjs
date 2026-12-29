@@ -10,7 +10,7 @@ const draft = process.argv.includes('--draft');
 const names = process.argv.slice(2).filter(a => !a.startsWith('--'));
 
 // where each picture goes in public/images, and its size: [folder/file, drawn width, drawn height, saved width]
-const BAND = [2160, 720, 1440], STORY = [1920, 1080, 1280], ICON = [900, 900, 320], POSTER = [840, 1200, 800];
+const BAND = [2160, 720, 1440], STORY = [1920, 1080, 1280], ICON = [900, 900, 320], POSTER = [840, 1200, 800], TALK = [1600, 1000, 1200];
 const out = {
     mf: ['money-factory/scene', 2160, 1215, 1440],
     tax: ['tax-office/scene', ...BAND],
@@ -40,7 +40,7 @@ const out = {
 };
 // the posters of the poster room (p_...) and of the Wellbeing Room (w_...): also a small one, "-s", this wide
 const poster = name => ({ p: ['posters', 300], w: ['wellbeing', 480] })[(name.match(/^([pw])_/) || [])[1]];
-const target = name => out[name] || (poster(name) ? [`${poster(name)[0]}/${name.slice(2)}`, ...POSTER] : /^mf./.test(name) ? [`money-factory/${name.slice(2)}`, ...STORY] : [`finhero/${name}/scene`, ...BAND]);
+const target = name => out[name] || (/^t_/.test(name) ? [`language-school/${name.slice(2).replace('_', '-')}`, ...(/^t_i_/.test(name) ? ICON : TALK)] : null) || (poster(name) ? [`${poster(name)[0]}/${name.slice(2)}`, ...POSTER] : /^mf./.test(name) ? [`money-factory/${name.slice(2)}`, ...STORY] : [`finhero/${name}/scene`, ...BAND]);
 
 const texts = readdirSync('scenes').filter(f => f.endsWith('.txt'));
 if (!names.length) {

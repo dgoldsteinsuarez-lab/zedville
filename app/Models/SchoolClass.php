@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Services\SchoolCalendar;
+use App\Services\SpendingAutomation;
+use App\Support\LanguageLevel;
 use App\Support\SchoolYear;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -42,6 +44,22 @@ class SchoolClass extends Model
     ];
 
     protected $casts = ['intermediate_started_on' => 'date'];
+
+    protected static function booted()
+    {
+        // its texts get simple or stop being so: the months of its automation that haven't begun go with them
+        static::updated(function (self $class) {
+            if ($class->wasChanged('language_level') && LanguageLevel::isSimple($class->getOriginal('language_level')) !== $class->readsSimply()) {
+                SpendingAutomation::followLanguage($class);
+            }
+        });
+    }
+
+    /** Whether it reads in simple words or mixed with English: it practises the language too. */
+    public function readsSimply(): bool
+    {
+        return LanguageLevel::isSimple($this->language_level);
+    }
 
     /** A free six-digit class code, the one students write when they sign up. */
     public static function newCode(): string

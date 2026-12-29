@@ -25,8 +25,8 @@
         return ($times > 1 ? implode(' + ', $each) . ' = ' : '') . array_sum($each);
     };
     $placeName = fn (string $place, int $times) => $place === 'optional' ? 'Optional' : ($times > 1 ? 'Visit ' . \App\Services\AutomationActivities::visit($place) : 'Required');
-    $look = fn (array $to) => route('admin.spending.automation', array_filter(['level' => \App\Support\AdminLevel::id()]) + $to + ['course' => $course, 'minutes' => $time]) . '#look';
-    $kinds = ['task' => 'FinHero and PISA tasks', 'library' => 'Library', 'learn' => 'Holistonomy and maths', 'pisa' => 'PISA practice', 'class' => 'Class activities', 'mission' => 'Zedville missions'];
+    $look = fn (array $to) => route('admin.spending.automation', array_filter(['level' => \App\Support\AdminLevel::id()]) + $to + ['course' => $course, 'minutes' => $time, 'texts' => $simple ? 'simple' : 'native']) . '#look';
+    $kinds = ['task' => 'FinHero and PISA tasks', 'library' => 'Library', 'learn' => 'Holistonomy, maths and Language School', 'pisa' => 'PISA practice', 'class' => 'Class activities', 'mission' => 'Zedville missions'];
 @endphp
 <style>
     .za-tag { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 13px; line-height: 1.5; white-space: nowrap; }
@@ -55,6 +55,7 @@
         <li><strong>Holidays:</strong> put the school's once, just below. In those days nothing is given, nobody is fined and the students see them on their calendar. A month with hardly any class days is skipped, and the plan goes on in the next one. For one grade or one student who is away alone, use <a href="{{ route('admin.autopilot.index') }}">Autopilot</a>.</li>
         <li><strong>For 30, 45 or 60 minutes a month,</strong> in one, two or three visits. Each visit has something to play or to do, not only to study. With more than one visit, each visit’s activities open a week after the last one’s, and all of them can be done until the end of the month.</li>
         @if (count($courses) > 1)<li><strong>PISA:</strong> a class that is a Rookie for two years does the first year and then the second one, with PISA; a class that is a Rookie for only one year has PISA from the second month on.</li>@endif
+        <li><strong>Language School:</strong> some months have a conversation about money, Optional. A class that reads in simple words, or in the hybrid version, has one as Required every three months. If you change the class’s language level, its next months change too.</li>
         <li><strong>Little money left in the account:</strong> of the Spending activity, Spending 4 and the donation, two a month at most, so there is time to learn from the others. A donation goes on by itself once it is set up.</li>
         <li><strong>Nothing is repeated:</strong> the three plans have different Spending activities, so a class can do another plan each year. The other activities are the same in the three.</li>
         <li><strong>Referendums open by themselves,</strong> three a year, with or without a plan. Each class has them as an Optional or a Required activity, or only as a vote: choose it in <a href="{{ route('admin.referendum.index') }}">City Hall &gt; Civic Chamber Referendums</a>.</li>
@@ -212,6 +213,7 @@
                 <div class="za-look mb-2"><b>What it does</b>@foreach ($courses as $key => $name)<a href="{{ $look(['course' => $key]) }}" @class(['is-on' => $key === $course]) @if ($key === $course) aria-current="true" @endif>{{ $name }}</a>@endforeach</div>
             @endif
             <div class="za-look"><b>Time a month</b>@foreach ($visits as $amount => $times)<a href="{{ $look(['minutes' => $amount]) }}" @class(['is-on' => $amount === $time]) @if ($amount === $time) aria-current="true" @endif>{{ $amount }} minutes, {{ $times }} {{ $times === 1 ? 'visit' : 'visits' }}</a>@endforeach</div>
+            <div class="za-look mt-2"><b>Its texts</b>@foreach (['native' => 'Native level', 'simple' => 'Simple words or hybrid'] as $key => $name)<a href="{{ $look(['texts' => $key]) }}" @class(['is-on' => $simple === ($key === 'simple')]) @if ($simple === ($key === 'simple')) aria-current="true" @endif>{{ $name }}</a>@endforeach</div>
             <p class="text-muted mt-3 mb-0">{{ \App\Support\AutomationCourses::about($order, $course) }}</p>
         </div>
     </div>

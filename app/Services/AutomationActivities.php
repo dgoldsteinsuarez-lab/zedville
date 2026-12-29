@@ -18,8 +18,9 @@ use Illuminate\Support\Facades\DB;
  * 2026-12-23: "En el modo automático de asignación de tareas, ¿pusiste también
  * los módulos que deberían hacer y las otras actividades de FinHero?"): the
  * month's Library module, FinHero and PISA tasks, the PISA practice, the maths that
- * goes with them, the Holistonomy games, the Match, Substitute Goods, the Emergency
- * Fund and the Zedville missions, Required or Optional. The lists are in
+ * goes with them, the Holistonomy games, the Language School's conversations, the
+ * Match, Substitute Goods, the Emergency Fund and the Zedville missions, Required or
+ * Optional. The lists are in
  * App\Support\AutomationCourses, by course and for 30, 45 or 60 minutes a month; they
  * are the tables of «Plan de actividades mes a mes», the same for the three plans of
  * SpendingAutomation, which keeps each month's list (`others`) and calls give() and
@@ -66,11 +67,11 @@ class AutomationActivities
 
     /**
      * What a month of a course has for a level: code => its place, a mission as
-     * "mission:<title>" (ids() gives the codes to keep).
+     * "mission:<title>" (ids() gives the codes to keep). $simple: for a class that reads in simple words or mixed with English.
      */
-    public static function month(int $levelOrder, int $n, string $course = Courses::FIRST, int $minutes = 30): array
+    public static function month(int $levelOrder, int $n, string $course = Courses::FIRST, int $minutes = 30, bool $simple = false): array
     {
-        return Courses::month($levelOrder, $course, $n, $minutes);
+        return Courses::month($levelOrder, $course, $n, $minutes, $simple);
     }
 
     /** Which visit of the month a place is of: 1, 2, 3, or 0 when it is Optional. */
@@ -196,6 +197,7 @@ class AutomationActivities
             'Library' => $library($modules[0]),
             'Holistonomy games' => $learn('game'),
             'Maths' => $learn('maths'),
+            'Language School' => $learn('talk'),
             'PISA practice' => $learn('pisa'),
             'Class activities' => array_map(fn ($fixed) => [$fixed[0], $fixed[2], 'class'], self::FIXED),
             'Zedville missions' => EasyActivity::whereNull('sid')->orderBy('id')->get()->filter(fn ($mission) => AdminLevel::covers($mission->levels, $levelId))

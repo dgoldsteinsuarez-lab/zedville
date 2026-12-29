@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\ClassSpendingMonth;
+use App\Models\EasyActivity;
 use App\Models\FinheroLibraryModule;
 use App\Models\Grade;
 use App\Models\GradeLevel;
@@ -13,6 +14,7 @@ use App\Services\AutomationActivities;
 use App\Services\SpendingAutomation;
 use App\Support\AutomationCourses;
 use App\Support\PisaRounds;
+use App\Support\Talks;
 use Carbon\Carbon;
 use Database\Seeders\PisaPracticeContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -23,7 +25,8 @@ use Tests\TestCase;
  * The automation for 30, 45 and 60 minutes a month and the Rookie's years with PISA (Daniel, 2026-12-25: «deberíamos
  * hacer el segundo año de Rookie con un peso mayor en PISA ... podríamos hacer una automatización, como la de 30
  * minutos, pero para 45 y 60 minutos, es decir, con dos o tres entradas al mes»), and half a year for a class that begins
- * in the second semester (2026-12-26: «si empiezo a partir de febrero, solo el segundo semestre»).
+ * in the second semester (2026-12-26: «si empiezo a partir de febrero, solo el segundo semestre»). And the Language
+ * School's conversations (2026-12-29: «la Automation puedes hacer cada 3 meses y algunas en optativas»).
  */
 class AutomationCoursesTest extends TestCase
 {
@@ -62,10 +65,10 @@ class AutomationCoursesTest extends TestCase
     }
 
     /** A course's months, as a class gets them: month => [its row, what is Required]. */
-    private function months(int $order, string $course, int $minutes): array
+    private function months(int $order, string $course, int $minutes, bool $simple = false): array
     {
         $months = SpendingAutomation::months(1, Carbon::parse($course === AutomationCourses::HALF ? '2028-01-01' : '2027-09-01'), 9, 6,
-            GradeLevel::where('name', self::LEVELS[$order])->value('id'), $course, $minutes);
+            GradeLevel::where('name', self::LEVELS[$order])->value('id'), $course, $minutes, simple: $simple);
 
         // from September, or half a year from January, to June: the whole course
         $this->assertSame(range(1, AutomationCourses::last($order, $course)), $months->pluck('number')->all());
@@ -73,9 +76,9 @@ class AutomationCoursesTest extends TestCase
         return $months->mapWithKeys(fn ($month) => [$month['number'] => [$month, array_keys(array_filter($month['others'], fn ($place) => $place !== 'optional'))]])->all();
     }
 
-    private function required(int $order, string $course, int $minutes): array
+    private function required(int $order, string $course, int $minutes, bool $simple = false): array
     {
-        return array_merge(...array_column($this->months($order, $course, $minutes), 1));
+        return array_merge(...array_column($this->months($order, $course, $minutes, $simple), 1));
     }
 
     private function each(callable $check): void
@@ -83,7 +86,8 @@ class AutomationCoursesTest extends TestCase
         foreach (self::LEVELS as $order => $level) {
             foreach (array_keys(AutomationCourses::names($order)) as $course) {
                 foreach (AutomationCourses::VISITS as $minutes => $visits) {
-                    $check($order, $course, $minutes, $visits, "$level, $course, $minutes minutes");
+                    $check($order, $course, $minutes, $visits, "$level, $course, $minutes minutes", false);
+                    $check($order, $course, $minutes, $visits, "$level, $course, $minutes minutes, in simple words", true);
                 }
             }
         }
@@ -105,10 +109,10 @@ class AutomationCoursesTest extends TestCase
 
     public function test_a_month_fits_in_its_minutes_and_in_its_visits(): void
     {
-        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which) {
+        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which, bool $simple) {
             $all = AutomationActivities::flat(AutomationActivities::catalogue($order, GradeLevel::where('name', self::LEVELS[$order])->value('id')));
             $year = 0;
-            foreach ($this->months($order, $course, $minutes) as $n => [$month, $required]) {
+            foreach ($this->months($order, $course, $minutes, $simple) as $n => [$month, $required]) {
                 $this->assertNotEmpty($required, "$which, month $n");
                 // enough to choose from: Platinum needs three Optional ones
                 $this->assertGreaterThanOrEqual(3, count($month['others']) - count($required), "$which, month $n");
@@ -130,10 +134,10 @@ class AutomationCoursesTest extends TestCase
 
     public function test_more_time_is_the_same_months_with_more_in_them(): void
     {
-        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which) {
+        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which, bool $simple) {
             if ($minutes > 30) {
-                $less = $this->months($order, $course, $minutes - 15);
-                foreach ($this->months($order, $course, $minutes) as $n => [$month, $required]) {
+                $less = $this->months($order, $course, $minutes - 15, $simple);
+                foreach ($this->months($order, $course, $minutes, $simple) as $n => [$month, $required]) {
                     $this->assertSame([], array_diff($less[$n][1], $required), "$which, month $n");
                     $this->assertSame([], array_diff(array_keys($less[$n][0]['others']), array_keys($month['others'])), 'what doesn’t fit is Optional');
                 }
@@ -145,18 +149,20 @@ class AutomationCoursesTest extends TestCase
     public function test_nothing_is_required_twice(): void
     {
         $once = fn (array $codes) => array_values(array_filter($codes, fn ($code) => !in_array($code, AutomationCourses::AGAIN, true) && !str_starts_with($code, 'mission:')));
-        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which) use ($once) {
-            $codes = $once($this->required($order, $course, $minutes));
+        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which, bool $simple) use ($once) {
+            $codes = $once($this->required($order, $course, $minutes, $simple));
             $this->assertSame(array_values(array_unique($codes)), $codes, $which);
             // the ones that are different each time, not two months running
             $before = [];
-            foreach ($this->months($order, $course, $minutes) as $n => [, $required]) {
+            foreach ($this->months($order, $course, $minutes, $simple) as $n => [, $required]) {
                 $this->assertSame([], array_values(array_intersect($required, $before)), "$which, months " . ($n - 1) . " and $n");
                 $before = $required;
             }
         });
         foreach (array_keys(AutomationCourses::VISITS) as $minutes) {
-            $this->assertSame([], array_values(array_intersect($once($this->required(2, AutomationCourses::FIRST, $minutes)), $once($this->required(2, AutomationCourses::PISA, $minutes)))), "the two years, $minutes minutes");
+            foreach ([false, true] as $simple) {
+                $this->assertSame([], array_values(array_intersect($once($this->required(2, AutomationCourses::FIRST, $minutes, $simple)), $once($this->required(2, AutomationCourses::PISA, $minutes, $simple)))), "the two years, $minutes minutes");
+            }
         }
     }
 
@@ -164,11 +170,11 @@ class AutomationCoursesTest extends TestCase
     public function test_each_visit_has_something_to_play_or_to_do(): void
     {
         // sorting, adding up and comparing a month's money is to do; the lessons, the maths and the tasks with questions aren't
-        $this->assertSame([true, true, true, true, true], array_map([AutomationCourses::class, 'isPlayed'], ['task:task_1', 'task:task_4', AutomationCourses::FUND, AutomationCourses::GIFT, 'learn:game-share']));
+        $this->assertSame([true, true, true, true, true, true], array_map([AutomationCourses::class, 'isPlayed'], ['task:task_1', 'task:task_4', AutomationCourses::FUND, AutomationCourses::GIFT, 'learn:game-share', 'learn:talk-party']));
         $this->assertSame([false, false, false, false, false], array_map([AutomationCourses::class, 'isPlayed'], ['task:task_22', 'task:task_31', 'library:task_1', 'learn:maths-pay', 'learn:pisa-pay']));
-        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which) {
+        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which, bool $simple) {
             $played = [];
-            foreach ($this->months($order, $course, $minutes) as $n => [$month, $required]) {
+            foreach ($this->months($order, $course, $minutes, $simple) as $n => [$month, $required]) {
                 // the first visit has the Spending activity, a new class's account or the final exam
                 $does = $month['activity'] || ($n === 1 && AutomationCourses::isNew($course)) || ($n === AutomationCourses::last($order, $course) && AutomationCourses::hasExam($order)) ? [1] : [];
                 foreach (array_filter($month['others'], fn ($place) => $place !== 'optional') as $code => $place) {
@@ -185,10 +191,10 @@ class AutomationCoursesTest extends TestCase
 
     public function test_a_pisa_round_comes_after_what_teaches_it(): void
     {
-        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which) {
+        $this->each(function (int $order, string $course, int $minutes, int $visits, string $which, bool $simple) {
             // the second year begins with what the first one, for the same minutes, has taught
-            $taught = $course === AutomationCourses::PISA ? $this->required($order, AutomationCourses::FIRST, $minutes) : [];
-            foreach ($this->required($order, $course, $minutes) as $code) {
+            $taught = $course === AutomationCourses::PISA ? $this->required($order, AutomationCourses::FIRST, $minutes, $simple) : [];
+            foreach ($this->required($order, $course, $minutes, $simple) as $code) {
                 if (str_starts_with($code, 'learn:pisa-')) {
                     $round = PisaRounds::get(substr($code, 11));
                     $lessons = array_merge(array_map(fn ($lesson) => 'learn:maths-' . $lesson, $round->maths), $round->taught, $round->junior);
@@ -221,14 +227,16 @@ class AutomationCoursesTest extends TestCase
         $exam = json_decode(file_get_contents(database_path('seeders/data/pisa_practice_content.json')), true)['real_exam']['questions'];
         $this->assertCount(count($exam), self::EXAM);
         $missing = fn (array $codes) => array_keys(array_filter(self::EXAM, fn ($taught) => !array_intersect($taught, $codes)));
-        $years = [];
-        foreach (array_keys(AutomationCourses::VISITS) as $minutes) {
-            $years['two'][$minutes] = $missing(array_merge($this->required(2, AutomationCourses::FIRST, $minutes), $this->required(2, AutomationCourses::PISA, $minutes)));
-            $years['only'][$minutes] = $missing($this->required(2, AutomationCourses::ONLY, $minutes));
-            $years['half'][$minutes] = $missing($this->required(2, AutomationCourses::HALF, $minutes));
+        foreach ([false, true] as $simple) {
+            $years = [];
+            foreach (array_keys(AutomationCourses::VISITS) as $minutes) {
+                $years['two'][$minutes] = $missing(array_merge($this->required(2, AutomationCourses::FIRST, $minutes, $simple), $this->required(2, AutomationCourses::PISA, $minutes, $simple)));
+                $years['only'][$minutes] = $missing($this->required(2, AutomationCourses::ONLY, $minutes, $simple));
+                $years['half'][$minutes] = $missing($this->required(2, AutomationCourses::HALF, $minutes, $simple));
+            }
+            $this->assertSame(['two' => [30 => [8], 45 => [], 60 => []], 'only' => [30 => [10], 45 => [], 60 => []], // half a year has the essentials
+                'half' => [30 => [5, 9, 10, 12], 45 => [5, 9, 10], 60 => [5, 9, 10]]], $years);
         }
-        $this->assertSame(['two' => [30 => [8], 45 => [], 60 => []], 'only' => [30 => [10], 45 => [], 60 => []], // half a year has the essentials
-            'half' => [30 => [5, 9, 10, 12], 45 => [5, 9, 10], 60 => [5, 9, 10]]], $years);
         // what doesn't fit is there, as Optional
         foreach ([AutomationCourses::ONLY, AutomationCourses::HALF] as $course) {
             $codes = array_merge(...array_map(fn ($n) => array_keys(AutomationCourses::month(2, $course, $n, 30)), range(1, AutomationCourses::last(2, $course))));
@@ -251,6 +259,74 @@ class AutomationCoursesTest extends TestCase
         $this->assertCount(count(PisaRounds::all()), array_unique(array_merge($rounds(AutomationCourses::FIRST, 60), $rounds(AutomationCourses::PISA, 60))));
         // fewer Spending activities, and never more than two of the three in a month
         $this->assertSame([4, 2, 2, 1], array_map(fn ($course) => count(array_filter($this->months(2, $course, 30), fn ($month) => $month[0]['activity'])), array_keys($counts)));
+    }
+
+    /** «La Automation puedes hacer cada 3 meses y algunas en optativas»: the Language School's conversations. */
+    public function test_a_conversation_every_three_months(): void
+    {
+        $talks = fn (int $order, string $course, bool $simple) => collect($this->months($order, $course, 45, $simple))
+            ->map(fn ($month) => array_filter($month[0]['others'], fn ($code) => str_starts_with($code, 'learn:talk-'), ARRAY_FILTER_USE_KEY));
+        foreach (self::LEVELS as $order => $level) {
+            foreach (array_keys(AutomationCourses::names($order)) as $course) {
+                $native = $talks($order, $course, false);
+                $this->assertSame(['optional'], $native->flatMap(fn ($month) => array_values($month))->unique()->values()->all(), "$level, $course");
+                $keys = $native->flatMap(fn ($month) => array_keys($month));
+                $this->assertSame($keys->unique()->all(), $keys->all(), "$level, $course: none comes twice");
+                $this->assertContains($keys->count(), [5, 6], "$level, $course");
+                // in simple words the same ones, one of them Required every three months
+                $simple = $talks($order, $course, true);
+                $this->assertSame($native->map(fn ($month) => array_keys($month))->all(), $simple->map(fn ($month) => array_keys($month))->all());
+                $required = $simple->filter(fn ($month) => array_diff($month, ['optional']))->keys()->all();
+                $this->assertSame(AutomationCourses::talksIn($order, $course), $required, "$level, $course");
+                $this->assertCount($course === AutomationCourses::HALF ? 2 : 3, $required);
+                foreach (array_slice($required, 1) as $i => $n) {
+                    $this->assertSame(3, $n - $required[$i], "$level, $course");
+                }
+            }
+        }
+        // in its two years, a Rookie class has the eight
+        $years = $talks(2, AutomationCourses::FIRST, true)->merge($talks(2, AutomationCourses::PISA, true))->flatMap(fn ($month) => array_keys($month));
+        $this->assertSame(array_map(fn ($scene) => 'learn:talk-' . $scene, Talks::keys()), collect(Talks::keys())->map(fn ($scene) => 'learn:talk-' . $scene)->filter(fn ($code) => $years->contains($code))->values()->all());
+    }
+
+    public function test_a_class_has_the_conversations_of_its_language_level(): void
+    {
+        $talk = fn (SchoolClass $class, string $month, string $key) => ClassSpendingMonth::where('class_id', $class->id)->where('month', $month)->first()->others['learn:talk-' . $key] ?? null;
+        foreach (['standard' => 'optional', 'beginner' => 'required', 'hybrid' => 'required'] as $level => $place) {
+            $class = $this->classAt('Rookie', 'Class ' . $level);
+            $class->update(['default_language' => 'es', 'language_level' => $level]);
+            SpendingAutomation::turnOn($class, 1, Carbon::parse('2027-01-01'));
+            $this->assertSame([$place, 'optional'], [$talk($class, '2027-03', 'party'), $talk($class, '2027-01', 'account')], $level);
+        }
+
+        // the class's level changes in February: March gets the conversation as Required, and what the class has already stays
+        $class = $this->classAt('Rookie', '8A');
+        SpendingAutomation::turnOn($class, 2, Carbon::parse('2027-01-01'), null, AutomationCourses::HALF, 45);
+        Carbon::setTestNow('2027-02-03 08:00');
+        $this->artisan('automation:apply')->assertSuccessful();
+        $given = $this->calendar($class);
+        $plan = fn () => ClassSpendingMonth::where('class_id', $class->id)->orderBy('month')->get()->map(fn ($row) => [$row->month, $row->number, $row->plan, $row->course, $row->minutes, $row->activity_id, $row->npo_id])->all();
+        $before = $plan();
+        $tutor = User::factory()->create(['role' => 3, 'sid' => '1']);
+        $tutor->tutoredClasses()->attach($class->id);
+        $save = fn (string $level) => $this->actingAs($tutor)->put(route('admin.tutor.class-language', $class->id), ['default_language' => 'es', 'language_level' => $level])->assertSessionHas('success');
+        $save('hybrid');
+        $this->assertSame(['required-2', 'optional'], [$talk($class, '2027-03', 'jacket'), ClassSpendingMonth::where('class_id', $class->id)->where('month', '2027-03')->first()->others[$this->missionKey('How much is it in other currencies?')]]);
+        $this->assertSame([$before, $given], [$plan(), $this->calendar($class)], 'the same plan, and this month as it was');
+        $save('beginner');
+        $this->assertSame('required-2', $talk($class, '2027-03', 'jacket'));
+        $save('standard');
+        $this->assertSame('optional', $talk($class, '2027-03', 'jacket'));
+
+        // a month changed by hand stays as the admin left it
+        ClassSpendingMonth::where('class_id', $class->id)->where('month', '2027-03')->first()->update(['by_hand' => true]);
+        $save('beginner');
+        $this->assertSame(['optional', 'required-2'], [$talk($class, '2027-03', 'jacket'), $talk($class, '2027-06', 'fraud')]);
+    }
+
+    private function missionKey(string $title): string
+    {
+        return EasyActivity::where('title', $title)->first()->key();
     }
 
     public function test_each_visits_activities_open_a_week_after_the_last_ones(): void
@@ -331,7 +407,10 @@ class AutomationCoursesTest extends TestCase
         $junior = GradeLevel::where('name', 'Junior')->value('id');
         $this->get(route('admin.spending.automation', ['level' => $junior, 'course' => 'pisa', 'minutes' => 45]))->assertOk()->assertDontSee('Second year, with PISA')->assertSee('Half a school year')
             ->assertSee('<td>10. January</td>', false)->assertSee('<th>Visit 2', false)->assertDontSee('za-chip za-gone', false);
-        $this->get(route('admin.spending.automation', ['level' => $rookie]));
+        // a class that reads in simple words has something else in its third month
+        $this->get(route('admin.spending.automation', ['level' => $rookie]))->assertOk()->assertSee('Simple words or hybrid')->assertViewHas('plans', fn ($plans) => $plans[1][2]['others']['learn:talk-party'] === 'optional');
+        $this->get(route('admin.spending.automation', ['level' => $rookie, 'texts' => 'simple']))->assertOk()->assertSee('A party on a budget')->assertDontSee('za-chip za-gone', false)
+            ->assertViewHas('plans', fn ($plans) => $plans[1][2]['others']['learn:talk-party'] === 'required');
         $this->post(route('admin.spending.automation.store'), ['cid' => $a->id, 'plan' => 1, 'first' => '2027-01', 'course' => 'fourth', 'minutes' => 50])->assertSessionHasErrors(['course', 'minutes']);
 
         $this->post(route('admin.spending.automation.store'), ['cid' => $a->id, 'plan' => 1, 'first' => '2027-01', 'course' => 'only', 'minutes' => 45])->assertSessionHas('success');

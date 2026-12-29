@@ -1,13 +1,13 @@
 {{-- The bar over a Holistonomy game: its name, how far the student is with it - and, when their class has
      it, whether it is Required and until when -, and the way back to the other games. Expects $one
      (App\Support\Learning), $state (App\Services\LearningActivities::state) and maybe $sub, a line under
-     the name, and $back, [where, what it says] (the games by default). A game says zgPiece('lipstick') when
+     the name ('' for none), and $back, [where, what it says] (the games by default). A game says zgPiece('lipstick') when
      a piece of it is done; the server keeps it and the bar moves on. The Academy's maths and graphs, marked
      by the server, move the bar with zgState(state). --}}
 @php $words = ['count' => __('learning.count', ['n' => '#n', 'all' => '#all']), 'done' => __('learning.done'), 'done_now' => __('learning.done_now'), 'not_saved' => __('learning.not_saved')]; @endphp
 <header class="zg-top">
     <img src="{{ $one->picture }}" alt="">
-    <div class="zg-name"><h1>{{ \App\Support\Learning::name($one->key) }}</h1><p>{{ $sub ?? \App\Support\Learning::what($one->key) }}</p></div>
+    <div class="zg-name"><h1>{{ \App\Support\Learning::name($one->key) }}</h1>@if (($sub ?? null) !== '')<p>{{ $sub ?? \App\Support\Learning::what($one->key) }}</p>@endif</div>
     <div @class(['zg-state', 'is-done' => $state->done]) id="zg-state" role="status">
         <span class="zg-pips" aria-hidden="true">@for ($i = 0; $i < $one->needs; $i++)<i @class(['is-on' => $i < $state->count])></i>@endfor</span>
         <span><b>{{ $state->done ? '✓ ' . $words['done'] : __('learning.count', ['n' => $state->count, 'all' => $one->needs]) }}</b>
@@ -46,7 +46,7 @@
 </style>
 <script>
     (function () {
-        const words = @js($words), url = @js($one->kind === 'game' ? route('holistonomy.piece', substr($one->key, 5)) : null);
+        const words = @js($words), url = @js(['game' => 'holistonomy.piece', 'talk' => 'academy.talks.piece'][$one->kind] ?? null ? route(['game' => 'holistonomy.piece', 'talk' => 'academy.talks.piece'][$one->kind], substr($one->key, 5)) : null);
         let wasDone = @js($state->done);
         /** An amount and a number the way the page's language writes them. */
         const style = @js(\App\Support\Money::style());

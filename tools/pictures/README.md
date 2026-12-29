@@ -1,7 +1,7 @@
 # Zedville's pictures, made by code
 
 The scenes of the Money Factory, the piggy banks, the Tax Office, the Vocational Training Centre, Holistonomy, the poster
-room, the Wellbeing Room and FinHero tasks 6 to 32 are small 3D models written in JavaScript (three.js). A headless Chrome lights them, "photographs" them and saves a flat
+room, the Wellbeing Room, the Language School and FinHero tasks 6 to 32 are small 3D models written in JavaScript (three.js). A headless Chrome lights them, "photographs" them and saves a flat
 picture: the website only loads that picture (30 to 200 KB), never the 3D.
 
 ## Change a picture
@@ -18,6 +18,7 @@ picture: the website only loads that picture (30 to 200 KB), never the 3D.
    | `tasks-6-11.txt`, `tasks-12-18.txt`, `tasks-19-32.txt` | one for each FinHero task | `finhero/<name>/scene` |
    | `posters.txt` | `p_...`, one for each poster of the poster room (its words are in `lang/<language>/posters.php`, not in the picture) | `posters/<name without p_>`, and small in `<name>-s` |
    | `wellbeing.txt` | `w_...`, one for each article of City Hall's Wellbeing Room (words: `lang/<language>/wellbeing.php`) | `wellbeing/<name without w_>`, and small in `<name>-s` |
+   | `talks.txt` | `t_<conversation>_<1, 2 or 3>`, the three pictures of each conversation of the Language School, and `t_i_...`, the small things one chooses (words: `lang/<language>/talks.php`) | `language-school/<conversation>-<number>`, `language-school/i-...` |
    | `city-hall.txt` | `clerk`, the receptionist of City Hall (see below) | |
    | `piggy-banks.js` | `pigs`, the three glass piggy banks at fifteen levels, all in ten seconds | `piggy-banks/<pig>-<level>` |
 
@@ -33,7 +34,7 @@ It needs Google Chrome and a graphics card.
 - `cast.js`: the people with a name (zoe, omar, nia, grandma...): hair, skin, eyes and clothes. `people.js` sculpts them,
   in the style of the supermarket's and the Educational Finance Department's; `sdf.js` has the shapes they are sculpted
   from and `worker.js` makes several at once.
-- `kit.js`, `k2.js`, `out.js`, `mfkit.js`, `wkit.js` and `pkit.js`: the furniture, animals, shops, money, machines, goods, houses, trees and
+- `kit.js`, `k2.js`, `out.js`, `mfkit.js`, `wkit.js`, `pkit.js` and `tkit.js`: the furniture, animals, shops, money, machines, goods, houses, trees and
   vehicles the scenes share. `all.js` puts them all together.
 - `world.js`: the countries of the globe (Natural Earth, public domain).
 - `ic/`: the little colour pictures on some things (Fluent Emoji, MIT: see `public/images/icons/LICENSE.txt`).
@@ -68,6 +69,15 @@ receptionist and the words on the screen, in the four languages: `public/images/
 
 The receptionist is one of our people: `node make.mjs clerk` draws her in `drafts/clerk.big.png`; save it as
 `city-hall/clerk.png` and run `python city-hall/make.py`.
+
+## The Language School
+
+After drawing `t_...` pictures again, run `python talk-faces.py`: it cuts from them the round faces beside what each person says
+(`language-school/f-<name>.webp`) and makes the small pictures of the menu (`language-school/<conversation>-s.webp`).
+
+A new conversation needs its three scenes here, its words in `lang/<language>/talks.php` (the four languages, each line in
+simple words and at native level) and who says what and the options in `App\Support\Talks::SCENES`; its name is in
+`lang/<language>/learning.php`.
 
 ## A new poster
 

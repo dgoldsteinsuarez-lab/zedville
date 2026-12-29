@@ -67,8 +67,9 @@ class SpendingAutomationController extends Controller
         $sid = session('selected_school') ?: ($classes->pluck('sid')->unique()->count() === 1 ? $classes->first()->sid : null);
         [$start, $end] = [SchoolYear::startMonth(null, $sid), SchoolYear::endMonth(null, $sid)];
         $levelId = AdminLevel::id();
-        // the course and the minutes a month being looked at
+        // the course, the minutes a month and the texts being looked at
         $order = self::order();
+        $simple = request('texts') === 'simple';
         $course = AutomationCourses::of($order, request('course'));
         $minutes = isset(AutomationCourses::VISITS[(int) request('minutes')]) ? (int) request('minutes') : 30;
         // half a year is its last six months
@@ -80,7 +81,7 @@ class SpendingAutomationController extends Controller
         // the months of the school year with one of Zedville's referendums at this level
         $asking = array_keys(ReferendumCatalogue::months((int) optional(AdminLevel::current())->sort_order));
         $plans = collect(SpendingAutomation::PLANS)->map(fn ($plan, $number) => $this->withShares(
-            SpendingAutomation::months($number, $from, $start, $end, $levelId, $course, $minutes, $off), array_sum(SpendingForecast::automatic()))
+            SpendingAutomation::months($number, $from, $start, $end, $levelId, $course, $minutes, $off, simple: $simple), array_sum(SpendingForecast::automatic()))
             ->map(fn ($month) => $month + ['asks' => in_array(SchoolYear::courseMonth($start, Carbon::parse($month['month'] . '-01')), $asking, true)]));
 
         $catalogue = AutomationActivities::catalogue((int) optional(AdminLevel::current())->sort_order, $levelId);
@@ -90,6 +91,7 @@ class SpendingAutomationController extends Controller
             'course' => $course,
             'courses' => AutomationCourses::names($order),
             'time' => $minutes,
+            'simple' => $simple,
             'exam' => AutomationCourses::hasExam($order) ? AutomationCourses::last($order, $course) : 0,
             'catalogue' => $catalogue,
             'all' => AutomationActivities::flat($catalogue),

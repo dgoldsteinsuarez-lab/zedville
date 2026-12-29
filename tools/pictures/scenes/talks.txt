@@ -1,0 +1,170 @@
+The pictures of the Language School's conversations (App\Support\Talks): t_<conversation>_<1, 2 or 3>. Drawn 1.6 to 1; two people in each.
+
+//// t_party_1
+shopRoom(s); put(s, counter(3.2, .8, .7, { n: 3 }), 0, .55); { const a = crisps(.52, '#EF5A5A'), b = crisps(.86, '#EF5A5A'); put(s, a, -.42, .6, .12, 1, .8); put(s, b, .36, .55, -.1, 1, .8); }
+await crowd(s, [[who('zoe', { s: 1, hands: { r: [-.3, .82, .3], l: [.5, 1.1, .34, { dir: [.7, .2, .7], palm: [0, 1, 0], curl: .2 }] }, turn: [.35, .04, 0], mouth: 'open' }), -1.28, -.35, .25], [who('max', { s: 1, hands: { r: [-.14, 1.2, .34, { dir: [.3, 1, .2], curl: .9 }] }, turn: [-.35, .06, .05], brow: .6 }), 1.32, -.35, -.25]]);
+cam = { from: [0, 2.0, 11], at: [0, 1.38, 0], fov: 13.2, sun: [-5, 8, 8], sunI: 2.8, skyI: .7 };
+
+//// t_party_2
+shopRoom(s, '#CFE8D8'); put(s, counter(3.4, .8, .8, { n: 3 }), 0, .45); const y0 = .8; { const b = basket('#EF5A5A', .92, .6, .34); b.remove(b.children[b.children.length - 1]); put(s, b, -.12, .45, 0, 1, y0); [['pack', -.28, .3, 1.6, '#4E8FD6'], ['bottle', -.02, .32, 1.7, '#7CC46B'], ['carton', .18, .36, 1.6]].forEach(([k, x, z, q, c]) => put(s, goods[k](c), x, z, .1, q, y0 + .03)); put(s, crisps(.5), -.05, .55, .1, 1, y0 + .06); } put(s, stack(3, .09), .82, .62, 0, 1, y0); put(s, stack(1, .09), 1.04, .7, 0, 1, y0);
+await crowd(s, [[who('zoe', { s: 1, hands: { l: [.24, 1.18, .36, { dir: [.1, .8, .6], curl: .8 }] }, turn: [.3, .12, 0], mouth: 'open' }), -1.3, -.35, .3], [who('max', { s: 1, hands: { r: [-.2, .85, .3], l: [.36, 1.32, .3, { dir: [.4, .8, .4], palm: [0, .4, .9], curl: .2 }] }, turn: [-.35, .05, 0], mouth: 'open' }), 1.32, -.35, -.25]]);
+{ const p = paper((k, W, H) => { k.fillStyle = '#FFFDF0'; k.fillRect(0, 0, W, H); for (let i = 0; i < 5; i++) { k.strokeStyle = '#8FA6B3'; k.lineWidth = 9; k.strokeRect(50, 70 + i * 120, 62, 62); k.fillStyle = '#B4C1C9'; k.fillRect(150, 90 + i * 120, 250 - (i * 53) % 90, 24); if (i < 4) { k.strokeStyle = '#2FB673'; k.lineWidth = 18; k.lineCap = k.lineJoin = 'round'; k.beginPath(); k.moveTo(58, 100 + i * 120); k.lineTo(78, 122 + i * 120); k.lineTo(118, 64 + i * 120); k.stroke(); } } }, .36, .48); p.position.set(-.86, 1.28, .08); p.rotation.set(-.2, .25, .05); s.add(p); }
+cam = { from: [0, 2.05, 11], at: [0, 1.38, 0], fov: 13.2, sun: [-5, 8, 8], sunI: 2.8, skyI: .7 };
+
+//// t_party_3
+shopRoom(s, '#FAE6C4'); s.userData.up = .1; put(s, counter(4.6, .85, .8, { n: 4 }), 0, .35); const y0 = .85; put(s, till(), 1.35, .3, -.3, 1.5, y0); put(s, reader(), .72, .52, .1, 2, y0); put(s, bag('#2FA98C', .42, .48, .22, (g, z) => add(g, heartS(.2), '#FFFFFF', 0, .24, z)), -1.55, .35, .2, 1, y0);
+{ const w = bigWallet(3, 0); put(s, w, -.08, .62, .1, .62, y0 + .01); w.rotation.x = -.1; }
+await crowd(s, [[who('zoe', { s: 1.05, hands: { l: [.42, 1.0, .5], r: [-.2, .98, .44] }, turn: [.3, .12, 0] }), -1.12, -.35, .3], [who('clerk', { apron: '#2F9E94', top: { color: '#FFFFFF' }, tie: null, hands: { r: [-.36, 1.12, .34, { dir: [-.5, .3, .7], palm: [0, 1, 0], curl: .2 }], l: [.3, 1.0, .3] }, turn: [-.25, .03, 0], mouth: 'open' }), .95, -.75, -.15]]);
+cam = { from: [0, 2.1, 11], at: [0, 1.46, 0], fov: 13.6, sun: [-5, 8, 8], sunI: 2.8, skyI: .7 };
+
+//// t_match_1
+floor(s, MARBLE('#E3EDEB', '#BFD2CE', .12)); wall(s, 26, 5, '#D7EBF5', 0, -3); [-2.3, 0, 2.3].forEach((x, i) => { put(s, shelves(2.2, 2.9, 4, { back: '#EAF6FB', frame: '#4E8FD6', fill: ['bottle', 'can', 'carton'] }), x, -2.5); });
+put(s, counter(3.2, .8, .7, { n: 3, frame: pm('#3F7FBF', { roughness: .35 }) }), 0, .55); put(s, drink(.52, '#FFB23D'), -.4, .6, .1, 1, .8); put(s, drink(.98, '#FFB23D'), .36, .55, -.1, 1, .8);
+await crowd(s, [[who('omar', { hands: { l: [.46, 1.1, .34, { dir: [.7, .2, .7], palm: [0, 1, 0], curl: .2 }] }, turn: [.32, .1, 0], mouth: 'open' }), -1.32, -.45, .25], [who('mei', { hands: { r: [-.14, 1.2, .34, { dir: [.3, 1, .2], curl: .9 }] }, turn: [-.32, .1, .04] }), 1.35, -.45, -.25]]); { const f = football(.17); f.rotation.set(.35, .5, .2); put(s, f, 1.16, .66, .5, 1, .8); } 
+cam = { from: [0, 2.1, 11], at: [0, 1.46, 0], fov: 13.8, sun: [-5, 8, 8], sunI: 2.7, skyI: .74 };
+
+//// t_match_2
+floor(s, MARBLE('#E3EDEB', '#BFD2CE', .12)); wall(s, 26, 5, '#D7EBF5', 0, -3); [-2.3, 0, 2.3].forEach(x => put(s, shelves(2.2, 2.9, 4, { back: '#EAF6FB', frame: '#4E8FD6' }), x, -2.5)); s.userData.up = .1;
+put(s, counter(4.6, .85, .8, { n: 4, frame: pm('#3F7FBF', { roughness: .35 }) }), 0, .35); const y0 = .85; put(s, till(), 1.4, .3, -.35, 1.5, y0); put(s, drink(.72, '#FFB23D'), .32, .35, 0, 1, y0); put(s, drink(.72, '#FFB23D'), .06, .42, 0, 1, y0); { const w = bigWallet(1, 0); put(s, w, -1.5, .6, .2, .6, y0); put(s, stack(3, .09), -.62, .62, 0, 1, y0); }
+await crowd(s, [[who('omar', { hands: { l: [.3, 1.05, .42], r: [-.24, 1.0, .4] }, turn: [.3, .14, 0] }), -.95, -.4, .25], [who('grandpa', { apron: '#3F7FBF', hands: { r: [-.38, 1.14, .34, { dir: [-.5, .3, .7], palm: [0, 1, 0], curl: .2 }] }, turn: [-.28, .04, 0], mouth: 'open' }), .95, -.75, -.15]]);
+cam = { from: [0, 2.1, 11], at: [0, 1.46, 0], fov: 13.8, sun: [-5, 8, 8], sunI: 2.7, skyI: .74 };
+
+//// t_match_3
+floor(s, MARBLE('#E3EDEB', '#BFD2CE', .12)); wall(s, 26, 5, '#D7EBF5', 0, -3); [-2.3, 0, 2.3].forEach(x => put(s, shelves(2.2, 2.9, 4, { back: '#EAF6FB', frame: '#4E8FD6' }), x, -2.5)); s.userData.up = .1;
+put(s, counter(4.6, .85, .8, { n: 4, frame: pm('#3F7FBF', { roughness: .35 }) }), 0, .35); const y0 = .85; put(s, till(), 1.5, .3, -.35, 1.4, y0); put(s, bag('#4E8FD6', .42, .5, .22), -1.6, .4, .2, 1, y0); bx(s, .62, .03, .4, '#2B353C', .05, y0, .55, .02); [[.02, .57]].forEach(([x, z], i) => { const c = coin(.075); c.rotation.x = -Math.PI / 2; c.position.set(x + .03, y0 + .045, z); s.add(c); });
+await crowd(s, [[who('omar', { hands: { l: [.42, 1.12, .44, { dir: [.5, .1, .8], palm: [0, 1, 0], curl: .15 }] }, turn: [.3, .16, .05], brow: -.9, mouth: 'open' }), -.98, -.4, .25], [who('grandpa', { apron: '#3F7FBF', hands: { r: [-.1, 1.2, .34, { dir: [.2, 1, .2], curl: .9 }] }, turn: [-.28, .1, 0], mouth: 'o' }), .95, -.75, -.15]]);
+cam = { from: [0, 2.1, 11], at: [0, 1.46, 0], fov: 13.8, sun: [-5, 8, 8], sunI: 2.7, skyI: .74 };
+
+//// t_jacket_1
+floor(s, PLANKS()); wall(s, 26, 5, '#F7DCD6', 0, -3); put(s, rail(['#EF6F6F', '#F6B73C', '#2FA98C', '#8E6BD0', '#FFFFFF'], 1.7, 1.5), -1.5, -1.9); put(s, rail(['#F2784B', '#4E8FD6', '#7CC46B', '#F49BAE', '#2B3550'], 1.7, 1.5), 1.6, -1.9); put(s, win(1.5, 1.3), 0, -2.95, 0, 1, 1.9);
+{ const j = jacket('#3F7FBF', 1.12); j.position.set(0, 1.18, .25); s.add(j); torus(s, .05, .01, STEEL, 0, 1.68, .25); const t = tag('40', .5); t.position.set(.34, .95, .5); t.rotation.z = -.12; s.add(t); const g = G(); add(g, new THREE.CylinderGeometry(.24, .24, .04, 40), pm('#E5484D', { roughness: .3, clearcoat: .5 }), 0, 0, 0, Math.PI / 2); const p = percent('#FFFFFF', .36); p.position.z = .025; g.add(p); g.position.set(-.36, 1.52, .46); g.rotation.z = .15; s.add(g); }
+await crowd(s, [[who('leo', { hands: { l: [.42, 1.3, .36, { dir: [.8, .2, .4], curl: .7 }] }, turn: [.35, .04, 0], mouth: 'open' }), -1.28, -.1, .25], [who('aisha', { hands: { r: [-.42, 1.35, .36, { dir: [-.8, .2, .4], curl: .7 }], l: [.3, .95, .25] }, turn: [-.3, .03, 0], mouth: 'open' }), 1.3, -.1, -.25]]);
+cam = { from: [0, 2.0, 11], at: [0, 1.3, 0], fov: 14.6, sun: [-5, 8, 8], sunI: 2.8, skyI: .72 };
+
+//// t_jacket_2
+floor(s, PLANKS()); wall(s, 26, 5, '#F7DCD6', 0, -3); put(s, rail(['#EF6F6F', '#F6B73C', '#2FA98C', '#8E6BD0', '#FFFFFF'], 1.9, 1.5), -1.5, -2.1); put(s, shelves(2.2, 2.6, 4, { fill: ['box'], back: '#FFF3EC' }), 1.8, -2.5); s.userData.up = .1;
+put(s, counter(4.6, .85, .8, { n: 4 }), 0, .35); const y0 = .85; put(s, till(), 1.5, .28, -.35, 1.4, y0); put(s, bag('#EF6F6F', .62, .66, .28), -.12, .3, .1, 1, y0); { const j = jacket('#3F7FBF', .5); j.position.set(-.12, y0 + .58, .3); s.add(j); } { const p = paper((k, W, H) => { k.fillStyle = '#FFFFFF'; k.fillRect(0, 0, W, H); for (let i = 0; i < 9; i++) { k.fillStyle = i === 7 ? '#2FA98C' : '#9FB0BA'; k.fillRect(50, 70 + i * 90, 190 + (i * 47) % 90, 30); k.fillRect(380, 70 + i * 90, 84, 30); } }, .3, .52); p.position.set(.5, y0 + .12, .66); p.rotation.set(-.1, -.12, -.06); s.add(p); }
+await crowd(s, [[who('leo', { hands: { l: [.36, 1.05, .42] }, turn: [.3, .08, 0] }), -1.0, -.4, .25], [who('aisha', { hands: { r: [-.32, 1.3, .42, { dir: [-.4, .1, .9], curl: .9 }] }, turn: [-.28, .06, 0], mouth: 'open' }), 1.0, -.75, -.15]]);
+cam = { from: [0, 2.1, 11], at: [0, 1.46, 0], fov: 13.8, sun: [-5, 8, 8], sunI: 2.7, skyI: .74 };
+
+//// t_jacket_3
+floor(s, PLANKS()); wall(s, 26, 5, '#F7DCD6', 0, -3); put(s, rail(['#EF6F6F', '#F6B73C', '#2FA98C', '#8E6BD0', '#FFFFFF'], 1.9, 1.5), -1.5, -2.1); put(s, shelves(2.2, 2.6, 4, { fill: ['box'], back: '#FFF3EC' }), 1.8, -2.5); s.userData.up = .1;
+put(s, counter(4.6, .85, .8, { n: 4 }), 0, .35); const y0 = .85; put(s, till(), 1.55, .28, -.35, 1.35, y0); { const a = jacket('#3F7FBF', .62), b = jacket('#3F7FBF', 1.0); a.position.set(-.42, y0 + .34, .45); b.position.set(.42, y0 + .48, .35); s.add(a, b); const q = arrow('#36B37E', .34); q.position.set(-.02, y0 + .2, .72); q.rotation.z = -Math.PI / 2; s.add(q); }
+await crowd(s, [[who('leo', { hands: { l: [.34, 1.1, .44], r: [-.36, 1.3, .3, { dir: [-.4, .8, .4], palm: [0, .4, .9], curl: .2 }] }, turn: [.3, .08, 0], mouth: 'open' }), -1.12, -.4, .25], [who('aisha', { hands: { r: [-.3, 1.3, .38, { dir: [-.4, .1, .9], curl: .9 }] }, turn: [-.28, .06, 0] }), 1.12, -.75, -.15]]);
+cam = { from: [0, 2.1, 11], at: [0, 1.46, 0], fov: 13.8, sun: [-5, 8, 8], sunI: 2.7, skyI: .74 };
+
+//// t_account_1
+bankRoom(s); s.userData.up = .1; put(s, counter(4.4, .9, .85, { n: 4 }), 0, .3); const y0 = .9; { const c = idcard(.78); c.position.set(-.22, y0 + .06, .62); c.rotation.set(-.35, .08, 0); s.add(c); bx(s, .6, .06, .1, WOOD(), -.22, y0, .58, .02); } put(s, monitor(screen((k, w, h) => { k.fillStyle = '#E6F3F8'; k.fillRect(0, 0, w, h); }), .62, .4), 1.62, .3, Math.PI - .55, 1.1, y0);
+await crowd(s, [[who('nia', { hands: { l: [.4, 1.12, .44, { dir: [.5, .1, .8], palm: [0, 1, 0], curl: .3 }] }, turn: [.28, .06, 0], mouth: 'open' }), -1.12, -.4, .25], [who('suit', { hands: { r: [-.38, 1.15, .36, { dir: [-.5, .3, .7], palm: [0, 1, 0], curl: .2 }] }, turn: [-.25, .05, 0], mouth: 'open' }), .95, -.75, -.15]]);
+cam = { from: [0, 2.15, 11], at: [0, 1.5, 0], fov: 13.8, sun: [-5, 8, 9], sunI: 2.6, skyI: .72 };
+
+//// t_account_2
+bankRoom(s, '#DCEBF7'); s.userData.up = .1; put(s, counter(4.4, .9, .85, { n: 4 }), 0, .3); const y0 = .9; { const c = bigCard(.66, '#2F9E86'); c.position.set(-.42, y0 + .05, .56); c.rotation.set(-.25, .1, 0); s.add(c); bx(s, .5, .06, .1, WOOD(), -.42, y0, .52, .02); put(s, piggy('#F49BAE', true), .4, .5, -.35, 1.35, y0); }
+await crowd(s, [[who('nia', { hands: { r: [-.14, 1.2, .36, { dir: [.3, 1, .2], curl: .9 }] }, turn: [.28, .12, .05] }), -1.25, -.4, .25], [who('suit', { hands: { r: [-.36, 1.2, .36, { dir: [-.6, .3, .6], palm: [0, 1, 0], curl: .2 }], l: [.4, 1.25, .3, { dir: [.5, .5, .5], palm: [0, .8, .6], curl: .2 }] }, turn: [-.25, .08, 0], mouth: 'open' }), 1.22, -.75, -.15]]);
+cam = { from: [0, 2.15, 11], at: [0, 1.5, 0], fov: 13.8, sun: [-5, 8, 9], sunI: 2.6, skyI: .72 };
+
+//// t_account_3
+bankRoom(s); s.userData.up = .1; put(s, counter(4.4, .9, .85, { n: 4 }), 0, .3); const y0 = .9; { const p = paper(lines('#3F6FB5', 10, true), .72, .92); p.position.set(-.1, y0 + .04, .55); p.rotation.set(-.5, .05, 0); s.add(p); bx(s, .6, .16, .16, WOOD(), -.1, y0, .36, .02); const q = G(); cyl(q, .024, .024, .5, '#E8584F', 0, 0, 0, { roughness: .25 }); add(q, new THREE.ConeGeometry(.024, .07, 16), GOLD, 0, -.035, 0, Math.PI); q.position.set(.5, y0 + .03, .6); q.rotation.set(0, .4, -Math.PI / 2); s.add(q); } put(s, plant(.6, '#F2784B', 1), 1.75, .35, 0, .7, y0);
+await crowd(s, [[who('nia', { hands: { l: [.42, 1.1, .4], r: [-.2, 1.0, .36] }, turn: [.28, .2, 0] }), -1.15, -.4, .25], [who('suit', { hands: { r: [-.42, 1.14, .4, { dir: [-.6, -.1, .7], curl: .8 }] }, turn: [-.25, .08, 0], mouth: 'open' }), 1.05, -.75, -.15]]);
+cam = { from: [0, 2.15, 11], at: [0, 1.5, 0], fov: 13.8, sun: [-5, 8, 9], sunI: 2.6, skyI: .72 };
+
+//// t_card_1
+bankRoom(s, '#D3EBE0'); s.userData.up = .1; put(s, counter(4.4, .9, .85, { n: 4 }), 0, .3); const y0 = .9; [[-.44, '#2F7FD0', .12], [.42, '#E08A2E', -.12]].forEach(([x, c, r]) => { const k = bigCard(.72, c); k.position.set(x, y0 + .05, .56); k.rotation.set(-.25, r, 0); s.add(k); bx(s, .5, .06, .1, WOOD(), x, y0, .52, .02); });
+await crowd(s, [[who('ben', { hands: { r: [-.14, 1.22, .36, { dir: [.3, 1, .2], curl: .9 }] }, turn: [.28, .1, .04], mouth: 'open' }), -1.32, -.4, .25], [who('boss', { hands: { r: [-.38, 1.2, .36, { dir: [-.6, .3, .6], palm: [0, 1, 0], curl: .2 }], l: [.3, 1.0, .3] }, turn: [-.25, .08, 0], mouth: 'open' }), 1.28, -.75, -.15]]);
+cam = { from: [0, 2.15, 11], at: [0, 1.5, 0], fov: 13.8, sun: [-5, 8, 9], sunI: 2.6, skyI: .72 };
+
+//// t_card_2
+bankRoom(s, '#D3EBE0'); s.userData.up = .1; put(s, counter(4.4, .9, .85, { n: 4 }), 0, .3); const y0 = .9; { const k = bigCard(.62, '#2F7FD0'); k.position.set(-.46, y0 + .05, .6); k.rotation.set(-.25, .12, 0); s.add(k); bx(s, .45, .06, .1, WOOD(), -.46, y0, .56, .02); const t = G(); bx(t, .56, .13, .62, '#36434C', 0, 0, 0, .04); bx(t, .44, .02, .16, glow('#BFE8DD', .6), 0, .125, -.18, .006); [0, 1, 2, 3].forEach(i => ball(t, .022, '#1F3A33', -.13 + i * .087, .148, -.18, 1, .5, 1)); for (let i = 0; i < 12; i++) bx(t, .1, .035, .07, i === 9 ? '#EF6F6F' : i === 11 ? '#4FC38A' : '#E9EEF1', -.13 + (i % 3) * .13, .12, -.03 + Math.floor(i / 3) * .085, .01); t.position.set(.3, y0 + .06, .5); t.rotation.x = .45; s.add(t); put(s, padlock(1.1), .86, .4, -.25, 1, y0); }
+await crowd(s, [[who('ben', { hands: { l: [.42, 1.12, .4], r: [-.24, 1.0, .36] }, turn: [.28, .16, 0] }), -1.3, -.4, .25], [who('boss', { hands: { r: [-.42, 1.16, .34, { dir: [-.6, .3, .6], palm: [0, 1, 0], curl: .3 }], l: [.3, 1.0, .3] }, turn: [-.25, .06, 0], mouth: 'open' }), 1.32, -.75, -.15]]);
+cam = { from: [0, 2.15, 11], at: [0, 1.5, 0], fov: 13.8, sun: [-5, 8, 9], sunI: 2.6, skyI: .72 };
+
+//// t_card_3
+sky(s, -28); cloud(s, -4.5, 5.0, -22, .6); lawn(s, '#8FD07E'); pave(s, .6, 5); bx(s, 9, 4.6, .3, '#F6E3C2', 0, 0, -1.6, .03); bx(s, 9.2, .3, .5, '#FFFDF6', 0, 3.2, -1.55, .03); [-2.6, 2.7].forEach(x => put(s, win(1.0, 1.4), x, -1.42, 0, 1, 1.4)); put(s, atm('#2F9E86', true), -.72, -1.05); put(s, atm('#D9485A', false), .78, -1.05);
+await crowd(s, [[who('ben', { hands: { l: [.34, 1.3, .36, { dir: [.3, .8, .4], curl: .8 }] }, turn: [.35, -.02, 0], mouth: 'open' }), -1.75, .5, .35], [who('mei', { hands: { r: [-.42, 1.32, .3, { dir: [-.7, .5, .3], curl: .5 }] }, turn: [-.35, 0, 0] }), 1.85, .5, -.35]]);
+{ const c = bigCard(.34, '#2F7FD0'); c.position.set(-1.2, 1.35, 1.0); c.rotation.set(0, .2, .1); s.add(c); }
+cam = { from: [0, 2.0, 12], at: [0, 1.45, 0], fov: 14.8, sun: [-6, 8, 9], sunI: 3.0, skyI: .7 };
+
+//// t_lost_1
+sky(s, -28); cloud(s, -4, 5.2, -22, .6); cloud(s, 4.6, 4.8, -22, .5); lawn(s, '#8FD07E'); pave(s, .5, 3.4); [[-2.7, '#F9C7A0', '#C9604A', 3.2], [0, '#CFE3F5', '#4F7FA8', 3.0], [2.7, '#F6E08F', '#2F9E86', 3.3]].forEach(([x, c, r, h]) => put(s, house(2.5, h, 2, c, r), x, -4.2)); put(s, tree(2.6, 0), -2.4, -2.0); put(s, bench(1.6), 1.15, -.4, -.05, 1.15); { const w = bigWallet(1, 0); w.children.forEach(q => { if (q.geometry.type === 'PlaneGeometry') q.position.y -= .12; }); put(s, w, .02, .72, .1, .5, .86); }
+await crowd(s, [[who('lola', { hands: { l: [.24, 1.06, .42], r: [-.24, 1.06, .42] }, turn: [.05, .22, .04], brow: -1, mouth: 'sad' }), 0, .2, 0], [who('omar', { hands: { r: [-.34, 1.3, .3, { dir: [-.4, .7, .5], palm: [0, .6, .8], curl: .2 }] }, turn: [-.4, .02, 0], brow: -.8, mouth: 'open' }), 1.45, .1, -.3]]);
+cam = { from: [.45, 2.0, 11], at: [.45, 1.42, 0], fov: 14, sun: [-6, 8, 9], sunI: 3.0, skyI: .7 };
+
+//// t_lost_2
+twoRooms(s, { wall: '#CFE3F5' }, { wall: '#D3EBE0', floor: MARBLE('#E9D3AE', '#C9AC82', .1) }); put(s, win(1.1, 1.3), -1.75, -2.95, 0, 1, 1.75); put(s, plant(1.4), -2.35, -1.9); { const c = coin(.34); c.position.set(1.7, 2.75, -2.9); s.add(c); } put(s, shelves(1.3, .5, 1, { fill: ['box'] }), 2.35, -2.75, 0, 1, 1.6); put(s, counter(1.9, .9, .7, { n: 2 }), 1.3, .55); put(s, laptop(screen((k, w, h) => { k.fillStyle = '#E6F3F8'; k.fillRect(0, 0, w, h); }), '#C9D2D8'), 1.45, .5, Math.PI - .15, 2.4, .9);
+await crowd(s, [[who('lola', { hands: { ...EAR, l: [.3, 1.18, .34, { dir: [.3, .5, .7], palm: [0, 1, 0], curl: .3 }] }, turn: [.12, .02, 0], brow: -.8, mouth: 'open' }), -1.12, .1, .12], [who('clerk', { hands: { l: [.26, .98, .4], r: [-.26, 1.0, .4] }, turn: [-.1, .04, 0], mouth: 'open' }), 1.2, -.35, -.1, .1]]); atEar(s, -1.12, .1, .12); headset(s, 1.2, 1.76, -.31, -.18);
+cam = { from: [0, 2.0, 11], at: [0, 1.5, 0], fov: 14.2, sun: [-3, 7, 10], sunI: 2.5, skyI: .8 };
+
+//// t_lost_3
+twoRooms(s, { wall: '#CFE3F5' }, { wall: '#D3EBE0', floor: MARBLE('#E9D3AE', '#C9AC82', .1) }); put(s, win(1.1, 1.3), -1.9, -2.95, 0, 1, 1.75); { const c = coin(.34); c.position.set(1.7, 2.75, -2.9); s.add(c); } put(s, counter(1.9, .9, .7, { n: 2 }), 1.3, .55); { const p = paper((k, W, H) => { k.fillStyle = '#FFFFFF'; k.fillRect(0, 0, W, H); k.fillStyle = '#2F9E86'; k.fillRect(0, 0, W, H * .15); for (let i = 0; i < 3; i++) { const y = H * (.24 + i * .25); k.fillStyle = i === 2 ? '#FDE3E0' : '#F1F6F9'; k.beginPath(); k.roundRect(W * .06, y, W * .88, H * .2, 18); k.fill(); k.fillStyle = ['#4E8FD6', '#F6B73C', '#E5484D'][i]; k.beginPath(); k.arc(W * .19, y + H * .1, H * .055, 0, 7); k.fill(); k.fillStyle = '#9FB0BA'; k.fillRect(W * .33, y + H * .08, W * .26, H * .035); k.fillStyle = i === 2 ? '#E5484D' : '#5B6B74'; k.fillRect(W * .7, y + H * .075, W * .17, H * .05); } }, .8, .92); p.position.set(.62, .97, .8); p.rotation.set(-.15, .12, 0); p.scale.setScalar(.82); s.add(p); }
+await crowd(s, [[who('lola', { hands: { ...EAR, l: [.36, 1.4, .34, { dir: [.3, .9, .3], palm: [0, 0, 1], curl: .1 }] }, turn: [.12, .02, 0], brow: -1, mouth: 'o' }), -1.12, .1, .12], [who('clerk', { hands: { l: [.26, .98, .4], r: [-.26, 1.0, .4] }, turn: [-.1, .1, 0], tie: null, mouth: 'open' }), 1.5, -.35, -.12, .1]]); atEar(s, -1.12, .1, .12); headset(s, 1.5, 1.76, -.31, -.2);
+cam = { from: [0, 2.0, 11], at: [0, 1.5, 0], fov: 14.2, sun: [-3, 7, 10], sunI: 2.5, skyI: .8 };
+
+//// t_fraud_1
+twoRooms(s, { wall: '#4A5273', floor: PLANKS('#6B5A72', '#4E4258') }, { wall: '#F6E3C2' }); put(s, win(1.1, 1.3), 2.2, -2.95, 0, 1, 1.75); put(s, plant(1.4), .6, -2.1); put(s, counter(1.9, .85, .7, { n: 2, panel: '#6E7696', frame: pm('#39405C', { roughness: .4 }) }), -1.3, .55); { const m = screen((k, w, h) => { k.fillStyle = '#2A3150'; k.fillRect(0, 0, w, h); k.fillStyle = '#EF6F6F'; for (let i = 0; i < 6; i++) k.fillRect(40, 40 + i * 42, 160 + (i * 71) % 220, 16); }); put(s, laptop(m, '#8A93A8'), -1.85, .55, .35, 2.4, .85); } { const p = paper(lines('#EF6F6F', 9), .3, .4); p.position.set(-.55, .87, .75); p.rotation.set(-.5, -.2, 0); s.add(p); }
+await crowd(s, [[who('suit', { hair: 'short', color: '#1B1F28', glasses: '#111417', top: { color: '#2B3040', neck: 'round' }, jacket: null, tie: null, hands: { ...EARL, r: [-.3, 1.2, .36, { dir: [-.2, .6, .7], palm: [0, .8, .6], curl: .5 }] }, turn: [.12, .02, 0], brow: 1, mouth: 'open' }), -1.2, -.35, .12, .1], [who('grandma', { hands: { ...EAR, l: [.3, 1.3, .32, { dir: [.2, .9, .3], palm: [0, 0, 1], curl: .1 }] }, turn: [-.08, .02, 0], brow: -1, mouth: 'o' }), 1.02, .1, -.1], [who('max', { s: .92, hands: { r: [-.4, 1.2, .3, { dir: [-.7, .5, .4], palm: [0, 0, 1], curl: .1 }] }, turn: [-.45, -.08, 0], brow: .8, mouth: 'open' }), 2.05, .35, -.3]]); atEar(s, 1.02, .1, -.1); atEar(s, -1.2, -.35, .12, 1, 1.43, .1);
+cam = { from: [.25, 2.0, 11], at: [.25, 1.45, 0], fov: 15.4, sun: [-3, 7, 10], sunI: 2.5, skyI: .8 };
+
+//// t_fraud_2
+homeRoom(s, '#F6E3C2', '#E8C28E', -.1); put(s, armchair('#8E6BD0'), -1.75, -.9, .3, 1.5); put(s, plant(1.6), 2.2, -2.0); { const t = G(); cyl(t, .5, .5, .06, WOOD(), 0, .72, 0); cyl(t, .05, .05, .72, WOOD(), 0, 0, 0); cyl(t, .3, .32, .05, WOOD(), 0, 0, 0); put(s, t, .1, .7, 0, 1.15); } { const f = phone(screen((k, w, h) => { k.fillStyle = '#FDE3E0'; k.fillRect(0, 0, w, h); k.fillStyle = '#E5484D'; k.beginPath(); k.arc(w / 2, h * .62, 62, 0, 7); k.fill(); k.fillStyle = '#FFFFFF'; k.fillRect(w / 2 - 34, h * .62 - 9, 68, 18); k.fillStyle = '#8FA6B3'; k.beginPath(); k.arc(w / 2, h * .26, 50, 0, 7); k.fill(); k.fillStyle = '#FFFFFF'; k.font = '900 74px Arial'; k.textAlign = 'center'; k.fillText('?', w / 2, h * .26 + 26); }, 280, 560), 4); f.position.set(.1, .9, .75); f.rotation.x = -.18; f.scale.setScalar(4); s.add(f); }
+await crowd(s, [[who('grandma', { hands: { r: [-.16, 1.2, .34, { dir: [.3, 1, .2], curl: .7 }], l: [.3, .9, .3] }, turn: [.3, .06, .05], brow: -.8 }), -1.0, .05, .22], [who('max', { s: 1, hands: { r: [-.44, 1.15, .4, { dir: [-.7, -.1, .6], curl: .6 }], l: [.38, 1.4, .3, { dir: [.3, 1, .2], curl: .9 }] }, turn: [-.35, .02, 0], mouth: 'open' }), 1.2, .1, -.25]]);
+cam = { from: [0, 2.0, 11], at: [0, 1.38, 0], fov: 13.8, sun: [-5, 7, 9], sunI: 2.6, skyI: .76 };
+
+//// t_fraud_3
+homeRoom(s, '#F6E3C2', '#E8C28E', 1.7); put(s, plant(1.6), -2.2, -2.0); bx(s, 3.6, .08, 1.0, WOOD(), 0, .82, .6, .03); [-1.65, 1.65].forEach(x => bx(s, .1, .82, .1, WOOD('#B9763F', '#8F5528'), x, 0, .95, .03)); { const c = bigCard(1.02, '#2F7FD0', true); c.position.set(-.02, .97, .68); c.rotation.set(-.2, 0, 0); s.add(c); bx(s, .7, .08, .12, WOOD(), -.02, .9, .64, .02); }
+await crowd(s, [[who('grandma', { hands: { ...EAR, l: [.42, 1.1, .44] }, turn: [.2, .16, 0], mouth: 'smile' }), -1.12, -.2, .15], [who('max', { s: 1, hands: { r: [-.46, 1.12, .44, { dir: [-.7, -.2, .6], curl: .6 }], l: [.36, 1.36, .3, { dir: [.3, 1, .2], palm: [0, 0, 1], curl: .9 }] }, turn: [-.3, .1, 0], mouth: 'open' }), 1.3, -.2, -.2]]); atEar(s, -1.12, -.2, .15);
+cam = { from: [0, 2.05, 11], at: [0, 1.42, 0], fov: 13.6, sun: [-5, 7, 9], sunI: 2.6, skyI: .76 };
+
+//// t_bike_1
+twoRooms(s, { wall: '#FBE3C8' }, { wall: '#D9E4F7', floor: MARBLE('#E3EDEB', '#BFD2CE', .12) }); put(s, win(1.1, 1.3), -1.0, -2.95, 0, 1, 1.75); put(s, bike('#EF6F6F'), -1.95, -1.3, .1, 1.15); { const g = shield(.9, '#2F9E86'); g.position.set(2.2, 2.55, -2.85); s.add(g); } put(s, plant(1.4), .55, -2.2); put(s, counter(1.9, .9, .7, { n: 2, frame: pm('#3F7FBF', { roughness: .35 }) }), 1.3, .55); put(s, laptop(screen((k, w, h) => { k.fillStyle = '#E6F3F8'; k.fillRect(0, 0, w, h); }), '#C9D2D8'), 1.45, .5, Math.PI - .15, 2.4, .9);
+await crowd(s, [[who('ben', { hands: { ...EAR }, turn: [.12, .02, 0], mouth: 'smile' }), -.95, .15, .12], [who('leo', { top: { color: '#4E8FD6' }, hands: { l: [.4, 1.25, .34, { dir: [.5, .5, .5], palm: [0, .8, .6], curl: .2 }], r: [-.26, 1.0, .4] }, turn: [-.1, .03, 0], mouth: 'open' }), 1.2, -.35, -.1, .1]]); atEar(s, -.95, .15, .12); headset(s, 1.2, 1.78, -.31, -.18, 1.02);
+cam = { from: [0, 2.0, 11], at: [0, 1.5, 0], fov: 14.6, sun: [-3, 7, 10], sunI: 2.5, skyI: .8 };
+
+//// t_bike_2
+twoRooms(s, { wall: '#FBE3C8' }, { wall: '#D9E4F7', floor: MARBLE('#E3EDEB', '#BFD2CE', .12) }); put(s, win(1.1, 1.3), -.8, -2.95, 0, 1, 1.75); { const b = bike('#EF6F6F'); put(s, b, -1.85, .45, .12, 1.0, .02); } { const g = shield(.9, '#2F9E86'); g.position.set(2.2, 2.55, -2.85); s.add(g); } put(s, counter(1.9, .9, .7, { n: 2, frame: pm('#3F7FBF', { roughness: .35 }) }), 1.3, .55); put(s, stack(5, .1), .85, .7, 0, 1, .9); put(s, stack(7, .1), 1.45, .7, 0, 1, .9); put(s, stack(7, .1), 1.68, .72, 0, 1, .9);
+await crowd(s, [[who('ben', { hands: { ...EAR, l: [.3, 1.2, .34, { dir: [.3, .6, .6], palm: [0, 1, 0], curl: .3 }] }, turn: [.12, .04, .04], brow: -.8 }), -.78, -.35, .12], [who('leo', { top: { color: '#4E8FD6' }, hands: { l: [.4, 1.25, .34, { dir: [.5, .5, .5], palm: [0, .8, .6], curl: .2 }] }, turn: [-.1, .05, 0], mouth: 'open' }), 1.25, -.35, -.1, .1]]); atEar(s, -.78, -.35, .12); headset(s, 1.25, 1.78, -.31, -.18, 1.02);
+cam = { from: [0, 2.0, 11], at: [0, 1.5, 0], fov: 14.6, sun: [-3, 7, 10], sunI: 2.5, skyI: .8 };
+
+//// t_bike_3
+homeRoom(s, '#FBE3C8', '#EDB98A', 0); put(s, plant(1.6), -2.2, -2.0); put(s, bike('#EF6F6F'), 1.95, -1.5, -.1, 1.1); bx(s, 3.4, .08, 1.0, WOOD(), 0, .82, .55, .03); [-1.55, 1.55].forEach(x => bx(s, .1, .82, .1, WOOD('#B9763F', '#8F5528'), x, 0, .9, .03)); { const p = paper(lines('#2F9E86', 10), .62, .8); p.position.set(.08, .92, .6); p.rotation.set(-.35, .05, 0); s.add(p); bx(s, .5, .12, .14, WOOD(), .08, .9, .46, .02); const g = shield(.34, '#2F9E86'); g.position.set(.62, 1.12, .7); s.add(g); }
+await crowd(s, [[who('ben', { hands: { ...EAR, l: [.42, 1.12, .42] }, turn: [.22, .12, 0], mouth: 'open' }), -.95, -.25, .15], [who('mei', { hands: { r: [-.14, 1.2, .34, { dir: [.3, 1, .2], curl: .9 }] }, turn: [-.32, .1, .04] }), 1.3, -.25, -.22]]); atEar(s, -.95, -.25, .15);
+cam = { from: [0, 2.05, 11], at: [0, 1.42, 0], fov: 13.8, sun: [-5, 7, 9], sunI: 2.6, skyI: .76 };
+
+//// t_i_crisps
+{ const g = crisps(1.5); g.rotation.set(-.06, -.32, .05); g.position.set(0, .02, 0); s.add(g); }
+cam = { from: [0, 1.4, 9], at: [0, .76, 0], fov: 11.4, sun: [-4, 7, 8], sunI: 2.8, skyI: .9, clear: true };
+
+//// t_i_drink
+{ const g = drink(1.7); g.rotation.set(0, -.2, .04); s.add(g); }
+cam = { from: [0, 1.4, 9], at: [0, .84, 0], fov: 12, sun: [-4, 7, 8], sunI: 2.8, skyI: .9, clear: true };
+
+//// t_i_atm-own
+{ const g = atm('#2F9E86', true); g.rotation.y = -.38; s.add(g); }
+cam = { from: [0, 2.2, 12], at: [0, 1.12, 0], fov: 12.2, sun: [-4, 7, 8], sunI: 2.8, skyI: .9, clear: true };
+
+//// t_i_atm-other
+{ const g = atm('#D9485A', false); g.rotation.y = -.38; s.add(g); }
+cam = { from: [0, 2.2, 12], at: [0, 1.12, 0], fov: 12.2, sun: [-4, 7, 8], sunI: 2.8, skyI: .9, clear: true };
+
+//// t_i_debit
+{ const g = bigCard(1.7, '#2F7FD0'); g.rotation.set(-.2, .42, .08); s.add(g); }
+cam = { from: [0, 1.0, 9], at: [0, .53, 0], fov: 11.4, sun: [-3, 6, 9], sunI: 2.6, skyI: .95, clear: true };
+
+//// t_i_credit
+{ const g = bigCard(1.7, '#E08A2E'); g.rotation.set(-.2, .42, .08); s.add(g); }
+cam = { from: [0, 1.0, 9], at: [0, .53, 0], fov: 11.4, sun: [-3, 6, 9], sunI: 2.6, skyI: .95, clear: true };
+
+//// t_i_back
+{ const g = bigCard(1.7, '#2F7FD0', true); g.rotation.set(-.15, .36, .06); s.add(g); }
+cam = { from: [0, 1.0, 9], at: [0, .53, 0], fov: 11.4, sun: [-3, 6, 9], sunI: 2.6, skyI: .95, clear: true };
+
+//// t_i_identity
+{ const g = idcard(1.7); g.rotation.set(-.15, .36, .06); s.add(g); }
+cam = { from: [0, 1.0, 9], at: [0, .53, 0], fov: 11.4, sun: [-3, 6, 9], sunI: 2.6, skyI: .95, clear: true };
+
+//// t_i_jacket
+{ const g = jacket('#3F7FBF', 1.7); g.rotation.set(0, -.25, .04); g.position.y = .75; s.add(g); }
+cam = { from: [0, 1.2, 9], at: [0, .72, 0], fov: 11.4, sun: [-4, 7, 8], sunI: 2.8, skyI: .9, clear: true };
+
+//// t_i_piggy
+{ const g = piggy('#F49BAE', true); g.rotation.y = -.5; g.scale.setScalar(2.5); s.add(g); }
+cam = { from: [0, 2.0, 9], at: [0, .92, 0], fov: 14, sun: [-4, 7, 8], sunI: 2.8, skyI: .9, clear: true };

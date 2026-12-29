@@ -26,6 +26,12 @@ class LanguageLevel
         return $level === 'hybrid' && ($language ?? 'en') === 'en' ? 'beginner' : $level;
     }
 
+    /** Whether the texts of a level are for someone who is learning the language: simple words, or a part of them in English. */
+    public static function isSimple(?string $level): bool
+    {
+        return in_array($level, ['beginner', 'hybrid'], true);
+    }
+
     /** In a few words, for a list of classes; null for standard. */
     public static function badge(?string $language, ?string $level): ?string
     {

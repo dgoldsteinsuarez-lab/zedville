@@ -327,7 +327,7 @@ class SpendingAutomationTest extends TestCase
         $days = ['2027-01-01', '2027-02-01'];
         $this->assertSame(['Emergency Fund' => ['required', ...$days], 'Substitute Goods: My Shopping Basket' => ['optional', ...$days],
             'easy-Pocket money for New York' => ['optional', ...$days], 'easy-Transfer money to a friend' => ['required', ...$days],
-            'library-Introduction to Banking' => ['optional', ...$days]], $this->learning($class));
+            'library-Introduction to Banking' => ['optional', ...$days], 'talk-account' => ['optional', ...$days]], $this->learning($class));
         $this->assertSame(['Transfer money to a friend'], EasyActivity::choiceOf($class->id, '2027-01')->pluck('title')->all());
         // on the student's board, and they can do it
         $this->actingAs($student)->get(route('education.educational_finance_department'))->assertOk()->assertSee('Introduction to Banking');

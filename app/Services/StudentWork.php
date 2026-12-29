@@ -33,6 +33,7 @@ class StudentWork
     private const AREAS = [
         'library_' => 'Library', 'task_' => 'FinHero', 'easy_' => 'Mission', 'exam_' => 'Exam', 'referendum' => 'City Hall',
         'game-' => 'Holistonomy', 'maths-' => 'Maths', 'graphs-' => 'Economics graphs', 'pisa-' => 'PISA practice',
+        'talk-' => 'Language School',
     ];
 
     /**

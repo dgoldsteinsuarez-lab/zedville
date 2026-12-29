@@ -138,13 +138,14 @@ class SpendingAutomation
      * school year) at a level (its activities), with the other activities of a
      * course for so many minutes a month. The months in $off are holidays: they
      * have no number and nothing in them. A plan that goes on after $after of its
-     * months doesn't repeat the Spending activities it $had.
+     * months doesn't repeat the Spending activities it $had. $simple: a class that
+     * reads in simple words or mixed with English (AutomationCourses::TALKS).
      *
      * @param string[] $off ["2027-08"]
      * @param int[] $had
      * @return Collection<int, array{month: string, number: ?int, activity: ?Activity, spending4: string, npo: ?Npo, others: array<string, string>}>
      */
-    public static function months(int $plan, Carbon $first, int $startMonth, int $endMonth, ?int $levelId = null, string $course = AutomationCourses::FIRST, int $minutes = 30, array $off = [], int $after = 0, array $had = []): Collection
+    public static function months(int $plan, Carbon $first, int $startMonth, int $endMonth, ?int $levelId = null, string $course = AutomationCourses::FIRST, int $minutes = 30, array $off = [], int $after = 0, array $had = [], bool $simple = false): Collection
     {
         $months = self::between($first, $startMonth, $endMonth);
         $level = (int) optional(GradeLevel::find($levelId))->sort_order ?: Level::INTERMEDIATE - 1; // the Rookie's
@@ -160,19 +161,14 @@ class SpendingAutomation
         $charities = self::charities($plan);
         $donations = AutomationCourses::donationIn($course);
         $spending4 = $course === AutomationCourses::HALF ? self::SPENDING4_HALF : self::SPENDING4;
-        $visits = AutomationCourses::VISITS[$minutes] ?? 1;
-        $all = $visits > 1 ? AutomationActivities::flat(AutomationActivities::catalogue($level, $levelId)) : [];
-        $last = AutomationCourses::last($level, $course);
+        $all = self::catalogue($level, $levelId, $minutes);
 
-        return $months->map(function (Carbon $month) use ($numbers, $activities, $charities, $donations, $spending4, $level, $course, $minutes, $visits, $all, $last) {
+        return $months->map(function (Carbon $month) use ($numbers, $activities, $charities, $donations, $spending4, $level, $course, $minutes, $all, $simple) {
             $n = $numbers[$month->format('Y-m')] ?? null;
             if (!$n) {
                 return ['month' => $month->format('Y-m'), 'number' => null, 'activity' => null, 'spending4' => 'none', 'npo' => null, 'others' => []];
             }
             $activity = $activities[$n] ?? null;
-            $before = AutomationActivities::before((bool) $activity, $n === $donations[0])
-                + ($n === 1 && AutomationCourses::isNew($course) ? AutomationActivities::OPENING : 0)
-                + ($n === $last && AutomationCourses::hasExam($level) ? AutomationActivities::EXAM : 0);
 
             return [
                 'month' => $month->format('Y-m'),
@@ -180,9 +176,25 @@ class SpendingAutomation
                 'activity' => $activity,
                 'spending4' => $activity ? ($activity->type === 'high' ? 'none' : 'high') : ($spending4[$n] ?? 'high'),
                 'npo' => ($cause = array_search($n, $donations, true)) !== false ? ($charities[$cause] ?? null) : null,
-                'others' => AutomationActivities::share($all, AutomationActivities::month($level, $n, $course, $minutes), $visits, $before),
+                'others' => self::others($all, $level, $n, $course, $minutes, (bool) $activity, $simple),
             ];
         });
+    }
+
+    /** What share() needs to know of each activity: nothing, with a single visit. */
+    private static function catalogue(int $level, ?int $levelId, int $minutes): array
+    {
+        return (AutomationCourses::VISITS[$minutes] ?? 1) > 1 ? AutomationActivities::flat(AutomationActivities::catalogue($level, $levelId)) : [];
+    }
+
+    /** The other activities of a month of a course, shared among its visits. $all: catalogue()'s; $spending: whether it has a Spending activity too. */
+    private static function others(array $all, int $level, int $n, string $course, int $minutes, bool $spending, bool $simple): array
+    {
+        $before = AutomationActivities::before($spending, $n === AutomationCourses::donationIn($course)[0])
+            + ($n === 1 && AutomationCourses::isNew($course) ? AutomationActivities::OPENING : 0)
+            + ($n === AutomationCourses::last($level, $course) && AutomationCourses::hasExam($level) ? AutomationActivities::EXAM : 0);
+
+        return AutomationActivities::share($all, AutomationActivities::month($level, $n, $course, $minutes, $simple), AutomationCourses::VISITS[$minutes] ?? 1, $before);
     }
 
     /** The months from one on, to the last one of its school year. @return Collection<int, Carbon> */
@@ -324,7 +336,7 @@ class SpendingAutomation
         $grade = $class->grade;
 
         return self::months($plan, $outlook['first'], SchoolYear::startMonth($grade, $class->sid), SchoolYear::endMonth($grade, $class->sid), $grade?->grade_level_id,
-            $course, $minutes, $outlook['off'], $after, $had)->map(fn ($m) => [
+            $course, $minutes, $outlook['off'], $after, $had, $class->readsSimply())->map(fn ($m) => [
                 'month' => $m['month'], 'plan' => $plan, 'number' => $m['number'], 'activity_id' => $m['activity']?->id, 'spending4' => $m['spending4'], 'npo_id' => $m['npo']?->id,
                 'others' => AutomationActivities::ids($m['others']), 'course' => $course, 'minutes' => $minutes,
             ]);
@@ -372,6 +384,23 @@ class SpendingAutomation
         self::replace($class, $row->month, $rows, $adminId ?? $row->created_by);
 
         return true;
+    }
+
+    /**
+     * The class reads in simple words now, or mixed with English, or no longer does (its admin or its tutor has changed its
+     * language level): the months that haven't begun have what goes with that. Those an admin has changed stay as they are.
+     */
+    public static function followLanguage(SchoolClass $class): void
+    {
+        $rows = ClassSpendingMonth::where('class_id', $class->id)->where('month', '>=', now()->format('Y-m'))->whereNull('applied_at')->whereNotNull('number')->where('by_hand', false)->get();
+        if ($rows->isEmpty() || !self::covers($class)) {
+            return;
+        }
+        $level = $class->grade->level;
+        foreach ($rows as $row) {
+            $row->update(['others' => AutomationActivities::ids(self::others(self::catalogue((int) $level->sort_order, $level->id, $row->minutes), (int) $level->sort_order, $row->number,
+                $row->course, $row->minutes, (bool) $row->activity_id, $class->readsSimply()))]);
+        }
     }
 
     /**
