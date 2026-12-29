@@ -121,7 +121,8 @@ class Wardrobe
                 'bought' => $bought,
                 'qty' => (int) $some->sum('qty'),
                 'from' => (int) $last->user_id === (int) $user->id ? null : optional($givers->get($last->user_id))->display_name,
-                'used' => min(1, $bought->floatDiffInYears(now()) / $last->product->lasts_years),
+                // its value today: it loses the same every year of its useful life (straight-line depreciation)
+                'worth' => round((float) $last->price * (1 - min(1, $bought->floatDiffInYears(now()) / $last->product->lasts_years)), 2),
             ];
         })->map(fn ($thing) => (object) $thing)->values();
     }

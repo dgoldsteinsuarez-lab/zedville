@@ -97,6 +97,24 @@ class WardrobeTest extends TestCase
         $this->get('/closet')->assertOk()->assertDontSee(__('closet.empty'), false)->assertSee(trans_choice('closet.count', 2, ['n' => 2]));
     }
 
+    public function test_it_loses_the_same_value_every_year_of_its_useful_life(): void
+    {
+        $student = $this->student($this->class());
+        $this->buy($student, ['Basic Bicycle'])->assertOk();
+        $worth = fn () => Wardrobe::things($student)->sole()->worth;
+        $price = Wardrobe::things($student)->sole()->price;
+        $this->assertEqualsWithDelta($price, $worth(), .01);
+        // a bike has a useful life of ten years: half of it left after five, and nothing after ten, never less
+        foreach ([['2031-12-10 10:00', $price / 2], ['2036-12-10 10:00', 0], ['2040-12-10 10:00', 0]] as [$day, $value]) {
+            Carbon::setTestNow($day);
+            $this->assertEqualsWithDelta($value, $worth(), $price / 1000, $day);
+        }
+        // the tutor reads the same terms beside the student's things
+        Carbon::setTestNow('2026-12-10 10:00');
+        $this->actingAs(User::factory()->create(['role' => 2, 'sid' => '1']))->get('/closet?student=' . $student->id)->assertOk()
+            ->assertSeeInOrder([__('closet.durable'), __('closet.non_durable'), __('closet.depreciation')]);
+    }
+
     public function test_the_supermarket_and_the_old_orders(): void
     {
         $student = $this->student($this->class());
@@ -214,6 +232,10 @@ class WardrobeTest extends TestCase
                 $this->buy($student, ['Basic Bicycle'])->assertOk();
                 $html = $this->actingAs($student)->get('/closet')->assertOk()->getContent();
                 $this->assertStringContainsString(e(trans('closet.ask', [], $locale)), $html, "$locale, $level");
+                // the terms of economics are always in sight (Daniel, 2026-12-29: «use the terms used in economy»)
+                foreach (['durable', 'non_durable', 'depreciation', 'lasts', 'per_year_label', 'worth'] as $term) {
+                    $this->assertStringContainsString(e(trans('closet.' . $term, [], $locale)), $html, "$locale, $level: $term");
+                }
                 $this->assertDoesNotMatchRegularExpression('/closet\.[a-z_]+[<"]|:(n|price|name)\b/', $html, "$locale, $level: a text is missing");
                 $this->get('/profile')->assertOk()->assertSee('id="wd"', false);
                 Hybrid::enable(false);
@@ -240,7 +262,7 @@ class WardrobeTest extends TestCase
             $this->actingAs($nobody)->get('/closet?student=' . $student->id)->assertForbidden();
         }
         // and on the student's page, how many things there are
-        $this->actingAs($tutor)->get('/admin/my-students/' . $student->id)->assertOk()->assertSee('1 thing that lasts')->assertSee(route('closet.index', ['student' => $student->id]));
-        $this->get('/admin/my-students/' . $mate->id)->assertOk()->assertSee('nothing that lasts yet');
+        $this->actingAs($tutor)->get('/admin/my-students/' . $student->id)->assertOk()->assertSee('1 durable good')->assertSee(route('closet.index', ['student' => $student->id]));
+        $this->get('/admin/my-students/' . $mate->id)->assertOk()->assertSee('no durable goods yet');
     }
 }

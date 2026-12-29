@@ -118,7 +118,7 @@ return [
         'invest-start' => 'Descubre qué es una acción e invierte dinero de prueba.',
         'invest-news' => 'Llega una noticia: ¿quién sube, quién baja y qué le pasa a tu dinero?',
         'city-street' => 'Busca una calle en el mapa y descubre de quién es el nombre.',
-        'city-closet' => 'Mira qué tienes que dure y cuál de cuatro cosas cuesta menos al año.',
+        'city-closet' => 'Mira tus bienes duraderos y su depreciación, y cuál de cuatro cosas cuesta menos al año.',
         'city-posters' => 'Recorre la sala de pósteres y elige el que más te guste.',
         'city-wellbeing' => 'Lee algo corto o mira un vídeo que te ayude a sentirte bien.',
         'graphs' => 'Reconoce el gráfico, úsalo y lee sus números.',

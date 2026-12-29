@@ -119,7 +119,7 @@ return [
         'invest-start' => 'Find out what a share is and invest practice money.',
         'invest-news' => 'News comes in: who goes up, who goes down and what happens to your money?',
         'city-street' => 'Find a street on the map and learn who it is named after.',
-        'city-closet' => 'See what you have that lasts, and which of four things costs the least per year.',
+        'city-closet' => 'See your durable goods and their depreciation, and which of four things costs the least per year.',
         'city-posters' => 'Go round the poster room and choose the one you like best.',
         'city-wellbeing' => 'Read something short or watch a video that helps you feel well.',
         'graphs' => 'Recognise the graph, use it and read its numbers.',

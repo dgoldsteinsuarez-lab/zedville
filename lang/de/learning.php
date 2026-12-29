@@ -118,7 +118,7 @@ return [
         'invest-start' => 'Finde heraus, was eine Aktie ist, und leg Übungsgeld an.',
         'invest-news' => 'Eine Nachricht kommt: Wer steigt, wer fällt, und was passiert mit deinem Geld?',
         'city-street' => 'Suche eine Straße auf dem Stadtplan und erfahre, nach wem sie benannt ist.',
-        'city-closet' => 'Sieh nach, was du hast, das lange hält, und was von vier Dingen pro Jahr am wenigsten kostet.',
+        'city-closet' => 'Sieh dir deine Gebrauchsgüter und ihren Wertverlust an, und was von vier Dingen pro Jahr am wenigsten kostet.',
         'city-posters' => 'Sieh dich im Posterraum um und wähle das Poster, das dir am besten gefällt.',
         'city-wellbeing' => 'Lies etwas Kurzes oder sieh dir ein Video an, das dir guttut.',
         'graphs' => 'Erkenne die Grafik, benutze sie und lies ihre Zahlen.',

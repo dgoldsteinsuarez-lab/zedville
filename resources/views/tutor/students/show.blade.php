@@ -124,7 +124,7 @@
             @if ($plan || $planPending)
                 <p class="mt-3 mb-0">Plan of the month: <strong>{{ $planPending ? 'not chosen yet' : ($plan->kind === 'save' ? 'none, the money is saved' : (optional($plan->plan)->name ?? 'three small plans') . ' (' . zeds($plan->total) . ')') }}</strong></p>
             @endif
-            <p class="mt-2 mb-0">In the closet: <strong>{{ $owned->isEmpty() ? 'nothing that lasts yet' : $owned->count() . ' ' . \Illuminate\Support\Str::plural('thing', $owned->count()) . ' that ' . ($owned->count() === 1 ? 'lasts' : 'last') }}</strong>@if ($owned->isNotEmpty()) ({{ $owned->take(3)->pluck('name')->join(', ') }}{{ $owned->count() > 3 ? '…' : '' }}) <a href="{{ route('closet.index', ['student' => $student->id]) }}">See the closet</a>@endif</p>
+            <p class="mt-2 mb-0">In the closet: <strong>{{ $owned->isEmpty() ? 'no durable goods yet' : $owned->count() . ' durable ' . \Illuminate\Support\Str::plural('good', $owned->count()) }}</strong>@if ($owned->isNotEmpty()) ({{ $owned->take(3)->pluck('name')->join(', ') }}{{ $owned->count() > 3 ? '…' : '' }}) <a href="{{ route('closet.index', ['student' => $student->id]) }}">See the closet</a>@endif</p>
         </div>
         @if ($movements->isNotEmpty())
             <details class="border-top">

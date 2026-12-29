@@ -1,6 +1,7 @@
 {{-- A student's closet: the page of its own (closet/index) and the Closet tab of the profile. Expects $wardrobe
      (App\Services\Wardrobe::page) and maybe $tab, true inside the profile. In the drawing (images/closet/scene.webp), what the student has
-     bought in the shops and lasts, each thing in its place: tapping it says when it was bought, what it cost and what that is per year. In what is
+     bought in the shops and lasts, each thing in its place: tapping it says when it was bought, what it cost, its useful life, its depreciation
+     per year and its value today. Above, always in sight, the terms of economics: durable goods, non-durable goods, depreciation. In what is
      left free, four things of the shops, faded: the ones of the month's question, «which one costs the least per year?»; once
      answered, each one opens the shop where it is sold. On the wall, the poster they like best. For a tutor who looks at a student's closet
      there is no question: the list of the things. --}}
@@ -21,9 +22,16 @@
         @if ($tab ?? false)<h2>{{ $title }}</h2>@else<h1>{{ $title }}</h1>@endif
         @if ($things->count())<span class="wd-count">{{ trans_choice('closet.count', $things->count(), ['n' => $things->count()]) }}</span>@endif
         @if ($visit)@include('partials.city-visit', ['visit' => 'closet', 'visitState' => $visit])@endif
-        {{-- in a hybrid class, the line on durable goods says the same --}}
-        @if ($visit && $things->count() && !\App\Support\Hybrid::on())<p>{{ $t('lead') }}</p>@endif
     </header>
+    <dl class="wd-terms">
+        @foreach (['durable' => ['1768295354_0.webp', '1768126113_1.webp'], 'non_durable' => ['🍎', '🧼'], 'depreciation' => []] as $term => $icons)
+            <div>
+                <span class="wd-pic" aria-hidden="true">@forelse ($icons as $icon)@if (str_ends_with($icon, '.webp'))<img src="{{ asset('images/closet/things/' . $icon) }}" alt="">@else<x-icon3d :e="$icon" />@endif @empty<i></i><i></i><i></i><i></i>@endforelse</span>
+                <dt>{{ $t($term) }}</dt>
+                <dd>{{ $t($term . '_what') }}</dd>
+            </div>
+        @endforeach
+    </dl>
     <div class="wd-in">
         <div class="wd-room">
             <div class="wd-scene">
@@ -58,7 +66,8 @@
                     {{-- what a present cost isn't said --}}
                     @unless ($thing->from)<div><dt>{{ $t('price') }}</dt><dd>{{ $short($thing->price) }}</dd></div>@endunless
                     <div><dt>{{ $t('lasts') }}</dt><dd>{{ $t('years', ['n' => $thing->years]) }}</dd></div>
-                    @unless ($thing->from)<div class="is-key"><dt>{{ $t('per_year_label') }}</dt><dd>{{ $short($thing->year) }}</dd></div>@endunless
+                    @unless ($thing->from)<div class="is-key"><dt>{{ $t('per_year_label') }}</dt><dd>−{{ $short($thing->year) }}</dd></div>
+                    <div><dt>{{ $t('worth') }}</dt><dd>{{ $only('about', ['price' => $short(round($thing->worth))]) }}</dd></div>@endunless
                 </dl>
                 @if ($thing->from)<p>🎁 {{ $t('present', ['name' => $thing->from]) }}</p>@endif
             </template>
@@ -80,7 +89,6 @@
                     @endforeach
                 </div>
                 <p class="wd-want">{{ $t('want') }}</p>
-                <p class="wd-durable"><b>{{ $t('durable') }}</b> {{ $t('durable_what') }}</p>
             </section>
         @else
             <section class="wd-side">
@@ -88,7 +96,6 @@
                 <ul class="wd-list">
                     @foreach ($things as $thing)<li><img src="{{ $thing->picture }}" alt=""><span><b>{{ $thing->name }}@if ($thing->qty > 1) ×{{ $thing->qty }}@endif</b> {{ $thing->bought->locale(app()->getLocale())->isoFormat('ll') }} · {{ $thing->from ? $t('present', ['name' => $thing->from]) : $short($thing->price) }}</span></li>@endforeach
                 </ul>
-                <p class="wd-durable">{{ $t('durable_what') }}</p>
             </section>
         @endif
     </div>
@@ -97,8 +104,15 @@
     .wd.st { max-width: none; container-type: inline-size; color: #33443E; font-size: 15px; line-height: 1.4; }
     .wd-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-height: 40px; margin-bottom: 12px; } .wd-top .st-btn { padding: 7px 16px; font-size: 15px; }
     .st .wd-top h1, .st .wd-top h2 { margin: 0; font: 800 25px/1.2 "Manrope", "Open Sans", Inter, sans-serif; letter-spacing: -.01em; color: #0F2A22; text-transform: none; }
-    .wd-count { padding: 4px 14px; border-radius: 99px; background: #E2F6EF; color: #016950; font: 700 14px/1.4 "Manrope", "Open Sans", Inter, sans-serif; } .wd-top p { margin: 0; font-size: 15px; }
-    .wd-in { --w: min(100cqw - 352px, (100svh - 154px) * 16 / 9); display: grid; grid-template-columns: var(--w) 330px; gap: 20px; align-items: start; justify-content: center; }
+    .wd-count { padding: 4px 14px; border-radius: 99px; background: #E2F6EF; color: #016950; font: 700 14px/1.4 "Manrope", "Open Sans", Inter, sans-serif; }
+    /* the terms of economics */
+    .st .wd-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; }
+    .wd-terms > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-content: center; padding: 8px 14px; border: 1px solid #D9E4E0; border-radius: 18px; background: #fff; }
+    .wd-pic { grid-row: 1 / 3; align-self: center; display: flex; align-items: flex-end; width: 68px; height: 44px; } .wd .wd-pic img { width: 34px; height: 34px; object-fit: contain; } .wd .wd-pic img + img { margin-left: 2px; width: 30px; height: 30px; }
+    .wd-pic i { flex: 1; margin-right: 4px; border-radius: 4px 4px 0 0; background: #00A47D; } .wd-pic i:nth-child(1) { height: 100%; } .wd-pic i:nth-child(2) { height: 72%; opacity: .8; } .wd-pic i:nth-child(3) { height: 45%; opacity: .6; } .wd-pic i:nth-child(4) { height: 20%; opacity: .45; }
+    .st .wd-terms dt { margin: 0; font: 800 15.5px/1.25 "Manrope", "Open Sans", Inter, sans-serif; color: #0F2A22; } .st .wd-terms dd { margin: 0; text-wrap: pretty; font-size: 13.5px; line-height: 1.35; }
+
+    .wd-in { --w: min(100cqw - 352px, (100svh - 258px) * 16 / 9); display: grid; grid-template-columns: var(--w) minmax(330px, 480px); gap: 20px; align-items: start; justify-content: center; }
     .wd-room { overflow-x: auto; overscroll-behavior-x: contain; border-radius: 26px; scrollbar-width: none; } .wd-room::-webkit-scrollbar { display: none; }
     .wd-scene { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 26px; background: #CDE9E6 url("{{ asset('images/closet/scene.webp') }}") center / cover; }
     .wd-page[hidden] { display: none; }
@@ -112,11 +126,11 @@
     .is-example > i { right: 50%; top: auto; bottom: 8%; translate: 50% 0; background: #fff; color: #33443E; border: 1px solid #D3BFA4; white-space: nowrap; } .wd-thing--hang.is-example > i { bottom: 26%; }
 
     .wd-frame { position: absolute; left: 83.8%; top: 15.6%; width: 10.5%; height: 26.4%; display: grid; place-items: center; overflow: hidden; } .wd-frame > span { text-align: center; } .wd-frame .zp { height: 100%; aspect-ratio: auto; } a.wd-frame:hover { filter: brightness(1.05); }
-    .wd-frame > span:not(.zp) { padding: 4px; color: #6B4300; font: 700 clamp(12px, 1.5cqw, 17px)/1.25 "Manrope", "Open Sans", Inter, sans-serif; } a.wd-frame:hover > span:not(.zp) { text-decoration: underline; }
+    .wd-frame > span:not(.zp) { max-width: 100%; padding: 4px; hyphens: auto; overflow-wrap: anywhere; color: #6B4300; font: 700 clamp(12px, 1.12cqw, 17px)/1.25 "Manrope", "Open Sans", Inter, sans-serif; } a.wd-frame:hover > span:not(.zp) { text-decoration: underline; }
     .wd .wd-empty { position: absolute; left: 50%; bottom: 3%; translate: -50% 0; width: max-content; max-width: 58%; margin: 0; padding: 9px 20px; border-radius: 18px; background: rgba(255, 255, 255, .95); color: #0F2A22; font: 700 15px/1.35 "Manrope", "Open Sans", Inter, sans-serif; text-align: center; text-wrap: balance; box-shadow: 0 10px 24px -14px rgba(60, 35, 5, .7); }
     .wd .wd-next { position: absolute; left: 50%; bottom: 2.4%; translate: -50% 0; padding: 8px 18px; font-size: 15px; } .wd-next span { opacity: .8; }
 
-    .wd-bubble { position: absolute; z-index: 5; width: 236px; padding: 14px 16px 13px; border-radius: 20px; background: #fff; box-shadow: 0 24px 48px -18px rgba(30, 20, 5, .65), 0 0 0 1px rgba(15, 42, 34, .08); animation: wd-in .25s cubic-bezier(.3, 1.4, .5, 1); } .wd-bubble[hidden] { display: none; }
+    .wd-bubble { position: absolute; z-index: 5; width: 268px; padding: 14px 16px 13px; border-radius: 20px; background: #fff; box-shadow: 0 24px 48px -18px rgba(30, 20, 5, .65), 0 0 0 1px rgba(15, 42, 34, .08); animation: wd-in .25s cubic-bezier(.3, 1.4, .5, 1); } .wd-bubble[hidden] { display: none; }
     @keyframes wd-in { from { opacity: 0; transform: scale(.9); } }
     .wd-bubble b { display: block; padding-right: 26px; font: 800 17px/1.25 "Manrope", "Open Sans", Inter, sans-serif; color: #0F2A22; } .wd-bubble b i { padding: 1px 9px; border-radius: 99px; background: #FFE3A3; color: #6B4300; font: 700 12.5px/1.5 "Manrope", "Open Sans", Inter, sans-serif; }
     .wd-bubble dl { margin: 8px 0 0; } .wd-bubble dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 4px 0; } .wd-bubble dt { font-weight: 400; font-size: 14px; color: #44564F; } .wd-bubble dd { margin: 0; font-weight: 700; font-size: 14.5px; color: #0F2A22; text-align: right; }
@@ -129,15 +143,20 @@
     .wd-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 8px 7px 8px; border: 2px solid #DCE8E4; border-radius: 18px; background: #fff; color: #33443E; text-align: center; font-size: 13.5px; line-height: 1.3; transition: transform .15s, border-color .15s; } .wd-card:hover, .wd-card:focus-visible { transform: translateY(-3px); border-color: #00A47D; color: #33443E; }
     .wd-card > img { width: 56px; height: 56px; object-fit: contain; } .is-hybrid .wd-card > img { width: 46px; height: 46px; } .wd-card > b { font: 800 14.5px/1.2 "Manrope", "Open Sans", Inter, sans-serif; color: #0F2A22; } .wd-card > span { display: block; } .wd-card strong { display: block; font: 800 17px/1.25 "Manrope", "Open Sans", Inter, sans-serif; color: #0F2A22; }
     .wd-card > i { position: absolute; right: 8px; top: -8px; padding: 1px 9px; border-radius: 99px; background: #E2F6EF; color: #016950; font: 700 12px/1.5 "Manrope", "Open Sans", Inter, sans-serif; }
-    .wd-ask .wd-after, .wd-ask .wd-says, .wd-ask .wd-want, .wd-ask.is-answered .wd-before, .wd-ask.is-answered .wd-how, .wd-ask.is-answered .wd-durable { display: none; } .wd-ask.is-answered .wd-after, .wd-ask.is-answered .wd-says, .wd-ask.is-answered .wd-want { display: block; }
+    .wd-ask .wd-after, .wd-ask .wd-says, .wd-ask .wd-want, .wd-ask.is-answered .wd-before, .wd-ask.is-answered .wd-how { display: none; } .wd-ask.is-answered .wd-after, .wd-ask.is-answered .wd-says, .wd-ask.is-answered .wd-want { display: block; }
     .wd-card.is-best { border-color: #00A47D; background: #EAF9F3; } .wd-card.is-best strong { color: #016950; } .wd-card.is-best::before { content: "✓"; position: absolute; left: -7px; top: -7px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 99px; background: #00A47D; color: #fff; font: 800 15px/1 "Manrope", "Open Sans", Inter, sans-serif; }
     .wd-card.is-picked:not(.is-best) { border-color: #F2B8A2; background: #FFF6F2; } .wd-card.is-called { animation: wd-called .7s ease 2; } @keyframes wd-called { 50% { border-color: #F2B844; transform: scale(1.05); } }
-    .wd-says b { color: #016950; } .wd-says b[data-says="wrong"] { color: #9A3412; } .st .wd-side .wd-want { font-weight: 700; color: #0F2A22; } .st .wd-side .wd-durable { font-size: 13.5px; line-height: 1.4; }
-    .st .wd-list { display: grid; gap: 7px; max-height: calc(100svh - 350px); min-height: 200px; margin: 12px 0 10px; padding: 0; overflow-y: auto; list-style: none; } .wd-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.35; } .wd-list img { width: 40px; height: 40px; object-fit: contain; flex: none; } .wd-list b { display: block; color: #0F2A22; }
+    .wd-says b { color: #016950; } .wd-says b[data-says="wrong"] { color: #9A3412; } .st .wd-side .wd-want { font-weight: 700; color: #0F2A22; }
+    .st .wd-list { display: grid; gap: 7px; max-height: calc(100svh - 370px); min-height: 200px; margin: 12px 0 10px; padding: 0; overflow-y: auto; list-style: none; } .wd-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.35; } .wd-list img { width: 40px; height: 40px; object-fit: contain; flex: none; } .wd-list b { display: block; color: #0F2A22; }
 
+    /* beside the drawing, each card has its picture on the left */
+    @container (min-width: 981px) {
+        .wd-ask .wd-card { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-content: center; column-gap: 8px; min-height: 96px; text-align: left; }
+        .wd-ask .wd-card > img { grid-row: 1 / 4; align-self: center; width: 58px; height: 58px; } .wd-card > b, .wd-card > span { grid-column: 2; }
+    }
     /* narrower: the question below, and on a phone the drawing slides sideways */
-    @container (max-width: 980px) { .wd-in { grid-template-columns: minmax(0, 1fr); } .wd-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @container (max-width: 620px) { .wd-scene { width: 660px; } .wd-cards { grid-template-columns: 1fr 1fr; } .wd-side { padding: 16px 14px; } }
+    @container (max-width: 980px) { .st .wd-terms { gap: 8px; } .wd-terms > div { padding: 8px 10px; } .wd-in { grid-template-columns: minmax(0, 1fr); } .wd-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @container (max-width: 620px) { .st .wd-terms { grid-template-columns: 1fr; } .wd-scene { width: 660px; } .wd-cards { grid-template-columns: 1fr 1fr; } .wd-side { padding: 16px 14px; } }
     @media (prefers-reduced-motion: reduce) { .wd-bubble, .wd-card.is-called { animation: none; } .wd .wd-thing img { transition: none; } }
 </style>
 <script>
