@@ -1,10 +1,15 @@
 <?php
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 class LoginQuizAttempt extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['user_id' => 'person'];
+
     protected $table = 'login_quiz_attempts';
     protected $fillable = ['user_id', 'question_id', 'option_id', 'is_correct'];
 

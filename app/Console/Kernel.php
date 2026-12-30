@@ -5,9 +5,6 @@ namespace App\Console;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
-use App\Models\User;
-use App\Helpers\MailboxScheduler;
-
 class Kernel extends ConsoleKernel
 {
     /**
@@ -18,14 +15,6 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // Example: Run MailboxScheduler tasks
-        $schedule->call(function () {
-            $users = User::all();
-            foreach ($users as $user) {
-                MailboxScheduler::scheduleForEvent('login', $user->id);
-            }
-        })->everyMinute();
-
         // ----- Scheduled transfers and bill payments -----
         // The ones that are due, each date once (bank review, 2026-10-29: the
         // old job here ran every past "later" transfer again every minute).

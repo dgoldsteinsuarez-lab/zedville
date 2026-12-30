@@ -143,30 +143,42 @@ class CalendarSync
         self::current((string) $event->title, $classIds)->delete();
     }
 
-    /** The classes a change of an event reaches: its own, or every class of the grade or the school it is set for. @return int[] */
-    public static function reaches(object $event): array
+    /**
+     * The events whose activity is set for more than their class: event => {name: the grade's, or "the school" for a referendum of all
+     * of it; classes: those that a change of the event reaches}. The tasks and the modules are read once for all the events: one by
+     * one, the calendar of 20 schools was 11,000 questions to the database (2026-12-30).
+     *
+     * @return array<int, object>
+     */
+    public static function shared(iterable $events): array
     {
-        [$kind, $what, $classIds] = self::source($event) ?? [null, null, []];
+        $events = collect($events)->filter(fn ($event) => (int) $event->classId);
+        $named = $events->map(fn ($event) => preg_match('/^(task|library)-(.*)$/su', (string) $event->title, $said) ? [$event, $said[1] . '-' . mb_strtolower($said[2]), $said[2]] : null)->filter();
+        $rows = $named->isEmpty() ? collect() : DB::table('finhero_activity_registry')->whereIn('type', ['task', 'library'])->whereIn('activity_name', $named->pluck(2)->unique()->values())
+            ->orderBy('id')->get(['type', 'activity_name', 'cid', 'grade_id']);
+        // as registryRow(): the last one of the class; without it, the last one of its grade
+        $key = fn ($row, string $of) => $row->type . '-' . mb_strtolower($row->activity_name) . $of;
+        $own = $rows->whereNotNull('cid')->mapWithKeys(fn ($row) => [$key($row, ' c' . (int) $row->cid) => true]);
+        $whole = $rows->whereNull('cid')->whereNotNull('grade_id')->mapWithKeys(fn ($row) => [$key($row, ' g' . (int) $row->grade_id) => true]);
+        $gradeOf = $whole->isEmpty() ? collect() : DB::table('classes')->whereIn('id', $named->map(fn ($one) => (int) $one[0]->classId)->unique()->values())->pluck('grade_id', 'id');
+        $ids = $gradeOf->filter()->unique()->values();
+        $grades = DB::table('grades')->whereIn('id', $ids)->pluck('name', 'id');
+        $classes = DB::table('classes')->whereIn('grade_id', $ids)->get(['id', 'grade_id'])->groupBy('grade_id')->map(fn ($some) => $some->pluck('id')->map(fn ($id) => (int) $id)->all());
 
-        return match (true) {
-            $kind === 'referendum' => ReferendumActivity::classIds($what),
-            $kind === 'finhero' => $classIds,
-            default => (int) $event->classId ? [(int) $event->classId] : [],
-        };
-    }
-
-    /** For the calendar: the grade an event's activity is set for as a whole, if it is ("the school", for a referendum of all of it). */
-    public static function wholeGrade(object $event): ?string
-    {
-        $source = self::source($event);
-        if ($source && $source[0] === 'referendum') {
-            return $source[1]->class_id ? null : (DB::table('grades')->where('id', $source[1]->grade_id)->value('name') ?? 'the school');
+        $shared = [];
+        foreach ($named as [$event, $title]) {
+            $grade = $gradeOf[(int) $event->classId] ?? null;
+            if ($grade && isset($whole[$title . ' g' . $grade]) && !isset($own[$title . ' c' . (int) $event->classId])) {
+                $shared[$event->id] = (object) ['name' => $grades[$grade] ?? null, 'classes' => $classes[$grade] ?? []];
+            }
         }
-        if (!$source || $source[0] !== 'finhero' || $source[1]->cid) {
-            return null;
+        foreach ($events as $event) {
+            if (ReferendumActivity::is($event->title) && ($referendum = ReferendumActivity::of($event)) && !$referendum->class_id) {
+                $shared[$event->id] = (object) ['name' => DB::table('grades')->where('id', $referendum->grade_id)->value('name') ?? 'the school', 'classes' => ReferendumActivity::classIds($referendum)];
+            }
         }
 
-        return DB::table('grades')->where('id', $source[1]->grade_id)->value('name');
+        return $shared;
     }
 
     /** A task's or module's row for the class: its own, else its grade's (FinheroAdminController's scope). */

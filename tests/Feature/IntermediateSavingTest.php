@@ -155,7 +155,7 @@ class IntermediateSavingTest extends TestCase
 
         $this->assertSame('mid', WantsPlanService::kindFor($user));
         // 13 % since the youth tax withholds 2 % (2026-11-09; it was 15 %), the plans Ƶ 330-480
-        $this->assertSame(round(0.13 * WantsPlanService::salary() - $budget, 2), WantsPlanService::minimum('mid', $class->id));
+        $this->assertSame(round(0.13 * \App\Models\CitySalary::of() - $budget, 2), WantsPlanService::minimum('mid', $class->id));
         $offers = WantsPlanService::offers($user);
         $this->assertCount(4, $offers);
         $this->assertTrue($offers->every(fn ($p) => $p->kind === 'mid' && $p->monthlyCost() >= 330 && $p->monthlyCost() <= 480));

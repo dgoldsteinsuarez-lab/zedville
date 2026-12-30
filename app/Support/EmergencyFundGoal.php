@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\CitySalary;
 use App\Models\Transaction1;
 use Carbon\Carbon;
 
@@ -21,7 +22,7 @@ class EmergencyFundGoal
             ->whereYear('transaction_date', $month->year)->whereMonth('transaction_date', $month->month)
             ->sum('amount');
         $monthly = $needs(now()->startOfMonth()->subMonth()) ?: $needs(now()) ?: 1000.0;
-        $saving = round(config('zedville.monthly_salary', 3950) * config('zedville.emargency_fund_persentage', 20) / 100, 2);
+        $saving = round(CitySalary::of() * config('zedville.emargency_fund_persentage', 20) / 100, 2);
 
         $goals = [];
         foreach ([3, 6] as $months) {

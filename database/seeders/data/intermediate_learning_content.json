@@ -228,13 +228,13 @@
     },
     {
      "type": "true_false",
-     "question": "In Zedville, your salary goes up this school year to keep up with prices.",
+     "question": "In Zedville, your salary goes up by itself when prices rise.",
      "options": [
       "True",
       "False"
      ],
      "correct": 1,
-     "note": "City Hall letter and FinHero Task 11: the salary does not go up this school year."
+     "note": "City Hall letter and FinHero Task 11: the salary does not go up with prices."
     },
     {
      "type": "true_false",
@@ -1295,7 +1295,7 @@
       "• Emergency Fund — money ready for surprises; it earns 2% a year",
       "• Money Market Account — savings for the long term; it earns more (5% a year), but taking money out costs a fee",
       "You can move money to your Money Market Account from the 26th, once the month's tasks are done.",
-      "Each month you also give to a charity: a standing order of 4% to 6% of your salary (about 158 to 237 zeds).",
+      "Each month you also give to a charity: a standing order of 4% to 6% of your salary (with 3,950 zeds, 158 to 237).",
       "Set it up in the bank, in “Donate to a charity”. You can switch charity, but you can't cancel it."
      ]
     }
@@ -1325,7 +1325,7 @@
     },
     {
      "type": "mcq",
-     "question": "Your salary is 3,950 zeds and you choose 30%. About how much goes to your fund each month?",
+     "question": "With a salary of 3,950 zeds, you choose 30%. About how much goes to your fund each month?",
      "options": [
       "About 395 zeds",
       "About 790 zeds",
@@ -1430,7 +1430,7 @@
      "lines": [
       "• Direct taxes — on what you earn or own. Income tax is one: the more you earn, the more you pay.",
       "• Indirect taxes — on what you buy. VAT is one: it's already inside the price, so everyone pays it when they shop.",
-      "Your youth tax is a direct tax: on payday, 2% of your salary is withheld for the Tax Office. That's 79 zeds of 3,950.",
+      "Your youth tax is a direct tax: on payday, 2% of your salary is withheld for the Tax Office. With a salary of 3,950 zeds, that's 79.",
       "Withholding is a payment in advance. Once a year, the Tax Office does your tax return by itself.",
       "For young people the tax is only 1.5%, so you get the difference back in your current account: a refund."
      ]
@@ -1494,7 +1494,7 @@
     },
     {
      "type": "mcq",
-     "question": "Your salary is 3,950 zeds. How much is withheld every payday for the youth tax (2%)?",
+     "question": "With a salary of 3,950 zeds, how much is withheld every payday for the youth tax (2%)?",
      "options": [
       "7.90 zeds",
       "39.50 zeds",
@@ -1565,7 +1565,7 @@
     {
      "title": "What It Means for You",
      "lines": [
-      "Your salary stays at 3,950 zeds all year. With higher prices, it buys less.",
+      "Your salary doesn't go up with prices. When they are higher, it buys less.",
       "What your money can buy is called purchasing power. When prices rise and your salary doesn't, purchasing power falls.",
       "Example: shopping that cost 100 zeds now costs 105 zeds.",
       "Savings lose value too:",
@@ -2115,7 +2115,7 @@
       "In the Intermediate level, Universal Bank lends only to pay an emergency or a fraud's loss: a simple loan over 6 months.",
       "Of the ways you can choose to pay an emergency, a loan costs the most. Your Emergency Fund costs you nothing extra.",
       "Never borrow more than you can repay: every instalment comes out of your salary.",
-      "Universal Bank only lends while all your instalments together are at most 20% of your salary: about 790 zeds a month.",
+      "Universal Bank only lends while all your instalments together are at most 20% of your salary: with 3,950 zeds, 790 a month.",
       "Pay every instalment on time: if one isn't paid in its month, the bank takes it anyway, even if your account goes below zero."
      ]
     }

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -10,6 +11,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class WantsPlanCharge extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['user_id' => 'person'];
+
     protected $fillable = ['choice_id', 'wants_plan_id', 'user_id', 'due_date', 'amount', 'status', 'transaction_id'];
 
     protected $casts = ['due_date' => 'date', 'amount' => 'float'];

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\BankAccount;
 use App\Models\Beneficiary;
+use App\Models\CitySalary;
 use App\Models\Donation;
 use App\Models\Mailbox;
 use App\Models\Npo;
@@ -37,7 +38,7 @@ class DonationService
     /** The least and the most a month's donation may be, in whole zeds: 4% of the salary up, 6% down. */
     public static function range(): array
     {
-        $salary = MonthEndPenaltyService::salary();
+        $salary = CitySalary::of();
 
         return [ceil(round(self::MIN * $salary, 6)), floor(round(self::MAX * $salary, 6))];
     }

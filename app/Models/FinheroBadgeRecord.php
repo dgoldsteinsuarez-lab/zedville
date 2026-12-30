@@ -4,10 +4,15 @@
 // ============================================================
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 class FinheroBadgeRecord extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['student_id' => 'person'];
+
     protected $table = 'finhero_badge_records';
 
     protected $fillable = [

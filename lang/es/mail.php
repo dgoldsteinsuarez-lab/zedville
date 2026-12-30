@@ -187,10 +187,21 @@ return [
         'what' => 'La Oficina de Estadística de Zedville ha publicado su índice de precios: desde :month, lo que compramos cuesta de media un :index más.',
         'what_hy' => 'Desde :month, los precios de Zedville han subido un :index de media.',
         'why' => 'Una sequía ha estropeado la cosecha de fruta, verdura y aceitunas, y el gas, con el que se produce parte de la luz, está más caro. No todo sube igual: el aceite sube un :oil, internet no cambia y la electrónica incluso baja.',
-        'you' => 'Tu sueldo no sube este curso. Tus facturas y tu compra del mes pasan de :before a :after: :extra más cada mes.',
-        'you_hy' => 'Tu sueldo no sube. Tus facturas y tu compra: de :before a :after al mes.',
+        'you' => 'Tu sueldo no sube con los precios. Tus facturas y tu compra del mes pasan de :before a :after: :extra más cada mes.',
+        'you_hy' => 'Tu sueldo no sube con los precios. Tus facturas y tu compra: de :before a :after al mes.',
         'next' => 'Mira qué ha subido y cuánto en la Oficina de Estadística:',
         'link' => 'Ver los precios nuevos',
+    ],
+    // On the first payday with another salary (App\Services\NewSalary)
+    'new-salary' => [
+        'subject' => 'Tu sueldo ha cambiado',
+        'what' => 'Desde :month, tu sueldo es de :after al mes. Hasta ahora era de :before.',
+        'why' => 'El ayuntamiento revisa el sueldo de vez en cuando, como hacen muchas empresas una vez al año.',
+        'more' => 'Son :extra más cada mes. Antes de acostumbrarte a gastarlos, decide cuánto vas a ahorrar.',
+        'more_hy' => 'Son :extra más cada mes.',
+        'less' => 'Son :extra menos cada mes. Busca qué gastos puedes reducir: el plan del mes, tus compras o el transporte.',
+        'less_hy' => 'Son :extra menos cada mes.',
+        'link' => 'Ver mi cuenta',
     ],
     // The Intermediate's third month: the bank's letter and Zed Directo's (App\Services\ZedDirecto::announce)
     'rates-up' => [

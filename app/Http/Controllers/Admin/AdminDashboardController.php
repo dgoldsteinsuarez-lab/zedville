@@ -18,21 +18,29 @@ use App\Models\LoginOption;
 use App\Models\Month;
 use App\Services\AdminHome;
 use App\Support\ClassLabel;
+use App\Support\Reach;
 
 class AdminDashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $schools = DB::table('school_domains')
-        ->orderBy('id', 'asc')
-        ->get();
+        $user = Auth::user();
+        // a link that opens a school: the search box, the names under each Super Admin
+        if ($request->filled('school') && $user->isSuperAdmin()) {
+            session(['selected_school' => (string) SchoolDomain::findOrFail((int) $request->query('school'))->id]);
+
+            return redirect()->route('admin.dashboard');
+        }
 
         // What the school still needs, what waits for this person and the school's grades with their classes (App\Services\AdminHome;
-        // Daniel, 2026-12-30). $selectedSchool is always set for everybody but the Super Admin (IsAdmin): theirs is null until they
-        // choose one, and then they see the schools.
+        // Daniel, 2026-12-30). $selectedSchool is always set for everybody but the Owner and the Super Admins (IsAdmin): theirs is
+        // null until they choose one. Then a Super Admin sees their schools, and the Owner the Super Admins and nothing else ("my
+        // Dashboard only shows the superadmin name and schools"), with the schools they look after themself.
         $grades = $steps = $allSchools = collect();
-        $user = Auth::user();
         $selectedSchool = SchoolDomain::find(session('selected_school'));
+        if (!$selectedSchool && $user->isOwner()) {
+            return view('admin.owner', ['admins' => AdminHome::superAdmins(), 'schools' => AdminHome::schools($user)]);
+        }
 
         if ($selectedSchool) {
             // of a tutor, only their own classes (Daniel, 2026-12-22: "salen todas las clases y Jordan solo está en grade 8")
@@ -47,7 +55,6 @@ class AdminDashboardController extends Controller
         }
         $waiting = AdminHome::waiting($user);
         $tasks = AdminHome::tasks($user);
-        $platform = $user->isSuperAdmin() ? AdminHome::platform() : collect();
 
         // Whom a School Admin can see Zedville as (ImpersonateController, read-only)
         $viewTutors = $viewClasses = collect();
@@ -58,7 +65,7 @@ class AdminDashboardController extends Controller
                 ->filter(fn ($c) => $c->students->isNotEmpty())->values();
         }
 
-        return view('admin.dashboard', compact('schools', 'selectedSchool', 'grades', 'viewTutors', 'viewClasses', 'steps', 'allSchools', 'waiting', 'tasks', 'platform'));
+        return view('admin.dashboard', compact('selectedSchool', 'grades', 'viewTutors', 'viewClasses', 'steps', 'allSchools', 'waiting', 'tasks'));
     }
     public function setSchool(Request $request)
 {
@@ -66,22 +73,26 @@ class AdminDashboardController extends Controller
         'school_id' => 'nullable|exists:school_domains,id',
     ]);
 
-    // Only a Super Admin may switch school (IsAdmin pins everyone else).
+    // Only the Owner and a Super Admin may switch school (IsAdmin pins everyone else; a Super Admin, between theirs: WithinReach).
     if (!Auth::user()->isSuperAdmin()) {
         abort(403);
     }
 
-    // Store selected school in session
     session(['selected_school' => $request->school_id]);
+    session()->forget(\App\Http\Middleware\WhichSchool::EVERY);
 
-    // Redirect to dashboard
-    //return redirect()->route('dashboard');
-    return redirect('admin/dashboard')->with('success', 'School selected successfully!');
+    // the page that asked for the school (App\Http\Middleware\WhichSchool), only one of the Admin's; or the Dashboard
+    $then = (string) $request->input('then');
+
+    return redirect(preg_match('#^admin/[\w/-]+(\?[\w=&%.-]*)?\z#', $then) ? $then : 'admin/dashboard');
 }
 
 
     public function updatePassword(Request $request)
     {
+        // "only I can change the password of the superadmin" (Daniel, 2026-12-30: SuperAdminController::password)
+        abort_if($request->user()->isLimited(), 403, 'Only the Owner of Zedville can change the password of a Super Admin.');
+
         $request->validate([
             'current_password' => 'required|current_password',
             'password' => 'required|string|min:8|different:current_password',
@@ -328,12 +339,12 @@ public function deleteGrade($id)
 
 // ---- Levels (Rookie, Intermediate, Advance, Advance Economist) - a
 // fixed set shared by every school (Daniel, 2026-10-19), not something
-// each school types in independently. Super Admin only - a school/Grade
+// each school types in independently. The Owner only - a school/Grade
 // admin ASSIGNS one of these to their Grade (GradeController), they don't
 // create new ones.
 public function addGradeLevel(Request $request)
 {
-    abort_unless(auth()->user()->isSuperAdmin(), 403);
+    abort_unless(auth()->user()->isOwner(), 403);
 
     $request->validate([
         'name' => ['required', 'string', 'max:100', \Illuminate\Validation\Rule::unique('grade_levels', 'name')],
@@ -350,7 +361,7 @@ public function addGradeLevel(Request $request)
 
 public function updateGradeLevel(Request $request, $id)
 {
-    abort_unless(auth()->user()->isSuperAdmin(), 403);
+    abort_unless(auth()->user()->isOwner(), 403);
 
     $level = GradeLevel::findOrFail($id);
 
@@ -365,7 +376,7 @@ public function updateGradeLevel(Request $request, $id)
 
 public function deleteGradeLevel($id)
 {
-    abort_unless(auth()->user()->isSuperAdmin(), 403);
+    abort_unless(auth()->user()->isOwner(), 403);
 
     $level = GradeLevel::findOrFail($id);
 
@@ -378,7 +389,7 @@ public function deleteGradeLevel($id)
 // School Domain
 public function schoolDomain(Request $request)
 {
-    $query = SchoolDomain::orderBy('id', 'asc');
+    $query = SchoolDomain::with('superAdmin:id,name')->orderBy('id', 'asc');
 
     if ($request->has('search') && !empty($request->search)) {
         $search = $request->search;
@@ -425,7 +436,7 @@ public function schoolDomain(Request $request)
     $domainOnly = preg_replace('/^www\./', '', $parsedUrl);
 
     // Validate uniqueness of cleaned domain
-    $existing = \App\Models\SchoolDomain::where('school_domain', $domainOnly)->exists();
+    $existing = SchoolDomain::anywhere()->where('school_domain', $domainOnly)->exists();
     if ($existing) {
         return redirect()->back()->withErrors(['school_domain' => 'This domain already exists.'])->withInput();
     }
@@ -487,7 +498,7 @@ public function updateschoolDomain(Request $request, $id)
     $domainOnly = preg_replace('/^www\./', '', $parsedUrl);
 
     // Validate uniqueness of cleaned domain excluding current record
-    $existing = \App\Models\SchoolDomain::where('school_domain', $domainOnly)
+    $existing = SchoolDomain::anywhere()->where('school_domain', $domainOnly)
         ->where('id', '!=', $id)
         ->exists();
 
@@ -560,7 +571,7 @@ public function class_list()
 }
 public function city_bank_account(Request $request)
 {
-    $query = DB::table('bank_accounts as ba')
+    $query = Reach::keep(DB::table('bank_accounts as ba'), 'ba.student_id', 'person')
         ->select(
             'ba.*',
             DB::raw('(
@@ -637,9 +648,7 @@ public function login_question(Request $request)
     }
 
     $questions = $query->orderBy('grade_level_id')->orderBy('month_id')->orderBy('id')->get();
-    $schools = DB::table('school_domains')
-        ->orderBy('id', 'asc')
-        ->get();
+    $schools = SchoolDomain::orderBy('id')->get();
     return view('admin.loginQuestion.index', compact('months','questions', 'schools', 'levels') + ['chosenMonth' => $month ?: 'all']);
 }
 // Question STORE
@@ -731,28 +740,6 @@ public function loginQuestionDestroy(Request $request, $id)
 
     return redirect()->back()->with('success', 'Login Question Deleted successfully!');
 }
-/**
- * Super Admin: update base monthly salary setting
- */
-public function updateBaseSalary(Request $request)
-{
-    $user = Auth::user();
-    if ($user->role != 1 && $user->role != '1') {
-        return back()->with('error', 'Only Super Admin can edit the base monthly salary.');
-    }
-
-    $request->validate([
-        'monthly_salary' => 'required|numeric|min:1',
-    ]);
-
-    DB::table('settings')->updateOrInsert(
-        ['key' => 'monthly_salary'],
-        ['value' => $request->monthly_salary, 'updated_at' => now()]
-    );
-
-    return back()->with('success', 'Base monthly salary updated successfully!');
-}
-
 /**
  * Tutor / Admin: Toggle between Management Panel and Citizen View without logging out
  */

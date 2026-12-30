@@ -21,14 +21,15 @@ class GradeControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_visiting_grades_with_no_school_selected_redirects_instead_of_crashing(): void
+    public function test_visiting_grades_with_no_school_selected_asks_which_school(): void
     {
         $admin = User::factory()->create(['role' => 1]);
+        SchoolDomain::create(['school_name' => 'Zedville Academy', 'school_code' => 'ZEDG', 'school_domain' => 'zedg.test']);
 
         $response = $this->actingAs($admin)->get('/admin/grades');
 
-        $response->assertRedirect(route('admin.dashboard'));
-        $response->assertSessionHas('error');
+        // App\Http\Middleware\WhichSchool: the grades are made in one school
+        $response->assertOk()->assertSee('In which school?')->assertSee('Zedville Academy');
     }
 
     public function test_visiting_grades_with_a_school_selected_lists_only_that_schools_grades(): void

@@ -130,8 +130,8 @@ class AuthenticatedSessionController extends Controller
             return redirect('/dashboard');
         }
 
-        // 2. Super Admin (1), School Admin (2), or Legacy Admin (0)
-        if (in_array($user->role, [0, 1, 2, '0', '1', '2', 'admin'])) {
+        // 2. The Owner, a Super Admin or a School Admin
+        if ($user->isAdmin()) {
             return redirect('/admin/dashboard');
         }
 

@@ -3,6 +3,8 @@
 @section('title', 'FinHero Library Activity Manager')
 
 @section('content')
+    {{-- a task's name and the salary in its exercise are the same in every school: only the Owner writes others (Daniel, 2026-12-30) --}}
+    @php $canEdit = auth()->user()->isOwner(); @endphp
 
     @if ($type == 'task')
         @include('admin.finhero._task-tabs')
@@ -30,7 +32,7 @@
                                 <th>{{ $type == 'task' ? 'Task' : 'Lesson' }}</th>
                                 <th>Grade or class</th>
                                 @if($type == 'task')
-                                    <th>Salary</th>
+                                    <th>Salary in it</th>
                                 @endif
                                 <th>Required or optional</th>
                                 <th>First day</th>
@@ -44,8 +46,8 @@
                                     <td>{{ $a->activity_name }}@if ($type == 'task')<span class="zv-under">{{ ucfirst(str_replace('_', ' ', $a->activity_key)) }}</span>@endif</td>
                                     <td>{{ $a->class_name ? \App\Support\ClassLabel::make($a->class_grade_name, $a->class_name) : ($a->grade_name ? $a->grade_name . ' (all classes)' : '—') }}</td>
                                     @if($type == 'task')
-                                        {{-- Show salary only for task --}}
-                                        <td class="text-nowrap">Ƶ {{ number_format($a->salary ?? 0) }}</td>
+                                        {{-- only the tasks whose exercise has one: the class's own or, without it, every school's --}}
+                                        <td class="text-nowrap">{{ isset($salaries[$a->activity_key]) ? 'Ƶ ' . number_format((float) ($a->salary ?: $salaries[$a->activity_key])) : '—' }}</td>
                                     @endif
 
                                     <td>{{ ucfirst($a->position) }}</td>
@@ -54,8 +56,8 @@
                                         <div class="d-flex align-items-center justify-content-end">
 
                                             @php $libraryModule = $type == 'library' ? $libraryModules->concat($otherLibraryModules ?? collect())->firstWhere('module_key', $a->activity_key) : null; @endphp
-                                            @if ($libraryModule && auth()->user()->isSuperAdmin())
-                                                <!-- QUESTIONS (shared by every class the module is assigned to - Super Admin only).
+                                            @if ($libraryModule && auth()->user()->isOwner())
+                                                <!-- QUESTIONS (shared by every class the module is assigned to, in every school - only the Owner's).
                                                      A text button, not tableActionBtn: that one is a 24px icon square and
                                                      broke the word into letters over the rows below (Daniel, 2026-10-27). -->
                                                 <a href="{{ url('admin/finhero/library-modules/' . $libraryModule->id . '/questions') }}" class="btn btn-sm btn-outline-primary text-nowrap me-3">
@@ -69,7 +71,7 @@
                                                 data-position="{{ $a->position }}"
                                                 data-salary="{{ $a->salary !== null ? (float)$a->salary : '' }}" data-active="{{ $a->is_active }}"
                                                 data-class="{{ $a->cid }}"
-                                                data-grade="{{ $a->grade_id ?? ($a->cid ? \Illuminate\Support\Facades\DB::table('classes')->where('id', $a->cid)->value('grade_id') : '') }}"
+                                                data-grade="{{ $a->grade_id ?? $a->class_grade_id }}"
                                                 data-start-date="{{ $a->start_date }}" data-end-date="{{ $a->end_date }}"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#activityModal">
@@ -119,17 +121,17 @@
                         <!-- MODULE SELECT -->
                         <div class="form-group mb-3">
                             <label for="module_select">{{ $type == 'task' ? 'Which task?' : 'Which lesson?' }}</label>
-                            <select id="module_select" class="form-control">
+                            <select id="module_select" class="form-control" required>
                                 <option value="">Choose</option>
                                 @if($type == 'library')
                                     @foreach($libraryModules as $module)
-                                        <option value="{{ $module->module_key }}">{{ $module->title }}</option>
+                                        <option value="{{ $module->module_key }}" data-name="{{ $module->title }}" data-gives="library-{{ $module->title }}">{{ $module->title }}</option>
                                     @endforeach
                                     {{-- the other levels' Libraries, each under its level: they can be assigned too --}}
                                     @foreach (($otherLibraryModules ?? collect())->groupBy(fn ($m) => \App\Support\AdminLevel::names($m->levels)) as $levelNames => $modules)
                                         <optgroup label="Other levels: {{ $levelNames }}">
                                             @foreach ($modules as $module)
-                                                <option value="{{ $module->module_key }}">{{ $module->title }}</option>
+                                                <option value="{{ $module->module_key }}" data-name="{{ $module->title }}" data-gives="library-{{ $module->title }}">{{ $module->title }}</option>
                                             @endforeach
                                         </optgroup>
                                     @endforeach
@@ -139,18 +141,18 @@
                                          for Junior and Rookie; Task 5 replaces them and the Match from the Intermediate on. --}}
                                     @php [$ownTasks, $otherTasks, $pisaTasks] = \App\Support\FinheroTaskCatalog::forLevel((int) optional(\App\Support\AdminLevel::current())->sort_order); @endphp
                                     @foreach ($ownTasks as $taskKey => [$taskName, $taskLabel])
-                                        <option value="{{ $taskKey }}" data-name="{{ $taskName }}">{{ $taskLabel }}</option>
+                                        <option value="{{ $taskKey }}" data-name="{{ $taskName }}" data-gives="task-{{ $taskName }}">{{ $taskLabel }}</option>
                                     @endforeach
                                     {{-- what the PISA questions ask (Finhero\Pisa, 2026-11-15): this level's first --}}
                                     <optgroup label="PISA tasks">
                                         @foreach ($pisaTasks as $taskKey => [$taskName, $taskLabel])
-                                            <option value="{{ $taskKey }}" data-name="{{ $taskName }}">{{ $taskLabel }}</option>
+                                            <option value="{{ $taskKey }}" data-name="{{ $taskName }}" data-gives="task-{{ $taskName }}">{{ $taskLabel }}</option>
                                         @endforeach
                                     </optgroup>
                                     @if ($otherTasks)
                                         <optgroup label="Other levels">
                                             @foreach ($otherTasks as $taskKey => [$taskName, $taskLabel])
-                                                <option value="{{ $taskKey }}" data-name="{{ $taskName }}">{{ $taskLabel }}</option>
+                                                <option value="{{ $taskKey }}" data-name="{{ $taskName }}" data-gives="task-{{ $taskName }}">{{ $taskLabel }}</option>
                                             @endforeach
                                         </optgroup>
                                     @endif
@@ -219,24 +221,29 @@
                             </div>
                         </div>
 
+                        @include('admin.partials.class-months-box')
+
                         {{-- filled in by themselves: folded, so that a new admin sees first what has to be chosen (2026-12-30) --}}
                         <details class="zv-how mb-0" id="otherSettings">
                             <summary>Other settings, already filled in</summary>
                             <div class="row">
-                                <div class="form-group mb-3 col-12">
-                                    <label for="activity_name">Its name for the students</label>
-                                    <input type="text" name="activity_name" id="activity_name" class="form-control">
-                                </div>
+                                @if ($canEdit)
+                                    <div class="form-group mb-3 col-12">
+                                        <label for="activity_name">Its name for the students</label>
+                                        <input type="text" name="activity_name" id="activity_name" class="form-control">
+                                    </div>
+                                @endif
                                 {{-- Max Points removed from this form (Daniel, 2026-10-21: "i can
                                      still see all the unnecesarry settings here" - redundant now
                                      that points come from badges separately, per his earlier
                                      statement the same day). Every activity now always uses the
                                      global default point value instead - see FinheroAdminController. --}}
-                                @if($type == 'task')
-                                    <div class="form-group mb-3 col-md-6">
+                                @if ($type == 'task' && $canEdit)
+                                    <div class="form-group mb-3 col-md-6" id="salaryBox" hidden>
                                         <label for="salary">The salary in the exercise (zeds)</label>
                                         <select name="salary" id="salary" class="form-control">
-                                            <option value="2000" selected>2,000</option>
+                                            <option value="">The same as in every school</option>
+                                            <option value="2000">2,000</option>
                                             <option value="3200">3,200</option>
                                             <option value="4000">4,000</option>
                                             <option value="6000">6,000</option>
@@ -279,8 +286,29 @@
             let text = this.options[this.selectedIndex].dataset.name || this.options[this.selectedIndex].text;
 
             document.getElementById('activity_key').value = key;
-            document.getElementById('activity_name').value = text;
+            nameIt(text);
+            salaryFor(key);
         });
+
+        // The name and the salary are only in the Owner's form
+        function nameIt(text) {
+            const name = document.getElementById('activity_name');
+            if (name) name.value = text;
+        }
+
+        // task => the salary in its exercise, the same for every school. The first choice says how much it is; a task without
+        // a salary in it doesn't ask.
+        const everySchools = @js((object) ($salaries ?? []));
+        function salaryFor(key, own = '') {
+            const box = document.getElementById('salaryBox');
+            if (!box) return;
+            const select = document.getElementById('salary');
+            const zeds = amount => Number(amount).toLocaleString('en-GB');
+            box.hidden = !(key in everySchools);
+            select.options[0].textContent = 'The same as in every school' + (box.hidden ? '' : ' (' + zeds(everySchools[key]) + ')');
+            if (own !== '' && !Array.from(select.options).some(option => option.value === own)) select.add(new Option(zeds(own), own));
+            select.value = own;
+        }
 
         // Grade is the default scope; the checkbox reveals the per-class
         // override, filtered down to classes in the selected grade.
@@ -301,6 +329,8 @@
             if (!this.checked) classIdSelect.value = '';
         });
         gradeIdSelect.addEventListener('change', filterClassOptionsByGrade);
+        // chosen by the page itself: its classes, and what they have already (class-months-box)
+        const gradeIsChosen = () => gradeIdSelect.dispatchEvent(new Event('change', { bubbles: true }));
 
         // ADD MODE
         document.querySelector('[data-bs-target="#activityModal"]').addEventListener('click', function () {
@@ -311,16 +341,12 @@
             document.getElementById('activitySave').textContent = 'Give';
 
             document.getElementById('activityForm').reset();
-            @if($type == 'task')
-                // Daniel, 2026-10-21: "salary, set one as default if not
-                // picked" - this used to blank the field right back out
-                // after reset(), silently undoing the 2,000 default set on
-                // the <option> itself. Keep the default instead.
-                let salaryEl = document.getElementById('salary');
-                if (salaryEl) salaryEl.value = '2000';
-            @endif
+            document.getElementById('module_select').disabled = false;
+            document.getElementById('activity_key').value = '';
+            // Daniel, 2026-10-21: "salary, set one as default if not picked": every school's
+            salaryFor('');
             classIdGroup.style.display = 'none';
-            filterClassOptionsByGrade();
+            gradeIsChosen();
         });
 
         // from «+ Add activity» in the Calendar (?class=6): the window opens with that class, and its grade, already chosen
@@ -330,10 +356,10 @@
             window.addEventListener('load', function () {
                 document.querySelector('[data-bs-target="#activityModal"]').click();
                 gradeIdSelect.value = itsOption.dataset.gradeId || '';
-                filterClassOptionsByGrade();
                 useSpecificClass.checked = true;
                 classIdGroup.style.display = 'block';
                 classIdSelect.value = cameFor;
+                gradeIsChosen();
             }, { once: true });
         }
 
@@ -350,25 +376,17 @@
                 document.getElementById('form_method').value = 'PUT';
                 document.getElementById('activitySave').textContent = 'Save the change';
 
+                // which one it is doesn't change here (only its name did): to give another, there is the button
                 document.getElementById('activity_key').value = this.dataset.key;
                 document.getElementById('module_select').value = this.dataset.key;
+                document.getElementById('module_select').disabled = true;
 
-                document.getElementById('activity_name').value = this.dataset.name;
-                @if($type == 'task')
-                    let salaryVal = this.dataset.salary;
-                    if (salaryVal !== undefined && salaryVal !== null && salaryVal !== '') {
-                        salaryVal = parseFloat(salaryVal).toString();
-                    }
-                    let salaryEl = document.getElementById('salary');
-                    if (salaryEl) {
-                        salaryEl.value = salaryVal || '2000';
-                    }
-                @endif
+                nameIt(this.dataset.name);
+                salaryFor(this.dataset.key, this.dataset.salary);
                 document.getElementById('position').value = this.dataset.position;
                 document.getElementById('is_active').value = this.dataset.active;
 
                 gradeIdSelect.value = this.dataset.grade || '';
-                filterClassOptionsByGrade();
 
                 const hasSpecificClass = !!this.dataset.class;
                 useSpecificClass.checked = hasSpecificClass;
@@ -377,7 +395,7 @@
 
                 document.getElementById('start_date').value = this.dataset.startDate || '';
                 document.getElementById('end_date').value = this.dataset.endDate || '';
-
+                gradeIsChosen();
 
             });
 

@@ -107,7 +107,7 @@ class PersonalData
     /** For good, with everything that is theirs. $why: deleted (somebody asked) | expired (12 months without coming) | school. */
     public function delete(User $person, ?User $by = null, string $why = 'deleted'): void
     {
-        abort_if($person->isSuperAdmin(), 403);
+        abort_if($person->isOwner(), 403);
 
         DB::transaction(function () use ($person, $by, $why) {
             $this->forgetInOthersStatements($person);
@@ -153,7 +153,8 @@ class PersonalData
     /** How many people would go with a school, for the window that asks. */
     public static function peopleOf(SchoolDomain $school): array
     {
-        $roles = User::where('sid', $school->id)->selectRaw('role, count(*) as n')->groupBy('role')->pluck('n', 'role');
+        // as text, as the column is: compared with a number, the whole table is read for each school
+        $roles = User::where('sid', (string) $school->id)->selectRaw('role, count(*) as n')->groupBy('role')->pluck('n', 'role');
 
         return ['students' => (int) ($roles[4] ?? 0), 'staff' => (int) ($roles[3] ?? 0) + (int) ($roles[2] ?? 0)];
     }

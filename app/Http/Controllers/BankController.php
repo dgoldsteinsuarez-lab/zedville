@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use App\Models\User;
 use App\Models\Mailbox;
 use App\Models\BankAccount;
+use App\Models\CitySalary;
 use App\Models\DirectDeposite;
 use App\Models\AutoDebitRequest;
 use App\Models\Transaction;
@@ -86,7 +87,7 @@ class BankController extends Controller
             'bills' => $statements->bills($bankAccount),
             'recent' => $statements->recent($bankAccount),
             // the account-opening pop-ups
-            'emmsavingsAmount' => round(config('zedville.monthly_salary', 3950) * SaverService::fundPercent($user, $bankAccount) / 100, 2),
+            'emmsavingsAmount' => round(CitySalary::of() * SaverService::fundPercent($user, $bankAccount) / 100, 2),
             // the Intermediate and after: what they have saved month by month and their share for the fund
             'saver' => Level::saver($user),
             'savedMonths' => Level::saver($user) ? SaverService::history([$user->id])[$user->id] : [],
@@ -537,10 +538,8 @@ class BankController extends Controller
         $bankAccount = BankAccount::where('student_id', $user->id)->first();
 
         if ($bankAccount) {
-            $salary = config('zedville.monthly_salary', 3950); // or dynamic amount
-
             $bankAccount->update([
-                'primary_savings_account_amount' => $salary
+                'primary_savings_account_amount' => CitySalary::of()
             ]);
         }
 
@@ -670,7 +669,7 @@ class BankController extends Controller
         // balance every screen shows - so no line drops out of it.
         // =========================================================
 
-        $amount = (float) config('zedville.monthly_salary', 3950);
+        $amount = CitySalary::of($businessNow);
 
         $transaction = DB::transaction(function () use ($userId, $account, $amount, $salaryDate, $businessNow) {
             $locked = BankAccount::whereKey($account->id)->lockForUpdate()->first();
@@ -723,6 +722,8 @@ class BankController extends Controller
 
         // the Intermediate's saver bonus comes with the salary (App\Services\SaverBonus)
         \App\Services\SaverBonus::payDue(User::find($userId));
+        // and the City Hall's letter, if it isn't last month's any more
+        \App\Services\NewSalary::announce(User::find($userId), $businessNow);
 
         // =========================================================
         // Trigger mailbox notification

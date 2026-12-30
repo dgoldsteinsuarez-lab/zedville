@@ -20,6 +20,7 @@
 .zvcal--admin { margin-bottom: -50px; } /* the month ends where the screen does (fit() below) */
 .zvcal--admin .zvcal-legend { min-height: 20px; }
 .zvcal-freelink { color: var(--zc-req); font-weight: 700; }
+.zvcal-coming { padding: 0; border: 0; background: none; color: var(--zc-req); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .zvcal-notice { margin-left: 12px; color: var(--zc-req); font-weight: 700; }
 
 /* the classes: their colours' key, and which to show */
@@ -138,6 +139,8 @@
         <span><i class="zvcal-key is-today"></i>{{ __('calendar.today') }}</span>
         @if ($calendar['holidays'])<span><i class="zvcal-key is-free"></i>Holidays</span>@endif
         @if (!auth()->user()->isTutor() && session('selected_school'))<a href="{{ route('admin.school-month-settings') }}" class="zvcal-freelink">{{ $calendar['holidays'] ? 'Change the holidays' : '+ Put the school’s holidays' }}</a>@endif
+        {{-- the calendar has the Automation's activities from the first day of each month: of the months to come, they are seen here (2026-12-30) --}}
+        <button type="button" class="zvcal-coming" x-show="coming().length" x-cloak @click="openMonths()" x-text="say(T.coming, { month: monthName, classes: comingNames() })"></button>
         <span class="zvcal-hint" x-show="view === 'month'">{{ __('calendar.hint_month') }}, as the students see it</span>
         <span class="zvcal-hint" x-show="view === 'week'" x-cloak>{{ __('calendar.hint_week') }}</span>
         <span class="zvcal-notice" role="status" aria-live="polite" x-text="notice"></span>
@@ -313,7 +316,8 @@
                     @endforeach
                 </select>
             </div>
-            <p class="zvcal-notebox" x-show="chosen() && chosen().plan" x-text="say(T.automatic, { plan: chosen() ? chosen().plan : '' })"></p>
+            {{-- what it has already, with what the Automation will give it (Daniel, 2026-12-30) --}}
+            <div class="zv-has" x-ref="chooserHas" data-class-months="{{ route('admin.class-months') }}" hidden></div>
             <p class="zvcal-notebox" x-show="chosen() && !parts().length">The grade of this class has no level yet, so there is nothing to give it. Choose the level in <a href="{{ url('admin/grades') }}">{{ \App\Support\AdminMap::name('grades') }}</a>.</p>
             <div x-show="parts().length">
                 <template x-for="part in parts()" :key="part[0]">
@@ -331,6 +335,17 @@
                 <a class="zvcal-whatfor" x-show="parts().length" :href="levelUrl()">What is each one for?</a>
                 <button type="button" class="zvcal-small" @click="openNotice()" x-text="T.notice_button"></button>
             </div>
+        </div>
+    </div>
+
+    {{-- What the Automation gives in the month being looked at, which isn't on the calendar yet --}}
+    <div class="zvcal-modal" x-show="showMonths" x-cloak @click.self="showMonths = false">
+        <div class="zvcal-box is-wide" role="dialog" aria-modal="true" aria-label="Month by month">
+            <div class="zvcal-box-head">
+                <h3>Month by month</h3>
+                <button type="button" class="zvcal-close" @click="showMonths = false" aria-label="Close" x-ref="monthsClose">&times;</button>
+            </div>
+            <div class="zv-has" x-ref="monthsHas" data-class-months="{{ route('admin.class-months') }}" hidden></div>
         </div>
     </div>
 
@@ -407,7 +422,8 @@
         'notice' => 'Notice',
         'notice_note' => 'A notice shows on the class calendar, but it is not an activity: nobody completes it, and it never counts for badges or fines.',
         'choose_title' => 'What do you want to add?',
-        'automatic' => 'The Automation already gives this class its activities every month (Plan :plan). What you add here is on top of them.',
+        'coming' => 'In :month the Automation gives more to :classes: see it',
+        'some_classes' => ':count classes',
         'notice_button' => 'Only a notice, not an activity',
         'need_title' => 'Write a title.',
         'need_class' => 'Choose a class.',
@@ -467,6 +483,22 @@ function zvAdminCalendar(config) {
         // «+ Add activity»: the class, then what its level has (or a notice)
         showChooser: false,
         chooser: { date: null, class_id: '' },
+        // what the class has already, month by month (public/asset/admin/js/zv-admin.js)
+        lookAt(box, ids, date) { window.zvClassMonths(box, ids.length ? 'class=' + ids.join(',') : '', (date || this.cursor).slice(0, 7)); },
+        // the Automation puts each month on the calendar on its first day: the classes that will get something in the month on the screen
+        showMonths: false,
+        coming() {
+            const month = this.cursor.slice(0, 7);
+            if (month <= this.today.slice(0, 7)) return [];
+            return this.classes.filter((c) => (this.cls === 'all' || c.id === this.cls) && c.from && c.from <= month && month <= c.until);
+        },
+        comingNames() { const some = this.coming(); return some.length > 3 ? this.say(T.some_classes, { count: some.length }) : some.map((c) => c.name).join(', '); },
+        get monthName() { return capital(fmt(this.cursor, { month: 'long' })); },
+        openMonths() {
+            this.showMonths = true;
+            this.lookAt(this.$refs.monthsHas, this.coming().map((c) => c.id));
+            this.$nextTick(() => this.$refs.monthsClose.focus());
+        },
         chosen() { return this.classes.find((c) => c.id === Number(this.chooser.class_id)) || null; },
         parts() { const cls = this.chosen(); return (cls && config.give[cls.level]) || []; },
         // the page opens with the class and the day already chosen (public/asset/admin/js/zv-admin.js, App\Support\GiveDates)
@@ -492,6 +524,7 @@ function zvAdminCalendar(config) {
             if (this.classes.some((c) => c.id === config.open.class)) this.cls = config.open.class;
             this.$nextTick(() => { this.fit(); if (config.open.add) this.openAdd(); });
             window.addEventListener('resize', () => this.fit());
+            this.$watch('chooser', (now) => { if (this.showChooser) this.lookAt(this.$refs.chooserHas, now.class_id ? [now.class_id] : [], now.date); });
         },
         // the whole calendar on the screen, without scrolling, as the students' one
         fit() {
@@ -684,6 +717,7 @@ function zvAdminCalendar(config) {
             this.chooser = { date: date || this.cursor, class_id: this.cls !== 'all' ? this.cls : (this.classes.length === 1 ? this.classes[0].id : '') };
             if (!Object.keys(config.give).length) return this.openNotice();
             this.showChooser = true;
+            this.lookAt(this.$refs.chooserHas, this.chooser.class_id ? [this.chooser.class_id] : [], this.chooser.date);
             this.$nextTick(() => this.$refs.chooserClass.focus());
         },
         // a notice: from the day chosen (or the one on screen) to the end of its month

@@ -166,7 +166,7 @@ class OneLinePerOrderTest extends TestCase
         // month's spending up to 99% of the salary.
         $user = $this->student(5000);
         $this->finishActivation($user);
-        $salary = \App\Services\MonthEndPenaltyService::salary();
+        $salary = \App\Models\CitySalary::of();
 
         app(BankController::class)->banks_penalty(app(StatementGenerator::class), $user);
 

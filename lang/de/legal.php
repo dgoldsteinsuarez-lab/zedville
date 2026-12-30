@@ -109,7 +109,7 @@ return [
                 '**Jede Schülerin und jeder Schüler:** alles Eigene, unter Einstellungen > Profil.',
                 '**Die Klasse:** den Spitznamen und die Nummer des Bürgers, um zusammen einzukaufen oder sich Geld der Stadt zu schicken. Nie die Ergebnisse.',
                 '**Die eigenen Tutoren und die Verwaltung der Schule:** alles, was die eigenen Lernenden in Zedville tun, mit ihren Ergebnissen, aber nie, wie jemand abstimmt.',
-                '**Der Betreiber von Zedville:** nur, um einer Schule zu helfen oder etwas zu reparieren.',
+                '**Der Betreiber von Zedville:** nur, um einer Schule zu helfen oder etwas zu reparieren. Dasselbe gilt für alle, die einige der Schulen mit ihm betreuen: Sie sehen nur diese Schulen und haben versprochen, die Daten geheim zu halten.',
                 '**Hostinger International Ltd. (Zypern):** das Unternehmen, bei dem Zedville liegt.',
                 '**:mailbox:** der Anbieter unseres Postfachs, für die E-Mails, die wir senden und empfangen.',
             ], 'Wer die Stadt aus der Sicht eines Schülers ansieht, hinterlässt einen Vermerk und kann dabei nichts ändern. Niemand sonst sieht die Daten, es sei denn, ein Gesetz oder ein Gericht verpflichtet uns dazu.'],
@@ -216,7 +216,7 @@ return [
             'rows' => [
                 ['Wenige Daten', 'Ein Vorname und ein Spitzname genügen. Kein Nachname, kein Geburtsdatum, kein Telefon, keine echte Adresse, keine Fotos, kein Standort. Die Klasse sieht nur den Spitznamen.'],
                 ['Verschlüsselung', 'Alle Verbindungen sind verschlüsselt (https). Passwörter werden als Hash gespeichert, der sich nicht zurückrechnen lässt.'],
-                ['Zugang', 'Jede Schule sieht nur ihre eigenen Daten, jeder Tutor nur seine Klassen. Konten der Beschäftigten beginnen mit einem vorläufigen Passwort, das geändert werden muss. Nach fünf Fehlversuchen muss man warten. Ein neues Passwort meldet alle anderen Geräte ab. Nur der Betreiber von Zedville kommt auf den Server, mit einem persönlichen Schlüssel.'],
+                ['Zugang', 'Jede Schule sieht nur ihre eigenen Daten, jeder Tutor nur seine Klassen. Wer für Zedville einige der Schulen betreut, sieht nur diese Schulen und verpflichtet sich vorher zur Vertraulichkeit. Konten der Beschäftigten beginnen mit einem vorläufigen Passwort, das geändert werden muss. Nach fünf Fehlversuchen muss man warten. Ein neues Passwort meldet alle anderen Geräte ab. Nur der Betreiber von Zedville kommt auf den Server, mit einem persönlichen Schlüssel.'],
                 ['Vermerke', 'Es wird vermerkt, wenn jemand die Stadt aus der Sicht eines Schülers ansieht und wenn die Daten einer Person gezeigt oder gelöscht werden.'],
                 ['Integrität', 'Formulare sind gegen Anfragen von anderen Websites geschützt, und die Seiten laden nichts von anderen Unternehmen.'],
                 ['Kopien', 'Der Server wird mindestens einmal pro Woche kopiert, die Daten noch einmal vor jeder Änderung des Programms.'],

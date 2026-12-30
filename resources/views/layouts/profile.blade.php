@@ -696,6 +696,7 @@
             <!-- </div> -->
             <!-- Toast Message End  -->
 
+            @include('partials.owner-banner')
             @if (auth()->check() && session()->has('impersonator_id'))
                 <div class="flex justify-between items-center flex-wrap gap-2 mb-6 p-3 rounded-lg" style="background:#FEF3C7; border:1px solid #FCD34D;">
                     <div class="flex items-center gap-2">

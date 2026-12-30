@@ -5,7 +5,6 @@ return [
     'welcome' => 'Welcome, :name',
     'citizen_of_zedville' => 'Citizen of Zedville',
     'enter_zedville' => 'Enter Zedville',
-    'enter_zedville_sub' => 'Explore the city and visit its buildings',
     'go_to_the_city' => 'Go to the city',
     'city_mall' => 'City Mall',
     'supermarket' => 'Supermarket',

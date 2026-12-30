@@ -109,7 +109,7 @@ return [
                 '**Chaque élève :** tout ce qui le concerne, dans Paramètres > Profil.',
                 '**Ses camarades de classe :** le pseudo et le numéro de son citoyen, pour faire des achats ensemble ou s’envoyer de l’argent de la ville. Jamais ses résultats.',
                 '**Ses tuteurs et l’administrateur de l’école :** tout ce que leurs propres élèves font dans Zedville, avec leurs résultats, mais jamais ce qu’ils votent.',
-                '**L’éditeur de Zedville :** seulement pour aider une école ou réparer quelque chose.',
+                '**L’éditeur de Zedville :** seulement pour aider une école ou réparer quelque chose. Il en va de même pour toute personne qui s’occupe de certaines écoles avec lui : elle ne voit que ces écoles et a promis de garder les données secrètes.',
                 '**Hostinger International Ltd. (Chypre) :** l’entreprise qui héberge Zedville.',
                 '**:mailbox :** l’entreprise de notre messagerie, pour les e-mails que nous envoyons et recevons.',
             ], 'Regarder la ville comme un élève laisse une trace, et rien ne peut être modifié ainsi. Personne d’autre ne voit les données, sauf si une loi ou un juge nous y oblige.'],
@@ -216,7 +216,7 @@ return [
             'rows' => [
                 ['Peu de données', 'Un prénom et un pseudo suffisent. Ni nom de famille, ni date de naissance, ni téléphone, ni adresse réelle, ni photos, ni localisation. Les camarades voient seulement le pseudo.'],
                 ['Chiffrement', 'Toutes les connexions sont chiffrées (https). Les mots de passe sont conservés sous forme d’une empreinte irréversible.'],
-                ['Accès', 'Chaque école voit seulement ses données, et chaque tuteur seulement ses classes. Les comptes du personnel commencent avec un mot de passe temporaire qu’il faut changer. Après cinq essais erronés, il faut attendre. Un nouveau mot de passe ferme la session sur les autres appareils. Seul l’éditeur de Zedville accède au serveur, avec une clé personnelle.'],
+                ['Accès', 'Chaque école voit seulement ses données, et chaque tuteur seulement ses classes. Toute personne qui s’occupe de certaines écoles pour Zedville ne voit que ces écoles et s’engage d’abord à respecter la confidentialité. Les comptes du personnel commencent avec un mot de passe temporaire qu’il faut changer. Après cinq essais erronés, il faut attendre. Un nouveau mot de passe ferme la session sur les autres appareils. Seul l’éditeur de Zedville accède au serveur, avec une clé personnelle.'],
                 ['Traces', 'Il est noté quand quelqu’un regarde la ville comme un élève, et quand les données d’une personne sont montrées ou supprimées.'],
                 ['Intégrité', 'Les formulaires sont protégés contre les envois depuis d’autres sites, et les pages ne chargent rien d’autres entreprises.'],
                 ['Copies', 'Le serveur est copié au moins une fois par semaine, et les données encore une fois avant chaque modification du programme.'],

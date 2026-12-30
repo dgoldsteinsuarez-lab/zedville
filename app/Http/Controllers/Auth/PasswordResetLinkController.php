@@ -20,6 +20,7 @@ use Throwable;
  * la escuela haga el mínimo trabajo posible"). A link by e-mail, when Zedville has a mailbox to send it from
  * (App\Models\MailSender) and the student has one to read it; if not, or if it doesn't arrive, a number on the
  * screen that the tutor answers with one click (App\Models\PasswordHelp). What this browser has asked for is in its session.
+ * A Super Admin gets neither: only the Owner gives them a password (Daniel, 2026-12-30: Admin\SuperAdminController::password).
  */
 class PasswordResetLinkController extends Controller
 {
@@ -46,7 +47,7 @@ class PasswordResetLinkController extends Controller
             return $refuse('no_account');
         }
 
-        $sent = MailSender::reaches($user->email, $user) && $this->send($user);
+        $sent = !$user->isLimited() && MailSender::reaches($user->email, $user) && $this->send($user);
         session([self::SESSION => ['email' => $user->email, 'sent' => $sent]]);
 
         return $sent || !$user->isStudent() ? redirect()->route('password.sent') : $this->ask($request);
@@ -57,7 +58,7 @@ class PasswordResetLinkController extends Controller
     {
         [$user, $sent] = [$this->user(), (bool) session(self::SESSION . '.sent')];
 
-        return $user ? view('auth.forgot-sent', ['email' => $user->email, 'sent' => $sent, 'student' => $user->isStudent()])
+        return $user ? view('auth.forgot-sent', ['email' => $user->email, 'sent' => $sent, 'student' => $user->isStudent(), 'superAdmin' => $user->isLimited()])
             : redirect()->route('password.request');
     }
 

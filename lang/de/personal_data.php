@@ -81,7 +81,7 @@ return [
         'petitions' => 'Verfasste Petitionen',
         'petition_signatures' => 'Unterschriebene Petitionen',
         'referendum_votes' => 'Stimmen bei Referenden',
-        'city_proposals' => 'Vorgeschlagene Namen und Mottos für die Stadt',
+        'city_proposals' => 'Vorgeschlagene Zitate für die Stadt',
         'mood_logs' => 'Antworten auf „Wie fühlst du dich heute?“',
         'mailbox' => 'Briefe im Briefkasten',
         'app_notifications' => 'Mitteilungen',

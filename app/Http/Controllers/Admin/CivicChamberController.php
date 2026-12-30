@@ -3,13 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\Reach;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Petition;
 use App\Models\PetitionSignature;
+use App\Models\SchoolDomain;
 use Illuminate\Support\Facades\DB;
 
-/** Petitions and the city's name and quote; the referendums are in ReferendumController. */
+/** Petitions and the city's quote; the referendums are in ReferendumController. */
 class CivicChamberController extends Controller
 {
     /**
@@ -25,25 +27,43 @@ class CivicChamberController extends Controller
         return $query->seenBy(Auth::user());
     }
 
+    /**
+     * A list of theirs, as the rest of the Admin: with a school open, only its own. Those of every school come when they are asked
+     * for (?all=1: from the bell, which counts them all), each with its school.
+     *
+     * @return array{0: mixed, 1: array<string, mixed>} the query, and what admin/partials/which-schools and the list show
+     */
+    private function ofTheSchoolOpen($query, Request $request): array
+    {
+        $user = Auth::user();
+        $open = $user->isSuperAdmin() ? session('selected_school') : null;
+        $all = $open && $request->boolean('all');
+
+        return [$open && !$all ? (clone $query)->where('sid', $open) : clone $query, [
+            'all' => $all,
+            'elsewhere' => $open && !$all ? Reach::waiting(clone $query, $user)->where('status', 'pending')->where('sid', '!=', $open)->count() : 0,
+            'schools' => $user->isSuperAdmin() && (!$open || $all) ? SchoolDomain::pluck('school_name', 'id') : collect(),
+        ]];
+    }
+
     /*
     |--------------------------------------------------------------------------
     | PETITION LIST
     |--------------------------------------------------------------------------
     */
 
-    public function petitionIndex()
+    public function petitionIndex(Request $request)
     {
+        [$query, $which] = $this->ofTheSchoolOpen($this->scopePetitionsToViewer(Petition::query()), $request);
         // the ones that wait for an answer first
-        $petitions = $this->scopePetitionsToViewer(
-            Petition::with('creator', 'grade', 'ofClass.grade')->withCount('signatures')
-        )
-        ->orderByRaw("status = 'pending' desc")
-        ->latest()
-        ->paginate(15);
+        $petitions = $query->with('creator', 'grade', 'ofClass.grade')->withCount('signatures')
+            ->orderByRaw("status = 'pending' desc")
+            ->latest()
+            ->paginate(15)->withQueryString();
 
         return view(
             'admin.civic-chamber.petition.index',
-            compact('petitions')
+            compact('petitions') + $which
         );
     }
 
@@ -196,11 +216,10 @@ class CivicChamberController extends Controller
     }
         /*
     |--------------------------------------------------------------------------
-    | CITY NAME / QUOTE PROPOSALS (Admin Roles & Permissions doc §2.4/§3)
+    | THE CITY'S QUOTE (App\Models\CityProposal)
     |--------------------------------------------------------------------------
-    | Scoped by Grade (never class, never whole-school) - changing the city
-    | name/quote is always Grade-wide. A Tutor may approve for any Grade
-    | they have at least one Class in, not just their own sid.
+    | One for each Grade, never of a class or of the whole school. A Tutor
+    | answers for any Grade they have at least one Class in.
     */
 
     private function scopeCityProposalsToViewer($query)
@@ -208,13 +227,13 @@ class CivicChamberController extends Controller
         return $query->seenBy(Auth::user());
     }
 
-    public function cityProposalsIndex()
+    public function cityProposalsIndex(Request $request)
     {
-        $proposals = $this->scopeCityProposalsToViewer(
-            \App\Models\CityProposal::with(['proposer:id,name,nickname', 'grade:id,name'])->orderByDesc('id')
-        )->paginate(20);
+        [$query, $which] = $this->ofTheSchoolOpen($this->scopeCityProposalsToViewer(\App\Models\CityProposal::query()), $request);
+        $proposals = $query->with(['proposer:id,name,nickname', 'grade:id,name'])->orderByRaw("status = 'pending' desc")->orderByDesc('id')
+            ->paginate(20)->withQueryString();
 
-        return view('admin.civic-chamber.city-proposals.index', compact('proposals'));
+        return view('admin.civic-chamber.city-proposals.index', compact('proposals') + $which);
     }
 
     public function cityProposalApprove($id)
@@ -227,12 +246,14 @@ class CivicChamberController extends Controller
             'reviewed_at' => now(),
         ]);
 
-        return back()->with('success', 'Proposal approved - it is now live in City Hall.');
+        return back()->with('success', 'The students of ' . ($proposal->grade->name ?? 'this grade') . ' now read it on their Dashboard, on the City Map and in City Hall.');
     }
 
     public function cityProposalReject($id)
     {
         $proposal = $this->scopeCityProposalsToViewer(\App\Models\CityProposal::query())->findOrFail($id);
+        // the one its Grade reads now can be taken away too
+        $wasShown = $proposal->status === 'approved';
 
         $proposal->update([
             'status' => 'rejected',
@@ -240,6 +261,6 @@ class CivicChamberController extends Controller
             'reviewed_at' => now(),
         ]);
 
-        return back()->with('success', 'Proposal rejected.');
+        return back()->with('success', $wasShown ? 'Taken away: the students read the quote before it, or Zedville\'s own.' : 'Rejected. The student can propose another one.');
     }
 }

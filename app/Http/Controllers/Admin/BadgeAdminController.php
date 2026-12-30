@@ -114,7 +114,8 @@ class BadgeAdminController extends Controller
         $month = $request->input('month', now()->month);
         $year  = $request->input('year', now()->year);
 
-        $summary = StudentBadgeRecord::when(auth()->user()->manageableStudentIds() !== null, fn ($q) => $q->whereIn('student_id', auth()->user()->manageableStudentIds()))
+        $ids = auth()->user()->studentIdsShown();
+        $summary = StudentBadgeRecord::when($ids !== null, fn ($q) => $q->whereIn('student_id', $ids))
             ->where('month', $month)
             ->where('year', $year)
             ->selectRaw('monthly_badge, COUNT(*) as count')

@@ -61,6 +61,7 @@ return [
         'ask_tutor' => 'Es kommt nichts an: meinem Tutor Bescheid geben',
         'staff' => 'Es kommt nichts an? Schreib uns:',
         'staff_none' => 'Der School Admin deiner Schule kann dir ein neues geben.',
+        'owner' => 'Super Admins bekommen ihr Passwort von der Person, die Zedville leitet. Bitte sie um ein neues.',
         'wait_title' => 'Zeig deinem Tutor diese Zahl',
         'wait' => 'Dein Tutor sieht sie in Zedville und lässt dich mit einem Klick hinein. Danach geht es hier von allein weiter.',
         'waiting' => 'Wir warten auf deinen Tutor',

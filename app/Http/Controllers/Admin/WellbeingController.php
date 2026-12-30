@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 /**
- * Admin > City and shops > Wellbeing Room, only for the Super Admin (Admin Roles & Permissions): the articles and videos
+ * Admin > City and shops > Wellbeing Room, only for the Owner, as it is the same for every school: the articles and videos
  * an admin writes, and Zedville's own (App\Support\Wellbeing), which can be taken out one by one.
  */
 class WellbeingController extends Controller
@@ -18,7 +18,7 @@ class WellbeingController extends Controller
     public function __construct()
     {
         $this->middleware(function ($request, $next) {
-            abort_unless(Auth::user()?->isSuperAdmin(), 403, 'Only Super Admins can manage Wellbeing content.');
+            abort_unless(Auth::user()?->isOwner(), 403, 'Only the Owner of Zedville can change the Wellbeing Room.');
 
             return $next($request);
         });

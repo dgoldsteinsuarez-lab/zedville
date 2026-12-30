@@ -43,13 +43,13 @@ class ClassLabel
 
     /**
      * The classes of a school (every school's when $sid is empty, and then each says
-     * its school), each with grade_name, label and short, in grade then class order -
+     * its school; a Super Admin's, only theirs: App\Support\Reach), each with grade_name, label and short, in grade then class order -
      * for the Class pickers. On an activity screen of one level (App\Support\AdminLevel),
      * only that level's classes.
      */
     public static function classes($sid): Collection
     {
-        $rows = DB::table('classes as c')
+        $rows = Reach::keep(DB::table('classes as c'), 'c.sid')
             ->leftJoin('grades as g', 'g.id', '=', 'c.grade_id')
             ->leftJoin('school_domains as s', 's.id', '=', 'c.sid')
             ->when($sid, fn ($q) => $q->where('c.sid', $sid))

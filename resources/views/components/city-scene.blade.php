@@ -25,18 +25,23 @@
      above the picture, the hint under it - nothing on the picture (the City
      Map and its districts, Daniel 2026-10-27: "the text should not be on top
      of the map").
+     quote (with labels-outside): the quote of the city under the name, with the
+     subtitle beside the name - the same height as without it.
      slot aside (with labels-outside): a column at the left of the picture, under
      Back (the City Map's visits, 2026-12-29); under the picture where the page
      is narrow. --}}
-@props(['image', 'width', 'height', 'title', 'hint' => null, 'fallback', 'cropTop' => 0, 'cropBottom' => 0, 'labelsOutside' => false, 'hideTitle' => false, 'subtitle' => null, 'alt' => null, 'aside' => null])
+@props(['image', 'width', 'height', 'title', 'hint' => null, 'fallback', 'cropTop' => 0, 'cropBottom' => 0, 'labelsOutside' => false, 'hideTitle' => false, 'subtitle' => null, 'quote' => null, 'alt' => null, 'aside' => null])
 @php($shown = $height - $cropTop - $cropBottom)
 <div {{ $attributes->merge(['class' => $labelsOutside ? 'zs zs--outside' : 'zs']) }} data-zs>
     @include('partials.page-back', ['fallback' => $fallback, 'label' => __('layout.back'), 'buttonClass' => 'zvBackBtn zs-back'])
     @if ($labelsOutside)
-        <div class="zs-head">
+        <div class="zs-head{{ $quote ? ' zs-head--quote' : '' }}">
             <h1 class="zs-head-title">{{ $title }}</h1>
             @if ($subtitle)
                 <p class="zs-head-sub">{{ $subtitle }}</p>
+            @endif
+            @if ($quote)
+                <x-city-quote :quote="$quote" class="zs-head-sub zs-head-quote" />
             @endif
         </div>
     @endif
@@ -117,6 +122,8 @@
     .zs-head { margin: -7px 0 6px; padding: 0 130px; text-align: center; }
     .zs-head-title { margin: 0; font: 800 21px/1.1 "Manrope", sans-serif; letter-spacing: -.01em; color: var(--zs-dark); }
     .zs-head-sub { margin: 8px 0 0; font-size: 14px; line-height: 1.25; color: #4B5B55; }
+    .zs-head--quote { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: 14px; }
+    .zs-head--quote .zs-head-sub { margin-top: 0; } .zs-head--quote .zs-head-quote { flex: 1 0 100%; margin-top: 8px; color: #016950; } .zs-head-quote small { font-size: 13px; color: #4B5B55; white-space: nowrap; }
     .zs-foot { margin: 6px 0 0; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.3; color: #4B5B55; }
     /* a column beside the picture: the name and the hint go over and under the picture, not the page */
     .zs-aside { margin-top: 16px; }

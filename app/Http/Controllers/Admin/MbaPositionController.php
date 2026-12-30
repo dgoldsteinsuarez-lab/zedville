@@ -11,6 +11,7 @@ use App\Support\AdminLevel;
 use App\Support\AssignmentScope;
 use App\Support\ClassLabel;
 use App\Support\GiveDates;
+use App\Support\Reach;
 use App\Support\ClassColor;
 
 /**
@@ -53,6 +54,7 @@ class MbaPositionController extends Controller
             // Every class's assignment, whoever made it: a position belongs
             // to the class (2026-10-26).
             ->where('mp.activity_key', 'mba')
+            ->tap(fn ($q) => Reach::keep($q, 'mp.cid', 'class'))
             ->when($sid, function ($q) use ($sid) {
                 $q->where('mp.sid', $sid);
             })
@@ -75,9 +77,10 @@ class MbaPositionController extends Controller
     public function mba_position(Request $request)
     {
         $request->validate([
+            'cid' => ['required'], // without a class it was kept, and reached nobody
             'start_date' => ['nullable', 'date'],
             'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
-        ]);
+        ], ['cid.required' => 'Choose the class.']);
 
         $userId = Auth::id();
         $position = $request->input('position');
@@ -136,7 +139,7 @@ class MbaPositionController extends Controller
 
         if ($id) {
 
-            DB::table('mba_position')
+            Reach::keep(DB::table('mba_position'), 'cid', 'class')
                 ->where('id', $id)
                 ->update([
                     'sid' => $sid,
@@ -228,7 +231,7 @@ class MbaPositionController extends Controller
         // matched 'mba', so removing one said "Record not found" (2026-11-02)
         // and the Monthly Donation screen (DonationPositionController, 2026-11-08)
         $titles = ['mba' => 'Needs, Wants & Savings Match', 'emeaccount' => 'Emergency Fund', \App\Services\DonationService::KEY => \App\Services\DonationService::ACTIVITY];
-        $position = DB::table('mba_position')
+        $position = Reach::keep(DB::table('mba_position'), 'cid', 'class')
             ->where('id', $id)
             ->whereIn('activity_key', array_keys($titles))
             ->when($sid, fn ($q) => $q->where('sid', $sid))

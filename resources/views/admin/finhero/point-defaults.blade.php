@@ -4,7 +4,6 @@
 
 @section('content')
 <div class="container-fluid">
-    <p>An activity given without points of its own takes these. A school that has its own points for an activity keeps them.</p>
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())
         <div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
@@ -13,7 +12,7 @@
     <div class="card mb-4">
         <div class="card-body p-0">
             <table class="table mb-0 align-middle">
-                <thead><tr><th>Activity</th><th>Points</th><th>Salary in the exercise <span class="fw-normal text-muted">(empty: the city's, Ƶ {{ number_format(config('zedville.monthly_salary')) }})</span></th><th></th></tr></thead>
+                <thead><tr><th>Activity</th><th>Points</th><th>Salary in the exercise <span class="fw-normal text-muted">(empty: the city's, Ƶ {{ number_format(\App\Models\CitySalary::of()) }})</span></th><th></th></tr></thead>
                 <tbody>
                 @forelse ($defaults as $default)
                     <tr>
@@ -27,7 +26,7 @@
                             </form>
                         </td>
                         <td>
-                            @if ($default->type === 'task')
+                            @if (in_array($default->activity_key, \App\Support\FinheroTaskCatalog::WITH_SALARY, true))
                                 <input type="number" step="0.01" min="0" name="salary" form="points-{{ $default->id }}" class="form-control form-control-sm" style="width:110px"
                                        value="{{ $default->salary }}" aria-label="Salary of {{ $default->activity_name ?? $default->activity_key }}">
                             @endif

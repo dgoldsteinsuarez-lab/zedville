@@ -8,7 +8,8 @@ class EnsureRole
 {
     /**
      * Usage: ->middleware('role:super_admin') or ->middleware('role:super_admin,school_admin')
-     * Maps to User::isSuperAdmin()/isSchoolAdmin()/isTutor()/isStudent().
+     * Maps to User::isOwner()/isSuperAdmin()/isSchoolAdmin()/isTutor()/isStudent(). `super_admin` lets the Owner in too;
+     * `owner`, only the Owner: what is the same for every school (Daniel, 2026-12-30).
      * Runs after 'admin' (IsAdmin), which already confirmed the user is
      * authenticated and admin-tier — this narrows to specific role(s) within that.
      */
@@ -16,6 +17,7 @@ class EnsureRole
     {
         $user = $request->user();
         $methodMap = [
+            'owner' => 'isOwner',
             'super_admin' => 'isSuperAdmin',
             'school_admin' => 'isSchoolAdmin',
             'tutor' => 'isTutor',

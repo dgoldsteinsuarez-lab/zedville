@@ -211,40 +211,10 @@
 
     @if ($canSeeCityProposals)
     <details class="zv-fold" id="city-proposals" @if ($waiting) open @endif>
-        <summary><strong>City Proposals</strong> <span class="zv-fold-say">{{ $waiting ? $waiting . ' waiting for your answer' : ($cityProposals->count() ?: 'none yet') }}</span></summary>
+        <summary><strong>City quote</strong> <span class="zv-fold-say">{{ $waiting ? $waiting . ' waiting for your answer' : ($cityProposals->count() ? $cityProposals->count() . ' proposed' : 'Zedville\'s own') }}</span></summary>
         <div class="zv-fold-in">
-            <p>The students of this grade propose a new name or a new quote for the city and vote on them. The one approved here is the one City Hall shows.</p>
-            <div class="table-responsive">
-            <table class="table mb-0 align-middle">
-                <thead><tr><th>Type</th><th>Proposed value</th><th>Proposed by</th><th>Status</th><th></th></tr></thead>
-                <tbody>
-                @forelse ($cityProposals as $p)
-                    <tr>
-                        <td>{{ ucfirst($p->type) }}</td>
-                        <td>"{{ $p->value }}"</td>
-                        <td>{{ $p->proposer->nickname ?? '—' }}</td>
-                        <td>{{ ucfirst($p->status) }}</td>
-                        <td>
-                            @if ($p->status === 'pending')
-                                <div class="d-flex gap-1">
-                                <form method="POST" action="{{ route('admin.city-proposals.approve', $p->id) }}">
-                                    @csrf
-                                    <button class="btn btn-sm btn-outline-success">Approve</button>
-                                </form>
-                                <form method="POST" action="{{ route('admin.city-proposals.reject', $p->id) }}">
-                                    @csrf
-                                    <button class="btn btn-sm btn-outline-danger">Reject</button>
-                                </form>
-                                </div>
-                            @endif
-                        </td>
-                    </tr>
-                @empty
-                    <tr><td colspan="5" class="text-muted p-3">No proposals yet for this Grade.</td></tr>
-                @endforelse
-                </tbody>
-            </table>
-            </div>
+            <p>The sentence the students of this grade read on their Dashboard, on the City Map and in City Hall. They propose it in the Civic Chamber and you choose.</p>
+            @include('admin.partials.city-quotes', ['quotes' => $cityProposals])
         </div>
     </details>
     @endif

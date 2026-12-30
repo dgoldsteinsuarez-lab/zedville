@@ -39,10 +39,10 @@ return [
             'alt' => 'Saras Gehaltsabrechnung für März im Zedville Café: 160 Stunden zu 10,00 Ƶ, Bruttolohn 1.600,00 Ƶ, Lohnsteuer −192,00 Ƶ, Sozialversicherungsbeiträge −128,00 Ƶ, Abzüge gesamt −320,00 Ƶ, Nettolohn 1.280,00 Ƶ.',
         ],
         [
-            'text' => 'Ab dem Intermediate behält die Jugendsteuer von Zedville an jedem Zahltag 2 % deines Gehalts ein. Dein Gehalt beträgt 3.950 Ƶ. Wie viel wird einbehalten, und wie viel bleibt dir?',
+            'text' => 'Ab dem Intermediate behält die Jugendsteuer von Zedville an jedem Zahltag 2 % deines Gehalts ein. Wie viel wird bei einem Gehalt von 3.950 Ƶ einbehalten, und wie viel bleibt dir?',
             'options' => ['Es werden 79 Ƶ einbehalten, dir bleiben 3.871 Ƶ', 'Es werden 7,90 Ƶ einbehalten, dir bleiben 3.942,10 Ƶ', 'Es werden 790 Ƶ einbehalten, dir bleiben 3.160 Ƶ', 'Es werden 79 Ƶ einbehalten, dir bleiben 4.029 Ƶ'],
             'why' => '2 % von 3.950 Ƶ sind 3.950 Ƶ × 0,02 = 79 Ƶ. 3.950 Ƶ − 79 Ƶ = 3.871 Ƶ.',
-            'alt' => 'Dein Girokonto bei der Universal Bank am Zahltag: Gehaltseingang +3.950 Ƶ, danach die Jugendsteuer (2 % einbehalten).',
+            'alt' => 'Ein Girokonto bei der Universal Bank am Zahltag: Gehaltseingang +3.950 Ƶ, danach die Jugendsteuer (2 % einbehalten).',
         ],
         [
             'text' => 'Nächsten Monat steigt Saras Bruttolohn auf 1.800,00 Ƶ, und ihre Abzüge bleiben beim gleichen Anteil ihres Bruttolohns. Wie hoch wird ihr Nettolohn sein?',

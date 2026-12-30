@@ -68,6 +68,7 @@
                             <input type="submit" class="themeBtn text-white" value="Give">
                         </div>
                     </div>
+                    @include('admin.partials.class-months-box')
             </div>
             </form>
             <div class="themeCard card card-custom mt-4">

@@ -116,7 +116,7 @@ return [
                 '**Each student:** everything about them, in Settings > Profile.',
                 '**Their classmates:** the nickname and the number of their citizen, to shop together or to send each other the city’s money. Never their results.',
                 '**Their tutors and the school’s administrator:** everything their own students do in Zedville, with their results, but never what they vote.',
-                '**Whoever runs Zedville:** only to help a school or to repair something.',
+                '**Whoever runs Zedville:** only to help a school or to repair something. The same goes for anyone who looks after some of the schools with them: they only see those schools, and they have promised to keep the data secret.',
                 '**Hostinger International Ltd. (Cyprus):** the company that hosts Zedville.',
                 '**:mailbox:** the company of our mailbox, for the e-mails that we send and receive.',
             ], 'Looking at the city as a student leaves a note, and nothing can be changed that way. Nobody else sees the data, unless a law or a judge obliges us.'],
@@ -224,7 +224,7 @@ return [
             'rows' => [
                 ['Little data', 'A first name and a nickname are enough. No family name, date of birth, phone, real address, photos or location. Classmates only see the nickname.'],
                 ['Encryption', 'Every connection is encrypted (https). Passwords are stored as a hash that cannot be turned back.'],
-                ['Access', 'Each school only sees its own data, and each tutor only their classes. Staff accounts start with a temporary password that has to be changed. The log-in waits after five wrong attempts. A new password logs out every other device. Only whoever runs Zedville gets into the server, with a personal key.'],
+                ['Access', 'Each school only sees its own data, and each tutor only their classes. Anyone who looks after some of the schools for Zedville only sees those schools, and first commits to confidentiality. Staff accounts start with a temporary password that has to be changed. The log-in waits after five wrong attempts. A new password logs out every other device. Only whoever runs Zedville gets into the server, with a personal key.'],
                 ['Traces', 'It is noted when somebody looks at the city as a student, and when a person’s data is shown or deleted.'],
                 ['Integrity', 'Forms are protected against requests from other websites, and the pages load nothing from other companies.'],
                 ['Copies', 'The server is copied at least once a week, and the data once more before each change of the program.'],

@@ -5,7 +5,6 @@ return [
     'welcome' => 'Willkommen, :name',
     'citizen_of_zedville' => 'Bürger/in von Zedville',
     'enter_zedville' => 'Zedville betreten',
-    'enter_zedville_sub' => 'Erkunde die Stadt und besuche ihre Gebäude',
     'go_to_the_city' => 'In die Stadt gehen',
     'city_mall' => 'Einkaufszentrum',
     'supermarket' => 'Supermarkt',

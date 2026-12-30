@@ -7,7 +7,7 @@
     @php $topPoints = \App\Models\FinheroActivityDefault::where('activity_key', 'needs_wants_savings_match')->value('max_points') ?: 3; @endphp
     <p>
         Points of FinHero: {{ $topPoints }} with no mistakes, one less with 1 or 2 mistakes, two less with more (at least 1).
-        @if (auth()->user()->isSuperAdmin())<a href="{{ url('admin/finhero/point-defaults') }}">Change the points</a>@endif
+        @if (auth()->user()->isOwner())<a href="{{ url('admin/finhero/point-defaults') }}">Change the points</a>@endif
     </p>
     <div class="row">
         <div class="themeCard card card-custom card-stretch gutter-b mab-15">
@@ -75,6 +75,7 @@
                         </div>
 
                     </div>
+                    @include('admin.partials.class-months-box')
                 </form>
                 <div class="themeCard card card-custom mt-4">
                     <div class="card-body">

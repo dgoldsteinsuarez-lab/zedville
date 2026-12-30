@@ -3,7 +3,7 @@
      before choosing. $month ('Y-m'): the month it opens. --}}
 @php
     // "!" starts from the 1st: without it, opened on the 31st the month moved on
-    $label = !empty($month) ? \Carbon\Carbon::createFromFormat('!Y-m', $month)->locale(app()->getLocale())->isoFormat('MMMM') : '';
+    $label = fn ($locale) => empty($month) ? '' : \Carbon\Carbon::createFromFormat('!Y-m', $month)->locale($locale)->isoFormat('MMMM'); // a hybrid class reads two
     $pct = fn (string $key) => \App\Services\PriceRise::pct(\App\Services\SavingsLedger::rate($key) * 100, false);
 @endphp
 

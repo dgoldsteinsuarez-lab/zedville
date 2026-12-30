@@ -61,6 +61,7 @@ return [
         'ask_tutor' => 'Il n’arrive pas : prévenir mon tuteur',
         'staff' => 'Il n’arrive pas ? Écris-nous :',
         'staff_none' => 'Le School Admin de ton école peut t’en donner un nouveau.',
+        'owner' => 'C’est la personne qui dirige Zedville qui donne leur mot de passe aux Super Admins. Demande-lui-en un nouveau.',
         'wait_title' => 'Montre ce numéro à ton tuteur',
         'wait' => 'Ton tuteur le voit dans Zedville et te laisse entrer en un clic. Ensuite, cet écran continue tout seul.',
         'waiting' => 'On attend ton tuteur',

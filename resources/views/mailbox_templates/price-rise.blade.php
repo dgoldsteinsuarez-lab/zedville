@@ -4,7 +4,7 @@
      classes: the facts and where to look, without the why. --}}
 @php
     // "!" starts from the 1st: without it, opened on the 31st the month moved on
-    $label = !empty($month) ? \Carbon\Carbon::createFromFormat('!Y-m', $month)->locale(app()->getLocale())->isoFormat('MMMM') : '';
+    $label = fn ($locale) => empty($month) ? '' : \Carbon\Carbon::createFromFormat('!Y-m', $month)->locale($locale)->isoFormat('MMMM'); // a hybrid class reads two
     $index = \App\Services\PriceRise::pct(\App\Services\PriceRise::INDEX, false);
 @endphp
 

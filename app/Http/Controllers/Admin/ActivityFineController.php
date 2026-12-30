@@ -10,14 +10,14 @@ use Illuminate\Http\Request;
 /**
  * Bank > Activity Fines: the fines charged for Required activities not done
  * in time (App\Services\ActivityFineService, Daniel 2026-11-03), and what one
- * costs - which only a Super Admin changes (0 turns them off). A Tutor or
- * School Admin sees their own students' fines.
+ * costs - which only the Owner changes (0 turns them off), as it is the same
+ * for every school. Everybody else sees their own students' fines.
  */
 class ActivityFineController extends Controller
 {
     public function index(Request $request)
     {
-        $ids = $request->user()->manageableStudentIds();
+        $ids = $request->user()->studentIdsShown();
 
         $fines = ActivityFine::with(['student:id,name,nickname,grade', 'transaction:id,meta'])
             ->when($ids !== null, fn ($q) => $q->whereIn('student_id', $ids))
@@ -28,13 +28,13 @@ class ActivityFineController extends Controller
         return view('admin.activity-fines.index', [
             'fines' => $fines,
             'setting' => ActivityFineSetting::current(),
-            'canEdit' => $request->user()->isSuperAdmin(),
+            'canEdit' => $request->user()->isOwner(),
         ]);
     }
 
     public function settings(Request $request)
     {
-        abort_unless($request->user()->isSuperAdmin(), 403);
+        abort_unless($request->user()->isOwner(), 403);
         $data = $request->validate(['amount' => ['required', 'numeric', 'min:0', 'max:10000']]);
 
         $setting = ActivityFineSetting::current();

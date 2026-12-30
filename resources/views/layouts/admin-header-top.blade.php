@@ -1,13 +1,15 @@
 {{-- The top of the Admin, the same on every page (Daniel, 2026-12-30): the school one is in, the search box, what waits for
-     you, Help and your account. It stays in sight when the page scrolls. The Super Admin chooses the school here with one
-     press (Daniel, 2026-10-20: «it should show clearly at the top the school that I am in»); everybody else has only theirs
-     (IsAdmin). Expects $user. --}}
+     you, Help and your account. It stays in sight when the page scrolls. The Owner and the Super Admins choose the school here
+     with one press (Daniel, 2026-10-20: «it should show clearly at the top the school that I am in»), a Super Admin one of
+     theirs (App\Support\Reach) and the Owner any, by who looks after it; everybody else has only theirs (IsAdmin). Expects $user. --}}
 @php
     $superAdmin = $user->isSuperAdmin();
     $school = \App\Models\SchoolDomain::find(session('selected_school'));
-    $schools = $superAdmin ? \App\Models\SchoolDomain::orderBy('school_name')->get(['id', 'school_name']) : collect();
+    $schools = $superAdmin ? \App\Models\SchoolDomain::inOrder(\App\Models\SchoolDomain::with('superAdmin:id,name')->get(['id', 'school_name', 'super_admin_id'])) : collect();
     $waiting = \App\Services\AdminHome::waiting($user);
-    $total = $waiting->sum('count');
+    // what Zedville itself still needs, for the Owner: it was at the foot of their Dashboard, which now is only the Super Admins and the schools
+    $platform = $user->isOwner() ? \App\Services\AdminHome::platform() : collect();
+    $total = $waiting->sum('count') + $platform->count();
     $chevron = '<svg class="zvt-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
     $house = '<svg class="zvt-house" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20h17M5.5 20v-9.3L12 6.5l6.5 4.2V20M10 20v-5h4v5M12 6.5V3h3.5v2H12"/></svg>';
 @endphp
@@ -26,11 +28,7 @@
             <form class="zvt-panel" id="top-schools" method="POST" action="{{ url('admin/school') }}" hidden>
                 @csrf
                 <p class="zvt-title">Which school do you want to work on?</p>
-                <div class="zvt-list">
-                    @foreach ($schools as $one)
-                        <button type="submit" name="school_id" value="{{ $one->id }}" class="zvt-item" @if ($school && $one->id === $school->id) aria-current="true" @endif>{{ $one->school_name }}</button>
-                    @endforeach
-                </div>
+                @include('admin.partials.choose-school', ['open' => $school])
                 @if ($school)<button type="submit" name="school_id" value="" class="zvt-item zvt-item--all">See all the schools</button>@endif
                 <a class="zvt-item zvt-item--all" href="{{ url(\App\Support\AdminMap::addresses()['forms']) }}">+ A new school</a>
             </form>
@@ -60,6 +58,12 @@
                 @foreach ($waiting as $one)
                     <a class="zvt-item" href="{{ $one->url }}">{{ $one->text }} <span class="zvt-go">{{ $one->button }}</span></a>
                 @endforeach
+                @if ($platform->isNotEmpty())
+                    <p class="zvt-kind">Once, for all of Zedville</p>
+                    @foreach ($platform as $one)
+                        <a class="zvt-item" href="{{ $one->url }}"><b>{{ $one->name }}.</b> {{ $one->text }} <span class="zvt-go">{{ $one->button }}</span></a>
+                    @endforeach
+                @endif
             </div>
         </div>
         <a class="zvt-icon" href="{{ route('admin.help') }}" title="Help: how to do each thing">

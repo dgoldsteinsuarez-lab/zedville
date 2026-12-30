@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 /** An emergency a student got (App\Services\EmergencyService). */
 class Emergency extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['user_id' => 'person'];
+
     protected $fillable = ['user_id', 'sid', 'number', 'month_in_level', 'kind', 'cost', 'amount', 'plan', 'waiting', 'arrived_at', 'due_on',
         'status', 'method', 'loan_id', 'interest', 'paid_at', 'change', 'completed_at'];
 

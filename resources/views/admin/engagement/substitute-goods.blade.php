@@ -62,6 +62,7 @@
                         <input type="date" name="end_date" class="form-control" value="{{ old('end_date', \App\Support\GiveDates::last()) }}" required>
                     </div>
                 </div>
+                @include('admin.partials.class-months-box')
                 <button type="submit" class="btn btn-primary mt-3">Give</button>
                 <span class="text-muted small ms-2">Give it to a class again to change its days.</span>
             </form>

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use App\Support\ReferendumCatalogue;
 use Illuminate\Database\Eloquent\Model;
 
@@ -12,6 +13,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Referendum extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['sid' => 'school', 'class_id' => 'class'];
+
     protected $table = 'referendums';
 
     protected $fillable = ['key', 'question', 'description', 'yes_text', 'no_text', 'status', 'start_date', 'end_date', 'created_by', 'sid', 'class_id', 'grade_id', 'activity_as'];

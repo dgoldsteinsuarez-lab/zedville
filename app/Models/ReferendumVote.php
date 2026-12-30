@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 class ReferendumVote extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['student_id' => 'person'];
+
     protected $table = 'referendum_votes';
 
     public $timestamps = false;

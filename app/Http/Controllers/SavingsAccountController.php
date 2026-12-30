@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BankAccount;
+use App\Models\CitySalary;
 use App\Models\SavingsTransaction;
 use App\Services\LedgerService;
 use App\Services\ParticipationService;
@@ -30,9 +31,8 @@ class SavingsAccountController extends Controller
     {
         $user = Auth::user();
 
-        $salaryamount = config('zedville.monthly_salary', 3950);
         $savingsPct = config('zedville.emargency_fund_persentage', 20);
-        $savingsAmount = round($salaryamount * ($savingsPct / 100), 2);
+        $savingsAmount = round(CitySalary::of() * ($savingsPct / 100), 2);
 
         $result = DB::transaction(function () use ($user, $savingsAmount) {
             $bankAccount = BankAccount::where('student_id', $user->id)->lockForUpdate()->first();

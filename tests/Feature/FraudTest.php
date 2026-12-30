@@ -15,7 +15,6 @@ use App\Models\User;
 use App\Services\EmergencyService;
 use App\Services\FraudService;
 use App\Services\LedgerService;
-use App\Services\MonthEndPenaltyService;
 use App\Services\PriceRise;
 use App\Services\SavingsLedger;
 use App\Services\ZedDirecto;
@@ -110,7 +109,7 @@ class FraudTest extends TestCase
         $this->actingAs($fooled)->postJson(route('fraud.call', $call), ['answer' => FraudService::ANSWERS[$call->script][1]])->assertOk()
             ->assertJson(['status' => 'fell', 'title' => __('fraud.fell_title'), 'resolve' => route('emergency.show')]);
         $loss = Emergency::where('user_id', $fooled->id)->where('kind', 'fraud')->firstOrFail();
-        $salary = MonthEndPenaltyService::salary();
+        $salary = \App\Models\CitySalary::of();
         $this->assertGreaterThanOrEqual(round($salary * 0.05 / 10) * 10, (float) $loss->amount);
         $this->assertLessThanOrEqual(round($salary * 0.25 / 10) * 10, (float) $loss->amount);
         $this->assertSame(0.0, fmod((float) $loss->amount, 10));

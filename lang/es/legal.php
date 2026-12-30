@@ -109,7 +109,7 @@ return [
                 '**Cada alumno:** todo lo suyo, en Configuración > Perfil.',
                 '**Sus compañeros de clase:** el apodo y el número de su ciudadano, para comprar juntos o enviarse dinero de la ciudad. Nunca sus resultados.',
                 '**Sus tutores y el administrador del colegio:** todo lo que hacen sus propios alumnos en Zedville, con sus resultados, pero nunca lo que votan.',
-                '**Quien lleva Zedville:** solo para ayudar a un colegio o reparar algo.',
+                '**Quien lleva Zedville:** solo para ayudar a un colegio o reparar algo. Lo mismo vale para quien le ayuda a atender algunos colegios: solo ve esos colegios y ha prometido mantener los datos en secreto.',
                 '**Hostinger International Ltd. (Chipre):** la empresa que aloja Zedville.',
                 '**:mailbox:** la empresa de nuestro buzón, para los correos que enviamos y recibimos.',
             ], 'Mirar la ciudad como un alumno deja constancia, y así no se puede cambiar nada. Nadie más ve los datos, salvo que una ley o un juez nos obligue.'],
@@ -216,7 +216,7 @@ return [
             'rows' => [
                 ['Pocos datos', 'Bastan un nombre y un apodo. Ni apellidos, ni fecha de nacimiento, ni teléfono, ni dirección real, ni fotos, ni ubicación. Los compañeros solo ven el apodo.'],
                 ['Cifrado', 'Todas las conexiones van cifradas (https). Las contraseñas se guardan convertidas en un código que no se puede deshacer.'],
-                ['Acceso', 'Cada colegio solo ve sus datos, y cada tutor, solo sus clases. Las cuentas del personal empiezan con una contraseña temporal que hay que cambiar. Tras cinco intentos fallidos hay que esperar. Una contraseña nueva cierra la sesión en los demás dispositivos. En el servidor solo entra quien lleva Zedville, con una clave personal.'],
+                ['Acceso', 'Cada colegio solo ve sus datos, y cada tutor, solo sus clases. Quien atiende algunos de los colegios en nombre de Zedville solo ve esos colegios, y antes se compromete a respetar la confidencialidad. Las cuentas del personal empiezan con una contraseña temporal que hay que cambiar. Tras cinco intentos fallidos hay que esperar. Una contraseña nueva cierra la sesión en los demás dispositivos. En el servidor solo entra quien lleva Zedville, con una clave personal.'],
                 ['Registro', 'Queda anotado cuándo alguien mira la ciudad como un alumno, y cuándo se muestran o se borran los datos de una persona.'],
                 ['Integridad', 'Los formularios están protegidos contra envíos desde otras webs, y las páginas no cargan nada de otras empresas.'],
                 ['Copias', 'El servidor se copia al menos una vez por semana, y los datos, una vez más antes de cada cambio del programa.'],

@@ -21,7 +21,8 @@ use Illuminate\Support\Facades\Auth;
  * emergencies and what each student got and how they paid it
  * (App\Services\EmergencyService). And the frauds (step 15: "Activarlos y
  * elegir los meses"): on or off, the months of the call and the fake email,
- * and what each student did (App\Services\FraudService).
+ * and what each student did (App\Services\FraudService). The months are the
+ * same for every school: only the Owner changes them.
  */
 class EmergencyAdminController extends Controller
 {
@@ -38,6 +39,7 @@ class EmergencyAdminController extends Controller
         return view('admin.emergencies.index', [
             'level' => $level,
             'settings' => EmergencyService::settings($level->id),
+            'canEdit' => Auth::user()->isOwner(),
             'emergencies' => $emergencies,
             // the frauds (App\Services\FraudService): what each student did
             'frauds' => Fraud::whereIn('user_id', $students->keys())->latest('arrived_at')->get(),

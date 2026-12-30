@@ -58,10 +58,10 @@ class StudentLanguageByTutorTest extends TestCase
 
         // Ana sees German for beginners, although the class has only Spanish
         $this->actingAs($ana->fresh())->get(route('dashboard'))->assertOk()->assertSee('<html lang="de" translate="no">', false)
-            ->assertSee('Besuche die Stadt und ihre Gebäude.');
+            ->assertSee('Dein Tutor gibt dir neue Aktivitäten.');
         $this->actingAs($ana->fresh())->post(route('language.switch'), ['language' => 'en'])->assertForbidden();
         $this->actingAs($leo->fresh())->get(route('dashboard'))->assertOk()->assertSee('<html lang="es" translate="no">', false)
-            ->assertSee('Explora la ciudad y visita sus edificios');
+            ->assertSee('Cuando tu tutor asigne una nueva actividad');
 
         // back to the class's
         $this->save($tutor, [$ana->id => ['language' => '', 'level' => '']])

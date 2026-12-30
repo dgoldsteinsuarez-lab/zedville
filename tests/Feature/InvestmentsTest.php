@@ -17,7 +17,6 @@ use App\Services\FinancialFreedom;
 use App\Services\Investments;
 use App\Services\LearningActivities;
 use App\Services\LedgerService;
-use App\Services\MonthEndPenaltyService;
 use App\Services\PersonalData;
 use App\Services\SaverService;
 use App\Services\SavingsLedger;
@@ -137,7 +136,7 @@ class InvestmentsTest extends TestCase
 
     public function test_first_a_month_of_expenses_and_then_at_most_half_of_the_rest(): void
     {
-        $month = round(MonthEndPenaltyService::salary() * .8, 2);   // no month behind: the salary less the fund's fifth
+        $month = round(\App\Models\CitySalary::of() * .8, 2);   // no month behind: the salary less the fund's fifth
         $poor = $this->student(fund: 1000);
         $room = Investments::room($poor);
         $this->assertSame([false, 0, round($month - 1000, 2)], [$room['ready'], $room['room'], $room['missing']]);

@@ -6,6 +6,7 @@
 @php
     $groupNames = ['protein' => 'Proteins', 'carbs' => 'Carbohydrates', 'vegetables' => 'Vegetables', 'fruit' => 'Fruit', 'dairy' => 'Dairy', 'fats' => 'Fats'];
     $byShop = $products->groupBy('type');
+    $canEdit = auth()->user()->isOwner(); // the same for every school: a Super Admin sees them
 @endphp
 <div class="container-fluid">
     <p>To give one of these lists to a class, open <a href="{{ url('admin/education/spending-activity') }}">{{ \App\Support\AdminMap::name('spending') }}</a>.</p>
@@ -22,7 +23,7 @@
         <div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
     @endif
 
-    @foreach ($activities->push(null) as $activity)
+    @foreach ($canEdit ? $activities->push(null) : $activities as $activity)
         @php
             $isNew = $activity === null;
             $list = $isNew ? [['qty' => 1, 'products' => []]] : ($activity->shopping_list ?? []);
@@ -45,8 +46,9 @@
                         <div class="small text-muted" title="What the list costs bought all at the cheapest and all at the dearest">{{ str_replace(',', ', ', $activity->shop) }} → {{ $activity->destination }} · the list costs Ƶ {{ number_format($range['min'], 2) }}–{{ number_format($range['max'], 2) }} · suggested budget Ƶ {{ number_format(\App\Services\ShoppingList::suggestedBudget($lines), 0) }}</div>
                     @endif
                 </div>
-                <button class="btn btn-sm btn-outline-primary flex-shrink-0" type="button" data-bs-toggle="collapse" data-bs-target="#list-{{ $formId }}">{{ $isNew ? 'Create' : 'Change' }}</button>
+                @if ($canEdit)<button class="btn btn-sm btn-outline-primary flex-shrink-0" type="button" data-bs-toggle="collapse" data-bs-target="#list-{{ $formId }}">{{ $isNew ? 'Create' : 'Change' }}</button>@endif
             </div>
+            @if ($canEdit)
             <div class="collapse" id="list-{{ $formId }}">
                 <form method="POST" action="{{ $isNew ? route('admin.spending.lists.store') : route('admin.spending.lists.update', $activity) }}" class="card-body">
                     @csrf
@@ -89,6 +91,7 @@
                     <button class="btn btn-primary mt-3">Save</button>
                 </form>
             </div>
+            @endif
         </div>
     @endforeach
 </div>

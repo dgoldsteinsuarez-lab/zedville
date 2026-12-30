@@ -191,7 +191,7 @@ class TalksTest extends TestCase
     {
         $class = SchoolClass::find($this->student('Junior')->grade);
         $level = GradeLevel::where('name', 'Junior')->value('id');
-        $admin = User::factory()->create(['role' => 0]);
+        $admin = User::factory()->create(['role' => 1]);
         $page = route('admin.learning.index', 'talks') . '?level=' . $level;
         $this->actingAs($admin)->withSession(['selected_school' => '1'])->get($page)->assertOk()->assertSee('Language School')->assertSee('The strange call');
         $this->post(route('admin.learning.store', 'talks'), ['classes' => [$class->id], 'activities' => ['learn:talk-party', 'learn:talk-fraud'], 'position' => 'required', 'first' => '2026-12-10', 'last' => '2026-12-31'])

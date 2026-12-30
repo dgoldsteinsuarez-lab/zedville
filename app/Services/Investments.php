@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\AppNotification;
 use App\Models\BankAccount;
+use App\Models\CitySalary;
 use App\Models\InvestmentMove;
 use App\Models\SchoolDomain;
 use App\Models\User;
@@ -225,7 +226,7 @@ class Investments
     public static function room(User $user, ?BankAccount $account = null): array
     {
         $account ??= BankAccount::where('student_id', $user->id)->first();
-        $month = FinancialFreedom::usual($user->id) ?? round(MonthEndPenaltyService::salary() * (1 - config('zedville.emargency_fund_persentage', 20) / 100), 2);
+        $month = FinancialFreedom::usual($user->id) ?? round(CitySalary::of() * (1 - config('zedville.emargency_fund_persentage', 20) / 100), 2);
         $savings = $account ? SavingsLedger::total($account) : 0.0;
         $cost = round(array_sum(array_column(self::held(self::moves($user->id, false)), 'cost')), 2);
         $limit = max(0.0, round(self::SHARE * ($savings + $cost - $month), 2));

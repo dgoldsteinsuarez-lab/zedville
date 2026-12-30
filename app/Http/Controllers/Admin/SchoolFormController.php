@@ -69,7 +69,7 @@ class SchoolFormController extends Controller
         abort_unless($form->state() === 'answered', 404);
 
         $free = function (string $attribute, $value, Closure $fail) {
-            if ($value && User::where('email', $value)->exists()) {
+            if ($value && User::anywhere()->where('email', $value)->exists()) {
                 $fail($value . ' already has an account in Zedville. Leave it empty and give the class its tutor in ' . AdminMap::name('staff') . '.');
             }
         };

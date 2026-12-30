@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -10,6 +11,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class CurriculumAttempt extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['student_id' => 'person'];
+
     protected $fillable = ['item_id', 'student_id', 'score', 'total_questions', 'completed_at'];
 
     protected $casts = [

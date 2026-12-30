@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -10,6 +11,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class InvestmentMove extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['user_id' => 'person'];
+
     protected $fillable = ['user_id', 'practice', 'kind', 'place', 'units', 'price', 'amount', 'cost', 'fee', 'pace', 'period', 'account', 'moved_at'];
 
     protected $casts = [

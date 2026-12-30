@@ -23,7 +23,7 @@
 
 @if (count($templates) === 0)
     <div class="alert alert-warning">
-        No templates exist yet. <a href="{{ url('admin/email-templates/create') }}">Create one first</a>.
+        No templates exist yet. @if (auth()->user()->isOwner())<a href="{{ url('admin/email-templates/create') }}">Create one first</a>.@else The Owner of Zedville writes them. @endif
     </div>
 @else
 <div class="row">
@@ -59,7 +59,7 @@
                     <div class="form-group mab-20">
                         <select class="form-select" name="scope_type" id="scopeType" required>
                             <option value="" disabled selected>Select recipients</option>
-                            <option value="all">All students (every school)</option>
+                            <option value="all">{{ auth()->user()->isOwner() ? 'All students (every school)' : 'All the students of my schools' }}</option>
                             <option value="school">An entire school</option>
                             <option value="grade">A specific grade within a school</option>
                             <option value="selected">Hand-picked students</option>
@@ -81,7 +81,7 @@
                         <select class="form-select" name="scope_grade_id">
                             <option value="" disabled selected>Select a grade</option>
                             @foreach ($grades as $grade)
-                                <option value="{{ $grade->id }}">{{ $grade->name }}</option>
+                                <option value="{{ $grade->id }}">{{ $grade->name }} · {{ $schools->firstWhere('id', $grade->sid)?->school_name ?? 'No school' }}</option>
                             @endforeach
                         </select>
                     </div>

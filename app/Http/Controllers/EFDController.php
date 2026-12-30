@@ -5,6 +5,8 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use App\Services\ParticipationService;
 use App\Models\BankAccount;
+use App\Models\CitySalary;
+use App\Models\ConsumerSurvey;
 use App\Models\DirectDeposite;
 use App\Models\AutoDebitRequest;
 use App\Models\Transaction;
@@ -160,8 +162,7 @@ class EFDController extends Controller
      */
     private function simulatedStatement($user)
     {
-        $salary = (float) (Transaction1::where('user_id', $user->id)->where('category', 'Income')->where('type', 'credit')
-            ->latest('id')->value('amount') ?: config('zedville.monthly_salary', 3950));
+        $salary = ConsumerSurvey::salaryFor($user->id);
 
         // Mixed order, like a real statement - grouped by column it would
         // give the answers away.
@@ -256,9 +257,8 @@ class EFDController extends Controller
         $bankAccount = BankAccount::where('student_id', $user->id)->first();
         $isBankAccountOpen = $bankAccount !== null;
         //Emmargency Fund
-        $salaryamount = config('zedville.monthly_salary', 3950);
         $emmsavingsPct = 20;
-        $emmsavingsAmount = round($salaryamount * ($emmsavingsPct / 100), 2);
+        $emmsavingsAmount = round(CitySalary::of() * ($emmsavingsPct / 100), 2);
         // The fund's own interest and movements (bank review, 2026-10-29: this read
         // the current account's balance from the opening line, and listed only
         // the opening deposit - not the monthly 20%, moves in and out, interest).
@@ -682,10 +682,7 @@ class EFDController extends Controller
     public function main_hall()
     {
         $user = Auth::user();
-        $gradeId = optional($user->gradeRelation)->grade_id;
-
-        $cityName = CityProposal::current('name', $gradeId) ?? 'Zedville';
-        $cityQuote = CityProposal::current('quote', $gradeId);
+        $cityQuote = CityProposal::quote($user);
 
         // the same mood as on the City Mood page (Daniel, 2026-12-24)
         $asksMood = \App\Services\CityMood::asks($user);
@@ -695,7 +692,7 @@ class EFDController extends Controller
         $city = app(\App\Services\CityBulletin::class);
         \App\Services\CityReferendums::openDue($user->gradeRelation);
 
-        return view('education.city-hall.main-hall', compact('cityName', 'cityQuote', 'cityMood', 'asksMood') + [
+        return view('education.city-hall.main-hall', compact('cityQuote', 'cityMood', 'asksMood') + [
             'bulletin' => $city->for($user),
             'agenda' => $city->agenda($user),
             'newPosts' => $city->newPosts(),
@@ -778,12 +775,8 @@ class EFDController extends Controller
             ->orderBy('id', 'DESC')
             ->get();
 
-        $topic = request('topic'); // 'city-name' | 'city-quote' - deep-linked from main-hall.blade.php
-
-        $myCityProposals = CityProposal::where('proposed_by', $studentId)
-            ->where('status', 'pending')
-            ->get()
-            ->keyBy('type');
+        $cityQuote = CityProposal::quote(Auth::user());
+        $myQuote = CityProposal::where('proposed_by', $studentId)->where('status', 'pending')->value('value');
 
         return view(
             'education.city-hall.civic-chamber',
@@ -797,31 +790,30 @@ class EFDController extends Controller
                 'unthought',
                 'activePetitions',
                 'pastPetitions',
-                'topic',
-                'myCityProposals'
+                'cityQuote',
+                'myQuote'
             )
         );
     }
 
     /**
-     * Admin Roles & Permissions doc §2.4: students "Propose a city name and
-     * city quote." One pending proposal per type per student at a time -
-     * the Tutor approves/rejects via Admin\CivicChamberController, matching
-     * the same submit-as-student / approve-as-staff split petitions use.
+     * A student proposes a quote for the city (App\Models\CityProposal), one
+     * at a time; the Tutor answers it in Admin\CivicChamberController, as
+     * with the petitions.
      */
     public function submitCityProposal(Request $request)
     {
         $data = $request->validate([
-            'type' => 'required|in:name,quote',
-            'value' => 'required|string|max:255',
+            'value' => 'required|string|max:' . CityProposal::LONGEST,
         ]);
+        $quote = CityProposal::clean($data['value']);
+        abort_if($quote === '', 422);
 
         $student = Auth::user();
         $gradeId = optional($student->gradeRelation)->grade_id;
         abort_unless($gradeId, 422, __('cityhall.server.no_class'));
 
         $alreadyPending = CityProposal::where('proposed_by', $student->id)
-            ->where('type', $data['type'])
             ->where('status', 'pending')
             ->exists();
 
@@ -835,8 +827,8 @@ class EFDController extends Controller
         CityProposal::create([
             'sid' => $student->sid,
             'grade_id' => $gradeId,
-            'type' => $data['type'],
-            'value' => $data['value'],
+            'type' => 'quote',
+            'value' => $quote,
             'proposed_by' => $student->id,
             'status' => 'pending',
         ]);

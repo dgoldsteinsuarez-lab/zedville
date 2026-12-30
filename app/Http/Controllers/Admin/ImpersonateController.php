@@ -18,7 +18,9 @@ use Illuminate\Support\Facades\DB;
  * logging in as a real user of that role shows its exact real rights with
  * no separate permission layer to build or keep in sync.
  *
- * Who may look as whom is in may(): the Super Admin as anyone; since 2026-12-22 the
+ * Who may look as whom is in may(): the Owner as anyone; a Super Admin as the people of
+ * their schools (2026-12-30; nobody as a Super Admin: the Owner enters their account,
+ * Admin\SuperAdminController); since 2026-12-22 the
  * School Admin (Daniel: "tener acceso a la plataforma de Tutor y Estudiante") as the
  * tutors and students of their own school; since 2026-12-26 a tutor ("el tutor es
  * importante y él ve todo") as the students of their own classes. Read-only for all
@@ -37,7 +39,7 @@ class ImpersonateController extends Controller
         $viewer = Auth::user();
         abort_unless(self::may($viewer, $user), 403);
         abort_if(session()->has('impersonator_id'), 403, 'Already viewing as someone else - return to your own account first.');
-        abort_if($user->isSuperAdmin(), 403, 'Cannot view as another Super Admin.');
+        abort_if($user->isSuperAdmin(), 403, 'Cannot view as a Super Admin.');
 
         $impersonatorId = Auth::id();
 
@@ -62,9 +64,13 @@ class ImpersonateController extends Controller
             return $user->isStudent() && $viewer->canManageStudent($user->id);
         }
 
-        return $viewer->isSuperAdmin() || ($viewer->isSchoolAdmin()
+        if ($viewer->isSuperAdmin()) {
+            return $viewer->isOwner() || $viewer->schools()->whereKey((int) $user->sid)->exists();
+        }
+
+        return $viewer->isSchoolAdmin()
             && ($user->isTutor() || $user->isStudent())
-            && (string) $viewer->sid !== '' && (string) $user->sid === (string) $viewer->sid);
+            && (string) $viewer->sid !== '' && (string) $user->sid === (string) $viewer->sid;
     }
 
     public function stop()

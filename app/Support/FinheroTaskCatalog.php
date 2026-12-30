@@ -104,6 +104,9 @@ class FinheroTaskCatalog
         return self::PISA[$key] ?? null;
     }
 
+    /** The tasks with a salary in their exercise: the others don't use one. */
+    public const WITH_SALARY = ['task_1', 'task_2', 'task_3', 'task_4'];
+
     /** The tasks for what the PISA questions ask (Finhero\Pisa, 2026-11-15): a group of their own in the list. */
     public const PISA_TASKS = ['task_19', 'task_32', 'task_20', 'task_21', 'task_22', 'task_23', 'task_24', 'task_25', 'task_26', 'task_27', 'task_28', 'task_29', 'task_30'];
 

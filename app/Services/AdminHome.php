@@ -16,6 +16,7 @@ use App\Models\SchoolMonthSetting;
 use App\Models\User;
 use App\Support\AdminMap;
 use App\Support\Level;
+use App\Support\Reach;
 use App\Support\SchoolYear;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -27,7 +28,7 @@ use Illuminate\Support\Facades\DB;
  */
 class AdminHome
 {
-    /** What people usually come to do, by role: [page of the map, said without knowing the page, the rest of its address]. */
+    /** What people usually come to do, by role (the Owner's, in a school, as a Super Admin's): [page of the map, said without knowing the page, the rest of its address]. */
     private const TASKS = [
         'super' => [
             ['register', 'Register students'], ['calendar', 'Give a class an activity', '?add=1'], ['calendar', 'See what each class has to do'],
@@ -49,7 +50,7 @@ class AdminHome
     /** @return Collection<int, object> {name, where, url, blank, icon, colour} */
     public static function tasks(User $user): Collection
     {
-        return collect(self::TASKS[AdminMap::role($user)])->map(function ($task) use ($user) {
+        return collect(self::TASKS[$user->isSuperAdmin() ? 'super' : AdminMap::role($user)])->map(function ($task) use ($user) {
             $page = AdminMap::page($task[0], $user);
 
             return (object) ['name' => $task[1], 'where' => AdminMap::path($task[0], $user), 'what' => $page->what, 'url' => $page->url . ($task[2] ?? ''),
@@ -58,8 +59,8 @@ class AdminHome
     }
 
     /**
-     * What waits for this person: forms answered, petitions and proposals without an answer. For the Dashboard, the bell at the
-     * top and the numbers of the menu, so it is asked once on each page.
+     * What waits for this person: forms answered, petitions and proposals without an answer (of the Owner, only those that no
+     * Super Admin has to answer). For the Dashboard, the bell at the top and the numbers of the menu, so it is asked once on each page.
      *
      * @return Collection<string, object> page of the map => {count, text, url, button}
      */
@@ -76,25 +77,31 @@ class AdminHome
     private static function look(User $user): Collection
     {
         $waiting = collect();
-        if ($user->isSuperAdmin() && ($forms = SchoolForm::toSetUp()->latest('sent_at')->get(['id', 'name']))->isNotEmpty()) {
+        // a form is of whoever made its link
+        $forms = !$user->isSuperAdmin() ? collect() : SchoolForm::toSetUp()
+            ->when($user->isOwner(), fn ($q) => $q->where(fn ($q) => $q->whereNull('created_by')->orWhereNotIn('created_by', User::where('role', User::ROLE_SUPER_ADMIN)->select('id'))))
+            ->latest('sent_at')->get(['id', 'name']);
+        if ($forms->isNotEmpty()) {
             $one = $forms->count() === 1;
             $waiting['forms'] = (object) ['count' => $forms->count(), 'text' => $forms->pluck('name')->implode(', ') . ($one ? ' has' : ' have') . ' answered the school form.',
                 'url' => $one ? route('admin.school-forms.show', $forms->first()->id) : route('admin.school-forms.index'), 'button' => 'See the answers'];
         }
-        if (AdminMap::page('petitions', $user)?->look === false && $some = Petition::seenBy($user)->where('status', 'pending')->count()) {
+        // both lists show the school that is open: what waits can be in another one
+        $all = $user->isSuperAdmin() && session('selected_school') ? ['all' => 1] : [];
+        if (AdminMap::page('petitions', $user)?->look === false && $some = Reach::waiting(Petition::seenBy($user), $user)->where('status', 'pending')->count()) {
             $waiting['petitions'] = (object) ['count' => $some, 'text' => $some === 1 ? 'One petition of the students waits for your answer.' : $some . ' petitions of the students wait for your answer.',
-                'url' => route('admin.petition.index'), 'button' => 'Read ' . ($some === 1 ? 'it' : 'them')];
+                'url' => route('admin.petition.index', $all), 'button' => 'Read ' . ($some === 1 ? 'it' : 'them')];
         }
-        if (AdminMap::page('proposals', $user)?->look === false && $some = CityProposal::seenBy($user)->where('status', 'pending')->count()) {
-            $waiting['proposals'] = (object) ['count' => $some, 'text' => $some === 1 ? 'The students have proposed a name or a quote for their city.' : 'The students have proposed ' . $some . ' names and quotes for their city.',
-                'url' => route('admin.city-proposals.index'), 'button' => 'Choose'];
+        if (AdminMap::page('proposals', $user)?->look === false && $some = Reach::waiting(CityProposal::seenBy($user), $user)->where('status', 'pending')->count()) {
+            $waiting['proposals'] = (object) ['count' => $some, 'text' => $some === 1 ? 'A student has proposed a quote for the city.' : 'The students have proposed ' . $some . ' quotes for the city.',
+                'url' => route('admin.city-proposals.index', $all), 'button' => 'Choose'];
         }
 
         return $waiting;
     }
 
     /**
-     * What Zedville itself needs once, for every school, before real students come in: only what is missing.
+     * What Zedville itself needs once, for every school, before real students come in: only what is missing. It is the Owner's.
      *
      * @return Collection<int, object> {name, text, url, button}
      */
@@ -179,8 +186,8 @@ class AdminHome
 
     /**
      * The classes of a school (of a tutor, only theirs) by grade, each with its grade and level, its tutors, how many students
-     * it has and this month: `plan` of the Automation, how many `activities`, and `away`, why it has none, when it hasn't begun or
-     * is on holiday.
+     * it has and this month: `plan` of the Automation (or `begins`, the month it is going to have it from), how many `activities`,
+     * and `away`, why it has none, when it hasn't begun or is on holiday.
      *
      * @return Collection<int, SchoolClass>
      */
@@ -191,24 +198,46 @@ class AdminHome
             ->sortBy(fn ($class) => sprintf('%03d %s %s', $class->grade?->level?->sort_order ?? 999, $class->grade?->name, $class->name), SORT_NATURAL)->values();
         $ids = $classes->pluck('id');
         $plans = ClassSpendingMonth::whereIn('class_id', $ids)->where('month', now()->format('Y-m'))->pluck('plan', 'class_id');
+        $next = ClassSpendingMonth::whereIn('class_id', $ids)->where('month', '>', now()->format('Y-m'))->selectRaw('class_id, min(month) as first')->groupBy('class_id')->pluck('first', 'class_id');
         $given = DB::table('calendar_events')->whereIn('classId', $ids->map(fn ($id) => (string) $id)->all())
             ->where('start', '<=', now()->endOfMonth())->where('end', '>', now()->startOfMonth())->get(['title', 'classId'])
             // a notice isn't an activity, and a referendum opens by itself
             ->reject(fn ($event) => CalendarSync::isNotice($event) || ReferendumActivity::is($event->title))->countBy('classId');
 
-        return $classes->each(function ($class) use ($plans, $given) {
+        return $classes->each(function ($class) use ($plans, $next, $given) {
             $class->plan = $plans[$class->id] ?? null;
+            $class->begins = !$class->plan && isset($next[$class->id]) ? Carbon::parse($next[$class->id] . '-01')->format('F') : null;
             $class->activities = $given[$class->id] ?? 0;
             $class->away = $class->first_month && $class->first_month > now()->format('Y-m') ? 'Begins in ' . Carbon::parse($class->first_month . '-01')->format('F')
                 : (!$class->activities && SchoolCalendar::monthOff($class, Carbon::now()) ? 'Holidays' : null);
         });
     }
 
-    /** Every school, to choose one: with its classes, its students and how much it still needs. */
+    /**
+     * The Super Admins, each with their schools and how many students those have (Daniel, 2026-12-30: "my Dashboard only shows the
+     * superadmin name and schools"). Only the Owner asks for them.
+     */
+    public static function superAdmins(): Collection
+    {
+        $students = self::students();
+
+        return User::where('role', User::ROLE_SUPER_ADMIN)->with('schools')->orderBy('name')->get()->each(function ($admin) use ($students) {
+            $admin->setRelation('schools', SchoolDomain::inOrder($admin->schools));
+            $admin->students = (int) $admin->schools->sum(fn ($school) => (int) ($students[$school->id] ?? 0));
+        });
+    }
+
+    /** @return Collection<string, int> school => how many students it has */
+    private static function students(): Collection
+    {
+        return User::where('role', 4)->whereNotNull('sid')->selectRaw('sid, count(*) as n')->groupBy('sid')->pluck('n', 'sid');
+    }
+
+    /** The schools to choose one from: with their classes, their students and how much each still needs. The Owner's, those without a Super Admin. */
     public static function schools(User $user): Collection
     {
-        $schools = SchoolDomain::orderBy('school_name')->get();
-        $students = User::where('role', 4)->whereNotNull('sid')->selectRaw('sid, count(*) as n')->groupBy('sid')->pluck('n', 'sid');
+        $schools = SchoolDomain::inOrder(SchoolDomain::when($user->isOwner(), fn ($q) => $q->whereNull('super_admin_id'))->get());
+        $students = self::students();
 
         return $schools->each(function ($school) use ($user, $students, $schools) {
             $school->students = (int) ($students[$school->id] ?? 0);
@@ -219,12 +248,21 @@ class AdminHome
         });
     }
 
-    /** The students and the classes a search finds, for whoever may open them. @return array<int, array{n: string, s: string, u: string}> */
+    /**
+     * The students and the classes a search finds, for whoever may open them; for whoever has more than one school, the schools too,
+     * and for the Owner the Super Admins. @return array<int, array{n: string, s: string, u: string}>
+     */
     public static function find(User $user, string $words, int $most = 6): array
     {
         $like = '%' . addcslashes($words, '%_\\') . '%';
         $school = $user->isSuperAdmin() ? session('selected_school') : $user->sid;
         $own = $user->isTutor() ? $user->tutoredClasses()->pluck('classes.id') : null;
+
+        $schools = !$user->isSuperAdmin() ? collect() : SchoolDomain::with('superAdmin:id,name')
+            ->where(fn ($q) => $q->where('school_name', 'like', $like)->orWhere('school_code', 'like', $like))->orderBy('school_name')->limit(4)->get()
+            ->map(fn ($one) => ['n' => $one->school_name, 's' => 'School' . ($user->isOwner() && $one->superAdmin ? ' of ' . $one->superAdmin->name : '') . ' · open it', 'u' => url('admin/dashboard') . '?school=' . $one->id]);
+        $admins = !$user->isOwner() ? collect() : User::where('role', User::ROLE_SUPER_ADMIN)->where(fn ($q) => $q->where('name', 'like', $like)->orWhere('email', 'like', $like))
+            ->orderBy('name')->limit(3)->get(['id', 'name', 'email'])->map(fn ($one) => ['n' => $one->name, 's' => 'Super Admin · ' . $one->email, 'u' => url('admin/super-admins') . '#admin-' . $one->id]);
 
         $classes = SchoolClass::with('grade')->when($school, fn ($q) => $q->where('sid', $school))->when($own, fn ($q) => $q->whereIn('id', $own))
             ->where('name', 'like', $like)->orderBy('name')->limit(3)->get()
@@ -240,6 +278,6 @@ class AdminHome
                 's' => $student->gradeRelation ? 'Student of ' . $student->gradeRelation->full_name : 'Student without a class',
                 'u' => url($user->isTutor() ? 'admin/my-students/' . $student->id : 'admin/student/details/' . $student->id)]);
 
-        return $classes->concat($students)->concat($all)->values()->all();
+        return $admins->concat($schools)->concat($classes)->concat($students)->concat($all)->values()->all();
     }
 }

@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
  * should have a justification and be explained, including a chart"; "some above
  * 5%, and they should see their buying power"). In the level's second month the
  * Zedville Statistics Office publishes its price index: 5% up on average (INDEX,
- * like Spain in 2026), and the salary stays the same all year. Not everything
+ * like Spain in 2026), and the salary doesn't go up with prices. Not everything
  * rises the same (GROUPS): a drought spoiled the harvest (fruit, vegetables,
  * olives) and gas got dearer (electricity, transport); internet has a
  * fixed-price contract and electronics get cheaper. Weighted by what a typical

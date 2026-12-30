@@ -89,7 +89,7 @@
                 <h2 class="st-h" id="zsc-share">{{ __('savings_check.share_q') }}</h2>
                 <div class="zsc-slide"><input type="range" class="st-range" min="0" max="{{ count($check['shares']) - 1 }}" step="1" x-model.number="at" aria-labelledby="zsc-share" :aria-valuetext="mine.says"><output x-text="mine.says"></output></div>
                 <dl class="zsc-sum">
-                    <dt>{{ __('savings_check.sum.salary') }}</dt><dd>{{ zeds(\App\Services\MonthEndPenaltyService::salary()) }}</dd>
+                    <dt>{{ __('savings_check.sum.salary') }}</dt><dd>{{ zeds(\App\Models\CitySalary::of()) }}</dd>
                     <dt>{{ __('savings_check.sum.aside') }}</dt><dd x-text="mine.aside"></dd>
                     @if ($usual !== null)<dt>{{ __('savings_check.sum.usual') }}</dt><dd>−{{ zeds($usual) }}</dd>@endif
                     <dt class="is-total"><span x-show="!mine.short">{{ __('savings_check.sum.' . ($usual === null ? 'rest' : 'left')) }}</span><span x-show="mine.short" x-cloak>{{ __('savings_check.sum.short') }}</span></dt><dd class="is-total" :class="{ 'is-short': mine.short }" x-text="mine.left"></dd>

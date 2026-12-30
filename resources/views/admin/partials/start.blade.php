@@ -2,9 +2,14 @@
      Dashboard until it is closed ($closable), and always at the top of Help. --}}
 @php
     $points = [
+        'owner' => [
+            ['The schools', 'Choose one at the top of the screen, whoever looks after it. From then on you see its classes and its students.'],
+            ['The Super Admins', 'Each one looks after the schools you give them, and sees only those. What is the same for every school, only you change.'],
+            ['The search box', 'You don\'t know where something is? Write it at the top in your own words: «holidays», «new student», or the name of a school.'],
+        ],
         'super' => [
-            ['The school', 'Choose it at the top of the screen. From then on you see its classes and its students.'],
-            ['The menu', 'First the schools and their students; then what a class can be given, level by level; last, what is the same for every school.'],
+            ['Your schools', 'Choose one at the top of the screen. From then on you see its classes and its students.'],
+            ['The menu', 'First the schools and their students; then what a class can be given, level by level.'],
             ['The search box', 'You don\'t know where something is? Write it at the top in your own words: «holidays», «new student», «fine».'],
         ],
         'school' => [

@@ -7,6 +7,7 @@ use App\Models\GradeLevel;
 use App\Models\SchoolDomain;
 use App\Models\SchoolForm;
 use App\Services\AdminHome;
+use App\Services\ClassMonths;
 use App\Support\AdminHelp;
 use App\Support\AdminMap;
 use Illuminate\Http\Request;
@@ -30,6 +31,7 @@ class AdminGuideController extends Controller
         $school = SchoolDomain::find(session('selected_school'));
         // as the home page tells it (auth/partials/login-levels)
         $months = (int) config('zedville.turn_months.' . $level->sort_order, 1);
+        $classes = $school ? AdminHome::classes((int) $school->id, $user)->filter(fn ($class) => (int) optional($class->grade)->grade_level_id === (int) $level->id)->values() : collect();
         $about = ($key = array_search((int) $level->sort_order, SchoolForm::LEVELS, true)) ? __('login.levels.items.' . $key, ['years' => round(10 * $months / 12)], 'en') : null;
 
         return view('admin.level', [
@@ -39,7 +41,9 @@ class AdminGuideController extends Controller
             'group' => AdminMap::level($level, $user),
             'school' => $school?->id,
             'schoolName' => $school?->school_name,
-            'classes' => $school ? AdminHome::classes((int) $school->id, $user)->filter(fn ($class) => (int) optional($class->grade)->grade_level_id === (int) $level->id)->values() : collect(),
+            'classes' => $classes,
+            // what each one has this month and the next ones, the Automation's included (Daniel, 2026-12-30)
+            'months' => ClassMonths::of($classes),
         ]);
     }
 

@@ -50,6 +50,21 @@ window.zvSaved = (response) => response.ok ? response.json() : response.json().c
     const drops = Array.from(document.querySelectorAll('.zvt-drop'));
     const drop = (one, yes) => { const button = one.querySelector('[aria-controls]'); document.getElementById(button.getAttribute('aria-controls')).hidden = !yes; button.setAttribute('aria-expanded', yes); };
     const closeDrops = (but) => drops.forEach((one) => one !== but && drop(one, false));
+    // many schools, at the top or in a page that asks which one: only those with what is written; Enter opens the first one left
+    document.querySelectorAll('.zvt-filter').forEach((filter) => {
+        const list = filter.parentElement.querySelector('.zvt-list, .zvd-schools');
+        filter.addEventListener('input', () => {
+            const words = plain(filter.value.trim());
+            // by its name, not by how many classes it has
+            list.querySelectorAll('button').forEach((one) => { one.hidden = !plain((one.querySelector('b') || one).textContent).includes(words); });
+            list.querySelectorAll(':scope > div').forEach((of) => { of.hidden = !of.querySelector('button:not([hidden])'); });
+        });
+        filter.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            list.querySelector('button:not([hidden])')?.click();
+        });
+    });
     drops.forEach((one) => one.querySelector('[aria-controls]').addEventListener('click', (e) => { closeDrops(one); drop(one, e.currentTarget.getAttribute('aria-expanded') !== 'true'); }));
 
     // ── The search box: the pages and the questions of Help are looked for here; the students and the classes, by the server ──
@@ -159,6 +174,66 @@ window.zvSaved = (response) => response.ok ? response.json() : response.json().c
         over.forEach((row) => { row.hidden = true; });
         button.addEventListener('click', () => { over.forEach((row) => { row.hidden = false; }); button.remove(); });
         (table.closest('.table-responsive') || table).after(button);
+    });
+
+    // ── What a class has already, month by month, with what the Automation will give it (Daniel, 2026-12-30): under each form that
+    //    gives something, for the class or the grade chosen in it and in the month of its last day, the one it counts in (admin/partials/class-months) ──
+    const openMonth = (part, month) => {
+        const picks = Array.from(part.querySelectorAll('[data-month]'));
+        if (!picks.length) return;
+        const last = picks[picks.length - 1], on = picks.find((pick) => pick.dataset.month === month) || (month > last.dataset.month ? last : picks[0]);
+        picks.forEach((pick) => pick.setAttribute('aria-pressed', pick === on));
+        part.querySelectorAll('[data-month-of]').forEach((one) => { one.hidden = one.dataset.monthOf !== on.dataset.month; });
+    };
+    document.addEventListener('click', (e) => {
+        const pick = e.target.closest('.zv-months [data-month]');
+        if (pick) openMonth(pick.closest('.zv-months'), pick.dataset.month);
+        // on the page of a level: one of its classes, and pressed again all of them
+        const one = e.target.closest('[data-months-of]'), box = one && document.getElementById('levelHas');
+        if (box) {
+            const all = Array.from(document.querySelectorAll('[data-months-of]')), only = one.getAttribute('aria-pressed') !== 'true';
+            all.forEach((button) => button.setAttribute('aria-pressed', only && button === one));
+            window.zvClassMonths(box, 'class=' + (only ? [one] : all).map((button) => button.dataset.monthsOf).join(','), box.querySelector('[data-month][aria-pressed="true"]')?.dataset.month || '')
+                .then(() => box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+        }
+    });
+    // in the lists to choose from, the months in which the Automation gives each thing, so that nothing is given twice by mistake
+    const sayAutomatic = (where, given) => where.querySelectorAll('[data-gives]').forEach((one) => {
+        const text = given[one.dataset.gives] ? 'Automation: ' + given[one.dataset.gives].join(', ') : '';
+        if (one.tagName === 'OPTION') {
+            one.dataset.plain = one.dataset.plain || one.textContent.trim();
+            one.textContent = one.dataset.plain + (text ? ' (' + text + ')' : '');
+        } else {
+            one.querySelector('.zv-gives')?.remove();
+            if (text) one.append(make('i', 'zv-tag zv-tag--amber zv-gives', text));
+        }
+    });
+    /** Fills one of these boxes; the answer says what the Automation gives in each month, or null when another class was chosen meanwhile. */
+    window.zvClassMonths = (box, query, month) => {
+        box.dataset.asked = query;
+        if (!query) { box.hidden = true; box.replaceChildren(); return Promise.resolve({}); }
+        return fetch(box.dataset.classMonths + '?' + query + '&month=' + month, { headers: { Accept: 'text/html' } }).then((reply) => reply.ok ? reply.text() : '').catch(() => '').then((html) => {
+            if (box.dataset.asked !== query) return null;
+            box.innerHTML = html; box.hidden = !html.trim();
+            return JSON.parse(box.querySelector('[data-automatic]')?.dataset.automatic || '{}');
+        });
+    };
+    document.querySelectorAll('form [data-class-months]').forEach((box) => {
+        const form = box.closest('form'), last = form.querySelector('[name="end_date"], [name="last"]');
+        const month = () => (last?.value || '').slice(0, 7);
+        const chosen = (name) => form.querySelector('[name="' + name + '"]')?.value || '';
+        const asked = () => {
+            const ticked = Array.from(form.querySelectorAll('[name="classes[]"]:checked'), (one) => one.value);
+            const one = ticked.join(',') || chosen('classId') || chosen('cid');
+            if (/^[\d,]+$/.test(one)) return 'class=' + one;
+            return /^\d+$/.test(chosen('grade_id')) ? 'grade=' + chosen('grade_id') : ([one, chosen('grade_id')].includes('school') ? 'every=1' : '');
+        };
+        const look = () => {
+            const query = asked();
+            if (query !== (box.dataset.asked || '')) window.zvClassMonths(box, query, month()).then((given) => given && sayAutomatic(form.closest('[data-gives-in]') || form, given));
+        };
+        form.addEventListener('change', (e) => { e.target.type === 'date' ? openMonth(box, month()) : look(); });
+        look();
     });
 
     // the class chosen before coming here (?class=6, from «+ Add activity» in the Calendar): already chosen in the forms that

@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\CitySalary;
 use App\Models\Emergency;
 use App\Models\Fraud;
 use App\Models\Mailbox;
@@ -148,7 +149,7 @@ class FraudService
     {
         $pct = Activities::random('fraud_loss:' . $fraud->id, (int) $fraud->user_id)->between(self::LOSS_MIN, self::LOSS_MAX);
 
-        return round(MonthEndPenaltyService::salary() * $pct / 100 / 10) * 10;
+        return round(CitySalary::of() * $pct / 100 / 10) * 10;
     }
 
     /**

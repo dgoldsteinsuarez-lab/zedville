@@ -187,10 +187,21 @@ return [
         'what' => "L'Office statistique de Zedville a publié son indice des prix : depuis :month, ce que nous achetons coûte en moyenne :index de plus.",
         'what_hy' => "Depuis :month, les prix de Zedville ont augmenté de :index en moyenne.",
         'why' => "Une sécheresse a abîmé la récolte de fruits, de légumes et d'olives, et le gaz, qui produit une partie de l'électricité, est plus cher. Tout n'augmente pas autant : l'huile augmente de :oil, Internet ne change pas et l'électronique baisse même.",
-        'you' => "Ton salaire n'augmente pas cette année scolaire. Tes factures et tes courses du mois passent de :before à :after : :extra de plus chaque mois.",
-        'you_hy' => "Ton salaire n'augmente pas. Tes factures et tes courses : de :before à :after par mois.",
+        'you' => "Ton salaire n'augmente pas avec les prix. Tes factures et tes courses du mois passent de :before à :after : :extra de plus chaque mois.",
+        'you_hy' => "Ton salaire n'augmente pas avec les prix. Tes factures et tes courses : de :before à :after par mois.",
         'next' => "Regarde ce qui a augmenté, et de combien, à l'Office statistique :",
         'link' => "Voir les nouveaux prix",
+    ],
+    // On the first payday with another salary (App\Services\NewSalary)
+    'new-salary' => [
+        'subject' => "Ton salaire a changé",
+        'what' => "Depuis :month, ton salaire est de :after par mois. Jusqu'à présent, il était de :before.",
+        'why' => "La mairie revoit le salaire de temps en temps, comme beaucoup d'entreprises le font une fois par an.",
+        'more' => "Cela fait :extra de plus chaque mois. Avant de t'habituer à les dépenser, décide combien tu vas épargner.",
+        'more_hy' => "Cela fait :extra de plus chaque mois.",
+        'less' => "Cela fait :extra de moins chaque mois. Cherche les dépenses que tu peux réduire : le plan du mois, tes achats ou le transport.",
+        'less_hy' => "Cela fait :extra de moins chaque mois.",
+        'link' => "Voir mon compte",
     ],
     // The Intermediate's third month: the bank's letter and Zed Directo's (App\Services\ZedDirecto::announce)
     'rates-up' => [

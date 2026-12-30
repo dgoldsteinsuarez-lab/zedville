@@ -54,6 +54,7 @@
                                 <th>Country and time zone</th>
                                 <th>School year</th>
                                 <th>E-mails end in</th>
+                                @if (auth()->user()->isOwner())<th>Looks after it</th>@endif
                                 <th></th>
                             </tr>
                         </thead>
@@ -66,6 +67,7 @@
                                 <td valign="middle">@if ($year?->start_month && $year?->end_month){{ $name($year->start_month) }} – {{ $name($year->end_month) }}@else<span class="badge bg-warning text-dark">{{ $year?->start_month ? 'From ' . $name($year->start_month) . ', last month missing' : 'Missing' }}</span>@endif
                                     <div><a class="small" href="{{ route('admin.school-month-settings', ['school' => $domain->id]) }}">Months and holidays</a></div></td>
                                 <td valign="middle">{{ $domain->school_domain}}</td>
+                                @if (auth()->user()->isOwner())<td valign="middle">{{ $domain->superAdmin?->name ?? 'You' }}<div><a class="small" href="{{ route('admin.super-admins.index') }}#{{ $domain->super_admin_id ? 'admin-' . $domain->super_admin_id : 'schools' }}">{{ $domain->super_admin_id ? 'Their account' : 'Give it to a Super Admin' }}</a></div></td>@endif
                                 <td valign="middle">
                                     <div class="actionBtns d-flex align-items-center justify-content-end">
                                         <a href="#" class="btn btn-sm btn-outline-primary me-2 edit-role-btn" data-bs-toggle="modal" data-bs-target="#editmodel" data-id="{{ $domain->id }}" data-school_name="{{ $domain->school_name }}" data-school_code="{{ $domain->school_code }}" data-school_phone="{{ $domain->school_phone }}" data-country_region="{{ $domain->country_region }}" data-timezone="{{ $domain->timezone }}" data-start_month="{{ $year?->start_month }}" data-end_month="{{ $year?->end_month }}" data-mood="{{ $domain->mood }}" data-investments="{{ (int) $domain->investments }}" data-school_domain="{{ $domain->school_domain }}">Edit</a>    

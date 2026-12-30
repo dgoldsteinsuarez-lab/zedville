@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use App\Support\AutomationCourses;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 /**
@@ -13,6 +16,17 @@ use Illuminate\Support\Str;
  */
 class SchoolForm extends Model
 {
+    use OfASchool;
+
+    /** Until it has a school, a form is of whoever made the link; from then on, of whoever looks after the school. */
+    public const REACH = ['school_id' => 'school', 'created_by' => 'mine'];
+
+    protected static function within(Builder $query, array $schools): void
+    {
+        $query->whereIn('school_forms.school_id', $schools)
+            ->orWhere(fn ($q) => $q->whereNull('school_forms.school_id')->where('school_forms.created_by', Auth::id()));
+    }
+
     /** The levels a class can ask for => their order (grade_levels.sort_order). */
     public const LEVELS = ['junior' => 1, 'rookie' => 2, 'intermediate' => 3, 'advance' => 4, 'economist' => 5];
 

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\BankAccount;
+use App\Models\CitySalary;
 use App\Models\InvestmentMove;
 use App\Models\SavingsTransaction;
 use App\Models\User;
@@ -49,7 +50,7 @@ class SaverService
             ->whereBetween('moved_at', [$month->copy()->startOfMonth(), $month->copy()->endOfMonth()])->get(['kind', 'cost']);
         $amount = round($rows->sum(fn ($t) => $t->type === 'credit' ? (float) $t->amount : -(float) $t->amount)
             + $invested->sum(fn ($move) => $move->kind === 'buy' ? $move->cost : -$move->cost), 2);
-        $salary = MonthEndPenaltyService::salary();
+        $salary = CitySalary::of($month);
 
         return ['amount' => $amount, 'percent' => $salary > 0 ? round($amount / $salary * 100, 1) : 0.0];
     }
@@ -75,9 +76,8 @@ class SaverService
             $own = $saved->get($row->user_id) ?? collect();
             $saved->put($row->user_id, $own->put($row->month, (float) $own->get($row->month, 0) + (float) $row->amount));
         }
-        $salary = MonthEndPenaltyService::salary();
 
-        return $ids->mapWithKeys(function ($id) use ($opened, $saved, $first, $salary) {
+        return $ids->mapWithKeys(function ($id) use ($opened, $saved, $first) {
             if (!$opened->has($id)) {
                 return [$id => []];
             }
@@ -88,6 +88,7 @@ class SaverService
             for ($month = max($from, $first->format('Y-m')), $now = now()->format('Y-m'); $month <= $now; $month = $at->copy()->addMonthNoOverflow()->format('Y-m')) {
                 $at = Carbon::createFromFormat('!Y-m', $month);
                 $amount = round((float) ($own[$month] ?? 0), 2);
+                $salary = CitySalary::of($at);
                 $months[] = ['month' => $at, 'amount' => $amount, 'percent' => $salary > 0 ? round($amount / $salary * 100, 1) : 0.0];
             }
 

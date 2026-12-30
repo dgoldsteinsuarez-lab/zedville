@@ -21,7 +21,8 @@ use Illuminate\Support\Collection;
 class AdminMap
 {
     /**
-     * key => [name, address, who (super, school, tutor), what it is for, other words to find it by].
+     * key => [name, address, who (owner, super, school, tutor), what it is for, other words to find it by]. What a Super Admin has,
+     * the Owner has too; what is the same for every school is only the Owner's (Daniel, 2026-12-30; User::ROLE_OWNER, routes/admin.php).
      * `from` and `to` are the levels a page of the levels is for (`learning`: as LearningActivityController says); `later`, what
      * it is for from the Intermediate on, when that isn't the same; `on`, the addresses that belong to it instead of what hangs
      * from its own; `tabs`, those that are the page itself in another tab; `blank`, that it opens in a page of its own.
@@ -29,9 +30,11 @@ class AdminMap
     private const PAGES = [
         'dashboard' => ['Dashboard', 'admin/dashboard', 'super school tutor', 'What is still to do, your classes and the everyday tasks.', 'home start inicio portada Startseite accueil'],
 
+        'supers' => ['Super Admins', 'admin/super-admins', 'owner', 'Each one looks after the schools you give them, and sees no others. Here you make their accounts, choose their schools, give them their password and enter their account.', 'super admin administrator owner give schools new account password colaborador repartir colegios contraseña dueño Verwalter administrateur'],
+
         // the school and its classes
         'forms' => ['School forms', 'admin/school-forms', 'super', 'A new school answers its form, and with one button you make the school, its classes and its tutors from it.', 'new school questionnaire link colegio nuevo formulario escuela Formular formulaire'],
-        'schools' => ['Schools', 'admin/school-domain', 'super', 'Every school: its name and code, the ending of its students\' e-mails, its time zone, and whether it has the question about the mood and the investments.', 'school domain add school mood investments colegio escuela dominio zona horaria Schule école'],
+        'schools' => ['Schools', 'admin/school-domain', 'super', 'The schools: the name and the code of each one, the ending of its students\' e-mails, its time zone, and whether it has the question about the mood and the investments.', 'school domain add school mood investments colegio escuela dominio zona horaria Schule école'],
         'year' => ['School year and holidays', 'admin/login-question/school-month-settings', 'super school', 'The first and the last month of the school year, and the days without class.', 'start month final exam tax return vacation school month settings calendario escolar vacaciones festivos meses Ferien vacances'],
         'grades' => ['Grades', 'admin/grades', 'super school', 'The grades, each with its level, its language and its classes. When a new school year starts, move them all up here.', 'general information level language new school year move up manage classes add class curso grado nivel idioma Klassenstufe niveau'],
         'classes' => ['Classes', 'admin/grade', 'super school', 'Every class with its code, its tutors and how many students it has.', 'class code clase grupo código Klasse classe'],
@@ -51,7 +54,7 @@ class AdminMap
         // City Hall
         'referendums' => ['Referendums', 'admin/referendum', 'super tutor', 'The votes of the city: when each one opens, whether it is Required, and what came out.', 'civic chamber vote question broken windows votación referéndum Abstimmung référendum'],
         'petitions' => ['Petitions', 'admin/petition', 'super tutor', 'What the students ask the City Hall for. Approve, reject or answer each one.', 'civic chamber signatures petición firmas Petition pétition'],
-        'proposals' => ['City name and quote', 'admin/city-proposals', 'super tutor', 'The names and the quotes the students propose for their city in the Civic Chamber. The one you approve is the city\'s from then on.', 'city proposals civic chamber nombre de la ciudad cita propuesta'],
+        'proposals' => ['City quote', 'admin/city-proposals', 'super tutor', 'The sentence the students of a grade read on their Dashboard, on the City Map and in City Hall. They propose it in the Civic Chamber and you choose.', 'city proposals city name and quote civic chamber motto frase cita lema propuesta citation Zitat'],
 
         // the bank
         'accounts' => ['Accounts', 'admin/accounts', 'super', 'The account number, the card and the balances of every student, and from there their movements.', 'city bank account balance money cuenta saldo banco Konto compte'],
@@ -65,10 +68,10 @@ class AdminMap
         // a level: how it works
         'automation' => ['Automation', 'admin/spending/automation', 'super', 'Give a grade or a class its whole year at once: every month it gets its activities by itself.', 'plan automatic course year months turn on automatizar automatización plan curso Automatik automatisation', 'from' => 1, 'to' => 2],
         'intermediate' => ['Intermediate setup', 'admin/intermediate/setup', 'super', 'The month each class started the Intermediate: the price rise and the emergencies count from it.', 'scenario start month price rise escenario mes de inicio', 'from' => 3, 'to' => 3],
-        'features' => ['Level features', 'admin/level-features', 'super', 'What the bank and the city have for this level: loans, credit card, deposit, taxes, investments. Switch each one on or off.', 'switch on off loans card tax savings funciones activar desactivar'],
+        'features' => ['Level features', 'admin/level-features', 'owner', 'What the bank and the city have for this level: loans, credit card, deposit, taxes, investments. Switch each one on or off.', 'switch on off loans card tax savings funciones activar desactivar'],
         // a level: money and shopping
         'spending' => ['Spending activities', 'admin/education/spending-activity', 'super', 'Give a class a shopping list to buy within a budget.', 'spending activity budget buy list position compra presupuesto gastar Einkauf achats'],
-        'lists' => ['Shopping lists', 'admin/spending/shopping-lists', 'super', 'Write or change the lists of the Spending activities: what to buy, where and with how much.', 'spending activity shopping list budget products lista de la compra'],
+        'lists' => ['Shopping lists', 'admin/spending/shopping-lists', 'owner', 'Write or change the lists of the Spending activities: what to buy, where and with how much.', 'spending activity shopping list budget products lista de la compra'],
         'plans' => ['Spending 4', 'admin/spending/plans', 'super', 'The four plans of each month: every student chooses one after the question of the day.', 'plan of the month wants cinema concert plan del mes ocio'],
         'substitutes' => ['Substitute goods', 'admin/engagement/substitute-goods', 'super', 'Three products of each student\'s shopping basket run out, and they look for a substitute in the supermarket.', 'shopping basket supermarket out of stock bienes sustitutivos cesta'],
         'fund' => ['Emergency Fund', 'admin/education/emergency-fund-account', 'super', 'Ask a class to open its Emergency Fund, Required or Optional.', 'emergency fund account savings fondo de emergencia ahorro Notgroschen épargne'],
@@ -78,11 +81,11 @@ class AdminMap
         'finhero' => ['FinHero tasks', 'admin/finhero/activities', 'super', 'The finance exercises, task by task, and the Needs, Wants & Savings Match: give them to a class with their dates.', 'finhero task needs wants savings match budget ejercicios tareas presupuesto', 'on' => ['admin/finhero/activities/*'], 'tabs' => ['admin/education/monthly-budget-activity'],
             'later' => 'The finance exercises, task by task: give them to a class with their dates.'],
         'library' => ['Library', 'admin/finhero/task-activities', 'super', 'The lessons to read, with their questions: give them to a class with their dates.', 'finhero library module lesson read biblioteca lección leer Bibliothek bibliothèque', 'on' => ['admin/finhero/task-activities/*', 'admin/finhero/library-modules/*']],
-        'questions' => ['Daily questions', 'admin/login-question', 'super', 'The questions the students answer when they log in, month by month.', 'log in question of the day monthly question pregunta del día Frage', 'on' => []],
+        'questions' => ['Daily questions', 'admin/login-question', 'owner', 'The questions the students answer when they log in, month by month.', 'log in question of the day monthly question pregunta del día Frage', 'on' => []],
         'maths' => ['Maths', 'admin/learning/maths', 'super', 'Short lessons with exercises: the maths that the tasks and everyday money need.', 'mathematics percentages matemáticas porcentajes Mathe mathématiques', 'learning' => 'maths'],
         'pisa' => ['PISA practice', 'admin/learning/pisa', 'super', 'Cases like the ones in PISA, by topic, with what to teach first.', 'pisa financial literacy practice práctica', 'learning' => 'pisa'],
         'economics' => ['Economics (IB)', 'admin/learning/economics', 'super tutor', 'The IB course in order, from 1.1 to 4.10, with everything Zedville has on each topic.', 'ib economics graphs supply demand economía gráficos bachillerato Wirtschaft économie', 'learning' => 'economics'],
-        'academy' => ['Academy (curriculum)', null, 'super', 'The activities, the exams and the graphics written for this level, by category.', 'curriculum categories exam items questions academia currículo examen'],
+        'academy' => ['Academy (curriculum)', null, 'owner', 'The activities, the exams and the graphics written for this level, by category.', 'curriculum categories exam items questions academia currículo examen'],
         // a level: games and the city
         'games' => ['Holistonomy games', 'admin/learning/games', 'super', 'Games about how the economy is connected.', 'holistonomy play cards domino juegos Spiele jeux', 'learning' => 'games'],
         'talks' => ['Language School', 'admin/learning/talks', 'super', 'Illustrated conversations about money, in four languages and two levels.', 'language conversation escuela de idiomas conversaciones Sprachschule école de langues', 'learning' => 'talks'],
@@ -95,28 +98,29 @@ class AdminMap
         'language' => ['Language activities (hybrid)', 'admin/hybrid/activities', 'super', 'Missions for the classes that learn in two languages at once: match the words with their English meaning.', 'missions hybrid words match vocabulary híbrida palabras vocabulario'],
 
         // what the five levels share
-        'curriculum' => ['Curriculum: every level', 'admin/curriculum', 'super', 'The activities, the exams and the graphics of the five levels. Choose a level to change its own.', 'academy categories exam currículo'],
-        'points' => ['FinHero points', 'admin/finhero/point-defaults', 'super', 'How many points each activity gives, for every school.', 'finhero point defaults badge puntos insignia Punkte'],
-        'pisa-levels' => ['PISA levels', 'admin/pisa', 'super', 'PISA\'s own official levels, to look up what each one asks for.', 'pisa proficiency levels niveles'],
+        'curriculum' => ['Curriculum: every level', 'admin/curriculum', 'owner', 'The activities, the exams and the graphics of the five levels. Choose a level to change its own.', 'academy categories exam currículo'],
+        'points' => ['FinHero points', 'admin/finhero/point-defaults', 'owner', 'How many points each activity gives, for every school.', 'finhero point defaults badge puntos insignia Punkte'],
+        'pisa-levels' => ['PISA levels', 'admin/pisa', 'owner', 'PISA\'s own official levels, to look up what each one asks for.', 'pisa proficiency levels niveles'],
 
         // the city and its shops
-        'map' => ['City Map', 'admin/city-map', 'super', 'The streets, with the economist each one is named after, and where each student lives.', 'streets addresses map calles direcciones mapa Karte carte'],
-        'mall' => ['City Mall: products', 'admin/education/city-mall', 'super', 'What the shops of the City Mall sell: add a product, or change its price and its picture.', 'product management prices shop productos tienda precios centro comercial Produkte produits'],
-        'stores' => ['City Mall: stores', 'admin/education/city-mall-store', 'super', 'The shops of the City Mall, with their picture.', 'store list shop tiendas Laden magasin'],
-        'supermarket' => ['Supermarket: products', 'admin/education/supermarket', 'super', 'What the supermarket sells: add a product, or change its price and its picture.', 'product management food prices supermercado comida productos Supermarkt supermarché'],
-        'supermarket-stores' => ['Supermarket: stores', 'admin/education/supermarket-store-names', 'super', 'The parts of the supermarket: one for each diet.', 'supermarket stores vegetarian vegan omnivore diet dieta secciones'],
-        'npos' => ['Charities (NPOs)', 'admin/npos', 'super', 'The charities the students can give money to.', 'npo donation charity ong donaciones Spenden associations', 'on' => ['admin/npo/*']],
-        'wellbeing' => ['Wellbeing Room', 'admin/wellbeing', 'super', 'The articles and the videos of the Wellbeing Room, in City Hall. Add your own.', 'city hall articles videos stress health bienestar salud artículos Wohlbefinden bien-être'],
-        'posters' => ['Poster room', 'admin/education/poster', 'super', 'The posters on the wall. Four change by themselves every month; you can add your own.', 'posters pictures carteles pósteres Plakate affiches'],
+        'salary' => ['Monthly salary', 'admin/salary', 'owner', 'What every student of every school is paid on the 6th. Before you change it, you see what a student would spend of it in a month.', 'salary pay wage income raise bank sueldo salario nómina subir cambiar banco Gehalt Lohn salaire paie'],
+        'map' => ['City Map', 'admin/city-map', 'owner', 'The streets, with the economist each one is named after, and where each student lives.', 'streets addresses map calles direcciones mapa Karte carte'],
+        'mall' => ['City Mall: products', 'admin/education/city-mall', 'owner', 'What the shops of the City Mall sell: add a product, or change its price and its picture.', 'product management prices shop productos tienda precios centro comercial Produkte produits'],
+        'stores' => ['City Mall: stores', 'admin/education/city-mall-store', 'owner', 'The shops of the City Mall, with their picture.', 'store list shop tiendas Laden magasin'],
+        'supermarket' => ['Supermarket: products', 'admin/education/supermarket', 'owner', 'What the supermarket sells: add a product, or change its price and its picture.', 'product management food prices supermercado comida productos Supermarkt supermarché'],
+        'supermarket-stores' => ['Supermarket: stores', 'admin/education/supermarket-store-names', 'owner', 'The parts of the supermarket: one for each diet.', 'supermarket stores vegetarian vegan omnivore diet dieta secciones'],
+        'npos' => ['Charities (NPOs)', 'admin/npos', 'owner', 'The charities the students can give money to.', 'npo donation charity ong donaciones Spenden associations', 'on' => ['admin/npo/*']],
+        'wellbeing' => ['Wellbeing Room', 'admin/wellbeing', 'owner', 'The articles and the videos of the Wellbeing Room, in City Hall. Add your own.', 'city hall articles videos stress health bienestar salud artículos Wohlbefinden bien-être'],
+        'posters' => ['Poster room', 'admin/education/poster', 'owner', 'The posters on the wall. Four change by themselves every month; you can add your own.', 'posters pictures carteles pósteres Plakate affiches'],
 
         // the e-mails
-        'mailbox' => ['The mailbox', 'admin/mail-sender', 'super', 'The address Zedville writes from. Connect it once, for every school.', 'mail box e-mails email gmail connect smtp forgotten password correo conectar buzón'],
-        'templates' => ['E-mail templates', 'admin/email-templates', 'super', 'The e-mails themselves: their subject and their text.', 'mail box email template plantilla correo Vorlage modèle'],
+        'mailbox' => ['The mailbox', 'admin/mail-sender', 'owner', 'The address Zedville writes from. Connect it once, for every school.', 'mail box e-mails email gmail connect smtp forgotten password correo conectar buzón'],
+        'templates' => ['E-mail templates', 'admin/email-templates', 'owner', 'The e-mails themselves: their subject and their text.', 'mail box email template plantilla correo Vorlage modèle'],
         'campaigns' => ['E-mail campaigns', 'admin/email-campaigns', 'super', 'Send a template to a group of students, now or on a date.', 'mail box email campaign send campaña enviar correo'],
 
         'help' => ['Help', 'admin/help', 'super school tutor', 'How to do the usual things, and every page of the Admin with what it is for.', 'guide how to manual ayuda guía cómo Hilfe aide'],
         'settings' => ['Settings', 'admin/profile', 'super school tutor', 'Your name, your e-mail and your password.', 'profile my account password perfil ajustes contraseña Einstellungen paramètres'],
-        'roles' => ['Role names', 'admin/role', 'super', 'A list of names that nothing in Zedville uses yet: what each person can do depends on their account in Tutors and staff.', 'role permission rol permisos'],
+        'roles' => ['Role names', 'admin/role', 'owner', 'A list of names that nothing in Zedville uses yet: what each person can do depends on their account in Tutors and staff.', 'role permission rol permisos'],
     ];
 
     /** The pages of a level, in parts: how the level works, and what a class can be given. */
@@ -131,24 +135,40 @@ class AdminMap
     /** The pages of a level where a class is given something. The others set the level up, or what they have comes by itself. */
     private const GIVE = ['spending', 'substitutes', 'fund', 'donation', 'finhero', 'library', 'maths', 'pisa', 'economics', 'games', 'talks', 'city', 'news', 'invest', 'bank', 'factory', 'language'];
 
+    /** The groups that the menus of the Owner and of a Super Admin have alike: key => [name, what it is for, icon, colour, pages]. */
+    private const GROUPS = [
+        'school' => ['Schools and classes', 'Make a school and get it ready.', 'school', '#8B5CF6', ['forms', 'schools', 'year', 'grades', 'classes', 'staff', 'privacy']],
+        'bank' => ['Bank', 'The students\' money.', 'bank', '#059669', ['accounts', 'bonuses', 'fines', 'loans', 'insurance', 'cards', 'ledger']],
+        'hall' => ['City Hall', 'What the students vote, ask for and propose.', 'hall', '#C026D3', ['referendums', 'petitions', 'proposals']],
+    ];
+
     /**
-     * The menu of each role: label => entries. An entry is a page, 'levels' (one group for each level) or a group:
-     * key => [name, what it is for, icon, colour, pages]. The School Admin's is flat and only what they can change (Daniel,
-     * 2026-12-22: «Debe ser lo más fácil posible para él»).
+     * The menu of each role: label => entries. An entry is a page, 'levels' (one group for each level) or a group as those above.
+     * A Super Admin's is the Owner's without what is the same for every school. The School Admin's is flat and only what they can
+     * change (Daniel, 2026-12-22: «Debe ser lo más fácil posible para él»).
      */
     private const MENUS = [
-        'super' => [
-            '' => ['dashboard',
-                'school' => ['Schools and classes', 'Make a school and get it ready.', 'school', '#8B5CF6', ['forms', 'schools', 'year', 'grades', 'classes', 'staff', 'privacy']],
+        'owner' => [
+            '' => ['dashboard', 'supers',
+                'school' => self::GROUPS['school'],
                 'people' => ['Students', 'What you do for a student or a class during the year.', 'students', '#0EA5E9', ['register', 'students', 'exams', 'autopilot']],
                 'calendar',
-                'bank' => ['Bank', 'The students\' money.', 'bank', '#059669', ['accounts', 'bonuses', 'fines', 'loans', 'insurance', 'cards', 'ledger']],
-                'hall' => ['City Hall', 'What the students vote, ask for and propose.', 'hall', '#C026D3', ['referendums', 'petitions', 'proposals']]],
+                'bank' => self::GROUPS['bank'],
+                'hall' => self::GROUPS['hall']],
             'Activities by level' => ['levels',
                 'every' => ['Every level', 'What the five levels share.', 'layers', '#EA580C', ['curriculum', 'points', 'pisa-levels']]],
             'The same for every school' => [
-                'shops' => ['City and shops', 'What there is in the city, and what its shops sell.', 'city', '#0891B2', ['map', 'mall', 'stores', 'supermarket', 'supermarket-stores', 'npos', 'wellbeing', 'posters']],
+                'shops' => ['City and shops', 'What the students are paid, what there is in the city and what its shops sell.', 'city', '#0891B2', ['salary', 'map', 'mall', 'stores', 'supermarket', 'supermarket-stores', 'npos', 'wellbeing', 'posters']],
                 'mails' => ['E-mails', 'What Zedville sends by e-mail.', 'mail', '#3B82F6', ['mailbox', 'templates', 'campaigns']]],
+        ],
+        'super' => [
+            '' => ['dashboard',
+                'school' => self::GROUPS['school'],
+                'people' => ['Students', 'What you do for a student or a class during the year.', 'students', '#0EA5E9', ['register', 'students', 'exams', 'autopilot', 'campaigns']],
+                'calendar',
+                'bank' => self::GROUPS['bank'],
+                'hall' => self::GROUPS['hall']],
+            'Activities by level' => ['levels'],
         ],
         'school' => [
             '' => ['dashboard'],
@@ -168,22 +188,32 @@ class AdminMap
     /** The other pages of a level that are about its classes. Without a class of the level, there is nobody to do them for (nobody()). */
     private const ABOUT_CLASSES = ['automation', 'intermediate', 'emergencies'];
 
+    /** The lists of the classes and the students of a school: whoever has many schools chooses one first (App\Http\Middleware\WhichSchool). */
+    private const OF_A_SCHOOL = ['year', 'classes', 'staff', 'students', 'autopilot', 'calendar', 'bonuses', 'ledger', 'automation', 'intermediate', 'emergencies', 'plans'];
+
     /** What a role has from the Dashboard and from Help, but not in the menu (Daniel, 2026-10-20, of Autopilot: «add it inside dashboard»). */
-    private const ALSO = ['super' => ['roles'], 'school' => ['autopilot'], 'tutor' => ['autopilot']];
+    private const ALSO = ['owner' => ['roles'], 'super' => [], 'school' => ['autopilot'], 'tutor' => ['autopilot']];
 
     /**
-     * What the School Admin opens but doesn't change, so it isn't in their menu («solo lo que él puede cambiar», Daniel, 2026-12-22):
-     * they find it in Help and in the search box. With what it is for them, when it isn't the same.
+     * What a role opens but doesn't change, with what it is for them when it isn't the same. A School Admin's isn't in their menu
+     * («solo lo que él puede cambiar», Daniel, 2026-12-22): they find it in Help and in the search box. A Super Admin's is about the
+     * levels, and stays with the rest of each level.
      */
     private const LOOK = [
-        'accounts' => null, 'fines' => null, 'loans' => null, 'insurance' => null, 'cards' => null,
-        'referendums' => 'The votes of the city: when each one opens and what came out. The tutors look after them.',
-        'petitions' => 'What the students ask the City Hall for, and what they were answered. The tutors answer them.',
+        'super' => [
+            'features' => 'What the bank and the city have for this level: loans, credit card, deposit, taxes, investments. It is the same for every school, so only the Owner changes it.',
+            'lists' => 'The lists of the Spending activities: what to buy, where and with how much. They are the same for every school, so only the Owner changes them.',
+        ],
+        'school' => [
+            'accounts' => null, 'fines' => null, 'loans' => null, 'insurance' => null, 'cards' => null,
+            'referendums' => 'The votes of the city: when each one opens and what came out. The tutors look after them.',
+            'petitions' => 'What the students ask the City Hall for, and what they were answered. The tutors answer them.',
+        ],
     ];
 
     /** The icon and the colour of the pages that are an entry of a menu (layouts/partials/admin-icon). */
     private const ICONS = [
-        'dashboard' => ['home', '#3B82F6'], 'calendar' => ['calendar', '#DC2626'], 'help' => ['help', '#0F766E'], 'settings' => ['settings', '#64748B'],
+        'dashboard' => ['home', '#3B82F6'], 'supers' => ['people', '#B45309'], 'calendar' => ['calendar', '#DC2626'], 'help' => ['help', '#0F766E'], 'settings' => ['settings', '#64748B'],
         'year' => ['sun', '#D97706'], 'grades' => ['cap', '#8B5CF6'], 'classes' => ['board', '#6366F1'], 'staff' => ['people', '#0D9488'], 'protection' => ['shield', '#475569'],
         'register' => ['add', '#00805F'], 'students' => ['students', '#0EA5E9'], 'mine' => ['students', '#0EA5E9'], 'bonuses' => ['zed', '#059669'], 'exams' => ['marks', '#DB2777'],
         'extensions' => ['clock', '#EA580C'], 'economics' => ['graph', '#7C3AED'],
@@ -197,7 +227,26 @@ class AdminMap
     /** The role a person has in the Admin. */
     public static function role(User $user): string
     {
-        return $user->isSuperAdmin() ? 'super' : ($user->isSchoolAdmin() ? 'school' : 'tutor');
+        return match (true) {
+            $user->isOwner() => 'owner',
+            $user->isSuperAdmin() => 'super',
+            $user->isSchoolAdmin() => 'school',
+            default => 'tutor',
+        };
+    }
+
+    /** Whether something said to be for some roles («super school») is for this one: what a Super Admin has, the Owner has too. */
+    public static function isFor(string $who, string $role): bool
+    {
+        $who = explode(' ', $who);
+
+        return in_array($role, $who, true) || ($role === 'owner' && in_array('super', $who, true));
+    }
+
+    /** The Owner and a Super Admin see the levels one by one; the school's own people don't. */
+    private static function byLevel(string $role): bool
+    {
+        return in_array($role, ['owner', 'super'], true);
     }
 
     /** One page, for whoever has it; null when it isn't theirs. The pages of a level take the level. */
@@ -205,14 +254,14 @@ class AdminMap
     {
         $row = self::PAGES[$key] ?? null;
         $user ??= auth()->user();
-        if (!$row || !$user || (!in_array($role = self::role($user), explode(' ', $row[2]), true) && !self::onlyLooks($key, $role))) {
+        if (!$row || !$user || (!self::isFor($row[2], $role = self::role($user)) && !self::onlyLooks($key, $role))) {
             return null;
         }
         // the economics is for the tutors who have classes of the IB levels
         if ($role === 'tutor' && $key === 'economics' && !self::once('economics-' . $user->id, fn () => LearningActivityController::forTutor($user))) {
             return null;
         }
-        if ($role === 'super' && $level && self::isOfALevel($key) && !self::covers($key, (int) $level->sort_order)) {
+        if (self::byLevel($role) && $level && self::isOfALevel($key) && !self::covers($key, (int) $level->sort_order)) {
             return null;
         }
 
@@ -222,20 +271,20 @@ class AdminMap
     /** Whether somebody of this role can open a page but not change anything in it. */
     private static function onlyLooks(string $key, string $role): bool
     {
-        return $role === 'school' && array_key_exists($key, self::LOOK);
+        return array_key_exists($key, self::LOOK[$role] ?? []);
     }
 
     /** A page as the menu, the titles and Help take it. */
     private static function make(string $key, string $role, ?GradeLevel $level = null): object
     {
         $row = self::PAGES[$key];
-        $byLevel = $role === 'super' && self::isOfALevel($key);
+        $byLevel = self::byLevel($role) && self::isOfALevel($key);
         $look = self::onlyLooks($key, $role);
         $address = $row[1] ?? ($level ? 'admin/curriculum/levels/' . $level->id . '/categories' : 'admin/curriculum');
         $later = $level && (int) $level->sort_order >= Level::INTERMEDIATE ? $row['later'] ?? null : null;
 
         return (object) [
-            'key' => $key, 'name' => $row[0], 'what' => ($look ? self::LOOK[$key] : null) ?? $later ?? $row[3], 'words' => $row[4], 'look' => $look,
+            'key' => $key, 'name' => $row[0], 'what' => ($look ? self::LOOK[$role][$key] : null) ?? $later ?? $row[3], 'words' => $row[4], 'look' => $look,
             'url' => url($address) . ($byLevel && $level && $row[1] ? '?level=' . $level->id : ''),
             'icon' => self::ICONS[$key][0] ?? null, 'colour' => self::ICONS[$key][1] ?? '#475569',
             'level' => $byLevel ? $level : null, 'blank' => $row['blank'] ?? false,
@@ -405,6 +454,20 @@ class AdminMap
     }
 
     /**
+     * Whether a page needs to know the school first: 'always' (the grades are made in one); 'many', only when there are many; 'give', the
+     * same, but what it gives can be given in all of them at once. Null for the rest.
+     */
+    public static function needsSchool(string $key): ?string
+    {
+        return match (true) {
+            $key === 'grades' => 'always',
+            in_array($key, self::OF_A_SCHOOL, true) => 'many',
+            in_array($key, self::GIVE, true) => 'give',
+            default => null,
+        };
+    }
+
+    /**
      * Where a page is, from the Dashboard to the page itself: [[name, address], …].
      *
      * @return array<int, array{0: string, 1: ?string}>
@@ -444,7 +507,7 @@ class AdminMap
     /** The levels that have the page being seen, to go from one to another: [level, address, whether it is this one]. */
     public static function levelsOf(User $user, ?object $here): Collection
     {
-        if (!$here || self::role($user) !== 'super' || !($here->key === 'level' || self::isOfALevel($here->key))) {
+        if (!$here || !self::byLevel(self::role($user)) || !($here->key === 'level' || self::isOfALevel($here->key))) {
             return collect();
         }
 
@@ -471,7 +534,7 @@ class AdminMap
                 }
             }
         }
-        if ($look = self::role($user) === 'school' ? self::pages(array_keys(self::LOOK), $user) : null) {
+        if ($look = self::role($user) === 'school' ? self::pages(array_keys(self::LOOK['school']), $user) : null) {
             $groups->push((object) ['key' => 'look', 'name' => 'Only to look at', 'what' => 'The bank and the City Hall of your students.', 'pages' => $look]);
         }
         $alone = $alone->merge(self::also($user))->merge(self::foot($user))->reject(fn ($page) => in_array($page->key, ['dashboard', 'help'], true));

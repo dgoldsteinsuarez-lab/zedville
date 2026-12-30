@@ -6,6 +6,7 @@ use App\Models\ActivityFine;
 use App\Models\ActivityFineSetting;
 use App\Models\AutopilotPeriod;
 use App\Models\BankAccount;
+use App\Models\CitySalary;
 use App\Models\Mailbox;
 use App\Models\User;
 use App\Support\Hybrid;
@@ -58,7 +59,7 @@ class MonthEndPenaltyService
         }
 
         $start = now()->startOfMonth();
-        $missing = round(self::SPEND_TO * self::salary() - BankTransferService::spentThisMonth($user->id), 2);
+        $missing = round(self::SPEND_TO * CitySalary::of() - BankTransferService::spentThisMonth($user->id), 2);
         $amount = max(ActivityFineSetting::current()->amount, $missing);
 
         $line = DB::transaction(function () use ($user, $start, $amount) {
@@ -104,7 +105,7 @@ class MonthEndPenaltyService
     /** The share of the salary the student has spent this month (BankTransferService::spentThisMonth). */
     public static function spentShare(int $userId): float
     {
-        return BankTransferService::spentThisMonth($userId) / max(1, self::salary());
+        return BankTransferService::spentThisMonth($userId) / max(1, CitySalary::of());
     }
 
     /** Whether the month's spending is already covered without a plan of the month. */
@@ -118,12 +119,6 @@ class MonthEndPenaltyService
     {
         return ActivityFine::where('student_id', $userId)->where('activity_title', self::ACTIVITY)
             ->where('run_start', now()->startOfMonth())->exists();
-    }
-
-    /** The salary the month's spending is measured against. */
-    public static function salary(): float
-    {
-        return (float) (app(StatementGenerator::class)->getActiveBudgetConfig()->monthly_salary ?? config('zedville.monthly_salary', 3950));
     }
 
     /**

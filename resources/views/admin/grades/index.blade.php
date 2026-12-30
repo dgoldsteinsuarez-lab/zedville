@@ -174,9 +174,9 @@
     </details>
     @endif
 
-    @if (auth()->user()->isSuperAdmin())
+    @if (auth()->user()->isOwner())
     {{-- Managing a level writes to AdminDashboardController::addGradeLevel()/
-         updateGradeLevel()/deleteGradeLevel(), all Super-Admin-only (levels
+         updateGradeLevel()/deleteGradeLevel(), all only the Owner's (levels
          are a shared, global set - a School Admin assigns one to their own
          Grade above, but doesn't rename/add/remove the set itself). Gated
          here to match - the old copy of this card (moved from the Classes

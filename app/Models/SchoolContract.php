@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use App\Support\Legal;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -14,6 +16,17 @@ use Illuminate\Support\Str;
  */
 class SchoolContract extends Model
 {
+    use OfASchool;
+
+    /** Until it has a school, a contract is of whoever has its form. */
+    public const REACH = ['school_id' => 'school', 'school_form_id' => 'form'];
+
+    protected static function within(Builder $query, array $schools): void
+    {
+        $query->whereIn('school_contracts.school_id', $schools)
+            ->orWhere(fn ($q) => $q->whereNull('school_contracts.school_id')->whereIn('school_contracts.school_form_id', SchoolForm::query()->select('id')));
+    }
+
     protected $fillable = ['token', 'school_id', 'school_form_id', 'language', 'school_name', 'school_address', 'signer_name', 'signer_position',
         'signer_email', 'dpo', 'version', 'document', 'document_hash', 'accepted_at', 'ended_at'];
 

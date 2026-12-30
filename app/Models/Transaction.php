@@ -1,10 +1,15 @@
 <?php 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 class Transaction extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['user_id' => 'person'];
+
     protected $fillable = [
         'user_id',
         'sid',

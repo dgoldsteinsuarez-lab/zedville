@@ -143,7 +143,7 @@ class StudentRegistration
         foreach ($students->pluck('email')->duplicates()->unique() as $email) {
             $wrong[] = "$email is there twice.";
         }
-        foreach (User::whereIn('email', $students->pluck('email'))->pluck('email') as $email) {
+        foreach (User::anywhere()->whereIn('email', $students->pluck('email'))->pluck('email') as $email) {
             $wrong[] = "$email already has an account.";
         }
         if ($lines->isEmpty()) {

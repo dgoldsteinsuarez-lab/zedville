@@ -11,6 +11,7 @@ use App\Support\AdminLevel;
 use App\Support\AssignmentScope;
 use App\Support\ClassLabel;
 use App\Support\GiveDates;
+use App\Support\Reach;
 use App\Support\ClassColor;
 
 /**
@@ -52,6 +53,7 @@ class EmergencyFundPositionController extends Controller
             // Every class's assignment, whoever made it: a position belongs
             // to the class (2026-10-26).
             ->where('mp.activity_key', 'emeaccount')
+            ->tap(fn ($q) => Reach::keep($q, 'mp.cid', 'class'))
             ->when($sid, function ($q) use ($sid) {
                 $q->where('mp.sid', $sid);
             })
@@ -74,9 +76,10 @@ class EmergencyFundPositionController extends Controller
     public function emergencyFundPosition(Request $request)
     {
         $request->validate([
+            'cid' => ['required'], // without a class it was kept, and reached nobody
             'start_date' => ['nullable', 'date'],
             'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
-        ]);
+        ], ['cid.required' => 'Choose the class.']);
 
         $userId = Auth::id();
         $position = $request->input('position');
@@ -125,7 +128,7 @@ class EmergencyFundPositionController extends Controller
         }
 
         if ($id) {
-            DB::table('mba_position')
+            Reach::keep(DB::table('mba_position'), 'cid', 'class')
                 ->where('id', $id)
                 ->update([
                     'sid' => $sid,

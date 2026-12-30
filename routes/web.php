@@ -197,6 +197,9 @@ Route::post('/participation/award', function (\Illuminate\Http\Request $request)
 // ImpersonateController.
 Route::post('/impersonate/stop', [\App\Http\Controllers\Admin\ImpersonateController::class, 'stop'])
     ->middleware('auth')->name('impersonate.stop');
+// The Owner leaves the account of a Super Admin (Admin\SuperAdminController::enter): the account they are in isn't the Owner's
+Route::post('/super-admin/leave', [\App\Http\Controllers\Admin\SuperAdminController::class, 'leave'])
+    ->middleware('auth')->name('super-admin.leave');
 
 //Finhero route
 Route::middleware(['auth'])->group(function () {
@@ -294,9 +297,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin/finhero')->group(function ()
     Route::delete('/activities/{id}',  [FinheroAdminController::class, 'deleteActivity']);
     });
 
-    // Badge Settings
-    Route::get ('/settings',           [FinheroAdminController::class, 'getSettings']);
-    Route::post('/settings',           [FinheroAdminController::class, 'saveSettings']);
+    // Badge Settings: the same for every school
+    Route::get ('/settings',           [FinheroAdminController::class, 'getSettings'])->middleware('role:owner');
+    Route::post('/settings',           [FinheroAdminController::class, 'saveSettings'])->middleware('role:owner');
 
   });
     // Reports
@@ -310,12 +313,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin/finhero')->group(function ()
     // Tools
     Route::post('/recalculate',        [FinheroAdminController::class, 'recalculate']);
   });
-    Route::post('/reset-year',         [FinheroAdminController::class, 'resetAcademicYear'])->middleware('role:super_admin');
+    Route::post('/reset-year',         [FinheroAdminController::class, 'resetAcademicYear'])->middleware('role:owner');
 
     // Global point defaults - one value per activity, shared across every
-    // school. Super Admin only: it is a platform-wide setting, not a
+    // school. The Owner's only: it is a platform-wide setting, not a
     // single-school one.
-    Route::middleware('role:super_admin')->group(function () {
+    Route::middleware('role:owner')->group(function () {
         // A Library module's questions are shared by every school it's
         // assigned to, so editing them is platform-wide too.
         Route::get   ('/library-modules/{moduleId}/questions',              [FinheroAdminController::class, 'libraryQuestions'])->middleware('admin.level');

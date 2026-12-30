@@ -46,8 +46,7 @@
       animation: fadeUp 0.4s ease both;
     }
     .ch-header-top {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 0.7rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
     .ch-header-left { display: flex; align-items: center; gap: 14px; }
     .ch-seal {
@@ -59,12 +58,7 @@
       font-family: 'Lora', serif; font-size: 22px; font-weight: 600; color: #2c2010;
     }
     .ch-city-sub { font-size: 12px; color: #7a6a50; margin-top: 2px; }
-    .rename-btn {
-      font-size: 12px; color: #a08040; background: none; border: none; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 3px;
-      padding: 2px 7px; border-radius: 6px; transition: background 0.15s;
-    }
-    .rename-btn:hover { background: var(--gold-light); }
+    .ch-header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
     .ch-mood-pill {
       display: flex; align-items: center; gap: 7px;
       padding: 6px 14px; border-radius: 20px;
@@ -77,14 +71,8 @@
     }
     @keyframes moodpulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
     .mood-txt { font-size: 12px; font-weight: 500; color: var(--m, #7a6a50); }
-    .ch-quote-strip {
-      border-top: 0.5px solid var(--gold-border); padding-top: 8px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .ch-quote-txt {
-      font-family: 'Lora', serif; font-size: 12px; font-style: italic; color: #6b5a3a;
-      padding-left: 12px; border-left: 2px solid var(--gold); flex: 1; line-height: 1.6;
-    }
+    .ch-quote-txt { margin-top: 3px; font-family: 'Lora', serif; font-size: 16px; line-height: 1.45; color: #5c4a28; }
+    .ch-quote-txt small { font-family: 'DM Sans', sans-serif; font-size: 13px; color: #7a6a50; white-space: nowrap; }
     .ch-quote-btn {
       font-size: 12px; font-weight: 500; color: var(--gold);
       background: var(--gold-light); border: 0.5px solid var(--gold-border);
@@ -238,7 +226,8 @@
 
     @media (max-width: 700px) {
       .ch-mid-row, .ch-doors { grid-template-columns: 1fr; }
-      .ch-header-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .ch-header-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .ch-header-right { flex-direction: row; flex-wrap: wrap; align-items: center; }
       .salary-val { font-size: 15px; white-space: nowrap; }
       .alert-strip { flex-wrap: wrap; }
       .alert-txt { flex: 1 1 80%; }
@@ -350,25 +339,19 @@
       <div class="ch-header-left">
         <div class="ch-seal">🏛️</div>
         <div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="ch-city-name">{{ $cityName }}</span>
-            <button class="rename-btn" onclick="location.href='{{ route('education.civic-chamber') }}?topic=city-name'">
-              <i class="ti ti-pencil" style="font-size:12px;" aria-hidden="true"></i> {{ __('cityhall.propose_rename') }}
-            </button>
-          </div>
-          <!-- <div class="ch-city-sub">City Hall · Gran Canaria</div> -->
+          <div class="ch-city-name">Zedville</div>
+          <x-city-quote :quote="$cityQuote" class="ch-quote-txt" />
         </div>
       </div>
+      <div class="ch-header-right">
       <a href="{{ url('city-mood') }}" class="ch-mood-pill{{ $cityMood ? ' m-' . strtolower($cityMood['corner'] ?? 'lc') : '' }}">
         <div class="mood-dot"></div>
         <span class="mood-txt">{{ $cityMood ? __('cityhall.city_mood_pill', ['mood' => \App\Services\CityMood::name($cityMood['dominantMood'])]) : __('cityhall.city_mood') }}</span>
       </a>
-    </div>
-    <div class="ch-quote-strip">
-      <span class="ch-quote-txt">"{{ $cityQuote ?? __('cityhall.default_quote') }}"</span>
       <a href="{{ route('education.civic-chamber') }}?topic=city-quote" class="ch-quote-btn">
         <i class="ti ti-pencil" style="font-size:12px;" aria-hidden="true"></i> {{ __('cityhall.change_quote') }}
       </a>
+      </div>
     </div>
   </div>
 

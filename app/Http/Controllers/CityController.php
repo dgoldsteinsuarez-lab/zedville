@@ -255,6 +255,8 @@ class CityController extends Controller
             // «Discover the city», beside the map: the four visits and the street of the month
             'visits' => app(\App\Services\LearningActivities::class)->states($user, array_keys(\App\Support\CityVisits::KEYS)),
             'monthStreet' => \App\Support\CityVisits::street(),
+            // on the sign under them, as at the entrance of a town
+            'cityQuote' => \App\Models\CityProposal::quote($user),
         ]);
     }
 

@@ -189,7 +189,7 @@ class CityVisitsTest extends TestCase
     {
         $student = $this->student('Junior');
         $class = SchoolClass::find($student->grade);
-        $admin = User::factory()->create(['role' => 0]);
+        $admin = User::factory()->create(['role' => 1]);
         $page = route('admin.learning.index', 'city') . '?level=' . GradeLevel::where('name', 'Junior')->value('id');
         $html = $this->actingAs($admin)->withSession(['selected_school' => '1'])->get($page)->assertOk()->assertSee('Discover the city')->assertSee('The street of the month')->getContent();
         // they are for discovering: Optional unless the admin says otherwise

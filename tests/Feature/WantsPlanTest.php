@@ -13,7 +13,6 @@ use App\Models\WantsPlan;
 use App\Models\WantsPlanCharge;
 use App\Models\WantsPlanChoice;
 use App\Services\LedgerService;
-use App\Services\MonthEndPenaltyService;
 use App\Services\WantsPlanService;
 use App\Support\TransactionText;
 use Carbon\Carbon;
@@ -72,7 +71,7 @@ class WantsPlanTest extends TestCase
 
     public function test_forty_low_and_twelve_high_plans_and_twelve_low_spending_activities(): void
     {
-        $salary = WantsPlanService::salary();
+        $salary = \App\Models\CitySalary::of();
         $low = WantsPlan::where('is_active', true)->where('kind', 'low')->get();
         $high = WantsPlan::where('is_active', true)->where('kind', 'high')->get();
 
@@ -140,7 +139,7 @@ class WantsPlanTest extends TestCase
 
     public function test_low_spending_4_with_the_low_activity_is_at_least_6_percent(): void
     {
-        $target = WantsPlanService::LOW_TOTAL * WantsPlanService::salary();
+        $target = WantsPlanService::LOW_TOTAL * \App\Models\CitySalary::of();
         foreach (['Community Food Drive', 'Birthday Party Budget', 'Cosy Winter'] as $title) {
             $student = $this->student($this->classWith($title));
             $budget = (float) Activity::where('title', $title)->value('budget');
@@ -162,7 +161,7 @@ class WantsPlanTest extends TestCase
         $offers = WantsPlanService::offers($student);
 
         $this->assertCount(4, $offers);
-        $this->assertTrue($offers->every(fn ($p) => $p->kind === 'high' && $p->monthlyCost() >= WantsPlanService::HIGH_MIN * WantsPlanService::salary()));
+        $this->assertTrue($offers->every(fn ($p) => $p->kind === 'high' && $p->monthlyCost() >= WantsPlanService::HIGH_MIN * \App\Models\CitySalary::of()));
         $this->actingAs($student)->get(route('dashboard'))->assertOk()->assertSee('High Spending 4')->assertSee($offers->first()->name);
     }
 
@@ -277,7 +276,7 @@ class WantsPlanTest extends TestCase
         $this->assertSame(['Opening balance', 'Monthly Salary Credit - November 2026', 'Auto Transfer to Emergency Fund', 'Monthly plan: Long weekend in Hayek Peaks'],
             $lines->pluck('description')->all());
         $this->assertSame('2026-11-06 08:10:00', Carbon::parse($lines->last()->transaction_date)->format('Y-m-d H:i:s'));
-        $this->assertSame(round(300 + WantsPlanService::salary() - 790 - 800, 2), $this->balance($student));
+        $this->assertSame(round(300 + \App\Models\CitySalary::of() - 790 - 800, 2), $this->balance($student));
         $this->assertSame('charged', WantsPlanCharge::value('status'));
     }
 
@@ -329,7 +328,7 @@ class WantsPlanTest extends TestCase
     public function test_the_box_no_longer_comes_once_91_percent_of_the_salary_is_spent(): void
     {
         $student = $this->student($this->classWith('Cosy Winter'), 4000);
-        $salary = MonthEndPenaltyService::salary();
+        $salary = \App\Models\CitySalary::of();
         LedgerService::post($student->id, 'debit', 'Needs', round($salary * 0.90, 2), 'Purchase at City Mall', ['sid' => '1', 'transaction_date' => now()]);
         $this->assertTrue(WantsPlanService::showsBox($student));
         $this->assertTrue(WantsPlanService::needsChoice($student));

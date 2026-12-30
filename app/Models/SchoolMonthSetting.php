@@ -2,12 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use App\Support\SchoolYear;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class SchoolMonthSetting extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['school_id' => 'school'];
+
     protected $table = 'school_month_settings';
 
     protected $fillable = [

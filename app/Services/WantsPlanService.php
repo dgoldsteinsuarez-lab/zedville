@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Http\Controllers\BankController;
 use App\Models\Activity;
 use App\Models\BankAccount;
+use App\Models\CitySalary;
 use App\Models\SchoolClass;
 use App\Models\Transaction1;
 use App\Models\User;
@@ -82,11 +83,6 @@ class WantsPlanService
     public static function month(?Carbon $date = null): string
     {
         return ($date ?? now())->format('Y-m');
-    }
-
-    public static function salary(): float
-    {
-        return (float) config('zedville.monthly_salary', 3950);
     }
 
     /**
@@ -178,12 +174,12 @@ class WantsPlanService
     public static function minimum(string $kind, ?int $classId): float
     {
         if ($kind === 'high') {
-            return round(self::HIGH_MIN * self::salary(), 2);
+            return round(self::HIGH_MIN * CitySalary::of(), 2);
         }
         $low = $classId ? self::lowActivity($classId) : null;
         $share = $kind === 'mid' ? self::MID_TOTAL : self::LOW_TOTAL;
 
-        return round(max(0, $share * self::salary() - (float) ($low->budget ?? 0)), 2);
+        return round(max(0, $share * CitySalary::of() - (float) ($low->budget ?? 0)), 2);
     }
 
     /**

@@ -15,7 +15,7 @@
          strip at the bottom (its last 30 rows) is cut off. --}}
     <x-city-scene class="zs--map zs--flat zv-street-map zv-street-map--top" :image="\App\Http\Controllers\CityController::picture('overview')" :width="2400" :height="1465" :crop-bottom="30"
         :title="__('city.title')" :alt="__('city.map_alt')" :hint="__('city.overview_hint')" :fallback="route('dashboard')" labels-outside
-        :subtitle="$myAddress ? __('city.you_live_at', ['number' => $myAddress->house_number, 'street' => $myAddress->street->name]) : null">
+        :subtitle="$myAddress ? __('city.you_live_at', ['number' => $myAddress->house_number, 'street' => $myAddress->street->name]) : null" :quote="$cityQuote">
             @foreach ($districts as $district)
                 @php [$left, $top, $width, $height] = $district['area']; @endphp
                 <a href="{{ route('education.city.district', $district['key']) }}"

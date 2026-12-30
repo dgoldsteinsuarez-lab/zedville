@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Activity;
+use App\Models\CitySalary;
 use App\Models\GradeLevel;
 use App\Models\SchoolClass;
 use App\Models\WantsPlan;
 use App\Models\WantsPlanChoice;
 use App\Services\DonationService;
-use App\Services\MonthEndPenaltyService;
 use App\Services\ShoppingList;
 use App\Services\SpendingAutomation;
 use App\Services\SpendingForecast;
@@ -24,7 +24,8 @@ use Illuminate\Validation\ValidationException;
 /**
  * Spending Activity in Admin (Daniel, 2026-10-31): the shopping list and
  * budget of each Spending Activity, and the plans students choose from each
- * month. Both are shared by every school - Super Admin only.
+ * month. Both are shared by every school - only the Owner changes them; a Super
+ * Admin sees the lists and says which plans each class of theirs gets.
  */
 class SpendingCatalogController extends Controller
 {
@@ -132,7 +133,7 @@ class SpendingCatalogController extends Controller
             }
         }
 
-        $salary = MonthEndPenaltyService::salary();
+        $salary = CitySalary::of();
         $classes = ClassLabel::inOrder(SchoolClass::with('grade.level')->when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))
             // the level being worked on (the menu by level): its classes only
             ->when(AdminLevel::id(), fn ($q, $level) => $q->whereHas('grade', fn ($g) => $g->where('grade_level_id', $level)))->get())
@@ -179,7 +180,7 @@ class SpendingCatalogController extends Controller
         ]);
 
         // a High Spending 4 plan is more than 6% of the salary on its own (Daniel, 2026-10-31: 20%; 2026-11-15: 6%)
-        $high = WantsPlanService::HIGH_MIN * WantsPlanService::salary();
+        $high = WantsPlanService::HIGH_MIN * CitySalary::of();
         if ($data['kind'] === 'high' && round($data['cost'] * (int) $data['times_per_month'], 2) <= round($high, 2)) {
             $this->fail('cost', 'A High Spending 4 plan must cost more than ' . round(WantsPlanService::HIGH_MIN * 100) . '% of the salary in the month (more than Ƶ ' . number_format($high, 2) . ').');
         }

@@ -53,7 +53,7 @@ class MonthEndPenaltyTest extends TestCase
             'card_pin' => '1234', 'is_open_emergency_account' => 0, 'is_open_money_market_account' => 0]);
         BankAccount::whereKey($account->id)->update(['created_at' => $createdAt]);
         $this->finishActivation($user);
-        $salary = MonthEndPenaltyService::salary();
+        $salary = \App\Models\CitySalary::of();
         Transaction1::create(['user_id' => $user->id, 'sid' => '1', 'bank_account_id' => $account->id, 'transaction_date' => now()->startOfMonth()->addDays(5),
             'description' => 'Monthly Salary Credit - November 2026', 'type' => 'credit', 'category' => 'Income', 'amount' => $salary, 'balance' => $salary, 'is_penalty' => false]);
 
@@ -85,7 +85,7 @@ class MonthEndPenaltyTest extends TestCase
     public function test_without_a_plan_the_city_hall_fine_takes_the_months_spending_to_99_percent(): void
     {
         $user = $this->student();
-        $salary = MonthEndPenaltyService::salary();
+        $salary = \App\Models\CitySalary::of();
 
         $this->assertEquals(['fine' => round($salary * 0.99, 2)], app(MonthEndPenaltyService::class)->apply($user));
 
@@ -115,7 +115,7 @@ class MonthEndPenaltyTest extends TestCase
         ActivityFineSetting::query()->delete();
         ActivityFineSetting::create(['amount' => 370, 'active_since' => '2026-10-01']);
         $user = $this->student();
-        LedgerService::post($user->id, 'debit', 'Needs', round(MonthEndPenaltyService::salary() * 0.905, 2), 'Rent', ['sid' => '1']);
+        LedgerService::post($user->id, 'debit', 'Needs', round(\App\Models\CitySalary::of() * 0.905, 2), 'Rent', ['sid' => '1']);
 
         $this->assertEquals(['fine' => 370.0], app(MonthEndPenaltyService::class)->apply($user));
     }
@@ -126,7 +126,7 @@ class MonthEndPenaltyTest extends TestCase
      */
     public function test_whoever_has_spent_91_percent_of_the_salary_needs_no_plan_and_pays_no_fine(): void
     {
-        $salary = MonthEndPenaltyService::salary();
+        $salary = \App\Models\CitySalary::of();
         $spend = function (User $user, float $share) use ($salary) {
             LedgerService::post($user->id, 'debit', 'Needs', round($salary * 0.44, 2), 'Rent', ['sid' => '1']);
             LedgerService::post($user->id, 'debit', 'Savings', round($salary * 0.20, 2), 'Auto Transfer to Emergency Fund', ['sid' => '1']);

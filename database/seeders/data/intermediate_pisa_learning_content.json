@@ -309,7 +309,7 @@
           "lines": [
             "In the bank, the Pay slip tab shows your pay slip for each month:",
             "• Employer and pay date — Zedville City Hall pays you on the 6th",
-            "• Gross pay — your salary of 3,950 zeds, plus any bonus",
+            "• Gross pay — your salary, plus any bonus",
             "• Deductions — in the Intermediate, the youth tax: 2% of your salary",
             "• Net pay — what reached your current account",
             "Example: if your salary were 3,000 zeds, 60 zeds would be withheld and your net pay would be 2,940 zeds.",
@@ -756,7 +756,7 @@
           "lines": [
             "A smaller instalment isn't a cheaper loan: compare the totals.",
             "Choose the shortest term whose instalment you can pay every month without problems.",
-            "Universal Bank checks it: all your instalments together can be at most 20% of your salary, about 790 zeds a month.",
+            "Universal Bank checks it: all your instalments together can be at most 20% of your salary. With 3,950 zeds, that's 790 a month.",
             "Example: if a loan already takes 300 zeds a month, a new instalment can be at most about 490 zeds."
           ]
         }
@@ -830,7 +830,7 @@
         },
         {
           "type": "mcq",
-          "question": "Your salary is 3,950 zeds and a loan already takes 250 zeds a month. About how big can a new instalment be at Universal Bank?",
+          "question": "With a salary of 3,950 zeds, a loan already takes 250 zeds a month. About how big can a new instalment be at Universal Bank?",
           "options": [
             "About 540 zeds",
             "About 790 zeds",

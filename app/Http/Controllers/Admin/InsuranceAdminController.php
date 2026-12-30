@@ -19,7 +19,7 @@ class InsuranceAdminController extends Controller
 {
     public function index(Request $request)
     {
-        $ids = $request->user()->manageableStudentIds();
+        $ids = $request->user()->studentIdsShown();
         $policies = InsurancePolicy::whereNull('ended_on')
             ->when($ids !== null, fn ($q) => $q->whereIn('user_id', $ids))
             ->latest('started_on')->get();

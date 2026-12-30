@@ -155,8 +155,8 @@ class LanguageSwitchTest extends TestCase
         $response = $this->actingAs($student)->get(route('dashboard'));
 
         $response->assertOk();
-        $response->assertSee('Visita la ciudad y sus edificios.');            // lang/es_easy
-        $response->assertDontSee('Explora la ciudad y visita sus edificios'); // the lang/es text it replaces
+        $response->assertSee('Tu tutor te va a dar actividades nuevas.');     // lang/es_easy
+        $response->assertDontSee('Cuando tu tutor asigne una nueva actividad'); // the lang/es text it replaces
         $response->assertSee('Ir a la ciudad');                               // not in es_easy -> lang/es
         $response->assertSee('Inicio');
         $response->assertSee('<html lang="es" translate="no">', false);
@@ -169,8 +169,8 @@ class LanguageSwitchTest extends TestCase
         $response = $this->actingAs($student)->get(route('dashboard'));
 
         $response->assertOk();
-        $response->assertSee('Explora la ciudad y visita sus edificios');
-        $response->assertDontSee('Visita la ciudad y sus edificios.');
+        $response->assertSee('Cuando tu tutor asigne una nueva actividad');
+        $response->assertDontSee('Tu tutor te va a dar actividades nuevas.');
     }
 
     public function test_a_beginner_class_uses_the_beginner_version_of_whatever_language_the_student_picks(): void
@@ -179,14 +179,14 @@ class LanguageSwitchTest extends TestCase
 
         $english = $this->actingAs($student)->get(route('dashboard'));
         $english->assertOk();
-        $english->assertSee('Visit the city and its buildings.');
+        $english->assertSee('Your tutor will give you new activities.');
         $english->assertSee('Go to the city');
 
         $this->actingAs($student)->post(route('language.switch'), ['language' => 'de'])->assertRedirect();
 
         $german = $this->actingAs($student)->get(route('dashboard'));
         $german->assertOk();
-        $german->assertSee('Besuche die Stadt und ihre Gebäude.');
+        $german->assertSee('Dein Tutor gibt dir neue Aktivitäten.');
         $german->assertSee('In die Stadt gehen');
         $german->assertSee('<html lang="de" translate="no">', false);
         $german->assertDontSee('DE_EASY');
@@ -212,8 +212,8 @@ class LanguageSwitchTest extends TestCase
         $beginner = $this->studentInClass('locked', 'es', 'beginner');
         $standard = $this->studentInClass('locked', 'es');
 
-        $this->actingAs($beginner)->get(route('dashboard'))->assertSee('Visita la ciudad y sus edificios.');
-        $this->actingAs($standard)->get(route('dashboard'))->assertSee('Explora la ciudad y visita sus edificios');
-        $this->actingAs($beginner)->get(route('dashboard'))->assertSee('Visita la ciudad y sus edificios.');
+        $this->actingAs($beginner)->get(route('dashboard'))->assertSee('Tu tutor te va a dar actividades nuevas.');
+        $this->actingAs($standard)->get(route('dashboard'))->assertSee('Cuando tu tutor asigne una nueva actividad');
+        $this->actingAs($beginner)->get(route('dashboard'))->assertSee('Tu tutor te va a dar actividades nuevas.');
     }
 }

@@ -65,6 +65,7 @@ return [
         'ask_tutor' => 'It isn\'t arriving: tell my tutor',
         'staff' => 'It isn\'t arriving? Write to us:',
         'staff_none' => 'Your School Admin can give you a new one.',
+        'owner' => 'Whoever runs Zedville gives the Super Admins their passwords. Ask for a new one.',
         'wait_title' => 'Show this number to your tutor',
         'wait' => 'Your tutor sees it in Zedville and lets you in with one click. Then this screen goes on by itself.',
         'waiting' => 'Waiting for your tutor',

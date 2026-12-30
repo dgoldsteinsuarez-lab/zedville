@@ -61,6 +61,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin/badges')->group(function () 
 
     // Academic year reset
     Route::post('/reset-year', [BadgeAdminController::class, 'resetAcademicYear'])
-        ->name('admin.badges.reset-year')->middleware('role:super_admin');
+        ->name('admin.badges.reset-year')->middleware('role:owner');
 
 });

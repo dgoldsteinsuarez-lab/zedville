@@ -8,7 +8,7 @@ use App\Services\PriceRise;
 
 /**
  * FinHero Task 11, what is my salary worth? (Intermediate; proposal «¿Cuánto
- * vale mi sueldo?»): the salary stays the same while prices rise 5%, so it buys
+ * vale mi sueldo?»): prices rise 5% and the salary doesn't rise with them, so it buys
  * 100 ÷ 105 = 95.2% of what it did - purchasing power. A chart of what it buys
  * before and now, and four questions.
  */

@@ -25,13 +25,13 @@ use Illuminate\Validation\ValidationException;
  *   - Engagement > Easy Activity: Transfer money to a friend;
  *   - Engagement > Exchange money (at the Money Factory, 2026-11-02);
  *   - Hybrid Classes > Language Activities (match the words).
- * An admin creates an activity and assigns it to classes, required or
+ * An admin assigns an activity to classes, required or
  * optional, with dates - the same assignment as Substitute Goods
  * (EngagementActivityController): a mba_position row per class and the
  * matching event on the class calendar, which the Engagement badge counts.
  *
- * A super admin's activities are for every school; a school admin's only
- * for their own school.
+ * The missions are the same in every school: only the Owner makes, changes or deletes one (role:owner in routes/admin.php; Daniel,
+ * 2026-12-30: "all schools will be the same, so I am the only one changing things"). A Super Admin gives them to their classes.
  */
 class EasyActivityController extends Controller
 {
@@ -52,7 +52,7 @@ class EasyActivityController extends Controller
         return ClassLabel::classes($this->school());
     }
 
-    /** Every school's activities and the admin's own school's. */
+    /** Every school's activities, and those of one school only that some old ones are. */
     private function visible()
     {
         $sid = $this->school();
@@ -64,12 +64,6 @@ class EasyActivityController extends Controller
     private function findVisible(int $id): EasyActivity
     {
         return $this->visible()->findOrFail($id);
-    }
-
-    /** Only the school that made it (or a super admin) changes or deletes it. */
-    private function mayEdit(EasyActivity $activity): bool
-    {
-        return Auth::user()->isSuperAdmin() || ($activity->sid && (int) $activity->sid === (int) Auth::user()->sid);
     }
 
     private function back(EasyActivity $activity, string $message)
@@ -135,7 +129,7 @@ class EasyActivityController extends Controller
             'activities' => $activities,
             'assignments' => $assignments,
             'types' => array_intersect_key(EasyActivity::TYPES, array_flip(EasyActivity::SECTIONS[$section])),
-            'mayEdit' => fn (EasyActivity $activity) => $this->mayEdit($activity),
+            'canEdit' => Auth::user()->isOwner(),
             'bankWords' => $bankWords,
         ]);
     }
@@ -212,7 +206,6 @@ class EasyActivityController extends Controller
         $activity = EasyActivity::create($this->fields($data['type'], $data) + [
             'type' => $data['type'],
             'levels' => AdminLevel::fromRequest($data['levels'] ?? null),
-            'sid' => Auth::user()->isSuperAdmin() ? null : Auth::user()->sid,
             'created_by' => Auth::id(),
         ]);
 
@@ -222,7 +215,6 @@ class EasyActivityController extends Controller
     public function update(Request $request, $id)
     {
         $activity = $this->findVisible((int) $id);
-        abort_unless($this->mayEdit($activity), 403);
 
         // a built-in activity keeps its name - its translations hang on it: only its levels change
         if (in_array($activity->type, EasyActivity::BUILT_IN, true)) {
@@ -332,7 +324,6 @@ class EasyActivityController extends Controller
     public function destroy($id)
     {
         $activity = $this->findVisible((int) $id);
-        abort_unless($this->mayEdit($activity), 403);
         abort_if(in_array($activity->type, EasyActivity::BUILT_IN, true), 422, 'This activity is built in: remove it from classes instead.');
 
         // Students' completions stay: they're part of past badges.

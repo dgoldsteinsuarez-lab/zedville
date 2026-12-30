@@ -38,7 +38,7 @@ class AutopilotController extends Controller
 {
     private function scopedStudents()
     {
-        $ids = Auth::user()->manageableStudentIds();
+        $ids = Auth::user()->studentIdsShown();
         $q = User::where('role', 4);
         return $ids === null ? $q : $q->whereIn('id', $ids);
     }

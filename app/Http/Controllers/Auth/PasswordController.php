@@ -16,6 +16,9 @@ class PasswordController extends Controller
      */
     public function update(Request $request, NotificationService $notifications): RedirectResponse
     {
+        // the Owner gives a Super Admin theirs (Daniel, 2026-12-30: Admin\SuperAdminController::password)
+        abort_if($request->user()->isLimited(), 403);
+
         $validated = $request->validateWithBag('updatePassword', [
             'current_password' => ['required', 'current_password'],
             'password' => ['required', Password::defaults(), 'confirmed'],

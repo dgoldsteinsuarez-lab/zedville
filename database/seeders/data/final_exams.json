@@ -8,7 +8,7 @@
       "questions": [
         {
           "month": 1,
-          "question": "Your bank statement starts with a balance of Ƶ 150. Then your salary of Ƶ 3,950 comes in by direct deposit, and the electricity bill of Ƶ 75 goes out by auto-debit. What is the balance at the end?",
+          "question": "A bank statement starts with a balance of Ƶ 150. Then a salary of Ƶ 3,950 comes in by direct deposit, and the electricity bill of Ƶ 75 goes out by auto-debit. What is the balance at the end?",
           "options": [
             "Ƶ 4,175",
             "Ƶ 4,025",
@@ -210,7 +210,7 @@
       "questions": [
         {
           "month": 1,
-          "question": "Your salary of Ƶ 3,950 arrives by direct deposit. Then your monthly Emergency Fund transfer goes out, and auto-debits pay the rent (Ƶ 580) and the School Fees (Ƶ 1,000). How much of the salary is left?",
+          "question": "A salary of Ƶ 3,950 arrives by direct deposit. Then the monthly Emergency Fund transfer goes out, and auto-debits pay the rent (Ƶ 580) and the School Fees (Ƶ 1,000). How much of the salary is left?",
           "options": [
             "Ƶ 2,370 left",
             "Ƶ 1,896 left",
@@ -392,7 +392,7 @@
         },
         {
           "month": 10,
-          "question": "Your salary is Ƶ 3,950. In the bank, you set up a standing order for your monthly donation to a charity. Which of these amounts can you choose?",
+          "question": "With a salary of Ƶ 3,950, you set up a standing order in the bank for your monthly donation to a charity. Which of these amounts can you choose?",
           "options": [
             "Ƶ 150 a month",
             "Ƶ 250 a month",
@@ -400,7 +400,7 @@
             "Ƶ 790 a month"
           ],
           "correct": 2,
-          "explanation": "In Zedville the donation is 4% to 6% of the salary: from Ƶ 158 to Ƶ 237 a month. Only Ƶ 210 is in that range.",
+          "explanation": "In Zedville the donation is 4% to 6% of the salary: with Ƶ 3,950, from Ƶ 158 to Ƶ 237 a month. Only Ƶ 210 is in that range.",
           "source": "Log In month 10; Library lib_rookie_5 (a standing order of 4% to 6% of the salary, set up in the bank); the Donation Center and the bank's donation form (DonationService::range: Ƶ 158 to Ƶ 237)"
         }
       ]
@@ -640,7 +640,7 @@
         },
         {
           "month": 2,
-          "question": "You already pay a Ƶ 350 instalment, and all your instalments may total at most Ƶ 790 a month. A Ƶ 2,800 loan costs Ƶ 477.23 a month over 6 months, Ƶ 243.21 over 12 or Ƶ 126.28 over 24. Which term should you choose?",
+          "question": "You already pay a Ƶ 350 instalment, and with a salary of Ƶ 3,950 all your instalments may total at most Ƶ 790 a month. A Ƶ 2,800 loan costs Ƶ 477.23 a month over 6 months, Ƶ 243.21 over 12 or Ƶ 126.28 over 24. Which term should you choose?",
           "options": [
             "6 months: the shortest term is always the cheapest",
             "24 months: the smallest instalment costs the least",

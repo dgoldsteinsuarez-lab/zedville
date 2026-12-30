@@ -124,7 +124,7 @@ class AdminSpendingCatalogTest extends TestCase
         $give = fn (string $key, ?string $title, bool $required = true, ?string $end = null) => \Illuminate\Support\Facades\DB::table('mba_position')->insert(['user_id' => $admin->id,
             'activity_key' => $key, 'sid' => '1', 'cid' => $class->id, 'activity_id' => $title ? Activity::where('title', $title)->value('id') : null,
             'required' => (int) $required, 'optional' => (int) !$required, 'end_date' => $end, 'created_at' => now(), 'updated_at' => now()]);
-        $salary = \App\Services\MonthEndPenaltyService::salary();
+        $salary = \App\Models\CitySalary::of();
 
         // bills 1,720 + the fund 790 + the usual shopping 415 + the cheapest Low plan 240
         $month = SpendingForecast::for($class->fresh());

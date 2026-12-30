@@ -192,6 +192,8 @@
         </div>
     </div>
 
+    {{-- the plans themselves are the same for every school: only the Owner's --}}
+    @if (auth()->user()->isOwner())
     <details class="zv-fold" id="plans" @if ($errors->any()) open @endif>
         <summary><strong>Every plan: {{ $plans->count() }}</strong> <span class="zv-fold-say">what each one costs, how many chose it, and to change it</span></summary>
         <div class="table-responsive border-top">
@@ -226,5 +228,6 @@
         <summary><strong>+ Add a plan</strong> <span class="zv-fold-say">for example, a concert or a day trip</span></summary>
         <div class="zv-fold-in">@include('admin.spending._plan-form', ['plan' => null])</div>
     </details>
+    @endif
 </div>
 @endsection

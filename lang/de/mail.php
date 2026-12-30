@@ -187,10 +187,21 @@ return [
         'what' => 'Das Amt für Statistik Zedville hat seinen Preisindex veröffentlicht: Seit :month kostet das, was wir kaufen, im Durchschnitt :index mehr.',
         'what_hy' => 'Seit :month sind die Preise in Zedville im Durchschnitt um :index gestiegen.',
         'why' => 'Eine Dürre hat die Ernte von Obst, Gemüse und Oliven verdorben, und Gas, mit dem ein Teil des Stroms erzeugt wird, ist teurer geworden. Nicht alles steigt gleich: Öl wird :oil teurer, Internet bleibt gleich und Elektronik wird sogar billiger.',
-        'you' => 'Dein Gehalt steigt in diesem Schuljahr nicht. Deine Rechnungen und deine Einkäufe im Monat steigen von :before auf :after: :extra mehr jeden Monat.',
-        'you_hy' => 'Dein Gehalt steigt nicht. Rechnungen und Einkäufe: von :before auf :after im Monat.',
+        'you' => 'Dein Gehalt steigt nicht mit den Preisen. Deine Rechnungen und deine Einkäufe im Monat steigen von :before auf :after: :extra mehr jeden Monat.',
+        'you_hy' => 'Dein Gehalt steigt nicht mit den Preisen. Rechnungen und Einkäufe: von :before auf :after im Monat.',
         'next' => 'Schau beim Amt für Statistik nach, was teurer geworden ist und um wie viel:',
         'link' => 'Die neuen Preise ansehen',
+    ],
+    // On the first payday with another salary (App\Services\NewSalary)
+    'new-salary' => [
+        'subject' => 'Dein Gehalt hat sich geändert',
+        'what' => 'Seit :month beträgt dein Gehalt :after im Monat. Bisher waren es :before.',
+        'why' => 'Das Rathaus überprüft das Gehalt von Zeit zu Zeit, so wie es viele Unternehmen einmal im Jahr tun.',
+        'more' => 'Das sind jeden Monat :extra mehr. Bevor du dich daran gewöhnst, sie auszugeben, überlege dir, wie viel du davon sparst.',
+        'more_hy' => 'Das sind jeden Monat :extra mehr.',
+        'less' => 'Das sind jeden Monat :extra weniger. Schau, welche Ausgaben du senken kannst: den Monatsplan, deine Einkäufe oder das Unterwegssein.',
+        'less_hy' => 'Das sind jeden Monat :extra weniger.',
+        'link' => 'Mein Konto ansehen',
     ],
     // The Intermediate's third month: the bank's letter and Zed Directo's (App\Services\ZedDirecto::announce)
     'rates-up' => [

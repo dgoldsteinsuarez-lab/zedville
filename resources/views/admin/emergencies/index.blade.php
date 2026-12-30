@@ -20,6 +20,11 @@
 
     <div class="themeCard card card-custom mb-3">
         <div class="card-body">
+            @unless ($canEdit)
+                <p>{{ $settings['enabled'] ? 'The unexpected expenses come in the months ' . implode(', ', $settings['A']) . ' of the level (scenario A) or ' . implode(', ', $settings['B']) . ' (scenario B).' : 'The unexpected expenses are off.' }}
+                    {{ $settings['frauds'] ? 'The fraud by phone comes in month ' . $settings['call'] . ' and the fake email in month ' . $settings['email'] . '.' : 'The frauds are off.' }}</p>
+                <p class="mb-0 text-muted">It is the same for every school: only the Owner of Zedville changes it.</p>
+            @else
             <form method="POST" action="{{ route('admin.emergencies.update') }}" class="row g-3 align-items-end">
                 @csrf
                 <div class="col-12">
@@ -55,6 +60,7 @@
                 </div>
                 <div class="col-md-4"><button type="submit" class="btn btn-primary">Save</button></div>
             </form>
+            @endunless
         </div>
     </div>
 

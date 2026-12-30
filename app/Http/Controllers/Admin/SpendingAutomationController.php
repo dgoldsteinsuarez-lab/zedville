@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Activity;
 use App\Models\ActivityFineSetting;
+use App\Models\CitySalary;
 use App\Models\ClassSpendingMonth;
-use App\Models\Referendum;
 use App\Models\SchoolClass;
 use App\Models\SchoolDomain;
 use App\Models\Transfer;
@@ -14,7 +14,6 @@ use App\Models\User;
 use App\Services\AutomationActivities;
 use App\Services\CityReferendums;
 use App\Services\DonationService;
-use App\Services\ReferendumActivity;
 use App\Services\SchoolCalendar;
 use App\Services\SpendingAutomation;
 use App\Services\SpendingForecast;
@@ -46,6 +45,9 @@ class SpendingAutomationController extends Controller
     /** The first month "at the start of the next school year", which each class may have on another date. */
     private const NEXT_YEAR = 'next-year';
 
+    /** basis() of each salary there is in the months of the page. */
+    private array $bases = [];
+
     /** How many months a plan can begin in: this one and the next ones, far enough to prepare the second semester. */
     private const FIRSTS = 8;
 
@@ -56,7 +58,7 @@ class SpendingAutomationController extends Controller
         $firsts = $this->firsts();
         foreach ($classes as $class) {
             $class->months = $this->monthsOf($class, $rows->get($class->id, collect()));
-            $class->automatic = array_sum(SpendingForecast::automatic($class));
+            $class->fixed = SpendingForecast::fixed($class);
             // the plan it is on, or the one that is about to begin
             $class->row_now = $class->months->first(fn ($row) => !$row->isPast());
             $class->plan_now = optional($class->row_now)->plan;
@@ -81,7 +83,7 @@ class SpendingAutomationController extends Controller
         // the months of the school year with one of Zedville's referendums at this level
         $asking = array_keys(ReferendumCatalogue::months((int) optional(AdminLevel::current())->sort_order));
         $plans = collect(SpendingAutomation::PLANS)->map(fn ($plan, $number) => $this->withShares(
-            SpendingAutomation::months($number, $from, $start, $end, $levelId, $course, $minutes, $off, simple: $simple), array_sum(SpendingForecast::automatic()))
+            SpendingAutomation::months($number, $from, $start, $end, $levelId, $course, $minutes, $off, simple: $simple), SpendingForecast::fixed())
             ->map(fn ($month) => $month + ['asks' => in_array(SchoolYear::courseMonth($start, Carbon::parse($month['month'] . '-01')), $asking, true)]));
 
         $catalogue = AutomationActivities::catalogue((int) optional(AdminLevel::current())->sort_order, $levelId);
@@ -103,7 +105,6 @@ class SpendingAutomationController extends Controller
             'next' => now()->startOfMonth()->addMonth(),
             'activities' => AdminLevel::scope(Activity::query())->whereIn('type', ['high', 'low'])->orderBy('type')->orderBy('number')->get(),
             'charities' => DonationService::charities(),
-            'basis' => SpendingForecast::basis(),
             'tooHigh' => optional(AdminLevel::current())->sort_order >= Level::INTERMEDIATE,
         ]);
     }
@@ -334,25 +335,20 @@ class SpendingAutomationController extends Controller
         // a donation runs to the end of its school year (DonationService)
         $running = Transfer::where('kind', DonationService::KIND)->where('status', 'scheduled')
             ->whereIn('user_id', User::where('role', 4)->where('grade', $class->id)->select('id'))->exists() ? [$yearOf(now())] : [];
-        $automatic = array_sum(SpendingForecast::automatic($class));
-
-        $basis = SpendingForecast::basis();
+        $fixed = SpendingForecast::fixed($class);
 
         $already = $running;
-        // Zedville's referendums of this school year, when the class has them as an activity: its month => [Optional or Required, the question]
-        $referendums = CityReferendums::plan($class)->filter(fn ($item) => $item['turn'] && in_array($item['state'], [Referendum::SOON, Referendum::OPEN, Referendum::CLOSED], true)
-                && ReferendumActivity::as($class, $item['row']) !== 'none')
-            ->mapWithKeys(fn ($item) => [($item['row'] ? ReferendumActivity::firstDay($item['row']) : $item['month'])->format('Y-m')
-                => [ReferendumActivity::as($class, $item['row']), ReferendumCatalogue::text($item['key'], 'en')['q']]]);
+        $referendums = CityReferendums::activities($class);
 
-        return $rows->each(function ($row) use (&$running, $already, $yearOf, $automatic, $basis, $referendums, $days, $breaks) {
+        return $rows->each(function ($row) use (&$running, $already, $yearOf, $fixed, $referendums, $days, $breaks) {
             $row->referendum = $referendums->get($row->month);
             $row->year = $yearOf($row->start());
             $row->already_donating = in_array($row->year, $already, true); // whatever the plan says
             if ($row->npo_id) {
                 $running[] = $row->year;
             }
-            $row->share = SpendingForecast::estimate($basis, $automatic, $row->activity, $row->spending4, in_array($row->year, $running, true));
+            $row->basis = $this->basis($row->start());
+            $row->share = SpendingForecast::estimate($row->basis, $fixed, $row->activity, $row->spending4, in_array($row->year, $running, true));
             $row->holiday = !$row->isPast() && ($days[$row->month][2] ?? 0) < SpendingAutomation::MIN_DAYS;
             $row->breaks = $row->isPast() ? collect() : $breaks->filter(fn ($break) => $break->name && $break->first->lte($row->start()->endOfMonth()) && $break->last->gte($row->start()))
                 ->map(fn ($break) => $break->name . ' ' . SchoolCalendarController::days($break->first, $break->last))->values();
@@ -360,16 +356,21 @@ class SpendingAutomationController extends Controller
     }
 
     /** The preview's months with their share: the donation runs from its first month on. */
-    private function withShares(Collection $months, float $automatic): Collection
+    private function withShares(Collection $months, float $fixed): Collection
     {
         $donates = false;
-        $basis = SpendingForecast::basis();
 
-        return $months->map(function ($month) use (&$donates, $automatic, $basis) {
+        return $months->map(function ($month) use (&$donates, $fixed) {
             $donates = $donates || $month['npo'];
 
-            return $month + ['share' => SpendingForecast::estimate($basis, $automatic, $month['activity'], $month['spending4'], $donates)];
+            return $month + ['share' => SpendingForecast::estimate($this->basis(Carbon::parse($month['month'] . '-01')), $fixed, $month['activity'], $month['spending4'], $donates)];
         });
+    }
+
+    /** What goes with the salary of a month (SpendingForecast::basis), worked out once for each salary. */
+    private function basis(Carbon $month): array
+    {
+        return $this->bases[(string) CitySalary::of($month)] ??= SpendingForecast::basis($month);
     }
 
     private function names(Collection $classes): string

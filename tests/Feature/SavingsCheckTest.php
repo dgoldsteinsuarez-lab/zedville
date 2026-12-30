@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\BankAccount;
+use App\Models\CitySalary;
 use App\Models\Grade;
 use App\Models\GradeLevel;
 use App\Models\SavingsTransaction;
@@ -96,6 +97,7 @@ class SavingsCheckTest extends TestCase
     {
         $class = $this->classAt();
         $ids = collect(range(1, 5))->map(fn () => $this->student($class, '2026-09-01', ['2026-10' => 100])->id);
+        CitySalary::steps(); // the city's salaries are read once
         DB::enableQueryLog();
 
         $this->assertCount(1, SaverService::history($ids->take(1)));

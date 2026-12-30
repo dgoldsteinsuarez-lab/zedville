@@ -266,24 +266,29 @@ class ActivityFinesTest extends TestCase
             Transaction1::where('user_id', $student->id)->where('category', 'Reversal')->value('description'));
     }
 
-    public function test_the_admin_sees_the_fines_and_only_a_super_admin_changes_the_amount(): void
+    /** The amount is the same for every school: the Owner's (Daniel, 2026-12-30). */
+    public function test_the_staff_sees_the_fines_and_only_the_owner_changes_the_amount(): void
     {
         $student = $this->student();
         $this->activity('Needs, Wants & Savings Match');
         $this->fines()->run();
 
-        $super = User::factory()->create(['role' => 1, 'sid' => 1]);
-        $this->actingAs($super)->get(route('admin.activity-fines.index'))->assertOk()
+        $owner = User::factory()->create(['role' => User::ROLE_OWNER, 'sid' => 1]);
+        $this->actingAs($owner)->get(route('admin.activity-fines.index'))->assertOk()
             ->assertSee('Activity fines')->assertSee('Amount (zeds) - 0 turns fines off')
             ->assertSee($student->name)->assertSee('Needs, Wants &amp; Savings Match', false)->assertSee('30 Nov 2026')->assertSee('Charged');
-        $this->actingAs($super)->post(route('admin.activity-fines.settings'), ['amount' => 20])
+        $this->actingAs($owner)->post(route('admin.activity-fines.settings'), ['amount' => 20])
             ->assertSessionHas('success', 'Each Required activity not done in time now costs 20.00 zeds.');
         $this->assertSame(20.0, (float) DB::table('activity_fine_settings')->value('amount'));
 
-        $schoolAdmin = User::factory()->create(['role' => 2, 'sid' => 1]);
-        $this->actingAs($schoolAdmin)->get(route('admin.activity-fines.index'))->assertOk()
-            ->assertSee($student->name)->assertDontSee('Amount (zeds) - 0 turns fines off')->assertSee('Only a Super Admin can change it.');
-        $this->actingAs($schoolAdmin)->post(route('admin.activity-fines.settings'), ['amount' => 0])->assertForbidden();
+        $superAdmin = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN, 'promised_at' => now()]);
+        DB::table('school_domains')->insert(['id' => 1, 'school_name' => 'Zedville Academy', 'school_code' => 'ZEDF', 'school_domain' => 'zedf.test', 'super_admin_id' => $superAdmin->id]);
+        foreach ([$superAdmin, User::factory()->create(['role' => 2, 'sid' => 1])] as $other) {
+            $this->actingAs($other)->get(route('admin.activity-fines.index'))->assertOk()
+                ->assertSee($student->name)->assertDontSee('Amount (zeds) - 0 turns fines off')->assertSee('only the Owner of Zedville changes it.');
+            $this->actingAs($other)->post(route('admin.activity-fines.settings'), ['amount' => 0])->assertForbidden();
+        }
+        $this->assertSame(20.0, (float) DB::table('activity_fine_settings')->value('amount'));
     }
 
     public function test_a_deleted_finhero_activity_takes_its_calendar_events_with_it(): void

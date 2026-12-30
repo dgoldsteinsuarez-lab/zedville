@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Support\ClassColor;
 use App\Support\ClassLabel;
+use App\Support\Reach;
 
 /**
  * Admin screen for the High (Spending) Budget Activity position: which
@@ -47,6 +48,7 @@ class HighBudgetActivityController extends Controller
             ->leftJoin('grades as cg', 'cg.id', '=', 'c.grade_id')
             ->where('mp.user_id', $userId)
             ->where('mp.activity_key', 'hba_position')
+            ->tap(fn ($q) => Reach::keep($q, 'mp.cid', 'class'))
             ->when($sid, function ($q) use ($sid) {
                 $q->where('mp.sid', $sid);
             }, function ($q) {
@@ -69,9 +71,10 @@ class HighBudgetActivityController extends Controller
     public function hba_position(Request $request)
     {
         $request->validate([
+            'cid' => ['required'], // without a class it was kept, and reached nobody
             'start_date' => ['nullable', 'date'],
             'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
-        ]);
+        ], ['cid.required' => 'Choose the class.']);
 
         $userId = Auth::id();
         $position = $request->input('position');
@@ -98,7 +101,7 @@ class HighBudgetActivityController extends Controller
         }
 
         if ($id) {
-            DB::table('mba_position')
+            Reach::keep(DB::table('mba_position'), 'cid', 'class')
                 ->where('id', $id)
                 ->update([
                     'sid' => $sid,

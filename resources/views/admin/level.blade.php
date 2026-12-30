@@ -23,10 +23,12 @@
             <ul>
                 @foreach ($classes as $class)
                     <li><b>{{ $class->full_name }}</b> {{ $class->students_count }} {{ \Illuminate\Support\Str::plural('student', $class->students_count) }} ·
-                        @if ($class->away){{ $class->away }}@elseif ($class->activities){{ $class->activities }} {{ \Illuminate\Support\Str::plural('activity', $class->activities) }} this month @elseif ($class->plan)Automation, plan {{ $class->plan }}@else<span class="zvd-no">nothing to do yet this month</span>@endif
-                        <a href="{{ url('admin/calendar') . '?class=' . $class->id }}">Calendar</a></li>
+                        @if ($class->away){{ $class->away }}@elseif ($class->activities){{ $class->activities }} {{ \Illuminate\Support\Str::plural('activity', $class->activities) }} this month @elseif ($class->plan)Automation, plan {{ $class->plan }}@elseif ($class->begins)Automation from {{ $class->begins }}@else<span class="zvd-no">nothing to do yet this month</span>@endif
+                        <a href="{{ url('admin/calendar') . '?class=' . $class->id }}">Calendar</a>@if ($classes->count() > 1) <button type="button" data-months-of="{{ $class->id }}" aria-pressed="false" title="What {{ $class->full_name }} has, month by month">Activities</button>@endif</li>
                 @endforeach
             </ul>
+            {{-- of all of them, and of one when its «Activities» is pressed --}}
+            <div class="zv-has" id="levelHas" data-class-months="{{ route('admin.class-months') }}" data-asked="class={{ $classes->pluck('id')->implode(',') }}">@include('admin.partials.class-months')</div>
         @endif
         <p class="zvd-how">
             @if ((int) $level->sort_order < \App\Support\Level::INTERMEDIATE)

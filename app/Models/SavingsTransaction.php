@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -12,6 +13,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class SavingsTransaction extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['user_id' => 'person'];
+
     protected $fillable = [
         'user_id', 'bank_account_id', 'account', 'type', 'category',
         'amount', 'balance', 'description', 'meta', 'transaction_date',

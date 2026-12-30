@@ -83,6 +83,7 @@
             </div>
             <div class="zl-go"><p id="zl-count" aria-live="polite">Tick the activities you want.</p><button class="btn btn-primary" disabled>Give</button></div>
         </div>
+        @include('admin.partials.class-months-box')
         @endif
 
         @foreach ($groups as $i => $group)
@@ -109,7 +110,7 @@
                                 <b>{{ $item['name'] }}</b>
                                 @if ($item['what'])<p>{{ $item['what'] }}</p>@endif
                                 @if ($item['before'] ?? null)<p><strong>Teach first:</strong> {{ implode(', ', $item['before']) }}</p>@endif
-                                <span class="zl-tags">
+                                <span class="zl-tags" data-gives="{{ $item['code'] }}">
                                     @if ($section === 'economics')<i class="zl-tag zl-{{ $item['kind'] }}">{{ $kinds[$item['kind']] }}</i>@endif
                                     @if ($item['levels'] ?? null)<i class="zl-tag zl-pisa">PISA level {{ implode(' and ', array_unique($item['levels'])) }}</i>@endif
                                     <i class="zl-tag">{{ $item['minutes'] }} min</i>

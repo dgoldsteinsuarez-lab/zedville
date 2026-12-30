@@ -180,20 +180,12 @@ class FinheroStudentController extends Controller
         // Convert task-1 => task_1
         $activityKey = str_replace('-', '_', $task);
 
-        // Get salary from DB
-        $activity = DB::table('finhero_activity_registry')
-            ->where('activity_key', $activityKey)
-            ->where('type', 'task')
-            ->first();
-
-        // The row's own salary overrides the global default for this
-        // activity_key; null falls back to it - same pattern as max_points
-        // above (Daniel, 2026-10-21: "salary, set one as default if not
-        // picked"). With neither set, the city's monthly salary: a salary of 0
+        // The salary their own class was given (it took the first class's of any
+        // school, until 2026-12-30) or, without one, every school's (Daniel,
+        // 2026-10-21: "salary, set one as default if not picked"). Never 0: it
         // turned Task 4's shares into "Infinity%".
-        $salary = $activity?->salary
-            ?: \App\Models\FinheroActivityDefault::where('activity_key', $activityKey)->value('salary')
-            ?: config('zedville.monthly_salary');
+        $salary = (float) ($this->assignedActivityForStudent('task', $activityKey)?->salary
+            ?: \App\Models\FinheroActivityDefault::salaries()[$activityKey] ?? \App\Models\CitySalary::of());
 
         return view($viewPath, compact('salary', 'activityKey'));
     }

@@ -4,8 +4,8 @@ namespace App\Services;
 use App\Models\Transaction1;
 use App\Models\BankStatement;
 use App\Models\GroceryCost;
-use App\Models\BudgetConfig;
 use App\Models\BankAccount;
+use App\Models\CitySalary;
 use App\Models\User;
 use App\Services\SavingsLedger;
 use Carbon\Carbon;
@@ -15,12 +15,6 @@ use Exception;
 class StatementGenerator
 {
     protected $attemptLimit = 50;
-
-    public function getActiveBudgetConfig()
-    {
-        // get latest effective config
-        return BudgetConfig::orderBy('effective_date', 'desc')->first();
-    }
 
     public function generateForUser(int $userId, float $manualWants = 0.0)
     {
@@ -76,8 +70,7 @@ class StatementGenerator
             }
 
             //Monthaly Gurd
-            $config = $this->getActiveBudgetConfig();
-            $monthlySalary = $config->monthly_salary ?? config('zedville.monthly_salary', 3950);
+            $monthlySalary = CitySalary::of($now);
 
             // get grocery cost based on diet type
             /*$dietType = $user->diet_type ?? (['vegetarian','vegan','omnivore','pescatarian'][array_rand(range(0,3))]);

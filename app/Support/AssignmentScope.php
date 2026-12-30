@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
  * repeatable for every school and classes made, not just only one school".
  * Besides one class/grade, the select offers:
  *   SCHOOL - every class (grade) of the school being managed;
- *   ALL    - every class (grade) of every school (super admins only).
+ *   ALL    - every class (grade) of every school: of the Owner, all of them; of a Super Admin, those of their schools (Reach).
  * Each class/grade carries its own school (sid), which is what students'
  * pages match an assignment on.
  */
@@ -46,7 +46,7 @@ class AssignmentScope
 
     private static function rows(string $table, ?string $choice, $selectedSchool): Collection
     {
-        $query = DB::table($table)->orderBy('sid')->orderBy('name')->select('id', 'sid', 'name')
+        $query = Reach::keep(DB::table($table))->orderBy('sid')->orderBy('name')->select('id', 'sid', 'name')
             // on an activity screen of one level (AdminLevel): "every class" is every class of that level
             ->when(AdminLevel::id(), fn ($q, $level) => $table === 'grades'
                 ? $q->where('grade_level_id', $level)

@@ -145,14 +145,18 @@ class AdminHomeTest extends TestCase
         $this->home($this->person(1))->assertSee('Automation, plan 2');
     }
 
-    public function test_without_a_school_the_super_admin_sees_them_all_with_what_each_needs(): void
+    public function test_without_a_school_a_super_admin_sees_all_of_theirs_with_what_each_needs(): void
     {
         $other = $this->school('Other School');
         $this->student($this->classOf($other, 'Class 7B'), 'Eva Prueba');
+        $this->school('School of Somebody Else');
+        $admin = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN, 'promised_at' => now()]);
+        SchoolDomain::whereIn('id', [$this->school->id, $other->id])->update(['super_admin_id' => $admin->id]);
 
-        $page = $this->actingAs($this->person(1))->withSession(['selected_school' => null])->get('/admin/dashboard')->assertOk()
-            ->assertSee('Which school do you want to work on?')->assertSee('NO SCHOOL SELECTED')->assertDontSee('Getting ');
+        $page = $this->actingAs($admin)->withSession(['selected_school' => null])->get('/admin/dashboard')->assertOk()
+            ->assertSee('Which school do you want to work on?')->assertSee('NO SCHOOL SELECTED')->assertDontSee('Getting ')->assertDontSee('School of Somebody Else');
         $schools = $page->viewData('allSchools')->keyBy('school_name');
+        $this->assertCount(2, $schools);
         $this->assertSame([[1, 1], [0, 0]], [[$schools['Other School']->classes, $schools['Other School']->students], [$schools['Zedville Academy']->classes, $schools['Zedville Academy']->students]]);
         $this->assertSame(['School year', 'Holidays', 'Tutors', 'Contract', 'This month\'s activities'], $schools['Other School']->missing->all());
         $page->assertSee('Still missing: School year, Holidays, Tutors, Contract, This month');
@@ -162,7 +166,7 @@ class AdminHomeTest extends TestCase
     public function test_the_dashboard_begins_with_three_points_and_the_everyday_things_open(): void
     {
         $class = $this->classOf($this->school, 'Class 8A');
-        foreach ([1 => 'The school', 2 => 'Your school', 3 => 'Your classes'] as $role => $first) {
+        foreach ([1 => 'The schools', 2 => 'Your school', 3 => 'Your classes'] as $role => $first) {
             $user = $this->person($role);
             $role === 3 && $class->tutors()->attach($user->id);
             $this->home($user)->assertSeeInOrder(['New here? The Admin in three points', '<b>' . $first . '</b>', 'Got it, close this', 'What do you want to do?'], false);
@@ -181,7 +185,7 @@ class AdminHomeTest extends TestCase
         foreach ([$mine, $theirs, $theirs] as $i => $class) {
             Petition::create(['title' => 'More benches ' . $i, 'description' => 'x', 'created_by' => $this->student($class, 'Student ' . $i)->id, 'sid' => $class->sid, 'class_id' => $class->id, 'status' => 'pending']);
         }
-        CityProposal::create(['sid' => $this->school->id, 'grade_id' => $theirs->grade_id, 'type' => 'name', 'value' => 'Zedburg', 'status' => 'pending', 'proposed_by' => $this->student($theirs, 'Student 4')->id]);
+        CityProposal::create(['sid' => $this->school->id, 'grade_id' => $theirs->grade_id, 'type' => 'quote', 'value' => 'Save first, spend later', 'status' => 'pending', 'proposed_by' => $this->student($theirs, 'Student 4')->id]);
         SchoolForm::create(['name' => 'New School', 'token' => str_repeat('a', 40), 'lang' => 'en', 'answers' => [], 'sent_at' => now()]);
         $tutor = $this->person(3);
         $mine->tutors()->attach($tutor->id);
@@ -192,15 +196,20 @@ class AdminHomeTest extends TestCase
         $this->assertSame([], $counts($this->person(2)));   // they only look at them: the tutors answer
 
         $this->home($this->person(1))->assertSee('New School has answered the school form.')->assertSee('3 petitions of the students wait for your answer.')
-            ->assertSee('<span class="zvt-count">5</span>', false)->assertSee('title="4 waiting for you"', false);
+            ->assertSee('<span class="zvt-count">7</span>', false)   // and two things that Zedville itself still needs (platform)
+            ->assertSee('title="4 waiting for you"', false);
         $this->home($tutor)->assertSee('One petition of the students waits for your answer.')->assertSee('<span class="zvt-count">1</span>', false);
         $this->home($this->person(2))->assertDontSee('zvt-count', false)->assertSee('Nothing waits for you.');
     }
 
-    public function test_what_zedville_needs_once_is_only_for_the_super_admin_and_goes_away(): void
+    public function test_what_zedville_needs_once_is_only_for_the_owner_and_goes_away(): void
     {
         $this->home($this->person(1))->assertSee('Once, for all of Zedville')->assertSee('Connect the address Zedville writes from.')->assertSee('Write who is responsible');
-        $this->home($this->person(2))->assertDontSee('Once, for all of Zedville');
+        $superAdmin = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN, 'promised_at' => now()]);
+        $this->school->update(['super_admin_id' => $superAdmin->id]);
+        foreach ([$superAdmin, $this->person(2)] as $other) {
+            $this->home($other)->assertDontSee('Once, for all of Zedville');
+        }
 
         $this->owner();
         MailSender::create(['provider' => 'gmail', 'address' => 'sender@gmail.com', 'password' => 'abcdabcdabcdabcd']);

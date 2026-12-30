@@ -11,7 +11,6 @@ use App\Models\Transaction1;
 use App\Models\User;
 use App\Services\FinancialFreedom;
 use App\Services\LearningActivities;
-use App\Services\MonthEndPenaltyService;
 use App\Support\Freedom;
 use App\Support\Hybrid;
 use Carbon\Carbon;
@@ -167,7 +166,7 @@ class FreedomTest extends TestCase
 
         // with no month behind, the salary less the fifth the fund starts with
         $account = $this->account($student, ['emergency_fund_account_amount' => 3000, 'money_market_account_amount' => 5000]);
-        $month = round(MonthEndPenaltyService::salary() * .8, 2);
+        $month = round(\App\Models\CitySalary::of() * .8, 2);
         $this->assertSame([3000.0, $month], [FinancialFreedom::of($student->id)['savings'], FinancialFreedom::of($student->id)['spend']], 'an account that isn’t open doesn’t count');
 
         // the last three complete months, neither this one nor a fine nor what went to the fund by itself

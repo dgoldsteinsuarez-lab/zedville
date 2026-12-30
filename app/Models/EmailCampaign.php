@@ -3,11 +3,17 @@
 namespace App\Models;
 
 use App\Helpers\MailboxHelper;
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
 class EmailCampaign extends Model
 {
+    use OfASchool;
+
+    /** Of whoever made it: a Super Admin's goes to the students of their schools (resolveRecipientIds). */
+    public const REACH = ['created_by' => 'mine'];
+
     protected $table = 'email_campaigns';
 
     protected $fillable = [
@@ -50,11 +56,20 @@ class EmailCampaign extends Model
      */
     public function resolveRecipientIds(): array
     {
+        // of a Super Admin, only the students of their schools, also when a command sends it months later (App\Support\Reach)
+        $maker = $this->created_by ? User::anywhere()->find($this->created_by) : null;
+        if ($this->created_by && !$maker) {
+            return []; // whoever made it is gone, and with them the schools it was for
+        }
+        $schools = $maker?->isLimited() ? $maker->schools()->pluck('id')->map(fn ($id) => (string) $id)->all() : null;
+
         if ($this->scope_type === 'selected') {
-            return array_map('intval', $this->selected_user_ids ?? []);
+            $chosen = array_map('intval', $this->selected_user_ids ?? []);
+
+            return $schools === null ? $chosen : User::whereIn('id', $chosen)->whereIn('sid', $schools)->pluck('id')->map(fn ($id) => (int) $id)->all();
         }
 
-        $query = User::where('role', 4);
+        $query = User::where('role', 4)->when($schools !== null, fn ($q) => $q->whereIn('sid', $schools));
 
         if ($this->scope_type === 'school' || $this->scope_type === 'grade') {
             $query->where('sid', $this->scope_school_id);

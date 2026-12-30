@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -11,6 +12,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class AppNotification extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['user_id' => 'person'];
+
     protected $table = 'app_notifications';
 
     protected $fillable = [

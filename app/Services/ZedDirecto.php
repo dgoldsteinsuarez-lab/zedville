@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\DB;
  * prices 5 % up), paid at its end - taken out early, it loses the interest.
  * With prices 5 % up the real interest is +1 %, +2 % and +3 %: comparing banks
  * pays, and only interest above inflation protects savings. The salary doesn't
- * rise that year (Daniel: "so that they understand the meaning and have less
+ * rise with them (Daniel: "so that they understand the meaning and have less
  * buying power").
  *
  * Money comes in from the student's current account and goes back to it, and

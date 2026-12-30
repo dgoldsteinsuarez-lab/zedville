@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\CitySalary;
 use App\Models\Petition;
 use App\Models\Referendum;
 use App\Models\Transaction1;
@@ -52,7 +53,7 @@ class CityBulletin
         $month = now()->day < self::MONTH_READY_ON ? now()->startOfMonth()->subMonthNoOverflow() : now()->startOfMonth();
         $town = Town::month($month, $ids->count(), PriceRise::on($user, $month) ? PriceRise::INDEX / 100 : 0.0, $month->isSameMonth(now()) ? now()->day : null);
 
-        $salary = (float) config('zedville.monthly_salary', 3950);
+        $salary = CitySalary::of($month);
         $cost = CityBasket::for($user)['now'];
 
         return [

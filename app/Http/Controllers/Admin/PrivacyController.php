@@ -9,14 +9,16 @@ use App\Models\SchoolContract;
 use App\Models\SchoolDomain;
 use App\Models\User;
 use App\Support\Legal;
+use App\Support\Reach;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 /**
- * Admin > Schools and classes > Privacy and contracts, the Super Admin's: who runs Zedville, the contract of each school, and whether
- * everything is ready for real students (Daniel, 2026-12-26). The texts themselves are in lang/<language>/legal.php.
+ * Admin > Schools and classes > Privacy and contracts: who runs Zedville and whether everything is ready for real students, which
+ * are the Owner's, and the contract of each school, also for a Super Admin with theirs (Daniel, 2026-12-26 and 30). The texts
+ * themselves are in lang/<language>/legal.php.
  */
 class PrivacyController extends Controller
 {
@@ -36,7 +38,7 @@ class PrivacyController extends Controller
                 'signed' => $last?->isSigned() ? $last : $contracts->get($school->id)?->last(fn ($contract) => $contract->isSigned()),
             ]),
             'checks' => $this->checks(),
-            'actions' => DB::table('privacy_actions')->leftJoin('users', 'users.id', '=', 'privacy_actions.done_by')->where('action', '!=', 'clean')
+            'actions' => Reach::keep(DB::table('privacy_actions'), 'privacy_actions.sid')->leftJoin('users', 'users.id', '=', 'privacy_actions.done_by')->where('action', '!=', 'clean')
                 ->orderByDesc('privacy_actions.id')->limit(12)->get(['action', 'person', 'privacy_actions.created_at', 'users.name']),
         ]);
     }

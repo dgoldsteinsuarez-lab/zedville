@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use App\Services\SchoolCalendar;
 use App\Services\SpendingAutomation;
 use App\Support\ClassLabel;
@@ -20,6 +21,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class SchoolClass extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['sid' => 'school'];
+
     use HasFactory;
 
     protected $table = 'classes';
@@ -80,7 +85,7 @@ class SchoolClass extends Model
     {
         do {
             $code = (string) random_int(100000, 999999);
-        } while (self::where('classCode', $code)->exists());
+        } while (self::anywhere()->where('classCode', $code)->exists());
 
         return $code;
     }

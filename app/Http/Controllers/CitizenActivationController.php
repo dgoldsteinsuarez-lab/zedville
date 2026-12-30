@@ -14,6 +14,7 @@ use App\Models\Transaction;
 use App\Models\Transaction1;
 use App\Models\Mailbox;
 use App\Models\ConsumerSurvey;
+use App\Models\CitySalary;
 class CitizenActivationController extends Controller
 {
     /**
@@ -189,10 +190,8 @@ class CitizenActivationController extends Controller
         $bankAccount = BankAccount::where('student_id', $user->id)->first();
 
         if ($bankAccount) {
-            $salary = config('zedville.monthly_salary', 3950);// or dynamic amount
-
             $bankAccount->update([
-                'primary_savings_account_amount' => $salary
+                'primary_savings_account_amount' => CitySalary::of()
             ]);
         }
 

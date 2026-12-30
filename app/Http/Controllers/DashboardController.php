@@ -51,6 +51,7 @@ class DashboardController extends Controller
             'mailbox'     => $this->mailbox($user),
             'months'      => $this->recentMonths(),
             'pigs'        => \App\Services\PiggyBanks::of($user),
+            'cityQuote'   => \App\Models\CityProposal::quote($user),
         ];
 
         return view('dashboard.home', $data);

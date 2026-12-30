@@ -11,6 +11,7 @@ use Illuminate\Validation\Rule;
 use App\Models\User;
 use App\Models\Role;
 use App\Models\SchoolClass;
+use App\Models\SchoolDomain;
 use App\Services\PersonalData;
 use App\Support\ClassLabel;
 class AdminStudentController extends Controller
@@ -75,7 +76,7 @@ class AdminStudentController extends Controller
         $own = Auth::user()->isSuperAdmin() ? null : (string) $student->sid;
         $grades = SchoolClass::with('grade')->when($own !== null, fn ($q) => $q->where('sid', $own))->get()
             ->sortBy(fn ($class) => ($class->grade->name ?? '') . ' ' . $class->name, SORT_NATURAL | SORT_FLAG_CASE);
-        $schools = DB::table('school_domains')
+        $schools = SchoolDomain::query()
             ->when($own !== null, fn ($q) => $q->where('id', $own))
             ->orderBy('id', 'asc')
             ->get();

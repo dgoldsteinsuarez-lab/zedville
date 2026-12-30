@@ -19,7 +19,7 @@ class CreditCardAdminController extends Controller
 {
     public function index(Request $request)
     {
-        $ids = $request->user()->manageableStudentIds();
+        $ids = $request->user()->studentIdsShown();
         $cards = CreditCard::when($ids !== null, fn ($q) => $q->whereIn('user_id', $ids))->latest()->get()
             ->each(function (CreditCard $card) {
                 $card->owed = CreditCardService::owed($card);

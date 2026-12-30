@@ -4,15 +4,17 @@
 @section('own_title', '1')
 
 {{-- The first page of the Admin (App\Services\AdminHome; Daniel, 2026-12-30, «para una persona que empieza»): what waits for whoever
-     opens it, what the school still needs, what people usually come to do, and the classes with what they have this month. The Super
-     Admin without a school chooses one here. $steps, $allSchools, $tasks, $waiting, $platform, $grades with their classes. --}}
+     opens it, what the school still needs, what people usually come to do, and the classes with what they have this month. A Super
+     Admin without a school chooses one of theirs here; the Owner has a page of their own then (admin/owner). $steps, $allSchools,
+     $tasks, $waiting, $grades with their classes. --}}
 @section('content')
 @php
     $me = auth()->user();
     $school = $selectedSchool;
     $todo = $steps->where('done', false);
     $next = $todo->first();
-    $half = $steps->isNotEmpty() || $me->isSuperAdmin();
+    // two halves, unless there are many schools to choose from: those need the whole width
+    $half = $steps->isNotEmpty() || ($me->isSuperAdmin() && $allSchools->count() <= 8);
     $tick = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
 @endphp
 <div class="zvd">
@@ -58,18 +60,9 @@
             <section class="zvd-card" id="schools">
                 <h2>Which school do you want to work on?</h2>
                 @if ($allSchools->isEmpty())
-                    <p>There is no school yet.</p>
+                    <p>You have no school yet. The Owner of Zedville gives you yours, and the ones you make are yours too.</p>
                 @else
-                    <form method="POST" action="{{ url('admin/school') }}" class="zvd-schools">
-                        @csrf
-                        @foreach ($allSchools as $one)
-                            <button type="submit" name="school_id" value="{{ $one->id }}">
-                                <b>{{ $one->school_name }}</b>
-                                <span>{{ $one->classes }} {{ \Illuminate\Support\Str::plural('class', $one->classes) }} · {{ $one->students }} {{ \Illuminate\Support\Str::plural('student', $one->students) }}</span>
-                                @if ($one->missing?->isNotEmpty())<small>Still missing: {{ $one->missing->implode(', ') }}</small>@elseif ($one->missing)<small class="is-ready">Ready</small>@endif
-                            </button>
-                        @endforeach
-                    </form>
+                    @include('admin.partials.school-list', ['schools' => $allSchools])
                 @endif
                 <a href="{{ route('admin.school-forms.index') }}" class="btn {{ $allSchools->isEmpty() ? 'btn-primary' : 'btn-outline-primary' }}">+ A new school</a>
             </section>
@@ -123,6 +116,7 @@
                                         @if ($class->away){{ $class->away }}
                                         @elseif ($class->activities){{ $class->activities }} {{ \Illuminate\Support\Str::plural('activity', $class->activities) }}@if ($class->plan)<small>Automation, plan {{ $class->plan }}</small>@endif
                                         @elseif ($class->plan)Automation, plan {{ $class->plan }}
+                                        @elseif ($class->begins)Automation from {{ $class->begins }}
                                         @else<span class="zvd-no">No activities yet</span>@endif
                                     </td>
                                     <td class="zvd-links">
@@ -174,17 +168,6 @@
                     @endif
                 @endforeach
             </div>
-        </section>
-    @endif
-
-    @if ($platform->isNotEmpty())
-        <section class="zvd-card zvd-waiting">
-            <h2>Once, for all of Zedville</h2>
-            <ul>
-                @foreach ($platform as $one)
-                    <li><span><b>{{ $one->name }}.</b> {{ $one->text }}</span><a href="{{ $one->url }}" class="btn btn-sm btn-outline-primary">{{ $one->button }}</a></li>
-                @endforeach
-            </ul>
         </section>
     @endif
 

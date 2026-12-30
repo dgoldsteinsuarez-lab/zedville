@@ -7,8 +7,8 @@
 @section('content')
     <p>
         The heavier parts of real life start in the Advance; the Intermediate keeps
-        saving, prices, emergencies, frauds and its youth tax. What you change here is the same for every school.
-        @unless ($canEdit) Only a Super Admin can change it. @endunless
+        saving, prices, emergencies, frauds and its youth tax.
+        {{ $canEdit ? 'What you change here is the same for every school.' : 'It is the same for every school, so only the Owner of Zedville changes it.' }}
     </p>
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
 

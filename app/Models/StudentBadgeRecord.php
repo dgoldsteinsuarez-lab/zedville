@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -14,6 +15,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class StudentBadgeRecord extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['student_id' => 'person'];
+
     protected $table = 'student_badge_records';
 
     protected $fillable = [

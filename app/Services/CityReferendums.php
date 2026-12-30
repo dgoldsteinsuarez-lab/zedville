@@ -171,6 +171,20 @@ class CityReferendums
         })->values();
     }
 
+    /**
+     * The ones of this school year that the class has as an activity: the month each counts in => [Optional or Required, the
+     * question], for the pages that show what its months have.
+     *
+     * @return Collection<string, array{0: string, 1: string}> "2027-02" => ["optional", "…?"]
+     */
+    public static function activities(SchoolClass $class): Collection
+    {
+        return self::plan($class)->filter(fn ($item) => $item['turn'] && in_array($item['state'], [Referendum::SOON, Referendum::OPEN, Referendum::CLOSED], true)
+                && ReferendumActivity::as($class, $item['row']) !== 'none')
+            ->mapWithKeys(fn ($item) => [($item['row'] ? ReferendumActivity::firstDay($item['row']) : $item['month'])->format('Y-m')
+                => [ReferendumActivity::as($class, $item['row']), ReferendumCatalogue::text($item['key'], 'en')['q']]]);
+    }
+
     /** The day the class's next one opens; null when none is left this year. */
     public static function next(?SchoolClass $class): ?Carbon
     {

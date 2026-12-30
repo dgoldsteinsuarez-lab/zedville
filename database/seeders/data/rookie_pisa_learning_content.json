@@ -282,8 +282,8 @@
         {
           "title": "Your Pay in Zedville",
           "lines": [
-            "Your salary is 3,950 zeds a month, paid on the 6th into your current account at Universal Bank.",
-            "In the Rookie level your salary has no deductions: your gross pay and your net pay are both 3,950 zeds.",
+            "Your salary is paid on the 6th of every month into your current account at Universal Bank.",
+            "In the Rookie level your salary has no deductions: your gross pay and your net pay are the same.",
             "From the Intermediate level, 2% of your salary is withheld on payday for the Tax Office: the youth tax.",
             "Your 20% Emergency Fund transfer is not a deduction: it is your own money, moved to your savings right after your salary arrives.",
             "A pay slip shows your gross pay, what is taken off and your net pay.",
@@ -339,12 +339,12 @@
         },
         {
           "type": "mcq",
-          "question": "In the Rookie level, how much of your 3,950-zed salary reaches your current account on payday?",
+          "question": "In the Rookie level, how much of your salary reaches your current account on payday?",
           "options": [
-            "3,950 zeds minus the 2% youth tax",
+            "All of it minus the 2% youth tax",
             "Only 80% of it: the 20% for your Emergency Fund is taken off first",
             "Half of it: the bank keeps the rest",
-            "All of it: 3,950 zeds, because it has no deductions"
+            "All of it, because it has no deductions"
           ],
           "correct": 3
         },

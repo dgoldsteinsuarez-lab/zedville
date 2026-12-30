@@ -44,9 +44,10 @@ class ClosetController extends Controller
         }
     }
 
-    private function requireAdmin()
+    /** The catalogue is the same for every school. */
+    private function requireOwner()
     {
-        if (!auth()->user()->isAdmin()) {
+        if (!auth()->user()->isOwner()) {
             abort(403, 'Forbidden');
         }
     }
@@ -109,7 +110,7 @@ class ClosetController extends Controller
     public function catalogStore(Request $request)
     {
         $this->requireAuth();
-        $this->requireAdmin();
+        $this->requireOwner();
 
         $data = $request->validate([
             'name' => 'required|string|max:128',
@@ -143,7 +144,7 @@ class ClosetController extends Controller
     public function catalogUpdate(Request $request, int $id)
     {
         $this->requireAuth();
-        $this->requireAdmin();
+        $this->requireOwner();
 
         $data = $request->validate([
             'name' => 'sometimes|string|max:128',

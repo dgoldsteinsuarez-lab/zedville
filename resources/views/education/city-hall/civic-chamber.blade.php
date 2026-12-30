@@ -127,9 +127,18 @@
 
             #tab-referendum { --tab: var(--blue); --tab-light: var(--blue-light); --tab-border: var(--blue-border); }
             #tab-petition { --tab: var(--purple); --tab-light: var(--purple-light); --tab-border: var(--purple-border); }
-            #section-name .btn-submit { background: var(--gold-light); border-color: var(--gold-border); color: var(--gold); }
-            #section-name .form-input:focus { border-color: var(--gold); }
-            #tab-name { --tab: var(--gold); --tab-light: var(--gold-light); --tab-border: var(--gold-border); }
+            #section-quote .btn-submit { flex: none; padding: 9px 22px; background: var(--gold-light); border-color: var(--gold-border); color: var(--gold); }
+            #section-quote .form-input:focus { border-color: var(--gold); }
+            #tab-quote { --tab: var(--gold); --tab-light: var(--gold-light); --tab-border: var(--gold-border); }
+            .cc-quote { flex-direction: column; align-items: stretch; gap: 14px; padding: 1.25rem 1.5rem; }
+            .cc-quote > p { font-size: 15px; line-height: 1.5; }
+            .cc-quote-now { padding: 12px 18px; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; background: var(--gold-light); font-size: 14px; line-height: 1.5; }
+            .cc-quote-now .zv-cityquote { font: 500 18px/1.45 'Lora', serif; color: #2c2010; }
+            .cc-quote-now small { font: 400 13px 'DM Sans', sans-serif; color: #6b5a3a; white-space: nowrap; }
+            .cc-quote-form { display: flex; flex-wrap: wrap; gap: 8px; }
+            .cc-quote-form .form-input { flex: 1 1 260px; width: auto; font-size: 16px; }
+            .cc-quote-form p { flex: 1 0 100%; display: flex; justify-content: space-between; gap: 14px; font-size: 13px; color: #5C5C5C; }
+            .cc-quote-wait { padding: 10px 14px; border-radius: 10px; background: #FFF6DF; color: #6B4E00; }
 
             /* SECTIONS */
             .cc-section {
@@ -500,7 +509,7 @@
                 @foreach ([
                     'referendum' => ['checkup-list', __('cityhall.referendums'), $toVote],
                     'petition' => ['writing', __('cityhall.petitions'), $activePetitions->count()],
-                    'name' => ['signature', __('cityhall.city_name'), 0],
+                    'quote' => ['quote', __('cityhall.city_quote'), 0],
                 ] as $tab => [$tabIcon, $tabName, $waiting])
                     <button class="cc-tab" id="tab-{{ $tab }}" onclick="switchTab('{{ $tab }}')" role="tab" aria-controls="section-{{ $tab }}" aria-selected="{{ $tab === 'referendum' ? 'true' : 'false' }}">
                         <i class="ti ti-{{ $tabIcon }}" aria-hidden="true"></i> {{ $tabName }}
@@ -777,67 +786,50 @@
 
         </div><!-- /section-petition -->
 
-        <!-- ═══════════════════ CITY NAME / QUOTE PROPOSAL ═══════════════════ -->
-        <div class="cc-section" id="section-name" role="tabpanel" aria-labelledby="tab-name">
-        <div class="cc-header" id="city-proposal-card" style="flex-direction:column; align-items:stretch; gap:12px; padding:1.25rem 1.5rem;">
-            <div class="cc-title">{{ __('cityhall.propose_title') }}</div>
-            <div class="cc-subtitle" style="font-size:15px; line-height:1.5;">{{ __('cityhall.propose_text') }}</div>
-            <div style="display:flex; gap:16px; flex-wrap:wrap;">
-                <form id="city-name-form" style="flex:1; min-width:220px;">
-                    @csrf
-                    <label class="text-sm" style="display:block; margin-bottom:4px;">{{ __('cityhall.city_name') }}</label>
-                    @if ($myCityProposals->has('name'))
-                        <div class="text-sm" style="color:#7A5C00;">{{ __('cityhall.pending', ['value' => $myCityProposals['name']->value]) }}</div>
-                    @else
-                        <div style="display:flex; gap:8px;">
-                            <input type="text" name="value" maxlength="255" required class="form-input" placeholder="{{ __('cityhall.new_city_name') }}">
-                            <button type="submit" class="btn-submit" style="flex:none; padding:9px 18px;">{{ __('cityhall.propose') }}</button>
-                        </div>
-                    @endif
+        <!-- ═══════════════════ THE CITY'S QUOTE (App\Models\CityProposal) ═══════════════════ -->
+        <div class="cc-section" id="section-quote" role="tabpanel" aria-labelledby="tab-quote">
+        <div class="cc-header cc-quote">
+            <h2 class="cc-title">{{ __('cityhall.propose_title') }}</h2>
+            <p>{{ __('cityhall.propose_text') }}</p>
+            <div class="cc-quote-now"><b>{{ __('cityhall.quote_now') }}</b><x-city-quote :quote="$cityQuote" /></div>
+            @if ($myQuote)
+                <p class="cc-quote-wait">{{ __('cityhall.pending', ['value' => $myQuote]) }}</p>
+            @else
+                <form id="city-quote-form" class="cc-quote-form">
+                    <input type="text" name="value" maxlength="{{ \App\Models\CityProposal::LONGEST }}" required class="form-input" placeholder="{{ __('cityhall.new_city_quote') }}" aria-label="{{ __('cityhall.new_city_quote') }}">
+                    <button type="submit" class="btn-submit">{{ __('cityhall.propose') }}</button>
+                    <p><span>{{ __('cityhall.quote_source') }}</span><span id="city-quote-count">0/{{ \App\Models\CityProposal::LONGEST }}</span></p>
                 </form>
-                <form id="city-quote-form" style="flex:1; min-width:220px;">
-                    @csrf
-                    <label class="text-sm" style="display:block; margin-bottom:4px;">{{ __('cityhall.city_quote') }}</label>
-                    @if ($myCityProposals->has('quote'))
-                        <div class="text-sm" style="color:#7A5C00;">{{ __('cityhall.pending', ['value' => $myCityProposals['quote']->value]) }}</div>
-                    @else
-                        <div style="display:flex; gap:8px;">
-                            <input type="text" name="value" maxlength="255" required class="form-input" placeholder="{{ __('cityhall.new_city_quote') }}">
-                            <button type="submit" class="btn-submit" style="flex:none; padding:9px 18px;">{{ __('cityhall.propose') }}</button>
-                        </div>
-                    @endif
-                </form>
-            </div>
-            <div id="city-proposal-feedback" class="text-sm"></div>
+            @endif
+            <div id="city-proposal-feedback" class="text-sm" role="status"></div>
         </div>
         <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                function wireForm(formId, type) {
-                    const form = document.getElementById(formId);
-                    if (!form) return;
-                    form.addEventListener('submit', function (e) {
-                        e.preventDefault();
-                        const value = form.querySelector('input[name="value"]').value;
-                        fetch('{{ route("education.city-proposal.create") }}', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                            },
-                            body: JSON.stringify({ type: type, value: value })
-                        })
-                            .then(r => r.json())
-                            .then(data => {
-                                document.getElementById('city-proposal-feedback').textContent = data.message;
-                                if (data.success) setTimeout(() => location.reload(), 900);
-                            });
-                    });
-                }
-                wireForm('city-name-form', 'name');
-                wireForm('city-quote-form', 'quote');
+            document.getElementById('city-quote-form')?.addEventListener('input', (e) => {
+                document.getElementById('city-quote-count').textContent = e.target.value.length + '/' + e.target.maxLength;
+            });
+            document.getElementById('city-quote-form')?.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const button = this.querySelector('button');
+                button.disabled = true;
+                fetch('{{ route('education.city-proposal.create') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    },
+                    body: JSON.stringify({ value: this.elements.value.value })
+                })
+                    .then(r => r.json())
+                    .then(data => {
+                        document.getElementById('city-proposal-feedback').textContent = data.message;
+                        if (data.success) setTimeout(() => { location.href = '{{ route('education.civic-chamber') }}?topic=city-quote'; }, 1200);
+                        else button.disabled = false;
+                    })
+                    .catch(() => { button.disabled = false; });
             });
         </script>
-        </div><!-- /section-name -->
+        </div><!-- /section-quote -->
 
     </div><!-- /cc-layout -->
 
@@ -845,15 +837,16 @@
 
         // ── TAB SWITCHER ──
         function switchTab(tab) {
-            ['referendum', 'petition', 'name'].forEach(function (name) {
+            ['referendum', 'petition', 'quote'].forEach(function (name) {
                 document.getElementById('section-' + name).classList.toggle('visible', name === tab);
                 document.getElementById('tab-' + name).setAttribute('aria-selected', name === tab);
             });
         }
 
-        // City Hall's links open their tab (?tab=petition, ?topic=city-name, ?topic=city-quote)
-        if (new URLSearchParams(window.location.search).get('tab') === 'petition') switchTab('petition');
-        @if (in_array($topic, ['city-name', 'city-quote'], true)) switchTab('name'); @endif
+        // City Hall's links open their tab (?tab=petition, ?topic=city-quote)
+        const cameTo = new URLSearchParams(window.location.search);
+        if (cameTo.get('tab') === 'petition') switchTab('petition');
+        if (cameTo.get('topic') === 'city-quote') switchTab('quote');
 
         // ── SIGN PETITION ──
         function signPetition(petitionId) {

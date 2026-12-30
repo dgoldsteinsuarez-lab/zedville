@@ -29,6 +29,9 @@ class NewPasswordController extends Controller
             'password' => ['required', 'string', Rules\Password::defaults()],
         ], ['password.*' => __('login.reset.short'), 'email.*' => __('login.reset.bad_email')]);
 
+        // a link from before somebody was a Super Admin: only the Owner gives them a password
+        abort_if((bool) User::where('email', $request->email)->first()?->isLimited(), 403);
+
         $status = Password::reset($request->only('email', 'password', 'token'), function (User $user) use ($request) {
             $user->forceFill([
                 'password' => Hash::make($request->password),

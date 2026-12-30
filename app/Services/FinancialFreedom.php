@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\BankAccount;
+use App\Models\CitySalary;
 use App\Models\LearningProgress;
 use App\Support\Money;
 use Carbon\Carbon;
@@ -32,7 +33,7 @@ class FinancialFreedom
         }
         // what is invested is theirs too, at what it is worth today
         $savings = round(SavingsLedger::total($account) + Investments::worth($userId), 2);
-        $spend = self::usual($userId) ?? round(MonthEndPenaltyService::salary() * (1 - config('zedville.emargency_fund_persentage', 20) / 100), 2);
+        $spend = self::usual($userId) ?? round(CitySalary::of() * (1 - config('zedville.emargency_fund_persentage', 20) / 100), 2);
 
         return [
             'months' => $spend > 0 ? floor(10 * $savings / $spend) / 10 : 0.0,

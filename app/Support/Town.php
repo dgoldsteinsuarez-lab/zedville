@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\CitySalary;
 use Carbon\Carbon;
 
 /**
@@ -22,7 +23,7 @@ class Town
     public const PEOPLE = ['children' => 168, 'workers' => 547, 'unemployed' => 60, 'retired' => 248, 'others' => 177];
 
     /**
-     * What comes in each month, in city salaries (config zedville.monthly_salary), and how much of it goes into needs and
+     * What comes in each month, in city salaries (App\Models\CitySalary), and how much of it goes into needs and
      * wants; the rest is saved. The workers are five groups of the same size whose average is the city's salary: the
      * less someone earns, the more of it goes into needs.
      */
@@ -59,7 +60,7 @@ class Town
      */
     public static function month(Carbon $month, int $students, float $rise = 0.0, ?int $day = null): array
     {
-        $salary = (float) config('zedville.monthly_salary', 3950);
+        $salary = CitySalary::of($month);
         $groups = array_map(fn ($group) => [self::PEOPLE['workers'] / count(self::WORKERS), ...$group], self::WORKERS);
         array_push($groups, [self::PEOPLE['retired'], ...self::RETIRED], [self::PEOPLE['unemployed'], ...self::UNEMPLOYED], [$students, ...self::STUDENT]);
 

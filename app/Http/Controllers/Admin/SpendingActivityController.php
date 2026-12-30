@@ -15,6 +15,7 @@ use App\Support\AdminLevel;
 use App\Support\AssignmentScope;
 use App\Support\ClassLabel;
 use App\Support\GiveDates;
+use App\Support\Reach;
 use App\Support\ClassColor;
 
 /**
@@ -58,6 +59,7 @@ class SpendingActivityController extends Controller
             // Every class's assignment, whoever made it: a position belongs
             // to the class (2026-10-26).
             ->whereIn('mp.activity_key', ['hba_position', 'lba_position'])
+            ->tap(fn ($q) => Reach::keep($q, 'mp.cid', 'class'))
             ->when($sid, function ($q) use ($sid) {
                 $q->where('mp.sid', $sid);
             })
@@ -155,7 +157,7 @@ class SpendingActivityController extends Controller
         }
 
         if ($id) {
-            DB::table('mba_position')
+            Reach::keep(DB::table('mba_position'), 'cid', 'class')
                 ->where('id', $id)
                 ->update([
                     'sid' => $sid,
@@ -246,7 +248,7 @@ class SpendingActivityController extends Controller
         // Any class's assignment the admin can see (the school being
         // managed, or every school for a super admin), whoever made it.
         $sid = session('selected_school') ?: (Auth::user()->isSuperAdmin() ? null : Auth::user()->sid);
-        $position = DB::table('mba_position')
+        $position = Reach::keep(DB::table('mba_position'), 'cid', 'class')
             ->where('id', $id)
             ->whereIn('activity_key', ['hba_position', 'lba_position'])
             ->when($sid, fn ($q) => $q->where('sid', $sid))

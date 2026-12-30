@@ -97,7 +97,7 @@
         },
         {
           "type": "mcq",
-          "question": "Your monthly donation must be between 4% and 6% of your salary of 3,950 zeds. What is the most you can give each month?",
+          "question": "Your monthly donation must be between 4% and 6% of your salary. With a salary of 3,950 zeds, what is the most you can give each month?",
           "options": [
             "About 40 zeds",
             "About 158 zeds",
@@ -166,7 +166,7 @@
         },
         {
           "type": "mcq",
-          "question": "All your loan instalments together can be at most 20% of your 3,950-zed salary: about 790 zeds a month. You already pay 450 zeds a month for one loan. What is the biggest new instalment the bank would accept?",
+          "question": "All your loan instalments together can be at most 20% of your salary: with 3,950 zeds, 790 zeds a month. You already pay 450 zeds a month for one loan. What is the biggest new instalment the bank would accept?",
           "options": [
             "About 450 zeds",
             "About 790 zeds",
@@ -1179,7 +1179,7 @@
         },
         {
           "type": "mcq",
-          "question": "Your salary is 3,950 zeds. Universal Bank only lends while all your loan instalments together stay at or below 20% of your salary. You already pay a 300-zed instalment. About how big can a new loan's instalment be, at most?",
+          "question": "Universal Bank only lends while all your loan instalments together stay at or below 20% of your salary. With a salary of 3,950 zeds, you already pay a 300-zed instalment. About how big can a new loan's instalment be, at most?",
           "options": [
             "About 790 zeds",
             "About 490 zeds",
@@ -1451,7 +1451,7 @@
             "Example: 1,000 zeds over 12 months: 86.86 zeds a month, 1,042.32 in all, so 42.32 of interest.",
             "At the same APR, a longer term means smaller instalments but more interest in all.",
             "A lower APR over a longer term can still cost more: compare totals, not instalments.",
-            "All your instalments together can be at most 20% of your salary: about 790 zeds a month."
+            "All your instalments together can be at most 20% of your salary: with 3,950 zeds, 790 a month."
           ]
         },
         {
@@ -1500,7 +1500,7 @@
         },
         {
           "type": "mcq",
-          "question": "Your salary is 3,950 zeds and you already pay a 250-zed loan instalment. You ask for a new loan with a 600-zed instalment. What does Universal Bank say?",
+          "question": "With a salary of 3,950 zeds, you already pay a 250-zed loan instalment. You ask for a new loan with a 600-zed instalment. What does Universal Bank say?",
           "options": [
             "Yes: 600 zeds is less than 790",
             "No: together they would be 850 zeds, more than about 790",
@@ -1767,7 +1767,7 @@
         {
           "title": "A Salary That Doesn't Rise",
           "lines": [
-            "Your salary stays at 3,950 zeds. With prices 5% higher, it's worth about 3,762 zeds at the old prices: 3,950 ÷ 1.05.",
+            "If a salary stays at 3,950 zeds and prices rise 5%, it's worth about 3,762 zeds at the old prices: 3,950 ÷ 1.05.",
             "To buy as much as before, it would have to rise 5%, to about 4,150 zeds.",
             "That's a loss of purchasing power. A pay rise smaller than inflation loses some too: pay 3% up and prices 5% up means about 2% less (3% − 5%).",
             "What you can do: compare unit prices, buy less of what rose most or swap it for something similar and cheaper, and adjust your budget so you keep saving.",

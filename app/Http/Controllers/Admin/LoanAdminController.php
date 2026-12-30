@@ -18,7 +18,7 @@ class LoanAdminController extends Controller
 {
     public function index(Request $request)
     {
-        $ids = $request->user()->manageableStudentIds();
+        $ids = $request->user()->studentIdsShown();
         $loans = Loan::with(['instalments'])
             ->when($ids !== null, fn ($q) => $q->whereIn('user_id', $ids))
             ->latest()->get();

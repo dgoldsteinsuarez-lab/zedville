@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\View;
 
 class Mailbox extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['student_id' => 'person'];
+
     protected $table = 'mailbox';
 
     protected $fillable = [

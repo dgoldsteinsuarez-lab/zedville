@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 class EmailCampaignSend extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['student_id' => 'person'];
+
     protected $table = 'email_campaign_sends';
 
     public $timestamps = false;

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -18,6 +19,10 @@ use Illuminate\Support\Str;
  */
 class ExamSession extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['class_id' => 'class'];
+
     protected $fillable = ['item_id', 'class_id', 'exam_date', 'password', 'opened_by', 'closed_at', 'results_released_at'];
 
     protected $casts = ['exam_date' => 'date', 'closed_at' => 'datetime', 'results_released_at' => 'datetime'];

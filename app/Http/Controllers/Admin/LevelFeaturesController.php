@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Auth;
  * Admin > level > Level features (App\Support\LevelFeatures): what the level
  * has switched on - the loan requests, the credit card, Zed Directo's deposit,
  * choosing the health plan and the youth tax. The same for every school, so
- * only a Super Admin changes it; everyone else sees it.
+ * only the Owner changes it; a Super Admin sees it.
  */
 class LevelFeaturesController extends Controller
 {
@@ -24,14 +24,14 @@ class LevelFeaturesController extends Controller
         return view('admin.level-features.index', [
             'level' => $level,
             'features' => LevelFeatures::forLevel($level),
-            'canEdit' => Auth::user()->isSuperAdmin(),
+            'canEdit' => Auth::user()->isOwner(),
         ]);
     }
 
     public function update(Request $request)
     {
         $level = AdminLevel::current();
-        abort_unless($level && Auth::user()->isSuperAdmin(), 403);
+        abort_unless($level && Auth::user()->isOwner(), 403);
         $data = $request->validate(['on' => ['nullable', 'array'], 'on.*' => ['string']]);
         LevelFeatures::save($level, $data['on'] ?? []);
 

@@ -3,9 +3,9 @@
 namespace App\Support;
 
 use App\Models\BankAccount;
+use App\Models\CitySalary;
 use App\Models\User;
 use App\Services\FinancialFreedom;
-use App\Services\MonthEndPenaltyService;
 use App\Services\PiggyBanks;
 use App\Services\SaverService;
 use App\Services\SavingsLedger;
@@ -99,7 +99,7 @@ class SavingsCheck
     /** What is chosen on the slider: for each share, what goes to the fund, what is left and what a year makes. */
     private static function shares(User $user, BankAccount $account): array
     {
-        $salary = MonthEndPenaltyService::salary();
+        $salary = CitySalary::of();
         $usual = FinancialFreedom::usual($user->id);
         $now = (int) round(SaverService::fundPercent($user, $account));
 
@@ -132,7 +132,7 @@ class SavingsCheck
     {
         $now = end($months)['amount'] ?? 0;
         // whoever saved nothing this month counts with a tenth of the salary
-        $monthly = $now >= 50 ? round($now) : round(MonthEndPenaltyService::salary() / 10);
+        $monthly = $now >= 50 ? round($now) : round(CitySalary::of() / 10);
         $one = self::{$key}($user, $account, $months, (float) $monthly);
         $rows = $one['rows'] ?? [];
         $most = max(1, ...array_map(fn ($row) => array_sum(array_column($row[1], 0)), $rows), ...[$one['mark'][0] ?? 0]);
@@ -180,7 +180,7 @@ class SavingsCheck
         $thing = collect(self::THINGS)->map(fn ($one) => $takes($one[0], $monthly))->sortBy(fn ($n) => abs($n - 4))->keys()->first();
         [$price, $icon] = self::THINGS[$thing];
         $n = $takes($price, $monthly);
-        $salary = MonthEndPenaltyService::salary();
+        $salary = CitySalary::of();
         $more = round($monthly + $salary * .05);
         $options = $n > 2 ? [$n - 2, $n, $n + 3] : [$n, $n + 2, $n + 5];
         $named = fn ($count, $in = null) => trans_choice('savings_check.months', $count, ['n' => $count], $in);

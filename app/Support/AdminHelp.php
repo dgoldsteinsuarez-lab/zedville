@@ -13,17 +13,38 @@ use Illuminate\Support\HtmlString;
  */
 class AdminHelp
 {
-    /** key => [question, who (super, school, tutor), other words to find it by, steps]. Steps for one role: 'super' => [...]. */
+    /**
+     * key => [question, who (owner, super, limited, school, tutor), other words to find it by, steps]. Steps for one role:
+     * 'super' => [...]. What is for «super» is for the Owner too; «limited» is only for a Super Admin who isn't the Owner.
+     */
     private const QUESTIONS = [
+        'super-admins' => ['Give some of the schools to somebody else', 'owner', 'super admin add new share schools administrator repartir colegios colaborador administrador', [
+            'Open {supers} and press **+ Add a Super Admin**. Write the name and the e-mail, and tick the schools this person is going to look after.',
+            'Copy the message that appears, with the password, and send it. The password is shown only that once. The first time they log in, they promise to keep the students\' data secret.',
+            'They see their own schools and nobody else\'s, and the ones they make are theirs. What is the same for every school stays with you.',
+            'To pass a school from one person to another, choose the name next to it in **Who looks after each school**, on the same page.',
+        ]],
+        'super-admin-password' => ['Give a Super Admin a new password', 'owner', 'super admin forgot password reset change contraseña olvidada', [
+            'Only you can change it: «Forgot password?» sends them to you. Open {supers} and press **Change** under their name.',
+            'Write a password, or leave it empty and Zedville makes one, and press **Give a new password**. The old one stops working at once.',
+            'Copy the message that appears and send it.',
+        ]],
+        'enter-super-admin' => ['Work in the account of a Super Admin', 'owner', 'enter super admin account log in as entrar en la cuenta', [
+            'On the {dashboard} or in {supers}, press **Enter their account** next to the name.',
+            'You see what they see and do what they do: what you change there stays changed, as if they had done it.',
+            'The blue bar at the top brings you back to your own account.',
+        ]],
         'new-school' => ['Start with a new school', 'super', 'new school create colegio nuevo empezar', [
             'In {forms}, write the school\'s name and press **Make the link**. Send it the message that appears: the school answers by itself.',
             'When its answers arrive you see a notice on the Dashboard. Open them, check them and press **Create the school**: Zedville makes the school, its months, its grades and classes, and its tutors\' accounts.',
             'Choose the school at the top of the screen. The Dashboard tells you, step by step, what is still missing.',
             'Without the form: make the school in {schools}, its grades and classes in {grades}, and its tutors in {staff}.',
         ]],
-        'choose-school' => ['Change from one school to another', 'super', 'switch change select school cambiar de colegio elegir', [
+        'choose-school' => ['Change from one school to another', 'super', 'switch change select school all schools at once many together cambiar de colegio elegir todos los colegios a la vez', [
             'The name of the school you are in is always at the top of the screen. Press it and choose another one.',
-            'From then on, the Dashboard, the students, the calendar and the classes you can choose in an activity are only that school\'s. What is under «The same for every school» changes for all of them.',
+            'From then on, the Dashboard, the students, the calendar and the classes you can choose in an activity are only that school\'s.',
+            'With more than five schools, the pages about classes and students ask first which one. When something is for all of them, press **Show the classes of all your schools together** there.',
+            'owner' => 'What is under «The same for every school» changes for all of them, also for those of the Super Admins.',
         ]],
         'register' => ['Register the students of a class', 'super school tutor', 'registration sign up new student account code registrar alumnos alta inscribir', [
             'Open {register} and choose the class.',
@@ -117,7 +138,7 @@ class AdminHelp
         ]],
         'petitions' => ['Answer what the students ask for', 'super tutor', 'petition vote proposal petición propuesta responder', [
             'Open {petitions} and read the petition. Approve it or reject it, and write the answer the students will read.',
-            'The names and quotes they propose for the city are in {proposals}.',
+            'The quotes they propose for the city are in {proposals}.',
         ]],
         'referendum' => ['Ask the students a question of your own', 'super tutor', 'referendum vote own question votación pregunta propia', [
             'Zedville asks each class three questions a year by itself: see them in {referendums}.',
@@ -128,11 +149,25 @@ class AdminHelp
             '**Open the page** shows everything Zedville keeps about the student, ready to print or to save as a PDF. **Delete for good** deletes it all.',
             'super' => 'What to answer, and by when, is in {privacy}.',
         ]],
-        'prices' => ['Change what the shops sell', 'super', 'product price shop supermarket add precio producto tienda', [
+        'my-password' => ['Change my own password', 'owner limited school tutor', 'my password account settings contraseña cambiar mi cuenta Passwort mot de passe', [
+            'owner school tutor' => 'Open {settings} and then **Change Password**. Write the password you have and the new one, twice.',
+            'limited' => 'The Owner of Zedville gives you your password: when you need another one, ask them. Your name and your e-mail, you change yourself in {settings}.',
+        ]],
+        'own-activity' => ['Make an activity of your own, or change one, for every school', 'owner', 'create write new mission activity change edit all schools transfer gift exchange word match plan list crear cambiar actividad propia misión todos los colegios', [
+            'A mission: open {bank}, {factory} or {language} in a level and, at the bottom, press **Create a bank activity**, **Create an exchange activity** or **Create a word match**. To change one that is there already, press **Change this activity** under its name.',
+            'What the students buy, choose and answer is in {lists}, {plans} and {questions}, also in each level. The points of the FinHero tasks are in {points}.',
+            'It is the same for every school. Each Super Admin gives it to their classes, but doesn\'t change it.',
+        ]],
+        'salary' => ['Change the salary of the students', 'owner', 'salary pay wage raise bank sueldo salario subir bajar cambiar Gehalt salaire', [
+            'Open {salary} and write the new one: next to it you see what a student would spend of it in a month.',
+            'Choose the month it begins in and press **Change it**. A month that has been paid stays as it was.',
+            'It is the same for every school. On the 6th of that month, each student reads it in a letter from the City Hall.',
+        ]],
+        'prices' => ['Change what the shops sell', 'owner', 'product price shop supermarket add precio producto tienda', [
             'The shops of the City Mall are in {mall}, the supermarket in {supermarket}.',
             'What you change there is the same for every school.',
         ]],
-        'mails' => ['Make the e-mails arrive', 'super', 'e-mail gmail connect mailbox correo conectar', [
+        'mails' => ['Make the e-mails arrive', 'owner', 'e-mail gmail connect mailbox correo conectar', [
             'Open {mailbox} and connect the address Zedville writes from. The page guides you, and it is only once for every school.',
             'Until then, a student who forgets the password is let in by the tutor.',
         ]],
@@ -143,9 +178,11 @@ class AdminHelp
     {
         $role = AdminMap::role($user);
 
-        return collect(self::QUESTIONS)->filter(fn ($row) => in_array($role, explode(' ', $row[1]), true))->map(fn ($row, $key) => (object) [
+        $for = fn (string $who) => AdminMap::isFor($who, $role) || ($role === 'super' && in_array('limited', explode(' ', $who), true));
+
+        return collect(self::QUESTIONS)->filter(fn ($row) => $for($row[1]))->map(fn ($row, $key) => (object) [
             'key' => $key, 'question' => $row[0], 'words' => $row[2],
-            'steps' => collect($row[3])->filter(fn ($step, $who) => is_int($who) || in_array($role, explode(' ', $who), true))->map(fn ($step) => self::html($step, $user))->values()->all(),
+            'steps' => collect($row[3])->filter(fn ($step, $who) => is_int($who) || $for($who))->map(fn ($step) => self::html($step, $user))->values()->all(),
         ])->values();
     }
 

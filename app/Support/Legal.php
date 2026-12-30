@@ -19,7 +19,7 @@ use Illuminate\Support\HtmlString;
  */
 class Legal
 {
-    public const VERSION = '2026-12-28';
+    public const VERSION = '2026-12-30';
 
     /** page => its public address; a school with a contract has the last three with its own details (legal.school.*). */
     public const PAGES = [

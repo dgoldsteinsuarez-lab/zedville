@@ -1954,7 +1954,7 @@
         },
         {
           "type": "mcq",
-          "question": "Prices in Zedville rise 5%, and your salary is 3,950 zeds. About what salary would you need to buy the same as before?",
+          "question": "Prices in Zedville rise 5%. About what salary would you need, instead of 3,950 zeds, to buy the same as before?",
           "options": [
             "About 4,150 zeds",
             "About 3,753 zeds",

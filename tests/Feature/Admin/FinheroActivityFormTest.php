@@ -233,6 +233,49 @@ class FinheroActivityFormTest extends TestCase
     }
 
     /**
+     * The salary in an exercise is the same in every school (FinHero points) unless the Owner writes another one for a class, and
+     * then only that class has it: the student's page took the first one it found, of any school (2026-12-30).
+     */
+    public function test_a_salary_written_for_a_class_is_only_that_class_s(): void
+    {
+        config(['zedville.monthly_salary' => 3950]);
+        $owner = User::factory()->create(['role' => 1]);
+        [$one, $other] = [$this->aClass(), $this->aClass()];
+        $give = fn (SchoolClass $class, ?int $salary) => $this->actingAs($owner)->post('/admin/finhero/activities', [
+            'activity_key' => 'task_1', 'activity_name' => 'Classify Your Salary', 'position' => 'required', 'type' => 'task', 'classId' => $class->id, 'salary' => $salary,
+        ])->assertSessionHasNoErrors();
+        $give($one, 9000);
+        $give($other, null);
+        $exercise = fn (SchoolClass $class) => $this->actingAs(User::factory()->create(['role' => 4, 'sid' => 1, 'grade' => $class->id]))
+            ->get('/finhero/task-1')->assertOk()->viewData('salary');
+
+        $this->assertSame([9000.0, 3950.0], [$exercise($one), $exercise($other)]);
+        // the list says the salary that each one has, and nothing for a task without one
+        $this->actingAs($owner)->post('/admin/finhero/activities', ['activity_key' => 'task_19', 'activity_name' => 'Which is cheaper?', 'position' => 'required', 'type' => 'task', 'classId' => $other->id]);
+        $this->actingAs($owner)->get('/admin/finhero/activities')->assertOk()->assertSee('Ƶ 9,000')->assertSee('Ƶ 3,950')->assertDontSee('Ƶ 0<', false);
+
+        // the Owner writes it for every school: whoever has none of their own has it
+        FinheroActivityDefault::updateOrCreate(['activity_key' => 'task_1'], ['type' => 'task', 'max_points' => 3, 'salary' => 3200]);
+        $this->assertSame([9000.0, 3200.0], [$exercise($one), $exercise($other)]);
+
+        // and «the same as in every school» can be chosen again
+        $row = DB::table('finhero_activity_registry')->where('cid', $one->id)->first();
+        $this->actingAs($owner)->put('/admin/finhero/activities/' . $row->id, [
+            'activity_name' => 'Classify Your Salary', 'position' => 'required', 'salary' => '', 'classId' => $one->id,
+        ])->assertSessionHasNoErrors();
+        $this->assertSame(3200.0, $exercise($one));
+    }
+
+    /** The tasks that say they have a salary are the ones that use it. */
+    public function test_the_tasks_with_a_salary_are_the_ones_that_use_it(): void
+    {
+        $use = collect(glob(resource_path('views/finhero/task-*.blade.php')))->filter(fn ($file) => str_contains(file_get_contents($file), '$salary'))
+            ->map(fn ($file) => str_replace(['-', '.blade.php'], ['_', ''], basename($file)))->sort()->values()->all();
+
+        $this->assertSame(\App\Support\FinheroTaskCatalog::WITH_SALARY, $use);
+    }
+
+    /**
      * Daniel, 2026-10-25: giving Grade 9 a library module another grade of
      * the same school already had crashed with "Duplicate entry
      * 'task_5-library-1' for key 'unique_activity_type'". An activity is

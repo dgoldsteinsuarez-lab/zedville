@@ -37,7 +37,7 @@
             @else
                 <p class="mb-0">
                     {{ $setting->amount > 0 ? number_format($setting->amount, 2) . ' zeds for each Required activity not done in time.' : 'Fines are off.' }}
-                    Only a Super Admin can change it.
+                    It is the same for every school: only the Owner of Zedville changes it.
                 </p>
             @endif
         </div>

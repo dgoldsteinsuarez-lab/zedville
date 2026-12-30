@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -16,6 +17,10 @@ use Illuminate\Support\Str;
  */
 class PasswordHelp extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['user_id' => 'person'];
+
     /** How long a request waits for the tutor, and how long the student has to go in after the click, in minutes. */
     public const MINUTES = 60;
     public const ENTER = 15;
@@ -80,8 +85,9 @@ class PasswordHelp extends Model
     }
 
     /**
-     * The requests someone of the staff can answer: a tutor's classes', a School Admin's school's. The Super Admin's are
-     * those of the school they are managing, and the ones nobody else can answer.
+     * The requests someone of the staff can answer: a tutor's classes', a School Admin's school's. A Super Admin's are
+     * those of the school they are managing and, of their other schools, the ones nobody else can answer; and so the
+     * Owner's, of the schools without a Super Admin.
      */
     public static function waitingFor(User $staff): Collection
     {
@@ -90,7 +96,8 @@ class PasswordHelp extends Model
             return $waiting;
         }
         if ($staff->isSuperAdmin()) {
-            return $waiting->filter(fn (self $help) => (string) $help->student->sid === (string) session('selected_school') || !self::hasStaff($help->student))->values();
+            return $waiting->filter(fn (self $help) => (string) $help->student->sid === (string) session('selected_school')
+                || (!self::hasStaff($help->student) && !($staff->isOwner() && self::hasSuperAdmin($help->student))))->values();
         }
 
         return $waiting->whereIn('user_id', $staff->manageableStudentIds())->values();
@@ -108,6 +115,11 @@ class PasswordHelp extends Model
     {
         return User::where('role', User::ROLE_SCHOOL_ADMIN)->where('sid', $student->sid)->exists()
             || DB::table('class_tutor')->where('class_id', $student->grade)->exists();
+    }
+
+    private static function hasSuperAdmin(User $student): bool
+    {
+        return DB::table('school_domains')->where('id', (int) $student->sid)->whereNotNull('super_admin_id')->exists();
     }
 
     private static function hash(string $secret): string

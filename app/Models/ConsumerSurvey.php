@@ -1,10 +1,15 @@
 <?php
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 class ConsumerSurvey extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['user_id' => 'person'];
+
     protected $fillable = [
         'user_id',
         'sid',
@@ -156,14 +161,14 @@ class ConsumerSurvey extends Model
     }
 
     /**
-     * The salary the survey compares against: the student's latest one, else the city's base
-     * salary. Only a salary line counts: any other income (an opening gift of Ƶ 300) made the
+     * The salary the survey compares against: the student's latest one, else the city's
+     * (CitySalary). Only a salary line counts: any other income (an opening gift of Ƶ 300) made the
      * month look like 100% of the salary (Daniel's test, 2026-12-22).
      */
     public static function salaryFor(int $userId): float
     {
         return (float) (\App\Models\Transaction1::where('user_id', $userId)->where('category', 'Income')->where('type', 'credit')
-            ->where('description', 'like', '%Salary%')->latest('id')->value('amount') ?: config('zedville.monthly_salary', 3950));
+            ->where('description', 'like', '%Salary%')->latest('id')->value('amount') ?: CitySalary::of());
     }
 
     /** First day of the month this survey is for (`survey_month` is "Oct-2026"). */

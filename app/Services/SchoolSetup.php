@@ -90,6 +90,8 @@ class SchoolSetup
                 'timezone' => $data['school']['timezone'], 'country_region' => $data['school']['country_region'] ?? null,
                 'mood' => $data['school']['mood'] ?? 'class',
                 'investments' => (bool) ($data['school']['investments'] ?? true),
+                // of the Super Admin who sent the form, also when the Owner makes the school from it
+                'super_admin_id' => User::anywhere()->whereKey($form->created_by)->where('role', User::ROLE_SUPER_ADMIN)->value('id'),
             ]);
             SchoolMonthSetting::updateOrCreate(['school_id' => $school->id], ['start_month' => (int) $data['school']['start_month'], 'end_month' => (int) $data['school']['end_month']]);
             foreach ($form->answers['school']['holidays'] ?? [] as $holiday) {
@@ -194,7 +196,7 @@ class SchoolSetup
         $words = array_values(array_filter(explode(' ', preg_replace('/[^A-Z ]/', '', strtoupper(Str::ascii($name))))));
         $letters = str_pad(count($words) > 1 ? implode('', array_map(fn ($word) => $word[0], array_slice($words, 0, 3))) : substr($words[0] ?? 'ZED', 0, 3), 3, 'Z');
         $number = 1;
-        while (SchoolDomain::where('school_code', $code = $letters . str_pad((string) $number, 3, '0', STR_PAD_LEFT))->exists()) {
+        while (SchoolDomain::anywhere()->where('school_code', $code = $letters . str_pad((string) $number, 3, '0', STR_PAD_LEFT))->exists()) {
             $number++;
         }
 

@@ -64,6 +64,10 @@
                         <div class="card-body pall-30">
                             <div class="row justify-content-center">
                                 <div class="col-12 col-lg-6">
+                                    @if (Auth::user()->isLimited())
+                                        {{-- "only I can change the password of the superadmin" (Daniel, 2026-12-30) --}}
+                                        <p class="mb-0 text-center">The Owner of Zedville gives you your password. When you need another one, ask them for it.</p>
+                                    @else
                                     <form action="{{ url('admin/profile/password') }}" method="post">
                                         @csrf
                                         <div class="themeForm">
@@ -85,6 +89,7 @@
                                         </div>
                                         
                                     </form>
+                                    @endif
                                 </div>
                             </div>
                         </div>

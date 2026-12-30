@@ -4,7 +4,7 @@
      facts, without the why. --}}
 @php
     // "!" starts from the 1st: without it, opened on the 31st the month moved on
-    $label = !empty($month) ? \Carbon\Carbon::createFromFormat('!Y-m', $month)->locale(app()->getLocale())->isoFormat('MMMM') : '';
+    $label = fn ($locale) => empty($month) ? '' : \Carbon\Carbon::createFromFormat('!Y-m', $month)->locale($locale)->isoFormat('MMMM'); // a hybrid class reads two
     $pct = fn ($n) => \App\Services\PriceRise::pct($n, false);
     $rate = \App\Services\ZedDirecto::MONEY_MARKET_RAISED * 100;
     $old = \App\Services\ZedDirecto::MONEY_MARKET * 100;

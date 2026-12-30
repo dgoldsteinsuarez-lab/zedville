@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 class NotificationPreference extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['user_id' => 'person'];
+
     protected $fillable = ['user_id', 'category', 'enabled'];
 
     protected $casts = [

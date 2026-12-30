@@ -10,6 +10,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\FinheroActivityDefault;
 use App\Models\FinheroBadgeRecord;
+use App\Models\FinheroLibraryModule;
 use App\Services\BadgeCorrection;
 use App\Services\FinheroBadgeCalculatorService;
 use Illuminate\Http\Request;
@@ -18,6 +19,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use App\Support\AssignmentScope;
 use App\Support\ClassColor;
+use App\Support\FinheroTaskCatalog;
+use App\Support\Reach;
 class FinheroAdminController extends Controller
 {
     public function __construct(private FinheroBadgeCalculatorService $calculator)
@@ -52,11 +55,11 @@ class FinheroAdminController extends Controller
         //$query = DB::table('finhero_activity_registry')
         //->where('type', 'task');
 
-        $query = DB::table('finhero_activity_registry as far')
+        $query = Reach::keep(DB::table('finhero_activity_registry as far'), 'far.sid')
             ->leftJoin('classes as c', 'far.cid', '=', 'c.id')
             ->leftJoin('grades as cg', 'cg.id', '=', 'c.grade_id')
             ->leftJoin('grades as g', 'far.grade_id', '=', 'g.id')
-            ->select('far.*', 'c.name as class_name', 'cg.name as class_grade_name', 'g.name as grade_name')
+            ->select('far.*', 'c.name as class_name', 'c.grade_id as class_grade_id', 'cg.name as class_grade_name', 'g.name as grade_name')
             ->where('far.type', 'task')
             // the level being worked on (the menu by level): its classes and grades only
             ->when(\App\Support\AdminLevel::id(), fn ($q, $level) => $q->where(fn ($w) => $w->where('cg.grade_level_id', $level)->orWhere('g.grade_level_id', $level)));
@@ -72,8 +75,9 @@ class FinheroAdminController extends Controller
         $libraryModules = collect();
 
         $type = 'task';
+        $salaries = FinheroActivityDefault::salaries();
 
-        return view('admin.finhero.activities', compact('activities', 'type', 'classes', 'grades', 'libraryModules'));
+        return view('admin.finhero.activities', compact('activities', 'type', 'classes', 'grades', 'libraryModules', 'salaries'));
     }
 
     /**
@@ -84,7 +88,7 @@ class FinheroAdminController extends Controller
      */
     private function classesAndGrades(): array
     {
-        $gradeQuery = DB::table('grades');
+        $gradeQuery = Reach::keep(DB::table('grades'));
 
         if (session()->has('selected_school')) {
             $gradeQuery->where('sid', session('selected_school'));
@@ -109,11 +113,11 @@ class FinheroAdminController extends Controller
         return view('admin.finhero.activities', compact('activities', 'type'));*/
         // $query = DB::table('finhero_activity_registry')
         //->where('type', 'library');
-        $query = DB::table('finhero_activity_registry as far')
+        $query = Reach::keep(DB::table('finhero_activity_registry as far'), 'far.sid')
             ->leftJoin('classes as c', 'far.cid', '=', 'c.id')
             ->leftJoin('grades as cg', 'cg.id', '=', 'c.grade_id')
             ->leftJoin('grades as g', 'far.grade_id', '=', 'g.id')
-            ->select('far.*', 'c.name as class_name', 'cg.name as class_grade_name', 'g.name as grade_name')
+            ->select('far.*', 'c.name as class_name', 'c.grade_id as class_grade_id', 'cg.name as class_grade_name', 'g.name as grade_name')
             ->where('far.type', 'library')
             // the level being worked on (the menu by level): its classes and grades only
             ->when(\App\Support\AdminLevel::id(), fn ($q, $level) => $q->where(fn ($w) => $w->where('cg.grade_level_id', $level)->orWhere('g.grade_level_id', $level)));
@@ -239,6 +243,25 @@ class FinheroAdminController extends Controller
     }*/
 
     /**
+     * An activity's name and the salary in its exercise are the same in every school, so only the Owner writes others (Daniel,
+     * 2026-12-30: "all schools will be the same, so I am the only one changing things"). Whoever else gives it, gives it as it
+     * is; changing its days or its class leaves both as they were.
+     */
+    private function asInEverySchool(Request $request, ?object $given = null): void
+    {
+        if (auth()->user()->isOwner()) {
+            return;
+        }
+        $key = (string) $request->input('activity_key');
+        $request->merge($given ? ['activity_name' => $given->activity_name, 'salary' => $given->salary] : [
+            'activity_name' => $request->input('type') === 'library'
+                ? FinheroLibraryModule::where('module_key', $key)->value('title')
+                : (FinheroTaskCatalog::TASKS[$key][0] ?? null),
+            'salary' => null,
+        ]);
+    }
+
+    /**
      * The activity for every grade in $grades (each in its own school),
      * skipping grades that have it already - so it can be given again to
      * new grades later without duplicates.
@@ -345,6 +368,7 @@ class FinheroAdminController extends Controller
 
     public function addActivity(Request $request)
     {
+        $this->asInEverySchool($request);
         $selectedSchool = session('selected_school') ?: null;
 
         // Daniel, 2026-10-26: "make all the activities available or
@@ -607,7 +631,7 @@ class FinheroAdminController extends Controller
     }*/
     public function updateActivity(Request $request, int $id)
     {
-        $activity = DB::table('finhero_activity_registry')
+        $activity = Reach::keep(DB::table('finhero_activity_registry'))
             ->where('id', $id)
             ->first();
 
@@ -615,6 +639,7 @@ class FinheroAdminController extends Controller
             return redirect()->back()->with('error', 'Activity not found.');
         }
 
+        $this->asInEverySchool($request, $activity);
         $classId = $request->classId ?: null;
         $gradeId = $classId ? null : ($request->grade_id ?: null);
 
@@ -622,10 +647,8 @@ class FinheroAdminController extends Controller
             'activity_name' => 'sometimes|string|max:255',
             'position' => 'sometimes|in:required,optional,free',
 
-            // Salary required only for task type
-            'salary' => $activity->type == 'task'
-                ? 'required|numeric|min:0'
-                : 'nullable',
+            // empty: the same as in every school (FinheroActivityDefault::salaries)
+            'salary' => 'nullable|numeric|min:0',
 
             'is_active' => 'sometimes|boolean',
             'description' => 'nullable|string',
@@ -710,7 +733,10 @@ class FinheroAdminController extends Controller
         // still counted for this month's Engagement badge and - from 2026-11-03 -
         // fined students for an activity that no longer exists
         // (ActivityFineService). Earlier months' stay, as their history.
-        $activity = DB::table('finhero_activity_registry')->where('id', $id)->first();
+        $activity = Reach::keep(DB::table('finhero_activity_registry'))->where('id', $id)->first();
+        if (!$activity) {
+            return redirect('/admin/finhero/activities')->with('error', 'Activity not found.');
+        }
         if ($activity) {
             $classIds = $activity->cid
                 ? [(int) $activity->cid]
@@ -722,7 +748,7 @@ class FinheroAdminController extends Controller
                 ->where(fn ($q) => $q->where('end', '>', now())->orWhere('start', '>=', now()->startOfMonth()))
                 ->delete();
         }
-        DB::table('finhero_activity_registry')->where('id', $id)->delete();
+        Reach::keep(DB::table('finhero_activity_registry'))->where('id', $id)->delete();
         //return response()->json(['success' => true, 'message' => 'Activity removed.']);
         return redirect('/admin/finhero/activities')
             ->with('success', 'Activity removed.');
@@ -757,7 +783,7 @@ class FinheroAdminController extends Controller
 
         FinheroActivityDefault::create($validated);
 
-        return back()->with('success', 'Default added.');
+        return back()->with('success', 'Added, for every school.');
     }
 
     /** PUT /admin/finhero/point-defaults/{id} */
@@ -772,7 +798,7 @@ class FinheroAdminController extends Controller
 
         $default->update($validated);
 
-        return back()->with('success', 'Default updated - applies to every school that has not manually overridden this activity.');
+        return back()->with('success', 'Saved: it is the same for every school.');
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -876,7 +902,8 @@ class FinheroAdminController extends Controller
         $month = $request->input('month', now()->month);
         $year = $request->input('year', now()->year);
 
-        $summary = FinheroBadgeRecord::when(auth()->user()->manageableStudentIds() !== null, fn ($q) => $q->whereIn('student_id', auth()->user()->manageableStudentIds()))
+        $ids = auth()->user()->studentIdsShown();
+        $summary = FinheroBadgeRecord::when($ids !== null, fn ($q) => $q->whereIn('student_id', $ids))
             ->where('month', $month)->where('year', $year)
             ->selectRaw('monthly_badge, COUNT(*) as count')
             ->groupBy('monthly_badge')

@@ -49,7 +49,7 @@
                 </ul>
                 <p class="mb-1"><strong>Match the words</strong> - the activities of this page</p>
                 <ul class="mb-0" style="list-style:disc; padding-left:22px">
-                    <li>You write word pairs: a word in the language the class learns and its English meaning (or start from the bank's own words).</li>
+                    @if ($canEdit)<li>You write word pairs: a word in the language the class learns and its English meaning (or start from the bank's own words).</li>@endif
                     <li>The student sees the words big and the English meanings small, taps a word and then its meaning, until all are matched.</li>
                     <li>When all words are matched, the activity is done and counts for the <strong>Engagement</strong> badge (required or optional, like any activity on the class calendar).</li>
                     <li>You can assign it to any class; it fits hybrid and beginner classes best.</li>
@@ -62,20 +62,20 @@
                 </p>
                 <p class="mb-1">Students see them on the <strong>Education Finance Department</strong> board and do them at the
                     <strong>Money Factory</strong> (City Map &rarr; Financial Square).</p>
-                <p class="mb-1"><strong>Exchange money</strong> (exchange Zeds into another currency) - you can make more below</p>
+                <p class="mb-1"><strong>Exchange money</strong> (exchange Zeds into another currency){{ $canEdit ? ' - you can make more below' : '' }}</p>
                 <ul class="mb-2" style="list-style:disc; padding-left:22px">
                     <li>The student reads why they need the money (a school trip to New York, a weekend in Paris...) and how many Zeds to exchange into which currency. No maths: the Money Factory works out the rest.</li>
                     <li><strong>Do it</strong> fills in the exchange; they see the rate, the {{ \App\Services\CurrencyExchangeService::COMMISSION * 100 }}% commission and what they get, and confirm.</li>
                     <li>Before the exchange they <strong>guess</strong> about how much they will get, with a hint (the rate rounded). Within {{ \App\Http\Controllers\MoneyFactoryController::GUESS_RANGE * 100 }}% it's right and earns 1 extra participation point; one guess per mission.</li>
                     <li>It's done when they exchange at least those Zeds into that currency. The Zeds and the commission leave their current account (two lines on the statement); they get the foreign money in cash.</li>
-                    <li>The six ready-made activities are shown in Spanish, French and German too; a title or reason you write yourself is shown in English. Hybrid classes see only the task, not the reason.</li>
+                    <li>The six ready-made activities are shown in Spanish, French and German too{{ $canEdit ? '; a title or reason you write yourself is shown in English' : '' }}. Hybrid classes see only the task, not the reason.</li>
                 </ul>
                 <p class="mb-1"><strong>The built-in activities</strong> (where a banknote has been, real or fake, the story of money, the Big Mac index, central bank for a day...) - assign them below</p>
                 <ul class="mb-0" style="list-style:disc; padding-left:22px">
                     <li>Each one has its own page at the Money Factory, opened from the Education Finance Department board; its card below says what the student does.</li>
                     <li>It's done when all the answers are right. Every student gets their own numbers, banknotes or order, so they can't copy the answers.</li>
                     <li>Shown in Spanish, French and German too. Hybrid classes see the task and the questions, without the explanations.</li>
-                    <li>Each is for some levels (Junior to Intermediate, or Advance and Advance Economist); you can change that in "Change this activity".</li>
+                    <li>Each is for some levels (Junior to Intermediate, or Advance and Advance Economist){{ $canEdit ? '; you can change that in "Change this activity"' : '' }}.</li>
                 </ul>
             @else
                 <p class="mb-2">
@@ -90,7 +90,7 @@
                     <li>It's done when the money reaches a <strong>classmate's</strong> account (students can only send money within their class) with a reference written, and at least the minimum amount if you set one. Transfers between their own accounts don't count.</li>
                     <li>Students only see it while it runs for their class: in the bank, on the calendar, on their home page and on the Education department board.</li>
                 </ul>
-                <p class="mb-1 mt-3"><strong>Send the gift</strong> (Bank: send a gift to a classmate) - made here, like a transfer</p>
+                <p class="mb-1 mt-3"><strong>Send the gift</strong> (Bank: send a gift to a classmate){{ $canEdit ? ' - made here, like a transfer' : '' }}</p>
                 <ul class="mb-0" style="list-style:disc; padding-left:22px">
                     <li>The same transfer as a classmate's birthday gift. Its steps explain the bank's name check: the bank only sends the money when the name matches the account number (in the EU, banks check this before every transfer since 9 October 2025), so it never reaches the wrong person.</li>
                     <li>It's done the same way: the gift reaches a classmate with a message in the reference, and at least the minimum amount if you set one.</li>
@@ -98,13 +98,15 @@
                 <p class="mb-1 mt-3"><strong>Who charged me this?</strong> (built in) - assign it below</p>
                 <ul class="mb-0" style="list-style:disc; padding-left:22px">
                     <li>A page in the bank with a month's statement and three charges that shouldn't be there: a purchase charged twice, a subscription never taken out and a card payment in a city the student wasn't in. Four questions: find each one, then what to do first.</li>
-                    <li>It's done when all the answers are right. Shown in Spanish, French and German too; hybrid classes see the questions without the explanations. For the Junior and the Rookie; you can change that in "Change this activity".</li>
+                    <li>It's done when all the answers are right. Shown in Spanish, French and German too; hybrid classes see the questions without the explanations. For the Junior and the Rookie{{ $canEdit ? '; you can change that in "Change this activity"' : '' }}.</li>
                 </ul>
             @endif
         </div>
     </details>
 
+    {{-- the missions are the same in every school: only the Owner makes or changes one (Daniel, 2026-12-30) --}}
     @section('make_your_own')
+    @if ($canEdit)
     <details class="zv-fold is-new" id="new" @if (old('title') !== null || $activities->isEmpty()) open @endif>
         <summary><strong>{{ $isLanguage ? 'Create a word match' : ($isExchange ? 'Create an exchange activity' : 'Create a bank activity') }}</strong> <span class="zv-fold-say">of your own</span></summary>
         <div class="zv-fold-in">
@@ -187,13 +189,14 @@
             </form>
         </div>
     </details>
+    @endif
     @endsection
 
     @forelse ($activities as $activity)
-        @php $rows = $assignments->get($activity->id, collect()); $editable = $mayEdit($activity); $having = $rows->count(); @endphp
-        <details class="zv-fold" id="activity-{{ $activity->id }}">
+        @php $rows = $assignments->get($activity->id, collect()); $having = $rows->count(); @endphp
+        <details class="zv-fold" id="activity-{{ $activity->id }}" data-gives-in>
             <summary>
-                <strong>{{ $activity->title }}</strong>
+                <strong>{{ $activity->title }}</strong> <span data-gives="{{ $activity->calendarTitle() }}"></span>
                 <span class="text-muted small">· {{ $activity->typeLabel() }}</span>
                 @if ($isLanguage)
                     <span class="text-muted small">· {{ \App\Models\EasyActivity::LANGUAGES[$activity->language] ?? $activity->language }} · {{ count($activity->pairs()) }} words</span>
@@ -224,7 +227,7 @@
 
                 <p class="small mb-2">For {{ $activity->levels ? \App\Support\AdminLevel::names($activity->levels) : 'every level' }}{{ $activity->sid ? '' : ', in every school' }}.</p>
 
-                @if ($editable)
+                @if ($canEdit)
                     <details class="mb-3">
                         <summary class="small">Change this activity{{ in_array($activity->type, \App\Models\EasyActivity::BUILT_IN, true) ? '' : ', or delete it' }}</summary>
                         <form method="POST" action="{{ route('admin.engagement.easy-activities.update', $activity->id) }}" class="row g-2 mt-1">
@@ -324,6 +327,7 @@
                             <input type="date" name="end_date" class="form-control" value="{{ \App\Support\GiveDates::last() }}" required>
                         </div>
                     </div>
+                    @include('admin.partials.class-months-box')
                     <button type="submit" class="btn btn-primary mt-3">Give</button>
                     <span class="text-muted small ms-2">Give it to a class again to change its days.</span>
                 </form>
@@ -358,7 +362,7 @@
             </div>
         </details>
     @empty
-        <p class="text-muted">No activities here yet. Create the first one below.</p>
+        <p class="text-muted">No activities here yet.{{ $canEdit ? ' Create the first one below.' : '' }}</p>
     @endforelse
     @yield('make_your_own')
 </div>

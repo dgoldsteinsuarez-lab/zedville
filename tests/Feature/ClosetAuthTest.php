@@ -7,45 +7,33 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * ClosetController::requireAdmin()/requireAdminOrTutor() re-implemented
- * the admin/tutor role check locally instead of using User::isAdmin()/
- * isAdminOrTutor() - and the local version's array was missing role 0
- * ("Legacy Admin"), which every other admin check in the app (including
- * the IsAdmin middleware itself) treats as a real admin. A Legacy Admin
- * got wrongly 403'd on the closet catalog write endpoints, which have no
- * route-level admin middleware to fall back on.
+ * The closet's older catalogue is the same for every school, and its addresses have no middleware of the Admin: the controller
+ * itself leaves it to the Owner (Daniel, 2026-12-30). An account without a role (0), which used to open the Admin, opens nothing.
  */
 class ClosetAuthTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_legacy_admin_role_0_can_write_to_the_closet_catalog(): void
+    private function add(int $role)
     {
-        $admin = User::factory()->create(['role' => 0]);
-
-        $response = $this->actingAs($admin)->postJson('/closet/catalog', [
+        return $this->actingAs(User::factory()->create(['role' => $role]))->postJson('/closet/catalog', [
             'name' => 'Test Item',
             'category' => 'tech',
             'icon' => '📱',
             'priceZeds' => 100,
             'lifespanYears' => 3,
         ]);
-
-        $response->assertStatus(201);
     }
 
-    public function test_student_still_cannot_write_to_the_closet_catalog(): void
+    public function test_the_owner_writes_the_closet_catalogue(): void
     {
-        $student = User::factory()->create(['role' => 4]);
+        $this->add(User::ROLE_OWNER)->assertStatus(201);
+    }
 
-        $response = $this->actingAs($student)->postJson('/closet/catalog', [
-            'name' => 'Test Item',
-            'category' => 'tech',
-            'icon' => '📱',
-            'priceZeds' => 100,
-            'lifespanYears' => 3,
-        ]);
-
-        $response->assertStatus(403);
+    public function test_nobody_else_writes_it(): void
+    {
+        foreach ([0, User::ROLE_SCHOOL_ADMIN, User::ROLE_TUTOR, User::ROLE_STUDENT, User::ROLE_SUPER_ADMIN] as $role) {
+            $this->add($role)->assertStatus(403);
+        }
     }
 }

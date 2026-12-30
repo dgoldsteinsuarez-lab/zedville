@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Http\Controllers\Admin\EngagementActivityController;
+use App\Models\ClassSpendingMonth;
 use App\Models\EasyActivity;
 use App\Models\GradeLevel;
 use App\Models\SchoolClass;
@@ -49,12 +50,15 @@ class AdminCalendar
         $classes = DB::table('classes')->leftJoin('grades', 'grades.id', '=', 'classes.grade_id')->get(['classes.id', 'classes.name', 'classes.sid', 'grades.grade_level_id', 'grades.name as grade_name'])->keyBy('id');
         $levels = GradeLevel::all()->keyBy('id');
         $schools = self::schools($user);
+        // all of this is asked once, not for each activity: with 20 schools there are thousands
+        [$shared, $own, $pages] = [CalendarSync::shared($events), self::own($user), []];
 
-        return $events->map(function ($event) use ($classes, $levels, $schools, $user) {
+        return $events->map(function ($event) use ($classes, $levels, $schools, $user, $shared, $own, &$pages) {
             $start = Carbon::parse($event->start)->startOfDay();
             $end = $event->end ? Carbon::parse($event->end)->startOfDay() : null;
             $classId = is_numeric($event->classId) ? (int) $event->classId : null;
             $class = $classId ? $classes->get($classId) : null;
+            $level = $levels->get($class?->grade_level_id);
 
             return [
                 'id' => (int) $event->id,
@@ -62,12 +66,12 @@ class AdminCalendar
                 'stored' => (string) $event->title,
                 'source' => self::source((string) $event->title),
                 // the page it is given on, for whoever has that page
-                'page' => self::page($event, $user, $levels->get($class?->grade_level_id)),
+                'page' => $pages[$event->title . '|' . $level?->id] ??= self::page($event, $user, $level),
                 // what the calendar itself added: shown, but nobody completes it and it never counts
                 'notice' => CalendarSync::isNotice($event),
                 // a FinHero task or module set for a whole grade: a change here reaches all its classes
-                'grade' => CalendarSync::wholeGrade($event),
-                'can' => self::mayChange($user, $event),
+                'grade' => ($shared[$event->id] ?? null)?->name,
+                'can' => self::may($user, $classId ? $class?->sid : $event->sid, ($shared[$event->id] ?? null)?->classes ?? array_filter([$classId]), $own),
                 // "Require" too: an old Calendar > Add Activity saved that
                 'required' => str_starts_with(strtolower((string) $event->position), 'requir'),
                 'start' => $start->toDateString(),
@@ -83,12 +87,12 @@ class AdminCalendar
 
     /**
      * The classes to choose from: those of the school being managed (a tutor's, only theirs), each with its grade, its level
-     * (what it can be given depends on it) and whether the Automation gives it its months.
+     * (what it can be given depends on it) and the months the Automation gives it: from and until which one ("2027-01").
      */
     public static function classes(): array
     {
         $user = auth()->user();
-        $automatic = \App\Services\SpendingAutomation::automated();
+        $automatic = ClassSpendingMonth::where('month', '>=', now()->format('Y-m'))->selectRaw('class_id, min(month) as first, max(month) as last')->groupBy('class_id')->get()->keyBy('class_id');
         $schools = self::schools($user);
 
         return SchoolClass::select('classes.id', 'classes.name', 'classes.sid', 'grades.grade_level_id', 'grades.name as grade_name')
@@ -98,22 +102,23 @@ class AdminCalendar
             ->get()
             ->map(fn ($class) => ['id' => (int) $class->id, 'name' => $schools->get($class->sid) . ClassLabel::short($class->grade_name, $class->name),
                 'label' => $schools->get($class->sid) . ClassLabel::make($class->grade_name, $class->name),
-                'color' => ClassColor::hex((int) $class->id), 'level' => (int) $class->grade_level_id, 'plan' => $automatic->get($class->id)])
+                'color' => ClassColor::hex((int) $class->id), 'level' => (int) $class->grade_level_id,
+                'from' => $automatic->get($class->id)?->first, 'until' => $automatic->get($class->id)?->last])
             ->sortBy('label', SORT_NATURAL | SORT_FLAG_CASE)->values()->all();
     }
 
     /** While every school is managed at once each class begins with its school («Test School · 9A»): two may have the same class. */
     private static function schools(User $user): Collection
     {
-        $names = !session('selected_school') && $user->isSuperAdmin() ? DB::table('school_domains')->pluck('school_name', 'id') : collect();
+        $names = !session('selected_school') && $user->isSuperAdmin() ? Reach::keep(DB::table('school_domains'), 'id')->pluck('school_name', 'id') : collect();
 
         return $names->count() > 1 ? $names->map(fn ($name) => $name . ' · ') : collect();
     }
 
-    /** The events of the classes somebody looks after: those of the school being managed; for a tutor, only their classes'. */
+    /** The events of the classes somebody looks after: those of the school being managed, or of every school of theirs; for a tutor, only their classes'. */
     public static function of($query, User $user)
     {
-        return $query->when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))
+        return Reach::keep($query)->when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))
             ->when(self::own($user), fn ($q, $own) => $q->whereIn('classId', $own->map(fn ($id) => (string) $id)));
     }
 
@@ -124,22 +129,27 @@ class AdminCalendar
     }
 
     /**
-     * Whether somebody may change or delete an event, or put a notice in its class: the Super Admin, always; a School Admin, in
-     * their school; a tutor, in their classes - and what is set for a whole grade or a whole school, only when all its classes
+     * Whether somebody may change or delete an event, or put a notice in its class: the Owner, always; a Super Admin, in their
+     * schools; a School Admin, in their school; a tutor, in their classes - and what is set for a whole grade or a whole school, only when all its classes
      * are theirs, because a change reaches them all.
      */
     public static function mayChange(User $user, object $event): bool
     {
-        if ($user->isSuperAdmin()) {
-            return true;
-        }
-        if ($user->isTutor()) {
-            $reached = CalendarSync::reaches($event);
+        // of the class's own school: an old event may not have one written
+        $school = $event->classId ? DB::table('classes')->where('id', $event->classId)->value('sid') : $event->sid;
+        $reached = $user->isTutor() ? (CalendarSync::shared([$event])[$event->id] ?? null)?->classes ?? array_filter([(int) $event->classId]) : [];
 
-            return $reached && !array_diff($reached, self::own($user)->map(fn ($id) => (int) $id)->all());
-        }
+        return self::may($user, $school, $reached, self::own($user));
+    }
 
-        return (string) ($event->classId ? SchoolClass::whereKey($event->classId)->value('sid') : $event->sid) === (string) $user->sid;
+    /** The rule of mayChange(): $reached are the classes that a change reaches, and $own a tutor's. */
+    private static function may(User $user, $school, array $reached, ?Collection $own): bool
+    {
+        return match (true) {
+            $user->isSuperAdmin() => Reach::has($school),
+            $user->isTutor() => $reached && !array_diff($reached, $own->map(fn ($id) => (int) $id)->all()),
+            default => (string) $school === (string) $user->sid,
+        };
     }
 
     /** Where an activity comes from: Calendar > Add, or the Admin screen that puts it there. */

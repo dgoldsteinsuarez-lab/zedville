@@ -49,6 +49,8 @@
 .zvt-list { max-height: 46vh; overflow-y: auto; }
 .zvt-item { display: block; width: 100%; min-height: 40px; padding: 10px; border: 0; border-radius: 10px; background: none; color: #20312B; font-size: 15px; line-height: 1.35; font-weight: 500; text-align: left; text-decoration: none; cursor: pointer; }
 .zvt-item:hover { background: #EEF4F2; color: #0F2A22; } .zvt-item[aria-current] { background: #D8F0E6; color: #064E3B; font-weight: 700; }
+.zvt-item[hidden], .zvt-list > [hidden] { display: none; } .zvt-list > div + div { margin-top: 6px; border-top: 1px solid #E6EDEA; padding-top: 4px; } .zvt-panel > .zvt-kind { margin-top: 10px; }
+.zvt-filter { width: 100%; height: 38px; margin-bottom: 8px; padding: 0 12px; border: 1.5px solid #C6D3CE; border-radius: 10px; color: #0F2A22; font: inherit; font-size: 15px; } .zvt-filter:focus { border-color: #00805F; outline: 3px solid #BFE5D8; }
 .zvt-item--all { color: #00694E; font-weight: 600; } .zvt-list + .zvt-item--all { margin-top: 6px; border-top: 1px solid #E6EDEA; border-radius: 0 0 10px 10px; }
 .zvt-go { display: inline-block; font-weight: 700; color: #00694E; white-space: nowrap; }
 .zvt-right { flex: none; display: flex; align-items: center; gap: 4px; margin-left: auto; }
@@ -180,10 +182,30 @@
 .is-done > .zvd-tick, .zvd h2 .zvd-tick { border-color: #00805F; background: #00805F; color: #fff; } .is-next > .zvd-tick { border-color: #00805F; color: #00694E; box-shadow: 0 0 0 3px #CDEBE0; }
 .zvd-see { flex: none; align-self: flex-start; padding: 2px 4px; font-size: 14px; font-weight: 600; color: #00694E; }
 
+/* a page that asks first which school (admin/which-school) */
+.zv-which > p { margin: 0 0 14px; font-size: 16px; line-height: 1.5; } .zv-which .zvt-filter { max-width: 420px; margin-bottom: 14px; } .zv-which .zvt-list { max-height: none; overflow: visible; }
+.zv-which .zvt-list > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; } .zv-which .zvt-list > div + div { margin-top: 18px; padding-top: 0; border-top: 0; } .zv-which .zvt-kind { grid-column: 1 / -1; margin: 0; }
+.zv-which .zvt-item { padding: 12px 14px; border: 1.5px solid #DCE5E1; border-radius: 12px; font-size: 16px; font-weight: 600; } .zv-which .zvt-item:hover { border-color: #00805F; background: #F0FAF6; }
 .zvd-schools { display: grid; gap: 8px; margin-bottom: 12px; }
+.zvd-card .zvt-filter { max-width: 420px; margin-bottom: 12px; } .zvd-schools--dense { gap: 6px; } .zvd-schools--dense button { padding: 7px 12px 8px; }
+.zvd-schools--many { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); } .zvd-schools--many.zvd-schools--dense { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); } .zvd-schools--many span { flex-basis: 100%; margin-left: 0 !important; }
 .zvd-schools button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 12px; padding: 11px 14px 12px; border: 1.5px solid #DCE5E1; border-radius: 13px; background: #fff; color: #33443D; font-size: 15px; line-height: 1.45; text-align: left; }
 .zvd-schools button:hover, .zvd-tasks a:hover { border-color: #00805F; background: #F0FAF6; } .zvd-schools b { font-size: 16px; color: #0F2A22; } .zvd-schools span { margin-left: auto; font-size: 14px; } .zvd-schools small { flex-basis: 100%; font-size: 14px; color: #8A4B00; } .zvd-schools small.is-ready { color: #00694E; font-weight: 600; }
 
+/* the Super Admins with their schools: on the Owner's Dashboard and on their own page */
+.zvo-rest { margin-top: 9px; } .zvo-rest > summary { display: inline-block; color: #00694E; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none; } .zvo-rest > summary::-webkit-details-marker { display: none; }
+.zvo { display: grid; gap: 16px; max-width: 1240px; color: #20312B; font-size: 15px; line-height: 1.45; } .zvo .alert, .zvo > .zv-fold, .zvo > p { margin: 0; } .zvd h2 .zvo-add { margin-left: auto; }
+.zvo-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 12px; align-items: start; }
+.zvo-card { min-width: 0; padding: 14px 16px 15px; border: 1.5px solid #DCE5E1; border-radius: 14px; background: #fff; scroll-margin-top: 76px; }
+.zvo-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 14px; } .zvo-top > div { flex: 1 1 220px; min-width: 0; } .zvo-top form { margin: 0; }
+.zvo-card h3 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 700; color: #0F2A22; } .zvo-card p { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #46554F; overflow-wrap: anywhere; } .zvo-card .zvo-many { margin-top: 10px; font-size: 15px; font-weight: 600; color: #20312B; } .zvo-card .zvo-note { margin-top: 10px; }
+.zvo-schools { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 0; padding: 0; list-style: none; } .zvo-schools a { display: block; padding: 5px 11px 6px; border: 1px solid #C6D3CE; border-radius: 99px; color: #00694E; font-size: 14px; line-height: 1.3; font-weight: 600; text-decoration: none; } .zvo-schools a:hover { border-color: #00805F; background: #F0FAF6; }
+.zvo-change { margin-top: 12px; border-top: 1px solid #E6EDEA; } .zvo-change > summary { display: inline-block; padding-top: 10px; color: #00694E; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none; } .zvo-change > summary::-webkit-details-marker { display: none; }
+.zvo-change form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; margin: 0; padding: 11px 0; } .zvo-change form + form { border-top: 1px solid #E6EDEA; } .zvo-change form:last-child { padding-bottom: 0; } .zvo-change label { flex: 1 1 180px; margin: 0; font-size: 14px; font-weight: 600; } .zvo-change small { flex: 1 1 200px; align-self: center; font-size: 14px; color: #56655F; } .zvo-card .form-control, .zvo-fields .form-control { margin-top: 4px; }
+.zvo-new { padding: 16px 18px 18px; border: 1.5px solid #8CCBB7; border-radius: 16px; background: #F0FAF6; } .zvo h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; font-weight: 700; color: #0F2A22; } .zvo-new p { margin: 0 0 10px; font-size: 15px; } .zvo-new textarea { max-width: 760px; background: #fff; font-size: 15px; line-height: 1.5; } .zvo-new > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.zvo .zvo-none { max-width: 90ch; font-size: 16px; line-height: 1.5; color: #46554F; } .zvo-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-bottom: 14px; } .zvo-fields label { margin: 0; font-size: 14px; font-weight: 600; }
+.zvo fieldset { margin: 0 0 14px; } .zvo legend { float: none; margin: 0 0 4px; font-size: 14px; font-weight: 600; } .zvo fieldset label { display: inline-flex; align-items: center; gap: 7px; margin: 4px 18px 4px 0; font-size: 15px; }
+.zvo-share ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 0 28px; margin: 6px 0 14px; padding: 0; list-style: none; } .zvo-share li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid #E6EDEA; } .zvo-share li[hidden] { display: none; } .zvo-share li label { min-width: 0; margin: 0; font-weight: 600; } .zvo-share .form-select { width: 200px; flex: none; } .zvo-share [type="search"] { max-width: 320px; }
 .zvd-tasks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 .zvd-two .zvd-tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .zvd-tasks a { display: flex; align-items: center; gap: 11px; min-height: 62px; padding: 8px 11px; border: 1.5px solid #DCE5E1; border-radius: 13px; color: #20312B; text-decoration: none; }
@@ -199,7 +221,8 @@
 .zvd-as { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; } .zvd-as label { grid-column: 1 / -1; font-weight: 700; }
 .zvd-own { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; background: #F6F9F8; } .zvd-own h2 { flex-basis: 100%; margin: 0; font-size: 16px; } .zvd-own p { flex: 1 1 420px; margin: 0; font-size: 14px; }
 .zvd-now ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; } .zvd-now li { padding: 7px 13px 8px; border: 1.5px solid #DCE5E1; border-radius: 12px; } .zvd-now li b { margin-right: 6px; color: #0F2A22; } .zvd-now li a { float: right; margin-left: 10px; font-weight: 600; color: #00694E; }
-.zvd-now .zvd-how { margin: 0; }
+.zvd-now li button { float: right; margin-left: 10px; padding: 0; border: 0; background: none; color: #00694E; font: inherit; font-weight: 600; cursor: pointer; } .zvd-now li button:hover { text-decoration: underline; } .zvd-now li:has([aria-pressed="true"]) { border-color: #00805F; background: #F0FAF6; }
+.zvd-now .zv-has { margin: 0 0 14px; } .zvd-now .zvd-how { margin: 0; }
 .zvd-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 9px; }
 .zvd-pages > * { display: block; padding: 11px 14px 12px; border: 1.5px solid #DCE5E1; border-radius: 13px; color: #46554F; text-decoration: none; } .zvd-pages > a:hover { border-color: #00805F; background: #F0FAF6; color: #33443D; }
 .zvd-pages b { display: block; margin-bottom: 2px; font-size: 16px; line-height: 1.3; color: #0F2A22; } .zvd-pages > a b { color: #00694E; } .zvd-pages span { display: block; font-size: 14.5px; line-height: 1.45; }
@@ -212,6 +235,7 @@
 .zvd-questions summary { position: relative; padding: 11px 40px 12px 15px; font-size: 15.5px; line-height: 1.35; font-weight: 600; color: #0F2A22; cursor: pointer; list-style: none; } .zvd-questions summary::-webkit-details-marker { display: none; }
 .zvd-questions summary::after { content: ""; position: absolute; right: 17px; top: 15px; width: 8px; height: 8px; border: solid #5A6A64; border-width: 0 2.4px 2.4px 0; transform: rotate(45deg); } .zvd-questions [open] summary::after { top: 19px; transform: rotate(225deg); } .zvd-questions summary:hover { color: #00694E; }
 .zvd-questions ol { margin: 0; padding: 0 18px 14px 36px; list-style: decimal; } .zvd-questions ol li { padding-left: 4px; font-size: 15.5px; line-height: 1.5; } .zvd-questions ol li + li { margin-top: 6px; } .zvd-questions ol a { font-weight: 600; color: #00694E; }
+.zvd > .zvd-card + .zvd-card, .zvd > div > .zvd-card + .zvd-card { margin-top: 0; } .zvd > div:not(.zvd-two) > .zvd-card + .zvd-card { margin-top: 16px; }
 @media (max-width: 1000px) { .zvd-two { grid-template-columns: minmax(0, 1fr); } .zvd-questions { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .zvd-start ol { grid-template-columns: 1fr; } .zvd-start h2 { padding-right: 0; } .zvd-close { position: static; margin-top: 12px; } .zvd-card { padding: 14px; } .zvd-table table { min-width: 720px; } .zvd-two .zvd-tasks, .zvd-tasks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); } }
 
@@ -221,8 +245,45 @@
 .zv-rows .zv-row-do .btn { padding: 5px 12px; border-radius: 8px; box-shadow: none; font-size: 14px; }
 /* the movements of an account (admin.partials.movements) */
 .zv-moves { max-height: 440px; overflow: auto; } .zv-moves thead th { position: sticky; top: 0; background: #fff; }
+/* ── What a class has already, month by month, with what the Automation will give it (admin/partials/class-months, 2026-12-30) ── */
+.zv-has { margin: 14px 0 4px; }
+.zv-months { padding: 12px 16px 14px; border: 1px solid #D5E2DD; border-radius: 14px; background: #F7FAF9; font-size: 14px; line-height: 1.45; }
+.zv-months p { margin: 6px 0 0; color: #42514C; } .zv-months h4 { margin: 10px 0 6px; font-size: 14px; line-height: 1.4; font-weight: 700; color: #0F2A22; }
+.zv-months-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; } .zv-months-head b { font-size: 15px; color: #0F2A22; }
+.zv-months-go { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-left: auto; } .zv-months-go a { font-weight: 600; }
+.zv-months-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.zv-months-pick button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 7px 5px 12px; border: 1px solid #B9C9C3; border-radius: 99px; background: #fff; color: #20312B; font-family: inherit; font-size: 14px; line-height: 1.35; cursor: pointer; }
+.zv-months-pick button:hover { border-color: #00805F; } .zv-months-pick button[aria-pressed="true"] { border-color: #00805F; background: #00805F; color: #fff; }
+.zv-months-pick span { min-width: 21px; padding: 1px 6px; border-radius: 99px; background: #E8F0ED; color: #33443D; font-size: 12.5px; text-align: center; } .zv-months-pick [aria-pressed="true"] span { background: rgba(255, 255, 255, .22); color: #fff; }
+.zv-months .zv-months-when { margin-top: 2px; font-size: 13px; color: #5A6A64; }
+.zv-gives { font-style: normal; }
+/* an activity of a month and the row it is in: here and on the page of the Automation, in the colour of what it is */
+.za-group { display: flex; gap: 10px; align-items: baseline; } .za-group > b { flex: 0 0 70px; font-size: 13px; color: #42514C; } .za-group > div { flex: 1; min-height: 27px; }
+.za-chip { display: inline-flex; align-items: center; margin: 0 4px 6px 0; border-radius: 8px; font-size: 13px; line-height: 1.4; padding: 3px 9px; } .za-chip small { margin-left: 7px; padding-left: 7px; border-left: 1px solid currentColor; font-size: 12px; line-height: 1.2; }
+.za-task { background: #E0ECFF; color: #1E3A8A; } .za-library { background: #EDE7FB; color: #4C2A92; } .za-learn { background: #D5F3F6; color: #0B5560; } .za-pisa { background: #FFE3EA; color: #9B1C47; } .za-class { background: #DFF5EC; color: #075E45; } .za-mission { background: #FFF1DC; color: #8A4B06; } .za-gone { background: #ECEFEE; color: #4A5753; } .za-spend { border: 1px dashed #8FA39B; color: #42514C; } .za-ref { background: #F3E3D3; color: #6B3A0A; } a.za-ref:hover { color: #6B3A0A; text-decoration: underline; }
+.za-act { background: #E0ECFF; color: #1E3A8A; } .za-s4 { background: #FFF1DC; color: #8A4B06; } .za-don { background: #DFF5EC; color: #075E45; } .za-exam { background: #33443E; color: #fff; }
+@media (max-width: 600px) { .za-group { flex-direction: column; gap: 4px; } .za-group > b { flex: none; } .zv-months-go { margin-left: 0; } }
 /* a page to give something to a level's classes, when there is no class of that level (layouts/partials/admin-title) */
 .zv-nobody { max-width: 90ch; margin: 0 0 18px; padding: 10px 16px; border: 1px solid #F0D49A; border-radius: 12px; background: #FFF8E6; font-size: 15px; line-height: 1.5; } .zv-nobody a { font-weight: 600; }
 /* the older buttons and the links of the pages, in the green of the rest: white on #00A47D reads badly */
 .themeAdmin .themeBtn:not(:disabled) { border-color: #00805F; background-color: #00805F; } .themeAdmin .themeBtn:not(:disabled):hover { border-color: #006B50; background-color: #006B50; }
 :where(.bodyContent) a { color: #00694E; } :where(.bodyContent) a:hover { color: #00513C; }
+/* the notice of what has been done, at the top right (toastr): as many lines as it needs, and read over what is behind it */
+body #toast-container > div { width: 340px; max-width: calc(100vw - 24px); padding: 13px 16px 14px 52px; border-radius: 12px; box-shadow: 0 8px 28px rgba(15, 42, 34, .28); opacity: 1; font-size: 15px; line-height: 1.4; }
+body #toast-container .toast-success { background-color: #00694E; } body #toast-container .toast-error { background-color: #B3261E; }
+body #toast-container .toast-warning { background-color: #8A4B06; } body #toast-container .toast-info { background-color: #1D4E89; }
+
+/* the monthly salary (admin/salary) */
+.zvs { max-width: 1240px; } .zvs-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; align-items: start; margin-bottom: 12px; } .zvd.zvs > .zvs-two > .zvd-card + .zvd-card { margin-top: 0; }
+.zvs h2 small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: #56655F; }
+.zvs .zvs-big { margin: 0 0 14px; font-size: 40px; line-height: 1.15; font-weight: 750; letter-spacing: -.5px; color: #0F2A22; font-variant-numeric: tabular-nums; } .zvs-big small { font-size: 17px; font-weight: 500; letter-spacing: 0; color: #46554F; }
+.zvs-plan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin: 0 0 10px; padding: 8px 10px 8px 14px; border-radius: 11px; background: #E6F5EF; font-size: 16px; color: #0F2A22; }
+.zvs-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 10px; padding-top: 14px; border-top: 1px solid #E6EDEA; } .zvs-form label { margin: 0; font-size: 14px; font-weight: 600; color: #20312B; } .zvs-form .form-control, .zvs-form .form-select { margin-top: 5px; min-height: 44px; font-size: 17px; } .zvs-form .btn { grid-column: 1 / -1; justify-self: start; }
+.zvs .zvs-note { margin: 0; font-size: 14px; }
+.zvs-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.35; } .zvs-table th, .zvs-table td { padding: 7px 0 7px 14px; border-bottom: 1px solid #E6EDEA; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .zvs-table tr > :first-child { padding-left: 0; text-align: left; white-space: normal; font-weight: 600; }
+.zvs-table thead th { padding-top: 0; font-size: 14px; font-weight: 600; color: #46554F; } .zvs-table small { font-size: 14px; font-weight: 400; color: #56655F; } .zvs-table tfoot tr > * { border-bottom: 0; font-weight: 700; } .zvs-table tfoot tr + tr > * { padding-top: 0; } .zvs-table .zvs-share > td { font-size: 20px; }
+.zvs-table tr > :nth-child(2) { padding-right: 12px; } .zvs-table .zvs-new { width: 128px; padding-right: 10px; background: #F0FAF6; } .zvs-table .is-other { font-weight: 700; color: #00694E; }
+.zvs .zvs-says { margin: 8px 0 0; padding: 10px 14px; border-radius: 11px; background: #EEF3F1; font-size: 15px; color: #20312B; } .zvs .zvs-says.is-low { background: #FFF4DC; } .zvs .zvs-says.is-bad { background: #FDE8E6; }
+.zvs-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; } .zvs .zvs-lists > div { margin-top: 10px; } .zvs-lists h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: #0F2A22; } .zvs-lists ul, .zvs-past { margin: 0; padding-left: 18px; list-style: disc; font-size: 15px; line-height: 1.5; } .zvs-lists li + li { margin-top: 4px; }
+@media (max-width: 1000px) { .zvs-two, .zvs-lists { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .zvs-table small { display: none; } .zvs-table .zvs-new { width: auto; } }

@@ -25,6 +25,8 @@
             /* Daniel, 2026-10-30: the whole home page on one screen, no scrolling,
                no band that's mostly empty - the building links sit in the
                "Enter Zedville" box, the mailbox next to the greeting. */
+            .zvHome .zv-homequote { margin-top: 6px; font-size: 15px; line-height: 1.4; color: #016950; }
+            .zvHome .zv-homequote small { font-size: 13px; color: #3D6B5E; white-space: nowrap; }
             .zvHome .zv-quicklink {
                 display: inline-flex;
                 align-items: center;
@@ -152,22 +154,21 @@
             </a>
         </div>
 
-        {{-- Enter Zedville, with the building quick links in the same box --}}
-        <section aria-label="Enter the city"
-            class="rounded-xl border border-[#B7E3D6] bg-[#EEF9F5] px-5 py-3 flex flex-col lg:flex-row lg:items-center gap-3">
-            <div class="lg:mr-auto">
-                <h2 class="text-lg font-bold text-[#014A38]">{{ __('dashboard.enter_zedville') }}</h2>
-                <p class="text-sm text-[#016950] mt-0.5">{{ __('dashboard.enter_zedville_sub') }}</p>
-            </div>
+        {{-- Enter Zedville, with the building quick links in the same box, and the quote of the city under them (Daniel, 2026-12-30) --}}
+        <section aria-label="Enter the city" class="rounded-xl border border-[#B7E3D6] bg-[#EEF9F5] px-5 py-3">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+            <h2 class="text-lg font-bold text-[#014A38] lg:mr-auto">{{ __('dashboard.enter_zedville') }}</h2>
             <nav aria-label="Building quick links" class="flex flex-wrap gap-2 lg:justify-end">
                 <a href="{{ url('education/city-mall') }}" class="zv-quicklink">🏬 {{ __('dashboard.city_mall') }}</a>
                 <a href="{{ url('supermarket') }}" class="zv-quicklink">🛒 {{ __('dashboard.supermarket') }}</a>
                 <a href="{{ route('bank.index') }}" class="zv-quicklink">🏦 {{ __('dashboard.bank') }}</a>
                 <a href="{{ route('education.educational_finance_department') }}" class="zv-quicklink">🎓 {{ __('dashboard.education_finance_department') }}</a>
             </nav>
-            <a href="{{ url('education/city-hall') }}" class="themeBtn inline-flex items-center justify-center text-sm whitespace-nowrap self-start lg:self-auto">
+            <a href="{{ route('education.city') }}" class="themeBtn inline-flex items-center justify-center text-sm whitespace-nowrap self-start lg:self-auto">
                 {{ __('dashboard.go_to_the_city') }}
             </a>
+            </div>
+            <x-city-quote :quote="$cityQuote" class="zv-homequote" />
         </section>
 
         {{-- Row 1: Activities | My bank --}}
@@ -253,10 +254,10 @@
                     @endif
                     </div>
 
-                    <div class="pt-3 border-t border-gray-100 flex items-center gap-2">
+                    <div class="pt-3 border-t border-gray-100 flex flex-wrap items-center gap-2">
                         <label for="zv-statement-month" class="sr-only">{{ __('dashboard.choose_a_month') }}</label>
                         <select id="zv-statement-month"
-                            class="flex-1 rounded-lg border border-[#D2DDDB] text-sm px-3 py-2 bg-white">
+                            class="flex-1 rounded-lg border border-[#D2DDDB] text-sm px-3 py-2 bg-white" style="min-width: 140px">
                             @foreach($months as $m)
                                 @php
                                     $fromDate = \Carbon\Carbon::parse($m['value'])->startOfMonth()->toDateString();

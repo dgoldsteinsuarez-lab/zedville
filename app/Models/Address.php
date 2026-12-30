@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -13,6 +14,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Address extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['grade_id' => 'grade'];
+
     protected $fillable = ['grade_id', 'street_id', 'house_number', 'student_id'];
 
     public function street()

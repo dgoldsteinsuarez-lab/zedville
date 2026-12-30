@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -11,7 +12,10 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, OfASchool;
+
+    /** A Super Admin sees the people of their schools, and themself (App\Support\Reach). */
+    public const REACH = ['sid' => 'school', 'id' => 'mine'];
 
     /**
      * The attributes that are mass assignable.
@@ -40,6 +44,8 @@ class User extends Authenticatable
         'tutor_language',
         'tutor_language_level',
         'welcome_seen_at',
+        // a Super Admin's: when they promised to keep the students' data secret (Middleware\WithinReach)
+        'promised_at',
     ];
 
     /**
@@ -62,6 +68,7 @@ class User extends Authenticatable
         'autopilot_enabled' => 'boolean',
         'anonymized_at' => 'datetime',
         'welcome_seen_at' => 'datetime',
+        'promised_at' => 'datetime',
     ];
 
     /**
@@ -73,17 +80,26 @@ class User extends Authenticatable
         return $this->belongsToMany(SchoolClass::class, 'class_tutor', 'user_id', 'class_id');
     }
 
+    /** The schools a Super Admin looks after. The Owner has them all without being in any of them. */
+    public function schools()
+    {
+        return $this->hasMany(SchoolDomain::class, 'super_admin_id');
+    }
+
     /**
      * Ids of the students this admin-tier user may look at / act on:
-     * Super Admin = all, School Admin = own school, Tutor = own classes.
-     * Returns null for "no restriction" (Super Admin).
+     * Owner = all, Super Admin = their schools, School Admin = own school, Tutor = own classes.
+     * Returns null for "no restriction" (the Owner).
      */
     public function manageableStudentIds()
     {
-        if ($this->isSuperAdmin()) {
+        if ($this->isOwner()) {
             return null;
         }
         $students = User::where('role', 4);
+        if ($this->isSuperAdmin()) {
+            return $students->whereIn('sid', $this->schools()->pluck('id')->map(fn ($id) => (string) $id))->pluck('id');
+        }
         if ($this->isSchoolAdmin()) {
             return $students->where('sid', $this->sid)->pluck('id');
         }
@@ -92,8 +108,36 @@ class User extends Authenticatable
             ->pluck('id');
     }
 
+    /**
+     * The classes this person looks after: a tutor's own ones, a School Admin's school's, and a Super Admin's: those of the
+     * school being managed or, with none chosen, of every school of theirs (App\Support\Reach).
+     */
+    public function classesInReach(): \Illuminate\Database\Eloquent\Builder
+    {
+        $school = $this->isSuperAdmin() ? session('selected_school') : $this->sid;
+
+        return SchoolClass::query()
+            ->when(!$this->isSuperAdmin() || $school, fn ($q) => $q->where('classes.sid', $school))
+            ->when(!$this->isAdmin(), fn ($q) => $q->whereIn('classes.id', $this->tutoredClasses()->select('classes.id')));
+    }
+
+    /**
+     * Ids of the students in the Admin's lists: the ones above and, while a school is open, only that school's. What is done to one
+     * student goes by canManageStudent(): a notice can be about a school that isn't the open one. null = every student.
+     */
+    public function studentIdsShown()
+    {
+        $school = $this->isSuperAdmin() ? session('selected_school') : null;
+
+        return $school ? User::where('role', 4)->where('sid', (string) $school)->pluck('id') : $this->manageableStudentIds();
+    }
+
     public function canManageStudent($studentId): bool
     {
+        // one question instead of the list of thousands of students
+        if ($this->isLimited()) {
+            return User::whereKey((int) $studentId)->where('role', 4)->whereIn('sid', $this->schools()->pluck('id')->map(fn ($id) => (string) $id))->exists();
+        }
         $ids = $this->manageableStudentIds();
         return $ids === null || $ids->contains((int) $studentId);
     }
@@ -121,21 +165,37 @@ class User extends Authenticatable
     // ==========================================
     // AUTHORITATIVE ROLE CONSTANTS
     // ==========================================
-    const ROLE_SUPER_ADMIN  = 1;
+    /** Whoever runs Zedville: every school, what is the same for all of them, and the Super Admins (Daniel, 2026-12-30). */
+    const ROLE_OWNER        = 1;
     const ROLE_SCHOOL_ADMIN = 2;
     const ROLE_TUTOR        = 3;
     const ROLE_STUDENT      = 4;
+    /** Looks after the schools the Owner gives them, up to twenty or so, and only those (App\Support\Reach). */
+    const ROLE_SUPER_ADMIN  = 5;
 
     // ==========================================
     // ROLE HELPER METHODS
     // ==========================================
 
+    /** Whoever runs Zedville. */
+    public function isOwner(): bool
+    {
+        return (int) $this->role === self::ROLE_OWNER;
+    }
+
     /**
-     * Check if user is Super Admin (Platform-wide)
+     * Whoever looks after schools from outside them: a Super Admin, with theirs, and the Owner, with all of them. What only the
+     * Owner may do asks isOwner(), or has the middleware role:owner.
      */
     public function isSuperAdmin(): bool
     {
-        return in_array($this->role, [1, '1', 0, '0']);
+        return in_array((int) $this->role, [self::ROLE_OWNER, self::ROLE_SUPER_ADMIN], true);
+    }
+
+    /** A Super Admin who isn't the Owner: only sees their schools (App\Support\Reach). */
+    public function isLimited(): bool
+    {
+        return (int) $this->role === self::ROLE_SUPER_ADMIN;
     }
 
     /**
@@ -147,11 +207,11 @@ class User extends Authenticatable
     }
 
     /**
-     * Check if user is any Admin (Super Admin or School Admin)
+     * Check if user is any Admin (the Owner, a Super Admin or a School Admin)
      */
     public function isAdmin(): bool
     {
-        return in_array($this->role, [0, 1, 2, '0', '1', '2', 'admin']);
+        return $this->isSuperAdmin() || $this->isSchoolAdmin();
     }
 
     /**
@@ -167,7 +227,7 @@ class User extends Authenticatable
      */
     public function isAdminOrTutor(): bool
     {
-        return in_array($this->role, [0, 1, 2, 3, '0', '1', '2', '3', 'admin', 'tutor']);
+        return $this->isAdmin() || $this->isTutor();
     }
 
     /** The link to choose a new password, in the language of the page it is asked from (App\Providers\AuthServiceProvider writes the e-mail). */
@@ -188,10 +248,10 @@ class User extends Authenticatable
      */
     public static function nextCitizenId(): string
     {
-        $number = self::where('role', 4)->count() + 1;
+        $number = self::anywhere()->where('role', 4)->count() + 1;
         do {
             $id = 'ZV-' . now()->year . '-' . str_pad((string) $number++, 4, '0', STR_PAD_LEFT);
-        } while (self::where('citizenId', $id)->exists());
+        } while (self::anywhere()->where('citizenId', $id)->exists());
 
         return $id;
     }
@@ -210,11 +270,12 @@ class User extends Authenticatable
     public function getRoleNameAttribute(): string
     {
         return match ((int) $this->role) {
-            1, 0    => 'Super Admin',
-            2       => 'School Admin',
-            3       => 'Tutor',
-            4       => 'Student',
-            default => 'Unknown',
+            self::ROLE_OWNER        => 'Owner',
+            self::ROLE_SUPER_ADMIN  => 'Super Admin',
+            self::ROLE_SCHOOL_ADMIN => 'School Admin',
+            self::ROLE_TUTOR        => 'Tutor',
+            self::ROLE_STUDENT      => 'Student',
+            default                 => 'Unknown',
         };
     }
 

@@ -33,7 +33,6 @@
 @endphp
 <style>
     .za-tag { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 13px; line-height: 1.5; white-space: nowrap; }
-    .za-act { background: #E0ECFF; color: #1E3A8A; } .za-s4 { background: #FFF1DC; color: #8A4B06; } .za-don { background: #DFF5EC; color: #075E45; }
     .za-plans td { vertical-align: top; } .za-plans .za-tag { margin: 0 4px 4px 0; }
     .za-share { float: right; color: #5B6B66; font-size: 13px; }
     .za-list { padding-left: 20px; list-style: disc; } .za-list li { margin-bottom: 4px; line-height: 1.5; } .za-foot { line-height: 1.5; }
@@ -41,11 +40,9 @@
     .za-begins { padding: 9px 14px; border-radius: 10px; background: #E9F5F1; color: #12463A; font-size: 14px; line-height: 1.5; } .za-begins.is-now { background: #FFF3DC; color: #6B3D00; } .za-begins p { margin: 0; } .za-begins p + p { margin-top: 6px; }
     .za-away td { background: #E3F1FB; color: #12395C; } .za-breaks { color: #12395C; font-size: 13px; line-height: 1.4; }
     .za-months select { min-width: 170px; }
-    .za-chip { display: inline-flex; align-items: center; margin: 0 4px 6px 0; border-radius: 8px; font-size: 13px; line-height: 1.4; padding: 3px 9px; }
     .za-chip button { border: 0; background: none; color: inherit; font: inherit; padding: 0; text-align: left; } .za-chip .za-x { padding: 0 0 0 8px; font-size: 16px; opacity: .6; }
     .za-chip button:hover { text-decoration: underline; } .za-chip .za-x:hover { opacity: 1; text-decoration: none; } .za-chip button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
-    .za-task { background: #E0ECFF; color: #1E3A8A; } .za-library { background: #EDE7FB; color: #4C2A92; } .za-learn { background: #D5F3F6; color: #0B5560; } .za-pisa { background: #FFE3EA; color: #9B1C47; } .za-class { background: #DFF5EC; color: #075E45; } .za-mission { background: #FFF1DC; color: #8A4B06; } .za-gone { background: #ECEFEE; color: #4A5753; } .za-spend { border: 1px dashed #8FA39B; color: #42514C; } .za-ref { background: #F3E3D3; color: #6B3A0A; } a.za-ref:hover { color: #6B3A0A; text-decoration: underline; }
-    .za-also td { border-top: 0; padding-top: 0; } .za-group { display: flex; gap: 10px; align-items: baseline; } .za-group > b { flex: 0 0 70px; font-size: 13px; color: #42514C; } .za-group > div { flex: 1; min-height: 27px; }
+    .za-also td { border-top: 0; padding-top: 0; }
     .za-look { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; } .za-look a { padding: 6px 14px; border: 1px solid #B9C9C3; border-radius: 99px; background: #fff; color: #33443E; } .za-look a:hover { border-color: #016950; color: #016950; } .za-look a.is-on { background: #016950; border-color: #016950; color: #fff; } .za-look b { margin-right: 4px; } #look { scroll-margin-top: 90px; }
     .za-part { margin-bottom: 24px; } .bodyContent .za-part > summary { background: #F7F8F8; } .za-part[open] > summary { border-radius: 12px 12px 0 0; }
     .za-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .za-months .za-add select { max-width: 340px; }
@@ -157,7 +154,7 @@
                         <form method="POST" action="{{ route('admin.spending.automation.update', $class) }}" id="za-save-{{ $class->id }}">
                             @csrf @method('PUT')
                             <div class="table-responsive">
-                                <table class="table align-middle mb-0 za-months" data-automatic="{{ $class->automatic }}">
+                                <table class="table align-middle mb-0 za-months" data-fixed="{{ $class->fixed }}">
                                     <thead><tr><th>Month</th><th>Spending activity<div class="small fw-normal text-muted">about 10 minutes</div></th><th>Spending 4<div class="small fw-normal text-muted">1 minute</div></th><th>Monthly Donation<div class="small fw-normal text-muted">3–5 minutes</div></th><th>A student spends</th></tr></thead>
                                     <tbody>
                                         @foreach ($class->months as $row)
@@ -169,7 +166,7 @@
                                                 <tr class="za-away"><td><strong>{{ $monthName($row->month) }}</strong></td><td colspan="4"><strong>Holidays:</strong> {{ $row->breaks->implode(', ') ?: 'the class is on Autopilot' }}. Nothing is given and nobody is fined; the plan goes on in the next month.</td></tr>
                                             @else
                                                 @php $field = "months[{$row->month}]"; @endphp
-                                                <tr data-year="{{ $row->year }}" data-donating="{{ $row->already_donating ? 1 : 0 }}">
+                                                <tr data-year="{{ $row->year }}" data-donating="{{ $row->already_donating ? 1 : 0 }}" data-salary="{{ $row->basis['salary'] }}" data-fund="{{ $row->basis['fund'] }}" data-donation="{{ $row->basis['donation'] }}">
                                                     <td rowspan="2"><strong>{{ $monthName($row->month) }}</strong>
                                                         @if ($row->isNow())<span class="badge bg-success">now</span>@endif
                                                         @if ($row->breaks->isNotEmpty())<div class="za-breaks">{{ $row->breaks->implode(', ') }}</div>@endif
@@ -181,7 +178,7 @@
                                                         @endforeach
                                                     </select></td>
                                                     <td><select class="form-select form-select-sm" name="{{ $field }}[spending4]" data-za="spending4" aria-label="Spending 4, {{ $monthName($row->month) }}">
-                                                        @foreach ($spending4 as $kind => $name)<option value="{{ $kind }}" data-cost="{{ $basis['plans'][$kind] }}" @selected($row->spending4 === $kind)>{{ $name }}{{ $basis['plans'][$kind] ? ' (from Ƶ ' . number_format($basis['plans'][$kind], 0) . ')' : '' }}</option>@endforeach
+                                                        @foreach ($spending4 as $kind => $name)<option value="{{ $kind }}" data-cost="{{ $row->basis['plans'][$kind] }}" @selected($row->spending4 === $kind)>{{ $name }}{{ $row->basis['plans'][$kind] ? ' (from Ƶ ' . number_format($row->basis['plans'][$kind], 0) . ')' : '' }}</option>@endforeach
                                                     </select></td>
                                                     <td><select class="form-select form-select-sm" name="{{ $field }}[npo_id]" data-za="npo" aria-label="Monthly Donation, {{ $monthName($row->month) }}">
                                                         <option value="">No activity</option>
@@ -345,9 +342,8 @@
         show();
     })(document.getElementById('za-first'), document.getElementById('za-begins'), document.getElementById('za-cid'), document.getElementById('za-course'));
 
-    // what a student would spend, as the months are changed (App\Services\SpendingForecast::estimate)
+    // what a student would spend, as the months are changed, each with its own salary (App\Services\SpendingForecast::estimate)
     document.querySelectorAll('.za-months').forEach(function (table) {
-        const basis = @json(['donation' => $basis['donation'], 'salary' => $basis['salary']]);
         const cost = (row, what) => Number(row.querySelector('[data-za="' + what + '"]').selectedOptions[0].dataset.cost || 0);
         const refresh = function () {
             const donating = {};
@@ -356,7 +352,7 @@
                 // setting the donation up takes time once; later it's only an invitation to switch
                 row.nextElementSibling.dataset.setsUp = npo && !donating[row.dataset.year] && row.dataset.donating !== '1' ? 1 : '';
                 if (npo || row.dataset.donating === '1') donating[row.dataset.year] = true;
-                const share = (Number(table.dataset.automatic) + cost(row, 'activity') + cost(row, 'spending4') + (donating[row.dataset.year] ? basis.donation : 0)) / basis.salary;
+                const share = (Number(table.dataset.fixed) + Number(row.dataset.fund) + cost(row, 'activity') + cost(row, 'spending4') + (donating[row.dataset.year] ? Number(row.dataset.donation) : 0)) / Number(row.dataset.salary);
                 const three = row.querySelector('[data-za="activity"]').value !== '' && npo && row.querySelector('[data-za="spending4"]').value !== 'none';
                 const label = row.querySelector('[data-za="share"]');
                 label.textContent = Math.floor(share * 100) + '%';

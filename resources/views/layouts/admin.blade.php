@@ -36,11 +36,6 @@
     <link href="{{ asset('asset/admin/css/theme_plugin.css') }}?ver={{ rand(111, 999) }}" rel="stylesheet" />
     <link href="{{ asset('asset/admin/css/theme_style.css') }}?ver={{ rand(111, 999) }}" rel="stylesheet" />
     <link href="{{ asset('asset/admin/css/zv-admin.css') }}?ver={{ filemtime(public_path('asset/admin/css/zv-admin.css')) }}" rel="stylesheet" />
-    <style>
-.toast-message {
-    white-space: nowrap !important;
-}
-</style>
     @stack('styles')
     @include('partials.icons')
 </head>
@@ -67,6 +62,7 @@
                         <div class="container-fluid p-0">
 
 @include('partials.impersonation-banner')
+@include('partials.owner-banner')
 @include('partials.password-help')
 
 @unless (request()->routeIs('admin.dashboard'))
@@ -115,34 +111,15 @@
         form.setAttribute('action', url);
     });
 });
-@if(Session::has('success'))
-        toastr.success("{{ Session::get('success') }}", "Success", {
-            positionClass: "toast-top-right"
-        });
-    @endif
-
-    @if(Session::has('error'))
-        toastr.error("{{ Session::get('error') }}", "Error", {
-            positionClass: "toast-top-right"
-        });
-    @endif
-
+    // what has just been done, or what was wrong: the longer the sentence, the longer it stays
+    const zvNote = (kind, text, title) => toastr[kind](text, title, { positionClass: 'toast-top-right', timeOut: Math.max(5000, text.length * 80) });
+    @foreach (['success', 'error', 'warning', 'info'] as $kind)
+        @if (Session::has($kind))
+            zvNote('{{ $kind }}', @js(e(Session::get($kind))), '{{ ucfirst($kind) }}');
+        @endif
+    @endforeach
     @if ($errors->any())
-        toastr.error("{{ $errors->first() }}", "Error", {
-            positionClass: "toast-top-right"
-        });
-    @endif
-
-    @if(Session::has('warning'))
-        toastr.warning("{{ Session::get('warning') }}", "Warning", {
-            positionClass: "toast-top-right"
-        });
-    @endif
-
-    @if(Session::has('info'))
-        toastr.info("{{ Session::get('info') }}", "Info", {
-            positionClass: "toast-top-right"
-        });
+        zvNote('error', @js(e($errors->first())), 'Error');
     @endif
 </script>
 @stack('scripts')

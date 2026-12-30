@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Activity;
 use App\Models\BankAccount;
+use App\Models\CitySalary;
 use App\Models\ConsumerSurvey;
 use App\Models\SchoolClass;
 use App\Models\Transfer;
@@ -42,7 +43,7 @@ class SpendingForecast
     {
         return [
             'bills' => round(array_sum(array_column(PriceRise::bills(), 'before')), 2),
-            'fund' => round(0.20 * MonthEndPenaltyService::salary(), 2),
+            'fund' => round(0.20 * CitySalary::of(), 2),
             'shopping' => $class ? self::shopping($class) : self::SHOPPING,
         ];
     }
@@ -75,7 +76,7 @@ class SpendingForecast
      */
     public static function for(SchoolClass $class): array
     {
-        $salary = MonthEndPenaltyService::salary();
+        $salary = CitySalary::of();
         $automatic = array_sum(self::automatic($class));
         $plan = self::cheapestPlan($class);
         [$low, $high, $donation] = [self::activity($class, 'low'), self::activity($class, 'high'), self::donation($class)];
@@ -112,20 +113,27 @@ class SpendingForecast
             WantsPlanService::levels($kind, WantsPlanService::minimum($kind, null)))->flatten()->min(fn ($plan) => $plan->monthlyCost())])->all();
     }
 
-    /**
-     * What estimate() needs, read once for a whole page of months.
-     *
-     * @return array{plans: array, donation: float, salary: float}
-     */
-    public static function basis(): array
+    /** What a student pays in a month whatever the salary is: the bills and the shopping. */
+    public static function fixed(?SchoolClass $class = null): float
     {
-        return ['plans' => self::planCosts(), 'donation' => DonationService::range()[0], 'salary' => max(1, MonthEndPenaltyService::salary())];
+        return array_sum(\Illuminate\Support\Arr::except(self::automatic($class), 'fund'));
     }
 
-    /** The share of the salary spent in a month planned like this (App\Services\SpendingAutomation), over what is paid by itself. */
-    public static function estimate(array $basis, float $automatic, ?Activity $activity, string $spending4, bool $donation): float
+    /**
+     * What estimate() needs of a month - this one, if none is said - besides that: its salary and what goes with it.
+     *
+     * @return array{plans: array, fund: float, donation: float, salary: float}
+     */
+    public static function basis(?Carbon $month = null): array
     {
-        return ($automatic + (float) optional($activity)->budget + $basis['plans'][$spending4] + ($donation ? $basis['donation'] : 0)) / $basis['salary'];
+        return CitySalary::supposing(CitySalary::of($month), fn () => ['plans' => self::planCosts(), 'fund' => self::automatic()['fund'],
+            'donation' => DonationService::range()[0], 'salary' => max(1, CitySalary::of())]);
+    }
+
+    /** The share of the salary spent in a month planned like this (App\Services\SpendingAutomation), with what is $fixed. */
+    public static function estimate(array $basis, float $fixed, ?Activity $activity, string $spending4, bool $donation): float
+    {
+        return ($fixed + $basis['fund'] + (float) optional($activity)->budget + $basis['plans'][$spending4] + ($donation ? $basis['donation'] : 0)) / $basis['salary'];
     }
 
     /**

@@ -61,6 +61,7 @@ return [
         'ask_tutor' => 'No me llega: avisar a mi tutor',
         'staff' => '¿No te llega? Escríbenos:',
         'staff_none' => 'El School Admin de tu colegio puede darte una nueva.',
+        'owner' => 'Las contraseñas de los Super Admin las da quien dirige Zedville. Pídele una nueva.',
         'wait_title' => 'Enséñale este número a tu tutor',
         'wait' => 'Tu tutor lo ve en Zedville y te deja entrar con un clic. Después, esta pantalla sigue sola.',
         'waiting' => 'Esperando a tu tutor',

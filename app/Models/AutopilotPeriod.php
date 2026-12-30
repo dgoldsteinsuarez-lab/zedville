@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 class AutopilotPeriod extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['student_id' => 'person'];
+
     protected $fillable = ['sid', 'student_id', 'class_id', 'grade_id', 'batch_id', 'start_date', 'end_date', 'reason', 'created_by', 'status'];
 
     protected $casts = ['start_date' => 'date', 'end_date' => 'date'];

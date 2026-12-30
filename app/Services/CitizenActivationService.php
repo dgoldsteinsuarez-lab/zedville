@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\BankAccount;
 use App\Models\AutoDebitRequest;
+use App\Models\CitySalary;
 use App\Models\ConsumerSurvey;
 use App\Models\ManagePayeeBiller;
 use App\Models\Transaction1;
@@ -57,8 +58,6 @@ class CitizenActivationService
         $bankAccount = BankAccount::where('student_id', $user->id)->first();
 
         if (!$bankAccount) {
-            $salary = config('zedville.monthly_salary', 3950);
-
             $bankAccount = BankAccount::create([
                 'student_id' => $user->id,
                 'sid' => $user->sid,
@@ -70,7 +69,7 @@ class CitizenActivationService
                 'bank_name' => 'Universal Bank',
                 'primary_savings_account' => 'Primary Savings Account',
                 'primary_savings_account_number' => '123000-' . str_pad((string) mt_rand(0, 999999), 6, '0', STR_PAD_LEFT),
-                'primary_savings_account_amount' => $salary,
+                'primary_savings_account_amount' => CitySalary::of(),
 
                 'emergency_fund_account' => 'Emergency Fund Account',
                 'emergency_fund_account_number' => str_pad((string) mt_rand(0, 9999999999), 10, '0', STR_PAD_LEFT),
@@ -92,7 +91,7 @@ class CitizenActivationService
         }
 
         if (($bankAccount->primary_savings_account_amount ?? 0) <= 0) {
-            $bankAccount->update(['primary_savings_account_amount' => config('zedville.monthly_salary', 3950)]);
+            $bankAccount->update(['primary_savings_account_amount' => CitySalary::of()]);
         }
 
         // Mandatory auto-debits only (Rent, City School) - same two every

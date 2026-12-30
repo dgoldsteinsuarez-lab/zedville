@@ -45,6 +45,13 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\RenderHybridText::class,
         ],
 
+        // the Admin: only the staff, a Super Admin only with their schools, and with many of them, one at a time
+        'admin' => [
+            \App\Http\Middleware\IsAdmin::class,
+            \App\Http\Middleware\WithinReach::class,
+            \App\Http\Middleware\WhichSchool::class,
+        ],
+
         'api' => [
             // \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
             'throttle:api',
@@ -73,7 +80,6 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
-        'admin' => \App\Http\Middleware\IsAdmin::class,
         'role' => \App\Http\Middleware\EnsureRole::class,
     ];
 }

@@ -131,7 +131,7 @@ class AdminPagesTest extends TestCase
     {
         $grade = $this->grade('Grade 8');
         $this->as(1);
-        $folded = ['Classes in this Grade', 'Class Alpha', 'Name and level', 'Language for this Grade', 'School year', 'Holidays', 'City Proposals', 'Its school'];
+        $folded = ['Classes in this Grade', 'Class Alpha', 'Name and level', 'Language for this Grade', 'School year', 'Holidays', 'City quote', 'Its school'];
 
         $this->classOf($grade, 'Class Alpha');
         $page = $this->get(route('admin.grades.general-information', $grade->id))->assertOk()->assertSeeInOrder($folded)

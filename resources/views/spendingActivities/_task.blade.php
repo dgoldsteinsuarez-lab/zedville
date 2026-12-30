@@ -7,7 +7,7 @@
      2026-10-31) shows the list and its budget instead of a spending range. --}}
 @php
     $taskList = !empty($activity->shopping_list) ? ($shoppingList ?? \App\Services\ShoppingList::state($activity, auth()->user())) : null;
-    $salary = (float) config('zedville.monthly_salary', 3950);
+    $salary = \App\Models\CitySalary::of();
     $taskMin = round($salary * 0.10);
     $taskMax = round($salary * 0.20);
     $taskItems = $activity->max_items

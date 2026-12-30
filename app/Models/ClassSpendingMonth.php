@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
@@ -13,6 +14,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class ClassSpendingMonth extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['class_id' => 'class'];
+
     protected $fillable = ['class_id', 'month', 'plan', 'number', 'activity_id', 'spending4', 'npo_id', 'others', 'course', 'minutes', 'applied_at', 'by_hand', 'created_by'];
 
     protected $casts = ['applied_at' => 'datetime', 'plan' => 'integer', 'number' => 'integer', 'minutes' => 'integer', 'by_hand' => 'boolean', 'others' => 'array'];

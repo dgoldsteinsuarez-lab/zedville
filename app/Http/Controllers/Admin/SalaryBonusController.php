@@ -22,7 +22,7 @@ class SalaryBonusController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        $ids = $user->manageableStudentIds();
+        $ids = $user->studentIdsShown();
 
         $bonuses = SalaryBonus::with(['student:id,name,nickname', 'grantedBy:id,nickname'])
             ->when($ids !== null, fn ($q) => $q->whereIn('student_id', $ids))

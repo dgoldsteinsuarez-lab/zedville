@@ -10,6 +10,7 @@ use App\Support\AdminLevel;
 use App\Support\AssignmentScope;
 use App\Support\ClassLabel;
 use App\Support\GiveDates;
+use App\Support\Reach;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -35,6 +36,7 @@ class DonationPositionController extends Controller
             })
             ->leftJoin('grades as cg', 'cg.id', '=', 'c.grade_id')
             ->where('mp.activity_key', DonationService::KEY)
+            ->tap(fn ($q) => Reach::keep($q, 'mp.cid', 'class'))
             ->when($sid, fn ($q) => $q->where('mp.sid', $sid))
             // the level being worked on (the menu by level): its classes only
             ->when(AdminLevel::id(), fn ($q, $level) => $q->where('cg.grade_level_id', $level))

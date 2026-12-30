@@ -4,7 +4,8 @@
 
 @section('content')
 <div class="container-fluid">
-    <p>Zedville pays them by itself, once a day. A bonus can be paused without deleting it.</p>
+    <p>The salary itself is Ƶ {{ number_format(\App\Models\CitySalary::of()) }} a month for every student. Zedville pays the bonuses by itself, once a day, and each one can be paused without deleting it.
+        @if (auth()->user()->isOwner())<a href="{{ route('admin.salary.index') }}">Change the salary of all the students</a>@endif</p>
 
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>

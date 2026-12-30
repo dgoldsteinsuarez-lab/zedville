@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 class Petition extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['sid' => 'school', 'class_id' => 'class'];
+
     protected $table = 'petitions';
 
     protected $fillable = [

@@ -6,6 +6,7 @@
 {{-- Who runs Zedville, the contract of each school and whether everything is ready for real students (Daniel, 2026-12-26). --}}
 @php
     $ready = $details->isComplete();
+    $owner = auth()->user()->isOwner(); // a Super Admin: only the contracts of their schools
     $documents = ['notice' => 'Legal notice', 'privacy' => 'Privacy policy', 'terms' => 'Terms of use', 'contract' => 'Contract for schools', 'families' => 'Letter for the families', 'sheet' => 'Data protection sheet'];
 @endphp
 <style>
@@ -18,11 +19,13 @@
     @media (max-width: 700px) { .zpv-checks li { grid-template-columns: 26px minmax(0, 1fr); } .zpv-checks li > :last-child { grid-column: 2; } }
 </style>
 <div class="container-fluid zpv">
-    <p>Before real students come in, their school signs a contract with you about their data. It does so on the internet, behind its own link, and Zedville keeps the text.</p>
+    <p>Before real students come in, their school signs a contract with {{ $owner ? 'you' : 'Zedville' }} about their data. It does so on the internet, behind its own link, and Zedville keeps the text.</p>
+    @if (!$owner && !$ready)<div class="alert alert-warning">No school can sign yet: first the Owner has to write here who runs Zedville.</div>@endif
 
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
 
+    @if ($owner)
     <div class="card">
         <div class="card-header"><h4>Ready for real students?</h4></div>
         <div class="card-body">
@@ -68,6 +71,7 @@
             </script>
         </div>
     </div>
+    @endif
 
     <div class="card">
         <div class="card-header"><h4>The contract of each school</h4></div>
@@ -85,7 +89,7 @@
                         </td>
                         <td class="text-end"><div class="d-inline-flex flex-wrap gap-2 justify-content-end">
                             @if ($row->contract && !$row->contract->isSigned())<button type="button" class="btn btn-sm btn-primary" data-copy="{{ $row->contract->message() }}">Copy the message</button>@endif
-                            @if (!$row->contract || $row->contract->isOld())<form method="POST" action="{{ route('admin.privacy.contract', $row->school) }}">@csrf<button class="btn btn-sm btn-outline-primary" @disabled(!$ready) @if (!$ready) title="First write your details above" @endif>Make its link</button></form>@endif
+                            @if (!$row->contract || $row->contract->isOld())<form method="POST" action="{{ route('admin.privacy.contract', $row->school) }}">@csrf<button class="btn btn-sm btn-outline-primary" @disabled(!$ready) @if (!$ready) title="{{ $owner ? 'First write your details above' : 'First the Owner has to write who runs Zedville' }}" @endif>Make its link</button></form>@endif
                             @if ($open = $row->signed ?? $row->contract)<a class="btn btn-sm btn-outline-secondary" href="{{ $open->link() }}" target="_blank" rel="noopener">Contract and letter</a>@endif
                         </div></td>
                     </tr>
@@ -96,6 +100,7 @@
 
     <div class="row g-4">
         <div class="col-lg-6"><div class="card h-100"><div class="card-header"><h4>If data is lost, or seen by the wrong person</h4></div><div class="card-body"><ol class="mb-0 ps-3">
+            @unless ($owner)<li>Tell the Owner of Zedville at once, by phone if you can.</li>@endunless
             <li>Stop it: change the password, close the link or take the page away.</li>
             <li>Write to every school concerned the same day: what happened, whose data, and what you have done.</li>
             <li>The school has 72 hours to tell its data protection authority. Help it with what it asks.</li>

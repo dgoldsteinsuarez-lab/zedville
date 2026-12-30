@@ -22,7 +22,7 @@
                                     @foreach(['high' => 'High Spending', 'low' => 'Low Spending'] as $kind => $kindName)
                                         <optgroup label="{{ $kindName }}">
                                             @foreach($activities->where('type', $kind) as $act)
-                                                <option value="{{ $act->id }}">{{ $act->number }}. {{ $act->title }} (Ƶ {{ number_format((float) $act->budget, 0) }})</option>
+                                                <option value="{{ $act->id }}" data-gives="list-{{ $act->id }}">{{ $act->number }}. {{ $act->title }} (Ƶ {{ number_format((float) $act->budget, 0) }})</option>
                                             @endforeach
                                         </optgroup>
                                     @endforeach
@@ -73,6 +73,7 @@
                         </div>
 
                     </div>
+                    @include('admin.partials.class-months-box')
                 </form>
                 <div class="themeCard card card-custom mt-4">
                     <div class="card-body">

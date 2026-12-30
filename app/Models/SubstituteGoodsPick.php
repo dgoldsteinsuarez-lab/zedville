@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -12,6 +13,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class SubstituteGoodsPick extends Model
 {
+    use OfASchool;
+
+    public const REACH = ['student_id' => 'person'];
+
     protected $table = 'substitute_goods_picks';
 
     protected $fillable = ['student_id', 'supermarket_id', 'month', 'year'];

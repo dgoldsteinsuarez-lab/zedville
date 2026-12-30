@@ -128,8 +128,8 @@ class AdminLevelMenuTest extends TestCase
             'levels' => [$this->level('Intermediate')->id]]);
 
         $this->actingAs($this->admin())->get('/admin/finhero/task-activities?level=' . $this->level('Rookie')->id)->assertOk()
-            ->assertSeeInOrder(['<option value="lib_x_rookie">Rookie module</option>', '<optgroup label="Other levels: Intermediate">',
-                '<option value="lib_x_int">Intermediate module</option>'], false);
+            ->assertSeeInOrder(['<option value="lib_x_rookie"', '>Rookie module</option>', '<optgroup label="Other levels: Intermediate">',
+                '<option value="lib_x_int"', '>Intermediate module</option>'], false);
     }
 
     public function test_an_emergency_fund_assignment_can_be_removed(): void

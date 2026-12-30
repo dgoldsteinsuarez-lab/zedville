@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OfASchool;
 use App\Support\MoreTime;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -12,7 +14,7 @@ use Illuminate\Support\Facades\DB;
  * Daniel: "We need to give another name"): a short task that counts for the
  * Engagement badge. A month's Required missions are one choice: the student
  * does one (App\Support\Missions). Its type says what the student does and how the app sees it's done
- * (App\Services\EasyActivityService). Three admin sections make them:
+ * (App\Services\EasyActivityService). Three admin sections have them, and only the Owner makes new ones:
  *   - Engagement > Bank activities: Transfer money to a friend (bank_transfer),
  *     Send the gift (bank_gift) and the built-in Who charged me this?
  *     (bank_charges: three wrong charges on a statement - Daniel, 2026-11-16,
@@ -27,6 +29,16 @@ use Illuminate\Support\Facades\DB;
  */
 class EasyActivity extends Model
 {
+    use OfASchool;
+
+    /** The missions are for every school, without `sid`: only the Owner makes one. An old one of a single school stays in it. */
+    public const REACH = ['sid' => 'school'];
+
+    protected static function within(Builder $query, array $schools): void
+    {
+        $query->whereNull('easy_activities.sid')->orWhereIn('easy_activities.sid', $schools);
+    }
+
     /** What an admin can choose - each type needs code that sees it's done. */
     public const TYPES = [
         'bank_transfer' => [
@@ -121,6 +133,9 @@ class EasyActivity extends Model
     /** Calendar titles start with this (see App\Support\CalendarTitle). */
     public const CALENDAR_PREFIX = 'easy-';
 
+    /** What its key begins with where it is given to a class (mba_position.activity_key). */
+    private const KEY_PREFIX = 'easy_';
+
     protected $fillable = ['type', 'title', 'min_amount', 'language', 'content', 'levels', 'sid', 'created_by'];
 
     // levels: the grade levels it is for, null for every level (App\Support\AdminLevel)
@@ -149,13 +164,13 @@ class EasyActivity extends Model
      */
     public function key(): string
     {
-        return 'easy_' . $this->id;
+        return self::KEY_PREFIX . $this->id;
     }
 
     /** The activity id in an "easy_<id>" key. */
     public static function idFromKey(?string $key): ?int
     {
-        return preg_match('/^easy_(\d+)$/', (string) $key, $m) ? (int) $m[1] : null;
+        return preg_match('/^' . self::KEY_PREFIX . '(\d+)$/', (string) $key, $m) ? (int) $m[1] : null;
     }
 
     public function calendarTitle(): string

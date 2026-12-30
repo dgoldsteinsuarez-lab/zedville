@@ -49,8 +49,9 @@ return [
     | Monthly Salary
     |--------------------------------------------------------------------------
     |
-    | The default virtual monthly salary credited to students. Previously
-    | hardcoded independently across multiple files with inconsistent values.
+    | What every student is paid a month until the Owner sets another salary in
+    | Admin > City and shops > Monthly salary. Never read it here: what is paid
+    | in a month is App\Models\CitySalary::of().
     | A round 3,950 since 2026-12-29 (Daniel: "redondea el sueldo"); it was 3,952.40.
     |
     */

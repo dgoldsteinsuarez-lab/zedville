@@ -172,6 +172,7 @@
 
     <header class="o3-top">
         <a href="{{ url('/') }}"><img class="o3-logo" src="{{ asset('asset/front/images/logo.svg') }}" alt="Zedville"></a>
+        @guest {{-- somebody already inside has their language, and no log-in to go back to --}}
         @php $home = View::hasSection('below') ? '' : route('login'); @endphp
         <div class="o3-links"><a href="{{ $home }}#levels">{{ __('login.levels.link') }}</a><a href="{{ $home }}#about">{{ __('login.what_is') }}</a></div>
         <nav class="o3-langs" aria-label="{{ __('login.language') }}">
@@ -179,6 +180,7 @@
                 <a href="{{ request()->fullUrlWithQuery(['lang' => $code]) }}" lang="{{ $code }}" title="{{ $language }}" @if (app()->getLocale() === $code) aria-current="true" @endif>{{ strtoupper($code) }}</a>
             @endforeach
         </nav>
+        @endguest
     </header>
 
     <main class="o3-card">

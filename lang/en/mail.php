@@ -187,10 +187,21 @@ return [
         'what' => 'The Zedville Statistics Office has published its price index: since :month, what we buy costs :index more on average.',
         'what_hy' => 'Since :month, prices in Zedville have gone up :index on average.',
         'why' => 'A drought has spoiled the harvest of fruit, vegetables and olives, and gas, which makes part of the electricity, is dearer. Not everything goes up the same: oil goes up :oil, internet stays the same and electronics even get cheaper.',
-        'you' => 'Your salary does not go up this school year. Your bills and your monthly shopping go from :before to :after: :extra more every month.',
-        'you_hy' => 'Your salary does not go up. Your bills and shopping: from :before to :after a month.',
+        'you' => 'Your salary does not go up with prices. Your bills and your monthly shopping go from :before to :after: :extra more every month.',
+        'you_hy' => 'Your salary does not go up with prices. Your bills and shopping: from :before to :after a month.',
         'next' => 'See what went up, and by how much, at the Statistics Office:',
         'link' => 'See the new prices',
+    ],
+    // On the first payday with another salary (App\Services\NewSalary)
+    'new-salary' => [
+        'subject' => 'Your salary has changed',
+        'what' => 'From :month on, your salary is :after a month. Until now it was :before.',
+        'why' => 'The City Hall looks at the salary again from time to time, as many companies do once a year.',
+        'more' => 'That is :extra more every month. Before you get used to spending it, decide how much of it you are going to save.',
+        'more_hy' => 'That is :extra more every month.',
+        'less' => 'That is :extra less every month. Look for what you can cut: the plan of the month, your purchases or getting around.',
+        'less_hy' => 'That is :extra less every month.',
+        'link' => 'See my account',
     ],
     // The Intermediate's third month: the bank's letter and Zed Directo's (App\Services\ZedDirecto::announce)
     'rates-up' => [
