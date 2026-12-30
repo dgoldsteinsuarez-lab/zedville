@@ -8,6 +8,7 @@
         ['Grades', 'admin/grades', ['admin/grades*'], '#8B5CF6', '<path d="M12 5l8 4-8 4-8-4zM7 12v4c2.5 2 7.5 2 10 0v-4"/>'],
         ['Classes', 'admin/grade', ['admin/grade'], '#6366F1', '<rect x="5" y="6" width="14" height="10" rx="1.5"/><path d="M9 19h6M12 16v3"/>'],
         ['Students', 'admin/student', ['admin/student*'], '#0EA5E9', '<circle cx="12" cy="9" r="3"/><path d="M6 19c.5-3.5 3-5 6-5s5.5 1.5 6 5"/>'],
+        ['Register students', 'admin/register-students', ['admin/register-students*'], '#00805F', '<circle cx="10" cy="9" r="3"/><path d="M4.5 19c.5-3.5 2.6-5 5.5-5 1.400 0 2.700.4 3.700 1.200M17.500 13v6M14.500 16h6"/>'],
         ['Tutors and staff', 'admin/staff', ['admin/staff*'], '#14B8A6', '<circle cx="9" cy="9" r="2.5"/><circle cx="16" cy="10" r="2"/><path d="M4.5 18c.4-3 2.200-4.300 4.5-4.300s4.100 1.300 4.5 4.300M15 14.5c2.400-.3 4 .9 4.5 3.5"/>'],
         ['Salary bonuses', 'admin/salary-bonuses', ['admin/salary-bonuses*'], '#059669', '<path d="M8 7h8l-8 10h8M8 12h8"/>'],
         ['Exam results', 'admin/exam-results', ['admin/exam-results*'], '#DC2626', '<path d="M7 17v-5M12 17V8M17 17v-6"/>'],

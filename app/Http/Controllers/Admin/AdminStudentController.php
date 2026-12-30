@@ -12,9 +12,7 @@ use App\Models\User;
 use App\Models\Role;
 use App\Models\SchoolClass;
 use App\Models\Mascot;
-use App\Models\SchoolDomain;
 use App\Services\PersonalData;
-use App\Helpers\MailboxScheduler;
 class AdminStudentController extends Controller
 {
     public function index(Request $request)
@@ -61,13 +59,7 @@ class AdminStudentController extends Controller
             ? SchoolClass::where('sid', $sid)->get()
             : SchoolClass::all();
 
-        $mascots = $sid
-            ? Mascot::where(fn ($q) => $q->where('sid', $sid)->orWhereNull('sid'))->get() // shared mascots have no sid
-            : Mascot::all();
-        $schools = DB::table('school_domains')
-            ->orderBy('id', 'asc')
-            ->get();
-        return view('admin.student.index', compact('students', 'grades', 'mascots', 'schools'));
+        return view('admin.student.index', compact('students', 'grades'));
     }
     /** One student the admin looks after: any for the Super Admin, only their own school's for a School Admin. */
     private function student($id): User
@@ -146,7 +138,7 @@ class AdminStudentController extends Controller
     }
     /**
      * Set a new password for an existing student. Needed because
-     * add_student()'s password field had no `name` attribute at all
+     * the form that added students had no `name` on its password field
      * until 2026-10-19 - every student added before that fix ended up
      * with an unknown/empty password and no way to log in. See bugs.md.
      */
@@ -162,51 +154,5 @@ class AdminStudentController extends Controller
         $student->save();
 
         return redirect('admin/student/details/' . $student->id)->with('success', 'Password updated.');
-    }
-
-    public function add_student(Request $request)
-    {
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:' . User::class],
-            // The password input had no `name` attribute at all until now,
-            // so this was never actually required or hashed - every
-            // admin-created student ended up with an unknown/empty
-            // password (bugs.md, 2026-10-19).
-            'password' => ['required', 'string', 'min:8'],
-        ]);
-        $email = $request->email;
-        $emailDomain = substr(strrchr($email, "@"), 1); // Gets everything after '@'
-        // The address decides the school, as when a student registers (2026-12-22: the form's "Schools" list was
-        // ignored whenever a school was selected at the top, and nothing checked that the class was that school's).
-        $school = SchoolDomain::where('school_domain', $emailDomain)->first();
-        $viewer = Auth::user();
-        if (!$school || (!$viewer->isSuperAdmin() && (int) $school->id !== (int) $viewer->sid)) {
-            return redirect()->back()
-                ->withErrors(['email' => $school ? 'This address belongs to another school.' : "No school has the domain @{$emailDomain}. Add it first in School Domain."])
-                ->withInput();
-        }
-        if ($request->grade && !SchoolClass::where('id', $request->grade)->where('sid', (string) $school->id)->exists()) {
-            return redirect()->back()
-                ->withErrors(['grade' => "This class isn't in {$school->school_name}, the school of @{$emailDomain}."])
-                ->withInput();
-        }
-        $cityzenId = User::nextCitizenId();
-        $user = User::create([
-            'sid' => $school->id,
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'citizenId' => $cityzenId, // Generate a unique citizen ID
-            'role' => 4,
-            'avatar' => random_int(1, 9),
-            // The form's Class dropdown (name="grade") was never actually
-            // saved - found while building the self-service account-claim
-            // flow, which needs this set to verify a student's class code
-            // on claim.
-            'grade' => $request->grade ?: null,
-        ]);
-        MailboxScheduler::scheduleForEvent('registration', $user->id);
-        return redirect('admin/student')->with('success', "{$user->name} added to {$school->school_name}. Give the student the class code and this password: they finish the account in Register.");
     }
 }

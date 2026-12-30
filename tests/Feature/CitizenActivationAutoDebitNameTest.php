@@ -11,8 +11,8 @@ use Tests\TestCase;
  * "SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'fullname'
  * cannot be null". Root cause: CitizenActivationController::
  * store_auto_debit_authorization_form() wrote 'fullname'/'signature' from
- * $user->nickname, but an admin-staged student (AdminStudentController::
- * add_student()) can log in directly - without ever visiting /register to
+ * $user->nickname, but an admin-staged student (StudentRegistration::
+ * make()) can log in directly - without ever visiting /register to
  * claim a nickname (see bugs.md, 2026-10-19, the staged-account flow) -
  * leaving nickname null and crashing this insert outright. Also wrong on
  * its own terms: 'fullname'/'signature' on a legal authorization document

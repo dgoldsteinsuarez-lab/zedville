@@ -37,10 +37,7 @@
                                     </div>
                                 </form>
                                 <div class="rightpanel d-flex gap-2">
-                                    <button class="secondaryBtn" data-bs-toggle="modal"
-                                        data-bs-target="#invitestudent">Invite Student</button>
-                                    <button class="themeBtnGray theme-text-dark" data-bs-toggle="modal"
-                                        data-bs-target="#addstudent">Add Student</button>
+                                    <a href="{{ route('admin.registration.index', array_filter(['class' => request('class_id')])) }}" class="themeBtn text-white text-nowrap">Register students</a>
                                 </div>
                             </div>
                         </div>
@@ -162,7 +159,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="3" class="text-center">No data found</td>
+                                    <td colspan="8" class="text-center">No students here. <a href="{{ route('admin.registration.index') }}">Register students</a></td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -217,142 +214,4 @@
             </div>
         </div>
     </div>
-
-    <section class="themeModal rightSide rightsideSticky">
-
-        <form action="{{ url('admin/student/add-student') }}" method="post">
-            @csrf
-            <div class="modal fade" id="addstudent" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable mw-750px w-100 m-0 h-100">
-                    <div class="modal-content h-100">
-                        <div class="modal-header">
-                            <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Add Student</h4>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <div class="themeForm">
-                                <div class="row">
-
-                                    <div class="col-xl-12 col-lg-12 col-md-12 mt-4">
-                                        <div class="form">
-                                            <div class="row">
-                                                <div class="col-lg-12">
-                                                    <div class="form-group mab-20">
-                                                        <label for="fullName" class="form-label">Full Name</label>
-                                                        <input type="text" class="form-control" id="fullName"
-                                                            placeholder="Full Name" name="name" value="">
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-12">
-                                                    <div class="form-group mab-20">
-                                                        <label for="email" class="form-label">Email</label>
-                                                        <input type="text" class="form-control mb-3" id="email" name="email"
-                                                            placeholder="Write your email here">
-                                                        {{-- the address decides the school (AdminStudentController::add_student) --}}
-                                                        <div class="form-text">The address decides the school:
-                                                            {{ $schools->when(!auth()->user()->isSuperAdmin(), fn ($s) => $s->where('id', auth()->user()->sid))->map(fn ($s) => '@' . $s->school_domain . ' (' . $s->school_name . ')')->implode(', ') }}.</div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-6">
-                                                    <div class="form-group mab-20">
-                                                        <label for="country" class="form-label">Class</label>
-                                                        <select class="form-select" id="country" name="grade">
-                                                            <option value="">Select Class</option>
-                                                            @foreach($grades as $grade)
-                                                                <option value="{{ $grade->id }}">{{ $grade->name }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                                <div class="col-lg-4" style="display: none;">
-                                                    <div class="form-group mab-20">
-                                                        <label for="profession" class="form-label">Mascot</label>
-                                                        <select class="form-select" id="country" name="mascot">
-                                                            <option value="">Select Mascot</option>
-                                                            @foreach($mascots as $mascot)
-                                                                <option value="{{ $mascot->id }}" {{ @$student->mascotRelation && @$student->mascotRelation->id == $mascot->id ? 'selected' : '' }}>{{ $mascot->name }} </option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
-                                                </div>
-
-
-
-                                                <div class="col-lg-12">
-                                                    <div class="form-group mab-20">
-                                                        <label for="addStudentPassword" class="form-label">Password</label>
-                                                        <div class="input-group">
-                                                            <input type="text" class="form-control" id="addStudentPassword"
-                                                                name="password" placeholder="********" minlength="8" required>
-                                                            <button class="btn btn-outline-secondary" type="button"
-                                                                onclick="generateAddStudentPassword()">Generate</button>
-                                                        </div>
-                                                        <div class="form-text">Shown in plain text so you can copy it for the student - write it down, it won't be shown again.</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="modal-footer text-center justify-content-center">
-                            <button type="button" class="secondaryBtn theme-text-mute"
-                                data-bs-dismiss="modal">Close</button>
-                            <button type="submit" class="themeBtn text-white">Save changes</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </form>
-    </section>
-
-    <section class="themeModal">
-        <div class="modal fade" id="invitestudent" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered mw-460px">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Invite</h4>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body pall-30">
-                        <form action="#" method="post">
-                            <div class="themeForm">
-                                <div class="form-group mab-20">
-                                    <label for="" class="form-label">Email ID</label>
-                                    <input class="form-control" type="email" placeholder="Please enter email">
-                                </div>
-                                <div class="form-group mab-20">
-                                    <label for="" class="form-label">Select Role</label>
-                                    <select name="" class="form-select" id="">
-                                        <option value="">Select Role</option>
-                                        <option value="">Student</option>
-                                        <option value="">School Admin</option>
-                                        <option value="">School Tutor</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                    <div class="modal-footer text-center justify-content-center">
-                        <button type="button" class="secondaryBtn theme-text-mute" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="themeBtn text-white">Invite</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 @endsection
-
-@push('scripts')
-<script>
-    function generateAddStudentPassword() {
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
-        let pwd = '';
-        for (let i = 0; i < 10; i++) {
-            pwd += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        document.getElementById('addStudentPassword').value = pwd;
-    }
-</script>
-@endpush

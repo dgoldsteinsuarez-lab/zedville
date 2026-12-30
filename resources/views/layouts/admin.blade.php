@@ -112,6 +112,7 @@
                                     @php
                                         $usersMenuActive = request()->is(
                                             'admin/student*',
+                                            'admin/register-students*',
                                             'admin/role*',
                                             'admin/school-domain*',
                                             'admin/school-forms*',
@@ -180,6 +181,11 @@
                                                 <li class="nav-item {{ request()->is('admin/student') ? 'active' : '' }}">
                                                     <a class="nav-link" href="{{ url('admin/student') }}">
                                                         <span class="navTxt">Students</span>
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item {{ request()->is('admin/register-students') ? 'active' : '' }}">
+                                                    <a class="nav-link" href="{{ route('admin.registration.index') }}">
+                                                        <span class="navTxt">Register students</span>
                                                     </a>
                                                 </li>
                                                 <li class="subnav-label px-3 pt-2 pb-1 text-uppercase" style="font-size:.75rem; letter-spacing:.05em; color:#9CA3AF;">Staff &amp; Access</li>

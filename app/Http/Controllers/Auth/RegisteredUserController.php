@@ -37,10 +37,10 @@ class RegisteredUserController extends Controller
 
         // An admin may have already created this student's account (real
         // name + a shared temporary password, no nickname set yet - see
-        // AdminStudentController::add_student()). If so, this submission
+        // StudentRegistration::make()). If so, this submission
         // is the student CLAIMING that account (setting their own nickname
         // + password), not creating a new one - a nickname is the signal
-        // an account has already been claimed, since add_student() never
+        // an account has already been claimed, since the list never
         // sets one. Daniel, 2026-10-19.
         $staged = User::where('email', $request->email)
             ->where('role', User::ROLE_STUDENT)
@@ -88,7 +88,7 @@ class RegisteredUserController extends Controller
     /**
      * A student finishing an account an admin already created for them
      * (real name + a shared temporary password set via
-     * AdminStudentController::add_student()). Requires the current
+     * StudentRegistration::make()). Requires the current
      * (admin-given) password as proof - the class code and new password
      * alone aren't enough, since the class code and the shared starting
      * password are both known to every student in the class, not just the

@@ -12,7 +12,7 @@ use Tests\TestCase;
 /**
  * Daniel, 2026-10-19: wants a two-step flow - admin pre-creates a student
  * with their real name/email and a shared temporary password
- * (AdminStudentController::add_student()), then the student finishes
+ * (Admin > Register students, StudentRegistration::make()), then the student finishes
  * setting up the account at /register with their nickname, class code,
  * and a new password of their own. Since the class code and the starting
  * password are both shared by every student in the class, only the email

@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <h2 class="mb-4">My Students</h2>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4"><h2 class="mb-0">My Students</h2><a href="{{ route('admin.registration.index') }}" class="btn btn-primary">Register students</a></div>
 
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>

@@ -64,11 +64,10 @@ class NewSchoolTest extends TestCase
         $this->assertSame(1, DB::table('calendar_events')->where('classId', $class->id)->count());
 
         // one student added by hand, who finishes the account in Register, and one who signs up
-        $this->post(route('admin.admin.student.add-student'), ['name' => 'Ana Added', 'email' => 'ana@fictitious.example',
-            'password' => self::PASSWORD, 'grade' => $class->id])->assertSessionHasNoErrors();
+        $given = $this->post(route('admin.registration.store', $class->id), ['students' => 'Ana Added, ana@fictitious.example'])->assertSessionHasNoErrors()->getSession()->get('made')[0]['password'];
         $this->post('/logout');
         $register = ['classCode' => $class->classCode, 'password' => 'my-own-password', 'password_confirmation' => 'my-own-password'];
-        $this->post('/register', ['name' => 'Ana Added', 'nickname' => 'Ana', 'email' => 'ana@fictitious.example', 'current_password' => self::PASSWORD] + $register)
+        $this->post('/register', ['name' => 'Ana Added', 'nickname' => 'Ana', 'email' => 'ana@fictitious.example', 'current_password' => $given] + $register)
             ->assertRedirect(route('login'));
         $this->post('/register', ['name' => 'Ben Signedup', 'nickname' => 'Ben', 'email' => 'ben@fictitious.example'] + $register)
             ->assertRedirect(route('login'));
@@ -93,27 +92,6 @@ class NewSchoolTest extends TestCase
             $this->followingRedirects()->get(url($page))->assertOk()->assertSee('8A');
             $this->post('/logout');
         }
-    }
-
-    public function test_the_address_decides_the_school_of_a_student_added_by_hand(): void
-    {
-        $here = SchoolDomain::create(['school_name' => 'Here', 'school_code' => 'H1', 'school_domain' => 'here.example']);
-        $there = SchoolDomain::create(['school_name' => 'There', 'school_code' => 'T1', 'school_domain' => 'there.example']);
-        $class = SchoolClass::create(['sid' => (string) $there->id, 'name' => 'There 8A', 'classCode' => 'TH8A01']);
-        $add = fn (string $email, ?int $classId = null) => $this->withSession(['selected_school' => (string) $here->id])
-            ->post(route('admin.admin.student.add-student'), ['name' => 'Cleo', 'email' => $email, 'password' => self::PASSWORD, 'grade' => $classId]);
-
-        $this->actingAs(User::factory()->create(['role' => 1]));
-        $add('cleo@nowhere.example')->assertSessionHasErrors('email');
-        $add('cleo@here.example', $class->id)->assertSessionHasErrors('grade');   // a class of another school
-        $add('cleo@there.example', $class->id)->assertSessionHasNoErrors();
-        $this->assertSame((string) $there->id, (string) User::where('email', 'cleo@there.example')->value('sid'));
-
-        // a School Admin only adds to their own school
-        $this->actingAs(User::factory()->create(['role' => 2, 'sid' => (string) $here->id]));
-        $add('dan@there.example')->assertSessionHasErrors('email');
-        $add('dan@here.example')->assertSessionHasNoErrors();
-        $this->get(url('admin/student'))->assertOk()->assertSee('@here.example')->assertDontSee('@there.example');
     }
 
     /** Counting students gave a deleted student's number away again. */

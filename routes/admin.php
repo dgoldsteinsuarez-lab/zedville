@@ -37,6 +37,12 @@ Route::post('/profile/password', [AdminDashboardController::class, 'updatePasswo
 // Tutor's own student list (self-scoped to their assigned classes inside the controller)
 Route::get('/my-students', [TutorStudentController::class, 'index'])->name('tutor.my-students');
 Route::get('/my-students/{studentId}', [TutorStudentController::class, 'show'])->name('tutor.my-students.show');
+// How the students of a class get their accounts, with the messages to send (App\Services\StudentRegistration)
+Route::controller(\App\Http\Controllers\Admin\StudentRegistrationController::class)->prefix('register-students')->name('registration.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{class}/sheet', 'sheet')->name('sheet');
+    Route::post('/{class}/accounts', 'store')->middleware('role:super_admin,school_admin')->name('store');
+});
 // A Tutor changing their own Class's language (overrides the Grade's choice)
 Route::put('/my-classes/{classId}/language', [\App\Http\Controllers\Tutor\ClassLanguageController::class, 'update'])->name('tutor.class-language');
 
@@ -266,7 +272,6 @@ Route::middleware('role:super_admin,school_admin')->group(function () {
     // a family can ask for both: App\Services\PersonalData (2026-12-26)
     Route::get('/student/{id}/data', [AdminStudentController::class, 'data'])->name('admin.student.data');
     Route::delete('/student/{id}', [AdminStudentController::class, 'destroy'])->name('admin.student.destroy');
-    Route::post('/student/add-student', [AdminStudentController::class, 'add_student'])->name('admin.student.add-student');
     Route::post('/student/{id}/reset-password', [AdminStudentController::class, 'reset_password'])->name('admin.student.reset-password');
 
     //Class List
