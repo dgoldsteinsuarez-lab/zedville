@@ -438,12 +438,28 @@ class SpendingAutomation
         ];
     }
 
-    /** Another class's months from this one on, as they have been changed. */
+    /**
+     * Another class's months from this one on, as they have been changed. A month the class had already keeps the day it
+     * began: this month's visits don't open again later. When one of the two reads in simple words and the other doesn't,
+     * the months nobody has changed have what goes with the class's own level.
+     */
     public static function copy(SchoolClass $from, SchoolClass $to, ?int $adminId = null): void
     {
         $rows = ClassSpendingMonth::where('class_id', $from->id)->where('month', '>=', now()->format('Y-m'))->orderBy('month')->get();
-        if ($rows->isNotEmpty()) {
-            self::replace($to, $rows->first()->month, $rows->map(fn ($row) => $row->only(['month', 'plan', 'number', 'activity_id', 'spending4', 'npo_id', 'others', 'course', 'minutes', 'by_hand'])), $adminId);
+        if ($rows->isEmpty()) {
+            return;
+        }
+        $given = self::given($to);
+        DB::transaction(function () use ($rows, $to, $adminId) {
+            ClassSpendingMonth::where('class_id', $to->id)->where('month', '>=', $rows->first()->month)->whereNotIn('month', $rows->pluck('month'))->delete();
+            foreach ($rows as $row) {
+                ClassSpendingMonth::updateOrCreate(['class_id' => $to->id, 'month' => $row->month],
+                    $row->only(['plan', 'number', 'activity_id', 'spending4', 'npo_id', 'others', 'course', 'minutes', 'by_hand']) + ['created_by' => $adminId]);
+            }
+        });
+        self::applyNow($to, $given);
+        if ($from->readsSimply() !== $to->readsSimply()) {
+            self::followLanguage($to);
         }
     }
 

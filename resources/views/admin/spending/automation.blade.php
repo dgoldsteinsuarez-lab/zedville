@@ -16,6 +16,9 @@
     $on = $classes->filter(fn ($class) => $class->months->contains(fn ($row) => !$row->isPast()))->values();
     $off = $classes->diff($on);
     $open = (int) request('open') ?: optional($on->first())->id;
+    // the classes by grade: a plan and its changes can be for a whole grade
+    $grades = $classes->groupBy('grade_id');
+    $schoolName = fn ($sid) => $classes->pluck('sid')->unique()->count() > 1 ? optional($schools->firstWhere('id', $sid))->school_name . ' · ' : '';
     $about = fn ($code) => \App\Services\AutomationActivities::about($all, $code);
     $visits = \App\Support\AutomationCourses::VISITS;
     // "about 22 + 20 = 42": each visit's minutes, and the month's
@@ -48,7 +51,7 @@
 </style>
 <div class="container-fluid">
     <h2 class="mb-1 d-flex align-items-center gap-2">Automation @include('admin.partials.level-badge')</h2>
-    <p class="text-muted mb-2 za-foot">Give a class a plan once and every month it gets everything by itself: its Spending activity, Spending 4 and Monthly Donation, and its Library module, FinHero tasks, Match and Zedville missions.</p>
+    <p class="text-muted mb-2 za-foot">Give a grade or a class a plan once and every month it gets everything by itself: its Spending activity, Spending 4 and Monthly Donation, and its Library module, FinHero tasks, Match and Zedville missions.</p>
     <details class="mb-4"><summary class="za-how">How it works</summary>
     <ul class="text-muted za-list mt-2 mb-0">
         <li><strong>On the 1st of each month</strong> the class gets that month's activities for the whole month, on its calendar too: some Required, some Optional. It goes on until the school's last month.</li>
@@ -57,6 +60,7 @@
         @if (count($courses) > 1)<li><strong>PISA:</strong> a class that is a Rookie for two years does the first year and then the second one, with PISA; a class that is a Rookie for only one year has PISA from the second month on.</li>@endif
         <li><strong>Language School:</strong> some months have a conversation about money, Optional. A class that reads in simple words, or in the hybrid version, has one as Required every three months. If you change the class’s language level, its next months change too.</li>
         <li><strong>Little money left in the account:</strong> of the Spending activity, Spending 4 and the donation, two a month at most, so there is time to learn from the others. A donation goes on by itself once it is set up.</li>
+        <li><strong>By grade:</strong> give the plan to a whole grade, and change its months for the whole grade or for only one class. The plan itself never changes, nor do the other grades. If the classes of a grade have different language levels, each keeps the conversations of its own level, except in this month and in the months you changed.</li>
         <li><strong>Nothing is repeated:</strong> the three plans have different Spending activities, so a class can do another plan each year. The other activities are the same in the three.</li>
         <li><strong>Referendums open by themselves,</strong> three a year, with or without a plan. Each class has them as an Optional or a Required activity, or only as a vote: choose it in <a href="{{ route('admin.referendum.index') }}">City Hall &gt; Civic Chamber Referendums</a>.</li>
         <li><strong>Exams are not included:</strong> open them in <a href="{{ route('admin.exam-results.index') }}">Exam Results</a> when you want them.</li>
@@ -80,7 +84,7 @@
     @endif
 
     <div class="card mb-4">
-        <div class="card-header"><strong>2. Give a class a plan</strong></div>
+        <div class="card-header"><strong>2. Give a grade or a class a plan</strong></div>
         <div class="card-body">
             @if ($classes->isEmpty())
                 <p class="mb-0 text-muted">There are no classes at this level yet.</p>
@@ -88,11 +92,12 @@
             <form method="POST" action="{{ route('admin.spending.automation.store') }}" class="row g-3 align-items-end" id="za-on">
                 @csrf
                 <div class="col-12 col-md-4">
-                    <label class="form-label" for="za-cid">Class</label>
+                    <label class="form-label" for="za-cid">Grade or class</label>
                     <select class="form-select" name="cid" id="za-cid" required>
                         <option value="">Choose…</option>
                         @if ($classes->count() > 1)<option value="level">Every class of this level ({{ $classes->count() }})</option>@endif
-                        @foreach ($classes as $class)<option value="{{ $class->id }}">{{ $class->label }} {{ $class->plan_now ? '(Plan ' . $class->plan_now . ')' : '(off)' }}</option>@endforeach
+                        <optgroup label="A whole grade">@foreach ($grades as $gradeId => $some)<option value="grade:{{ $gradeId }}">{{ $schoolName($some->first()->sid) }}{{ $some->first()->grade->name }} ({{ $some->pluck('name')->implode(', ') }})</option>@endforeach</optgroup>
+                        <optgroup label="Only one class">@foreach ($classes as $class)<option value="{{ $class->id }}">{{ $class->label }} {{ $class->plan_now ? '(Plan ' . $class->plan_now . ')' : '(off)' }}</option>@endforeach</optgroup>
                     </select>
                 </div>
                 <div class="col-12 col-md-4">
@@ -192,11 +197,17 @@
                                 </table>
                             </div>
                         </form>
-                        <p class="small text-muted px-3 pt-3 mb-0">Click an activity to move it on{{ $class->row_now->visits() > 1 ? ' - to the next visit, and from the last one to Optional' : ', from Required to Optional or back' }} -, or × to take it out. When a month has several Required missions, the student chooses one of them.</p>
+                        <p class="small text-muted px-3 pt-3 mb-0">Click an activity to move it on ({{ $class->row_now->visits() > 1 ? 'to the next visit, and from the last one to Optional' : 'from Required to Optional or back' }}), or × to take it out. When a month has several Required missions, the student chooses one of them.</p>
                         <div class="d-flex flex-wrap gap-2 p-3">
-                            <button class="btn btn-primary" form="za-save-{{ $class->id }}">Save the months</button>
-                            @if ($classes->count() > 1)
-                                <form method="POST" action="{{ route('admin.spending.automation.copy', $class) }}" onsubmit="return confirm('Every other class of this level gets the months of {{ $class->name }}, as they were last saved. Go on?')">@csrf<button class="btn btn-outline-primary">Copy to every class of this level</button></form>
+                            @if (($grade = $grades[$class->grade_id])->count() > 1)
+                                @php $rest = $grade->where('id', '!=', $class->id)->pluck('name')->implode(', '); @endphp
+                                <button class="btn btn-primary" form="za-save-{{ $class->id }}" name="for" value="grade" onclick="return confirm({{ Js::from($rest . ($grade->count() > 2 ? ' get these same months too, in place of their own.' : ' gets these same months too, in place of its own.') . ' Go on?') }})">Save for all of {{ $class->grade->name }} ({{ $grade->pluck('name')->implode(', ') }})</button>
+                                <button class="btn btn-outline-primary" form="za-save-{{ $class->id }}" name="for" value="class">Save only for {{ $class->name }}</button>
+                            @else
+                                <button class="btn btn-primary" form="za-save-{{ $class->id }}">Save the months</button>
+                            @endif
+                            @if ($classes->count() > $grade->count())
+                                <form method="POST" action="{{ route('admin.spending.automation.copy', $class) }}" onsubmit="return confirm({{ Js::from('These classes get the months of ' . $class->name . ', as they were last saved, in place of their own: ' . $classes->where('id', '!=', $class->id)->map(fn ($one) => $schoolName($one->sid) . $one->label)->implode('; ') . '. Go on?') }})">@csrf<button class="btn btn-outline-primary">Copy to every class of this level</button></form>
                             @endif
                             <form method="POST" action="{{ route('admin.spending.automation.off', $class) }}" class="ms-auto" onsubmit="return confirm('{{ $class->name }} keeps what it has this month. From next month on you give its activities by hand. Go on?')">@csrf @method('DELETE')<button class="btn btn-outline-danger">Turn off</button></form>
                         </div>
@@ -296,10 +307,10 @@
     // the months the plan would have in the class chosen, and the course that fits them - until the admin chooses another one
     (function (first, box, cid, course) {
         if (!first) return;
-        const classes = @js($classes->mapWithKeys(fn ($class) => [$class->id => ['name' => $class->name, 'begins' => $class->begins]]));
+        const classes = @js($classes->mapWithKeys(fn ($class) => [$class->id => ['name' => $class->name, 'grade' => 'grade:' . $class->grade_id, 'begins' => $class->begins]]));
         let chosen = false;
         const show = function () {
-            const some = cid.value === 'level' ? Object.values(classes) : (classes[cid.value] ? [classes[cid.value]] : []);
+            const some = cid.value === 'level' ? Object.values(classes) : (classes[cid.value] ? [classes[cid.value]] : Object.values(classes).filter(one => one.grade === cid.value));
             const lines = new Map();
             some.forEach(one => lines.set(one.begins[first.value].text, (lines.get(one.begins[first.value].text) || []).concat(one.name)));
             box.replaceChildren(...Array.from(lines, function ([text, names]) {

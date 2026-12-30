@@ -108,17 +108,18 @@ class SpendingAutomationController extends Controller
         ]);
     }
 
-    /** Turns it on for a class, or for every class of the level. */
+    /** Turns it on for a class, for every class of a grade ("grade:12") or for every class of the level. */
     public function store(Request $request)
     {
         $data = $request->validate([
-            'cid' => ['required'],
+            'cid' => ['required', 'regex:/^(level|grade:\d+|\d+)$/'],
             'plan' => ['required', 'integer', 'in:' . implode(',', array_keys(SpendingAutomation::PLANS))],
             'course' => ['nullable', 'in:' . implode(',', array_keys(AutomationCourses::names(self::order())))],
             'minutes' => ['nullable', 'integer', 'in:' . implode(',', array_keys(AutomationCourses::VISITS))],
             'first' => ['required', 'in:' . implode(',', array_keys($this->firsts()))],
         ]);
-        $classes = $this->classes()->when($data['cid'] !== 'level', fn ($all) => $all->where('id', (int) $data['cid']))->values();
+        $classes = $this->classes()->when($data['cid'] !== 'level', fn ($all) => str_starts_with((string) $data['cid'], 'grade:')
+            ? $all->where('grade_id', (int) substr($data['cid'], 6)) : $all->where('id', (int) $data['cid']))->values();
         if ($classes->isEmpty()) {
             return back()->with('error', 'There are no classes to give this plan to.');
         }
@@ -145,11 +146,12 @@ class SpendingAutomationController extends Controller
         return $this->to($classes)->with('success', $done)->with('warning', $moved ?: null);
     }
 
-    /** A class's months from this one on, as the admin has changed them. */
+    /** A class's months from this one on, as the admin has changed them: for it, or for its whole grade (Daniel, 2026-12-30). */
     public function update(Request $request, SchoolClass $class)
     {
         $class = $this->mine($class);
         $data = $request->validate([
+            'for' => ['nullable', 'in:class,grade'],
             'months' => ['required', 'array'],
             'months.*.activity_id' => ['nullable', 'integer', 'exists:activities,id'],
             'months.*.spending4' => ['required', 'in:none,low,high'],
@@ -190,7 +192,13 @@ class SpendingAutomationController extends Controller
                 ? $name($three) . ': the three in the same month. With ' . $three->first()->minutes . ' minutes a month, two leave time for the other activities.' : null,
         ]);
 
-        return $this->to(collect([$class]))->with('success', $class->name . ': months saved.')->with('warning', implode(' ', $warnings) ?: null);
+        $saved = $class->name . ': months saved.';
+        if (($data['for'] ?? null) === 'grade' && ($others = $this->sisters($class))->isNotEmpty()) {
+            $others->each(fn ($other) => SpendingAutomation::copy($class, $other, Auth::id()));
+            $saved = $class->grade->name . ': months saved for ' . $this->names($others->concat([$class])->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)) . '.';
+        }
+
+        return $this->to(collect([$class]))->with('success', $saved)->with('warning', implode(' ', $warnings) ?: null);
     }
 
     /** The same months for the other classes of its level. */
@@ -234,6 +242,12 @@ class SpendingAutomationController extends Controller
             ->get()->filter(fn ($class) => SpendingAutomation::covers($class))
             ->each(fn ($class) => $class->label = ClassLabel::make($class->grade->name, $class->name))
             ->sortBy('label', SORT_NATURAL | SORT_FLAG_CASE)->values();
+    }
+
+    /** The other classes of its grade. */
+    private function sisters(SchoolClass $class): Collection
+    {
+        return $this->classes()->where('grade_id', $class->grade_id)->where('id', '!=', $class->id)->values();
     }
 
     private function mine(SchoolClass $class): SchoolClass

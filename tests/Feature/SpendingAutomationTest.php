@@ -270,6 +270,59 @@ class SpendingAutomationTest extends TestCase
         $this->assertSame(['2026-12'], ClassSpendingMonth::where('class_id', $class->id)->pluck('month')->all());
     }
 
+    public function test_a_plan_and_its_changes_can_be_for_a_whole_grade(): void
+    {
+        $a = $this->classAt('Rookie', 'Class Alpha');
+        $sister = fn (string $name, string $texts = 'standard') => SchoolClass::create(['sid' => '1', 'name' => $name, 'grade_id' => $a->grade_id, 'spending4' => 'low', 'language_level' => $texts]);
+        [$b, $simple, $other] = [$sister('Class Beta'), $sister('Class Gamma', 'beginner'), $this->classAt('Rookie', 'Class Omega')];
+        $months = fn (SchoolClass $class) => ClassSpendingMonth::where('class_id', $class->id)->orderBy('month')->get()->keyBy('month');
+        $food = Npo::where('name', 'Food Bank')->value('id');
+        $page = route('admin.spending.automation', ['level' => $a->grade->grade_level_id]);
+        $this->actingAs($this->admin())->get($page)->assertOk()->assertSee('A whole grade')->assertSee('value="grade:' . $a->grade_id . '"', false)->assertSee('(Class Alpha, Class Beta, Class Gamma)');
+
+        // the plan, for the grade: not for the level's other grades
+        $this->post(route('admin.spending.automation.store'), ['cid' => 'grade:' . $a->grade_id, 'plan' => 1, 'course' => 'first', 'first' => '2026-12', 'minutes' => 45])->assertSessionHas('success');
+        $this->assertSame([true, true, true, false], array_map(fn ($class) => $months($class)->isNotEmpty(), [$a, $b, $simple, $other]));
+        $this->post(route('admin.spending.automation.store'), ['cid' => 'grade:999', 'plan' => 1, 'course' => 'first', 'first' => '2026-12'])->assertSessionHas('error');
+        $this->post(route('admin.spending.automation.store'), ['cid' => $other->id, 'plan' => 2, 'course' => 'first', 'first' => '2026-12']);
+        $this->get($page)->assertOk()->assertSee('Save for all of Rookie Class Alpha (Class Alpha, Class Beta, Class Gamma)')->assertSee('Save only for Class Alpha')->assertSee('Save the months');
+        $before = $months($other)->map->only(['plan', 'activity_id', 'others'])->all();
+
+        // two days later, something out and something in, this month and in January
+        Carbon::setTestNow('2026-12-24 10:00');
+        $change = function (string $month, ?string $out) use ($a, $months, $food) {
+            $row = $months($a)[$month];
+
+            return ['activity_id' => $row->activity_id, 'spending4' => $row->spending4, 'npo_id' => $food,
+                'others' => ['none' => ''] + array_diff_key((array) $row->others, [$out => 1]) + ['learn:game-cost' => 'optional']];
+        };
+        $out = array_key_first((array) $months($a)['2026-12']->others);
+        $new = ['2026-12' => $change('2026-12', $out), '2027-01' => $change('2027-01', null)];
+        $begins = $months($b)['2026-12']->created_at;
+
+        // only for one class first: its sisters stay as they were
+        $was = $months($b)->map->others->all();
+        $this->put(route('admin.spending.automation.update', $a), ['for' => 'class', 'months' => $new])->assertSessionHas('success', 'Class Alpha: months saved.');
+        $this->assertSame($was, $months($b)->map->others->all());
+
+        // and for the grade
+        $this->put(route('admin.spending.automation.update', $a), ['for' => 'grade', 'months' => $new])
+            ->assertSessionHas('success', 'Rookie Class Alpha: months saved for Class Alpha, Class Beta, Class Gamma.');
+        $what = fn (SchoolClass $class) => $months($class)->map->only(['plan', 'number', 'activity_id', 'spending4', 'npo_id', 'others', 'course', 'minutes', 'by_hand'])->all();
+        $this->assertEquals($what($a), $what($b));
+        $this->assertArrayNotHasKey($out, $months($b)['2026-12']->others);
+        $this->assertSame('optional', $months($b)['2027-01']->others['learn:game-cost']);
+        $this->assertTrue($begins->equalTo($months($b)['2026-12']->created_at)); // this month's second visit opens when it did
+        $this->assertSame($this->given($a), $this->given($b));
+        $this->assertSame($before, $months($other)->map->only(['plan', 'activity_id', 'others'])->all());
+
+        // the class that reads in simple words: the months changed as they are, the others with its own conversations
+        $this->assertEquals($months($a)['2027-01']->others, $months($simple)['2027-01']->others);
+        $talks = fn (SchoolClass $class) => $months($class)->where('month', '>', '2027-01')->flatMap(fn ($row) => array_filter((array) $row->others, fn ($place, $code) => str_starts_with($code, 'learn:talk-') && $place !== 'optional', ARRAY_FILTER_USE_BOTH))->all();
+        $this->assertSame([], $talks($a));
+        $this->assertNotSame([], $talks($simple));
+    }
+
     public function test_a_month_on_autopilot_is_skipped_and_a_few_days_make_it_shorter(): void
     {
         $class = $this->classAt();
