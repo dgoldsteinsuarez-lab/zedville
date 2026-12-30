@@ -6,15 +6,14 @@
      and each student's current plan, with the premiums paid so far. Read-only. --}}
 @section('content')
 <div class="container-fluid">
-    <h2 class="mb-2">Health Insurance</h2>
-    <p class="text-muted">
-        From the Intermediate on, every student has health insurance: Zedville has no public health care. In the Intermediate
-        the City Hall gives everyone the Basic plan with their first bills, with a short letter. From the Advance on (Level
-        features), students compare the two plans and choose one in FinHero Task 15 "Choose your health insurance" (assign it
-        as Required in the level's first month); whoever has none when their first month ends gets the Basic plan from the
-        City Hall, with a letter, and may still choose once. After that they can change plan once a year. The premium is paid on the 7th with the bills and
-        doesn't rise with prices. In a health emergency, the plan decides how much the student pays.
-    </p>
+    <details class="zv-how"><summary>How it works</summary>
+        <p>From the Intermediate on, every student has health insurance: Zedville has no public health care. In the Intermediate
+            the City Hall gives everyone the Basic plan with their first bills, with a short letter.</p>
+        <p>From the Advance on ({{ \App\Support\AdminMap::name('features') }}), students compare the two plans and choose one in FinHero Task 15 "Choose your health insurance" (give it
+            as Required in the level's first month); whoever has none when their first month ends gets the Basic plan from the
+            City Hall, with a letter, and may still choose once. After that they can change plan once a year.</p>
+        <p>The premium is paid on the 7th with the bills and doesn't rise with prices. In a health emergency, the plan decides how much the student pays.</p>
+    </details>
 
     <div class="card mb-3">
         <div class="card-body table-responsive">

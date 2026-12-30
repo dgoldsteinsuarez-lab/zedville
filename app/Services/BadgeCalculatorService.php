@@ -245,36 +245,6 @@ class BadgeCalculatorService
     }
 
     // -------------------------------------------------------------------------
-    // ACCUMULATED POINTS HELPER
-    // -------------------------------------------------------------------------
-
-    /**
-     * Sum all monthly badge points for the academic year up to and including
-     * the current month being calculated.
-     */
-    private function getAccumulatedPoints(
-        int $studentId,
-        string $academicYear,
-        int $currentMonth,
-        int $currentYear,
-        int $currentMonthPoints
-    ): int {
-        // Sum points from all previous months this academic year
-        $previousPoints = StudentBadgeRecord::where('student_id', $studentId)
-            ->where('academic_year', $academicYear)
-            ->where(function ($q) use ($currentMonth, $currentYear) {
-                // Exclude the current month (we're about to write it)
-                $q->where('year', '<', $currentYear)
-                  ->orWhere(function ($q2) use ($currentMonth, $currentYear) {
-                      $q2->where('year', $currentYear)->where('month', '<', $currentMonth);
-                  });
-            })
-            ->sum('monthly_badge_points');
-
-        return (int) $previousPoints + $currentMonthPoints;
-    }
-
-    // -------------------------------------------------------------------------
     // DATA QUERIES
     // -------------------------------------------------------------------------
 

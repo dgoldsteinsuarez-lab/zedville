@@ -285,7 +285,7 @@ class SpendingAutomationTest extends TestCase
         $this->assertSame([true, true, true, false], array_map(fn ($class) => $months($class)->isNotEmpty(), [$a, $b, $simple, $other]));
         $this->post(route('admin.spending.automation.store'), ['cid' => 'grade:999', 'plan' => 1, 'course' => 'first', 'first' => '2026-12'])->assertSessionHas('error');
         $this->post(route('admin.spending.automation.store'), ['cid' => $other->id, 'plan' => 2, 'course' => 'first', 'first' => '2026-12']);
-        $this->get($page)->assertOk()->assertSee('Save for all of Rookie Class Alpha (Class Alpha, Class Beta, Class Gamma)')->assertSee('Save only for Class Alpha')->assertSee('Save the months');
+        $this->get($page)->assertOk()->assertSee('Save for all of Rookie Class Alpha (Class Alpha, Class Beta, Class Gamma)')->assertSee('Save only for ' . $a->short_name)->assertSee('Save the months');
         $before = $months($other)->map->only(['plan', 'activity_id', 'others'])->all();
 
         // two days later, something out and something in, this month and in January
@@ -302,7 +302,7 @@ class SpendingAutomationTest extends TestCase
 
         // only for one class first: its sisters stay as they were
         $was = $months($b)->map->others->all();
-        $this->put(route('admin.spending.automation.update', $a), ['for' => 'class', 'months' => $new])->assertSessionHas('success', 'Class Alpha: months saved.');
+        $this->put(route('admin.spending.automation.update', $a), ['for' => 'class', 'months' => $new])->assertSessionHas('success', $a->short_name . ': months saved.');
         $this->assertSame($was, $months($b)->map->others->all());
 
         // and for the grade

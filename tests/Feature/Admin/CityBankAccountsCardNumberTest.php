@@ -35,7 +35,7 @@ class CityBankAccountsCardNumberTest extends TestCase
         $response = $this->actingAs($admin)->get(route('admin.accounts'));
 
         $response->assertOk();
-        $response->assertSee('2000123456789012');
+        $response->assertSee('2000 1234 5678 9012'); // in fours, as on the card
         $response->assertDontSee('xxxxxxxxxxxx');
     }
 }

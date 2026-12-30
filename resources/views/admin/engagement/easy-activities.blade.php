@@ -14,14 +14,6 @@
 
 @section('content')
 <div class="container-fluid">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-        <h2 class="mb-0">{{ $isLanguage ? 'Hybrid Classes: Language Activities' : ($isExchange ? 'Money Factory activities' : 'Engagement: Bank activities') }}</h2>
-        <div class="d-flex gap-2 align-items-center">
-            @include('admin.partials.level-badge')
-            @include('components.school-badge')
-        </div>
-    </div>
-
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
@@ -32,15 +24,17 @@
         <div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
     @endif
 
-    <div class="card mb-4">
-        <div class="card-header"><strong>{{ $isLanguage ? 'Hybrid classes and their activities' : 'What the students do' }}</strong></div>
-        <div class="card-body">
+    <p>Open a mission and give it to a class. Give a class several for the same month and each student <strong>chooses one</strong>; if everyone has to do a certain one, give only that one.</p>
+    {{-- the list first, and what it explains folded: whoever starts looks for the mission to give (2026-12-30) --}}
+    <details class="zv-how">
+        <summary>{{ $isLanguage ? 'Hybrid classes and their activities' : 'What the students do' }}</summary>
+        <div>
             {{-- one mission a month, the student's choice (Daniel, 2026-12-22) --}}
-            <div class="alert alert-info py-2 mb-3">
+            <p>
                 These are <strong>Zedville missions</strong>. When a class has several <strong>Required</strong> missions ending in the same month
                 (from the bank, the Money Factory or the language activities), each student <strong>chooses one</strong>: one is enough for the badge,
-                and there is only one fine if they do none. Any other they do counts as an optional activity. If everyone has to do a certain one, assign only that one that month.
-            </div>
+                and there is only one fine if they do none. Any other they do counts as an optional activity. If everyone has to do a certain one, give only that one that month.
+            </p>
             @if ($isLanguage)
                 <p class="mb-2">
                     A <strong>hybrid class</strong> is for students who speak little of the class language (Spanish, French or German):
@@ -108,11 +102,12 @@
                 </ul>
             @endif
         </div>
-    </div>
+    </details>
 
-    <div class="card mb-4">
-        <div class="card-header"><strong>{{ $isLanguage ? 'Create a word match' : ($isExchange ? 'Create an exchange activity' : 'Create a bank activity') }}</strong></div>
-        <div class="card-body">
+    @section('make_your_own')
+    <details class="zv-fold is-new" id="new" @if (old('title') !== null || $activities->isEmpty()) open @endif>
+        <summary><strong>{{ $isLanguage ? 'Create a word match' : ($isExchange ? 'Create an exchange activity' : 'Create a bank activity') }}</strong> <span class="zv-fold-say">of your own</span></summary>
+        <div class="zv-fold-in">
             <form method="POST" action="{{ route('admin.engagement.easy-activities.store') }}">
                 @csrf
                 <div class="row g-3">
@@ -191,12 +186,13 @@
                 <button type="submit" class="btn btn-primary mt-3">Create</button>
             </form>
         </div>
-    </div>
+    </details>
+    @endsection
 
     @forelse ($activities as $activity)
-        @php $rows = $assignments->get($activity->id, collect()); $editable = $mayEdit($activity); @endphp
-        <div class="card mb-4" id="activity-{{ $activity->id }}">
-            <div class="card-header d-flex flex-wrap align-items-center gap-2">
+        @php $rows = $assignments->get($activity->id, collect()); $editable = $mayEdit($activity); $having = $rows->count(); @endphp
+        <details class="zv-fold" id="activity-{{ $activity->id }}">
+            <summary>
                 <strong>{{ $activity->title }}</strong>
                 <span class="text-muted small">· {{ $activity->typeLabel() }}</span>
                 @if ($isLanguage)
@@ -206,10 +202,10 @@
                 @elseif (in_array($activity->type, \App\Models\EasyActivity::TRANSFERS, true))
                     <span class="text-muted small">· {{ $activity->min_amount ? 'at least Ƶ ' . number_format($activity->min_amount, 2) : 'any amount' }}</span>
                 @endif
-                <span class="badge bg-light text-dark border">{{ $activity->sid ? 'This school only' : 'All schools' }}</span>
-                <span class="badge bg-info text-dark">{{ \App\Support\AdminLevel::names($activity->levels) }}</span>
-            </div>
-            <div class="card-body">
+                @if ($activity->sid)<span class="zv-tag">This school only</span>@endif
+                <span class="zv-fold-say">{{ $having ? $having . ($having === 1 ? ' class has it' : ' classes have it') : 'No class has it yet' }}</span>
+            </summary>
+            <div class="zv-fold-in">
                 @if ($isLanguage)
                     <p class="small mb-2">
                         @foreach ($activity->pairs() as [$word, $meaning])
@@ -226,9 +222,11 @@
                         <a href="{{ $activity->studentUrl() }}" target="_blank" rel="noopener">See the student's page &rarr;</a></p>
                 @endif
 
+                <p class="small mb-2">For {{ $activity->levels ? \App\Support\AdminLevel::names($activity->levels) : 'every level' }}{{ $activity->sid ? '' : ', in every school' }}.</p>
+
                 @if ($editable)
                     <details class="mb-3">
-                        <summary class="small">Change this activity, or delete it</summary>
+                        <summary class="small">Change this activity{{ in_array($activity->type, \App\Models\EasyActivity::BUILT_IN, true) ? '' : ', or delete it' }}</summary>
                         <form method="POST" action="{{ route('admin.engagement.easy-activities.update', $activity->id) }}" class="row g-2 mt-1">
                             @csrf
                             @method('PUT')
@@ -301,7 +299,7 @@
                         <div class="col-md-3">
                             <label class="form-label">Class</label>
                             <select name="cid" class="form-control" required>
-                                <option value="">Select class</option>
+                                <option value="">Choose the class</option>
                                 @include('admin.partials.assignment-scope-options')
                                 @foreach ($classes as $class)
                                     @if (!$activity->sid || (int) $class->sid === (int) $activity->sid)
@@ -311,30 +309,31 @@
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label">Position</label>
+                            <label class="form-label">Required or optional?</label>
                             <select name="position" class="form-control" required>
                                 <option value="required">Required</option>
                                 <option value="optional">Optional</option>
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label">From</label>
-                            <input type="date" name="start_date" class="form-control" value="{{ now()->toDateString() }}" required>
+                            <label class="form-label">First day</label>
+                            <input type="date" name="start_date" class="form-control" value="{{ \App\Support\GiveDates::first() }}" required>
                         </div>
                         <div class="col-md-3">
-                            <label class="form-label">Until</label>
-                            <input type="date" name="end_date" class="form-control" value="{{ now()->endOfMonth()->toDateString() }}" required>
+                            <label class="form-label">Last day</label>
+                            <input type="date" name="end_date" class="form-control" value="{{ \App\Support\GiveDates::last() }}" required>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-primary mt-3">Assign</button>
-                    <span class="text-muted small ms-2">Assigning a class again updates its dates.</span>
+                    <button type="submit" class="btn btn-primary mt-3">Give</button>
+                    <span class="text-muted small ms-2">Give it to a class again to change its days.</span>
                 </form>
 
+                @if ($having)
                 <table class="table mb-0 mt-3 align-middle">
-                    <thead><tr><th>Class</th><th>Position</th><th>From</th><th>Until</th><th>Done</th><th></th></tr></thead>
+                    <thead><tr><th>Class</th><th>Required or optional</th><th>First day</th><th>Last day</th><th>Done</th><th></th></tr></thead>
                     <tbody>
-                    @forelse ($rows as $a)
-                        <tr>
+                    @foreach (\App\Support\GiveDates::inOrder($rows) as $a)
+                        <tr @class(['zv-over' => \App\Support\GiveDates::state($a) === 'over'])>
                             <td>
                                 {{ $a->label }}
                                 @if ($isLanguage && $activity->language && $a->class_language && $a->class_language !== $activity->language)
@@ -342,8 +341,7 @@
                                 @endif
                             </td>
                             <td>{{ $a->required ? 'Required' : 'Optional' }}</td>
-                            <td>{{ $a->start_date }}</td>
-                            <td>{{ $a->end_date }}</td>
+                            @include('admin.partials.given-days', ['row' => $a])
                             <td>{{ $a->done }} of {{ $a->students }} students</td>
                             <td class="text-end">
                                 <form method="POST" action="{{ route('admin.engagement.easy-activities.unassign', $a->id) }}" onsubmit="return confirm(@js('Remove "' . $activity->title . '" from ' . $a->label . '?'))">
@@ -353,15 +351,15 @@
                                 </form>
                             </td>
                         </tr>
-                    @empty
-                        <tr><td colspan="6" class="text-muted">Not assigned to any class yet.</td></tr>
-                    @endforelse
+                    @endforeach
                     </tbody>
                 </table>
+                @endif
             </div>
-        </div>
+        </details>
     @empty
-        <p class="text-muted">No activities here yet. Create the first one above.</p>
+        <p class="text-muted">No activities here yet. Create the first one below.</p>
     @endforelse
+    @yield('make_your_own')
 </div>
 @endsection

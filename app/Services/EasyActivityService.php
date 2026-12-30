@@ -34,7 +34,7 @@ class EasyActivityService
             return;
         }
 
-        $running = collect(EasyActivity::TRANSFERS)->flatMap(fn ($type) => EasyActivity::runningFor($sender->grade, $type));
+        $running = collect(EasyActivity::TRANSFERS)->flatMap(fn ($type) => EasyActivity::runningFor($sender->grade, $type, (int) $sender->id));
         foreach ($running as $activity) {
             if ($activity->min_amount && round($amount, 2) < round($activity->min_amount, 2)) {
                 continue;
@@ -66,7 +66,7 @@ class EasyActivityService
             }
         }
 
-        $running = EasyActivity::runningFor($student->grade, 'word_match')->firstWhere('id', $activity->id);
+        $running = EasyActivity::runningFor($student->grade, 'word_match', (int) $student->id)->firstWhere('id', $activity->id);
         if (!$running) {
             return ['ok' => true, 'counted' => false];
         }
@@ -84,7 +84,7 @@ class EasyActivityService
      */
     public function exchangeMade(User $student, string $currency, float $zeds): void
     {
-        foreach (EasyActivity::runningFor($student->grade, 'currency_exchange') as $activity) {
+        foreach (EasyActivity::runningFor($student->grade, 'currency_exchange', (int) $student->id) as $activity) {
             if ($activity->currency() !== $currency || round($zeds, 2) < round((float) $activity->min_amount, 2)) {
                 continue;
             }
@@ -119,7 +119,7 @@ class EasyActivityService
         $done = false;
         $own = false;
         if (!in_array(false, $right, true)) {
-            foreach (EasyActivity::runningFor($student->grade, $type) as $activity) {
+            foreach (EasyActivity::runningFor($student->grade, $type, (int) $student->id) as $activity) {
                 if (!$this->isDone((int) $student->id, $activity)) {
                     $this->completions->complete((int) $student->id, $activity->key(), $activity->calendarTitle());
                 }
@@ -175,7 +175,7 @@ class EasyActivityService
         // on the board (Daniel, 2026-11-03: "esta actividad la hice ... y no desapareció").
         $chosen = [];
 
-        return EasyActivity::runningFor($user->grade, $type)
+        return EasyActivity::runningFor($user->grade, $type, (int) $user->id)
             ->each(function ($activity) use ($user, &$chosen) {
                 $activity->done = $this->isDone((int) $user->id, $activity);
                 $activity->extra = !$activity->done && $activity->position === 'required'

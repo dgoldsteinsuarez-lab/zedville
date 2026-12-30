@@ -26,6 +26,12 @@ Route::middleware(['auth', 'admin'])->group(function () {
 // Dashboard Routes
 Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 Route::post('/school', [AdminDashboardController::class, 'setSchool'])->name('admin.school');
+// Help and the search box at the top; the first page of each level is with the Super Admin's (Daniel, 2026-12-30)
+Route::controller(\App\Http\Controllers\Admin\AdminGuideController::class)->group(function () {
+    Route::get('/help', 'help')->name('help');
+    Route::get('/find/index', 'index')->name('find.index');
+    Route::get('/find', 'find')->name('find');
+});
 // updateBaseSalary already guards itself to Super Admin internally
 Route::post('/settings/salary', [AdminDashboardController::class, 'updateBaseSalary'])->name('admin.settings.salary');
 
@@ -58,6 +64,7 @@ Route::post('/autopilot/toggle-self', [\App\Http\Controllers\Admin\AutopilotCont
 // Assignment due-date extensions - scope-checked inside the controller
 Route::get('/extensions', [AssignmentExtensionController::class, 'index'])->name('tutor.extensions.index');
 Route::post('/extensions', [AssignmentExtensionController::class, 'store'])->name('tutor.extensions.store');
+Route::delete('/extensions/{extension}', [AssignmentExtensionController::class, 'destroy'])->name('tutor.extensions.destroy');
 
 // Salary bonuses (one-time or recurring) - scope-checked inside the controller
 Route::get('/salary-bonuses', [SalaryBonusController::class, 'index'])->name('salary-bonuses.index');
@@ -109,6 +116,8 @@ Route::delete('/wellbeing/delete/{id}', [WellbeingController::class, 'destroy'])
 // Super-Admin-exclusive.
 // ================================================================
 Route::middleware('role:super_admin')->group(function () {
+    Route::get('/levels/{level}', [\App\Http\Controllers\Admin\AdminGuideController::class, 'level'])->whereNumber('level')->name('levels.show');
+
     // Spending Activity: the shopping lists and the plans of the month (2026-10-31),
     // each level's from the menu by level (App\Support\AdminLevel, 2026-11-02)
     Route::middleware('admin.level')->group(function () {

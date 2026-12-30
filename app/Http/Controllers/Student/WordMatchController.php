@@ -20,7 +20,7 @@ class WordMatchController extends Controller
     {
         abort_unless($activity->type === 'word_match', 404);
         $user = auth()->user();
-        $running = EasyActivity::runningFor($user->grade, 'word_match')->firstWhere('id', $activity->id);
+        $running = EasyActivity::runningFor($user->grade, 'word_match', (int) $user->id)->firstWhere('id', $activity->id);
         $pairs = $activity->pairs();
 
         return view('engagement.word-match', [

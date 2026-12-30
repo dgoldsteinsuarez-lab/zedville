@@ -68,7 +68,7 @@ class GradeStartMonthTest extends TestCase
 
         // when the Grade is added
         $this->actingAs($admin)->withSession($session)->get(route('admin.grades.index'))->assertOk()
-            ->assertSee('Starts in')->assertSee('Same as the school (September)');
+            ->assertSee('Starts in')->assertSee('As the school (September)');
         $this->actingAs($admin)->withSession($session)->post(route('admin.grades.store'), ['name' => 'Grade 11', 'start_month' => 1])->assertRedirect();
         $this->actingAs($admin)->withSession($session)->post(route('admin.grades.store'), ['name' => 'Grade 12'])->assertRedirect();
 
@@ -80,7 +80,7 @@ class GradeStartMonthTest extends TestCase
 
         // on the Grade's page: its own month, or the school's
         $this->actingAs($admin)->get(route('admin.grades.general-information', $grade))->assertOk()
-            ->assertSee('Grade 11 starts in')->assertSee('Same as the school (September)')
+            ->assertSee('Grade 11 starts in')->assertSee('As the school (September)')
             ->assertSee('November is <strong>Month 11</strong> for Grade 11', false);
 
         $page = route('admin.grades.general-information', $grade) . '#start-month';

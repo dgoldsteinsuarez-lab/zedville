@@ -15,6 +15,6 @@ class CityMapSetting extends Model
 
     public static function current(): self
     {
-        return static::firstOrCreate(['id' => 1]);
+        return static::firstOrCreate([]); // by its number, 1, it was made again on each visit when that number was taken
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\SchoolClass;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -23,20 +24,43 @@ class ClassLabel
     }
 
     /**
-     * The classes of a school (every school's when $sid is empty), each with
-     * grade_name and label, in grade then class order - for the Class pickers.
-     * On an activity screen of one level (App\Support\AdminLevel), only that
-     * level's classes.
+     * The same in a sentence or where there is little room: the name alone when it already says its grade («9A»), and with the
+     * grade when it doesn't: many schools call their classes just «A» and «B» («Grade 7 · A»).
+     */
+    public static function short(?string $grade, ?string $class): string
+    {
+        return preg_match('/\d/', (string) $class) ? $class : self::make($grade, $class);
+    }
+
+    /**
+     * Grades, or classes by their grade, in the order people read them: «Grade 9» before «Grade 10», which the database, going
+     * by letters, puts the other way round.
+     */
+    public static function inOrder(Collection $rows): Collection
+    {
+        return $rows->sortBy(fn ($row) => $row instanceof SchoolClass ? $row->full_name : $row->name, SORT_NATURAL | SORT_FLAG_CASE)->values();
+    }
+
+    /**
+     * The classes of a school (every school's when $sid is empty, and then each says
+     * its school), each with grade_name, label and short, in grade then class order -
+     * for the Class pickers. On an activity screen of one level (App\Support\AdminLevel),
+     * only that level's classes.
      */
     public static function classes($sid): Collection
     {
-        return DB::table('classes as c')
+        $rows = DB::table('classes as c')
             ->leftJoin('grades as g', 'g.id', '=', 'c.grade_id')
+            ->leftJoin('school_domains as s', 's.id', '=', 'c.sid')
             ->when($sid, fn ($q) => $q->where('c.sid', $sid))
             ->when(AdminLevel::id(), fn ($q, $level) => $q->where('g.grade_level_id', $level))
-            ->get(['c.*', 'g.name as grade_name'])
-            ->each(function ($class) {
-                $class->label = self::make($class->grade_name, $class->name);
+            ->get(['c.*', 'g.name as grade_name', 's.school_name']);
+        $several = !$sid && $rows->pluck('sid')->unique()->count() > 1;
+
+        return $rows->each(function ($class) use ($several) {
+                $school = $several && $class->school_name ? $class->school_name . ' · ' : '';
+                $class->label = $school . self::make($class->grade_name, $class->name);
+                $class->short = $school . self::short($class->grade_name, $class->name);
             })
             ->sortBy('label', SORT_NATURAL | SORT_FLAG_CASE)
             ->values();

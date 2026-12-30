@@ -3,18 +3,15 @@
 @section('title', 'Intermediate setup')
 
 @section('content')
-    <div class="adminHeading">
-        <h1 class="d-flex align-items-center gap-2 theme-text-dark fw-500 fs-16 mab-20">Intermediate setup @include('admin.partials.level-badge')</h1>
-    </div>
     {{-- Daniel, 2026-11-08: the scenario per student, on its own ("debería hacerse por estudiante, esto puede ser
          mucho trabajo"); a new account gets B (App\Services\IntermediateClassService). --}}
-    <p class="text-muted mab-15">
-        Each student's scenario is set on its own from their bank. <strong>A</strong>: they bring an Emergency Fund with money
-        from the Rookie. <strong>B</strong>: they start without one (a new account, or nothing saved); they open it in their
-        first month and their emergencies come later, counted from when they arrived. The level's months (the price rise in
-        month 2, the emergencies…) count from the month the class started it: the start of the school year unless you set
-        another month here.
-    </p>
+    <details class="zv-how"><summary>How it works</summary>
+        <p>The level's months (the price rise in month 2, the emergencies…) count from the month the class started it: the start of the school year,
+            unless you set another month here.</p>
+        <p>Each student's scenario is set on its own from their bank. <strong>A</strong>: they bring an Emergency Fund with money
+            from the Rookie. <strong>B</strong>: they start without one (a new account, or nothing saved); they open it in their
+            first month and their emergencies come later, counted from when they arrived.</p>
+    </details>
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())
         <div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>

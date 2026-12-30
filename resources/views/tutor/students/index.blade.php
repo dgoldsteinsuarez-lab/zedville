@@ -4,8 +4,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4"><h2 class="mb-0">My Students</h2><a href="{{ route('admin.registration.index') }}" class="btn btn-primary">Register students</a></div>
-
+    @section('title_actions')<a href="{{ route('admin.registration.index') }}" class="btn btn-primary">Register students</a>@endsection
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
@@ -18,7 +17,7 @@
         @foreach ($classes as $class)
         <div class="card mb-4" id="class-{{ $class->id }}">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <strong>{{ $class->name }}</strong>
+                <strong>{{ $class->full_name }}</strong>
                 <span class="text-muted small">
                     @include('admin.partials.join-link', ['class' => $class, 'text' => 'Copy the sign-up link'])
                     Tutor{{ $class->tutors->count() > 1 ? 's' : '' }}:
@@ -41,7 +40,7 @@
                         'settings' => ['language_mode' => $class->language_mode, 'default_language' => $class->default_language, 'language_level' => $class->language_level],
                         'idPrefix' => 'class' . $class->id,
                     ])
-                    <button type="submit" class="btn btn-sm btn-primary mb-2">Save language for {{ $class->name }}</button>
+                    <button type="submit" class="btn btn-sm btn-primary mb-2">Save language for {{ $class->short_name }}</button>
                 </form>
             </details>
             @if ($class->students->isNotEmpty())

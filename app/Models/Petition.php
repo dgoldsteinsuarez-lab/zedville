@@ -49,6 +49,44 @@ class Petition extends Model
             });
     }
 
+    /**
+     * Whose petitions someone of the Admin sees and answers: the Super Admin all, a School Admin their school's, a tutor those of
+     * their classes and those for a whole grade in which they have a class (until 2026-12-30 no tutor saw these).
+     */
+    public function scopeSeenBy($query, User $user)
+    {
+        if ($user->isTutor()) {
+            $classes = $user->tutoredClasses()->get(['classes.id', 'classes.grade_id']);
+
+            return $query->where(fn ($q) => $q->whereIn('class_id', $classes->pluck('id'))
+                ->orWhere(fn ($q) => $q->whereNull('class_id')->whereIn('grade_id', $classes->pluck('grade_id')->filter()->unique())));
+        }
+
+        return match (true) {
+            $user->isSuperAdmin() => $query,
+            $user->isSchoolAdmin() => $query->where('sid', $user->sid),
+            default => $query->whereRaw('1 = 0'),
+        };
+    }
+
+    /** Whom it is for: «Grade 8 · 8A», or «the whole Grade 8». */
+    public function audience(): string
+    {
+        $grade = $this->grade->name ?? null;
+
+        return $this->class_id ? \App\Support\ClassLabel::make($grade ?? $this->ofClass->grade->name ?? null, $this->ofClass->name ?? '—') : ($grade ? 'the whole ' . $grade : 'the whole school');
+    }
+
+    public function ofClass()
+    {
+        return $this->belongsTo(SchoolClass::class, 'class_id');
+    }
+
+    public function grade()
+    {
+        return $this->belongsTo(Grade::class, 'grade_id');
+    }
+
     public function signatures()
     {
         return $this->hasMany(PetitionSignature::class);

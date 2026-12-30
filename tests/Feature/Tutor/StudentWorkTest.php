@@ -173,7 +173,9 @@ class StudentWorkTest extends TestCase
             ->assertSee(e(route('admin.tutor.extensions.index', ['student' => $student->id, 'event' => DB::table('calendar_events')->where('title', 'task-Budget Rule')->value('id')])), false);
 
         $this->actingAs($this->tutor)->get(route('admin.tutor.extensions.index', ['student' => $student->id, 'event' => $event]))->assertOk()
-            ->assertSee('value="' . $student->id . '" selected', false)->assertSee('value="' . $event . '" selected', false)->assertSee('value="2026-12-27"', false);
+            ->assertSee('value="' . $student->id . '" selected', false)->assertSee('value="' . $event . '" selected', false)
+            // a week after the class's last day: a week from today wasn't more time
+            ->assertSee('value="2027-01-07"', false);
     }
 
     public function test_a_tutor_sees_zedville_as_their_own_student_and_comes_back_to_the_page(): void

@@ -10,8 +10,11 @@
     $value = fn (string $field) => old($field, $referendum ? $referendum->$field : null);
     $date = fn (string $field, $default = null) => old($field, optional($referendum ? $referendum->$field : $default)->toDateString());
 @endphp
-<div class="container-fluid" style="max-width: 900px">
-    <h2 class="mb-3">{{ $referendum ? 'Edit the referendum' : 'Ask your own question' }}</h2>
+<div class="container-fluid"><div style="max-width: 900px">
+    <div class="zv-head"><div>
+        <h1 class="zv-title">{{ $referendum ? 'Edit the referendum' : 'Ask your own question' }}</h1>
+        <p class="zv-what">The students vote Yes or No, and nobody sees who voted what.</p>
+    </div></div>
 
     @if ($errors->any())
         <div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
@@ -76,5 +79,5 @@
         <button class="btn btn-primary">{{ $referendum ? 'Save' : 'Create the referendum' }}</button>
     </form>
     @endif
-</div>
+</div></div>
 @endsection

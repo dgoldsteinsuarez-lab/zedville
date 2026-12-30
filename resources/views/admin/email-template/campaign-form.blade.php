@@ -16,11 +16,10 @@
 .user-item label { cursor: pointer; margin-bottom: 0; margin-left: 0.5rem; flex-grow: 1; }
 </style>
 
-<div class="adminHeading">
-    <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">New Campaign</h1>
-</div>
-
-<p class="text-muted mab-20">Pick a template, choose who receives it, and choose when it sends.</p>
+<div class="zv-head"><div>
+    <h1 class="zv-title">New campaign</h1>
+    <p class="zv-what">Pick a template, choose who receives it, and choose when it is sent.</p>
+</div></div>
 
 @if (count($templates) === 0)
     <div class="alert alert-warning">

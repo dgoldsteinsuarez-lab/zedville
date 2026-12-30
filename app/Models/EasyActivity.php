@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\MoreTime;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -256,14 +257,22 @@ class EasyActivity extends Model
     }
 
     /**
-     * The missions running today for a class, each with `position`
-     * (required/optional) and `from`/`until` from its assignment.
+     * The missions running today for a class, each with `position` (required/optional) and `from`/`until` from its
+     * assignment; for a student, `until` is their own last day (App\Support\MoreTime) and `run` the month they are of.
      */
-    public static function runningFor(?int $classId, string|array|null $type = null): Collection
+    public static function runningFor(?int $classId, string|array|null $type = null, ?int $studentId = null): Collection
     {
-        return self::assignedTo($classId, $type, fn ($q) => $q
-            ->where(fn ($q) => $q->whereNull('start_date')->orWhereDate('start_date', '<=', today()))
-            ->where(fn ($q) => $q->whereNull('end_date')->orWhereDate('end_date', '>=', today())));
+        $more = MoreTime::of($studentId);
+
+        return self::assignedTo($classId, $type, fn ($q) => $q->where(fn ($q) => $q->whereNull('start_date')->orWhereDate('start_date', '<=', today())))
+            ->map(function ($activity) use ($more) {
+                $activity->run = $activity->month();
+                $activity->until = $more->until($activity->calendarTitle(), $activity->until, $activity->position === 'required');
+
+                return $activity;
+            })
+            ->filter(fn ($activity) => !$activity->until || $activity->until >= today()->toDateString())
+            ->values();
     }
 
     /** A class's Required missions whose last day is in a month ("2026-12"): the student does one of them. */
@@ -274,10 +283,10 @@ class EasyActivity extends Model
             ->values();
     }
 
-    /** "2026-12": the month of its last day (one without a last day is this month's). */
+    /** "2026-12": the month of the class's last day (one without a last day is this month's). */
     public function month(): string
     {
-        return $this->until ? \Carbon\Carbon::parse($this->until)->format('Y-m') : now()->format('Y-m');
+        return $this->run ?? ($this->until ? \Carbon\Carbon::parse($this->until)->format('Y-m') : now()->format('Y-m'));
     }
 
     private static function assignedTo(?int $classId, string|array|null $type, callable $which): Collection

@@ -4,13 +4,8 @@
 
 @section('content')
 <div class="container-fluid">
-    <div class="mb-3 text-muted small">
-        <a href="{{ route('admin.city-map.index') }}">City Map</a>
-        <span class="mx-1">&rsaquo;</span>
-        <strong>Streets</strong>
-    </div>
-
-    <h2 class="mb-4">Streets</h2>
+    <h1 class="zv-title">Streets</h1>
+    <p class="zv-what mb-3">Each street has the name of an economist. The students read who it was when they press it on their map.</p>
 
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
@@ -19,7 +14,7 @@
     <div class="card">
         <div class="card-body p-0">
             <table class="table mb-0 align-middle">
-                <thead><tr><th>Name</th><th>Bio</th><th></th></tr></thead>
+                <thead><tr><th>Street</th><th>Who it is named after</th><th></th></tr></thead>
                 <tbody>
                     @foreach ($streets as $street)
                         <tr>

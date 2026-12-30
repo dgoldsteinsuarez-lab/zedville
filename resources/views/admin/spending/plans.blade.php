@@ -15,18 +15,17 @@
     $donationPage = route('admin.education.donation', $keep);
 @endphp
 <div class="container-fluid">
-    <h2 class="mb-1 d-flex align-items-center gap-2">Spending 4: the plan of the month @include('admin.partials.level-badge')</h2>
-    <p class="text-muted">
-        Once a month, after the question of the day, every student chooses one of four plans: the same four for the whole class, the next
-        four every month. A plan is a Want, paid from the current account; if there is no money yet, it is paid right after the salary.
-        A new student gets them as soon as the activation is finished, and like in any month has to choose one before going on.
-    </p>
-    <ul class="text-muted">
-        <li><strong>Junior and Rookie:</strong> the plan is Required. Whoever has no plan on the last day of the month <strong>and</strong> has spent less than
-            {{ round($target * 100) }}% of the salary pays the City Hall's fine, up to {{ round($to * 100) }}% of the salary. Whoever has a plan, or has spent {{ round($target * 100) }}% or more, pays nothing, and neither does a new student who hasn't finished the activation.</li>
-        @if ($guide)<li><strong>By itself:</strong> the <a href="{{ route('admin.spending.automation', $keep) }}">automation</a> gives a class its Spending 4, Spending activity and donation every month, so there is nothing to work out here.</li>@endif
-        <li><strong>From the Intermediate on:</strong> the plan is optional, without a fine. What isn't spent is for savings.</li>
-    </ul>
+    <details class="zv-how"><summary>How it works</summary>
+        <p>Once a month, after the question of the day, every student chooses one of four plans: the same four for the whole class, the next
+            four every month. A plan is a Want, paid from the current account; if there is no money yet, it is paid right after the salary.
+            A new student gets them as soon as the activation is finished, and like in any month has to choose one before going on.</p>
+        <ul>
+            <li><strong>Junior and Rookie:</strong> the plan is Required. Whoever has no plan on the last day of the month <strong>and</strong> has spent less than
+                {{ round($target * 100) }}% of the salary pays the City Hall's fine, up to {{ round($to * 100) }}% of the salary. Whoever has a plan, or has spent {{ round($target * 100) }}% or more, pays nothing, and neither does a new student who hasn't finished the activation.</li>
+            @if ($guide)<li><strong>By itself:</strong> the <a href="{{ route('admin.spending.automation', $keep) }}">Automation</a> gives a class its Spending 4, Spending activity and donation every month, so there is nothing to work out here.</li>@endif
+            <li><strong>From the Intermediate on:</strong> the plan is optional, without a fine. What isn't spent is for savings.</li>
+        </ul>
+    </details>
     <p class="small">This month {{ $chosen->sum() }} {{ \Illuminate\Support\Str::plural('student', $chosen->sum()) }} chose a plan.</p>
 
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
@@ -47,10 +46,10 @@
                 ['High Spending 4 + Monthly Donation + a Low Spending activity', [$guide['plans']['high'][0], $guide['low']]],
             ];
         @endphp
-        <div class="card mb-4" id="over-91">
-            <div class="card-header"><strong>How to get a student over {{ round($target * 100) }}% of the salary</strong>
-                <span class="text-muted">({{ round($target * 100) }}% of Ƶ {{ number_format($salary, 2) }} = Ƶ {{ number_format($target * $salary, 2) }})</span></div>
-            <div class="row g-0">
+        <details class="zv-fold mb-3" id="over-91">
+            <summary><strong>How to get a student over {{ round($target * 100) }}% of the salary</strong>
+                <span class="text-muted">{{ round($target * 100) }}% of Ƶ {{ number_format($salary, 2) }} = Ƶ {{ number_format($target * $salary, 2) }}</span></summary>
+            <div class="row g-0 border-top">
                 <div class="col-12 col-xl-8">
                     <table class="table mb-0 align-middle">
                         <thead><tr><th>What the student pays</th><th>A month</th><th>Of the salary</th><th>Where it comes from</th></tr></thead>
@@ -91,13 +90,13 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </details>
     @endif
 
     {{-- each class: Low or High Spending 4, what else it has and how much of the salary that makes --}}
     <div class="card mb-4">
         <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <strong>Classes: what a student spends this month</strong>
+            <strong>What a student of each class spends this month</strong>
             <form method="POST" action="{{ route('admin.spending.level-kind') }}" class="d-flex gap-2 align-items-center small">
                 @csrf
                 Every class at level
@@ -139,7 +138,7 @@
                                         <div class="small"><a href="{{ route('admin.spending.automation', $keep + ['open' => $class->id]) }}#class-{{ $class->id }}">Automation: Plan {{ $class->automation->plan }}</a></div>
                                     @else
                                     <form method="POST" action="{{ route('admin.spending.class-kind', $class) }}">@csrf
-                                        <select name="spending4" class="form-select form-select-sm" style="width: auto" onchange="this.form.submit()" aria-label="Spending 4 of {{ $class->name }}">
+                                        <select name="spending4" class="form-select form-select-sm" style="width: auto" onchange="this.form.submit()" aria-label="Spending 4 of {{ $class->full_name }}">
                                             <option value="low" @selected($class->s4_kind === 'low')>Low Spending 4</option>
                                             <option value="high" @selected($class->s4_kind === 'high')>High Spending 4</option>
                                         </select>
@@ -193,8 +192,9 @@
         </div>
     </div>
 
-    <div class="card mb-4">
-        <div class="table-responsive">
+    <details class="zv-fold" id="plans" @if ($errors->any()) open @endif>
+        <summary><strong>Every plan: {{ $plans->count() }}</strong> <span class="zv-fold-say">what each one costs, how many chose it, and to change it</span></summary>
+        <div class="table-responsive border-top">
             <table class="table mb-0 align-middle">
                 <thead><tr><th style="width: 120px"></th><th>Kind</th><th>Plan</th><th>Cost</th><th>A full month</th><th>Price level</th><th>Chosen this month</th><th>Offered</th><th class="text-end"></th></tr></thead>
                 <tbody>
@@ -220,11 +220,11 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </details>
 
-    <div class="card">
-        <div class="card-header"><strong>+ New plan</strong></div>
-        <div class="card-body">@include('admin.spending._plan-form', ['plan' => null])</div>
-    </div>
+    <details class="zv-fold is-new" id="new">
+        <summary><strong>+ Add a plan</strong> <span class="zv-fold-say">for example, a concert or a day trip</span></summary>
+        <div class="zv-fold-in">@include('admin.spending._plan-form', ['plan' => null])</div>
+    </details>
 </div>
 @endsection

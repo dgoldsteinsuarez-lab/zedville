@@ -412,9 +412,6 @@
     }
   </style>
 @endpush
-    <div class="adminHeading">
-        <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">Role</h1>
-    </div>
     <!-- Body Widget -->
     <div class="row">
         <div class="themeCard card card-custom card-stretch gutter-b mab-15">
@@ -459,31 +456,17 @@
                         <table class="table w-100">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
                                     <th>Role</th>
                                     <th class="rightText">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @php
-                                $i=0;
-                                @endphp
                                 @foreach ($roles as $role)
-                                @php
-                                $i++;
-                                @endphp
                                 <tr>
-                                    <td valign="middle"><a class="theme-text-dark">{{$i}}</a></td>
                                     <td valign="middle">{{ $role->name }}</td>
                                     <td valign="middle">
                                         <div class="actionBtns d-flex align-items-center justify-content-end">
-                                            <a href="#" class="tableActionBtn me-3 edit-role-btn" data-bs-toggle="modal" data-bs-target="#editmodel" data-id="{{ $role->id }}" data-name="{{ $role->name }}">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Edit">
-                                                    <path d="M16 4.99994L19 7.99994" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    <path d="M4.50001 16.4994L18.4999 2.49994L21.5004 5.49994L7.50041 19.4999L3 20.9995L4.50001 16.4994Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    <path d="M5 16.9999L7 18.9999" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                </svg>
-                                            </a>    
+                                            <a href="#" class="btn btn-sm btn-outline-primary me-2 edit-role-btn" data-bs-toggle="modal" data-bs-target="#editmodel" data-id="{{ $role->id }}" data-name="{{ $role->name }}">Edit</a>    
                                             <!-- <a href="{{ url('admin/role/details', $role->id) }}" class="tableActionBtn me-3" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Details" data-bs-original-title="Detail"> -->
                                                 <a href="{{ url('admin/role/details', $role->id) }}" class="tableActionBtn me-3" data-bs-toggle="modal" data-bs-target="#addstudent">
                                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -496,13 +479,7 @@
                                                     <path fill-rule="evenodd" clip-rule="evenodd" d="M7.5 18C8.0523 18 8.5 17.5523 8.5 17C8.5 16.4477 8.0523 16 7.5 16C6.9477 16 6.5 16.4477 6.5 17C6.5 17.5523 6.9477 18 7.5 18Z" fill="currentColor"></path>
                                                 </svg>
                                             </a>
-                                            <a href="#" class="deleteBtn" data-bs-toggle="modal" data-bs-target="#confirmModal" data-url="{{ url('admin/role/delete', $role->id) }}">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Delete">
-                                                    <path d="M4 5.5H20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    <path d="M9 2.5H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    <path d="M6 8.5H18V20C18 20.8285 17.3285 21.5 16.5 21.5H7.5C6.67155 21.5 6 20.8285 6 20V8.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
-                                                </svg>
-                                            </a>
+                                            <a href="#" class="btn btn-sm btn-outline-danger deleteBtn" data-bs-toggle="modal" data-bs-target="#confirmModal" data-url="{{ url('admin/role/delete', $role->id) }}">Delete</a>
                                         </div>
                                     </td>
                                 </tr>
@@ -630,7 +607,7 @@
                 <div class="overlay">
                     <aside class="drawer" aria-label="Role permission drawer">
                     <header class="drawer-header">
-                        <h1 class="drawer-title">Role Permission</h1>
+                        <h2 class="drawer-title">Role Permission</h2>
                         <button class="close" type="button" aria-label="Close drawer" data-bs-dismiss="modal">&times;</button>
                     </header>
 

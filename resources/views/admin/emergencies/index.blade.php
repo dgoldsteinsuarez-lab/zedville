@@ -5,19 +5,16 @@
 {{-- Admin > level > Emergencies (EmergencyAdminController; App\Services\EmergencyService): on or off for the level,
      the students' months of each scenario, the list of emergencies, and what each student got and how they paid. --}}
 @section('content')
-    <div class="adminHeading">
-        <h1 class="d-flex align-items-center gap-2 theme-text-dark fw-500 fs-16 mab-20">Emergencies @include('admin.partials.level-badge')</h1>
-    </div>
-    <p class="text-muted mab-15">
-        Two unexpected expenses a school year by default (the lighter Intermediate, 2026-11-09). Each comes the first time the student logs in that month from the
-        7th (after the salary and the bills), or on the month's last day if they don't, with a letter and "Sort out your
-        unexpected expense" on the department's board: 30 days to pay it with their Emergency Fund, part fund and part current
-        account, the current account or a loan (one simple 6-month loan where the level doesn't ask the bank for loans:
-        Level features), seeing what each costs in all; then two short questions. A health one costs
-        what their insurance leaves them. Not paid in 30 days, it is taken from the current account, into overdraft if need be,
-        with no fine. The months count from the student's start in the level (Intermediate setup): scenario A brings a fund
-        from the Rookie, B starts one, so theirs come later.
-    </p>
+    <details class="zv-how"><summary>How it works</summary>
+        <p>There are two unexpected expenses a school year, unless you change it. Each comes the first time the student logs in that month from the
+            7th (after the salary and the bills), or on the month's last day if they don't, with a letter and "Sort out your
+            unexpected expense" on the department's board. The student has 30 days to pay it with their Emergency Fund, part fund and part current
+            account, the current account or a loan (one simple 6-month loan where the level doesn't ask the bank for loans:
+            {{ \App\Support\AdminMap::name('features') }}), seeing what each costs in all; then come two short questions.</p>
+        <p>A health one costs what their insurance leaves them. Not paid in 30 days, it is taken from the current account, into overdraft if need be,
+            with no fine. The months count from the student's start in the level ({{ \App\Support\AdminMap::name('intermediate') }}): scenario A brings a fund
+            from the Rookie, B starts one, so theirs come later.</p>
+    </details>
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if (session('error'))<div class="alert alert-danger">{{ session('error') }}</div>@endif
 

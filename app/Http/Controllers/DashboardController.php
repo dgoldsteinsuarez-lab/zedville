@@ -82,10 +82,13 @@ class DashboardController extends Controller
             $missionsDone = \App\Support\Missions::doneMonths((int) $user->id);
             $choose = fn ($e) => \App\Support\Missions::required($e) ? \App\Support\Missions::month($e) : null;
 
-            $events = CalendarEvent::whereDate('end', '>=', $today)
+            // the tutor can have given this student a later last day
+            $more = \App\Support\MoreTime::of((int) $user->id);
+            $events = CalendarEvent::where(fn ($q) => $q->whereDate('end', '>=', $today)->orWhereIn('id', $more->open()))
                 ->when($user->grade, fn ($q) => $q->where('classId', $user->grade))
                 ->orderBy('end')
                 ->get()
+                ->sortBy(fn ($e) => $more->last($e))
                 ->reject(fn ($e) => in_array($choose($e), $missionsDone, true))
                 // the referendum has its own line, the vote's (votes())
                 ->reject(fn ($e) => \App\Services\ReferendumActivity::is($e->title));
@@ -103,7 +106,7 @@ class DashboardController extends Controller
                     // The due date is the last day: `end` is stored one day
                     // later for the calendar (it treats end as exclusive).
                     // It used `start`, so a running activity showed "Overdue".
-                    'date'  => $e->end ? Carbon::parse($e->end)->subDay()->toDateString() : optional($e->start)->toDateString(),
+                    'date'  => $more->last($e),
                 ])
                 ->values()->toBase()
                 ->concat($votes)

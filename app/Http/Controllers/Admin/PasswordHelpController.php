@@ -32,7 +32,7 @@ class PasswordHelpController extends Controller
     public static function list(User $staff): array
     {
         return PasswordHelp::waitingFor($staff)->map(fn (PasswordHelp $help) => [
-            'id' => $help->id, 'name' => self::name($help->student), 'class' => optional($help->student->gradeRelation)->name,
+            'id' => $help->id, 'name' => self::name($help->student), 'class' => $help->student->gradeRelation?->short_name,
             'number' => $help->number, 'url' => route('admin.password-help.answer', $help),
         ])->all();
     }

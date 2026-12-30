@@ -2,7 +2,7 @@
 
 @section('title', 'Wellbeing Room')
 
-{{-- Admin > City Hall > Wellbeing Room (Admin\WellbeingController). Daniel, 2026-12-25: "puedes poner artículos, sobre
+{{-- Admin > City and shops > Wellbeing Room (Admin\WellbeingController). Daniel, 2026-12-25: "puedes poner artículos, sobre
      los respectivos temas, y vídeos, de páginas fiables de internet y vídeos en YouTube, enlaces, de fuentes fiables". --}}
 @section('content')
 @include('partials.poster-styles')
@@ -14,7 +14,7 @@
     .zwa { max-width: 1240px; } .zwa h3 { font-size: 19px; font-weight: 700; margin: 0 0 4px; } .zwa-text { max-width: 88ch; line-height: 1.55; font-size: 15px; }
     .zwa-block { background: #fff; border: 1px solid #DCE6E2; border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; }
     .zwa-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 20px; }
-    .zwa-topic { display: flex; align-items: center; gap: 10px; margin: 26px 0 12px; font-size: 17px; font-weight: 700; } .zwa-topic:first-of-type { margin-top: 18px; } .zwa-topic img { width: 30px; height: 30px; object-fit: contain; }
+    .zwa-topic img { width: 30px; height: 30px; object-fit: contain; } .zwa-head { margin-bottom: 16px; }
     .zwa-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 20px 18px; }
     .zwa-item { display: flex; flex-direction: column; align-items: flex-start; font-size: 14px; line-height: 1.4; } .zwa-item b { font-size: 14.5px; line-height: 1.3; }
     .zwa-item .zp { width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(30, 40, 35, .22); }
@@ -23,8 +23,7 @@
     .zwa table { margin: 14px 0 0; } .zwa td { vertical-align: middle; } .zwa-actions { display: flex; justify-content: flex-end; gap: 6px; }
 </style>
 <div class="container-fluid zwa">
-    <h2 class="mb-1">Wellbeing Room</h2>
-    <p class="text-muted zwa-text">In City Hall. Four topics, each with short articles to read and try and with videos. Zedville's own are always there, in the four languages; what you add comes first in its topic.</p>
+    <p class="zwa-text">Four topics, each with short articles to read and try and with videos. Zedville's own are always there, in the four languages; what you add comes first in its topic.</p>
 
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
@@ -70,7 +69,10 @@
         </div>
         @foreach ($topics as $topic => $has)
             @php [$icon, $light, $strong] = \App\Support\Wellbeing::TOPICS[$topic]; @endphp
-            <h4 class="zwa-topic"><img src="{{ \App\Support\Icon::url($icon) }}" alt="">{{ $name[$topic] }}</h4>
+            <details class="zv-fold" id="topic-{{ $topic }}">
+            <summary class="zwa-topic"><img src="{{ \App\Support\Icon::url($icon) }}" alt=""><strong>{{ $name[$topic] }}</strong>
+                <span class="zv-fold-say">{{ count($has['articles']) }} {{ \Illuminate\Support\Str::plural('article', count($has['articles'])) }} and {{ count($has['videos']) }} {{ \Illuminate\Support\Str::plural('video', count($has['videos'])) }}</span></summary>
+            <div class="zv-fold-in">
             <div class="zwa-items" style="--light: {{ $light }}; --strong: {{ $strong }}">
                 @foreach (['article' => $has['articles'], 'video' => $has['videos']] as $type => $items)
                     @foreach ($items as $item)
@@ -85,13 +87,15 @@
                             @endif
                             <form action="{{ route('admin.wellbeing.switch') }}" method="POST">
                                 @csrf
-                                <input type="hidden" name="item" value="{{ $type }}:{{ $item['key'] }}"><input type="hidden" name="on" value="{{ $on ? 0 : 1 }}">
+                                <input type="hidden" name="item" value="{{ $type }}:{{ $item['key'] }}"><input type="hidden" name="topic" value="{{ $topic }}"><input type="hidden" name="on" value="{{ $on ? 0 : 1 }}">
                                 <button type="submit" class="btn btn-sm {{ $on ? 'btn-outline-secondary' : 'btn-primary' }}">{{ $on ? 'Take out' : 'Put it back' }}</button>
                             </form>
                         </div>
                     @endforeach
                 @endforeach
             </div>
+            </div>
+            </details>
         @endforeach
     </section>
 </div>

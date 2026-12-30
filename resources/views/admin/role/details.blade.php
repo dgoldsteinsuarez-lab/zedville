@@ -3,9 +3,7 @@
 @section('title', 'Role')
 
 @section('content')
-<div class="adminHeading">
-    <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">Edit Role</h1>
-</div>
+<h1 class="zv-title">Edit Role</h1>
 @if(session('success'))
         <div id="success-message" class="alert alert-success" style="margin-bottom: 20px;">
             {{ session('success') }}

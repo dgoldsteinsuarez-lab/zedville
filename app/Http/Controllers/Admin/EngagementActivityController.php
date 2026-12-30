@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Support\AssignmentScope;
 use App\Support\ClassLabel;
+use App\Support\GiveDates;
 use App\Support\ClassColor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -40,8 +41,8 @@ class EngagementActivityController extends Controller
             ->leftJoin('grades as cg', 'cg.id', '=', 'c.grade_id')
             ->where('mp.activity_key', self::SUBSTITUTE_GOODS)
             ->whereIn('mp.cid', $classes->pluck('id'))
-            ->orderBy('c.name')
             ->get(['mp.*', 'c.name as class_name', 'cg.name as class_grade_name']);
+        $assignments = GiveDates::inOrder($assignments);
 
         return view('admin.engagement.substitute-goods', compact('classes', 'assignments'));
     }

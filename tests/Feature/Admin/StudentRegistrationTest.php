@@ -66,7 +66,7 @@ class StudentRegistrationTest extends TestCase
         session()->forget('selected_school');
         $this->get($url)->assertOk()->assertSee('Which school?')->assertSee('There School');
         $this->get("$url?school={$there->id}")->assertOk()->assertSee('Class Zeta')->assertDontSee('Class Beta');
-        $this->get("$url?class={$b->id}")->assertOk()->assertSee($b->classCode)->assertSee('Already in Class Beta');
+        $this->get("$url?class={$b->id}")->assertOk()->assertSee($b->classCode)->assertSee('Already in ' . $b->short_name);
 
         $this->actingAs(User::factory()->create(['role' => 4]))->get($url)->assertForbidden();
     }

@@ -35,6 +35,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin/badges')->group(function () 
     Route::get('/student/{studentId}/view', [BadgeAdminController::class, 'studentView'])
         ->name('admin.badges.student.view');
 
+    // Put a month's badge right, from the student's page
+    Route::post('/student/{studentId}/correct', [BadgeAdminController::class, 'correct'])
+        ->name('admin.badges.correct')->middleware('role:super_admin,school_admin');
+
     // View a specific student's full badge history
     Route::get('/student/{studentId}', [BadgeAdminController::class, 'studentBadgeHistory'])
         ->name('admin.badges.student');

@@ -185,6 +185,6 @@ class CreditCardTest extends TestCase
         $this->actingAs($this->student('Rookie'))->get(route('bank.card'))->assertNotFound();
 
         $this->actingAs(User::factory()->create(['role' => 1]))->get(route('admin.cards.index'))->assertOk()
-            ->assertSee('Credit Cards')->assertSee('Fixed: 100.00 Ƶ');
+            ->assertSee('Credit cards')->assertSee('Fixed: 100.00 Ƶ');
     }
 }

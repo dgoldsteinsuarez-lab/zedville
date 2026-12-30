@@ -27,7 +27,7 @@ class CreditCardAdminController extends Controller
                 $card->interest = (float) CardStatement::where('card_id', $card->id)->sum('interest');
             });
         $students = \App\Models\User::whereIn('id', $cards->pluck('user_id'))->get(['id', 'name', 'nickname', 'grade'])->keyBy('id');
-        $classes = SchoolClass::whereIn('id', $students->pluck('grade')->filter())->pluck('name', 'id');
+        $classes = SchoolClass::with('grade:id,name')->whereIn('id', $students->pluck('grade')->filter())->get()->pluck('full_name', 'id');
 
         return view('admin.cards.index', [
             'cards' => $cards,

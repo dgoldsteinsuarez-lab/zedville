@@ -28,7 +28,7 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        // The e-mail with the link to choose a new password (Daniel, 2026-12-26), from the mailbox connected in Admin > Users > E-mails.
+        // The e-mail with the link to choose a new password (Daniel, 2026-12-26), from the mailbox connected in Admin > E-mails > The mailbox.
         ResetPassword::toMailUsing(function (User $user, string $token) {
             // the address of the site as it is set, never the one the request says it is
             $link = rtrim(config('app.url'), '/') . route('password.reset', ['token' => $token, 'email' => $user->email, 'lang' => app()->getLocale()], false);

@@ -388,7 +388,7 @@ class MoneyFactoryTest extends TestCase
         $admin = User::factory()->create(['role' => 1]);
 
         $this->actingAs($admin)->get(route('admin.money-factory'))->assertOk()
-            ->assertSee('Money Factory activities')->assertSee('Pocket money for New York')->assertSee('Summer camp in Canada')
+            ->assertSee('<h1 class="zv-title">Money Factory', false)->assertSee('Pocket money for New York')->assertSee('Summer camp in Canada')
             ->assertSee('Where has this banknote been?');
 
         // the menu by level: on one level, only that level's activities (the exchange ones are Junior to Intermediate)

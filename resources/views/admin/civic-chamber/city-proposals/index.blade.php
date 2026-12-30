@@ -4,12 +4,6 @@
 
 @section('content')
 <div class="container-fluid">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-        <h2 class="mb-0">City Name & Quote Proposals</h2>
-        @include('components.school-badge')
-    </div>
-    <p class="text-muted">Students propose a city name and a city quote in the Civic Chamber. Approving one makes it live in City Hall.</p>
-
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif

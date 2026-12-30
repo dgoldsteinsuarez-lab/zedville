@@ -16,6 +16,8 @@ use App\Models\SchoolMonthSetting;
 use App\Models\LoginQuestion;
 use App\Models\LoginOption;
 use App\Models\Month;
+use App\Services\AdminHome;
+use App\Support\ClassLabel;
 
 class AdminDashboardController extends Controller
 {
@@ -25,41 +27,38 @@ class AdminDashboardController extends Controller
         ->orderBy('id', 'asc')
         ->get();
 
-        // Admin Structure Proposal doc §2: Dashboard is a School -> Grade
-        // drill-down. $selectedSchool is always set for non-Super-Admin
-        // (IsAdmin pins it); for Super Admin it's null until they pick one.
-        $selectedSchool = null;
-        $grades = collect();
+        // What the school still needs, what waits for this person and the school's grades with their classes (App\Services\AdminHome;
+        // Daniel, 2026-12-30). $selectedSchool is always set for everybody but the Super Admin (IsAdmin): theirs is null until they
+        // choose one, and then they see the schools.
+        $grades = $steps = $allSchools = collect();
         $user = Auth::user();
-        // A tutor's own classes only (Daniel, 2026-12-22: "salen todas las clases y Jordan solo está en grade 8")
-        $own = $user->isTutor() ? $user->tutoredClasses()->pluck('classes.id') : null;
+        $selectedSchool = SchoolDomain::find(session('selected_school'));
 
-        if (session()->has('selected_school')) {
-            $selectedSchool = SchoolDomain::find(session('selected_school'));
-
-            $grades = Grade::with(['level', 'classes.tutors:id,name,nickname', 'classes' => fn ($q) => $q
-                    ->when($own, fn ($q) => $q->whereIn('classes.id', $own))->withCount('students')])
-                ->where('sid', session('selected_school'))
-                ->when($own, fn ($q) => $q->whereHas('classes', fn ($q) => $q->whereIn('classes.id', $own)))
-                ->get()
-                ->map(function ($grade) {
-                    $grade->tutor_names = $grade->classes->flatMap(fn ($c) => $c->tutors)->pluck('display_name')->filter()->unique()->values();
-                    $grade->students_count = $grade->classes->sum('students_count');
-                    return $grade;
-                })
-                ->sortBy(fn ($g) => sprintf('%03d-%s', $g->level->sort_order ?? 999, $g->name));
+        if ($selectedSchool) {
+            // of a tutor, only their own classes (Daniel, 2026-12-22: "salen todas las clases y Jordan solo está en grade 8")
+            $classes = AdminHome::classes((int) $selectedSchool->id, $user);
+            $grades = Grade::with('level')->where('sid', $selectedSchool->id)
+                ->when($user->isTutor(), fn ($q) => $q->whereIn('id', $classes->pluck('grade_id')))->get()
+                ->each(fn ($grade) => $grade->setRelation('classes', $classes->where('grade_id', $grade->id)->values()))
+                ->sortBy(fn ($grade) => sprintf('%03d %s', $grade->level->sort_order ?? 999, $grade->name), SORT_NATURAL)->values();
+            $steps = $user->isTutor() ? $steps : AdminHome::steps($selectedSchool, $classes, $user);
+        } elseif ($user->isSuperAdmin()) {
+            $allSchools = AdminHome::schools($user);
         }
+        $waiting = AdminHome::waiting($user);
+        $tasks = AdminHome::tasks($user);
+        $platform = $user->isSuperAdmin() ? AdminHome::platform() : collect();
 
         // Whom a School Admin can see Zedville as (ImpersonateController, read-only)
         $viewTutors = $viewClasses = collect();
         if ($user->isSchoolAdmin()) {
             $viewTutors = User::where('role', 3)->where('sid', $user->sid)->orderBy('name')->get(['id', 'name']);
-            $viewClasses = SchoolClass::where('sid', $user->sid)->orderBy('name')->get(['id', 'name'])
+            $viewClasses = ClassLabel::inOrder(SchoolClass::with('grade:id,name')->where('sid', $user->sid)->get(['id', 'name', 'grade_id']))
                 ->each(fn ($c) => $c->setRelation('students', User::where('role', 4)->where('grade', $c->id)->orderBy('name')->get(['id', 'name'])))
                 ->filter(fn ($c) => $c->students->isNotEmpty())->values();
         }
 
-        return view('admin.dashboard', compact('schools', 'selectedSchool', 'grades', 'viewTutors', 'viewClasses'));
+        return view('admin.dashboard', compact('schools', 'selectedSchool', 'grades', 'viewTutors', 'viewClasses', 'steps', 'allSchools', 'waiting', 'tasks', 'platform'));
     }
     public function setSchool(Request $request)
 {
@@ -213,8 +212,8 @@ public function grade(Request $request)
         $query->where('name', 'like', '%' . $request->search . '%');
     }
 
-    $grade = $query->orderBy('grade_id')->orderBy('name')->get();
-    $grades = $this->schoolScoped(Grade::orderBy('name'))->get();
+    $grade = ClassLabel::inOrder($query->get());
+    $grades = ClassLabel::inOrder($this->schoolScoped(Grade::query())->get());
 
     return view('admin.grade.index', compact('grade', 'grades'));
 }
@@ -234,7 +233,7 @@ public function addGrade(Request $request)
 {
     $sid = session('selected_school');
     if ($sid === null) {
-        return redirect()->route('admin.dashboard')->with('error', 'Select a school first - use the banner at the top of the page.');
+        return redirect()->route('admin.dashboard')->with('error', 'Choose a school first, at the top of the page.');
     }
 
     $request->validate([
@@ -572,7 +571,7 @@ public function city_bank_account(Request $request)
                 LIMIT 1
             ) as current_balance')
         )
-        ->orderBy('ba.id', 'asc');
+        ->orderBy('ba.student_name')->orderBy('ba.id');
 
     if ($request->filled('search')) {
         $query->where(function ($q) use ($request) {
@@ -587,8 +586,10 @@ public function city_bank_account(Request $request)
     }
     //$accounts = $query->get();
     $accounts = $query->paginate(20)->withQueryString();
+    // who they are now: the account keeps only the name and the e-mail of the day it was opened
+    $students = User::with('gradeRelation.grade', 'schoolRelation')->where('role', 4)->whereIn('id', $accounts->pluck('student_id'))->get()->keyBy('id');
 
-    return view('admin.city-bank.accounts', compact('accounts'));
+    return view('admin.city-bank.accounts', compact('accounts', 'students'));
 }
 //Question List
 public function login_question(Request $request)
@@ -628,15 +629,18 @@ public function login_question(Request $request)
     if ($level = $request->filled('level') ? (int) $request->level : \App\Support\AdminLevel::id()) {
         $query->where('grade_level_id', $level);
     }
-    if ($request->filled('month')) {
-        $query->where('month_id', $request->month);
+    // one month at a time, as its students get them (2026-12-30: all of them are more than a hundred): the first one until
+    // another is chosen; «All months» (?month=all) and a search without a month look in every one
+    $month = $request->filled('month') || $request->filled('search') ? $request->month : optional($months->first())->id;
+    if ($month && $month !== 'all') {
+        $query->where('month_id', $month);
     }
 
     $questions = $query->orderBy('grade_level_id')->orderBy('month_id')->orderBy('id')->get();
     $schools = DB::table('school_domains')
         ->orderBy('id', 'asc')
         ->get();
-    return view('admin.loginQuestion.index', compact('months','questions', 'schools', 'levels'));
+    return view('admin.loginQuestion.index', compact('months','questions', 'schools', 'levels') + ['chosenMonth' => $month ?: 'all']);
 }
 // Question STORE
 

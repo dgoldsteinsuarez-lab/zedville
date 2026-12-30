@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Support\MoreTime;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -13,8 +15,10 @@ use Illuminate\Support\Facades\DB;
  * that activity - that's how the Engagement badge knows whether it was
  * required or optional (BadgeCalculatorService). activity_type holds the
  * activity's key, which the EFD blackboard uses to hide finished ones.
- * Recorded once per activity per month. Activities done on the student's
- * own, not on the calendar, go through completeOwn().
+ * Recorded once per activity per month - and once more for last month's, if
+ * the tutor gave the student more time for it (App\Support\MoreTime): that one
+ * goes first. Activities done on the student's own, not on the calendar, go
+ * through completeOwn().
  */
 class ActivityCompletionService
 {
@@ -23,14 +27,16 @@ class ActivityCompletionService
      */
     public function complete(int $studentId, string $activityKey, string $calendarTitle): bool
     {
-        $alreadyCompleted = DB::table('activity_completions')
-            ->where('student_id', $studentId)
-            ->where('activity_type', $activityKey)
+        $completions = DB::table('activity_completions')->where('student_id', $studentId)->where('activity_type', $activityKey);
+        $late = $this->late($studentId, $calendarTitle);
+        $first = $late->diff((clone $completions)->whereIn('activity_id', $late)->pluck('activity_id'))->first();
+        $alreadyCompleted = (clone $completions)
+            ->whereNotIn('activity_id', $late)
             ->whereMonth('completed_at', now()->month)
             ->whereYear('completed_at', now()->year)
             ->exists();
 
-        if ($alreadyCompleted) {
+        if (!$first && $alreadyCompleted) {
             return false;
         }
 
@@ -38,7 +44,7 @@ class ActivityCompletionService
             'student_id' => $studentId,
             // No calendar event for the class (e.g. deleted): still recorded,
             // so the blackboard marks it done, but no badge rule matches id 0.
-            'activity_id' => $this->calendarEventId($studentId, $calendarTitle) ?? 0,
+            'activity_id' => $first ?? $this->calendarEventId($studentId, $calendarTitle) ?? 0,
             'activity_type' => $activityKey,
             'completed_at' => now(),
             'created_at' => now(),
@@ -82,6 +88,13 @@ class ActivityCompletionService
         ]);
 
         return true;
+    }
+
+    /** The activity's events that are over for the class and the student still has time for, the oldest first. */
+    private function late(int $studentId, string $calendarTitle): Collection
+    {
+        return DB::table('calendar_events')->whereIn('id', MoreTime::of($studentId)->open())
+            ->where('title', $calendarTitle)->where('end', '<=', now())->orderBy('end')->pluck('id');
     }
 
     /**

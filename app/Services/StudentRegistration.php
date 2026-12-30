@@ -61,7 +61,7 @@ class StudentRegistration
     public static function forStudents(SchoolDomain $school, ?SchoolClass $class, string $way, string $locale): array
     {
         $say = fn (string $key, array $values = []) => self::say($key, $locale, $values);
-        $name = $class ? $class->name : $say('class_here');
+        $name = $class ? $class->short_name : $say('class_here');
         $code = $class ? $class->classCode : $say('code_here');
         $open = $way === 'code' ? $say('code', ['page' => self::page(), 'code' => $code]) : $say('link', ['link' => $class ? $class->joinLink() : $say('link_here')]);
 
@@ -77,7 +77,7 @@ class StudentRegistration
         $say = fn (string $key, array $values = []) => self::say($key, $locale, $values);
 
         return implode("\n", [
-            $say('hello', ['class' => $class->name]) . "\n", $say('given_open', ['email' => $email, 'link' => $class->joinLink()]),
+            $say('hello', ['class' => $class->short_name]) . "\n", $say('given_open', ['email' => $email, 'link' => $class->joinLink()]),
             $say('given_password', ['tick' => __('login.register.given', [], $locale), 'password' => $password]), $say('given_choose') . "\n", $say('help', ['code' => $class->classCode]),
         ]);
     }
@@ -94,7 +94,7 @@ class StudentRegistration
 
         return ['subject' => $say('school_subject'), 'body' => $say('school', [
             'school' => $school->school_name,
-            'classes' => $classes->map(fn ($class) => $say('school_line', ['class' => $class->name, 'link' => $class->joinLink(), 'code' => $class->classCode]))->implode("\n"),
+            'classes' => $classes->map(fn ($class) => $say('school_line', ['class' => $class->short_name, 'link' => $class->joinLink(), 'code' => $class->classCode]))->implode("\n"),
             'address' => $say(self::madeUp($school) ? 'school_made_up' : 'school_address', ['domain' => $school->school_domain]),
             'message' => self::forStudents($school, $one, 'link', $locale)['body'],
         ])];
@@ -108,7 +108,7 @@ class StudentRegistration
 
         return ['locale' => $locale, 'title' => $say('sheet'), 'print' => $say('sheet_print'), 'steps' => [
             [$say('sheet_open'), self::page()],
-            [$say('sheet_code', ['class' => $class->name]), $class->classCode],
+            [$say('sheet_code', ['class' => $class->short_name]), $class->classCode],
             [$say(self::madeUp($school) ? 'sheet_who_made_up' : 'sheet_who'), $say('sheet_ends') . ' @' . $school->school_domain],
             [$say('sheet_choose'), null],
         ]];

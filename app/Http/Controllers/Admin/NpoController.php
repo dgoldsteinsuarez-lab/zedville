@@ -51,16 +51,13 @@ class NpoController extends Controller
 
         $npo->save();
 
-        return redirect()->back()->with('success', 'NPO Added Successfully');
+        return redirect()->back()->with('success', 'Charity added.');
     }
 
     public function edit_npo($id)
     {
-        $npo = Npo::findOrFail($id);
-
-        $npos = Npo::latest()->get();
-
-        return view('admin.npos.edit', compact('npo', 'npos'));
+        // a charity is changed in the list itself: this address had no page and ended in an error
+        return redirect('admin/npos');
     }
 
     public function update_npo(Request $request, $id)
@@ -87,7 +84,7 @@ class NpoController extends Controller
 
         $npo->save();
 
-        return redirect()->back()->with('success', 'NPO Updated Successfully');
+        return redirect()->back()->with('success', 'Charity changed.');
     }
 
     public function delete_npo(Request $request, $id)
@@ -97,6 +94,6 @@ class NpoController extends Controller
         }
         Npo::findOrFail($id)->delete();
 
-        return redirect()->back()->with('success', 'NPO Deleted');
+        return redirect()->back()->with('success', 'Charity deleted.');
     }
 }

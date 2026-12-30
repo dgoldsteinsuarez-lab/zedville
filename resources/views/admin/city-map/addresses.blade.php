@@ -4,27 +4,24 @@
 
 @section('content')
 <div class="container-fluid">
-    <div class="mb-3 text-muted small">
-        <a href="{{ route('admin.city-map.index') }}">City Map</a>
-        <span class="mx-1">&rsaquo;</span>
-        <strong>{{ $grade->name }}</strong>
-    </div>
-
-    <h2 class="mb-4">Addresses — {{ $grade->name }}</h2>
+    <div class="zv-head"><div>
+        <h1 class="zv-title">Where {{ $grade->name }} lives</h1>
+        <p class="zv-what">A student gets a house the first time they need an address.{{ $free ? ' ' . $free . ' houses are still free.' : '' }}</p>
+    </div></div>
 
     <div class="card">
         <div class="card-body p-0">
             <table class="table mb-0">
-                <thead><tr><th>Street</th><th>Number</th><th>Student</th></tr></thead>
+                <thead><tr><th>Student</th><th>Street</th><th>Number</th></tr></thead>
                 <tbody>
                     @forelse ($addresses as $address)
                         <tr>
+                            <td>{{ $address->student->nickname ?: $address->student->name }}</td>
                             <td>{{ $address->street->name }}</td>
                             <td>{{ $address->house_number }}</td>
-                            <td>{{ $address->student->nickname ?? $address->student->name ?? '—' }}</td>
                         </tr>
                     @empty
-                        <tr><td colspan="3" class="text-muted p-3">No addresses generated for this Grade yet - the pool is created the first time a student in it needs one.</td></tr>
+                        <tr><td colspan="3" class="text-muted p-3">Nobody has a house yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

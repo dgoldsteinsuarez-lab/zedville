@@ -198,7 +198,7 @@ class InsuranceTest extends TestCase
             ->assertSee(txn_text(InsuranceService::LINE));   // among the month's bills
 
         $this->actingAs(User::factory()->create(['role' => 1]))->get(route('admin.insurance.index'))->assertOk()
-            ->assertSee('Health Insurance')->assertSee('Basic')->assertSee('30.00 Ƶ');
+            ->assertSee('Health insurance')->assertSee('Basic')->assertSee('30.00 Ƶ');
     }
 
     public function test_the_spanish_page(): void

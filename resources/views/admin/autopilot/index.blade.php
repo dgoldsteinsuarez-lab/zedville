@@ -4,15 +4,11 @@
 
 @section('content')
 <div class="container-fluid">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-        <h2 class="mb-0">Autopilot for Students</h2>
-        @include('components.school-badge')
-    </div>
-    <p class="text-muted">
-        Autopilot is for one student who is away (ill, travelling) or one grade on a trip. Every month it touches has no
-        month-end fine and gets its "Autopilot" line in the student's history, and a Required activity that runs in those
-        days is never fined. Every period needs a reason and an end date; students can't turn it on.
-    </p>
+    <details class="zv-how"><summary>How it works</summary>
+        <p>Autopilot is for one student who is away (ill, travelling) or one grade on a trip. Every month it touches has no month-end fine and gets
+            its "Autopilot" line in the student's history, and a Required activity that runs in those days is never fined. Every period needs a
+            reason and an end date; students can't turn it on.</p>
+    </details>
     <div class="alert alert-info">
         <strong>The school's holidays don't go here.</strong>
         @if (auth()->user()->isTutor())
@@ -80,7 +76,7 @@
                 </div>
                 <div class="form-text mt-2">
                     Forgot to set it in time? It can start up to {{ \App\Services\AutopilotService::MAX_MONTHS_BACK }} months back
-                    (from {{ $earliest->toDateString() }}). For the months already gone, the activity penalty is given back
+                    (from {{ $earliest->format('j M Y') }}). For the months already gone, the activity penalty is given back
                     and the month appears in the student's history, as if it had been set in time.
                 </div>
                 <button type="submit" class="btn btn-primary mt-3">Schedule Autopilot</button>
@@ -106,12 +102,12 @@
                             @endif
                         </td>
                         <td>
-                            {{ $p->start_date->format('Y-m-d') }}
+                            {{ $p->start_date->format('j M Y') }}
                             @if ($p->created_at && $p->created_at->toDateString() > $p->start_date->toDateString())
-                                <div class="text-muted small">set later, on {{ $p->created_at->format('Y-m-d') }}</div>
+                                <div class="text-muted small">set later, on {{ $p->created_at->format('j M Y') }}</div>
                             @endif
                         </td>
-                        <td>{{ $p->end_date->format('Y-m-d') }}</td>
+                        <td>{{ $p->end_date->format('j M Y') }}</td>
                         <td>{{ $p->reason }}</td>
                         <td>{{ $p->creator->nickname ?? '—' }}</td>
                         <td>

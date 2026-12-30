@@ -17,7 +17,7 @@ use Illuminate\Support\Collection;
  * Zedville's referendums in a class (Daniel, 2026-12-24): three a year, opened by themselves on the 1st of
  * their month (App\Support\ReferendumCatalogue) and closed at the end of it. The next year the class gets the
  * other question of each month. A month on Autopilot passes its referendum to the next one. In Admin > City
- * Hall > Civic Chamber Referendums the tutor sees them, takes one out, puts it back or opens it another day.
+ * Hall > Referendums the tutor sees them, takes one out, puts it back or opens it another day.
  *
  * A row of `referendums` exists once a referendum has opened or has been taken out: the ones to come are
  * worked out here.

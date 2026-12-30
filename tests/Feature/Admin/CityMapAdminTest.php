@@ -31,7 +31,7 @@ class CityMapAdminTest extends TestCase
         $response = $this->actingAs($admin)->post(route('admin.city-map.upload'), ['image' => $file]);
 
         $response->assertRedirect();
-        $this->assertDatabaseHas('city_map_settings', ['id' => 1]);
+        $this->assertDatabaseCount('city_map_settings', 1);
         $setting = \App\Models\CityMapSetting::current();
         $this->assertNotNull($setting->image);
         $this->assertFileExists(public_path('uploads/city/' . $setting->image));

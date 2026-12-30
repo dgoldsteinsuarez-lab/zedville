@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Throwable;
 
-/** Admin > Users > E-mails: the mailbox Zedville sends its e-mails from (App\Models\MailSender). Super Admin only. */
+/** Admin > E-mails > The mailbox: the mailbox Zedville sends its e-mails from (App\Models\MailSender). Super Admin only. */
 class MailSenderController extends Controller
 {
     public function edit()

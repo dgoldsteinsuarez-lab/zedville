@@ -78,15 +78,15 @@ class NeedsWantsSavingsMatchTest extends TestCase
 
         $this->assertStringNotContainsString('FinHero: Needs, Wants', $menu);
         $this->actingAs($admin)->get(url('admin/finhero/activities'))->assertOk()
-            ->assertSeeInOrder(['Tasks 1–4', 'Needs, Wants &amp; Savings Match'], false);
+            ->assertSeeInOrder(['>Tasks</a>', '>Needs, Wants &amp; Savings Match</a>'], false);
         $this->actingAs($admin)->get(url('admin/education/monthly-budget-activity'))->assertOk()
-            ->assertSeeInOrder(['Tasks 1–4', 'Needs, Wants &amp; Savings Match', 'Assign the activity to a class here'], false);
+            ->assertSeeInOrder(['>Tasks</a>', '>Needs, Wants &amp; Savings Match</a>', 'Give it to a class'], false);
         $this->assertStringNotContainsString('Savings Match Position', $menu);
         $this->assertStringNotContainsString('Match Needs and Wants', $menu);
         // Daniel, 2026-11-03: the menu by level had brought it back as an entry of its own
         $this->assertStringContainsString('<span class="navTxt">FinHero tasks</span>', $menu);
         $this->assertStringNotContainsString('<span class="navTxt">Needs, Wants', $menu);
-        $this->assertStringContainsString('needs_wants_savings_match', $menu);   // the points row
+        $this->assertStringContainsString('Needs, Wants &amp; Savings Match<span class="zv-under">Task</span>', $menu); // the points row
     }
 
     public function test_three_or_more_mistakes_earns_one_point(): void

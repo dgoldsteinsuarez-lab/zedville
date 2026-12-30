@@ -4,12 +4,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <h2 class="mb-1">Real exam results</h2>
-    <p class="text-muted">
-        The system marks each real exam: the marks are here at once, for the tutor and the school; the students see theirs when their tutor releases them.
-        @if (auth()->user()->isTutor()) You see the students in your own classes. @endif
-    </p>
-
+    @if (auth()->user()->isTutor())<p>You see the students in your own classes.</p>@endif
     {{-- The real exams themselves: online in the Academy, or printed (Daniel, 2026-10-31) --}}
     <div class="card mb-4">
         <div class="card-header"><strong>Real exams</strong></div>
@@ -82,7 +77,7 @@
                         @php $pct = $attempt->total_questions ? round($attempt->score / $attempt->total_questions * 100) : 0; @endphp
                         <tr>
                             <td>{{ $attempt->student->name ?? '—' }} <span class="text-muted">({{ $attempt->student->nickname ?? '—' }})</span></td>
-                            <td>{{ $attempt->student?->gradeRelation?->name ?? '—' }}</td>
+                            <td>{{ $attempt->student?->gradeRelation?->full_name ?? '—' }}</td>
                             <td>{{ $attempt->item->title ?? '—' }}</td>
                             <td><strong>{{ $attempt->score }} / {{ $attempt->total_questions }}</strong> <span class="text-muted">({{ $pct }}%)</span></td>
                             <td>{{ $attempt->completed_at?->format('d M Y H:i') }}</td>

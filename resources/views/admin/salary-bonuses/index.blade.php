@@ -4,11 +4,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <h2 class="mb-2">Salary Bonuses</h2>
-    <p class="text-muted">
-        One-time or recurring bonuses on top of a student's regular salary. Every bonus needs a reason,
-        and can be paused without being deleted. Applied automatically once a day.
-    </p>
+    <p>Zedville pays them by itself, once a day. A bonus can be paused without deleting it.</p>
 
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>

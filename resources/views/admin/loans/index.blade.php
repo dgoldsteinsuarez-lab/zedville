@@ -6,15 +6,16 @@
      (App\Services\LoanService), with how many instalments are paid and how many came late. Read-only. --}}
 @section('content')
 <div class="container-fluid">
-    <h2 class="mb-2">Loans</h2>
-    <p class="text-muted">
-        In the Intermediate, only a simple 6-month loan to pay an emergency or a fraud's loss (from "Sort out your unexpected
-        expense"). From the Advance on (Level features), students also ask for personal loans: {{ $rules['min'] }} to {{ $rules['max'] }} Ƶ over {{ implode(', ', $rules['terms']) }} months
-        at {{ $rules['tae'] }} % APR, equal instalments taken on the 7th with the bills. The bank only lends while all of a student's
-        instalments stay within {{ $rules['share'] }} % of the salary; {{ $rules['cancel'] }} days to change their mind; an instalment
-        not paid in its month is late, and {{ $rules['late'] }} late ones in {{ $rules['block'] }} months stop new loans for
-        {{ $rules['block'] }} months. Students ask for them in the bank's Loans tab; nothing to do here.
-    </p>
+    <p>There is nothing to do here: the students ask for a loan in the bank's Loans tab.</p>
+    <details class="zv-how"><summary>How it works</summary>
+        <p>In the Intermediate, only a simple 6-month loan to pay an emergency or a fraud's loss (from "Sort out your unexpected
+            expense"). From the Advance on ({{ \App\Support\AdminMap::name('features') }}), students also ask for personal loans: {{ $rules['min'] }} to {{ $rules['max'] }} Ƶ over {{ implode(', ', $rules['terms']) }} months
+            at {{ $rules['tae'] }} % APR, equal instalments taken on the 7th with the bills.</p>
+        <p>The bank only lends while all of a student's
+            instalments stay within {{ $rules['share'] }} % of the salary; {{ $rules['cancel'] }} days to change their mind; an instalment
+            not paid in its month is late, and {{ $rules['late'] }} late ones in {{ $rules['block'] }} months stop new loans for
+            {{ $rules['block'] }} months.</p>
+    </details>
 
     <div class="card">
         <div class="card-body table-responsive">

@@ -53,7 +53,7 @@ class SchoolMonthSettingsTest extends TestCase
         // November: Month 2 for the school and Grade 8, Month 11 for Grade 9 (from January); the other
         // school only in the Super Admin's list to switch school
         $this->actingAs($admin)->withSession(['selected_school' => $this->test->id])->get(route('admin.school-month-settings'))->assertOk()
-            ->assertSeeInOrder(['Test School', 'Month 2', 'Grade 8', 'Same as the school (October)', 'Month 2', 'Grade 9', 'Month 11'])
+            ->assertSeeInOrder(['Test School', 'Month 2', 'Grade 8', 'Month 2', 'As the school (October)', 'Grade 9', 'Month 11'])
             ->assertDontSee('schools[' . $this->other->id . ']', false)->assertDontSee('Other 9A');
 
         $this->actingAs(User::factory()->create(['role' => 3, 'sid' => $this->test->id]))->get(route('admin.school-month-settings'))->assertForbidden();

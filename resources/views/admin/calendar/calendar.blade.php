@@ -1,9 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Calendar')
-
-{{-- a page of the menu: without the Back button, the month gets its height --}}
-@section('no_page_back', true)
+@section('own_title', '1')
 
 {{-- The Admin calendar (Daniel, 2026-11-10: "Apply the new calendar in Admin as well"): the
      students' month, week and day (calendar/index.blade.php, option A) with every class of the
@@ -19,6 +17,7 @@
 <style>
 [x-cloak] { display: none !important; }
 .zvcal-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.zvcal--admin { margin-bottom: -50px; } /* the month ends where the screen does (fit() below) */
 .zvcal--admin .zvcal-legend { min-height: 20px; }
 .zvcal-freelink { color: var(--zc-req); font-weight: 700; }
 .zvcal-notice { margin-left: 12px; color: var(--zc-req); font-weight: 700; }
@@ -59,7 +58,7 @@
 .zvcal-box-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .zvcal-box h3 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.3; }
 .zvcal-close { flex: none; width: 36px; height: 36px; border: 0; border-radius: 8px; background: var(--zc-head); color: var(--zc-ink); font-size: 22px; line-height: 1; cursor: pointer; }
-.zvcal-facts { margin: 14px 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; font-size: 14px; }
+.zvcal-facts { margin: 14px 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 6px 16px; font-size: 14px; }
 .zvcal-facts > div { display: contents; }
 .zvcal-facts dt { color: var(--zc-muted); font-weight: 600; }
 .zvcal-facts dd { margin: 0; overflow-wrap: anywhere; }
@@ -84,7 +83,11 @@
 .zvcal-form .zvcal-radios label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 600; font-size: 14px; }
 .zvcal-error { margin: 10px 0 0; color: #B42318; font-size: 13px; font-weight: 600; }
 .zvcal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
-.zvcal-screens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.zvcal-screens { display: flex; flex-wrap: wrap; gap: 8px; }
+.zvcal-box.is-wide { max-width: 680px; }
+.zvcal-part h4 { margin: 14px 0 6px; }
+.zvcal-actions.is-apart { justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--zc-line-soft); }
+.zvcal-whatfor { font-size: 14px; font-weight: 600; }
 .zvcal-screens a { display: inline-flex; align-items: center; text-decoration: none; }
 @media (max-width: 760px) {
     /* a phone: the days' activities as dots, as the students' one; adding from the button above */
@@ -238,7 +241,7 @@
 
         {{-- a div, not an aside: the layouts may style asides --}}
         <div class="zvcal-dayside">
-            <button type="button" class="zvcal-addbtn" @click="openAdd(cursor)">+ Add an activity on this day</button>
+            <button type="button" class="zvcal-addbtn" @click="openAdd(cursor)">+ Add {{ auth()->user()->isSuperAdmin() ? 'an activity' : 'a notice' }} on this day</button>
             <h3 class="zvcal-sub">{{ __('calendar.coming_up') }}</h3>
             <template x-for="group in daySoon" :key="group.key">
                 <button type="button" class="zvcal-soon" @click="openDetails(group)">
@@ -261,11 +264,14 @@
             <dl class="zvcal-facts">
                 <div><dt>First day</dt><dd x-text="longDate(details.start)"></dd></div>
                 <div><dt>{{ __('calendar.last_day') }}</dt><dd x-text="longDate(details.last) + ' · ' + daysText(details)"></dd></div>
-                <div><dt>Added from</dt><dd x-text="T.sources[details.source]"></dd></div>
+                <div x-show="details.source !== 'calendar'"><dt>Given in</dt><dd>
+                    <template x-if="details.page[1]"><a :href="details.page[1]" x-text="details.page[0]"></a></template>
+                    <template x-if="!details.page[1]"><span x-text="details.page[0]"></span></template>
+                </dd></div>
                 <div x-show="details.description"><dt>Description</dt><dd x-text="details.description"></dd></div>
             </dl>
-            <p class="zvcal-notebox" x-show="details.source !== 'calendar'" x-text="details.source === 'referendum' ? T.referendum_note : say(T.source_note, { source: T.sources[details.source] })"></p>
-            <p class="zvcal-notebox" x-show="details.grade" x-text="say(T.grade_note, { grade: details.grade })"></p>
+            <p class="zvcal-notebox" x-show="details.source !== 'calendar' && anyMine(details)" x-text="details.source === 'referendum' ? T.referendum_note : T.source_note"></p>
+            <p class="zvcal-notebox" x-show="details.grade" x-text="say(anyMine(details) ? T.grade_note : T.grade_not_yours, { grade: details.grade })"></p>
             <p class="zvcal-notebox" x-show="details.notice" x-text="T.notice_note"></p>
             <h4>Classes</h4>
             <template x-for="row in details.rows" :key="row.id">
@@ -273,8 +279,8 @@
                     <div class="zvcal-classrow">
                         <i class="zvcal-dot" :style="'background: ' + row.color" aria-hidden="true"></i>
                         <span class="zvcal-classname" x-text="row.class || T.no_class"></span>
-                        <button type="button" class="zvcal-small" @click="openEdit(row)" :aria-label="'Edit: ' + (row.class || T.no_class)">Edit</button>
-                        <button type="button" class="zvcal-small is-danger" @click="askRemove(row)" :aria-label="'Delete: ' + (row.class || T.no_class)">Delete</button>
+                        <button type="button" class="zvcal-small" x-show="row.can" @click="openEdit(row)" :aria-label="'Edit: ' + (row.class || T.no_class)">Edit</button>
+                        <button type="button" class="zvcal-small is-danger" x-show="row.can" @click="askRemove(row)" :aria-label="'Delete: ' + (row.class || T.no_class)">Delete</button>
                     </div>
                     <form class="zvcal-confirm" x-show="removeId === row.id" @submit.prevent="remove(row)">
                         <p x-text="say(row.grade ? T.type_code_grade : T.type_code, { code: removeCode, name: row.class || T.no_class, grade: row.grade })"></p>
@@ -289,28 +295,40 @@
         </div>
     </div>
 
-    {{-- «+ Add activity»: an activity is assigned on its own screen, so the screen and the calendar
-         always say the same (CalendarSync, 2026-11-15); here, only a notice --}}
+    {{-- «+ Add activity»: an activity is given on its own page, so the page and the calendar always say the same
+         (CalendarSync, 2026-11-15); here, only a notice. The pages are the ones of the class's level, in the parts of the
+         menu (AdminMap::toGive), and open with the class and the day already chosen (2026-12-30) --}}
     <div class="zvcal-modal" x-show="showChooser" x-cloak @click.self="showChooser = false">
-        <div class="zvcal-box" role="dialog" aria-modal="true" aria-labelledby="zvcal-choose-title">
+        <div class="zvcal-box is-wide" role="dialog" aria-modal="true" aria-labelledby="zvcal-choose-title">
             <div class="zvcal-box-head">
                 <h3 id="zvcal-choose-title" x-text="T.choose_title"></h3>
                 <button type="button" class="zvcal-close" @click="showChooser = false" aria-label="Close">&times;</button>
             </div>
-            <p class="zvcal-notebox" x-text="T.choose_lead"></p>
-            <label for="zvcal-c-class">Class</label>
-            <select id="zvcal-c-class" x-model.number="chooser.class_id" x-ref="chooserClass">
-                <option value="">Choose a class</option>
-                @foreach ($calendar['classes'] as $class)
-                    <option value="{{ $class['id'] }}">{{ $class['name'] }}</option>
-                @endforeach
-            </select>
-            <div class="zvcal-screens" x-show="chooser.class_id">
-                <template x-for="screen in screens()" :key="screen[0]">
-                    <a class="zvcal-small" :href="screenUrl(screen[1])" x-text="screen[0]"></a>
+            <div class="zvcal-form">
+                <label for="zvcal-c-class">For which class?</label>
+                <select id="zvcal-c-class" x-model.number="chooser.class_id" x-ref="chooserClass">
+                    <option value="">Choose a class</option>
+                    @foreach ($calendar['classes'] as $class)
+                        <option value="{{ $class['id'] }}">{{ $class['label'] }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <p class="zvcal-notebox" x-show="chosen() && chosen().plan" x-text="say(T.automatic, { plan: chosen() ? chosen().plan : '' })"></p>
+            <p class="zvcal-notebox" x-show="chosen() && !parts().length">The grade of this class has no level yet, so there is nothing to give it. Choose the level in <a href="{{ url('admin/grades') }}">{{ \App\Support\AdminMap::name('grades') }}</a>.</p>
+            <div x-show="parts().length">
+                <template x-for="part in parts()" :key="part[0]">
+                    <div class="zvcal-part">
+                        <h4 x-text="part[0]"></h4>
+                        <div class="zvcal-screens">
+                            <template x-for="page in part[1]" :key="page[0]">
+                                <a class="zvcal-small" :href="pageUrl(page[1])" :title="page[2]" x-text="page[0]"></a>
+                            </template>
+                        </div>
+                    </div>
                 </template>
             </div>
-            <div class="zvcal-actions">
+            <div class="zvcal-actions is-apart">
+                <a class="zvcal-whatfor" x-show="parts().length" :href="levelUrl()">What is each one for?</a>
                 <button type="button" class="zvcal-small" @click="openNotice()" x-text="T.notice_button"></button>
             </div>
         </div>
@@ -323,7 +341,7 @@
                 <h3 id="zvcal-form-title" x-text="form.locked ? 'Change activity' : (form.id ? 'Change notice' : 'Add a notice')"></h3>
                 <button type="button" class="zvcal-close" @click="closeForm()" aria-label="Close">&times;</button>
             </div>
-            <p class="zvcal-notebox" x-show="form.locked" x-text="say(T.locked_note, { source: T.sources[form.source] })"></p>
+            <p class="zvcal-notebox" x-show="form.locked" x-text="T.locked_note"></p>
             <p class="zvcal-notebox" x-show="form.grade" x-text="say(T.grade_note, { grade: form.grade })"></p>
             <p class="zvcal-notebox" x-show="!form.locked" x-text="T.notice_note"></p>
 
@@ -334,7 +352,7 @@
             <select id="zvcal-f-class" x-model.number="form.class_id" :disabled="form.locked">
                 <option value="">Choose a class</option>
                 @foreach ($calendar['classes'] as $class)
-                    <option value="{{ $class['id'] }}">{{ $class['name'] }}</option>
+                    <option value="{{ $class['id'] }}">{{ $class['label'] }}</option>
                 @endforeach
             </select>
 
@@ -375,31 +393,22 @@
     $texts['days_left'] = str_replace('99', ':count', trans_choice('efd.days_left', 99));
     $texts['last_day_today'] = __('efd.last_day');
     $texts = [
-        'add_on' => 'Add an activity starting :date',
+        'add_on' => auth()->user()->isSuperAdmin() ? 'Add an activity starting :date' : 'Add a notice for :date',
         'no_class' => 'No class',
         'one_day' => '1 day',
         'n_days' => ':count days',
         'type_code' => 'To delete it for :name, type :code',
-        'sources' => [
-            'calendar' => 'Calendar',
-            'task' => 'FinHero > Activities',
-            'library' => 'FinHero > Library',
-            'exam' => 'Academy > Real exam',
-            'easy' => 'Zedville missions',
-            'referendum' => 'City Hall > Civic Chamber Referendums',
-            'learning' => 'Holistonomy, Maths, Language School or Economics (IB)',
-            'screen' => 'its own Admin screen',
-        ],
-        'source_note' => 'It comes from :source. Changing its days or whether it is required here changes it there too, and deleting it here takes it off there.',
-        'referendum_note' => 'It is a referendum of the class. Changing its days or whether it is required here changes it in City Hall > Civic Chamber Referendums too. Deleting it here only takes it off the calendar: the class can still vote.',
-        'locked_note' => 'Its name and class come from :source, which finds it by them. Its days and whether it is required change here and there at once.',
+        'source_note' => 'You can change its days here, and whether it is Required. If you delete it, the class doesn\'t have it any more.',
+        'referendum_note' => 'It is a referendum of the class: you can change its days here, and whether it is Required. If you delete it, it only leaves the calendar: the class can still vote.',
+        'locked_note' => 'Here you change its days and whether it is Required. Its name and its class stay as they are.',
         'grade_note' => 'It is set for every class of :grade: changing or deleting it reaches them all.',
+        'grade_not_yours' => 'It is set for every class of :grade, and not all of them are yours: here you can only see it.',
         'type_code_grade' => 'To delete it for every class of :grade, type :code',
         'notice' => 'Notice',
         'notice_note' => 'A notice shows on the class calendar, but it is not an activity: nobody completes it, and it never counts for badges or fines.',
         'choose_title' => 'What do you want to add?',
-        'choose_lead' => 'Activities are assigned on their own screen, so that screen and the calendar always say the same. Choose the class to see its level\'s screens.',
-        'notice_button' => '+ A notice (not an activity)',
+        'automatic' => 'The Automation already gives this class its activities every month (Plan :plan). What you add here is on top of them.',
+        'notice_button' => 'Only a notice, not an activity',
         'need_title' => 'Write a title.',
         'need_class' => 'Choose a class.',
         'need_days' => 'Choose the first and the last day.',
@@ -417,23 +426,12 @@ window.zvAdminCalendarConfig = {{ \Illuminate\Support\Js::from($calendar + [
     'texts' => $texts,
     'api' => url('/api/admin/calendar-events'),
     'reload' => route('admin.calendar.activities'),
-    // the screens an activity is assigned on, as the menu by level lists them (layouts/partials/admin-level-menu):
-    // the Super Admin's; for a School Admin or a tutor, «+ Add» is a notice straight away (2026-12-22)
-    'screens' => !auth()->user()->isSuperAdmin() ? [] : [
-        ['FinHero tasks', url('admin/finhero/activities')],
-        ['Library', url('admin/finhero/task-activities')],
-        ['Spending activities', url('admin/education/spending-activity')],
-        ['Emergency Fund', url('admin/education/emergency-fund-account')],
-        ['Monthly Donation', route('admin.education.donation')],
-        ['Substitute goods', route('admin.engagement.substitute-goods')],
-        ['Transfer money to a friend', route('admin.engagement.easy-activities')],
-        ['Money Factory', route('admin.money-factory')],
-        ['Language activities (hybrid)', route('admin.hybrid.activities')],
-        ['Referendums', route('admin.referendum.index')],
-        // [name, link, the levels that have it]: the investments, for example, begin in the Intermediate
-        ...collect(\App\Http\Controllers\Admin\LearningActivityController::NAMES)->map(fn ($name, $section) => [$name, route('admin.learning.index', $section),
-            \App\Models\GradeLevel::whereBetween('sort_order', \App\Http\Controllers\Admin\LearningActivityController::SECTIONS[$section])->pluck('id')->map(fn ($id) => (int) $id)->all()])->values()->all(),
-    ],
+    // what a class of each level can be given, as the menu has it: the Super Admin's; for a School Admin or a tutor, «+ Add»
+    // is a notice straight away (2026-12-22)
+    'give' => (object) (auth()->user()->isSuperAdmin() ? \App\Support\AdminMap::toGive(auth()->user()) : []),
+    'level' => url('admin/levels'),
+    // from the Dashboard or the page of a level: the calendar of one class, or straight to «+ Add activity»
+    'open' => ['class' => (int) request('class'), 'add' => request()->boolean('add')],
 ]) }};
 
 function zvAdminCalendar(config) {
@@ -448,7 +446,7 @@ function zvAdminCalendar(config) {
     const csrf = () => document.querySelector('meta[name="csrf-token"]').content;
     const T = config.texts;
     // the windows keep an activity in them even while closed, so nothing they show is ever missing
-    const blank = () => ({ id: null, title: '', stored: '', locked: false, source: 'calendar', class_id: '', position: 'required',
+    const blank = () => ({ id: null, title: '', stored: '', locked: false, source: 'calendar', page: ['', null], class_id: '', position: 'required',
         notice: false, grade: null, required: true, start: config.today, last: config.today, description: '', rows: [] });
 
     return {
@@ -466,13 +464,16 @@ function zvAdminCalendar(config) {
         showDetails: false,
         form: blank(),
         showForm: false,
-        // «+ Add activity»: the class, then its level's screens (or a notice)
+        // «+ Add activity»: the class, then what its level has (or a notice)
         showChooser: false,
         chooser: { date: null, class_id: '' },
-        screens() {
-            const cls = this.classes.find((c) => c.id === Number(this.chooser.class_id));
-            return config.screens.filter((screen) => !screen[2] || (cls && screen[2].includes(cls.level)));
+        chosen() { return this.classes.find((c) => c.id === Number(this.chooser.class_id)) || null; },
+        parts() { const cls = this.chosen(); return (cls && config.give[cls.level]) || []; },
+        // the page opens with the class and the day already chosen (public/asset/admin/js/zv-admin.js, App\Support\GiveDates)
+        pageUrl(url) {
+            return url + (url.includes('?') ? '&' : '?') + 'class=' + this.chooser.class_id + (this.chooser.date > config.today ? '&from=' + this.chooser.date : '');
         },
+        levelUrl() { return config.level + '/' + (this.chosen() ? this.chosen().level : ''); },
         removeId: null,
         removeCode: '',
         typed: '',
@@ -488,12 +489,13 @@ function zvAdminCalendar(config) {
                 const cls = Number(localStorage.getItem('zvcal.admin.class'));
                 if (this.classes.some((c) => c.id === cls)) this.cls = cls;
             } catch (e) {}
-            this.$nextTick(() => this.fit());
+            if (this.classes.some((c) => c.id === config.open.class)) this.cls = config.open.class;
+            this.$nextTick(() => { this.fit(); if (config.open.add) this.openAdd(); });
             window.addEventListener('resize', () => this.fit());
         },
         // the whole calendar on the screen, without scrolling, as the students' one
         fit() {
-            this.height = Math.max(560, window.innerHeight - this.$root.getBoundingClientRect().top - 24);
+            this.height = Math.max(520, window.innerHeight - this.$root.getBoundingClientRect().top - 24);
             this.$root.style.height = this.height + 'px';
             this.narrow = window.innerWidth <= 760;
             this.$nextTick(() => { if (this.$refs.monthFrame.clientHeight) this.frame = this.$refs.monthFrame.clientHeight; });
@@ -534,7 +536,7 @@ function zvAdminCalendar(config) {
             rows.forEach((r) => {
                 const key = [r.stored, r.start, r.last, r.required ? 1 : 0].join('|');
                 if (!groups.has(key)) {
-                    groups.set(key, { key, title: r.title, stored: r.stored, source: r.source, required: r.required, notice: r.notice, grade: r.grade,
+                    groups.set(key, { key, title: r.title, stored: r.stored, source: r.source, page: r.page, required: r.required, notice: r.notice, grade: r.grade,
                         start: r.start, last: r.last, description: r.description, rows: [] });
                 }
                 groups.get(key).rows.push(r);
@@ -664,7 +666,9 @@ function zvAdminCalendar(config) {
         escape() {
             if (this.showForm) this.closeForm();
             else if (this.showDetails) this.closeDetails();
+            else this.showChooser = false;
         },
+        anyMine(group) { return group.rows.some((row) => row.can); },
         openDetails(group) {
             this.details = group;
             this.removeId = null;
@@ -673,20 +677,14 @@ function zvAdminCalendar(config) {
             this.$nextTick(() => this.$refs.detailsClose.focus());
         },
         closeDetails() { this.showDetails = false; this.removeId = null; this.error = ''; },
-        // a new activity: from the day chosen (or the one on screen) to the end of its month
-        // «+ Add activity»: activities are assigned on their own screen, so both always say the same
+        // «+ Add activity»: activities are given on their own page, so both always say the same
         // (App\Services\CalendarSync); the calendar only adds notices
         openAdd(date) {
             this.closeDetails();
-            this.chooser = { date: date || this.cursor, class_id: this.cls === 'all' ? '' : this.cls };
-            if (!config.screens.length) return this.openNotice();
+            this.chooser = { date: date || this.cursor, class_id: this.cls !== 'all' ? this.cls : (this.classes.length === 1 ? this.classes[0].id : '') };
+            if (!Object.keys(config.give).length) return this.openNotice();
             this.showChooser = true;
             this.$nextTick(() => this.$refs.chooserClass.focus());
-        },
-        // a screen of the chosen class's level, as the menu opens it
-        screenUrl(url) {
-            const cls = this.classes.find((c) => c.id === Number(this.chooser.class_id));
-            return url + (url.includes('?') ? '&' : '?') + 'level=' + (cls ? cls.level : '');
         },
         // a notice: from the day chosen (or the one on screen) to the end of its month
         openNotice() {

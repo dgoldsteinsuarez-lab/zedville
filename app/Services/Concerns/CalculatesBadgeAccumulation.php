@@ -2,6 +2,7 @@
 
 namespace App\Services\Concerns;
 
+use App\Services\BadgeCorrection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -46,17 +47,16 @@ trait CalculatesBadgeAccumulation
         int $currentYear,
         int $currentMonthPoints
     ): int {
-        $previousPoints = $recordModelClass::where('student_id', $studentId)
+        // a badge set by hand gives its own points (App\Services\BadgeCorrection)
+        $records = $recordModelClass::where('student_id', $studentId)
             ->where('academic_year', $academicYear)
-            ->where(function ($q) use ($currentMonth, $currentYear) {
-                $q->where('year', '<', $currentYear)
-                  ->orWhere(function ($q2) use ($currentMonth, $currentYear) {
-                      $q2->where('year', $currentYear)->where('month', '<', $currentMonth);
-                  });
-            })
-            ->sum('monthly_badge_points');
+            ->where(fn ($q) => $q->where('year', '<', $currentYear)
+                ->orWhere(fn ($q2) => $q2->where('year', $currentYear)->where('month', '<=', $currentMonth)))
+            ->get();
+        [$now, $before] = $records->partition(fn ($record) => (int) $record->year === $currentYear && (int) $record->month === $currentMonth);
+        $byHand = $now->first(fn ($record) => $record->is_overridden && $record->override_badge);
 
-        return (int) $previousPoints + $currentMonthPoints;
+        return $before->sum(fn ($record) => BadgeCorrection::points($record)) + ($byHand ? BadgeCorrection::points($byHand) : $currentMonthPoints);
     }
 
     private function lookupAccumulatedBadge(array $thresholds, int $totalPoints): string

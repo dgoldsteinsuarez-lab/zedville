@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
  * The contract about the students' data between a school and Zedville (article 28 GDPR; Daniel, 2026-12-26), behind a
  * private link: whoever signs for the school reads it and accepts it there, without an account. The text is kept
  * exactly as it was accepted, and the same link shows it for ever. It comes from the school's form, or is made for a
- * school created by hand (Admin > Users > Privacy and contracts).
+ * school created by hand (Admin > Schools and classes > Privacy and contracts).
  */
 class SchoolContract extends Model
 {

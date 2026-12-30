@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 /**
- * Admin > City Hall > Civic Chamber Referendums (Daniel, 2026-12-24: "Zedville los pone, lo que haga el tutor
+ * Admin > City Hall > Referendums (Daniel, 2026-12-24: "Zedville los pone, lo que haga el tutor
  * es su decisión"): the ones Zedville opens by itself in a class (App\Services\CityReferendums) - to read, open
  * another day, take out or put back -, and all that have been held, with the tutors' own.
  *

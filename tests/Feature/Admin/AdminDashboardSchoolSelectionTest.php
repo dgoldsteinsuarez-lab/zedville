@@ -67,6 +67,9 @@ class AdminDashboardSchoolSelectionTest extends TestCase
     }
 
     /**
+     * The school is chosen at the top of every page and, without one, on
+     * the Dashboard itself; both are buttons since 2026-12-30.
+     *
      * Found 2026-10-20: the "Change School" modal's actual <select> was
      * name="search" - a leftover from a copy-pasted user-picker - while
      * AdminDashboardController::setSchool() reads $request->school_id.
@@ -76,20 +79,28 @@ class AdminDashboardSchoolSelectionTest extends TestCase
      * while actually clearing the selection instead of setting it. Silent
      * both ways: no error shown, and the test above posts school_id
      * directly, bypassing the real form entirely, so it never would have
-     * caught this. This test renders the actual modal markup and checks
-     * the field name the controller expects is the one really being sent.
+     * caught this. This test takes what the real buttons send and sends it.
      */
-    public function test_the_change_school_modals_select_actually_posts_school_id(): void
+    public function test_the_schools_at_the_top_and_on_the_dashboard_really_choose_the_school(): void
     {
         $superAdmin = User::factory()->create(['role' => 1]);
-        SchoolDomain::create(['school_name' => 'Zedville Academy', 'school_code' => 'ZED2', 'school_domain' => 'zedville-academy-2.test']);
+        $school = SchoolDomain::create(['school_name' => 'Zedville Academy', 'school_code' => 'ZED2', 'school_domain' => 'zedville-academy-2.test']);
 
         $html = $this->actingAs($superAdmin)->get('/admin/dashboard')->getContent();
 
-        $this->assertMatchesRegularExpression(
-            '/<select\s+name="school_id"\s+id="schoolSelect"/',
-            $html,
-            'The Change School modal\'s <select> must post as school_id - that\'s the field name AdminDashboardController::setSchool() reads.'
-        );
+        // the two forms: the list at the top and the Dashboard's own
+        $this->assertSame(2, preg_match_all('~<form[^>]+method="POST"[^>]+action="([^"]+/admin/school)"[^>]*>(.+?)</form>~s', $html, $forms));
+        foreach ($forms[2] as $i => $form) {
+            $this->assertMatchesRegularExpression('~<button type="submit" name="(\w+)" value="(' . $school->id . ')"~', $form);
+            preg_match('~<button type="submit" name="(\w+)" value="(' . $school->id . ')"~', $form, $sent);
+            session()->forget('selected_school');
+            $this->post($forms[1][$i], [$sent[1] => $sent[2]])->assertRedirect('/admin/dashboard');
+            $this->assertEquals($school->id, session('selected_school'));
+        }
+
+        // and «See all the schools», once one is chosen, goes back to none
+        $this->get('/admin/dashboard')->assertSee('<button type="submit" name="school_id" value="" class="zvt-item zvt-item--all">See all the schools</button>', false);
+        $this->post('/admin/school', ['school_id' => ''])->assertRedirect('/admin/dashboard');
+        $this->assertNull(session('selected_school'));
     }
 }

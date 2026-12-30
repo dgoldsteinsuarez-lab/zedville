@@ -3,20 +3,15 @@
 @section('title', 'Email Templates')
 
 @section('content')
-<div class="adminHeading d-flex align-items-center justify-content-between">
-    <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">Email Templates</h1>
-    <div class="d-flex gap-2">
-        <a href="{{ url('admin/email-campaigns') }}" class="secondaryBtn theme-text-dark">Campaigns</a>
-        <a href="{{ url('admin/email-templates/create') }}" class="themeBtn text-white">New Template</a>
-    </div>
-</div>
-
-<p class="text-muted mab-20">
-    A <strong>template</strong> is the email itself - its subject and content. Create one here, then go to
-    <a href="{{ url('admin/email-campaigns/create') }}">Campaigns</a> to actually send it to students. One
-    template can be reused by several campaigns (e.g. the same "Welcome" template sent to different schools
-    on different dates).
-</p>
+@section('title_actions')
+    <a href="{{ url('admin/email-campaigns') }}" class="btn btn-outline-primary">Campaigns</a>
+    <a href="{{ url('admin/email-templates/create') }}" class="btn btn-primary">New template</a>
+@endsection
+<details class="zv-how"><summary>How it works</summary>
+    <p>A <strong>template</strong> is the e-mail itself: its subject and its text. Make one here, then go to
+        <a href="{{ url('admin/email-campaigns/create') }}">Campaigns</a> to send it to students. Several campaigns can use the same
+        template: for example, the same "Welcome" for different schools on different dates.</p>
+</details>
 
 <div class="row">
     <div class="col-12">

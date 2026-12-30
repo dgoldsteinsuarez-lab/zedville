@@ -15,7 +15,7 @@
     $length = SchoolCalendar::monthsInYear($forGrade, $school->id);
     // this school year's and the next one's
     $holidays = SchoolCalendar::holidays($school->id, $year, $year->copy()->addYears(2)->subDay(), $forGrade);
-    $grades = $forGrade ? collect([$forGrade->loadMissing('classes')]) : \App\Models\Grade::with('classes')->where('sid', $school->id)->orderBy('name')->get();
+    $grades = $forGrade ? collect([$forGrade->loadMissing('classes')]) : \App\Support\ClassLabel::inOrder(\App\Models\Grade::with('classes')->where('sid', $school->id)->get());
     $failed = (string) old('calendar_school') === (string) $school->id;
     $failedLine = $failed ? (string) old('calendar_line') : null;
     $holidaysOnly = $holidaysOnly ?? false;
@@ -34,7 +34,8 @@
     .zsc-line label { display: none; } .zsc-error { grid-column: 1 / -1; margin: 0; font-size: 14px; }
     .zsc-by-itself { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: #44564F; }
     .zsc-note { margin: 0 0 10px; padding: 9px 14px; border-radius: 10px; background: #FFF3DC; color: #6B3D00; font-size: 14px; line-height: 1.5; } .zsc-note.is-done { background: #DFF5EC; color: #075E45; }
-    @media (max-width: 900px) { .zsc-line { grid-template-columns: 1fr 1fr; padding: 10px 0; } .zsc-line.is-head { display: none; } .zsc-line label { display: block; margin: 0 0 2px; font-size: 13px; font-weight: 600; } .zsc-do { align-self: end; } }
+    @media (max-width: 900px) { .zsc-line { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px 0; } .zsc-line.is-head { display: none; } .zsc-line label { display: block; margin: 0 0 2px; font-size: 13px; font-weight: 600; } .zsc-do { align-self: end; } }
+    @media (max-width: 480px) { .zsc { padding: 12px 12px 14px; } .zsc-line { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <datalist id="zsc-names">@foreach (['Winter holidays', 'Carnival', 'Spring holidays', 'Easter', 'Pentecost', 'Summer holidays', 'Autumn holidays', 'Eid al-Fitr', 'Eid al-Adha', 'Lunar New Year', 'Diwali', 'Mid-term break'] as $name)<option value="{{ $name }}">@endforeach</datalist>
 @endonce
@@ -89,7 +90,7 @@
                 <option value="">Whole school</option>
                 @foreach ($grades as $one)
                     <option value="grade-{{ $one->id }}" @selected($whose === 'grade-' . $one->id)>{{ $one->name }}{{ $one->classes->count() > 1 ? ', all its classes' : '' }}</option>
-                    @if ($one->classes->count() > 1)@foreach ($one->classes->sortBy('name') as $class)<option value="class-{{ $class->id }}" @selected($whose === 'class-' . $class->id)>{{ $one->name }} · {{ $class->name }}</option>@endforeach @endif
+                    @if ($one->classes->count() > 1)@foreach ($one->classes->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE) as $class)<option value="class-{{ $class->id }}" @selected($whose === 'class-' . $class->id)>{{ $one->name }} · {{ $class->name }}</option>@endforeach @endif
                 @endforeach
             </select></div>
             <div class="zsc-do">

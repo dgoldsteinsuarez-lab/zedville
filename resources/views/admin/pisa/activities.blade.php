@@ -4,8 +4,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <p class="mb-1"><a href="{{ route('admin.pisa.index') }}">&larr; PISA levels</a></p>
-    <h2 class="mb-1">{{ $pisaLevel->domain }} - {{ $pisaLevel->name }}</h2>
+    <h1 class="zv-title">{{ $pisaLevel->domain }}: {{ $pisaLevel->name }}</h1>
     <p class="text-muted mb-1">
         @if ($pisaLevel->min_score || $pisaLevel->max_score)
             Score range: {{ $pisaLevel->min_score ?? '—' }} to {{ $pisaLevel->max_score ?? '—' }}.

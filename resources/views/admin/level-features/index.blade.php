@@ -5,12 +5,9 @@
 {{-- Admin > level > Level features (LevelFeaturesController; App\Support\LevelFeatures): Daniel, 2026-11-09,
      a lighter Intermediate with nothing deleted - each part can be switched on again for a level. --}}
 @section('content')
-    <div class="adminHeading">
-        <h1 class="d-flex align-items-center gap-2 theme-text-dark fw-500 fs-16 mab-20">Level features @include('admin.partials.level-badge')</h1>
-    </div>
-    <p class="text-muted mab-15">
-        What students of {{ $level->name }} have. The heavier parts of real life start in the Advance; the Intermediate keeps
-        saving, prices, emergencies, frauds and its youth tax. The same for every school.
+    <p>
+        The heavier parts of real life start in the Advance; the Intermediate keeps
+        saving, prices, emergencies, frauds and its youth tax. What you change here is the same for every school.
         @unless ($canEdit) Only a Super Admin can change it. @endunless
     </p>
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif

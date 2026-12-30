@@ -55,6 +55,7 @@ class StudentCalendar
         $fundOpen = DB::table('bank_accounts')->where('student_id', $user->id)->where('is_open_emergency_account', 1)->exists();
         $donating = \App\Services\DonationService::active($user->id) !== null;
         $missionsDone = Missions::doneMonths((int) $user->id);
+        $more = MoreTime::of((int) $user->id);
 
         return $events
             ->map(function ($event) {
@@ -64,7 +65,7 @@ class StudentCalendar
                 return (object) ['event' => $event, 'start' => $start, 'last' => $end && $end->gt($start) ? $end->subDay() : $start->copy()];
             })
             ->groupBy(fn ($e) => $e->event->title . '|' . $e->last->toDateString())
-            ->map(function ($copies) use ($completions, $fundOpen, $donating, $user, $missionsDone, $finished) {
+            ->map(function ($copies) use ($completions, $fundOpen, $donating, $user, $missionsDone, $finished, $more) {
                 $first = $copies->first();
                 $ids = $copies->map(fn ($e) => (int) $e->event->id)->all();
                 $doneAt = $completions
@@ -81,7 +82,8 @@ class StudentCalendar
                     'required' => str_starts_with(strtolower((string) $first->event->position), 'requir'),
                     'mission' => $doneAt ? null : $mission,
                     'start' => $first->start->toDateString(),
-                    'last' => $first->last->toDateString(),
+                    // later than the class's, if the tutor gave them more time
+                    'last' => $more->last($first->event),
                     'done' => $doneAt !== null || array_intersect($ids, $finished) || ($first->event->title === 'Emergency Fund' && $fundOpen)
                         || ($first->event->title === \App\Services\DonationService::ACTIVITY && $donating),
                     'done_on' => $doneAt ? Carbon::parse($doneAt)->toDateString() : null,

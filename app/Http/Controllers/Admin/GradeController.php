@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Grade;
 use App\Models\GradeLevel;
+use App\Support\ClassLabel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -29,12 +30,10 @@ class GradeController extends Controller
     {
         $sid = session('selected_school');
         if ($sid === null) {
-            return redirect()->route('admin.dashboard')->with('error', 'Select a school first - use the banner at the top of the page.');
+            return redirect()->route('admin.dashboard')->with('error', 'Choose a school first, at the top of the page.');
         }
 
-        $grades = $this->schoolScoped(Grade::with(['level', 'classes']))
-            ->orderBy('name')
-            ->get();
+        $grades = ClassLabel::inOrder($this->schoolScoped(Grade::with(['level', 'classes']))->get());
 
         // Levels are a fixed global set (Rookie/Intermediate/Advance/Advance
         // Economist), same for every school - only which Level a given
@@ -52,7 +51,7 @@ class GradeController extends Controller
     {
         $sid = session('selected_school');
         if ($sid === null) {
-            return redirect()->route('admin.dashboard')->with('error', 'Select a school first - use the banner at the top of the page.');
+            return redirect()->route('admin.dashboard')->with('error', 'Choose a school first, at the top of the page.');
         }
         $data = $request->validate([
             'grades' => ['required', 'array'],
@@ -76,7 +75,7 @@ class GradeController extends Controller
     {
         $sid = session('selected_school');
         if ($sid === null) {
-            return redirect()->route('admin.dashboard')->with('error', 'Select a school first - use the banner at the top of the page.');
+            return redirect()->route('admin.dashboard')->with('error', 'Choose a school first, at the top of the page.');
         }
 
         $request->validate([

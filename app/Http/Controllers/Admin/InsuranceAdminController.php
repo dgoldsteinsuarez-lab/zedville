@@ -24,7 +24,7 @@ class InsuranceAdminController extends Controller
             ->when($ids !== null, fn ($q) => $q->whereIn('user_id', $ids))
             ->latest('started_on')->get();
         $students = \App\Models\User::whereIn('id', $policies->pluck('user_id'))->get(['id', 'name', 'nickname', 'grade'])->keyBy('id');
-        $classes = SchoolClass::whereIn('id', $students->pluck('grade')->filter())->pluck('name', 'id');
+        $classes = SchoolClass::with('grade:id,name')->whereIn('id', $students->pluck('grade')->filter())->get()->pluck('full_name', 'id');
         $premiums = Transaction1::whereIn('user_id', $policies->pluck('user_id'))->where('description', InsuranceService::LINE)
             ->selectRaw('user_id, SUM(amount) as total')->groupBy('user_id')->pluck('total', 'user_id');
 

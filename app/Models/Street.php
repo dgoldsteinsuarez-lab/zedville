@@ -16,7 +16,7 @@ class Street extends Model
 
     /**
      * The bio in the student's language (lang/<code>/streets.php). English
-     * shows the database text, so edits made in Admin > City Map show
+     * shows the database text, so edits made in Admin > City and shops > City Map show
      * straight away; the other languages fall back to it when untranslated.
      */
     public function getLocalizedBioAttribute(): string

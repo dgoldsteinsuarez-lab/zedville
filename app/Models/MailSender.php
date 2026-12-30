@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 
 /**
  * The mailbox Zedville's own e-mails go out from: so far only the link to choose a new password (Daniel, 2026-12-26).
- * The Super Admin connects it in Admin > Users > E-mails; its password is kept encrypted and never shown. Until then
+ * The Super Admin connects it in Admin > E-mails > The mailbox; its password is kept encrypted and never shown. Until then
  * Zedville sends no e-mails, and a student who has forgotten the password asks the tutor (App\Models\PasswordHelp).
  */
 class MailSender extends Model

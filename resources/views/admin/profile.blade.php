@@ -3,9 +3,6 @@
 @section('title', 'Profile')
 
 @section('content')
-    <div class="adminHeading">
-        <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">Profile</h1>
-    </div>
     @if(session('success'))
         <div class="alert alert-success mb-4">{{ session('success') }}</div>
     @endif

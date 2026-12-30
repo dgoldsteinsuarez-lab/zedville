@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
 
 /**
- * Admin > Every level > Poster room: Zedville's own posters (App\Support\Posters), which change by themselves every
+ * Admin > City and shops > Poster room: Zedville's own posters (App\Support\Posters), which change by themselves every
  * month (App\Services\PosterWall) and can be taken down one by one, and the pictures an admin hangs there.
  */
 class RoomPosterController extends Controller
@@ -58,7 +58,7 @@ class RoomPosterController extends Controller
             RoomPoster::findOrFail($data['id'])->update(['active' => $on]);
         }
 
-        return back()->with('success', $on ? 'The poster hangs again.' : 'The poster is taken down. You can hang it again whenever you want.');
+        return back()->withFragment(!empty($data['key']) ? 'all' : '')->with('success', $on ? 'The poster hangs again.' : 'The poster is taken down. You can hang it again whenever you want.');
     }
 
     public function storePoster(Request $request)

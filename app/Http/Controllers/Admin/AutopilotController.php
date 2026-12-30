@@ -9,6 +9,7 @@ use App\Models\SchoolClass;
 use App\Models\User;
 use App\Services\AutopilotService;
 use App\Services\SpendingAutomation;
+use App\Support\ClassLabel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -46,7 +47,7 @@ class AutopilotController extends Controller
     private function scopedGrades()
     {
         $user = Auth::user();
-        $q = Grade::query()->orderBy('name');
+        $q = Grade::query();
 
         if ($user->isSuperAdmin()) {
             return session('selected_school') ? $q->where('sid', session('selected_school')) : $q;
@@ -61,7 +62,7 @@ class AutopilotController extends Controller
     public function index()
     {
         $students = $this->scopedStudents()->orderBy('name')->get(['id', 'name', 'nickname', 'grade']);
-        $grades = $this->scopedGrades()->withCount('classes')->get();
+        $grades = ClassLabel::inOrder($this->scopedGrades()->withCount('classes')->get());
 
         $periods = AutopilotPeriod::with(['student:id,name,nickname', 'creator:id,nickname', 'grade:id,name'])
             ->whereIn('student_id', $students->pluck('id'))
@@ -97,7 +98,7 @@ class AutopilotController extends Controller
             'reason' => ['required', 'string', 'min:5', 'max:1000'],
         ], [
             'start_date.after_or_equal' => 'Autopilot can start at most ' . AutopilotService::MAX_MONTHS_BACK
-                . ' months back: the earliest start date is ' . $earliest->toDateString() . '.',
+                . ' months back: the earliest start date is ' . $earliest->format('j M Y') . '.',
         ]);
 
         $period = [

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Http\Controllers\Admin\EngagementActivityController;
 use App\Models\EasyActivity;
 use App\Support\CalendarTitle;
+use App\Support\Learning;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -39,15 +40,15 @@ class CalendarSync
         EngagementActivityController::SUBSTITUTE_GOODS_TITLE => EngagementActivityController::SUBSTITUTE_GOODS,
     ];
 
-    /** Titles another screen gives its events (CalendarTitle's prefixes). */
-    private const PREFIXED = '/^(task|library|exam|easy|referendum|game|maths|graphs)-/';
+    /** Titles another screen gives its events (CalendarTitle's prefixes); the games, the lessons and the visits, App\Support\Learning knows. */
+    private const PREFIXED = '/^(task|library|exam|easy|referendum)-/';
 
     /** Whether the calendar itself added it: a notice, which nobody can complete. */
     public static function isNotice(object $event): bool
     {
         $title = (string) $event->title;
 
-        return !CalendarTitle::builtIn($title) && !preg_match(self::PREFIXED, $title);
+        return !CalendarTitle::builtIn($title) && !preg_match(self::PREFIXED, $title) && !Learning::is($title);
     }
 
     /**
@@ -140,6 +141,18 @@ class CalendarSync
             DB::table('finhero_activity_registry')->where('id', $what->id)->delete();
         }
         self::current((string) $event->title, $classIds)->delete();
+    }
+
+    /** The classes a change of an event reaches: its own, or every class of the grade or the school it is set for. @return int[] */
+    public static function reaches(object $event): array
+    {
+        [$kind, $what, $classIds] = self::source($event) ?? [null, null, []];
+
+        return match (true) {
+            $kind === 'referendum' => ReferendumActivity::classIds($what),
+            $kind === 'finhero' => $classIds,
+            default => (int) $event->classId ? [(int) $event->classId] : [],
+        };
     }
 
     /** For the calendar: the grade an event's activity is set for as a whole, if it is ("the school", for a referendum of all of it). */

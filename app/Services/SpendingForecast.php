@@ -143,7 +143,7 @@ class SpendingForecast
             return null;
         }
 
-        return $class->name . ': ' . ($bothHigh ? 'High Spending 4 and a High Spending activity in the same month' : 'what it has this month')
+        return $class->short_name . ': ' . ($bothHigh ? 'High Spending 4 and a High Spending activity in the same month' : 'what it has this month')
             . ' take a student to about ' . floor($month['share'] * 100) . '% of the salary. Whoever shops more than usual can\'t pay it all'
             . ($bothHigh ? ': change one of the two to Low.' : ': take something off.');
     }

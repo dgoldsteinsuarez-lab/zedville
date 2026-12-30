@@ -6,15 +6,14 @@
 {{-- The mailbox Zedville sends the link of a forgotten password from (App\Models\MailSender; Daniel, 2026-12-26). It is only
      connected if a test message goes out with it, and its password is never shown again. --}}
 <style>
-    .zms { max-width: 1000px; } .zms p, .zms li { line-height: 1.55; }
+    .container-fluid.zms { max-width: 1000px; margin-left: 0; } .zms p, .zms li { line-height: 1.55; }
     .zms-state { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 14px 18px; border-radius: 14px; font-size: 15px; margin-bottom: 20px; }
     .zms-state.is-on { background: #E3F7EE; color: #04553F; } .zms-state.is-off { background: #FFF3DC; color: #6B3D00; }
     .zms-state form { margin-left: auto; }
     .zms ol { padding-left: 20px; list-style: decimal; margin: 0; } .zms ol li { margin-bottom: 8px; }
 </style>
 <div class="container-fluid zms">
-    <h2 class="mb-1">E-mails</h2>
-    <p class="text-muted mb-3">Whoever forgets the password gets a link by e-mail to choose a new one, and the school has nothing to do. Connect the mailbox it is sent from once, for every school.</p>
+    <p>With it, whoever forgets the password gets a link by e-mail to choose a new one, and the school has nothing to do.</p>
 
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
 

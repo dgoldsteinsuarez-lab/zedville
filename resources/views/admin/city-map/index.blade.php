@@ -4,8 +4,6 @@
 
 @section('content')
 <div class="container-fluid">
-    <h2 class="mb-4">City Map</h2>
-
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
@@ -14,58 +12,49 @@
     @endif
 
     <div class="card mb-4">
-        <div class="card-header"><strong>City Map Image</strong></div>
+        <div class="card-header d-flex justify-content-between align-items-center gap-3">
+            <strong>Streets</strong>
+            <a href="{{ route('admin.city-map.streets') }}" class="btn btn-sm btn-primary">Open the streets</a>
+        </div>
         <div class="card-body">
-            <p class="text-muted small">
-                One shared image used by every school/Grade's City Map page. Upload the exported render from
-                your 3D model here - an angled/isometric view works best so each building stays recognizable
-                (a straight top-down view loses the architecture).
-            </p>
-
-            @if ($setting->image)
-                <img src="{{ asset('uploads/city/' . $setting->image) }}" class="img-fluid mb-3 rounded border" style="max-height: 320px;">
-            @else
-                <div class="alert alert-warning">No image uploaded yet - the student-facing City Map page shows a placeholder until one is set.</div>
-            @endif
-
-            <form method="POST" action="{{ route('admin.city-map.upload') }}" enctype="multipart/form-data">
-                @csrf
-                <div class="mb-3">
-                    <input type="file" name="image" accept="image/*" class="form-control" required>
-                </div>
-                <button type="submit" class="btn btn-primary">Upload</button>
-            </form>
+            <p class="mb-0">Each street has the name of an economist. The students read who it was when they press the street on their map: here you can change the name and the text.</p>
         </div>
     </div>
 
     <div class="card mb-4">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <strong>Streets</strong>
-            <a href="{{ route('admin.city-map.streets') }}" class="btn btn-sm btn-primary">Manage Streets</a>
-        </div>
-        <div class="card-body">
-            <p class="text-muted small mb-0">Edit the name or economist bio shown when a student clicks a street plaque on the City Map.</p>
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="card-header"><strong>Addresses by Grade</strong></div>
+        <div class="card-header"><strong>Where the students live</strong></div>
         <div class="card-body p-0">
-            <table class="table mb-0">
+            <table class="table mb-0 align-middle">
                 <thead><tr><th>Grade</th><th>School</th><th></th></tr></thead>
                 <tbody>
                     @forelse ($grades as $grade)
                         <tr>
                             <td>{{ $grade->name }}</td>
-                            <td>{{ $grade->sid }}</td>
-                            <td><a href="{{ route('admin.city-map.addresses', $grade->id) }}" class="btn btn-sm btn-outline-secondary">View addresses</a></td>
+                            <td>{{ $schools->get($grade->sid, 'Every school') }}</td>
+                            <td class="text-end"><a href="{{ route('admin.city-map.addresses', $grade->id) }}" class="btn btn-sm btn-outline-primary">See the addresses</a></td>
                         </tr>
                     @empty
-                        <tr><td colspan="3" class="text-muted p-3">No Grades yet.</td></tr>
+                        <tr><td colspan="3" class="text-muted p-3">No grades yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
     </div>
+
+    {{-- the students' map is drawn by Zedville (education/city/index) since it has its districts: no page shows this picture --}}
+    <details class="zv-how" @if ($errors->any()) open @endif>
+        <summary>A picture of the map</summary>
+        <div>
+            <p>You don’t need one: Zedville draws the map that the students see. A picture that you upload is kept here, but no page of the students shows it.</p>
+            @if ($setting->image)
+                <img src="{{ asset('uploads/city/' . $setting->image) }}" alt="The picture that is kept" class="img-fluid mb-3 rounded border" style="max-height: 320px;">
+            @endif
+            <form method="POST" action="{{ route('admin.city-map.upload') }}" enctype="multipart/form-data" class="d-flex flex-wrap gap-2 align-items-center">
+                @csrf
+                <input type="file" name="image" accept="image/*" class="form-control w-auto" aria-label="Picture" required>
+                <button type="submit" class="btn btn-outline-primary">Upload</button>
+            </form>
+        </div>
+    </details>
 </div>
 @endsection

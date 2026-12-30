@@ -7,6 +7,7 @@ use App\Models\GradeLevel;
 use App\Models\SchoolClass;
 use App\Models\User;
 use App\Services\IntermediateClassService;
+use App\Support\ClassLabel;
 use App\Support\Level;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -26,10 +27,9 @@ class IntermediateSetupController extends Controller
         $sid = $this->school();
         $intermediate = GradeLevel::where('sort_order', Level::INTERMEDIATE)->value('id');
 
-        $classes = SchoolClass::with('grade')
+        $classes = ClassLabel::inOrder(SchoolClass::with('grade')
             ->when($sid, fn ($q) => $q->where('sid', $sid))
-            ->whereHas('grade', fn ($g) => $g->where('grade_level_id', $intermediate))
-            ->orderBy('name')->get()
+            ->whereHas('grade', fn ($g) => $g->where('grade_level_id', $intermediate))->get())
             ->each(function (SchoolClass $class) {
                 $class->level_start = IntermediateClassService::start($class);
                 $class->level_month = IntermediateClassService::month($class);
@@ -49,7 +49,7 @@ class IntermediateSetupController extends Controller
         $class->intermediate_started_on = Carbon::createFromFormat('!Y-m', $data['intermediate_started_on']);
         $class->save();
 
-        return back()->with('success', $class->name . ' started the Intermediate in ' . $class->intermediate_started_on->format('F Y') . '.');
+        return back()->with('success', $class->full_name . ' started the Intermediate in ' . $class->intermediate_started_on->format('F Y') . '.');
     }
 
     /** The school being managed; a school admin's own. */

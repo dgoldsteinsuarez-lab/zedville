@@ -213,14 +213,22 @@ class EFDController extends Controller
             ->first();
         // On the board only while it runs, with its days left (Daniel, 2026-11-03:
         // "reset all the activities that is showing when the deadline already ended").
-        $running = fn ($row) => $row && Deadline::running($row->start_date, $row->end_date) ? $row : null;
-        $mbaPosition = $running($mbaPosition);
-        $emmfundPosition = $running($emmfundPosition);
+        // The last day is the student's own, if their tutor gave them more time (App\Support\MoreTime).
+        $more = \App\Support\MoreTime::of((int) $user->id);
+        $running = function ($row, string $title) use ($more) {
+            if ($row) {
+                $row->end_date = $more->until($title, $row->end_date);
+            }
+
+            return $row && Deadline::running($row->start_date, $row->end_date) ? $row : null;
+        };
+        $mbaPosition = $running($mbaPosition, 'Needs, Wants & Savings Match');
+        $emmfundPosition = $running($emmfundPosition, 'Emergency Fund');
         // «Resuelve tu imprevisto», the student's own, Required, with its 30 days (App\Services\EmergencyService)
         $emergency = \App\Services\EmergencyService::open($user->id);
         // the monthly donation (Daniel, 2026-11-08): on the board until the standing order is set up
         $donationPosition = \App\Services\DonationService::active($user->id) ? null : $running(DB::table('mba_position')
-            ->where('activity_key', \App\Services\DonationService::KEY)->where('sid', $user->sid)->where('cid', $user->grade)->first());
+            ->where('activity_key', \App\Services\DonationService::KEY)->where('sid', $user->sid)->where('cid', $user->grade)->first(), \App\Services\DonationService::ACTIVITY);
         // whoever has it set up: the month's cause, to move it there if they like (2026-12-22)
         $donationInvitation = \App\Services\DonationService::invitation($user);
         //Check Event Avilable or not
@@ -228,14 +236,14 @@ class EFDController extends Controller
         $hasHBAActivity = DB::table('calendar_events')
             ->where('activitys', 1)
             ->where('classId', $user->grade) // ✅ class filter
-            ->whereDate('end', '>=', $today)   // ✅ not expired
+            ->where(fn ($q) => $q->whereDate('end', '>=', $today)->orWhereIn('id', $more->open()))   // ✅ not expired
             ->exists();
         $hbaPosition = null;
         $lbaPosition = null;
         if ($hasHBAActivity) {
             // and the Low Spending one (Daniel, 2026-10-31)
             $lbaPosition = $running(DB::table('mba_position')->where('activity_key', 'lba_position')
-                ->where('sid', $user->sid)->where('cid', $user->grade)->first());
+                ->where('sid', $user->sid)->where('cid', $user->grade)->first(), \App\Models\Activity::SLOTS['low'][1]);
             //Check Event Avilable or not
             $hbaPosition = $running(DB::table('mba_position')
                 //->where('user_id', Auth::id())
@@ -243,7 +251,7 @@ class EFDController extends Controller
                 ->where('activity_key', 'hba_position')
                 ->where('sid', $user->sid)
                 ->where('cid', $user->grade)
-                ->first());
+                ->first(), \App\Models\Activity::SLOTS['high'][1]);
         }
         $bankAccount = BankAccount::where('student_id', $user->id)->first();
         $isBankAccountOpen = $bankAccount !== null;
@@ -279,7 +287,7 @@ class EFDController extends Controller
             ->where('is_active', 1)
             ->orderBy('id', 'ASC')
             ->get()
-            ->filter(fn ($task) => Deadline::running($task->start_date, $task->end_date))
+            ->filter(fn ($task) => $running($task, 'task-' . $task->activity_name))
             ->values();
         // Daniel, 2026-10-21: "5. do it" - FinHero Library activities were
         // never read here at all before (only type='task' was), so an
@@ -297,7 +305,7 @@ class EFDController extends Controller
             ->where('is_active', 1)
             ->orderBy('id', 'ASC')
             ->get()
-            ->filter(fn ($library) => Deadline::running($library->start_date, $library->end_date))
+            ->filter(fn ($library) => $running($library, 'library-' . $library->activity_name))
             ->values();
         //Complease activity
         $completedActivities = DB::table('activity_completions')

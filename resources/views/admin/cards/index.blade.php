@@ -6,14 +6,14 @@
      (App\Services\CreditCardService), with what they owe and how they pay. Read-only. --}}
 @section('content')
 <div class="container-fluid">
-    <h2 class="mb-2">Credit Cards</h2>
-    <p class="text-muted">
-        From the Advance on (Level features: it can be switched on for another level), students can ask for a credit card in
-        the bank's Credit card tab and pay with it in the City Mall and the spending activities' shops. Limit {{ number_format($rules['limit'], 2) }} Ƶ. Each month's purchases make a
-        statement, paid on the 7th with the bills as the student chose: all of it (free), the minimum ({{ $rules['min'] }} %, at
-        least {{ number_format($rules['floor'], 2) }} Ƶ) or a fixed amount; what is deferred pays {{ $rules['tae'] }} % APR. A statement
-        not paid by the end of its month is taken anyway, into overdraft. Nothing to do here.
-    </p>
+    <p>There is nothing to do here: it all happens by itself.</p>
+    <details class="zv-how"><summary>How the credit card works</summary>
+        <p>From the Advance on (<strong>{{ \App\Support\AdminMap::name('features') }}</strong> can switch it on for another level), students can ask for a credit card in
+            the bank's Credit card tab and pay with it in the City Mall and in the shops of the spending activities. Its limit is {{ number_format($rules['limit'], 2) }} Ƶ.</p>
+        <p>Each month's purchases make a statement, paid on the 7th with the bills as the student chose: all of it (free), the minimum ({{ $rules['min'] }} %, at
+            least {{ number_format($rules['floor'], 2) }} Ƶ) or a fixed amount; what is deferred pays {{ $rules['tae'] }} % APR. A statement
+            not paid by the end of its month is taken anyway, into overdraft.</p>
+    </details>
 
     <div class="card">
         <div class="card-body table-responsive">

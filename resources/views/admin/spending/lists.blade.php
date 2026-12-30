@@ -8,15 +8,14 @@
     $byShop = $products->groupBy('type');
 @endphp
 <div class="container-fluid">
-    <h2 class="mb-1 d-flex align-items-center gap-2">Spending Activity: shopping lists @include('admin.partials.level-badge')</h2>
-    <p class="text-muted">
-        Each activity is a short shopping list with a budget. Students buy what is on it - nothing else - and stay within the budget;
-        something off the list is refused with the reason. A line asks for a number of products: from a food group (Supermarket), from a few
-        products you name (one shop), or anything from one shop. The same product may count more than once (e.g. two of the same fruit).
-        A <strong>food list</strong>'s budget leaves room for what students choose: it is at least {{ \App\Services\ShoppingList::ROOM * 100 }}% of the
-        way from the cheapest basket to the dearest one (rounded up to Ƶ 5) - a lower budget is raised when you save. Assign activities to
-        classes in <a href="{{ url('admin/education/spending-activity') }}">Assign to classes</a>.
-    </p>
+    <p>To give one of these lists to a class, open <a href="{{ url('admin/education/spending-activity') }}">{{ \App\Support\AdminMap::name('spending') }}</a>.</p>
+    <details class="zv-how"><summary>How a list works</summary>
+        <p>Each activity is a short shopping list with a budget. Students buy what is on it - nothing else - and stay within the budget;
+            something off the list is refused with the reason. A line asks for a number of products: from a food group (Supermarket), from a few
+            products you name (one shop), or anything from one shop. The same product may count more than once (e.g. two of the same fruit).</p>
+        <p>A <strong>food list</strong>'s budget leaves room for what students choose: it is at least {{ \App\Services\ShoppingList::ROOM * 100 }}% of the
+            way from the cheapest basket to the dearest one (rounded up to Ƶ 5) - a lower budget is raised when you save.</p>
+    </details>
 
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())
@@ -30,26 +29,23 @@
             $formId = $isNew ? 'new' : $activity->id;
         @endphp
         <div class="card mb-3">
-            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <div>
+            <div class="card-header d-flex justify-content-between align-items-start gap-3">
+                <div style="min-width: 0; line-height: 1.5">
                     @if ($isNew)
                         <strong>+ New activity</strong>
                     @else
-                        <span class="badge {{ $activity->type === 'low' ? 'bg-info text-dark' : 'bg-danger' }}">{{ $activity->type === 'low' ? 'Low' : 'High' }} Spending</span>
-                        <strong>{{ $activity->number }}. {{ $activity->title }}</strong>
-                        <span class="text-muted small ms-2">{{ str_replace(',', ', ', $activity->shop) }} → {{ $activity->destination }}</span>
-                        <span class="badge bg-light text-dark border ms-1">{{ \App\Support\AdminLevel::names($activity->levels) }}</span>
+                        @php $lines = \App\Services\ShoppingList::lines($activity); $range = \App\Services\ShoppingList::range($lines); @endphp
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <span class="zv-tag {{ $activity->type === 'low' ? 'zv-tag--blue' : 'zv-tag--red' }}">{{ $activity->type === 'low' ? 'Low' : 'High' }} Spending</span>
+                            <strong>{{ $activity->number }}. {{ $activity->title }}</strong>
+                            <span class="zv-tag zv-tag--amber">Budget Ƶ {{ number_format($activity->budget, 2) }}</span>
+                            <span class="zv-tag">{{ \App\Support\AdminLevel::names($activity->levels) }}</span>
+                        </div>
+                        <div class="mt-1">{{ collect($lines)->map(fn ($l) => \App\Services\ShoppingList::label($l))->implode(' · ') }}</div>
+                        <div class="small text-muted" title="What the list costs bought all at the cheapest and all at the dearest">{{ str_replace(',', ', ', $activity->shop) }} → {{ $activity->destination }} · the list costs Ƶ {{ number_format($range['min'], 2) }}–{{ number_format($range['max'], 2) }} · suggested budget Ƶ {{ number_format(\App\Services\ShoppingList::suggestedBudget($lines), 0) }}</div>
                     @endif
                 </div>
-                <div class="d-flex align-items-center gap-3">
-                    @unless ($isNew)
-                        @php $range = \App\Services\ShoppingList::range(\App\Services\ShoppingList::lines($activity)); @endphp
-                        <span class="badge bg-warning text-dark">Budget Ƶ {{ number_format($activity->budget, 2) }}</span>
-                        <span class="small text-muted" title="What the list costs bought all at the cheapest and all at the dearest">list costs Ƶ {{ number_format($range['min'], 2) }}–{{ number_format($range['max'], 2) }} · suggested budget Ƶ {{ number_format(\App\Services\ShoppingList::suggestedBudget(\App\Services\ShoppingList::lines($activity)), 0) }}</span>
-                        <span class="small">{{ collect(\App\Services\ShoppingList::lines($activity))->map(fn ($l) => \App\Services\ShoppingList::label($l))->implode(' · ') }}</span>
-                    @endunless
-                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#list-{{ $formId }}">{{ $isNew ? 'Create' : 'Edit' }}</button>
-                </div>
+                <button class="btn btn-sm btn-outline-primary flex-shrink-0" type="button" data-bs-toggle="collapse" data-bs-target="#list-{{ $formId }}">{{ $isNew ? 'Create' : 'Change' }}</button>
             </div>
             <div class="collapse" id="list-{{ $formId }}">
                 <form method="POST" action="{{ $isNew ? route('admin.spending.lists.store') : route('admin.spending.lists.update', $activity) }}" class="card-body">

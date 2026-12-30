@@ -85,7 +85,7 @@ class ExamSessionTest extends TestCase
         $this->actingAs($tutor)->get(route('admin.exam-results.classes', $this->exam))->assertOk()
             ->assertSee($class->name)->assertSee('Not opened')->assertDontSee($otherClassStudent->classname ?? 'never-there');
         $this->actingAs($tutor)->post(route('admin.exam-results.open', [$this->exam, $class]), ['exam_date' => today()->toDateString(), 'password' => 'ZED42K'])
-            ->assertSessionHas('success', 'Year Exam is open for ' . $class->name . ' on ' . today()->format('d M Y') . ' with the password ZED42K.');
+            ->assertSessionHas('success', 'Year Exam is open for ' . $class->full_name . ' on ' . today()->format('d M Y') . ' with the password ZED42K.');
 
         // the other class isn't open; this one asks for the password
         $this->actingAs($otherClassStudent)->get(route('academy.item', $this->exam))->assertSee('This exam is not open');

@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
  * de votar, elija entre dos opciones, tanto para el sí y para el no, cuál podría ser la consecuencia").
  *
  * It is on the class's calendar while it can be voted on, Optional or Required as the class has it
- * (classes.referendum_as, Admin > City Hall > Civic Chamber Referendums) or as it was changed on the Admin
+ * (classes.referendum_as, Admin > City Hall > Referendums) or as it was changed on the Admin
  * calendar (referendums.activity_as), and it is done once the student has voted and said what could happen. It
  * follows the referendum: opened, moved, closed or taken out, its event goes along. It counts in the month it
  * ends in: one that opens in the last days of a month and stays open the next is the next month's activity, also
@@ -73,6 +73,12 @@ class ReferendumActivity
             ->when(!$referendum->class_id && $referendum->grade_id, fn ($q) => $q->where('grade_id', $referendum->grade_id))
             ->when(!$referendum->class_id && !$referendum->grade_id, fn ($q) => $q->where('sid', $referendum->sid))
             ->get();
+    }
+
+    /** @return int[] the classes that vote on it */
+    public static function classIds(Referendum $referendum): array
+    {
+        return self::classes($referendum)->pluck('id')->map(fn ($id) => (int) $id)->all();
     }
 
     /** Its events: the ones with its title that end from its first day on (a question can come back years later). */

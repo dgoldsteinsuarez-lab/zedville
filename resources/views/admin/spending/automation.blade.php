@@ -47,23 +47,23 @@
     .za-task { background: #E0ECFF; color: #1E3A8A; } .za-library { background: #EDE7FB; color: #4C2A92; } .za-learn { background: #D5F3F6; color: #0B5560; } .za-pisa { background: #FFE3EA; color: #9B1C47; } .za-class { background: #DFF5EC; color: #075E45; } .za-mission { background: #FFF1DC; color: #8A4B06; } .za-gone { background: #ECEFEE; color: #4A5753; } .za-spend { border: 1px dashed #8FA39B; color: #42514C; } .za-ref { background: #F3E3D3; color: #6B3A0A; } a.za-ref:hover { color: #6B3A0A; text-decoration: underline; }
     .za-also td { border-top: 0; padding-top: 0; } .za-group { display: flex; gap: 10px; align-items: baseline; } .za-group > b { flex: 0 0 70px; font-size: 13px; color: #42514C; } .za-group > div { flex: 1; min-height: 27px; }
     .za-look { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; } .za-look a { padding: 6px 14px; border: 1px solid #B9C9C3; border-radius: 99px; background: #fff; color: #33443E; } .za-look a:hover { border-color: #016950; color: #016950; } .za-look a.is-on { background: #016950; border-color: #016950; color: #fff; } .za-look b { margin-right: 4px; } #look { scroll-margin-top: 90px; }
+    .za-part { margin-bottom: 24px; } .bodyContent .za-part > summary { background: #F7F8F8; } .za-part[open] > summary { border-radius: 12px 12px 0 0; }
     .za-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .za-months .za-add select { max-width: 340px; }
 </style>
 <div class="container-fluid">
-    <h2 class="mb-1 d-flex align-items-center gap-2">Automation @include('admin.partials.level-badge')</h2>
-    <p class="text-muted mb-2 za-foot">Give a grade or a class a plan once and every month it gets everything by itself: its Spending activity, Spending 4 and Monthly Donation, and its Library module, FinHero tasks, Match and Zedville missions.</p>
-    <details class="mb-4"><summary class="za-how">How it works</summary>
-    <ul class="text-muted za-list mt-2 mb-0">
+    <details class="zv-how"><summary>How it works</summary>
+    <p>A plan is a school year. Every month the class gets its Spending activity, its Spending 4 and its Monthly Donation, and its Library module, FinHero tasks, Match and Zedville missions.</p>
+    <ul class="za-list">
         <li><strong>On the 1st of each month</strong> the class gets that month's activities for the whole month, on its calendar too: some Required, some Optional. It goes on until the school's last month.</li>
-        <li><strong>Holidays:</strong> put the school's once, just below. In those days nothing is given, nobody is fined and the students see them on their calendar. A month with hardly any class days is skipped, and the plan goes on in the next one. For one grade or one student who is away alone, use <a href="{{ route('admin.autopilot.index') }}">Autopilot</a>.</li>
+        <li><strong>Holidays:</strong> put the school's once, just below. In those days nothing is given, nobody is fined and the students see them on their calendar. A month with hardly any class days is skipped, and the plan goes on in the next one. For one grade or one student who is away alone, use <a href="{{ route('admin.autopilot.index') }}">{{ \App\Support\AdminMap::name('autopilot') }}</a>.</li>
         <li><strong>For 30, 45 or 60 minutes a month,</strong> in one, two or three visits. Each visit has something to play or to do, not only to study. With more than one visit, each visit’s activities open a week after the last one’s, and all of them can be done until the end of the month.</li>
         @if (count($courses) > 1)<li><strong>PISA:</strong> a class that is a Rookie for two years does the first year and then the second one, with PISA; a class that is a Rookie for only one year has PISA from the second month on.</li>@endif
         <li><strong>Language School:</strong> some months have a conversation about money, Optional. A class that reads in simple words, or in the hybrid version, has one as Required every three months. If you change the class’s language level, its next months change too.</li>
         <li><strong>Little money left in the account:</strong> of the Spending activity, Spending 4 and the donation, two a month at most, so there is time to learn from the others. A donation goes on by itself once it is set up.</li>
         <li><strong>By grade:</strong> give the plan to a whole grade, and change its months for the whole grade or for only one class. The plan itself never changes, nor do the other grades. If the classes of a grade have different language levels, each keeps the conversations of its own level, except in this month and in the months you changed.</li>
         <li><strong>Nothing is repeated:</strong> the three plans have different Spending activities, so a class can do another plan each year. The other activities are the same in the three.</li>
-        <li><strong>Referendums open by themselves,</strong> three a year, with or without a plan. Each class has them as an Optional or a Required activity, or only as a vote: choose it in <a href="{{ route('admin.referendum.index') }}">City Hall &gt; Civic Chamber Referendums</a>.</li>
-        <li><strong>Exams are not included:</strong> open them in <a href="{{ route('admin.exam-results.index') }}">Exam Results</a> when you want them.</li>
+        <li><strong>Referendums open by themselves,</strong> three a year, with or without a plan. Each class has them as an Optional or a Required activity, or only as a vote: choose it in <a href="{{ route('admin.referendum.index') }}">{{ \App\Support\AdminMap::name('referendums') }}</a>.</li>
+        <li><strong>Exams are not included:</strong> open them in <a href="{{ route('admin.exam-results.index') }}">{{ \App\Support\AdminMap::name('exams') }}</a> when you want them.</li>
     </ul></details>
 
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
@@ -77,17 +77,28 @@
         <div class="alert alert-info">The automation is for Junior and Rookie. From the Intermediate on, Spending 4 is optional and what isn't spent is for savings.</div>
     @else
     @if ($schools->isNotEmpty())
-    <div class="card mb-4">
-        <div class="card-header"><strong>1. The school year and its holidays</strong> <span class="text-muted">For the whole school, a Grade or a class. A plan follows them: change them here and its months are shared out again.</span></div>
-        <div class="card-body">@foreach ($schools as $school)@include('admin.partials.school-calendar')@endforeach</div>
-    </div>
+    {{-- a row that opens, with what it says now; open while the school year is missing (2026-12-30) --}}
+    @php
+        $years = \App\Models\SchoolMonthSetting::whereIn('school_id', $schools->pluck('id'))->get()->keyBy('school_id');
+        $missing = $schools->filter(fn ($school) => !optional($years->get($school->id))->start_month || !$years->get($school->id)->end_month);
+        $inWords = fn ($month) => date('F', mktime(0, 0, 0, (int) $month, 1));
+        $soon = $schools->count() === 1 ? \App\Services\SchoolCalendar::holidays($schools->first()->id, now(), now()->addYear())->count() : 0;
+    @endphp
+    <details class="zv-fold za-part" id="za-year" @if ($missing->isNotEmpty()) open @endif>
+        <summary><strong>1. The school year and its holidays</strong>
+            <span class="zv-fold-say">{{ $missing->isNotEmpty() ? 'choose its months' : ($schools->count() === 1 ? $inWords($years->get($schools->first()->id)->start_month) . ' to ' . $inWords($years->get($schools->first()->id)->end_month) . ' · ' . ($soon ?: 'no') . ' ' . \Illuminate\Support\Str::plural('holiday', $soon) . ' to come' : $schools->count() . ' schools') }}</span></summary>
+        <div class="zv-fold-in">
+            <p>For the whole school, a Grade or a class. A plan follows them: change them here and its months are shared out again.</p>
+            @foreach ($schools as $school)@include('admin.partials.school-calendar')@endforeach
+        </div>
+    </details>
     @endif
 
     <div class="card mb-4">
         <div class="card-header"><strong>2. Give a grade or a class a plan</strong></div>
         <div class="card-body">
             @if ($classes->isEmpty())
-                <p class="mb-0 text-muted">There are no classes at this level yet.</p>
+                <p class="mb-0 text-muted">When there is a class of this level, give it its plan here.</p>
             @else
             <form method="POST" action="{{ route('admin.spending.automation.store') }}" class="row g-3 align-items-end" id="za-on">
                 @csrf
@@ -202,14 +213,14 @@
                             @if (($grade = $grades[$class->grade_id])->count() > 1)
                                 @php $rest = $grade->where('id', '!=', $class->id)->pluck('name')->implode(', '); @endphp
                                 <button class="btn btn-primary" form="za-save-{{ $class->id }}" name="for" value="grade" onclick="return confirm({{ Js::from($rest . ($grade->count() > 2 ? ' get these same months too, in place of their own.' : ' gets these same months too, in place of its own.') . ' Go on?') }})">Save for all of {{ $class->grade->name }} ({{ $grade->pluck('name')->implode(', ') }})</button>
-                                <button class="btn btn-outline-primary" form="za-save-{{ $class->id }}" name="for" value="class">Save only for {{ $class->name }}</button>
+                                <button class="btn btn-outline-primary" form="za-save-{{ $class->id }}" name="for" value="class">Save only for {{ $class->short_name }}</button>
                             @else
                                 <button class="btn btn-primary" form="za-save-{{ $class->id }}">Save the months</button>
                             @endif
                             @if ($classes->count() > $grade->count())
-                                <form method="POST" action="{{ route('admin.spending.automation.copy', $class) }}" onsubmit="return confirm({{ Js::from('These classes get the months of ' . $class->name . ', as they were last saved, in place of their own: ' . $classes->where('id', '!=', $class->id)->map(fn ($one) => $schoolName($one->sid) . $one->label)->implode('; ') . '. Go on?') }})">@csrf<button class="btn btn-outline-primary">Copy to every class of this level</button></form>
+                                <form method="POST" action="{{ route('admin.spending.automation.copy', $class) }}" onsubmit="return confirm({{ Js::from('These classes get the months of ' . $class->short_name . ', as they were last saved, in place of their own: ' . $classes->where('id', '!=', $class->id)->map(fn ($one) => $schoolName($one->sid) . $one->label)->implode('; ') . '. Go on?') }})">@csrf<button class="btn btn-outline-primary">Copy to every class of this level</button></form>
                             @endif
-                            <form method="POST" action="{{ route('admin.spending.automation.off', $class) }}" class="ms-auto" onsubmit="return confirm('{{ $class->name }} keeps what it has this month. From next month on you give its activities by hand. Go on?')">@csrf @method('DELETE')<button class="btn btn-outline-danger">Turn off</button></form>
+                            <form method="POST" action="{{ route('admin.spending.automation.off', $class) }}" class="ms-auto" onsubmit="return confirm({{ Js::from($class->short_name . ' keeps what it has this month. From next month on you give its activities by hand. Go on?') }})">@csrf @method('DELETE')<button class="btn btn-outline-danger">Turn off</button></form>
                         </div>
                     </div>
                 </div>
@@ -217,9 +228,11 @@
         </div>
     </div>
 
-    <div class="card mb-4" id="look">
-        <div class="card-header"><strong>4. What a class gets</strong> <span class="text-muted">Choose, and see it month by month below.</span></div>
-        <div class="card-body">
+    {{-- to look at before turning a plan on; it opens by itself after choosing (#look) --}}
+    <details class="zv-fold za-part" id="look">
+        <summary><strong>4. What a class gets, month by month</strong> <span class="zv-fold-say">look at a plan before turning it on</span></summary>
+        <div class="zv-fold-in">
+        <div class="mb-4">
             @if (count($courses) > 1)
                 <div class="za-look mb-2"><b>What it does</b>@foreach ($courses as $key => $name)<a href="{{ $look(['course' => $key]) }}" @class(['is-on' => $key === $course]) @if ($key === $course) aria-current="true" @endif>{{ $name }}</a>@endforeach</div>
             @endif
@@ -227,7 +240,6 @@
             <div class="za-look mt-2"><b>Its texts</b>@foreach (['native' => 'Native level', 'simple' => 'Simple words or hybrid'] as $key => $name)<a href="{{ $look(['texts' => $key]) }}" @class(['is-on' => $simple === ($key === 'simple')]) @if ($simple === ($key === 'simple')) aria-current="true" @endif>{{ $name }}</a>@endforeach</div>
             <p class="text-muted mt-3 mb-0">{{ \App\Support\AutomationCourses::about($order, $course) }}</p>
         </div>
-    </div>
 
     <div class="card mb-4">
         <div class="card-header"><strong>Its spending: the three plans</strong> <span class="text-muted">@if ($course === \App\Support\AutomationCourses::HALF)The last six months of the school year. With five, {{ $exam ? 'month 5 is left out' : 'it ends with month 5' }}.@else A whole school year. A class that begins later starts with month 1 of the plan, and seasonal activities move to their season.@endif</span></div>
@@ -291,6 +303,9 @@
         </div>
     </div>
 
+        </div>
+    </details>
+
     {{-- every activity that can be added to a month; copied into the month when "Add an activity" is clicked --}}
     <template id="za-all">
         <select class="form-select form-select-sm" aria-label="Activity to add">
@@ -307,7 +322,7 @@
     // the months the plan would have in the class chosen, and the course that fits them - until the admin chooses another one
     (function (first, box, cid, course) {
         if (!first) return;
-        const classes = @js($classes->mapWithKeys(fn ($class) => [$class->id => ['name' => $class->name, 'grade' => 'grade:' . $class->grade_id, 'begins' => $class->begins]]));
+        const classes = @js($classes->mapWithKeys(fn ($class) => [$class->id => ['name' => $class->short_name, 'grade' => 'grade:' . $class->grade_id, 'begins' => $class->begins]]));
         let chosen = false;
         const show = function () {
             const some = cid.value === 'level' ? Object.values(classes) : (classes[cid.value] ? [classes[cid.value]] : Object.values(classes).filter(one => one.grade === cid.value));

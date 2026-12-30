@@ -60,7 +60,7 @@ class JuniorBankActivitiesTest extends TestCase
         $admin = User::factory()->create(['role' => 1]);
         // the admin chooses the type: a transfer to a friend or a gift
         $this->actingAs($admin)->withSession(['selected_school' => 1])->get(route('admin.engagement.easy-activities'))->assertOk()
-            ->assertSee('Engagement: Bank activities')->assertSee('<option value="bank_gift" data-title="Send the gift"', false);
+            ->assertSee('<h1 class="zv-title">Bank activities', false)->assertSee('<option value="bank_gift" data-title="Send the gift"', false);
         $this->actingAs($admin)->withSession(['selected_school' => 1])->post(route('admin.engagement.easy-activities.store'), [
             'type' => 'bank_gift', 'title' => 'Send the gift', 'min_amount' => 5,
         ])->assertSessionHasNoErrors();

@@ -1,62 +1,10 @@
 'use strict';
 ;(function ( $ ) {
-    // Collaspe Aside
-    $('.navToggleBtn').on('click',function(){
-        var getlc=localStorage.getItem('cookContent');
-        if(getlc ==null){
-            localStorage.cookContent ='yes';
-            $('body').toggleClass('aside-minimize');
-            $(this).toggleClass('active');
-        }else{
-            localStorage.removeItem("cookContent"); 
-            $('body').toggleClass('aside-minimize');
-            $(this).toggleClass('active'); 
-        }
-    });
-
-    // Closes the open group of the icon bar, which otherwise covers the page. Not with
-    // $(...).collapse(): Bootstrap adds it to the jQuery loaded after this one, so it threw
-    // an error; and only the menu's groups, not the page's own panels.
-    function closeNavGroups() {
-        document.querySelectorAll('.aside-minimize .collapseNavItems.show').forEach(function (group) {
-            group.classList.remove('show');
-            document.querySelectorAll('[href="#' + group.id + '"], [data-bs-target="#' + group.id + '"]').forEach(function (toggle) {
-                toggle.classList.add('collapsed');
-                toggle.setAttribute('aria-expanded', 'false');
-            });
-        });
-    }
-
-    $( document ).ready(function() {
-        var getlc=localStorage.getItem('cookContent');
-        if(getlc=='yes'){
-            $('body').addClass('aside-minimize');
-            $('.navToggleBtn').addClass('active');
-        }
-        if (window.innerWidth >= 1200) {
-            closeNavGroups();
-        }
-    });
-    $(window).resize(function() {
-        if ($(window).outerWidth() >= 1200 && $(window).outerWidth() <= 1440) {
-            $('body').addClass('aside-minimize');
-            $('.navToggleBtn').addClass('active'); 
-        } 
-    });
-    
     // Page loader
 
     $(window).on('load', function () {
         $("#pageLoad").hide();
     });
-    // Outside Click hide collaspe - only for the icon bar (1200px and up); below
-    // that the open menu's submenus open and close with their own toggles
-    $(document).click(function(e) {
-        if (window.innerWidth >= 1200 && !$(e.target).is('.subnav')) {
-            closeNavGroups();
-        }
-    });
-
     // Div show hide usign checkbox
     $("#compprice").click(function() {
         if($(this).is(":checked")) {

@@ -31,11 +31,12 @@ class CurriculumController extends Controller
     public function index()
     {
         $levels = GradeLevel::orderBy('sort_order')->get();
-        $categoryCounts = CurriculumCategory::selectRaw('grade_level_id, count(*) as c')
-            ->groupBy('grade_level_id')
-            ->pluck('c', 'grade_level_id');
+        // what each level has, by name
+        $names = CurriculumCategory::whereNotNull('grade_level_id')->orderBy('sort_order')->get()->groupBy('grade_level_id')->map->pluck('name');
+        // the PISA cases, which are of no level
+        $pisa = CurriculumCategory::where('is_pisa_practice', true)->withCount(['items' => fn ($q) => $q->where('is_real_exam', false)])->first();
 
-        return view('admin.curriculum.index', compact('levels', 'categoryCounts'));
+        return view('admin.curriculum.index', compact('levels', 'names', 'pisa'));
     }
 
     public function categories(GradeLevel $level)

@@ -8,6 +8,7 @@ use App\Models\EmailTemplate;
 use App\Models\Grade;
 use App\Models\SchoolDomain;
 use App\Models\User;
+use App\Support\ClassLabel;
 use Illuminate\Http\Request;
 
 /**
@@ -137,7 +138,7 @@ class AdminEmailTemplateController extends Controller
     {
         $templates = EmailTemplate::orderBy('name')->get();
         $schools = SchoolDomain::orderBy('school_name')->get();
-        $grades = Grade::orderBy('name')->get();
+        $grades = ClassLabel::inOrder(Grade::all());
         $users = User::where('role', 4)->orderBy('name')->get(['id', 'name', 'email']);
 
         return view('admin.email-template.campaign-form', compact('templates', 'schools', 'grades', 'users'));

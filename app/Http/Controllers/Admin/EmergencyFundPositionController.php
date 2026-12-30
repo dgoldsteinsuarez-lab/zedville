@@ -10,6 +10,7 @@ use App\Services\ClassActivityAssigner;
 use App\Support\AdminLevel;
 use App\Support\AssignmentScope;
 use App\Support\ClassLabel;
+use App\Support\GiveDates;
 use App\Support\ClassColor;
 
 /**
@@ -64,8 +65,8 @@ class EmergencyFundPositionController extends Controller
                 'cg.name as class_grade_name',
                 'c.classCode'
             )
-            ->orderByDesc('mp.id')
             ->get();
+        $mbaList = GiveDates::inOrder($mbaList);
 
         return view('admin.education.emergency-fund-account-position', compact('position', 'classes', 'mbaList'));
     }

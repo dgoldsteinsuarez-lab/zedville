@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Services\SchoolCalendar;
 use App\Services\SpendingAutomation;
+use App\Support\ClassLabel;
 use App\Support\LanguageLevel;
 use App\Support\SchoolYear;
 use Carbon\Carbon;
@@ -60,6 +61,18 @@ class SchoolClass extends Model
     public function readsSimply(): bool
     {
         return LanguageLevel::isSimple($this->language_level);
+    }
+
+    /** With its grade, «Grade 9 · 9A»: how the Admin names it (App\Support\ClassLabel). */
+    public function getFullNameAttribute(): string
+    {
+        return ClassLabel::make($this->grade?->name, $this->name);
+    }
+
+    /** For a sentence: «9A», which already says its grade, or «Grade 7 · A». */
+    public function getShortNameAttribute(): string
+    {
+        return ClassLabel::short($this->grade?->name, $this->name);
     }
 
     /** A free six-digit class code, the one students write when they sign up. */

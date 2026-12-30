@@ -18,8 +18,7 @@
     @media (max-width: 700px) { .zpv-checks li { grid-template-columns: 26px minmax(0, 1fr); } .zpv-checks li > :last-child { grid-column: 2; } }
 </style>
 <div class="container-fluid zpv">
-    <h2 class="mb-1">Privacy and contracts</h2>
-    <p class="text-muted mb-3">Before real students come in, their school signs a contract with you about their data. It does so on the internet, behind its own link, and Zedville keeps the text.</p>
+    <p>Before real students come in, their school signs a contract with you about their data. It does so on the internet, behind its own link, and Zedville keeps the text.</p>
 
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
@@ -103,7 +102,7 @@
             <li class="mb-0">Keep a note of it, with the dates.</li></ol></div></div></div>
         <div class="col-lg-6"><div class="card h-100"><div class="card-header"><h4>If a family asks for its data</h4></div><div class="card-body"><ol class="mb-0 ps-3">
             <li>If they write to you, send the question to the school: it decides.</li>
-            <li>In Users &gt; Students, the student's page shows everything Zedville keeps, to print or save.</li>
+            <li>In <a href="{{ url('admin/student') }}">{{ \App\Support\AdminMap::name('students') }}</a>, the student's page shows everything Zedville keeps, to print or save.</li>
             <li class="mb-0">The bin in the same list deletes the student with everything. The answer has to reach the family within a month.</li></ol></div></div></div>
     </div>
 

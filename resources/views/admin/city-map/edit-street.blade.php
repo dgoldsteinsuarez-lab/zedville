@@ -4,15 +4,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <div class="mb-3 text-muted small">
-        <a href="{{ route('admin.city-map.index') }}">City Map</a>
-        <span class="mx-1">&rsaquo;</span>
-        <a href="{{ route('admin.city-map.streets') }}">Streets</a>
-        <span class="mx-1">&rsaquo;</span>
-        <strong>{{ $street->name }}</strong>
-    </div>
-
-    <h2 class="mb-4">Edit Street</h2>
+    <h1 class="zv-title">{{ $street->name }}</h1>
 
     @if ($errors->any())
         <div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>

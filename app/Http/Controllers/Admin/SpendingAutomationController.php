@@ -192,10 +192,11 @@ class SpendingAutomationController extends Controller
                 ? $name($three) . ': the three in the same month. With ' . $three->first()->minutes . ' minutes a month, two leave time for the other activities.' : null,
         ]);
 
-        $saved = $class->name . ': months saved.';
+        $saved = $class->short_name . ': months saved.';
         if (($data['for'] ?? null) === 'grade' && ($others = $this->sisters($class))->isNotEmpty()) {
             $others->each(fn ($other) => SpendingAutomation::copy($class, $other, Auth::id()));
-            $saved = $class->grade->name . ': months saved for ' . $this->names($others->concat([$class])->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)) . '.';
+            // the sentence already says the grade
+            $saved = $class->grade->name . ': months saved for ' . $others->concat([$class])->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)->pluck('name')->implode(', ') . '.';
         }
 
         return $this->to(collect([$class]))->with('success', $saved)->with('warning', implode(' ', $warnings) ?: null);
@@ -213,7 +214,7 @@ class SpendingAutomationController extends Controller
             SpendingAutomation::copy($class, $other, Auth::id());
         }
 
-        return $this->to($others)->with('success', $this->names($others) . ' now ' . ($others->count() === 1 ? 'has' : 'have') . ' the same months as ' . $class->name . '.');
+        return $this->to($others)->with('success', $this->names($others) . ' now ' . ($others->count() === 1 ? 'has' : 'have') . ' the same months as ' . $class->short_name . '.');
     }
 
     /** By hand again from next month on. */
@@ -222,7 +223,7 @@ class SpendingAutomationController extends Controller
         $class = $this->mine($class);
         SpendingAutomation::turnOff($class);
 
-        return $this->to(collect())->with('success', $class->name . ': the automation is off from ' . now()->startOfMonth()->addMonth()->format('F')
+        return $this->to(collect())->with('success', $class->short_name . ': the automation is off from ' . now()->startOfMonth()->addMonth()->format('F')
             . ' on. Give its activities, Spending 4 and Monthly Donation in their own screens.');
     }
 
@@ -373,7 +374,7 @@ class SpendingAutomationController extends Controller
 
     private function names(Collection $classes): string
     {
-        return $classes->pluck('name')->implode(', ');
+        return $classes->pluck('short_name')->implode(', ');
     }
 
     /** Back to the page, on the class that was changed. */

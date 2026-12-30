@@ -14,6 +14,7 @@ use App\Services\SpendingForecast;
 use App\Support\AdminLevel;
 use App\Support\AssignmentScope;
 use App\Support\ClassLabel;
+use App\Support\GiveDates;
 use App\Support\ClassColor;
 
 /**
@@ -63,8 +64,8 @@ class SpendingActivityController extends Controller
             // the level being worked on (the menu by level): its classes only
             ->when(AdminLevel::id(), fn ($q, $level) => $q->where('cg.grade_level_id', $level))
             ->select('mp.*', 'sd.school_name', 'sd.id as school_id', 'c.name as class_name', 'cg.name as class_grade_name', 'c.classCode', 'act.title as activity_title')
-            ->orderByDesc('mp.id')
             ->get();
+        $list = GiveDates::inOrder($list);
 
         $activities = AdminLevel::scope(Activity::query())->orderBy('type')->orderBy('number')->get();
 

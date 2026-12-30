@@ -8,6 +8,7 @@ use App\Models\LearningProgress;
 use App\Models\User;
 use App\Support\ClassColor;
 use App\Support\Learning;
+use App\Support\MoreTime;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -77,16 +78,27 @@ class LearningActivities
 
     // ── Doing it ────────────────────────────────────────────────────
 
-    /** The class's activities running today that the student hasn't done, for the Education board. */
+    /** The class's activities running today that the student hasn't done, for the Education board; `until`, their last day. */
     public static function toDo(User $student): Collection
     {
         if (!$student->grade) {
             return collect();
         }
+        $more = MoreTime::of((int) $student->id);
 
-        return CalendarEvent::where('classId', $student->grade)->where('start', '<=', now())->where('end', '>', now())->orderBy('end')->orderBy('id')->get()
+        return self::running($student, $more)->orderBy('end')->orderBy('id')->get()
             ->filter(fn ($event) => Learning::is($event->title) && Learning::get($event->title))->unique('title')
-            ->whereNotIn('id', Finished::ids($student))->values();
+            ->whereNotIn('id', Finished::ids($student))->values()
+            ->each(function ($event) use ($more) {
+                $event->until = $more->last($event);
+            });
+    }
+
+    /** What the student's class has today, and what they have more time for (App\Support\MoreTime). */
+    private static function running(User $student, MoreTime $more)
+    {
+        return CalendarEvent::where('classId', $student->grade)->where('start', '<=', now())
+            ->where(fn ($q) => $q->where('end', '>', now())->orWhereIn('id', $more->open()));
     }
 
     private static function isDone(User $student, CalendarEvent $event): bool
@@ -113,14 +125,14 @@ class LearningActivities
     /** The same for several at once: key => how the student is doing with it. */
     public function states(User $student, array $keys): array
     {
-        $events = $student->grade ? CalendarEvent::where('classId', $student->grade)->whereIn('title', $keys)
-            ->where('start', '<=', now())->where('end', '>', now())->orderBy('id')->get()->keyBy('title') : collect();
+        $more = MoreTime::of((int) $student->id);
+        $events = $student->grade ? self::running($student, $more)->whereIn('title', $keys)->orderBy('id')->get()->keyBy('title') : collect();
         $progress = LearningProgress::where('student_id', $student->id)->whereIn('activity', $keys)->get()->keyBy('activity');
 
-        return collect($keys)->mapWithKeys(fn ($key) => [$key => $this->read($student, $key, $events->get($key), $progress->get($key))])->all();
+        return collect($keys)->mapWithKeys(fn ($key) => [$key => $this->read($student, $key, $events->get($key), $progress->get($key), $more)])->all();
     }
 
-    private function read(User $student, string $key, ?CalendarEvent $event, ?LearningProgress $progress): object
+    private function read(User $student, string $key, ?CalendarEvent $event, ?LearningProgress $progress, MoreTime $more): object
     {
         $one = Learning::get($key);
         $since = ($event ? $event->start : now())->copy()->startOfMonth();
@@ -139,7 +151,7 @@ class LearningActivities
             'needs' => $one->needs,
             'done' => $event ? $done : $count >= $one->needs,
             'position' => optional($event)->position,
-            'until' => $event ? $event->end->copy()->subDay() : null,
+            'until' => $event ? Carbon::parse($more->last($event)) : null,
         ];
     }
 

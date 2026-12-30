@@ -200,28 +200,6 @@ class FinheroBadgeCalculatorService
     }
 
     // ─────────────────────────────────────────────────────────────
-    // ACCUMULATED POINTS HELPER
-    // ─────────────────────────────────────────────────────────────
-
-    private function getAccumulatedPoints(
-        int $studentId,
-        string $academicYear,
-        int $currentMonth,
-        int $currentYear,
-        int $currentMonthPoints
-    ): int {
-        $previous = FinheroBadgeRecord::where('student_id', $studentId)
-            ->where('academic_year', $academicYear)
-            ->where(function ($q) use ($currentMonth, $currentYear) {
-                $q->where('year', '<', $currentYear)
-                  ->orWhere(fn($q2) => $q2->where('year', $currentYear)->where('month', '<', $currentMonth));
-            })
-            ->sum('monthly_badge_points');
-
-        return (int) $previous + $currentMonthPoints;
-    }
-
-    // ─────────────────────────────────────────────────────────────
     // DATA QUERIES — fill in TODOs with your actual table names
     // ─────────────────────────────────────────────────────────────
 

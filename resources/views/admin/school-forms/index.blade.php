@@ -16,9 +16,7 @@
     .zsf td { vertical-align: middle; } .zsf-do { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 </style>
 <div class="container-fluid zsf">
-    <h2 class="mb-1">School forms</h2>
-    <p class="text-muted zsf-intro">A school fills in its form before it starts: the school, and for each class its level, the minutes a month, the language and whether the students can change it.
-        Make a link, send it, and when the answers come you create the school from them with one button.</p>
+    <p>Make a link and send it to the school. It answers for each class: its level, the minutes a month, the language and whether the students can change it. When the answers come, you create the school from them with one button.</p>
 
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach (array_unique($errors->all()) as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif

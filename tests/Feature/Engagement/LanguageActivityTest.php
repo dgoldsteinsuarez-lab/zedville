@@ -48,14 +48,14 @@ class LanguageActivityTest extends TestCase
 
         $this->actingAs($admin)->get(route('admin.engagement.easy-activities'))->assertOk()
             // the bank's section: transfers, the gift and "Who charged me this?" (2026-11-16)
-            ->assertSee('Engagement: Bank activities')
+            ->assertSee('<h1 class="zv-title">Bank activities', false)
             ->assertSee('Transfer money to a friend')->assertDontSee('Shop words')
             ->assertSee('<span class="navTxt">Bank activities</span>', false) // the menu
             ->assertDontSee('Easy Activity')
             ->assertSee('Language activities (hybrid)'); // in each level of the menu by level (2026-11-02)
 
         $this->actingAs($admin)->get(route('admin.hybrid.activities'))->assertOk()
-            ->assertSee('Hybrid Classes: Language Activities')
+            ->assertSee('<h1 class="zv-title">Language activities (hybrid)', false)
             ->assertSee('Language level: Hybrid')
             ->assertSee('Shop words')->assertSee('le pain = bread')
             ->assertSee('Cuenta corriente = Current account', false) // the bank's own words to start from

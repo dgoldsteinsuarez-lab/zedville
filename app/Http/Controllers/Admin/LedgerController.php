@@ -30,14 +30,17 @@ class LedgerController extends Controller
 
     public function index(Request $request)
     {
-        $students = User::where('role', 4)->orderBy('sid')->orderBy('name')->get(['id', 'name', 'nickname', 'sid']);
+        // by class, the chosen school's (every school's when none is chosen, with its name)
+        $school = session('selected_school');
+        $students = User::with('gradeRelation.grade', 'schoolRelation')->where('role', 4)->when($school, fn ($q) => $q->where('sid', $school))->get()
+            ->groupBy(fn ($one) => ($school ? '' : ($one->schoolRelation?->school_name ?? 'No school') . ' · ') . ($one->gradeRelation?->full_name ?? 'No class yet'))
+            ->map(fn ($some) => $some->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE))->sortKeys(SORT_NATURAL | SORT_FLAG_CASE);
         $student = null;
         $entries = collect();
         $balance = null;
 
         if ($request->filled('student_id')) {
-            $student = $students->firstWhere('id', (int) $request->student_id);
-            abort_unless($student, 404);
+            $student = User::where('role', 4)->findOrFail((int) $request->student_id);
             $entries = Transaction1::where('user_id', $student->id)->orderByDesc('id')->limit(100)->get();
             $balance = $entries->first()->balance ?? 0;
         }

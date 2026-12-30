@@ -200,8 +200,11 @@ class IntermediateSavingTest extends TestCase
 
         // each level's own tasks first, the others under "Other levels" (App\Support\FinheroTaskCatalog, 2026-11-09)
         $this->actingAs($admin)->get('/admin/finhero/activities?level=' . $intermediate)->assertOk()
-            ->assertSeeInOrder(['How much have I saved?', 'Other levels', 'Budget Rule'])->assertDontSee('Needs, Wants &amp; Savings Match', false);
+            ->assertSeeInOrder(['data-name="How much have I saved?"', '<optgroup label="Other levels">', 'data-name="Budget Rule"'], false)
+            ->assertDontSee('>Needs, Wants &amp; Savings Match</a>', false)   // no tab for it, and the page doesn't promise it
+            ->assertSee('<p class="zv-what">The finance exercises, task by task: give them to a class with their dates.</p>', false);
         $this->actingAs($admin)->get('/admin/finhero/activities?level=' . $rookie)->assertOk()
-            ->assertSeeInOrder(['Budget Rule', 'Other levels', 'How much have I saved?']);
+            ->assertSeeInOrder(['data-name="Budget Rule"', '<optgroup label="Other levels">', 'data-name="How much have I saved?"'], false)
+            ->assertSee('>Needs, Wants &amp; Savings Match</a>', false);
     }
 }

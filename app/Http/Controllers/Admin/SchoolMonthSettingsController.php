@@ -7,17 +7,18 @@ use App\Models\Grade;
 use App\Models\SchoolDomain;
 use App\Models\SchoolMonthSetting;
 use App\Services\SpendingAutomation;
+use App\Support\ClassLabel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
 /**
- * School year and holidays (Admin > Dashboard): the school year of the school
+ * School year and holidays (Admin > Schools and classes): the school year of the school
  * being managed and of each of its Grades - Month 1, the last month (the final
  * exam's) and, for a Grade, the tax return's (App\Support\SchoolYear). Daniel,
  * 2026-11-15: "puede darse el caso de que grados en la misma escuela tengan un
  * inicio de mes diferente, debo poder modificarlo para cada grado". A Grade
- * left on "Same as the school" follows the school; its own page (General
+ * left on "As the school" follows the school; its own page (General
  * Information) changes the same months. The holidays, in the same page, are
  * SchoolCalendarController's.
  */
@@ -26,7 +27,7 @@ class SchoolMonthSettingsController extends Controller
     public function index()
     {
         $schools = $this->schools();
-        $grades = Grade::with('level')->whereIn('sid', $schools->pluck('id'))->orderBy('name')->get()->groupBy('sid');
+        $grades = ClassLabel::inOrder(Grade::with('level')->whereIn('sid', $schools->pluck('id'))->get())->groupBy('sid');
 
         return view('admin.loginQuestion.school-month-settings', compact('schools', 'grades'));
     }

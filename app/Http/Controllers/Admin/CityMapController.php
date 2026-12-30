@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Address;
 use App\Models\CityMapSetting;
 use App\Models\Grade;
+use App\Models\SchoolDomain;
 use App\Models\Street;
+use App\Support\ClassLabel;
 use Illuminate\Http\Request;
 
 /**
@@ -20,9 +22,11 @@ class CityMapController extends Controller
     public function index()
     {
         $setting = CityMapSetting::current();
-        $grades = Grade::orderBy('name')->get();
+        // the grades of the school being managed, or every school's
+        $grades = ClassLabel::inOrder(Grade::when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))->get());
+        $schools = SchoolDomain::pluck('school_name', 'id');
 
-        return view('admin.city-map.index', compact('setting', 'grades'));
+        return view('admin.city-map.index', compact('setting', 'grades', 'schools'));
     }
 
     public function uploadImage(Request $request)
@@ -44,13 +48,12 @@ class CityMapController extends Controller
 
     public function addresses(Grade $grade)
     {
-        $addresses = Address::with(['street', 'student:id,name,nickname'])
-            ->where('grade_id', $grade->id)
-            ->orderBy('street_id')
-            ->orderBy('house_number')
-            ->get();
+        // the houses of a grade are made two hundred at a time: only the ones somebody lives in, and how many are free
+        $houses = Address::where('grade_id', $grade->id);
+        $addresses = (clone $houses)->with(['street', 'student:id,name,nickname'])->whereHas('student')->orderBy('street_id')->orderBy('house_number')->get();
+        $free = $houses->whereNull('student_id')->count();
 
-        return view('admin.city-map.addresses', compact('grade', 'addresses'));
+        return view('admin.city-map.addresses', compact('grade', 'addresses', 'free'));
     }
 
     public function streets()

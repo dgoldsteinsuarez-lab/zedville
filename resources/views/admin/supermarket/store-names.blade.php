@@ -4,14 +4,8 @@
 
 @section('content')
 <div class="container-fluid">
-    <h2 class="mb-2">Supermarket Stores</h2>
-    <p class="text-muted">
-        A product is assigned to one of these stores (its "type"). The consumer profile survey's diet step reads
-        this to show groceries for a diet - it only finds anything for a diet whose store is named exactly
-        <strong>Omnivore</strong>, <strong>Vegetarian</strong>, <strong>Pescatarian</strong>, or <strong>Vegan</strong>
-        (capitalization doesn't matter, the spelling does). Other store names work fine for regular Supermarket
-        shopping, just not for that survey.
-    </p>
+    <p>The supermarket has a part for each diet. The Consumer Profile of each student finds the food of their diet by these four names, so leave them as they are written:
+        <strong>Omnivore</strong>, <strong>Vegetarian</strong>, <strong>Pescatarian</strong> and <strong>Vegan</strong>. Others you add are only for normal shopping.</p>
 
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if ($errors->any())

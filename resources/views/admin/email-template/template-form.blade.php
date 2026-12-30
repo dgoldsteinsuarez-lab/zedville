@@ -3,11 +3,10 @@
 @section('title', $template->exists ? 'Edit Template' : 'New Template')
 
 @section('content')
-<div class="adminHeading">
-    <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">
-        {{ $template->exists ? 'Edit Template' : 'New Template' }}
-    </h1>
-</div>
+<div class="zv-head"><div>
+    <h1 class="zv-title">{{ $template->exists ? $template->name : 'New template' }}</h1>
+    <p class="zv-what">The text of an e-mail: for your campaigns, or for one that Zedville sends by itself.</p>
+</div></div>
 
 <div class="row">
     <div class="col-12">

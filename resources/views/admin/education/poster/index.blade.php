@@ -2,7 +2,7 @@
 
 @section('title', 'Poster room')
 
-{{-- Admin > Every level > Poster room (Admin\RoomPosterController). Daniel, 2026-12-25: "Puedes ponerlas en ADMIN,
+{{-- Admin > City and shops > Poster room (Admin\RoomPosterController). Daniel, 2026-12-25: "Puedes ponerlas en ADMIN,
      incluso hacer unas 50 que se van cambiando poco a poco cada mes". --}}
 @section('content')
 @include('partials.poster-styles')
@@ -45,9 +45,7 @@
     .zpa-own img { width: 100%; height: 190px; object-fit: contain; background: #F2F5F4; border-radius: 8px; } .zpa-own .is-off img { opacity: .45; }
 </style>
 <div class="container-fluid zpa">
-    <h2 class="mb-1">Poster room</h2>
-    <p class="text-muted zpa-text">Behind the open door of the Educational Finance Department. Thirteen posters hang there, the same for every school. On the first day of each month four new ones come and the four oldest go: you don't have to do anything.</p>
-
+    <p class="zpa-text">The room is behind the open door of the Educational Finance Department. Thirteen posters hang there, the same for every school. On the first day of each month four new ones come and the four oldest go: you don't have to do anything.</p>
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
     @if (session('error'))<div class="alert alert-danger">{{ session('error') }}</div>@endif
     @if ($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
@@ -98,8 +96,9 @@
         @endif
     </section>
 
-    <section class="zpa-block" id="all">
-        <h3>All of Zedville's posters: {{ $catalogue->count() }}</h3>
+    <details class="zv-fold" id="all" @if (request()->has('lang')) open @endif>
+        <summary><strong>All of Zedville's posters: {{ $catalogue->count() }}</strong> <span class="zv-fold-say">when each one hangs, and to take one down</span></summary>
+        <div class="zv-fold-in">
         <p class="text-muted zpa-text mb-0">If you don't want one, take it down and the next one takes its place. Students see each poster in their own language, with who said it and what it means.</p>
         <div class="zpa-tools">
             <button type="button" class="zpa-chip" data-kind="" aria-pressed="true">All</button>
@@ -127,7 +126,8 @@
                 </div>
             @endforeach
         </div>
-    </section>
+        </div>
+    </details>
 </div>
 @endsection
 @push('scripts')

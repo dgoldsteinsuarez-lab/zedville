@@ -22,24 +22,7 @@ class CivicChamberController extends Controller
      */
     private function scopePetitionsToViewer($query)
     {
-        $user = Auth::user();
-
-        if ($user->isSuperAdmin()) {
-            return $query;
-        }
-
-        if ($user->isSchoolAdmin()) {
-            return $query->where('sid', $user->sid);
-        }
-
-        if ($user->isTutor()) {
-            $classIds = $user->tutoredClasses()->pluck('classes.id');
-            return $query->whereIn('class_id', $classIds);
-        }
-
-        // Unknown/other role reaching this point (shouldn't happen given the
-        // route middleware) — show nothing rather than everything.
-        return $query->whereRaw('1 = 0');
+        return $query->seenBy(Auth::user());
     }
 
     /*
@@ -50,9 +33,11 @@ class CivicChamberController extends Controller
 
     public function petitionIndex()
     {
+        // the ones that wait for an answer first
         $petitions = $this->scopePetitionsToViewer(
-            Petition::with('signatures', 'creator')
+            Petition::with('creator', 'grade', 'ofClass.grade')->withCount('signatures')
         )
+        ->orderByRaw("status = 'pending' desc")
         ->latest()
         ->paginate(15);
 
@@ -71,12 +56,12 @@ class CivicChamberController extends Controller
     public function petitionShow($id)
     {
         $petition = $this->scopePetitionsToViewer(
-            Petition::with('signatures', 'creator')
+            Petition::with('creator', 'grade', 'ofClass.grade')->withCount('signatures')
         )->findOrFail($id);
 
         return view(
             'admin.civic-chamber.petition.show',
-            compact('petition')
+            compact('petition') + ['answers' => Auth::user()->isSuperAdmin() || Auth::user()->isTutor()]
         );
     }
 
@@ -101,7 +86,7 @@ class CivicChamberController extends Controller
 
         return back()->with(
             'success',
-            'Petition Approved Successfully'
+            'Approved: the class can read it and sign it.'
         );
 
     }
@@ -127,7 +112,7 @@ class CivicChamberController extends Controller
 
         return back()->with(
             'success',
-            'Petition Rejected Successfully'
+            'Rejected: only its author sees it, with your answer.'
         );
 
     }
@@ -138,7 +123,7 @@ class CivicChamberController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function petitionClose($id)
+    public function petitionClose(Request $request, $id)
     {
 
         $petition = $this->scopePetitionsToViewer(Petition::with('signatures'))->findOrFail($id);
@@ -147,11 +132,13 @@ class CivicChamberController extends Controller
 
             'status' => 'closed',
 
+            'tutor_feedback' => $request->input('tutor_feedback', $petition->tutor_feedback),
+
         ]);
 
         return back()->with(
             'success',
-            'Petition Closed Successfully'
+            'Closed: it is among the past petitions, with your answer.'
         );
 
     }
@@ -181,7 +168,7 @@ class CivicChamberController extends Controller
 
         return back()->with(
             'success',
-            'Tutor Feedback Updated Successfully'
+            'Answer saved.'
         );
 
     }
@@ -203,7 +190,7 @@ class CivicChamberController extends Controller
 
         return back()->with(
             'success',
-            'Petition Deleted Successfully'
+            'Petition deleted.'
         );
 
     }
@@ -218,22 +205,7 @@ class CivicChamberController extends Controller
 
     private function scopeCityProposalsToViewer($query)
     {
-        $user = Auth::user();
-
-        if ($user->isSuperAdmin()) {
-            return $query;
-        }
-
-        if ($user->isSchoolAdmin()) {
-            return $query->where('sid', $user->sid);
-        }
-
-        if ($user->isTutor()) {
-            $gradeIds = $user->tutoredClasses()->pluck('classes.grade_id')->filter()->unique();
-            return $query->whereIn('grade_id', $gradeIds);
-        }
-
-        return $query->whereRaw('1 = 0');
+        return $query->seenBy(Auth::user());
     }
 
     public function cityProposalsIndex()

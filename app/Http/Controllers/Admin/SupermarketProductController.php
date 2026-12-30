@@ -36,11 +36,8 @@ class SupermarketProductController extends Controller
 
     public function storeNamesIndex()
     {
-        $sid = session('selected_school');
-
-        $storeNames = Supermarketname::when($sid, fn ($q) => $q->where('sid', $sid))
-            ->orderBy('name')
-            ->get();
+        // the same for every school, so all of them, whichever one is chosen at the top (Daniel, 2026-12-30)
+        $storeNames = Supermarketname::orderBy('name')->get();
 
         return view('admin.supermarket.store-names', compact('storeNames'));
     }
@@ -137,8 +134,13 @@ class SupermarketProductController extends Controller
     public function supermarketUpdate(Request $request, $id)
     {
         $request->validate([
+            'product_name' => 'required|string|max:255',
+            'type' => 'required|string',
+            'price' => 'required|numeric|min:0',
+            'quantity' => 'required|numeric|min:0',
             'unit' => 'nullable|in:' . implode(',', \App\Support\UnitPrice::UNITS),
             'pack_size' => 'nullable|numeric|min:0.001',
+            'image' => 'nullable|image|max:2048',
         ]);
         $sid = session('selected_school');
 

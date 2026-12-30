@@ -24,12 +24,12 @@ class AdminSpendingCatalogTest extends TestCase
         $admin = $this->admin();
 
         $this->actingAs($admin)->get(route('admin.spending.lists'))->assertOk()
-            ->assertSee('Spending Activity: shopping lists')->assertSee('Birthday Party Budget')->assertSee('Budget Ƶ 65.00')
+            ->assertSee('<h1 class="zv-title">Shopping lists', false)->assertSee('Birthday Party Budget')->assertSee('Budget Ƶ 65.00')
             ->assertSee('list costs Ƶ 21.38–86.98 · suggested budget Ƶ 65')
             ->assertSee('3 proteins')->assertSee('Shopping lists')->assertSee('Spending 4');
         $this->actingAs($admin)->get(route('admin.spending.plans'))->assertOk()
-            ->assertSee('Spending 4: the plan of the month')->assertSee('Cinema month')->assertSee('ES: Mes de cine')
-            ->assertSee('Long weekend in Smith City')->assertSee('Luxury staycation in Zedville')->assertSee('Classes')
+            ->assertSee('<h1 class="zv-title">Spending 4', false)->assertSee('Cinema month')->assertSee('ES: Mes de cine')
+            ->assertSee('Long weekend in Smith City')->assertSee('Luxury staycation in Zedville')->assertSee('What a student of each class spends this month')
             ->assertSee('Cinema afternoons');   // the Intermediate's own plans (2026-11-08)
         // each plan's price level within its kind (1-4): 40 Low, 12 High, 12 Intermediate
         $levels = $this->actingAs($admin)->get(route('admin.spending.plans'))->viewData('levels');

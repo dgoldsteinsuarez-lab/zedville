@@ -9,6 +9,7 @@ use App\Models\GradeLevel;
 use App\Models\Npo;
 use App\Models\SchoolClass;
 use App\Support\AutomationCourses;
+use App\Support\ClassLabel;
 use App\Support\Level;
 use App\Support\SchoolYear;
 use Carbon\Carbon;
@@ -414,7 +415,7 @@ class SpendingAutomation
         foreach ($classes as $class) {
             $again = self::rearrange($class, $adminId);
             if ($again !== null) {
-                $names[$again ? 'again' : 'kept'][] = $class->name;
+                $names[$again ? 'again' : 'kept'][] = $class->short_name;
             }
         }
 
@@ -429,7 +430,7 @@ class SpendingAutomation
      */
     public static function followSchool($schoolId, ?int $adminId = null): array
     {
-        $plans = self::rearrangeAll(SchoolClass::with('grade.level')->where('sid', $schoolId)->orderBy('name')->get(), $adminId);
+        $plans = self::rearrangeAll(ClassLabel::inOrder(SchoolClass::with('grade.level')->where('sid', $schoolId)->get()), $adminId);
         $has = fn (array $classes) => implode(', ', $classes) . (count($classes) === 1 ? ' has' : ' have');
 
         return [

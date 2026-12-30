@@ -34,6 +34,6 @@ class ClassLanguageController extends Controller
         ]);
 
         return redirect(route('admin.tutor.my-students') . '#class-' . $class->id)
-            ->with('success', 'Language saved for ' . $class->name . '.');
+            ->with('success', 'Language saved for ' . $class->full_name . '.');
     }
 }

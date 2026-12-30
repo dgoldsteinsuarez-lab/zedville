@@ -1,359 +1,50 @@
 @extends('layouts.admin')
 
-@section('title','Petition Details')
+@section('title', $petition->title)
 
+{{-- One petition and its answer. One form: what is written goes with any of the buttons (2026-12-30: whoever wrote the answer and
+     pressed «Approve» without saving it first lost it), and each button says what the students see afterwards. --}}
 @section('content')
-
-<div class="container-fluid">
-
-    <div class="row mb-3">
-
-        <div class="col-md-6">
-
-            <h3>Petition Details</h3>
-
-            <small class="text-muted">
-
-                Review and manage this petition.
-
-            </small>
-
-        </div>
-
-        <div class="col-md-6 text-end">
-
-            <a href="{{ url('admin/petition') }}"
-               class="btn btn-secondary">
-
-                <i class="fa fa-arrow-left"></i>
-
-                Back
-
-            </a>
-
-        </div>
-
-    </div>
-
-    @if(session('success'))
-
-        <div class="alert alert-success">
-
-            {{ session('success') }}
-
-        </div>
-
-    @endif
-
-    @if($errors->any())
-
-        <div class="alert alert-danger">
-
-            <ul class="mb-0">
-
-                @foreach($errors->all() as $error)
-
-                    <li>{{ $error }}</li>
-
-                @endforeach
-
-            </ul>
-
-        </div>
-
-    @endif
-
-    <div class="card">
-
-        <div class="card-header bg-primary text-white">
-
-            Petition Information
-
-        </div>
-
-        <div class="card-body">
-
-            <table class="table table-bordered">
-
-                <tr>
-
-                    <th width="220">
-
-                        Petition Title
-
-                    </th>
-
-                    <td>
-
-                        {{ $petition->title }}
-
-                    </td>
-
-                </tr>
-
-                <tr>
-
-                    <th>
-
-                        Description
-
-                    </th>
-
-                    <td>
-
-                        {!! nl2br(e($petition->description)) !!}
-
-                    </td>
-
-                </tr>
-
-                <tr>
-
-                    <th>
-
-                        Created By
-
-                    </th>
-
-                    <td>
-
-                        @if ($petition->creator)
-                            {{ $petition->creator->nickname }} ({{ $petition->creator->name }})
-                        @else
-                            <span class="text-muted">Unknown</span>
-                        @endif
-
-                    </td>
-
-                </tr>
-
-                <tr>
-
-                    <th>
-
-                        Total Signatures
-
-                    </th>
-
-                    <td>
-
-                        {{ $petition->signatures()->count() }}
-
-                    </td>
-
-                </tr>
-
-                <tr>
-
-                    <th>
-
-                        Status
-
-                    </th>
-
-                    <td>
-
-                        @if($petition->status=='pending')
-
-                            <span class="badge bg-warning text-dark">
-
-                                Pending
-
-                            </span>
-
-                        @elseif($petition->status=='approved')
-
-                            <span class="badge bg-success">
-
-                                Approved
-
-                            </span>
-
-                        @elseif($petition->status=='rejected')
-
-                            <span class="badge bg-danger">
-
-                                Rejected
-
-                            </span>
-
-                        @else
-
-                            <span class="badge bg-secondary">
-
-                                Closed
-
-                            </span>
-
-                        @endif
-
-                    </td>
-
-                </tr>
-
-                <tr>
-
-                    <th>
-
-                        Created Date
-
-                    </th>
-
-                    <td>
-
-                        {{ $petition->created_at->format('d M Y h:i A') }}
-
-                    </td>
-
-                </tr>
-
-            </table>
-
-        </div>
-
-    </div>
-
-    <br>
-
-    <div class="card">
-
-        <div class="card-header bg-info text-white">
-
-            Tutor Feedback
-
-        </div>
-
-        <div class="card-body">
-
-            <form action="{{ url('admin/petition/update-feedback/'.$petition->id) }}"
-                  method="POST">
-
-                @csrf
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-
-                        Feedback
-
-                    </label>
-
-                    <textarea
-                        name="tutor_feedback"
-                        rows="6"
-                        class="form-control"
-                        placeholder="Write tutor feedback...">{{ old('tutor_feedback',$petition->tutor_feedback) }}</textarea>
-
-                </div>
-
-                <button
-                    class="btn btn-primary">
-
-                    <i class="fa fa-save"></i>
-
-                    Save Feedback
-
-                </button>
-
-            </form>
-
-        </div>
-
-    </div>
-
-    <br>
-
-    <div class="card">
-
-        <div class="card-header bg-warning">
-
-            Petition Action
-
-        </div>
-
-        <div class="card-body">
-
-            <div class="d-flex gap-2 flex-wrap">
-
-                @if($petition->status!='approved')
-
-                <form
-                    action="{{ url('admin/petition/approve/'.$petition->id) }}"
-                    method="POST">
-
-                    @csrf
-
-                    <input
-                        type="hidden"
-                        name="tutor_feedback"
-                        value="{{ $petition->tutor_feedback }}">
-
-                    <button
-                        class="btn btn-success">
-
-                        <i class="fa fa-check"></i>
-
-                        Approve
-
-                    </button>
-
-                </form>
-
+<style>
+    .zv-pet { max-width: 900px; } .zv-pet-text { margin: 0; font-size: 16px; line-height: 1.55; }
+    .zv-pet-do { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 16px; } .zv-pet-do > div { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid #DCE5E1; border-radius: 12px; }
+    .zv-pet-do p { margin: 0; font-size: 14px; line-height: 1.45; } .zv-pet-do .btn { align-self: flex-start; }
+</style>
+<div class="container-fluid"><div class="zv-pet">
+    <div class="zv-head"><div>
+        <h1 class="zv-title">{{ $petition->title }} @include('admin.civic-chamber.petition.state')</h1>
+        <p class="zv-what">From @include('admin.civic-chamber.petition.author'), for {{ $petition->audience() }} · {{ $petition->created_at->format('j M Y') }} · {{ $petition->signatures_count }} {{ Str::plural('signature', $petition->signatures_count) }}</p>
+    </div></div>
+
+    @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+    @if ($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+
+    <div class="card mb-3"><div class="card-body"><p class="zv-pet-text">{!! nl2br(e($petition->description)) !!}</p></div></div>
+
+    @if ($answers)
+        <form method="POST" action="{{ url('admin/petition/update-feedback/' . $petition->id) }}" class="card"><div class="card-body">
+            @csrf
+            <label class="form-label" for="answer"><strong>Your answer</strong></label>
+            <textarea class="form-control" id="answer" name="tutor_feedback" rows="4" placeholder="Say why, in a sentence or two.">{{ old('tutor_feedback', $petition->tutor_feedback) }}</textarea>
+            <div class="zv-pet-do">
+                @if ($petition->status !== 'approved')
+                    <div><button class="btn btn-success" formaction="{{ url('admin/petition/approve/' . $petition->id) }}">Approve</button>
+                        <p>The students can read it and sign it for three months. They don't see who wrote it.</p></div>
                 @endif
-
-                @if($petition->status!='rejected')
-
-                <form
-                    action="{{ url('admin/petition/reject/'.$petition->id) }}"
-                    method="POST">
-
-                    @csrf
-
-                    <input
-                        type="hidden"
-                        name="tutor_feedback"
-                        value="{{ $petition->tutor_feedback }}">
-
-                    <button
-                        class="btn btn-danger">
-
-                        <i class="fa fa-times"></i>
-
-                        Reject
-
-                    </button>
-
-                </form>
-
+                @if ($petition->status !== 'rejected')
+                    <div><button class="btn btn-outline-danger" formaction="{{ url('admin/petition/reject/' . $petition->id) }}">Reject</button>
+                        <p>Only its author sees it, with your answer.</p></div>
                 @endif
-
-                @if($petition->status!='closed')
-
-                <form
-                    action="{{ url('admin/petition/close/'.$petition->id) }}"
-                    method="POST">
-
-                    @csrf
-
-                    <button
-                        class="btn btn-secondary">
-
-                        <i class="fa fa-lock"></i>
-
-                        Close Petition
-
-                    </button>
-
-                </form>
-
+                @if ($petition->status !== 'closed')
+                    <div><button class="btn btn-outline-secondary" formaction="{{ url('admin/petition/close/' . $petition->id) }}">Close</button>
+                        <p>Nobody can sign it any more. The students read it with your answer, among the past petitions.</p></div>
                 @endif
-
+                <div><button class="btn btn-outline-primary">Save the answer</button>
+                    <p>Only the answer: the petition stays as it is.</p></div>
             </div>
-
-        </div>
-
-    </div>
-
-</div>
-
+        </div></form>
+    @elseif ($petition->tutor_feedback)
+        <div class="card"><div class="card-body"><strong>The answer</strong><p class="zv-pet-text mt-2">{!! nl2br(e($petition->tutor_feedback)) !!}</p></div></div>
+    @endif
+</div></div>
 @endsection

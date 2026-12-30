@@ -34,7 +34,7 @@ class LevelFeatures
         'zd_deposit' => [[4, 5], 'Zed Directo 6-month deposit «IPC + 3 %» (the savings account is always there).'],
         'insurance_choice' => [[4, 5], 'Choose the health plan (FinHero Task 15). Off: the City Hall gives the Basic plan from the first bills.'],
         'youth_tax' => [[3], 'Youth tax: 2 % of the salary withheld on payday and an automatic tax return with the refund.'],
-        'investments' => [[3, 4, 5], 'Investments (bank tab «Invest»: six companies and gold). A school can switch them off for its students in School Domain.'],
+        'investments' => [[3, 4, 5], 'Investments (bank tab «Invest»: six companies and gold). A school can have them off: that is in Schools and classes > Schools.'],
     ];
 
     private static array $levels = [];

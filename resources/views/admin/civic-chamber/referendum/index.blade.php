@@ -36,14 +36,15 @@
     @media (max-width: 991px) { .ar-row { grid-template-columns: minmax(0, 1fr); } .ar-do { justify-content: flex-start; } }
 </style>
 <div class="container-fluid">
-    <h2 class="mb-1">Referendums</h2>
-    <p class="text-muted mb-2" style="line-height: 1.5">Zedville asks each class three questions a year. Each one opens by itself on the 1st of its month and closes at the end of it: students vote any day of the month. It is an activity of about {{ ReferendumActivity::MINUTES }} minutes.</p>
-    <ul class="text-muted ar-list mb-4">
-        <li><strong>Before voting,</strong> a student sees only the question and how things are today. <strong>After voting,</strong> they say what could happen with a Yes and with a No: the good side and the cost, each time one of two short answers. Then they read about a real place that tried it.</li>
-        <li><strong>The result</strong> comes out when it closes. Each student gets a letter in the Zedville mailbox: who won, and what it would bring, good and bad. It is also in the Civic Chamber and, for a month, in City Hall. It changes nothing: no prices, no accounts.</li>
-        <li><strong>The vote is secret.</strong> Here you see how many have voted and, once it has closed, the result. Never who voted what.</li>
-        @if ($canAct)<li><strong>You decide:</strong> take one out, open it another day or ask a question of your own.</li>@endif
-    </ul>
+    <details class="zv-how"><summary>How it works</summary>
+        <p>Zedville asks each class three questions a year. Each one opens by itself on the 1st of its month and closes at the end of it: students vote any day of the month. It is an activity of about {{ ReferendumActivity::MINUTES }} minutes.</p>
+        <ul>
+            <li><strong>Before voting,</strong> a student sees only the question and how things are today. <strong>After voting,</strong> they say what could happen with a Yes and with a No: the good side and the cost, each time one of two short answers. Then they read about a real place that tried it.</li>
+            <li><strong>The result</strong> comes out when it closes. Each student gets a letter in the Zedville mailbox: who won, and what it would bring, good and bad. It is also in the Civic Chamber and, for a month, in City Hall. It changes no price and no account, except in the vote about the broken windows, which says so.</li>
+            <li><strong>The vote is secret.</strong> Here you see how many have voted and, once it has closed, the result. Never who voted what.</li>
+            @if ($canAct)<li><strong>You decide:</strong> take one out, open it another day or ask a question of your own.</li>@endif
+        </ul>
+    </details>
 
     @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
 

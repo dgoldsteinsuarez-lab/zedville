@@ -3,20 +3,16 @@
 @section('title', 'Email Campaigns')
 
 @section('content')
-<div class="adminHeading d-flex align-items-center justify-content-between">
-    <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">Email Campaigns</h1>
-    <div class="d-flex gap-2">
-        <a href="{{ url('admin/email-templates') }}" class="secondaryBtn theme-text-dark">Templates</a>
-        <a href="{{ url('admin/email-campaigns/create') }}" class="themeBtn text-white">New Campaign</a>
-    </div>
-</div>
-
-<p class="text-muted mab-20">
-    A <strong>campaign</strong> sends a <a href="{{ url('admin/email-templates') }}">template</a> to a group of
-    students - who receives it (all students, one school, one grade, or hand-picked students) and when (right
-    away, on a fixed date, N days into a school's start month, or every month on a set day). Scheduled campaigns
-    send themselves automatically once due - nothing to remember or click on the day.
-</p>
+@section('title_actions')
+    <a href="{{ url('admin/email-templates') }}" class="btn btn-outline-primary">Templates</a>
+    <a href="{{ url('admin/email-campaigns/create') }}" class="btn btn-primary">New campaign</a>
+@endsection
+<details class="zv-how"><summary>How it works</summary>
+    <p>A <strong>campaign</strong> sends a <a href="{{ url('admin/email-templates') }}">template</a> to a group of
+        students: you choose who receives it (all students, one school, one grade, or hand-picked students) and when (right
+        away, on a fixed date, some days into a school's first month, or every month on a set day). On its day it
+        sends itself: there is nothing to remember or to press.</p>
+</details>
 
 <div class="row">
     <div class="col-12">

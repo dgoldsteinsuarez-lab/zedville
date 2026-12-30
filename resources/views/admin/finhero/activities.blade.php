@@ -4,11 +4,6 @@
 
 @section('content')
 
-    <div class="adminHeading">
-        <h1 class="d-flex align-items-center gap-2 theme-text-dark fw-500 fs-16 mab-20">
-            FinHero {{ $type }} Activity Manager @include('admin.partials.level-badge')
-        </h1>
-    </div>
     @if ($type == 'task')
         @include('admin.finhero._task-tabs')
     @endif
@@ -18,9 +13,10 @@
 
             <div class="tableHeadAdvance mab-15">
                 <div class="row justify-content-between">
-                    <div class="d-flex justify-content-end">
-                        <button class="themeBtnGray theme-text-dark" data-bs-toggle="modal" data-bs-target="#activityModal">
-                            Add Activity
+                    <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                        <h2 class="zv-sub mb-0">{{ $type == 'task' ? 'Tasks that the classes have' : 'Lessons that the classes have' }}</h2>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#activityModal">
+                            {{ $type == 'task' ? '+ Give a task' : '+ Give a lesson' }}
                         </button>
                     </div>
                 </div>
@@ -31,42 +27,31 @@
                     <table class="table w-100">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>Key</th>
-                                <th>Name</th>
-                                <th>Assigned To</th>
+                                <th>{{ $type == 'task' ? 'Task' : 'Lesson' }}</th>
+                                <th>Grade or class</th>
                                 @if($type == 'task')
                                     <th>Salary</th>
                                 @endif
-                                <th>Position</th>
-                                <th>Status</th>
-                                <th>Start Date</th>
-                                <th>Due Date</th>
-                                <th class="rightText">Action</th>
+                                <th>Required or optional</th>
+                                <th>First day</th>
+                                <th>Last day</th>
+                                <th></th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach($activities as $a)
-                                <tr>
-                                    <td>{{ $a->id }}</td>
-                                    <td>{{ $a->activity_key }}</td>
-                                    <td>{{ $a->activity_name }}</td>
+                            @forelse($activities as $a)
+                                <tr @class(['zv-over' => \App\Support\GiveDates::state($a) === 'over'])>
+                                    <td>{{ $a->activity_name }}@if ($type == 'task')<span class="zv-under">{{ ucfirst(str_replace('_', ' ', $a->activity_key)) }}</span>@endif</td>
                                     <td>{{ $a->class_name ? \App\Support\ClassLabel::make($a->class_grade_name, $a->class_name) : ($a->grade_name ? $a->grade_name . ' (all classes)' : '—') }}</td>
                                     @if($type == 'task')
                                         {{-- Show salary only for task --}}
-                                        <td>{{ number_format($a->salary ?? 0, 2) }} zeds</td>
+                                        <td class="text-nowrap">Ƶ {{ number_format($a->salary ?? 0) }}</td>
                                     @endif
 
                                     <td>{{ ucfirst($a->position) }}</td>
+                                    @include('admin.partials.given-days', ['row' => $a])
                                     <td>
-                                        <span class="{{ $a->is_active ? 'text-success' : 'text-danger' }}">
-                                            {{ $a->is_active ? 'Active' : 'Inactive' }}
-                                        </span>
-                                    </td>
-                                    <td>{{ $a->start_date ?? '—' }}</td>
-                                    <td>{{ $a->end_date ?? '—' }}</td>
-                                    <td>
-                                        <div class="actionBtns d-flex align-items-center justify-content-end">
+                                        <div class="d-flex align-items-center justify-content-end">
 
                                             @php $libraryModule = $type == 'library' ? $libraryModules->concat($otherLibraryModules ?? collect())->firstWhere('module_key', $a->activity_key) : null; @endphp
                                             @if ($libraryModule && auth()->user()->isSuperAdmin())
@@ -79,7 +64,7 @@
                                             @endif
 
                                             <!-- EDIT -->
-                                            <a href="#" class="tableActionBtn me-3 editBtn" data-id="{{ $a->id }}"
+                                            <a href="#" class="btn btn-sm btn-outline-primary me-2 editBtn" data-id="{{ $a->id }}"
                                                 data-key="{{ $a->activity_key }}" data-name="{{ $a->activity_name }}"
                                                 data-position="{{ $a->position }}"
                                                 data-salary="{{ $a->salary !== null ? (float)$a->salary : '' }}" data-active="{{ $a->is_active }}"
@@ -88,11 +73,11 @@
                                                 data-start-date="{{ $a->start_date }}" data-end-date="{{ $a->end_date }}"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#activityModal">
-                                                ✏️
+                                                Edit
                                             </a>
 
                                             <!-- DELETE -->
-                                            <a href="#" class="deleteBtn" data-id="{{ $a->id }}">🗑️</a>
+                                            <a href="#" class="btn btn-sm btn-outline-danger deleteBtn" data-id="{{ $a->id }}">Delete</a>
 
                                             <form id="delete-form-{{ $a->id }}" action="/admin/finhero/activities/{{ $a->id }}"
                                                 method="POST" style="display:none;">
@@ -103,7 +88,9 @@
                                         </div>
                                     </td>
                                 </tr>
-                            @endforeach
+                            @empty
+                                <tr><td colspan="7" class="text-muted">No class has {{ $type == 'task' ? 'a task' : 'a lesson' }} yet.</td></tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
@@ -123,7 +110,7 @@
                 <div class="modal-content">
 
                     <div class="modal-header">
-                        <h4 id="modalTitle">Add Activity</h4>
+                        <h4 id="modalTitle">{{ $type == 'task' ? 'Give a task' : 'Give a lesson' }}</h4>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
 
@@ -131,9 +118,9 @@
 
                         <!-- MODULE SELECT -->
                         <div class="form-group mb-3">
-                            <label>Module</label>
+                            <label for="module_select">{{ $type == 'task' ? 'Which task?' : 'Which lesson?' }}</label>
                             <select id="module_select" class="form-control">
-                                <option value="">Select Module</option>
+                                <option value="">Choose</option>
                                 @if($type == 'library')
                                     @foreach($libraryModules as $module)
                                         <option value="{{ $module->module_key }}">{{ $module->title }}</option>
@@ -181,26 +168,26 @@
                              default scope (every class under it); the checkbox below
                              reveals the per-class override. --}}
                         <div class="form-group mb-3">
-                            <label>Grade</label>
+                            <label for="grade_id">To which grade?</label>
                             <select name="grade_id" id="grade_id" class="form-control">
-                                <option value="">Select Grade</option>
+                                <option value="">Choose the grade</option>
                                 @include('admin.partials.assignment-scope-options', ['noun' => 'grades'])
                                 @foreach($grades as $grade)
                                     <option value="{{ $grade->id }}">{{ $grade->name }}</option>
                                 @endforeach
                             </select>
-                            <small class="text-muted">Applies to every class in this grade, unless overridden below.</small>
+                            <small class="text-muted">Every class of the grade gets it.</small>
                         </div>
                         <div class="form-check mb-2">
                             <input class="form-check-input" type="checkbox" id="useSpecificClass">
                             <label class="form-check-label" for="useSpecificClass">
-                                Assign to one specific class only
+                                Only one of its classes
                             </label>
                         </div>
                         <div class="form-group mb-3" id="classIdGroup" style="display:none;">
-                            <label>Class</label>
+                            <label for="classId">Which class?</label>
                             <select name="classId" id="classId" class="form-control">
-                                <option value="">Select Class</option>
+                                <option value="">Choose the class</option>
 
                                 @foreach($classes as $class)
                                     <option value="{{ $class->id }}" data-grade-id="{{ $class->grade_id }}">
@@ -209,63 +196,68 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="form-group mb-3">
-                            <label>Name</label>
-                            <input type="text" name="activity_name" id="activity_name" class="form-control">
-                        </div>
-                        {{-- Max Points removed from this form (Daniel, 2026-10-21: "i can
-                             still see all the unnecesarry settings here" - redundant now
-                             that points come from badges separately, per his earlier
-                             statement the same day). Every activity now always uses the
-                             global default point value instead - see FinheroAdminController. --}}
-                        @if($type == 'task')
-                            <div class="form-group  mb-3">
-                                <label>Salary</label>
-                                <select name="salary" id="salary" class="form-control">
-                                    <option value="2000" selected>2,000</option>
-                                    <option value="3200">3,200</option>
-                                    <option value="4000">4,000</option>
-                                    <option value="6000">6,000</option>
-                                    <option value="9000">9,000</option>
+                        <div class="row">
+                            <div class="form-group mb-3 col-md-4">
+                                <label for="position">Required or optional?</label>
+                                <select name="position" id="position" class="form-control">
+                                    <option value="required">Required</option>
+                                    <option value="optional">Optional</option>
+                                    <option value="free">Free: on their calendar, not on the Education board</option>
                                 </select>
-                                <!-- <input type="number" step="0.01" name="salary" id="salary" class="form-control"> -->
                             </div>
-                        @endif
-
-                        <div class="form-group mb-3">
-                            <label>Position</label>
-                            <select name="position" id="position" class="form-control">
-                                <option value="required">Required</option>
-                                <option value="optional">Optional</option>
-                                <option value="free">Free</option>
-                            </select>
+                            {{-- Daniel, 2026-10-21: "i need to be able to add start and due
+                                 date in all activities, including the tasks, library and so
+                                 on" - shown for both Task and Library, unlike Max Points/Salary
+                                 which stay Task-only. --}}
+                            <div class="form-group mb-3 col-md-4">
+                                <label for="start_date">First day</label>
+                                <input type="date" name="start_date" id="start_date" class="form-control" value="{{ \App\Support\GiveDates::first() }}">
+                            </div>
+                            <div class="form-group mb-3 col-md-4">
+                                <label for="end_date">Last day</label>
+                                <input type="date" name="end_date" id="end_date" class="form-control" value="{{ \App\Support\GiveDates::last() }}">
+                            </div>
                         </div>
 
-                        <div class="form-group mb-3">
-                            <label>Status</label>
-                            <select name="is_active" id="is_active" class="form-control">
-                                <option value="1">Active</option>
-                                <option value="0">Inactive</option>
-                            </select>
-                        </div>
-
-                        {{-- Daniel, 2026-10-21: "i need to be able to add start and due
-                             date in all activities, including the tasks, library and so
-                             on" - shown for both Task and Library, unlike Max Points/Salary
-                             above which stay Task-only. --}}
-                        <div class="form-group mb-3">
-                            <label>Start Date</label>
-                            <input type="date" name="start_date" id="start_date" class="form-control">
-                        </div>
-                        <div class="form-group mb-3">
-                            <label>Due Date</label>
-                            <input type="date" name="end_date" id="end_date" class="form-control">
-                        </div>
+                        {{-- filled in by themselves: folded, so that a new admin sees first what has to be chosen (2026-12-30) --}}
+                        <details class="zv-how mb-0" id="otherSettings">
+                            <summary>Other settings, already filled in</summary>
+                            <div class="row">
+                                <div class="form-group mb-3 col-12">
+                                    <label for="activity_name">Its name for the students</label>
+                                    <input type="text" name="activity_name" id="activity_name" class="form-control">
+                                </div>
+                                {{-- Max Points removed from this form (Daniel, 2026-10-21: "i can
+                                     still see all the unnecesarry settings here" - redundant now
+                                     that points come from badges separately, per his earlier
+                                     statement the same day). Every activity now always uses the
+                                     global default point value instead - see FinheroAdminController. --}}
+                                @if($type == 'task')
+                                    <div class="form-group mb-3 col-md-6">
+                                        <label for="salary">The salary in the exercise (zeds)</label>
+                                        <select name="salary" id="salary" class="form-control">
+                                            <option value="2000" selected>2,000</option>
+                                            <option value="3200">3,200</option>
+                                            <option value="4000">4,000</option>
+                                            <option value="6000">6,000</option>
+                                            <option value="9000">9,000</option>
+                                        </select>
+                                    </div>
+                                @endif
+                                <div class="form-group mb-3 col-md-6">
+                                    <label for="is_active">Do the students see it?</label>
+                                    <select name="is_active" id="is_active" class="form-control">
+                                        <option value="1">Yes: active</option>
+                                        <option value="0">Not now: inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </details>
 
                     </div>
 
                     <div class="modal-footer">
-                        <button type="submit" class="themeBtn text-white">Save</button>
+                        <button type="submit" class="btn btn-primary" id="activitySave">Give</button>
                     </div>
 
                 </div>
@@ -313,9 +305,10 @@
         // ADD MODE
         document.querySelector('[data-bs-target="#activityModal"]').addEventListener('click', function () {
 
-            document.getElementById('modalTitle').innerText = 'Add Activity';
+            document.getElementById('modalTitle').innerText = @js($type == 'task' ? 'Give a task' : 'Give a lesson');
             document.getElementById('activityForm').action = '/admin/finhero/activities';
             document.getElementById('form_method').value = 'POST';
+            document.getElementById('activitySave').textContent = 'Give';
 
             document.getElementById('activityForm').reset();
             @if($type == 'task')
@@ -330,17 +323,32 @@
             filterClassOptionsByGrade();
         });
 
+        // from «+ Add activity» in the Calendar (?class=6): the window opens with that class, and its grade, already chosen
+        const cameFor = new URLSearchParams(location.search).get('class');
+        const itsOption = Array.from(classIdSelect.options).find(opt => opt.value !== '' && opt.value === cameFor);
+        if (itsOption) {
+            window.addEventListener('load', function () {
+                document.querySelector('[data-bs-target="#activityModal"]').click();
+                gradeIdSelect.value = itsOption.dataset.gradeId || '';
+                filterClassOptionsByGrade();
+                useSpecificClass.checked = true;
+                classIdGroup.style.display = 'block';
+                classIdSelect.value = cameFor;
+            }, { once: true });
+        }
+
         // EDIT MODE
         document.querySelectorAll('.editBtn').forEach(btn => {
 
             btn.addEventListener('click', function () {
 
-                document.getElementById('modalTitle').innerText = 'Edit Activity';
+                document.getElementById('modalTitle').innerText = 'Change it';
 
                 let id = this.dataset.id;
 
                 document.getElementById('activityForm').action = '/admin/finhero/activities/' + id;
                 document.getElementById('form_method').value = 'PUT';
+                document.getElementById('activitySave').textContent = 'Save the change';
 
                 document.getElementById('activity_key').value = this.dataset.key;
                 document.getElementById('module_select').value = this.dataset.key;

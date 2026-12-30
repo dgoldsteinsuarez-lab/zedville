@@ -318,7 +318,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin/finhero')->group(function ()
     Route::middleware('role:super_admin')->group(function () {
         // A Library module's questions are shared by every school it's
         // assigned to, so editing them is platform-wide too.
-        Route::get   ('/library-modules/{moduleId}/questions',              [FinheroAdminController::class, 'libraryQuestions']);
+        Route::get   ('/library-modules/{moduleId}/questions',              [FinheroAdminController::class, 'libraryQuestions'])->middleware('admin.level');
         Route::post  ('/library-modules/{moduleId}/levels',                 [FinheroAdminController::class, 'saveLibraryModuleLevels']);
         Route::post  ('/library-modules/{moduleId}/questions/save',         [FinheroAdminController::class, 'saveLibraryQuestion']);
         Route::delete('/library-modules/{moduleId}/questions/{questionId}', [FinheroAdminController::class, 'deleteLibraryQuestion']);

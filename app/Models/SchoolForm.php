@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 /**
  * The form a school fills in before it starts with Zedville (Daniel, 2026-12-25), behind a private link: about
  * the school and, for each class, its level, its minutes a month and its language. The Super Admin makes the
- * link, reads the answers and creates the school from them (Admin > Users > School forms, App\Services\SchoolSetup).
+ * link, reads the answers and creates the school from them (Admin > Schools and classes > School forms, App\Services\SchoolSetup).
  */
 class SchoolForm extends Model
 {

@@ -20,6 +20,7 @@ use App\Services\SaverService;
 use App\Services\StudentWork;
 use App\Services\WantsPlanService;
 use App\Services\Wardrobe;
+use App\Support\ClassLabel;
 use App\Support\Level;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -72,9 +73,9 @@ class TutorStudentController extends Controller
             }
         }
 
-        // Grade level first, then class (classes with no level go last).
-        $levels = $classes->sortBy('name')->groupBy(fn ($c) => $c->grade?->level?->name ?? '')
-            ->sortBy(fn ($group, $name) => $name === '' ? 'zzz' : $name);
+        // Grade level first, from the Junior up, then class (classes with no level go last).
+        $levels = ClassLabel::inOrder($classes)->groupBy(fn ($c) => $c->grade?->level?->name ?? '')
+            ->sortBy(fn ($group) => $group->first()->grade?->level?->sort_order ?? 99);
 
         return view('tutor.students.index', compact('levels') + ['seesMoods' => CityMood::tutorsSee($tutor),
             'elections' => \App\Services\Elections::lastOf(collect($levels)->flatten(1)->pluck('id'))]);
@@ -164,7 +165,17 @@ class TutorStudentController extends Controller
 
         $pisaPractice = $this->pisaPractice(collect([$studentId]));
 
+        // the months whose badges can be put right: the school year so far, the last one first (App\Services\BadgeCorrection)
+        $badgeMonths = collect();
+        if (!$request->user()->isTutor()) {
+            $first = now()->startOfMonth()->month(\App\Support\SchoolYear::startMonthFor($student));
+            for ($one = now()->startOfMonth(); $one->gte($first->gt(now()) ? $first->copy()->subYear() : $first); $one = $one->copy()->subMonth()) {
+                $badgeMonths->push($one);
+            }
+        }
+
         return view('tutor.students.show', ['viewer' => $request->user()] + compact(
+            'badgeMonths',
             'student',
             'pisaPractice',
             'engagementHistory',

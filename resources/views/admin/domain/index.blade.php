@@ -3,9 +3,6 @@
 @section('title', 'School Domain')
 
 @section('content')
-<div class="adminHeading">
-    <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">School Domain</h1>
-</div>
 <div class="row">
     <div class="themeCard card card-custom card-stretch gutter-b mab-15">
         <div class="card-body pall-30">
@@ -31,15 +28,14 @@
                                                 <i class="fas fa-search"></i>
                                             </span>
                                             <input type="text" class="form-control fs-14" name="search"
-                                                value="{{ request('search') }}" placeholder="Search School Domain" />
+                                                value="{{ request('search') }}" placeholder="Name, code or e-mail ending" />
                                         </div>
                                         <button type="submit" class="themeBtn text-white">Search</button>
 
                                     </div>
                                 </form>
                                 <div class="rightpanel d-flex gap-2">
-                                    <button class="themeBtnGray theme-text-dark" data-bs-toggle="modal"
-                                        data-bs-target="#addmodel">Add School Domain</button>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addmodel">+ Add a school</button>
                                 </div>
                             </div>
                         </div>
@@ -54,53 +50,27 @@
                     <table class="table w-100">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>School Name</th>
-                                <th>School Code</th>
-                                <th>Phone Number</th>
-                                <th>Country/Region</th>
-                                <th>Time Zone</th>
+                                <th>School</th>
+                                <th>Country and time zone</th>
                                 <th>School year</th>
-                                <th>School Domain</th>
-                                <th class="rightText">Action</th>
+                                <th>E-mails end in</th>
+                                <th></th>
                             </tr>
                         </thead>
                         <tbody>
-                            @php
-                            $i=0;
-                            @endphp
                             @foreach ($SchoolDomain as $domain)
-                            @php
-                            $i++;
-                            @endphp
                             <tr>
-                                <td valign="middle"><a class="theme-text-dark">{{$i}}</a></td>
-                                <td valign="middle">{{ $domain->school_name}}</td>
-                                <td valign="middle">{{ $domain->school_code}}</td>
-                                <td valign="middle">{{ $domain->school_phone}}</td>
-                                <td valign="middle">{{ $domain->country_region}}</td>
-                                <td valign="middle">{{ $domain->timezone }}</td>
+                                <td valign="middle"><strong>{{ $domain->school_name }}</strong><span class="zv-under">{{ $domain->school_code }}{{ $domain->school_phone ? ' · ' . $domain->school_phone : '' }}</span></td>
+                                <td valign="middle">{{ $domain->country_region }}<span class="zv-under">{{ $domain->timezone }}</span></td>
                                 @php $year = $years->get($domain->id); $name = fn ($month) => date('F', mktime(0, 0, 0, (int) $month, 1)); @endphp
                                 <td valign="middle">@if ($year?->start_month && $year?->end_month){{ $name($year->start_month) }} – {{ $name($year->end_month) }}@else<span class="badge bg-warning text-dark">{{ $year?->start_month ? 'From ' . $name($year->start_month) . ', last month missing' : 'Missing' }}</span>@endif
                                     <div><a class="small" href="{{ route('admin.school-month-settings', ['school' => $domain->id]) }}">Months and holidays</a></div></td>
                                 <td valign="middle">{{ $domain->school_domain}}</td>
                                 <td valign="middle">
                                     <div class="actionBtns d-flex align-items-center justify-content-end">
-                                        <a href="#" class="tableActionBtn me-3 edit-role-btn" data-bs-toggle="modal" data-bs-target="#editmodel" data-id="{{ $domain->id }}" data-school_name="{{ $domain->school_name }}" data-school_code="{{ $domain->school_code }}" data-school_phone="{{ $domain->school_phone }}" data-country_region="{{ $domain->country_region }}" data-timezone="{{ $domain->timezone }}" data-start_month="{{ $year?->start_month }}" data-end_month="{{ $year?->end_month }}" data-mood="{{ $domain->mood }}" data-investments="{{ (int) $domain->investments }}" data-school_domain="{{ $domain->school_domain }}">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Edit">
-                                                <path d="M16 4.99994L19 7.99994" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M4.50001 16.4994L18.4999 2.49994L21.5004 5.49994L7.50041 19.4999L3 20.9995L4.50001 16.4994Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M5 16.9999L7 18.9999" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            </svg>
-                                        </a>    
+                                        <a href="#" class="btn btn-sm btn-outline-primary me-2 edit-role-btn" data-bs-toggle="modal" data-bs-target="#editmodel" data-id="{{ $domain->id }}" data-school_name="{{ $domain->school_name }}" data-school_code="{{ $domain->school_code }}" data-school_phone="{{ $domain->school_phone }}" data-country_region="{{ $domain->country_region }}" data-timezone="{{ $domain->timezone }}" data-start_month="{{ $year?->start_month }}" data-end_month="{{ $year?->end_month }}" data-mood="{{ $domain->mood }}" data-investments="{{ (int) $domain->investments }}" data-school_domain="{{ $domain->school_domain }}">Edit</a>    
                                         
-                                        <a href="#" class="deleteBtn" data-bs-toggle="modal" data-bs-target="#confirmModal" data-url="{{ url('admin/school-domain/delete', $domain->id) }}" data-name="{{ $domain->school_name }}" @php $people = \App\Services\PersonalData::peopleOf($domain); @endphp data-people="{{ $people['students'] }} students and {{ $people['staff'] }} staff accounts">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Delete">
-                                                <path d="M4 5.5H20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M9 2.5H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M6 8.5H18V20C18 20.8285 17.3285 21.5 16.5 21.5H7.5C6.67155 21.5 6 20.8285 6 20V8.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
-                                            </svg>
-                                        </a>
+                                        <a href="#" class="btn btn-sm btn-outline-danger deleteBtn" data-bs-toggle="modal" data-bs-target="#confirmModal" data-url="{{ url('admin/school-domain/delete', $domain->id) }}" data-name="{{ $domain->school_name }}" @php $people = \App\Services\PersonalData::peopleOf($domain); @endphp data-people="{{ $people['students'] }} students and {{ $people['staff'] }} staff accounts">Delete</a>
                                     </div>
                                 </td>
                             </tr>
@@ -121,37 +91,38 @@
             <div class="modal-dialog modal-dialog-centered mw-460px">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Add School Domain</h4>
+                        <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Add a school</h4>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body pall-30">
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">School Name</label>
-                                <input class="form-control" type="text" name="school_name"  placeholder="Please School Name">
+                                <label class="form-label">Name of the school</label>
+                                <input class="form-control" type="text" name="school_name"  placeholder="As the students see it">
                             </div>
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">School Code</label>
-                                <input class="form-control" type="text" name="school_code" id="school_code" placeholder="Please School Code">
+                                <label class="form-label">Code</label>
+                                <input class="form-control" type="text" name="school_code" id="school_code" >
+                                <small class="text-muted">Only for you, to tell two schools apart. You can leave it as it is.</small>
                             </div>
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">Phone Number</label>
-                                <input class="form-control" type="text" name="school_phone"  placeholder="Please Phone Number">
+                                <label class="form-label">Phone</label>
+                                <input class="form-control" type="text" name="school_phone"  placeholder="Of the school">
                             </div>
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">Country/Region </label>
-                                <input class="form-control" type="text" name="country_region" placeholder="Please Country/Region ">
+                                <label class="form-label">Country or region</label>
+                                <input class="form-control" type="text" name="country_region" placeholder="For example, Germany">
                             </div>
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">Time Zone</label>
+                                <label class="form-label">Time zone</label>
                                 <select class="form-select" name="timezone" required>
                                     @foreach (\App\Support\SchoolTime::options() as $region => $zones)
                                         <optgroup label="{{ $region }}">
@@ -195,8 +166,9 @@
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">School Domain </label>
-                                <input class="form-control" type="text" name="school_domain" placeholder="Please School Domain ">
+                                <label class="form-label">The students’ e-mails end in</label>
+                                <input class="form-control" type="text" name="school_domain" placeholder="school.org">
+                                <small class="text-muted">What comes after the @: from it Zedville knows the school of a new student. If they have no address, write one that ends in .zedville.com (for example, myschool.zedville.com) and make their addresses up with it.</small>
                             </div>
                         </div>
                     </div>
@@ -218,37 +190,38 @@
             <div class="modal-dialog modal-dialog-centered mw-460px">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Edit School Domain</h4>
+                        <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Change this school</h4>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body pall-30">
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">School Name</label>
-                                <input class="form-control" type="text" name="school_name" id="school_name"  placeholder="Please School Name">
+                                <label class="form-label">Name of the school</label>
+                                <input class="form-control" type="text" name="school_name" id="school_name"  placeholder="As the students see it">
                             </div>
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">School Code</label>
-                                <input class="form-control" type="text" name="school_code" id="school_code1" placeholder="Please School Code">
+                                <label class="form-label">Code</label>
+                                <input class="form-control" type="text" name="school_code" id="school_code1" >
+                                <small class="text-muted">Only for you, to tell two schools apart. You can leave it as it is.</small>
                             </div>
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">Phone Number</label>
-                                <input class="form-control" type="text" name="school_phone" id="school_phone"  placeholder="Please Phone Number">
+                                <label class="form-label">Phone</label>
+                                <input class="form-control" type="text" name="school_phone" id="school_phone"  placeholder="Of the school">
                             </div>
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">Country/Region </label>
-                                <input class="form-control" type="text" name="country_region" id="country_region" placeholder="Please Country/Region ">
+                                <label class="form-label">Country or region</label>
+                                <input class="form-control" type="text" name="country_region" id="country_region" placeholder="For example, Germany">
                             </div>
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">Time Zone</label>
+                                <label class="form-label">Time zone</label>
                                 <select class="form-select" name="timezone" id="timezone" required>
                                     @foreach (\App\Support\SchoolTime::options() as $region => $zones)
                                         <optgroup label="{{ $region }}">
@@ -292,8 +265,9 @@
                         </div>
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">School Domain </label>
-                                <input class="form-control" type="text" name="school_domain" id="school_domain" placeholder="Please School Domain ">
+                                <label class="form-label">The students’ e-mails end in</label>
+                                <input class="form-control" type="text" name="school_domain" id="school_domain" placeholder="school.org">
+                                <small class="text-muted">What comes after the @: from it Zedville knows the school of a new student. If they have no address, write one that ends in .zedville.com (for example, myschool.zedville.com) and make their addresses up with it.</small>
                             </div>
                         </div>
                     </div>

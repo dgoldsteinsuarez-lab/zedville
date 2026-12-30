@@ -3,34 +3,28 @@
 @section('title', 'Emergency Fund Position')
 
 @section('content')
-    <div class="adminHeading">
-        <h1 class="d-flex align-items-center gap-2 theme-text-dark fw-500 fs-16 mab-20">Emergency Fund Position @include('admin.partials.level-badge')</h1>
-    </div>
     {{-- Daniel, 2026-10-21: "Emergency Fund Account should not be so
          relevant in Admin, but in Intermediate I will make activities
          related to using this Emergency Fund." This screen still controls
          whether the account itself is required/optional per class - the
          educational content he's describing belongs in Intermediate's
          existing "Emergency Costs" curriculum category instead. --}}
-    <p class="text-muted mab-15">
-        Controls whether opening an Emergency Fund Account is required/optional per class. For activities about
-        <em>using</em> the fund, see Intermediate's "Emergency Costs" category under
-        <a href="{{ route('admin.curriculum.index') }}">Curriculum</a>.
-    </p>
+    <p>This is only about opening the account. The activities about <em>using</em> the fund are in the category "Emergency Costs" of the Intermediate, in the <a href="{{ route('admin.curriculum.index') }}">Academy</a>.</p>
     <div class="row">
         <div class="themeCard card card-custom card-stretch gutter-b mab-15">
             <div class="card-body pall-30">
                 <form action="{{ url('admin/education/emergency-fund-position') }}" method="post">
                     @csrf
                     <input type="hidden" name="id" id="edit_id">
-                    <div class="row justify-content-center">
+                    <h2 class="zv-sub">Give it to a class</h2>
+                    <div class="row zv-give">
                         {{-- Class List --}}
-                        <div class="col-12 col-lg-6">
+                        <div class="col-12 col-md-6 col-xl-3">
                             <div class="form-group mab-25">
                                 <label class="form-label">Class</label>
 
                                 <select class="form-select" name="cid" id="cid">
-                                    <option value="">Select Class</option>
+                                    <option value="">Choose the class</option>
                                     @include('admin.partials.assignment-scope-options')
 
                                     @foreach($classes as $class)
@@ -41,13 +35,12 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-12 col-lg-6">
+                        <div class="col-12 col-md-6 col-xl-3">
                             <div class="form-group mab-25">
-                                <label class="form-label">Position</label>
+                                <label class="form-label">Required or optional?</label>
                                 <select class="form-select" aria-label="Default select example" name="position"
                                     id="position">
-                                    <option value="">Select Position
-                                    </option>
+                                    <option value="">Choose</option>
                                     <option value="required">
                                         Required
                                     </option>
@@ -59,20 +52,20 @@
                             </div>
                         </div>
                         {{-- Date range - shown on the Calendar for admin, tutor and student alike --}}
-                        <div class="col-12 col-lg-6">
+                        <div class="col-12 col-md-6 col-xl-3">
                             <div class="form-group mab-25">
-                                <label class="form-label">Start Day</label>
-                                <input type="date" class="form-control" name="start_date" id="start_date">
+                                <label class="form-label">First day</label>
+                                <input type="date" class="form-control" name="start_date" id="start_date" value="{{ \App\Support\GiveDates::first() }}">
                             </div>
                         </div>
-                        <div class="col-12 col-lg-6">
+                        <div class="col-12 col-md-6 col-xl-3">
                             <div class="form-group mab-25">
-                                <label class="form-label">End Day</label>
-                                <input type="date" class="form-control" name="end_date" id="end_date">
+                                <label class="form-label">Last day</label>
+                                <input type="date" class="form-control" name="end_date" id="end_date" value="{{ \App\Support\GiveDates::last() }}">
                             </div>
                         </div>
-                        <div class="col-12 col-lg-6 text-end">
-                            <input type="submit" class="themeBtn text-white" value="Save">
+                        <div class="col-12 col-xl-auto zv-give-do">
+                            <input type="submit" class="themeBtn text-white" value="Give">
                         </div>
                     </div>
             </div>
@@ -83,13 +76,12 @@
                     <table class="table table-bordered">
                         <thead>
                             <tr>
-                                <th>#</th>
-                                <th>School</th>
+                                @unless (session('selected_school'))<th>School</th>@endunless
                                 <th>Class</th>
-                                <th>Position</th>
-                                <th>Start Day</th>
-                                <th>End Day</th>
-                                <th width="150">Action</th>
+                                <th>Required or optional</th>
+                                <th>First day</th>
+                                <th>Last day</th>
+                                <th width="150"></th>
                             </tr>
                         </thead>
 
@@ -97,11 +89,9 @@
 
                             @forelse($mbaList as $item)
 
-                                <tr>
+                                <tr @class(['zv-over' => \App\Support\GiveDates::state($item) === 'over'])>
 
-                                    <td>{{ $loop->iteration }}</td>
-
-                                    <td>{{ $item->school_name ?? 'Default' }}</td>
+                                    @unless (session('selected_school'))<td>{{ $item->school_name ?? '—' }}</td>@endunless
 
                                     <td>{{ \App\Support\ClassLabel::make($item->class_grade_name, $item->class_name) }}</td>
 
@@ -109,8 +99,7 @@
                                         {{ $item->required ? 'Required' : 'Optional' }}
                                     </td>
 
-                                    <td>{{ $item->start_date ?? '—' }}</td>
-                                    <td>{{ $item->end_date ?? '—' }}</td>
+                                    @include('admin.partials.given-days', ['row' => $item])
 
                                     <td>
 
@@ -134,7 +123,7 @@
                             @empty
 
                                 <tr>
-                                    <td colspan="7" class="text-center">No Records Found</td>
+                                    <td colspan="{{ session('selected_school') ? 5 : 6 }}" class="text-center">No class has it yet.</td>
                                 </tr>
 
                             @endforelse
@@ -159,7 +148,7 @@
                 document.getElementById('start_date').value = this.dataset.startDate || '';
                 document.getElementById('end_date').value = this.dataset.endDate || '';
 
-                document.querySelector('.themeBtn').value = 'Update';
+                document.querySelector('.themeBtn').value = 'Save the change';
 
                 window.scrollTo({
                     top: document.querySelector('form').offsetTop - 80,

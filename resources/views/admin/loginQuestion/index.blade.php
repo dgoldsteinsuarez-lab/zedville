@@ -3,72 +3,45 @@
 @section('title', 'Login Question')
 
 @section('content')
-<div class="adminHeading">
-    <h1 class="d-flex align-items-center gap-2 theme-text-dark fw-500 fs-16 mab-20">Daily questions @include('admin.partials.level-badge')</h1>
-</div>
 <!-- Body Widget -->
 <div class="themeCard card card-custom card-stretch gutter-b mab-15">
     <div class="card-body pall-30">
-        <div class="tableHeadAdvance themeForm">
-            <div class="dataTableAdvan">
-                <div class="tableHeadAdvance mab-15">
-                    <div class="row gap-2 justify-content-between">
-                        <div class="form-group gap-2 d-flex justify-content-between">
-                            <form method="GET" action="{{ url('admin/login-question') }}" class="mb-0">
-                            <div class="leftpanel d-flex gap-2">
-                                 
-                                <div class="input-group w-300px custom-input">
-                                    <span class="input-group-text bg-transparent border-0 theme-text-mute pe-1">
-                                        <i class="fas fa-search"></i>
-                                    </span>
-                                    <input type="text" class="form-control fs-14" placeholder="Enter Month Or Question Or School Name" name="search" value="{{ request('search') }}" />
-                                </div>
-                                <select name="level" id="filterLevel" class="form-control fs-14" aria-label="Level">
-                                    <option value="">All levels</option>
-                                    @foreach($levels as $level)
-                                        <option value="{{ $level->id }}" @selected((request('level') ?? \App\Support\AdminLevel::id()) == $level->id)>{{ $level->name }}</option>
-                                    @endforeach
-                                </select>
-                                <select name="month" id="filterMonth" class="form-control fs-14" aria-label="Month">
-                                    <option value="">All months</option>
-                                    @foreach($months as $m)
-                                        <option value="{{ $m->id }}" @selected(request('month') == $m->id)>{{ $m->name }}</option>
-                                    @endforeach
-                                </select>
-                                <button type="submit" class="themeBtn text-white">Search</button>
-                               
-                                <!-- <div class="daterangePickerField rangePicker haveicon text-nowrap" style="display: flex;">12 May 2025 - 24 May 2025</div> -->
-                            </div>
-                              </form>
-                            <div class="rightpanel d-flex gap-2">
-                                <!-- <button class="secondaryBtn" data-bs-toggle="modal" data-bs-target="#invitestudent">Invite Student</button> -->
-                                <button  id="addBtn" class="themeBtnGray theme-text-dark" data-bs-toggle="modal" data-bs-target="#addstudent">Add Question</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        {{-- one month at a time, at a click (2026-12-30): all of them are more than a hundred questions --}}
+        @php $ofMonth = fn ($month) => url('admin/login-question') . '?' . http_build_query(array_filter(['level' => request('level') ?? \App\Support\AdminLevel::id(), 'month' => $month, 'search' => request('search')])); @endphp
+        <nav class="zv-months-pick" aria-label="Month">
+            @foreach ($months as $m)<a href="{{ $ofMonth($m->id) }}" class="{{ (string) $chosenMonth === (string) $m->id ? 'is-on' : '' }}">{{ $m->name }}</a>@endforeach
+            <a href="{{ $ofMonth('all') }}" class="{{ $chosenMonth === 'all' ? 'is-on' : '' }}">All months</a>
+        </nav>
+        <form method="GET" action="{{ url('admin/login-question') }}" class="zv-filters">
+            <input type="search" class="form-control" placeholder="Words of the question" aria-label="Words of the question" name="search" value="{{ request('search') }}">
+            <select name="level" id="filterLevel" class="form-select" aria-label="Level" onchange="this.form.submit()">
+                <option value="">All levels</option>
+                @foreach($levels as $level)
+                    <option value="{{ $level->id }}" @selected((request('level') ?? \App\Support\AdminLevel::id()) == $level->id)>{{ $level->name }}</option>
+                @endforeach
+            </select>
+            <input type="hidden" name="month" value="{{ request('month') }}">
+            <button type="submit" class="btn btn-outline-primary">Search</button>
+            <button type="button" id="addBtn" class="btn btn-primary ms-auto" data-bs-toggle="modal" data-bs-target="#addstudent">+ Add a question</button>
+        </form>
         <div class="themeTable">
             <div class="table-responsive">
                 <table class="table w-100">
                     <thead>
                         <tr>
-                            <th>ID</th>
                             <th>Level</th>
                             <th>Month</th>
                             <th>Question</th>
                             <th>Right answer</th>
                             <!-- <th>School Name</th> -->
-                            <th class="rightText">Action</th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($questions as $q)
                         <tr>
-                            <td>{{ $loop->iteration }}</td>
                             <td>{{ optional($q->level)->name ?? '—' }}</td>
-                            <td>{{ optional($q->month)->name ?? '—' }}</td>
+                            <td class="text-nowrap">{{ optional($q->month)->name ?? '—' }}</td>
                             <td>{{ $q->question }}</td>
                             <td>{{ optional($q->options->firstWhere('is_correct', 1))->option_text ?? '—' }}</td>
                             <!-- <td>{{ optional($q->school)->school_name ?? '-' }}</td> -->
@@ -81,24 +54,8 @@
                                             return $item->is_correct == 1;
                                         });
                                     @endphp
-                                    <a href="#" class="tableActionBtn me-3 editBtn"  data-id="{{ $q->id }}" data-sid="{{ $q->sid }}" data-name="{{ $q->month_name }}" data-month="{{ $q->month_id }}" data-level="{{ $q->grade_level_id }}" data-question="{{ $q->question }}" data-type="{{ $q->type }}"  data-options='@json($options->pluck("option_text")->values())' data-option-ids='@json($options->pluck("id")->values())' data-option-index="{{ $correctIndex }}" data-bs-toggle="modal"  data-bs-target="#addstudent">
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M19 2H5C4.44772 2 4 2.44772 4 3V21C4 21.5523 4.44772 22 5 22H19C19.5523 22 20 21.5523 20 21V3C20 2.44772 19.5523 2 19 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
-                                            <path d="M10.5 7H16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path d="M10.5 12H16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path d="M10.5 17H16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M7.5 8C8.0523 8 8.5 7.5523 8.5 7C8.5 6.4477 8.0523 6 7.5 6C6.9477 6 6.5 6.4477 6.5 7C6.5 7.5523 6.9477 8 7.5 8Z" fill="currentColor"></path>
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M7.5 13C8.0523 13 8.5 12.5523 8.5 12C8.5 11.4477 8.0523 11 7.5 11C6.9477 11 6.5 11.4477 6.5 12C6.5 12.5523 6.9477 13 7.5 13Z" fill="currentColor"></path>
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M7.5 18C8.0523 18 8.5 17.5523 8.5 17C8.5 16.4477 8.0523 16 7.5 16C6.9477 16 6.5 16.4477 6.5 17C6.5 17.5523 6.9477 18 7.5 18Z" fill="currentColor"></path>
-                                        </svg>
-                                    </a>
-                                    <a href="#" class="deleteBtn" data-id="{{ $q->id }}">
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Delete">
-                                            <path d="M4 5.5H20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path d="M9 2.5H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path d="M6 8.5H18V20C18 20.8285 17.3285 21.5 16.5 21.5H7.5C6.67155 21.5 6 20.8285 6 20V8.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
-                                        </svg>
-                                    </a>
+                                    <a href="#" class="btn btn-sm btn-outline-primary me-2 editBtn"  data-id="{{ $q->id }}" data-sid="{{ $q->sid }}" data-name="{{ $q->month_name }}" data-month="{{ $q->month_id }}" data-level="{{ $q->grade_level_id }}" data-question="{{ $q->question }}" data-type="{{ $q->type }}"  data-options='@json($options->pluck("option_text")->values())' data-option-ids='@json($options->pluck("id")->values())' data-option-index="{{ $correctIndex }}" data-bs-toggle="modal"  data-bs-target="#addstudent">Open</a>
+                                    <a href="#" class="btn btn-sm btn-outline-danger deleteBtn" data-id="{{ $q->id }}">Delete</a>
                                     <form id="delete-form-{{ $q->id }}" 
                                         action="{{ url('admin/login-question/'.$q->id) }}" 
                                         method="POST" 
@@ -110,6 +67,7 @@
                             </td>
                         </tr>
                         @endforeach
+                        @if ($questions->isEmpty())<tr><td colspan="5" class="text-muted p-3">No question here{{ request('search') ? ' with those words' : '' }}.</td></tr>@endif
                     </tbody>
                 </table>
             </div>

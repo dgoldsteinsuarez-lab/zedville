@@ -8,8 +8,8 @@
             @import url('{{ asset('libs/fonts/poppins.css') }}');
 
             :root {
-                --primary-teal: #00c4b4;
-                --primary-dark: #009e91;
+                --primary-teal: #00805F;
+                --primary-dark: #00694E;
                 --accent-yellow: #ffeaa7;
                 --text-dark: #2d3436;
                 --text-muted: #636e72;
@@ -88,7 +88,7 @@
             .grid-input:focus {
                 border-color: var(--primary-teal);
                 outline: none;
-                box-shadow: 0 0 0 3px rgba(0, 196, 180, 0.1);
+                box-shadow: 0 0 0 3px rgba(0, 128, 95, 0.12);
             }
 
             .grid-select {
@@ -139,7 +139,7 @@
             .btn-primary {
                 background: var(--primary-teal);
                 color: white;
-                box-shadow: 0 4px 10px rgba(0, 196, 180, 0.3);
+                box-shadow: 0 4px 10px rgba(0, 128, 95, 0.2);
             }
 
             .btn-primary:hover {
@@ -281,17 +281,14 @@
         </div>
     </div>
 
-    <div class="adminHeading">
-        <h1>Product Management</h1>
-        <p>Manage products – add, edit, delete. What lasts 3 years or more appears in the closet of the student who buys it; write 0 for what is used up.</p>
-    </div>
+    <p>What lasts 3 years or more appears in the closet of the student who buys it; write 0 for what is used up.</p>
 
     {{-- ================= PRODUCT LIST VIEW ================= --}}
     <div id="productListView">
 
         <div class="upload-card mab-20">
             <div class="card-header">
-                <h3>Product List</h3>
+                <h3 class="fs-18 fw-700 mb-0">Products</h3>
                 <button class="btn btn-primary" onclick="showAddProduct()">+ Add Product</button>
             </div>
 
@@ -306,18 +303,17 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Store</th>
-                            <th>Category</th>
-                            <th>Need or want</th>
+                            <th style="min-width:200px">Name</th>
+                            <th style="min-width:145px">Store</th>
+                            <th style="min-width:165px">Category</th>
+                            <th style="min-width:110px">Need or want</th>
                             <th title="0 = used up within a year. From 3 years on, it is in the closet of the student who buys it.">Lasts (years)</th>
-                            <th>Price</th>
-                            <th>Image</th>
-                            <th>Actions</th>
+                            <th style="min-width:95px">Price</th>
+                            <th>Picture</th>
+                            <th></th>
                         </tr>
                     </thead>
-                    <tbody id="productListBody"></tbody>
+                    <tbody id="productListBody" class="zv-rows"></tbody>
                 </table>
             </div>
 
@@ -411,7 +407,7 @@
                             <span class="file-text">Choose File</span>
                             <input type="file" accept="image/*" style="display: none;" onchange="updateFileLabel(this)">
                         </label></td>
-            <td><button class="btn-icon delete" onclick="this.closest('tr').remove()">×</button></td>
+            <td><button class="btn-icon delete" title="Remove this row" aria-label="Remove this row" onclick="this.closest('tr').remove()">×</button></td>
         `;
             document.getElementById('tableBody').appendChild(tr);
         }
@@ -465,8 +461,12 @@
         function loadProductList() {
             fetch("{{ url('admin/education/products-list') }}")
                 .then(r => r.json()).then(d => {
+                    const page = currentPage;
                     everyProduct = d;
                     filterProducts();
+                    // after a change, the page of the list where it was made
+                    currentPage = Math.min(page, Math.ceil(allProducts.length / perPage) || 1);
+                    renderProducts();
                 });
         }
 
@@ -490,10 +490,8 @@
 
                 tbody.innerHTML += `
             <tr data-id="${p.id}">
-                <td>${p.id}</td>
-
                 <td>
-                    <input class="grid-input" value="${esc(p.product_name)}" disabled>
+                    <input class="grid-input" value="${esc(p.product_name)}" title="${esc(p.product_name)}" aria-label="Name" disabled>
                 </td>
 
                 <td>
@@ -525,26 +523,16 @@
                 </td>
 
                 <td>
-                    <button class="btn-icon" onclick="editRow(this)">
-                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Edit">
-                                                        <path d="M16 4.99994L19 7.99994" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                        <path d="M4.50001 16.4994L18.4999 2.49994L21.5004 5.49994L7.50041 19.4999L3 20.9995L4.50001 16.4994Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                        <path d="M5 16.9999L7 18.9999" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    </svg>
-                    </button>
-                    <button class="btn-icon delete" onclick="deleteProduct(this)">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Delete">
-                                                        <path d="M4 5.5H20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                        <path d="M9 2.5H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                        <path d="M6 8.5H18V20C18 20.8285 17.3285 21.5 16.5 21.5H7.5C6.67155 21.5 6 20.8285 6 20V8.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
-                                                    </svg>
-                    </button>
+                    <div class="zv-row-do">
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="editRow(this)">Change</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteProduct(this)">Delete</button>
+                    </div>
                 </td>
             </tr>`;
             });
 
             document.getElementById('pageInfo').innerText =
-                `Page ${currentPage} of ${Math.ceil(allProducts.length / perPage)}`;
+                `Page ${currentPage} of ${Math.ceil(allProducts.length / perPage) || 1}`;
         }
 
 
@@ -562,8 +550,15 @@
         function editRow(btn) {
             const r = btn.closest('tr');
             r.querySelectorAll('input,select').forEach(e => e.disabled = false);
-            btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 640 512" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M160 144C151.2 144 144 151.2 144 160L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 237.3C496 233.1 494.3 229 491.3 226L416 150.6L416 240C416 257.7 401.7 272 384 272L224 272C206.3 272 192 257.7 192 240L192 144L160 144zM240 144L240 224L368 224L368 144L240 144zM96 160C96 124.7 124.7 96 160 96L402.7 96C419.7 96 436 102.7 448 114.7L525.3 192C537.3 204 544 220.3 544 237.3L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 160zM256 384C256 348.7 284.7 320 320 320C355.3 320 384 348.7 384 384C384 419.3 355.3 448 320 448C284.7 448 256 419.3 256 384z" fill="currentColor"/></svg>';
+            r.classList.add('is-open');
+            const cancel = btn.nextElementSibling;
+            btn.textContent = 'Save';
+            btn.className = 'btn btn-sm btn-primary';
             btn.onclick = () => saveRow(r);
+            cancel.textContent = 'Cancel';
+            cancel.className = 'btn btn-sm btn-outline-secondary';
+            cancel.onclick = renderProducts;
+            r.querySelector('.grid-input').focus();
         }
         function saveRow(r) {
             const id = r.dataset.id;
@@ -591,13 +586,13 @@
 
             fetch(`/admin/education/products-update/${id}`, {
                 method: 'POST',
-                headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+                headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', Accept: 'application/json' },
                 body: fd
             })
-                .then(() => {
-                    hideLoader();
-                    loadProductList();
-                });
+                .then(zvSaved)
+                .then(loadProductList)
+                .catch((error) => Swal.fire({ icon: 'error', title: 'Not saved', text: error.message }))
+                .finally(hideLoader);
         }
 
 

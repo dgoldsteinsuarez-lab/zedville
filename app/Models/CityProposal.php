@@ -23,6 +23,17 @@ class CityProposal extends Model
         'reviewed_at' => 'datetime',
     ];
 
+    /** Whose proposals someone of the Admin sees and answers: a tutor, those of every Grade they have a class in. */
+    public function scopeSeenBy($query, User $user)
+    {
+        return match (true) {
+            $user->isSuperAdmin() => $query,
+            $user->isSchoolAdmin() => $query->where('sid', $user->sid),
+            $user->isTutor() => $query->whereIn('grade_id', $user->tutoredClasses()->pluck('classes.grade_id')->filter()->unique()),
+            default => $query->whereRaw('1 = 0'),
+        };
+    }
+
     public function proposer()
     {
         return $this->belongsTo(User::class, 'proposed_by');

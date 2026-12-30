@@ -32,6 +32,16 @@ class SupermarketStoreNamesTest extends TestCase
         $this->assertDatabaseHas('supermarketname', ['name' => 'Omnivore']);
     }
 
+    /** The shops are the same for every school: with one chosen at the top, the list came out empty (2026-12-30). */
+    public function test_the_list_is_the_same_whichever_school_is_chosen(): void
+    {
+        Supermarketname::create(['sid' => null, 'name' => 'Pescatarian']);
+        foreach ([null, 1] as $school) {
+            $this->actingAs(User::factory()->create(['role' => 1]))->withSession(['selected_school' => $school])
+                ->get('/admin/education/supermarket-store-names')->assertOk()->assertSee('Pescatarian');
+        }
+    }
+
     public function test_a_product_assigned_to_a_diet_named_store_shows_up_in_that_diets_grocery_list(): void
     {
         $student = User::factory()->create(['role' => 4]);

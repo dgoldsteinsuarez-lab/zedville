@@ -11,7 +11,7 @@
     $open = $errors->has('students') || session('made') ? 'made' : 'link';
 @endphp
 <style>
-    .zrg { max-width: 1080px; } .zrg h1 { font-size: 26px; margin: 0 0 4px; } .zrg-lead { max-width: 74ch; margin: 0 0 20px; font-size: 16px; line-height: 1.45; color: #46554F; }
+    .zrg { max-width: 1080px; } 
     .zrg-step { margin-bottom: 18px; padding: 18px 22px 20px; border: 1px solid #DCE5E1; border-radius: 16px; background: #fff; } .zrg-step > h2 { display: flex; align-items: center; gap: 11px; margin: 0 0 13px; font-size: 19px; font-weight: 700; }
     .zrg-step > h2 i { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 99px; background: #00805F; color: #fff; font: 700 15px/1 inherit; font-style: normal; }
     .zrg-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 14px 22px; } .zrg-line > h2 { margin: 0; }
@@ -22,9 +22,6 @@
     @media (max-width: 820px) { .zrg-ways { grid-template-columns: 1fr; } .zrg-step { padding: 16px; } }
 </style>
 <div class="container-fluid zrg">
-    <h1>Register students</h1>
-    <p class="zrg-lead">The students make their own accounts: all you do is send their class a link. Choose the class and copy the message.</p>
-
     @if (!$school)
         <div class="zrg-step">
             <h2><i>1</i> Which school?</h2>
@@ -62,12 +59,12 @@
         <div class="zrg-step" data-for="link code">
             <h2><i>3</i> <span data-for="link">Send this message</span><span data-for="code">Put the code on the board</span></h2>
             <div data-for="code">
-                <p class="mb-2">Code of class {{ $class->name }}: @include('admin.partials.class-code')</p>
+                <p class="mb-2">Code of class {{ $class->short_name }}: @include('admin.partials.class-code')</p>
                 <p class="mb-3"><a href="{{ route('admin.registration.sheet', $class->id) }}" target="_blank" rel="noopener" class="btn btn-primary">Open the page for the board</a></p>
                 <p class="mb-2">Or send it in a message:</p>
             </div>
             <div class="zrg-bar">
-                @if ($makes)<span data-for="link"><label for="zrg-to">For</label> <select id="zrg-to" class="form-select d-inline-block ms-1"><option value="students">the students of {{ $class->name }}</option><option value="school">the school: all its classes ({{ $classes->count() }})</option></select></span>@endif
+                @if ($makes)<span data-for="link"><label for="zrg-to">For</label> <select id="zrg-to" class="form-select d-inline-block ms-1"><option value="students">the students of {{ $class->short_name }}</option><option value="school">the school: all its classes ({{ $classes->count() }})</option></select></span>@endif
                 <span><label for="zrg-language">Language</label> <select id="zrg-language" class="form-select d-inline-block ms-1">@foreach ($languages as $code => $language)<option value="{{ $code }}" @selected($code === ($class->default_language ?: 'en'))>{{ $language }}</option>@endforeach</select></span>
             </div>
             <p class="zrg-subject"><strong>Subject:</strong> <span data-subject></span></p>
@@ -98,7 +95,7 @@
         @endif
 
         <div class="zrg-step">
-            <h2>Already in {{ $class->name }}: {{ $students->count() }}</h2>
+            <h2>Already in {{ $class->short_name }}: {{ $students->count() }}</h2>
             @if ($students->isEmpty())
                 <p class="mb-0">Nobody yet. The names appear here as the students register.</p>
             @else

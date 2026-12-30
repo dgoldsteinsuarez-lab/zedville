@@ -5,6 +5,7 @@ namespace Tests\Feature\Admin;
 use App\Models\Grade;
 use App\Models\GradeLevel;
 use App\Models\SchoolClass;
+use App\Models\SchoolDomain;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -22,7 +23,7 @@ class SchoolAdminMenuTest extends TestCase
         $admin = User::factory()->create(['role' => 2, 'sid' => '1']);
         $page = $this->actingAs($admin)->get('/admin/dashboard')->assertOk();
 
-        foreach (['dashboard', 'grades', 'grade', 'student', 'staff', 'salary-bonuses', 'exam-results', 'calendar'] as $path) {
+        foreach (['dashboard', 'login-question/school-month-settings', 'grades', 'grade', 'student', 'register-students', 'staff', 'salary-bonuses', 'exam-results', 'calendar', 'help', 'profile'] as $path) {
             $page->assertSee('href="' . url("admin/$path") . '"', false);
             $this->get("/admin/$path")->assertOk();
         }
@@ -41,18 +42,20 @@ class SchoolAdminMenuTest extends TestCase
 
     public function test_a_tutor_sees_only_their_own_classes(): void
     {
+        $school = (string) SchoolDomain::create(['school_name' => 'Zedville Academy', 'school_code' => 'ZEDT', 'school_domain' => 'zedt.test'])->id;
         $level = GradeLevel::firstOrCreate(['name' => 'Rookie'], ['sort_order' => 1]);
-        $class = function (string $grade, string $name) use ($level) {
-            $grade = Grade::create(['sid' => '1', 'name' => $grade, 'grade_level_id' => $level->id]);
+        $class = function (string $grade, string $name) use ($level, $school) {
+            $grade = Grade::create(['sid' => $school, 'name' => $grade, 'grade_level_id' => $level->id]);
 
-            return SchoolClass::create(['sid' => '1', 'name' => $name, 'grade_id' => $grade->id]);
+            return SchoolClass::create(['sid' => $school, 'name' => $name, 'grade_id' => $grade->id]);
         };
         $own = $class('Grade 8', 'Class own-8A');
         $class('Grade 9', 'Class other-9A');
-        $tutor = User::factory()->create(['role' => 3, 'sid' => '1']);
+        $tutor = User::factory()->create(['role' => 3, 'sid' => $school]);
         $own->tutors()->attach($tutor->id);
 
-        $grades = $this->actingAs($tutor)->get('/admin/dashboard')->assertOk()->viewData('grades');
-        $this->assertSame(['Class own-8A'], collect($grades)->flatMap(fn ($g) => $g->classes->pluck('name'))->all());
+        $page = $this->actingAs($tutor)->get('/admin/dashboard')->assertOk()
+            ->assertSee('Your classes')->assertSee('Class own-8A')->assertDontSee('Class other-9A');
+        $this->assertSame(['Class own-8A'], collect($page->viewData('grades'))->flatMap(fn ($g) => $g->classes->pluck('name'))->all());
     }
 }

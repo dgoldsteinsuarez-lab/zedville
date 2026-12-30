@@ -9,6 +9,7 @@ use App\Models\ExamSession;
 use App\Models\Grade;
 use App\Models\SchoolClass;
 use App\Models\User;
+use App\Support\ClassLabel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,7 +33,7 @@ class RealExamResultsController extends Controller
 
         $attempts = $this->visibleAttempts($request->user())
             ->when($examId, fn ($q) => $q->where('item_id', $examId))
-            ->with(['item:id,title', 'student:id,name,nickname,grade', 'student.gradeRelation:id,name'])
+            ->with(['item:id,title', 'student:id,name,nickname,grade', 'student.gradeRelation:id,name,grade_id', 'student.gradeRelation.grade:id,name'])
             ->orderByDesc('completed_at')
             ->paginate(50)
             ->withQueryString();
@@ -75,7 +76,7 @@ class RealExamResultsController extends Controller
     {
         abort_unless($this->visibleExams($request->user())->whereKey($item->id)->exists(), 404);
 
-        $classes = $this->examClasses($request->user(), $item)->get();
+        $classes = ClassLabel::inOrder($this->examClasses($request->user(), $item)->with('grade')->get());
         $sessions = ExamSession::where('item_id', $item->id)->whereIn('class_id', $classes->pluck('id'))->get()->keyBy('class_id');
         foreach ($classes as $class) {
             $class->students_count = User::where('role', 4)->where('grade', $class->id)->count();
@@ -111,7 +112,7 @@ class RealExamResultsController extends Controller
                 'end' => $session->exam_date->copy()->addDay()->startOfDay(), 'updated_at' => now(), 'created_at' => now()]
         );
 
-        return back()->with('success', $item->title . ' is open for ' . $class->name . ' on ' . $session->exam_date->format('d M Y')
+        return back()->with('success', $item->title . ' is open for ' . $class->full_name . ' on ' . $session->exam_date->format('d M Y')
             . ' with the password ' . $session->password . '.');
     }
 
@@ -120,7 +121,7 @@ class RealExamResultsController extends Controller
         abort_unless($this->examClasses($request->user(), $session->item)->whereKey($session->class_id)->exists(), 404);
         $session->update(['closed_at' => now()]);
 
-        return back()->with('success', 'The exam is closed for ' . ($session->schoolClass->name ?? 'the class') . '.');
+        return back()->with('success', 'The exam is closed for ' . ($session->schoolClass->full_name ?? 'the class') . '.');
     }
 
     /** The students of the class see their mark (and the right answers) from now on. */
@@ -129,7 +130,7 @@ class RealExamResultsController extends Controller
         abort_unless($this->examClasses($request->user(), $session->item)->whereKey($session->class_id)->exists(), 404);
         $session->update(['results_released_at' => now(), 'closed_at' => $session->closed_at ?? now()]);
 
-        return back()->with('success', 'Results released to ' . ($session->schoolClass->name ?? 'the class') . '.');
+        return back()->with('success', 'Results released to ' . ($session->schoolClass->full_name ?? 'the class') . '.');
     }
 
     /** The classes this viewer runs the exam for: their own, in the exam's Grade Level. */
@@ -144,7 +145,7 @@ class RealExamResultsController extends Controller
             $query = SchoolClass::whereIn('id', $viewer->tutoredClasses()->pluck('classes.id'));
         }
 
-        return $query->when($level, fn ($q) => $q->whereHas('grade', fn ($g) => $g->where('grade_level_id', $level)))->orderBy('name');
+        return $query->when($level, fn ($q) => $q->whereHas('grade', fn ($g) => $g->where('grade_level_id', $level)));
     }
 
     /** Real exams for the viewer's classes: their Grade Level's, and the PISA one every class has. */
@@ -167,7 +168,7 @@ class RealExamResultsController extends Controller
     {
         abort_unless($this->visibleAttempts($request->user())->whereKey($attempt->id)->exists(), 404);
 
-        $attempt->load('item', 'student.gradeRelation', 'answers.question.options', 'answers.option');
+        $attempt->load('item', 'student.gradeRelation.grade', 'answers.question.options', 'answers.option');
 
         return view('admin.exam-results.show', compact('attempt'));
     }

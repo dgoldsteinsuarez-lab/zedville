@@ -148,7 +148,10 @@ class LearningActivityController extends Controller
         }
 
         return $user->tutoredClasses()->with('grade.level')->get()->filter(fn ($class) => self::covers($section, $class->grade_id))
-            ->each(fn ($class) => $class->label = ClassLabel::make(optional($class->grade)->name, $class->name))->sortBy('label', SORT_NATURAL | SORT_FLAG_CASE)->values();
+            ->each(function ($class) {
+                $class->label = $class->full_name;
+                $class->short = $class->short_name;
+            })->sortBy('label', SORT_NATURAL | SORT_FLAG_CASE)->values();
     }
 
     private static function covers(string $section, $gradeId): bool

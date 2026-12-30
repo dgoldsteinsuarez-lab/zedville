@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 
 /**
  * Everything Zedville keeps about one person, to read, print or take away as a file (App\Services\PersonalData): the
- * student opens it in Settings, so no family needs to ask for it; the school can also open it in Admin > Users > Students.
+ * student opens it in Settings, so no family needs to ask for it; the school can also open it in Admin > Students.
  */
 class PersonalDataController extends Controller
 {

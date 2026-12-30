@@ -78,14 +78,14 @@ class AutopilotRetroactiveTest extends TestCase
             ->assertSee('It can start up to 2 months back');
 
         $this->actingAs($admin)->from(route('admin.autopilot.index'))->post(route('admin.autopilot.store'), $form + ['start_date' => '2026-08-30'])
-            ->assertSessionHasErrors(['start_date' => 'Autopilot can start at most 2 months back: the earliest start date is 2026-08-31.']);
+            ->assertSessionHasErrors(['start_date' => 'Autopilot can start at most 2 months back: the earliest start date is 31 Aug 2026.']);
         $this->assertSame(0, AutopilotPeriod::count());
 
         $this->actingAs($admin)->post(route('admin.autopilot.store'), $form + ['start_date' => '2026-08-31'])
             ->assertRedirect(route('admin.autopilot.index'));
         $this->assertSame(1, AutopilotPeriod::count());
 
-        $this->actingAs($admin)->get(route('admin.autopilot.index'))->assertSee('set later, on 2026-10-31');
+        $this->actingAs($admin)->get(route('admin.autopilot.index'))->assertSee('set later, on 31 Oct 2026');
     }
 
     public function test_the_months_already_gone_get_their_penalty_back_and_their_history_line(): void

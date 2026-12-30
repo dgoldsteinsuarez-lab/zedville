@@ -32,11 +32,9 @@
     .zts-chips { display: flex; flex-wrap: wrap; gap: 8px; } .zts-chips span { padding: 4px 12px; border-radius: 99px; background: #EEF3F1; font-size: 14px; }
 </style>
 <div class="container-fluid zts">
-    @if ($viewer->isTutor())<a href="{{ url('admin/my-students') }}" class="d-inline-block mb-2">&larr; Back to My Students</a>@endif
-
     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
         <div>
-            <h2>{{ $who }}</h2>
+            <h1 class="zv-title">{{ $who }}</h1>
             <p class="text-muted mb-0">{{ $student->nickname ? $student->name . ' · ' : '' }}{{ $student->email }} &middot; {{ $student->citizenId }} &middot; Last visit: <strong>{{ $day($visit) }}</strong></p>
         </div>
         <div class="zts-do">
@@ -45,7 +43,8 @@
                     <button type="submit" class="btn btn-sm btn-primary" title="Every page as {{ $who }} sees it. You can't change anything.">See Zedville as {{ $who }}</button>
                 </form>
             @endif
-            @if ($viewer->isTutor())<a href="{{ route('admin.tutor.extensions.index', ['student' => $student->id]) }}" class="btn btn-sm btn-outline-primary">Give more time</a>@endif
+            @if ($viewer->isTutor())<a href="{{ route('admin.tutor.extensions.index', ['student' => $student->id]) }}" class="btn btn-sm btn-outline-primary">Give more time</a>
+            @else<a href="{{ url('admin/student/details/' . $student->id) }}" class="btn btn-sm btn-outline-primary">Account, bank and privacy</a>@endif
             <a href="{{ url('admin/salary-bonuses?student_id=' . $student->id) }}" class="btn btn-sm btn-outline-primary">Grant bonus</a>
         </div>
     </div>
@@ -269,10 +268,10 @@
         </div></div>
     </div>
 
-    <div class="row">
+    <div class="row" id="badges">
         <div class="col-lg-6 mb-4">
             <div class="card">
-                <div class="card-header">Engagement badge history</div>
+                <div class="card-header">Engagement badge history @includeWhen($engagementHistory->isNotEmpty(), 'tutor.students._badge-year', ['last' => $engagementHistory->last(), 'type' => 'engagement'])</div>
                 <div class="card-body p-0">
                     @if ($engagementHistory->isEmpty())
                         <p class="text-muted p-3 mb-0">No records yet this academic year.</p>
@@ -287,19 +286,20 @@
                                         <td>{{ $r->required_completed }}/{{ $r->required_assigned }}</td>
                                         <td>{{ $r->optional_completed }}/{{ $r->optional_assigned }}@if ($r->own_completed) (+{{ $r->own_completed }} own)@endif</td>
                                         <td>{{ $r->participation_points }}</td>
-                                        <td><span style="color:{{ $m['text'] }}">{{ $m['emoji'] }} {{ $m['label'] }}</span></td>
+                                        <td><span style="color:{{ $m['text'] }}">{{ $m['emoji'] }} {{ $m['label'] }}</span>@if ($r->is_overridden) <span class="zv-tag">by hand</span>@endif</td>
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
                     @endif
+                    @includeWhen($badgeMonths->isNotEmpty(), 'tutor.students._badge-right', ['type' => 'engagement'])
                 </div>
             </div>
         </div>
 
         <div class="col-lg-6 mb-4">
             <div class="card">
-                <div class="card-header">FinHero badge history</div>
+                <div class="card-header">FinHero badge history @includeWhen($finheroHistory->isNotEmpty(), 'tutor.students._badge-year', ['last' => $finheroHistory->last(), 'type' => 'finhero'])</div>
                 <div class="card-body p-0">
                     @if ($finheroHistory->isEmpty())
                         <p class="text-muted p-3 mb-0">No records yet this academic year.</p>
@@ -314,12 +314,13 @@
                                         <td>{{ $r->quiz_pts }}</td>
                                         <td>{{ $r->library_pts }}</td>
                                         <td>{{ $r->activity_pts }}</td>
-                                        <td><span style="color:{{ $m['text'] }}">{{ $m['emoji'] }} {{ $m['label_en'] }}</span></td>
+                                        <td><span style="color:{{ $m['text'] }}">{{ $m['emoji'] }} {{ $m['label_en'] }}</span>@if ($r->is_overridden) <span class="zv-tag">by hand</span>@endif</td>
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
                     @endif
+                    @includeWhen($badgeMonths->isNotEmpty(), 'tutor.students._badge-right', ['type' => 'finhero'])
                 </div>
             </div>
         </div>

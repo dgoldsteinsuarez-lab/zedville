@@ -15,6 +15,7 @@ use App\Services\SpendingAutomation;
 use App\Services\SpendingForecast;
 use App\Services\WantsPlanService;
 use App\Support\AdminLevel;
+use App\Support\ClassLabel;
 use App\Support\Level;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -132,10 +133,10 @@ class SpendingCatalogController extends Controller
         }
 
         $salary = MonthEndPenaltyService::salary();
-        $classes = SchoolClass::with('grade.level')->when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))
+        $classes = ClassLabel::inOrder(SchoolClass::with('grade.level')->when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))
             // the level being worked on (the menu by level): its classes only
-            ->when(AdminLevel::id(), fn ($q, $level) => $q->whereHas('grade', fn ($g) => $g->where('grade_level_id', $level)))
-            ->orderBy('name')->get()->each(function ($class) use ($salary) {
+            ->when(AdminLevel::id(), fn ($q, $level) => $q->whereHas('grade', fn ($g) => $g->where('grade_level_id', $level)))->get())
+            ->each(function ($class) use ($salary) {
                 $class->s4_kind = WantsPlanService::kindForClass($class);
                 $class->automation = SpendingAutomation::month($class); // its months come from the automation
                 if ($class->s4_kind !== 'mid') {
@@ -220,7 +221,7 @@ class SpendingCatalogController extends Controller
         }
         $class->update(['spending4' => $data['spending4']]);
 
-        return back()->with('success', $class->name . ' now has ' . ucfirst($data['spending4']) . ' Spending 4.')
+        return back()->with('success', $class->full_name . ' now has ' . ucfirst($data['spending4']) . ' Spending 4.')
             ->with('warning', SpendingForecast::warning($class));
     }
 
@@ -228,15 +229,15 @@ class SpendingCatalogController extends Controller
     public function levelKind(Request $request)
     {
         $data = $request->validate(['grade_level_id' => ['required', 'integer'], 'spending4' => ['required', 'in:low,high']]);
-        $classes = SchoolClass::with('grade.level')->whereHas('grade', fn ($q) => $q->where('grade_level_id', $data['grade_level_id']))
-            ->when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))->orderBy('name')->get();
+        $classes = ClassLabel::inOrder(SchoolClass::with('grade.level')->whereHas('grade', fn ($q) => $q->where('grade_level_id', $data['grade_level_id']))
+            ->when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))->get());
         // an automated class has the Spending 4 of its month (SpendingAutomation)
         [$automated, $classes] = $classes->partition(fn ($class) => SpendingAutomation::automated()->has($class->id));
         $classes->each(fn ($class) => $class->update(['spending4' => $data['spending4']]));
         $count = $classes->count();
 
         return back()->with('success', $count . ' ' . \Illuminate\Support\Str::plural('class', $count) . ' now have ' . ucfirst($data['spending4']) . ' Spending 4.'
-                . ($automated->isNotEmpty() ? ' Not ' . $automated->pluck('name')->implode(', ') . ': the automation is on.' : ''))
+                . ($automated->isNotEmpty() ? ' Not ' . $automated->pluck('short_name')->implode(', ') . ': the automation is on.' : ''))
             ->with('warning', $classes->map(fn ($class) => SpendingForecast::warning($class))->filter()->implode(' ') ?: null);
     }
 
@@ -244,6 +245,6 @@ class SpendingCatalogController extends Controller
     {
         $plan->update(['is_active' => !$plan->is_active]);
 
-        return back()->with('success', '“' . $plan->name . '” is now ' . ($plan->is_active ? 'offered' : 'not offered') . '.');
+        return back()->withFragment('plans')->with('success', '“' . $plan->name . '” is now ' . ($plan->is_active ? 'offered' : 'not offered') . '.');
     }
 }

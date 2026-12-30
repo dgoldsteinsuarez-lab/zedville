@@ -52,7 +52,7 @@ class ClassWithGradeLabelTest extends TestCase
 
         $this->actingAs($this->admin)->get('/admin/education/emergency-fund-account')->assertOk()
             // picker: grade then class, Grade 9 before Grade 10
-            ->assertSeeInOrder(['Select Class', 'Grade 9 · 9A', 'Grade 10 · 10B', 'Select Position'])
+            ->assertSeeInOrder(['Choose the class', 'Grade 9 · 9A', 'Grade 10 · 10B', 'Required or optional?'])
             // the list of assignments
             ->assertSee('<td>Grade 9 · 9A</td>', false);
     }

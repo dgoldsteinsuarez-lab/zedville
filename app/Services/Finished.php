@@ -9,6 +9,7 @@ use App\Models\EasyActivity;
 use App\Models\User;
 use App\Support\Learning;
 use App\Support\Missions;
+use App\Support\MoreTime;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -65,7 +66,7 @@ class Finished
         }
         $completions = DB::table('activity_completions')->leftJoin('calendar_events', 'calendar_events.id', '=', 'activity_completions.activity_id')
             ->where('student_id', $student->id)->where('completed_at', '>=', self::since($events->min('start')))->orderBy('completed_at')
-            ->get(['activity_completions.id', 'activity_id', 'activity_type', 'completed_at', 'calendar_events.end as until']);
+            ->get(['activity_completions.id', 'activity_id', 'activity_type', 'completed_at', 'title', 'position', 'start', 'end']);
         if ($completions->isEmpty()) {
             return [];
         }
@@ -76,15 +77,16 @@ class Finished
                 $done[self::run($event)] = true;
             }
         }
-        // without an event of its own: none, one that was deleted, or one that was over when it was done
-        $loose = $completions->filter(fn ($one) => !$one->until || $one->until <= $one->completed_at)->keyBy('id');
+        // without an event of its own: none, one that was deleted, or one that was over, for this student too, when it was done
+        $more = MoreTime::of((int) $student->id);
+        $loose = $completions->filter(fn ($one) => !$one->end || substr($one->completed_at, 0, 10) > $more->last($one))->keyBy('id');
         foreach ($events as $event) {
             if ($loose->isEmpty() || isset($done[self::run($event)])) {
                 continue;
             }
             $keys = self::keys($event->title, $student);
             $one = $loose->first(fn ($one) => in_array(preg_replace('/^own:/', '', (string) $one->activity_type), $keys, true)
-                && $one->completed_at >= self::since($event->start) && $one->completed_at < $event->end);
+                && $one->completed_at >= self::since($event->start) && substr($one->completed_at, 0, 10) <= $more->last($event));
             if ($one) {
                 DB::table('activity_completions')->where('id', $one->id)->update(['activity_id' => $event->id, 'activity_type' => $keys[0], 'updated_at' => now()]);
                 $loose->forget($one->id);

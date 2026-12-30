@@ -10,6 +10,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\FinheroActivityDefault;
 use App\Models\FinheroBadgeRecord;
+use App\Services\BadgeCorrection;
 use App\Services\FinheroBadgeCalculatorService;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
@@ -64,9 +65,7 @@ class FinheroAdminController extends Controller
             $query->where('far.sid', session('selected_school'));
         }
 
-        $activities = $query
-            ->orderBy('created_at')
-            ->get();
+        $activities = \App\Support\GiveDates::inOrder($query->get());
 
         [$classes, $grades] = $this->classesAndGrades();
 
@@ -95,7 +94,7 @@ class FinheroAdminController extends Controller
 
         return [
             \App\Support\ClassLabel::classes(session('selected_school')),
-            $gradeQuery->orderBy('id')->get(),
+            \App\Support\ClassLabel::inOrder($gradeQuery->get()),
         ];
     }
     public function taskActivities()
@@ -123,9 +122,7 @@ class FinheroAdminController extends Controller
             $query->where('far.sid', session('selected_school'));
         }
 
-        $activities = $query
-            ->orderBy('created_at')
-            ->get();
+        $activities = \App\Support\GiveDates::inOrder($query->get());
 
         [$classes, $grades] = $this->classesAndGrades();
 
@@ -741,7 +738,8 @@ class FinheroAdminController extends Controller
     /** GET /admin/finhero/point-defaults */
     public function pointDefaultsIndex()
     {
-        $defaults = FinheroActivityDefault::orderBy('activity_key')->get();
+        // «Task 2» before «Task 10»: the database, going by letters, puts them the other way round
+        $defaults = FinheroActivityDefault::all()->sortBy('activity_key', SORT_NATURAL)->sortBy(fn ($one) => $one->type === 'library' ? 1 : 0)->values();
 
         return view('admin.finhero.point-defaults', compact('defaults'));
     }
@@ -916,13 +914,7 @@ class FinheroAdminController extends Controller
 
         if (!empty($v['student_id'])) { abort_unless(auth()->user()->canManageStudent($v['student_id']), 403); }
 
-        $record = FinheroBadgeRecord::where('student_id', $v['student_id'])
-            ->where('month', $v['month'])->where('year', $v['year'])->first();
-
-        if (!$record)
-            return response()->json(['error' => 'No record found.'], 404);
-
-        $record->update(['is_overridden' => true, 'override_badge' => $v['badge'], 'overridden_at' => now()]);
+        BadgeCorrection::put('finhero', (int) $v['student_id'], (int) $v['month'], (int) $v['year'], $v['badge']);
 
         return response()->json(['success' => true, 'message' => "Badge overridden to {$v['badge']}."]);
     }
@@ -938,9 +930,7 @@ class FinheroAdminController extends Controller
 
         if (!empty($v['student_id'])) { abort_unless(auth()->user()->canManageStudent($v['student_id']), 403); }
 
-        FinheroBadgeRecord::where('student_id', $v['student_id'])
-            ->where('month', $v['month'])->where('year', $v['year'])
-            ->update(['is_overridden' => false, 'override_badge' => null, 'overridden_at' => null]);
+        BadgeCorrection::put('finhero', (int) $v['student_id'], (int) $v['month'], (int) $v['year']);
 
         return response()->json(['success' => true, 'message' => 'Override removed.']);
     }

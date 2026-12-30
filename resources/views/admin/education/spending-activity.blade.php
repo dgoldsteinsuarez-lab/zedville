@@ -3,9 +3,6 @@
 @section('title', 'Spending Activity')
 
 @section('content')
-    <div class="adminHeading">
-        <h1 class="d-flex align-items-center gap-2 theme-text-dark fw-500 fs-16 mab-20">Spending Activity @include('admin.partials.level-badge')</h1>
-    </div>
     @include('admin.spending._over-91')
     <div class="row">
         <div class="themeCard card card-custom card-stretch gutter-b mab-15">
@@ -13,13 +10,14 @@
                 <form action="{{ url('admin/education/spending-activity-position') }}" method="post">
                     @csrf
                     <input type="hidden" name="id" id="edit_id">
-                    <div class="row justify-content-center">
+                    <h2 class="zv-sub">Give the list to a class</h2>
+                    <div class="row zv-give">
 
-                        <div class="col-12 col-lg-6">
+                        <div class="col-12 col-md-6 col-xl-3">
                             <div class="form-group mab-25">
                                 <label class="form-label">Activity</label>
                                 <select class="form-select" name="activity_id" id="activity_id">
-                                    <option value="">Select Activity</option>
+                                    <option value="">Choose the list</option>
                                     {{-- High and Low Spending (Daniel, 2026-10-31): a class gets one of each --}}
                                     @foreach(['high' => 'High Spending', 'low' => 'Low Spending'] as $kind => $kindName)
                                         <optgroup label="{{ $kindName }}">
@@ -32,11 +30,11 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-lg-6">
+                        <div class="col-12 col-md-6 col-xl-3">
                             <div class="form-group mab-25">
                                 <label class="form-label">Class</label>
                                 <select class="form-select" name="cid" id="cid">
-                                    <option value="">Select Class</option>
+                                    <option value="">Choose the class</option>
                                     @include('admin.partials.assignment-scope-options')
                                     @foreach($classes as $class)
                                         <option value="{{ $class->id }}">{{ $class->label }}</option>
@@ -45,11 +43,11 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-lg-6">
+                        <div class="col-12 col-md-6 col-xl-3">
                             <div class="form-group mab-25">
-                                <label class="form-label">Position</label>
+                                <label class="form-label">Required or optional?</label>
                                 <select class="form-select" name="position" id="position">
-                                    <option value="">Select Position</option>
+                                    <option value="">Choose</option>
                                     <option value="required">Required</option>
                                     <option value="optional">Optional</option>
                                 </select>
@@ -57,21 +55,21 @@
                         </div>
 
                         {{-- Date range - shown on the Calendar for admin, tutor and student alike --}}
-                        <div class="col-12 col-lg-6">
+                        <div class="col-12 col-md-6 col-xl-3">
                             <div class="form-group mab-25">
-                                <label class="form-label">Start Day</label>
-                                <input type="date" class="form-control" name="start_date" id="start_date">
+                                <label class="form-label">First day</label>
+                                <input type="date" class="form-control" name="start_date" id="start_date" value="{{ \App\Support\GiveDates::first() }}">
                             </div>
                         </div>
-                        <div class="col-12 col-lg-6">
+                        <div class="col-12 col-md-6 col-xl-3">
                             <div class="form-group mab-25">
-                                <label class="form-label">End Day</label>
-                                <input type="date" class="form-control" name="end_date" id="end_date">
+                                <label class="form-label">Last day</label>
+                                <input type="date" class="form-control" name="end_date" id="end_date" value="{{ \App\Support\GiveDates::last() }}">
                             </div>
                         </div>
 
-                        <div class="col-12 col-lg-6 text-end">
-                            <input type="submit" class="themeBtn text-white" value="Save">
+                        <div class="col-12 col-xl-auto zv-give-do">
+                            <input type="submit" class="themeBtn text-white" value="Give">
                         </div>
 
                     </div>
@@ -82,14 +80,13 @@
                         <table class="table table-bordered">
                             <thead>
                                 <tr>
-                                    <th>#</th>
-                                    <th>School</th>
+                                    @unless (session('selected_school'))<th>School</th>@endunless
                                     <th>Class</th>
                                     <th>Activity</th>
-                                    <th>Position</th>
-                                    <th>Start Day</th>
-                                    <th>End Day</th>
-                                    <th width="150">Action</th>
+                                    <th>Required or optional</th>
+                                    <th>First day</th>
+                                    <th>Last day</th>
+                                    <th width="150"></th>
                                 </tr>
                             </thead>
 
@@ -97,27 +94,22 @@
 
                                 @forelse($list as $item)
 
-                                    <tr>
+                                    <tr @class(['zv-over' => \App\Support\GiveDates::state($item) === 'over'])>
 
-                                        <td>{{ $loop->iteration }}</td>
-
-                                        <td>{{ $item->school_name ?? 'Default' }}</td>
+                                        @unless (session('selected_school'))<td>{{ $item->school_name ?? '—' }}</td>@endunless
 
                                         <td>{{ \App\Support\ClassLabel::make($item->class_grade_name, $item->class_name) }}</td>
 
                                         <td>
-                                            {{ $item->activity_key === 'hba_position' ? 'High' : 'Low' }}
-                                            @if ($item->activity_title)
-                                                - {{ $item->activity_title }}
-                                            @endif
+                                            {{ $item->activity_title ?: 'Spending activity' }}
+                                            <span class="zv-under">{{ $item->activity_key === 'hba_position' ? 'High' : 'Low' }} Spending</span>
                                         </td>
 
                                         <td>
                                             {{ $item->required ? 'Required' : 'Optional' }}
                                         </td>
 
-                                        <td>{{ $item->start_date ?? '—' }}</td>
-                                        <td>{{ $item->end_date ?? '—' }}</td>
+                                        @include('admin.partials.given-days', ['row' => $item])
 
                                         <td>
 
@@ -143,7 +135,7 @@
                                 @empty
 
                                     <tr>
-                                        <td colspan="8" class="text-center">No Records Found</td>
+                                        <td colspan="{{ session('selected_school') ? 6 : 7 }}" class="text-center">No class has it yet.</td>
                                     </tr>
 
                                 @endforelse
@@ -169,7 +161,7 @@
                 document.getElementById('start_date').value = this.dataset.startDate || '';
                 document.getElementById('end_date').value = this.dataset.endDate || '';
 
-                document.querySelector('.themeBtn').value = 'Update';
+                document.querySelector('.themeBtn').value = 'Save the change';
 
                 window.scrollTo({
                     top: document.querySelector('form').offsetTop - 80,

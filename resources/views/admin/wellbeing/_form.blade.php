@@ -9,8 +9,11 @@
     .zwf { max-width: 860px; } .zwf-block { background: #fff; border: 1px solid #DCE6E2; border-radius: 14px; padding: 22px 24px; }
     .zwf .form-label { font-weight: 600; margin-bottom: 4px; } .zwf small { display: block; margin-top: 4px; font-size: 13.5px; color: #55645F; } .zwf [hidden] { display: none !important; }
 </style>
-<div class="container-fluid zwf">
-    <h2 class="mb-3">{{ $heading }}</h2>
+<div class="container-fluid"><div class="zwf">
+    <div class="zv-head"><div>
+        <h1 class="zv-title">{{ $heading }}</h1>
+        <p class="zv-what">The students find it in the Wellbeing Room, in the topic you choose.</p>
+    </div></div>
     @if ($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
 
     <form action="{{ $action }}" method="POST" class="zwf-block" id="wellbeing-form">
@@ -64,7 +67,7 @@
         </div>
         <div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary">Save</button><a href="{{ route('admin.wellbeing.index') }}" class="btn btn-outline-secondary">Cancel</a></div>
     </form>
-</div>
+</div></div>
 @push('scripts')
 <script>
     (function () {

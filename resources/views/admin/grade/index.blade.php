@@ -3,15 +3,7 @@
 @section('title', 'Classes')
 
 @section('content')
-    <div class="adminHeading">
-        <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">Classes</h1>
-    </div>
-    <p class="text-muted">
-        Every Class across every Grade, for quick lookup or a fix without opening a specific Grade. To add a
-        Class, it's usually easier from inside its Grade - open <a href="{{ url('admin/grades') }}">Grades</a>
-        and use "Manage Classes" there. Assign a Tutor to a Class from the <a href="{{ url('admin/staff') }}">School
-        User</a> screen.
-    </p>
+    <p>A class takes its level and its language from its <a href="{{ url('admin/grades') }}">grade</a>, and gets its tutor in <a href="{{ url('admin/staff') }}">{{ \App\Support\AdminMap::name('staff') }}</a>.</p>
     <div class="row">
         <div class="themeCard card card-custom card-stretch gutter-b mab-15">
             <div class="card-body pall-30">
@@ -40,15 +32,14 @@
                                                     <i class="fas fa-search"></i>
                                                 </span>
                                                 <input type="text" class="form-control fs-14" name="search"
-                                                    value="{{ request('search') }}" placeholder="Search class" />
+                                                    value="{{ request('search') }}" placeholder="Name of the class" />
                                             </div>
                                             <button type="submit" class="themeBtn text-white">Search</button>
 
                                         </div>
                                     </form>
                                     <div class="rightpanel d-flex gap-2">
-                                        <button class="themeBtnGray theme-text-dark" data-bs-toggle="modal"
-                                            data-bs-target="#addmodel">Add Class</button>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addmodel">+ Add a class</button>
                                     </div>
                                 </div>
                             </div>
@@ -63,25 +54,17 @@
                         <table class="table w-100">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
                                     <th>Grade</th>
                                     <th>Class</th>
-                                    <th>Tutor(s)</th>
+                                    <th>Tutors</th>
                                     <th>Students</th>
-                                    <th>Class Code</th>
-                                    <th class="rightText">Action</th>
+                                    <th>Code and link to register</th>
+                                    <th></th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @php
-                                $i=0;
-                                @endphp
                                 @foreach ($grade as $gradelist)
-                                @php
-                                $i++;
-                                @endphp
                                 <tr>
-                                    <td valign="middle"><a class="theme-text-dark">{{$i}}</a></td>
                                     <td valign="middle">{{ $gradelist->grade->name ?? '— not assigned —' }}</td>
                                     <td valign="middle">{{ $gradelist->name }}@if ($gradelist->first_month)<div class="small text-muted">Month 1: {{ \Carbon\Carbon::parse($gradelist->first_month . '-01')->format('F Y') }}</div>@endif</td>
                                     <td valign="middle">{{ $gradelist->tutors->pluck('display_name')->filter()->implode(', ') ?: '—' }}</td>
@@ -89,21 +72,9 @@
                                     <td valign="middle" class="text-nowrap">@include('admin.partials.class-code', ['class' => $gradelist])@include('admin.partials.join-link', ['class' => $gradelist])</td>
                                     <td valign="middle">
                                         <div class="actionBtns d-flex align-items-center justify-content-end">
-                                            <a href="#" class="tableActionBtn me-3 edit-role-btn" data-bs-toggle="modal" data-bs-target="#gradeEditModal" data-id="{{ $gradelist->id }}" data-name="{{ $gradelist->name }}" data-classCode="{{ $gradelist->classCode }}" data-grade-id="{{ $gradelist->grade_id }}" data-first-month="{{ $gradelist->first_month }}">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Edit">
-                                                    <path d="M16 4.99994L19 7.99994" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    <path d="M4.50001 16.4994L18.4999 2.49994L21.5004 5.49994L7.50041 19.4999L3 20.9995L4.50001 16.4994Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    <path d="M5 16.9999L7 18.9999" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                </svg>
-                                            </a>    
+                                            <a href="#" class="btn btn-sm btn-outline-primary me-2 edit-role-btn" data-bs-toggle="modal" data-bs-target="#gradeEditModal" data-id="{{ $gradelist->id }}" data-name="{{ $gradelist->name }}" data-classCode="{{ $gradelist->classCode }}" data-grade-id="{{ $gradelist->grade_id }}" data-first-month="{{ $gradelist->first_month }}">Edit</a>    
                                             
-                                            <a href="#" class="deleteBtn" data-bs-toggle="modal" data-bs-target="#confirmModal" data-url="{{ url('admin/grade/delete', $gradelist->id) }}">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Delete">
-                                                    <path d="M4 5.5H20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    <path d="M9 2.5H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                    <path d="M6 8.5H18V20C18 20.8285 17.3285 21.5 16.5 21.5H7.5C6.67155 21.5 6 20.8285 6 20V8.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
-                                                </svg>
-                                            </a>
+                                            <a href="#" class="btn btn-sm btn-outline-danger deleteBtn" data-bs-toggle="modal" data-bs-target="#confirmModal" data-url="{{ url('admin/grade/delete', $gradelist->id) }}">Delete</a>
                                         </div>
                                     </td>
                                 </tr>
@@ -124,17 +95,17 @@
             <div class="modal-dialog modal-dialog-centered mw-460px">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Add Class</h4>
+                        <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Add a class</h4>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body pall-30">
                         <div class="themeForm">
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">Grade / Class Name</label>
-                                <input class="form-control" type="text" name="name" placeholder="Please Grade / Class Name">
+                                <label class="form-label">Name of the class</label>
+                                <input class="form-control" type="text" name="name" placeholder="For example, 9A">
                             </div>
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">Grade</label>
+                                <label class="form-label">Its grade</label>
                                 <select class="form-control" name="grade_id" id="add_grade_id">
                                     <option value="">— none —</option>
                                     @foreach ($grades as $g)
@@ -163,18 +134,18 @@
             <div class="modal-dialog modal-dialog-centered mw-460px">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Edit Class</h4>
+                        <h4 class="modal-title fs-16 fw-700 theme-text-dark" id="exampleModalLabel">Change this class</h4>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body pall-30">
                         <div class="themeForm">
                             <input type="hidden" id="class_row_id" />
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">Grade / Class Name</label>
-                                <input class="form-control" type="text" name="name" id="grade_name" placeholder="Please Grade / Class Name">
+                                <label class="form-label">Name of the class</label>
+                                <input class="form-control" type="text" name="name" id="grade_name" placeholder="For example, 9A">
                             </div>
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">Grade</label>
+                                <label class="form-label">Its grade</label>
                                 <select class="form-control" name="grade_id" id="grade_id_edit">
                                     <option value="">— none —</option>
                                     @foreach ($grades as $g)
@@ -183,8 +154,9 @@
                                 </select>
                             </div>
                             <div class="form-group mab-20">
-                                <label for="" class="form-label">Class Code</label>
-                                <input class="form-control" type="text" name="classCode" id="classCode" placeholder="Please Enter Class code">
+                                <label class="form-label">Class code</label>
+                                <input class="form-control" type="text" name="classCode" id="classCode">
+                                <small class="text-muted">The students write it when they make their account. If you change it, the messages already sent stop working.</small>
                             </div>
                             @include('admin.partials.first-month', ['id' => 'first_month_edit'])
                         </div>

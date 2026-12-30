@@ -5,7 +5,7 @@ namespace App\Support;
 use App\Models\MailSender;
 use Throwable;
 
-/** Why a mailbox couldn't be connected, in words a person can act on (Admin > Users > E-mails). */
+/** Why a mailbox couldn't be connected, in words a person can act on (Admin > E-mails > The mailbox). */
 class MailProblem
 {
     public static function text(Throwable $e, string $provider): string

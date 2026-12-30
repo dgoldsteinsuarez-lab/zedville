@@ -4,16 +4,13 @@
 
 @section('content')
 <div class="container-fluid">
-    <h2 class="mb-2">Activity Fines</h2>
-    <p class="text-muted mb-1">
-        Every Required activity on a class calendar has a last day. The day after it, each student of the class who
-        didn't do it is fined once, automatically. Students see the fine on their bank statement and get a notification.
-    </p>
-    <p class="text-muted">
-        Never fined: Optional activities, Academy exams, a student with an extension still running (Extensions),
-        a student on approved Autopilot during the activity, or one who joined after it started.
-        Only deadlines from {{ $setting->active_since->format('d M Y') }} on.
-    </p>
+    <details class="zv-how"><summary>How it works</summary>
+        <p>Every Required activity on a class calendar has a last day. The day after it, each student of the class who didn't do it is fined
+            once, by itself. The student sees the fine on the bank statement and gets a notification.</p>
+        <p>Nobody is fined for an Optional activity or an exam of the Academy; nor a student with more time (<strong>{{ \App\Support\AdminMap::name('extensions') }}</strong>),
+            a student or a grade that was away (<a href="{{ route('admin.autopilot.index') }}">{{ \App\Support\AdminMap::name('autopilot') }}</a>), or one who joined after the activity started.
+            Only last days from {{ $setting->active_since->format('d M Y') }} on count.</p>
+    </details>
 
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
@@ -79,7 +76,7 @@
         </div>
     </div>
     @if ($canEdit)
-        <p class="text-muted mt-3">To give a fine back, reverse its line in Bank &gt; Reverse / Adjust.</p>
+        <p class="mt-3">To give a fine back, open <a href="{{ url('admin/ledger') }}">{{ \App\Support\AdminMap::name('ledger') }}</a>, choose the student and undo the line of the fine.</p>
     @endif
 </div>
 @endsection

@@ -274,7 +274,7 @@ class ActivityFinesTest extends TestCase
 
         $super = User::factory()->create(['role' => 1, 'sid' => 1]);
         $this->actingAs($super)->get(route('admin.activity-fines.index'))->assertOk()
-            ->assertSee('Activity Fines')->assertSee('Amount (zeds) - 0 turns fines off')
+            ->assertSee('Activity fines')->assertSee('Amount (zeds) - 0 turns fines off')
             ->assertSee($student->name)->assertSee('Needs, Wants &amp; Savings Match', false)->assertSee('30 Nov 2026')->assertSee('Charged');
         $this->actingAs($super)->post(route('admin.activity-fines.settings'), ['amount' => 20])
             ->assertSessionHas('success', 'Each Required activity not done in time now costs 20.00 zeds.');

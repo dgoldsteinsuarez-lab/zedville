@@ -4,11 +4,10 @@
 
 @section('content')
 <div class="container-fluid">
-    <p class="mb-1"><a href="{{ route('admin.exam-results.index') }}">&larr; Real exam results</a></p>
-    <h2 class="mb-1">{{ $attempt->item->title ?? 'Exam' }}</h2>
+    <h1 class="zv-title">{{ $attempt->item->title ?? 'Exam' }}</h1>
     <p class="text-muted">
         {{ $attempt->student->name ?? '—' }} ({{ $attempt->student->nickname ?? '—' }})
-        · {{ $attempt->student?->gradeRelation?->name ?? '—' }}
+        · {{ $attempt->student?->gradeRelation?->full_name ?? '—' }}
         · submitted {{ $attempt->completed_at?->format('d M Y H:i') }}
         · <strong>{{ $attempt->score }} / {{ $attempt->total_questions }}</strong>
     </p>

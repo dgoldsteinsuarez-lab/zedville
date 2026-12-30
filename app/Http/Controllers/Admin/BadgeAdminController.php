@@ -4,19 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\StudentBadgeRecord;
+use App\Models\User;
 use App\Services\BadgeCalculatorService;
-use Illuminate\Http\Request;
+use App\Services\BadgeCorrection;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Carbon\Carbon;
 
 /**
  * ZEDVILLE — Engagement Badge
  * Controller: BadgeAdminController
- *
- * INSTRUCTIONS FOR IT:
- * 1. Place this file in: app/Http/Controllers/Admin/BadgeAdminController.php
- * 2. Register routes — see file: 6_routes_badges.php
- * 3. Protect all routes with your admin/tutor middleware
  *
  * This controller handles:
  *   - Admin manual badge override for a student/month
@@ -33,18 +32,30 @@ class BadgeAdminController extends Controller
     // BADGE DATA — for admin/tutor views
     // =========================================================================
 
+    /** The old page of a student's badges: the history and the corrections are on the student's own page. */
+    public function studentView($studentId)
+    {
+        return redirect()->to(url('admin/my-students/' . (int) $studentId) . '#badges');
+    }
+
+    /** The form of the student's page: a month's badge as Zedville counts it now, or one set by hand (App\Services\BadgeCorrection). */
+    public function correct(Request $request, int $studentId): RedirectResponse
+    {
+        abort_unless($request->user()->canManageStudent($studentId) && User::where('role', 4)->whereKey($studentId)->exists(), 403);
+        $type = $request->validate(['type' => 'required|in:' . implode(',', array_keys(BadgeCorrection::TYPES))])['type'];
+        $data = $request->validate(['month' => 'required|date_format:Y-m|before_or_equal:' . now()->format('Y-m'), 'badge' => ['nullable', Rule::in(array_keys(BadgeCorrection::levels($type)))]]);
+
+        $month = Carbon::createFromFormat('!Y-m', $data['month']);
+        $record = BadgeCorrection::put($type, $studentId, $month->month, $month->year, $data['badge'] ?? null);
+        $badge = $month->format('F') . ': ' . BadgeCorrection::levels($type)[$record->effective_monthly_badge];
+
+        return redirect()->to(url("admin/my-students/$studentId") . '#badges')->with('badge', [$type, $badge . (empty($data['badge']) ? ', counted again.' : ', set by hand.')]);
+    }
+
     /**
      * GET /admin/badges/student/{studentId}
      * Returns full badge history for a student (current year + all months).
-     * Used by tutor and admin to view a student's badge breakdown.
-     *
-     * TODO: Add middleware to ensure only tutors/admins can access this.
      */
-    public function studentView($studentId)
-    {
-        abort_unless(auth()->user()->canManageStudent($studentId), 403);
-        return view('admin.badges.index', compact('studentId'));
-    }
     public function studentBadgeHistory(int $studentId): JsonResponse
     {
         abort_unless(auth()->user()->canManageStudent($studentId), 403);
@@ -151,30 +162,7 @@ class BadgeAdminController extends Controller
 
         if (!empty($validated['student_id'])) { abort_unless(auth()->user()->canManageStudent($validated['student_id']), 403); }
 
-        $record = StudentBadgeRecord::where('student_id', $validated['student_id'])
-            ->where('month', $validated['month'])
-            ->where('year', $validated['year'])
-            ->first();
-
-        if (!$record) {
-            return response()->json(['error' => 'No badge record found for this student and month.'], 404);
-        }
-
-        // Apply override
-        $record->update([
-            'is_overridden'  => true,
-            'override_badge' => $validated['badge'],
-            'overridden_at'  => now(),
-        ]);
-
-        // Recalculate accumulated badge for the rest of the year
-        // since the effective monthly points may have changed
-        $this->recalculateAccumulatedFromMonth(
-            $validated['student_id'],
-            $validated['month'],
-            $validated['year'],
-            $record->academic_year
-        );
+        BadgeCorrection::put('engagement', (int) $validated['student_id'], (int) $validated['month'], (int) $validated['year'], $validated['badge']);
 
         return response()->json([
             'success' => true,
@@ -199,28 +187,7 @@ class BadgeAdminController extends Controller
 
         if (!empty($validated['student_id'])) { abort_unless(auth()->user()->canManageStudent($validated['student_id']), 403); }
 
-        $record = StudentBadgeRecord::where('student_id', $validated['student_id'])
-            ->where('month', $validated['month'])
-            ->where('year', $validated['year'])
-            ->first();
-
-        if (!$record) {
-            return response()->json(['error' => 'Record not found.'], 404);
-        }
-
-        $record->update([
-            'is_overridden'  => false,
-            'override_badge' => null,
-            'overridden_at'  => null,
-        ]);
-
-        // Recalculate accumulated after removing override
-        $this->recalculateAccumulatedFromMonth(
-            $validated['student_id'],
-            $validated['month'],
-            $validated['year'],
-            $record->academic_year
-        );
+        BadgeCorrection::put('engagement', (int) $validated['student_id'], (int) $validated['month'], (int) $validated['year']);
 
         return response()->json(['success' => true, 'message' => 'Override removed. Reverted to calculated badge.']);
     }
@@ -297,60 +264,5 @@ class BadgeAdminController extends Controller
         }
 
         return response()->json(['success' => true, 'message' => $message]);
-    }
-
-    // =========================================================================
-    // PRIVATE HELPERS
-    // =========================================================================
-
-    /**
-     * After an override, recalculate accumulated_points for all subsequent
-     * months in the same academic year so the running total stays correct.
-     */
-    private function recalculateAccumulatedFromMonth(
-        int $studentId,
-        int $fromMonth,
-        int $fromYear,
-        string $academicYear
-    ): void {
-        // Get all records for this student in this academic year
-        // from the affected month onward, in chronological order
-        $records = StudentBadgeRecord::where('student_id', $studentId)
-            ->where('academic_year', $academicYear)
-            ->where(function ($q) use ($fromMonth, $fromYear) {
-                $q->where('year', '>', $fromYear)
-                  ->orWhere(function ($q2) use ($fromMonth, $fromYear) {
-                      $q2->where('year', $fromYear)->where('month', '>=', $fromMonth);
-                  });
-            })
-            ->orderBy('year')
-            ->orderBy('month')
-            ->get();
-
-        // Recalculate accumulated points running total from scratch
-        $runningTotal = StudentBadgeRecord::where('student_id', $studentId)
-            ->where('academic_year', $academicYear)
-            ->where(function ($q) use ($fromMonth, $fromYear) {
-                $q->where('year', '<', $fromYear)
-                  ->orWhere(function ($q2) use ($fromMonth, $fromYear) {
-                      $q2->where('year', $fromYear)->where('month', '<', $fromMonth);
-                  });
-            })
-            ->sum('monthly_badge_points');
-
-        foreach ($records as $record) {
-            // Use override badge points if overridden
-            $effectiveBadge = $record->is_overridden && $record->override_badge
-                ? $record->override_badge
-                : $record->monthly_badge;
-
-            $pts = StudentBadgeRecord::BADGE_POINTS[$effectiveBadge];
-            $runningTotal += $pts;
-
-            $record->update([
-                'accumulated_points' => $runningTotal,
-                'accumulated_badge'  => $this->calculator->determineAccumulatedBadge($runningTotal),
-            ]);
-        }
     }
 }

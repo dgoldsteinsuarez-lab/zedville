@@ -10,7 +10,9 @@ use App\Models\SchoolForm;
 use App\Models\User;
 use App\Services\SchoolSetup;
 use App\Services\SpendingAutomation;
+use App\Support\AdminMap;
 use App\Support\AutomationCourses;
+use App\Support\ClassLabel;
 use App\Support\LanguageLevel;
 use App\Support\Level;
 use Closure;
@@ -55,7 +57,7 @@ class SchoolFormController extends Controller
             'draft' => $form->sent_at && !$form->school_id ? SchoolSetup::draft($form) : null,
             'levels' => \App\Models\GradeLevel::orderBy('sort_order')->pluck('name', 'sort_order'),
             'courses' => collect(range(1, Level::INTERMEDIATE - 1))->mapWithKeys(fn ($order) => [$order => AutomationCourses::names($order)]),
-            'classes' => $form->school_id ? SchoolClass::with('grade.level', 'tutors')->where('sid', $form->school_id)->orderBy('name')->get() : collect(),
+            'classes' => $form->school_id ? ClassLabel::inOrder(SchoolClass::with('grade.level', 'tutors')->where('sid', $form->school_id)->get()) : collect(),
             'toDo' => $form->school_id ? SchoolSetup::toDo($form) : [],
             'contract' => SchoolContract::where('school_form_id', $form->id)->latest('id')->first(),
         ]);
@@ -68,7 +70,7 @@ class SchoolFormController extends Controller
 
         $free = function (string $attribute, $value, Closure $fail) {
             if ($value && User::where('email', $value)->exists()) {
-                $fail($value . ' already has an account in Zedville. Leave it empty and give the class its tutor in School User.');
+                $fail($value . ' already has an account in Zedville. Leave it empty and give the class its tutor in ' . AdminMap::name('staff') . '.');
             }
         };
         $data = $request->validate([

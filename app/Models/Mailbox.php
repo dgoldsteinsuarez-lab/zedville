@@ -67,7 +67,7 @@ class Mailbox extends Model
     }
 
     /**
-     * A message from an admin's template (Admin > Mail Box > Email Templates)
+     * A message from an admin's template (Admin > E-mails > E-mail templates)
      * in the reader's language, when the admin wrote that version - see
      * EmailTemplate::versionsFor(). Null: show the main version.
      */

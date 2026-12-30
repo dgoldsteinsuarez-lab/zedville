@@ -2,6 +2,6 @@
 <a href="{{ \App\Support\Learning::url($event->title) }}">
   <div class="blackboardFiled">
     <div style="font-size: var(--bb-text); text-align: center;">{{ \App\Support\Learning::title($event->title) }}</div>
-    @if ($days = $bbDays($event->end->copy()->subDay()))<div class="bb-days">{{ $days }}</div>@endif
+    @if ($days = $bbDays($event->until))<div class="bb-days">{{ $days }}</div>@endif
   </div>
 </a>

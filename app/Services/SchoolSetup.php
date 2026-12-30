@@ -12,7 +12,9 @@ use App\Models\SchoolForm;
 use App\Models\SchoolHoliday;
 use App\Models\SchoolMonthSetting;
 use App\Models\User;
+use App\Support\AdminMap;
 use App\Support\AutomationCourses;
+use App\Support\ClassLabel;
 use App\Support\LanguageLevel;
 use App\Support\Level;
 use App\Support\SchoolYear;
@@ -131,8 +133,8 @@ class SchoolSetup
     /** What is left to do by hand in a school made from its form. @return array<int, string> */
     public static function toDo(SchoolForm $form): array
     {
-        $classes = SchoolClass::with('grade.level', 'tutors')->where('sid', $form->school_id)->orderBy('name')->get();
-        $names = fn (Collection $some) => $some->pluck('name')->implode(', ');
+        $classes = ClassLabel::inOrder(SchoolClass::with('grade.level', 'tutors')->where('sid', $form->school_id)->get());
+        $names = fn (Collection $some) => $some->pluck('short_name')->implode(', ');
         $level = fn ($class) => (int) optional(optional($class->grade)->level)->sort_order;
         $automated = ClassSpendingMonth::whereIn('class_id', $classes->pluck('id'))->pluck('class_id')->unique();
         $longer = collect($form->classes())->filter(fn ($class) => $class['minutes'] > max(array_keys(AutomationCourses::VISITS)));
@@ -141,12 +143,12 @@ class SchoolSetup
 
         return array_values(array_filter([
             $school && !SchoolContract::signedBy($school->id)
-                ? 'The contract about the students\' data isn\'t signed yet: don\'t send the classes their links until it is. Its link is in Privacy and contracts.' : null,
+                ? 'The contract about the students\' data isn\'t signed yet: don\'t send the classes their links until it is. Its link is in ' . AdminMap::name('privacy') . '.' : null,
             ($form->answers['school']['mood'] ?? '') === 'tutor' && optional($school)->mood !== 'tutor'
-                ? 'The school wants the tutors to see how each student feels. When it tells you that it has the families\' written consent (the slip is in its letter), change it in School Domain.' : null,
+                ? 'The school wants the tutors to see how each student feels. When it tells you that it has the families\' written consent (the slip is in its letter), change it in ' . AdminMap::name('schools') . '.' : null,
             ($none = $classes->filter(fn ($class) => $class->tutors->isEmpty()))->isNotEmpty()
-                ? 'No tutor yet: ' . $names($none) . '. Create the account in Users > School User.' : null,
-            'Someone at the school can manage it too: create a School Admin in Users > School User.',
+                ? 'No tutor yet: ' . $names($none) . '. Create the account in ' . AdminMap::name('staff') . '.' : null,
+            'Someone at the school can manage it too: create a School Admin in ' . AdminMap::name('staff') . '.',
             ($high = $classes->filter(fn ($class) => $level($class) >= Level::INTERMEDIATE))->isNotEmpty()
                 ? $names($high) . ': the automation is for the Junior and the Rookie. Give these classes their activities by hand, as the monthly plan says.' : null,
             ($off = $classes->filter(fn ($class) => $level($class) && $level($class) < Level::INTERMEDIATE && !$automated->contains($class->id)))->isNotEmpty()
@@ -154,7 +156,7 @@ class SchoolSetup
             $longer->isNotEmpty()
                 ? $longer->map(fn ($class) => $class['name'] . ' (' . $class['minutes'] . ' minutes a month)')->implode(', ') . ': the automation fills 60. There is time for more activities.' : null,
             SchoolHoliday::where('school_id', $form->school_id)->doesntExist()
-                ? 'The school hasn\'t written its holidays. Put them in School year and holidays, once for every class.' : null,
+                ? 'The school hasn\'t written its holidays. Put them in ' . AdminMap::name('year') . ', once for every class.' : null,
             !empty($form->answers['school']['no_domain'])
                 ? 'The students have no school address. Give each one a made-up one that ends in @' . optional($form->school)->school_domain . ': it is only for logging in, no e-mail arrives there.' : null,
             !empty($form->answers['notes']) ? 'Read what the school wrote at the end of the form.' : null,

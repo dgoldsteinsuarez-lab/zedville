@@ -29,6 +29,7 @@ class GradeGeneralInformationController extends Controller
         $grade = Grade::with(['level', 'classes.tutors', 'classes' => fn ($q) => $q->withCount('students')])
             ->when(!$user->isSuperAdmin(), fn ($q) => $q->where('sid', $user->sid))
             ->findOrFail($id);
+        $grade->setRelation('classes', $grade->classes->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)->values());
 
         $school = SchoolDomain::find($grade->sid);
         // Levels are a fixed global set (Rookie/Intermediate/Advance/Advance

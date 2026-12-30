@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 /**
- * Admin > Users > Privacy and contracts, the Super Admin's: who runs Zedville, the contract of each school, and whether
+ * Admin > Schools and classes > Privacy and contracts, the Super Admin's: who runs Zedville, the contract of each school, and whether
  * everything is ready for real students (Daniel, 2026-12-26). The texts themselves are in lang/<language>/legal.php.
  */
 class PrivacyController extends Controller

@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="container-fluid">
-    <h2 class="mb-1">{{ $item->title }}</h2>
+    <h1 class="zv-title">{{ $item->title }}</h1>
     <p class="text-muted mb-3">
         Open the exam for your class on the day of the exam and give the students the password - they need it to start.
         The system marks it: you see the marks at once in <a href="{{ route('admin.exam-results.index', ['exam' => $item->id]) }}">Exam results</a>,

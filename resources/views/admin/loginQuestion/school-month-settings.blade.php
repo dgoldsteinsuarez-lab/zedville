@@ -5,7 +5,7 @@
 @push('styles')
 <style>
     .zv-months th { white-space: nowrap; }
-    .zv-months select.form-control { min-width: 210px; }
+    .zv-months select.form-control { min-width: 235px; padding: 8px 28px 8px 10px; font-size: 14px; text-overflow: ellipsis; }
     /* over the theme's .themeTable .table tbody tr td */
     .themeTable .zv-months tbody tr.zv-months__school td { background-color: #f3f8f5; }
     .themeTable .zv-months tbody tr.zv-months__grade td:first-child { padding-left: 2rem; }
@@ -15,7 +15,7 @@
 @section('content')
 {{-- Daniel, 2026-11-15: "puede darse el caso de que grados en la misma escuela tengan un inicio de mes
      diferente, debo poder modificarlo para cada grado" - the school's months, and under it each Grade's:
-     its own, or "Same as the school" (App\Support\SchoolYear). And its holidays since 2026-12-26: «¿dónde puedo
+     its own, or "As the school" (App\Support\SchoolYear). And its holidays since 2026-12-26: «¿dónde puedo
      poner las pausas por vacaciones?» (admin.partials.school-calendar, App\Services\SchoolCalendar). --}}
 @php
     $monthName = fn ($m) => date('F', mktime(0, 0, 0, $m, 1));
@@ -23,9 +23,6 @@
     // after a failed save, what was chosen
     $value = fn (string $key, $stored) => session()->hasOldInput() ? old($key) : $stored;
 @endphp
-<div class="adminHeading">
-    <h1 class="d-flex align-items-center theme-text-dark fw-500 fs-16 mab-20">School year and holidays</h1>
-</div>
 @if ($schools->isNotEmpty())
 <div class="themeCard card card-custom card-stretch gutter-b mab-15">
     <div class="card-body pall-30">
@@ -66,7 +63,6 @@
                                 <th>Starts in (Month 1)</th>
                                 <th>Last month (final exam)</th>
                                 <th>Tax return</th>
-                                <th>{{ now()->format('F') }} is</th>
                             </tr>
                         </thead>
                         @forelse ($schools as $school)
@@ -80,7 +76,7 @@
                                 <tr class="zv-months__school">
                                     <td>
                                         <strong>{{ $school->school_name }}</strong>
-                                        <div class="text-muted small">The whole school</div>
+                                        <div class="text-muted small">The whole school{{ $now ? ' · ' . now()->format('F') . ' is Month ' . $now : '' }}</div>
                                     </td>
                                     <td>
                                         <select name="schools[{{ $school->id }}][start_month]" class="form-control" aria-label="{{ $school->school_name }} starts in">
@@ -94,14 +90,13 @@
                                     </td>
                                     <td>
                                         <select name="schools[{{ $school->id }}][end_month]" class="form-control" aria-label="{{ $school->school_name }}'s last month">
-                                            <option value="">The month before the start{{ $schoolStart ? ' (' . $monthName($wrap($schoolStart - 1)) . ')' : '' }}</option>
+                                            <option value="">Month before{{ $schoolStart ? ' (' . $monthName($wrap($schoolStart - 1)) . ')' : '' }}</option>
                                             @for ($i = 1; $i <= 12; $i++)
                                                 <option value="{{ $i }}" @selected((int) $value($field . 'end_month', $schoolEnd) === $i)>{{ $monthName($i) }}</option>
                                             @endfor
                                         </select>
                                     </td>
                                     <td class="text-muted small">For each Grade</td>
-                                    <td>{{ $now ? 'Month ' . $now : '—' }}</td>
                                 </tr>
                                 @forelse ($grades->get($school->id, collect()) as $grade)
                                     @php
@@ -113,11 +108,11 @@
                                     <tr class="zv-months__grade">
                                         <td>
                                             <a href="{{ route('admin.grades.general-information', $grade->id) }}">{{ $grade->name }}</a>
-                                            <div class="text-muted small">{{ $grade->level->name ?? 'No level yet' }}</div>
+                                            <div class="text-muted small">{{ $grade->level->name ?? 'No level yet' }}{{ $now ? ' · ' . now()->format('F') . ' is Month ' . $now : '' }}</div>
                                         </td>
                                         <td>
                                             <select name="grades[{{ $grade->id }}][start_month]" class="form-control" aria-label="{{ $grade->name }} starts in">
-                                                <option value="">Same as the school{{ $schoolStart ? ' (' . $monthName($schoolStart) . ')' : '' }}</option>
+                                                <option value="">As the school{{ $schoolStart ? ' (' . $monthName($schoolStart) . ')' : '' }}</option>
                                                 @for ($i = 1; $i <= 12; $i++)
                                                     <option value="{{ $i }}" @selected((int) $value($field . 'start_month', $grade->start_month) === $i)>{{ $monthName($i) }}</option>
                                                 @endfor
@@ -125,7 +120,7 @@
                                         </td>
                                         <td>
                                             <select name="grades[{{ $grade->id }}][end_month]" class="form-control" aria-label="{{ $grade->name }}'s last month">
-                                                <option value="">{{ $schoolEnd ? 'Same as the school' : 'The month before its start' }} ({{ $monthName($autoEnd) }})</option>
+                                                <option value="">{{ $schoolEnd ? 'As the school' : 'Month before' }} ({{ $monthName($autoEnd) }})</option>
                                                 @for ($i = 1; $i <= 12; $i++)
                                                     <option value="{{ $i }}" @selected((int) $value($field . 'end_month', $grade->end_month) === $i)>{{ $monthName($i) }}</option>
                                                 @endfor
@@ -133,23 +128,22 @@
                                         </td>
                                         <td>
                                             <select name="grades[{{ $grade->id }}][tax_month]" class="form-control" aria-label="{{ $grade->name }}'s tax return">
-                                                <option value="">Two months before the last ({{ $monthName($autoTax) }})</option>
+                                                <option value="">2 months before ({{ $monthName($autoTax) }})</option>
                                                 @for ($i = 1; $i <= 12; $i++)
                                                     <option value="{{ $i }}" @selected((int) $value($field . 'tax_month', $grade->tax_month) === $i)>{{ $monthName($i) }}</option>
                                                 @endfor
                                             </select>
                                         </td>
-                                        <td>{{ $now ? 'Month ' . $now : '—' }}</td>
                                     </tr>
                                 @empty
                                     <tr class="zv-months__grade">
-                                        <td colspan="5" class="text-muted">No Grades in {{ $school->school_name }} yet: add them in <a href="{{ route('admin.grades.index') }}">Grades</a>.</td>
+                                        <td colspan="4" class="text-muted">No Grades in {{ $school->school_name }} yet: add them in <a href="{{ route('admin.grades.index') }}">Grades</a>.</td>
                                     </tr>
                                 @endforelse
                             </tbody>
                         @empty
                             <tbody>
-                                <tr><td colspan="5" class="text-muted">No schools yet.</td></tr>
+                                <tr><td colspan="4" class="text-muted">No schools yet.</td></tr>
                             </tbody>
                         @endforelse
                     </table>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\SchoolClass;
 use App\Models\SchoolDomain;
 use App\Models\User;
+use App\Support\ClassLabel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -40,18 +41,20 @@ class StaffController extends Controller
     private function classesForViewer()
     {
         $viewer = Auth::user();
-        $query = SchoolClass::query();
+        $query = SchoolClass::with('grade:id,name');
 
         if (!$viewer->isSuperAdmin()) {
             $query->where('sid', $viewer->sid);
         }
 
-        return $query->orderBy('name')->get();
+        return ClassLabel::inOrder($query->get());
     }
 
     public function index()
     {
-        $staff = $this->visibleStaff()->with('tutoredClasses')->orderBy('name')->get();
+        // those of the school being managed, as everywhere else; with none chosen, every school's, each with its school
+        $staff = $this->visibleStaff()->with('tutoredClasses.grade:id,name', 'schoolRelation:id,school_name')
+            ->when(session('selected_school'), fn ($q, $sid) => $q->where('sid', $sid))->orderBy('name')->get();
         $classes = $this->classesForViewer();
         $schools = Auth::user()->isSuperAdmin() ? SchoolDomain::orderBy('school_name')->get() : collect();
 

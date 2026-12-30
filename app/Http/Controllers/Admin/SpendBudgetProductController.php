@@ -95,7 +95,14 @@ class SpendBudgetProductController extends Controller
 
     public function productUpdate(Request $request, $id)
     {
-        $request->validate(['lasts_years' => 'nullable|integer|min:0|max:50']);
+        $request->validate([
+            'product_name' => 'required|string|max:255',
+            'type' => 'required|string',
+            'category' => 'required|string',
+            'price' => 'required|numeric|min:0',
+            'lasts_years' => 'nullable|integer|min:0|max:50',
+            'image' => 'nullable|image|max:2048',
+        ]);
         $sid = session('selected_school');
         $product = Product::findOrFail($id);
 

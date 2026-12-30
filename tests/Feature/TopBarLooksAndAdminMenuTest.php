@@ -44,8 +44,16 @@ class TopBarLooksAndAdminMenuTest extends TestCase
     {
         $admin = User::factory()->create(['role' => 1]);
 
-        $this->actingAs($admin)->get('/admin/finhero/activities')->assertOk()
+        $page = $this->actingAs($admin)->get('/admin/accounts')->assertOk()
             ->assertDontSee(':hover > .collapseNavItems', false)
-            ->assertSee('data-bs-toggle="collapse" data-bs-target="#usernav"', false); // opens on click
+            // a group is a button that says what it opens; only the one of the page being seen is open
+            ->assertSee('aria-expanded="true" aria-controls="menu-bank"', false)
+            ->assertSee('aria-expanded="false" aria-controls="menu-school"', false)
+            ->getContent();
+        $this->assertMatchesRegularExpression('/id="menu-bank"\s*>/', $page);
+        $this->assertMatchesRegularExpression('/id="menu-school"\s+hidden\s*>/', $page);
+        // its own rules open nothing when the pointer passes over it
+        $css = file_get_contents(public_path('asset/admin/css/zv-admin.css'));
+        $this->assertSame(0, preg_match('/zvm[^{}]*:hover[^{}]*\{[^}]*display:/', $css));
     }
 }

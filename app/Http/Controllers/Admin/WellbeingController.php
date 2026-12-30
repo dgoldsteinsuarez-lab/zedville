@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 /**
- * Admin > City Hall > Wellbeing Room, only for the Super Admin (Admin Roles & Permissions): the articles and videos
+ * Admin > City and shops > Wellbeing Room, only for the Super Admin (Admin Roles & Permissions): the articles and videos
  * an admin writes, and Zedville's own (App\Support\Wellbeing), which can be taken out one by one.
  */
 class WellbeingController extends Controller
@@ -47,6 +47,7 @@ class WellbeingController extends Controller
         $data = $request->validate([
             'item' => ['required', 'string', fn ($name, $value, $fail) => Wellbeing::exists($value) || $fail('Zedville has no such article or video.')],
             'on' => ['required', 'boolean'],
+            'topic' => ['nullable', 'string', 'alpha'], // the part of the page to go back to
         ]);
         [$type, $key] = explode(':', $data['item']);
 
@@ -57,7 +58,7 @@ class WellbeingController extends Controller
             'created_by' => Auth::id(),
         ]);
 
-        return back()->with('success', $data['on'] ? 'It is back in the Wellbeing Room.' : 'It is no longer in the Wellbeing Room. You can put it back whenever you want.');
+        return back()->withFragment('topic-' . ($data['topic'] ?? ''))->with('success', $data['on'] ? 'It is back in the Wellbeing Room.' : 'It is no longer in the Wellbeing Room. You can put it back whenever you want.');
     }
 
     public function create()

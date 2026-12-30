@@ -9,6 +9,7 @@ use App\Services\SpendingAutomation;
 use App\Support\AdminLevel;
 use App\Support\AssignmentScope;
 use App\Support\ClassLabel;
+use App\Support\GiveDates;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -38,8 +39,8 @@ class DonationPositionController extends Controller
             // the level being worked on (the menu by level): its classes only
             ->when(AdminLevel::id(), fn ($q, $level) => $q->where('cg.grade_level_id', $level))
             ->select('mp.*', 'sd.school_name', 'c.name as class_name', 'cg.name as class_grade_name')
-            ->orderByDesc('mp.id')
             ->get();
+        $list = GiveDates::inOrder($list);
 
         return view('admin.education.donation-position', compact('classes', 'list'));
     }

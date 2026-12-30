@@ -23,7 +23,7 @@ class LoanAdminController extends Controller
             ->when($ids !== null, fn ($q) => $q->whereIn('user_id', $ids))
             ->latest()->get();
         $students = \App\Models\User::whereIn('id', $loans->pluck('user_id'))->get(['id', 'name', 'nickname', 'grade'])->keyBy('id');
-        $classes = SchoolClass::whereIn('id', $students->pluck('grade')->filter())->pluck('name', 'id');
+        $classes = SchoolClass::with('grade:id,name')->whereIn('id', $students->pluck('grade')->filter())->get()->pluck('full_name', 'id');
 
         return view('admin.loans.index', [
             'loans' => $loans,

@@ -11,8 +11,8 @@ use Illuminate\Validation\Rule;
 use App\Models\User;
 use App\Models\Role;
 use App\Models\SchoolClass;
-use App\Models\Mascot;
 use App\Services\PersonalData;
+use App\Support\ClassLabel;
 class AdminStudentController extends Controller
 {
     public function index(Request $request)
@@ -33,6 +33,7 @@ class AdminStudentController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('citizenId', 'like', '%' . $search . '%')
                     ->orWhere('name', 'like', '%' . $search . '%')
+                    ->orWhere('nickname', 'like', '%' . $search . '%')
                     ->orWhere('email', 'like', '%' . $search . '%');
             });
         }
@@ -50,14 +51,11 @@ class AdminStudentController extends Controller
             ->orderBy('name')
             ->get()
             ->sortBy(fn ($st) => [
-                optional(optional(optional($st->gradeRelation)->grade)->level)->name ?? 'zzz',
-                optional($st->gradeRelation)->name ?? 'zzz',
+                $st->gradeRelation?->grade?->level?->sort_order ?? 99,
+                $st->gradeRelation?->name ?? 'zzz',
             ])->values();
-        $sid = session('selected_school');
-
-        $grades = $sid
-            ? SchoolClass::where('sid', $sid)->get()
-            : SchoolClass::all();
+        // the classes to choose from, with their grade
+        $grades = ClassLabel::classes(session('selected_school'));
 
         return view('admin.student.index', compact('students', 'grades'));
     }
@@ -71,12 +69,12 @@ class AdminStudentController extends Controller
 
     public function details($id)
     {
-        $student = $this->student($id)->load(['gradeRelation', 'mascotRelation', 'avatarRelation', 'schoolRelation']);
+        $student = $this->student($id)->load(['gradeRelation.grade', 'mascotRelation', 'avatarRelation', 'schoolRelation']);
 
         // a School Admin sees neither the other schools nor their classes
         $own = Auth::user()->isSuperAdmin() ? null : (string) $student->sid;
-        $grades = SchoolClass::when($own !== null, fn ($q) => $q->where('sid', $own))->get();
-        $mascots = Mascot::all();
+        $grades = SchoolClass::with('grade')->when($own !== null, fn ($q) => $q->where('sid', $own))->get()
+            ->sortBy(fn ($class) => ($class->grade->name ?? '') . ' ' . $class->name, SORT_NATURAL | SORT_FLAG_CASE);
         $schools = DB::table('school_domains')
             ->when($own !== null, fn ($q) => $q->where('id', $own))
             ->orderBy('id', 'asc')
@@ -89,7 +87,7 @@ class AdminStudentController extends Controller
         $balance = $entries->first()->balance ?? 0;
         $salaryBonuses = \App\Models\SalaryBonus::where('student_id', $student->id)->latest()->get();
 
-        return view('admin.student.details', compact('student', 'grades', 'mascots', 'schools', 'entries', 'balance', 'salaryBonuses'));
+        return view('admin.student.details', compact('student', 'grades', 'schools', 'entries', 'balance', 'salaryBonuses'));
     }
 
     /** One page with everything Zedville keeps about the student, for a family that asks. In the student's language. */
