@@ -68,7 +68,7 @@ class PisaExamsTest extends TestCase
             ->post(route('academy.item.submit', $item), ['answers' => [$question->id => $wrong->id]])
             ->assertOk()
             ->assertSee('0 / 1')
-            ->assertSee('Check the right answers')
+            ->assertSee('See the right answers')
             ->assertSee('Right answer')
             ->assertSee('Monthly pass')
             ->assertSee('The monthly pass is only 48 zeds.')
@@ -86,7 +86,7 @@ class PisaExamsTest extends TestCase
             ->assertOk()
             ->assertSee('Exam submitted')
             ->assertDontSee('1 / 1')
-            ->assertDontSee('Check the right answers')
+            ->assertDontSee('See the right answers')
             ->assertDontSee('Monthly pass');
 
         // Opening it again shows the same confirmation, never the score.

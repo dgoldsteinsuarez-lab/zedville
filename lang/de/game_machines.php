@@ -97,7 +97,7 @@ return [
     'bank_key' => '= 50.000 Menschen',
     'bank_years' => ['1970' => '300.000', '2010' => '600.000', '2024' => '350.000'],
 
-    'today' => 'Die künstliche Intelligenz schreibt, übersetzt und zeichnet',
+    'today' => 'Künstliche Intelligenz schreibt, übersetzt und zeichnet',
     'today_sub' => 'Diesmal entscheidest du.',
     'today_ask' => 'Was machst du mit ihr?',
     'today_opts' => ['ban' => 'Sie verbieten', 'free' => 'Alle dürfen sie nutzen', 'help' => 'Sie nutzen und allen helfen, die ihre Arbeit verlieren'],
@@ -105,8 +105,8 @@ return [
     'today_say' => [
         'ban' => 'Die Strickmaschine kam trotzdem, aus einem anderen Land.',
         'free' => 'Es gab neue Stellen, aber nicht für die, die ihre verloren hatten.',
-        'help' => 'Das kostet Geld: Kurse und etwas Lohn, bis sie eine neue Stelle haben. Wer bezahlt das?',
-        'help_hy' => 'Aber die Kurse und der Lohn kosten Geld: Wer bezahlt das?',
+        'help' => 'Das kostet Geld: Kurse und ein Einkommen, bis sie eine neue Stelle haben. Wer bezahlt das?',
+        'help_hy' => 'Aber die Kurse und das Einkommen kosten Geld: Wer bezahlt das?',
     ],
     'world' => 'Was große Unternehmen bis 2030 erwarten',
     'world_rows' => ['new' => 'neue Stellen', 'gone' => 'Stellen, die verschwinden'],
@@ -127,7 +127,7 @@ return [
         'tech_hy' => 'Die Arbeit verlieren, weil sie jetzt eine Maschine macht.',
         'destruction' => 'Das Neue lässt das Alte verschwinden: Unternehmen, Stellen und Vermögen. So nannte es Joseph Schumpeter 1942.',
         'destruction_hy' => 'Das Neue lässt das Alte verschwinden: Unternehmen, Stellen und Vermögen.',
-        'structural' => 'Es gibt Stellen, aber wer die eigene verloren hat, kann sie nicht ausfüllen oder wohnt weit weg. Sie dauert länger als in einer Krise.',
+        'structural' => 'Es gibt Stellen, aber wer die eigene verloren hat, kann sie nicht ausfüllen oder wohnt weit weg. Sie dauert länger als die in einer Krise.',
         'structural_hy' => 'Es gibt Stellen, aber wer die eigene verloren hat, kann sie nicht ausfüllen.',
     ],
     'book' => 'Die Geschichten von Rom und der Königin stehen in „Warum Nationen scheitern“ von Acemoglu und Robinson, Wirtschaftsnobelpreis 2024.',

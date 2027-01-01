@@ -7,7 +7,7 @@
      questions. Hybrid classes: the facts, without the why. --}}
 @section('content')
 @php
-    $date = fn ($d) => \Carbon\Carbon::parse($d)->locale(app()->getLocale())->isoFormat('LL');
+    $date = fn ($d) => \Carbon\Carbon::parse($d)->locale(app()->getLocale())->longDate();
     $hybrid = \App\Support\Hybrid::on();
 @endphp
 <div class="ze">

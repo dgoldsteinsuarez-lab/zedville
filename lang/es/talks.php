@@ -35,11 +35,11 @@ return [
                 ['Nuestro <2 presupuesto> es de {20}. Las cosas de la cesta cuestan {16.5}.', 'Ojo, que tenemos un <2 presupuesto>: son {20}, y lo que llevamos en la cesta ya suma {16.5}.'],
                 ['Podemos comprar una cosa más. ¿Cuál?', 'Da para una última cosa, siempre que no nos pasemos. ¿Cuál?'],
                 ['¡Zumo! Ahora el total es {19.3}.', 'Zumo, entonces. Con eso son {19.3}: no nos pasamos del presupuesto.'],
-                ['¡Buenos días! Son {19.3}, por favor.', '¡Buenas! Son {19.3}. ¿Queréis bolsa?'],
+                ['¡Buenos días! Son {19.3}, por favor.', '¡Buenas! Son {19.3}. ¿Quieren bolsa?'],
                 ['Buenos días. Un momento, aquí está mi cartera.', 'No, gracias, ya traemos una. Espera, que saco la cartera.'],
                 ['¿Quieres pagar con tarjeta o en <3 efectivo>?', '¿Con tarjeta o en <3 efectivo>?'],
                 ['En efectivo. Aquí tiene: {20}.', 'En efectivo. Tenga, un billete de veinte.'],
-                ['Gracias. Tu <4 cambio> son {0.7} y este es tu <5 tique>.', 'Muy bien: {0.7} de <4 vuelta> y aquí tenéis el <5 tique>. ¡Que lo paséis bien en la fiesta!'],
+                ['Gracias. Tu <4 cambio> son {0.7} y este es tu <5 tique>.', 'Muy bien: {0.7} de <4 vuelta> y aquí tienen el <5 tique>. ¡Que lo pasen bien en la fiesta!'],
             ],
             'ask' => [
                 ['Necesitan 600 g. ¿Con qué bolsa pagan menos?', 'Lo más grande no siempre es más barato. Busca en la etiqueta el precio por kilo.'],
@@ -58,7 +58,7 @@ return [
                 ['Dos botellas: {3.8}, por favor. Hoy solo se puede pagar en <2 efectivo>.', 'Dos botellas, {3.8}. Hoy solo en <2 efectivo>, lo siento: el datáfono no funciona.'],
                 ['No pasa nada. Tengo <3 monedas> y un <4 billete>.', 'No pasa nada, llevo <3 monedas> y un <4 billete>. A ver…'],
                 ['Gracias. Me das {5}.', 'Gracias. Me das {5}, entonces.'],
-                ['Aquí tienes tu <5 cambio>. ¡Adiós!', 'Y aquí tienes la <5 vuelta>. ¡Que ganéis!'],
+                ['Aquí tienes tu <5 cambio>. ¡Adiós!', 'Y aquí tienes la <5 vuelta>. ¡Que ganen!'],
                 ['Un momento. Cuento el cambio: {0.2}.', 'Un momento, que cuento la vuelta: {0.2}.'],
                 ['Es verdad. ¡Perdona! Aquí tienes {1} más.', '¡Uy, tienes toda la razón, perdona! Toma, el {1} que faltaba.'],
                 ['Gracias. Yo siempre cuento el cambio.', 'Nada, no pasa nada. Yo siempre cuento la vuelta antes de irme.'],
@@ -114,7 +114,7 @@ return [
                 ['¿Cuánto paga Nia al mes por esta cuenta?', 'Léelo otra vez: si el sueldo llega a la cuenta, no hay comisión.'],
             ],
             'options' => [['El carné de la biblioteca', 'El documento de identidad', 'El billete de autobús'], [['Una cuenta corriente', 'sin intereses, con tarjeta'], ['Una cuenta de ahorro', 'con intereses, sin tarjeta']], ['', '', '']],
-            'words' => [['documento de identidad', 'La tarjeta oficial o el pasaporte que dice quién eres.'], ['cuenta corriente', 'La cuenta de cada día: ahí llega tu sueldo y desde ahí pagas.'], ['contrato', 'El papel con las reglas que aceptáis tú y el banco.'], ['comisión', 'Lo que el banco te cobra por un servicio.'], ['firmar', 'Escribir tu firma en un papel para decir que sí.']],
+            'words' => [['documento de identidad', 'La tarjeta oficial o el pasaporte que dice quién eres.'], ['cuenta corriente', 'La cuenta de cada día: ahí llega tu sueldo y desde ahí pagas.'], ['contrato', 'El papel con las reglas entre tú y el banco.'], ['comisión', 'Lo que el banco te cobra por un servicio.'], ['firmar', 'Escribir tu firma en un papel para decir que sí.']],
         ],
         'card' => [
             'lines' => [

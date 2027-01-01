@@ -58,7 +58,7 @@ return [
     'mood_students' => ':count Schüler|:count Schüler',
     'mood_none' => 'Die Stimmung der Stadt erscheint, wenn 5 Schüler diesen Monat gesagt haben, wie sie sich fühlen.',
     'see_city_mood' => 'Zur Seite „Stimmung der Stadt“',
-    'civic_chamber_desc' => 'Referenden und Petitionen — deine Stimme als Bürger',
+    'civic_chamber_desc' => 'Referenden und Petitionen – deine Stimme als Bürger',
     'items_need_attention' => ':count Punkt braucht deine Aufmerksamkeit|:count Punkte brauchen deine Aufmerksamkeit',
     'wellbeing_desc' => 'Artikel und Videos für ein ausgeglichenes Leben',
     'new_posts' => ':count neuer Beitrag|:count neue Beiträge',
@@ -125,7 +125,7 @@ return [
     'js' => [
         'went_wrong' => 'Etwas ist schiefgelaufen. Bitte versuche es noch einmal.',
         'connection_error' => 'Verbindungsfehler. Bitte versuche es noch einmal.',
-        'sign_confirm' => 'Diese Petition unterschreiben? Dein Name wird nicht angezeigt — nur die Gesamtzahl.',
+        'sign_confirm' => 'Diese Petition unterschreiben? Dein Name wird nicht angezeigt – nur die Gesamtzahl.',
         'title_required' => 'Bitte schreib einen Titel für deine Petition.',
         'description_required' => 'Bitte schreib eine Beschreibung für deine Petition.',
         'petition_submitted' => 'Deine Petition wurde eingereicht. Dein Tutor prüft sie bald.',

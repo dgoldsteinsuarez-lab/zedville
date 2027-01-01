@@ -22,9 +22,9 @@ return [
 
     // Salutation de la barre latérale (selon l'heure locale de l'élève)
     'greeting_morning' => "Bonjour",
-    'greeting_afternoon' => "Bon après-midi",
+    'greeting_afternoon' => 'Bonjour',
     'greeting_evening' => "Bonsoir",
-    'greeting_night' => "Bonne nuit",
+    'greeting_night' => 'Bonsoir',
 
     // Common actions
     'save' => "Enregistrer",

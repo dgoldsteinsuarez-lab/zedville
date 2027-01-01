@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Activity;
 use App\Models\User;
+use App\Support\Hybrid;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -270,11 +271,11 @@ class ShoppingList
         $missing = collect($here)->filter(fn ($line, $i) => $counts[$i] < $line['qty'])
             ->map(fn ($line, $i) => self::label(['qty' => $line['qty'] - $counts[$i]] + $line));
         if ($missing->isNotEmpty()) {
-            return __('spending.list.missing_here', ['items' => $missing->implode('; ')]);
+            return __('spending.list.missing_here', ['items' => $missing->implode(colon(';') . ' ')]);
         }
 
         if (round($state['spent'] + $total, 2) > round($state['budget'], 2)) {
-            return __('spending.list.over_budget', ['spent' => \App\Support\Money::number($state['spent'] + $total), 'budget' => \App\Support\Money::number($state['budget'])]);
+            return __('spending.list.over_budget', ['spent' => \App\Support\Money::bare($state['spent'] + $total), 'budget' => \App\Support\Money::bare($state['budget'])]);
         }
 
         return null;
@@ -295,8 +296,13 @@ class ShoppingList
         if (count($names) === 1) {
             return __('spending.list.one_product', ['count' => $qty, 'name' => $names[0]]);
         }
+        // the names as the shop shows them, in a hybrid class too
+        $names = array_map(fn ($name) => Hybrid::side($name, 'target'), $names);
         $last = array_pop($names);
 
-        return __('spending.list.any_of', ['count' => $qty, 'options' => implode(', ', $names) . ' ' . __('spending.list.or') . ' ' . $last]);
+        return Hybrid::text('spending.list.any_of', fn ($locale) => [
+            'count' => $qty,
+            'options' => implode(', ', $names) . ' ' . __('spending.list.or', [], $locale) . ' ' . $last,
+        ]);
     }
 }

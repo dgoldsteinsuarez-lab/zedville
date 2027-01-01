@@ -627,13 +627,6 @@
 
                     <div class="sidebar" style="display: none;">
                         <div class="brand"><span class="zed">Zed</span><span class="ville">Ville</span></div>
-                        <div class="user-widget">
-                            <div class="user-avatar">DG</div>
-                            <div class="user-info">
-                                <h4>Daniel G.</h4>
-                                <p>Grade 8 Student</p>
-                            </div>
-                        </div>
                         <ul class="nav-menu">
                             <li class="nav-item"><a href="#" class="nav-link"><span class="nav-icon">🏠</span> Home</a></li>
                             <li class="nav-item"><a href="#" class="nav-link active"><span class="nav-icon">🛍️</span> The
@@ -693,7 +686,7 @@
 
                                 <div class="budget-row total">
                                     <span>{{ __('shop.total') }}</span>
-                                    <span id="checkoutTotal">Ƶ 0.00</span>
+                                    <span id="checkoutTotal">{{ zeds(0) }}</span>
                                 </div>
 
                                 <div class="checkout-box">
@@ -860,11 +853,9 @@
     @include('partials.receipt-link')
     <script>
         // Texts in the student's language (lang/<language>/shop.php).
-        const T = @json(__('shop'));
+        const T = @json(\App\Support\Hybrid::forScript('shop'));
         T.own_address = @json(e($user->address ?: __('shop.own_address'))); // where this student lives in Zedville
-        const t = (text, params) => Object.keys(params || {})
-            .sort((a, b) => b.length - a.length)
-            .reduce((s, name) => s.split(':' + name).join(params[name]), text);
+        const t = (text, params) => zvSay(text, params);
         const STORE_TYPE = 'citymall';
         const INITIAL_BALANCE = {{ $lastBalance }};
 

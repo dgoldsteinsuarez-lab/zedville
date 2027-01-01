@@ -34,7 +34,7 @@ return [
         'Loan instalment' => 'Cuota del préstamo',
         'Personal loan returned' => 'Préstamo devuelto en los 14 días',
         'Personal loan paid off' => 'Préstamo devuelto antes de tiempo',
-        'Saver bonus: welcome to the Intermediate' => 'Premio al ahorro: bienvenida al Intermedio',
+        'Saver bonus: welcome to the Intermediate' => 'Premio al ahorro: bienvenida al nivel Intermedio',
         'Saver bonus: the quarter' => 'Premio al ahorro del trimestre',
         'Health insurance premium' => 'Prima del seguro médico',
         // the Intermediate's youth tax (App\Services\YouthTax)

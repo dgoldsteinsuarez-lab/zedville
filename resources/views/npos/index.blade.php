@@ -288,7 +288,7 @@
 
 <!-- Page Header -->
 <div class="page-header">
-    <h1>{{ __('messages.nav_npos') }} <span class="npo-count">— {{ trans_choice('npos.organisations', $npos->count()) }}</span></h1>
+    <h1>{{ __('messages.nav_npos') }} <span class="npo-count">· {{ trans_choice('npos.organisations', $npos->count()) }}</span></h1>
     <div class="header-right">
         <div class="view-toggle" id="viewToggle">
             <button id="btnList" class="active" onclick="setView('list')" title="{{ __('npos.list_view') }}">

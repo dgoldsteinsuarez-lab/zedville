@@ -38,7 +38,7 @@ return [
     'nothing' => 'Lo gastas todo: no ahorras nada',
     'need' => 'Para vivir :months sin sueldo necesitas :zeds.',
     'dare' => 'El reto: tener ese dinero a los :age años',
-    'have_at' => 'Tienes ese dinero a los :age',
+    'have_at' => 'Tendrás ese dinero a los :age',
     'made' => '¡Reto conseguido!',
     'age' => ':year años',
     'age_one' => ':year años y 1 mes',
@@ -107,7 +107,7 @@ return [
     ],
     'again' => 'Jugar otra vez',
 
-    'bank' => ['title' => 'Tu libertad financiera', 'say' => 'Con tus ahorros podrías vivir este tiempo sin cobrar.', 'sum' => ':savings ahorrados ÷ :spend de gasto al mes'],
+    'bank' => ['title' => 'Tu libertad financiera', 'say' => 'Este es el tiempo que podrías vivir de tus ahorros, sin cobrar.', 'sum' => ':savings ahorrados ÷ :spend de gasto al mes'],
 
     'alt' => [
         'start' => 'Una chica con mochila mira una isla con una bandera; solo tres de las doce piedras que llevan hasta ella están puestas',

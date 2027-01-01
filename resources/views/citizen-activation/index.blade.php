@@ -256,7 +256,7 @@
         </header>
         <div class="zw-meta">
             <span>{{ __('welcome.letter.citizen_no', ['id' => $citizenId]) }}@if ($address)<br>{{ $address }}, Zedville @endif</span>
-            <span>Zedville, {{ now()->locale(app()->getLocale())->isoFormat('LL') }}</span>
+            <span>Zedville, {{ now()->locale(app()->getLocale())->longDate() }}</span>
         </div>
 
         <p>{{ __('welcome.letter.dear', ['name' => $user->name]) }}</p>

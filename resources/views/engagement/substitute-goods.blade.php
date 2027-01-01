@@ -39,7 +39,7 @@
                 <span class="font-semibold text-gray-600">{{ __('engagement.not_assigned') }}</span>
             </template>
             <template x-if="loaded && active && blockedCount > 0">
-                <span class="font-semibold text-red-600" x-text="(blockedCount === 1 ? @js(__('engagement.one_item_needs')) : @js(__('engagement.items_need'))).replace(':count', blockedCount)"></span>
+                <span class="font-semibold text-red-600" x-text="blockedCount === 1 ? @js(__('engagement.one_item_needs')) : zvSay(@js(\App\Support\Hybrid::forScript('engagement.items_need')), { count: blockedCount })"></span>
             </template>
             <template x-if="loaded && active && blockedCount === 0">
                 <span class="font-semibold text-green-600">{{ __('engagement.nothing_in_your_basket_needs_a') }}</span>

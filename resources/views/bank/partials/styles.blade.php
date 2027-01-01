@@ -64,7 +64,7 @@
     .zb-choice:hover { border-color: #00A47D; }
     .zb-choice.is-on { border-color: #00A47D; background: #F0FBF7; box-shadow: 0 0 0 3px rgba(0, 164, 125, .15); }
     .zb-choice b { display: block; font: 800 16px/1.3 "Manrope", sans-serif; margin-bottom: 4px; }
-    .zb-choice span { font-size: 14px; color: #5E7069; line-height: 1.4; }
+    .zb-choice > span { font-size: 14px; color: #5E7069; line-height: 1.4; } /* not the two languages inside it (hybrid classes) */
     .zb-field { margin-bottom: 14px; }
     .zb-field label, .zb-label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 14px; color: #0F2A22; }
     .zb-page .form-control { display: block; width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #B9C9C3; border-radius: 10px;

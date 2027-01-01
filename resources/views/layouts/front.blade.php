@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 
 <head>
     <meta charset="utf-8">
@@ -11,7 +11,7 @@
     <meta name="msapplication-navbutton-color" content="#00A47D">
     <meta name="apple-mobile-web-app-status-bar-style" content="#00A47D">
 
-    <title>Zedville - Financial Skills for Your Future</title>
+    <title>Zedville – {{ __('login.about.footer') }}</title>
     <link sizes='57x57' href='{{ asset('asset/front/images/favicon.png') }}' rel='apple-touch-icon'>
     <link sizes='114x114' href='{{ asset('asset/front/images/favicon.png') }}' rel='apple-touch-icon'>
     <link sizes='72x72' href='{{ asset('asset/front/images/favicon.png') }}' rel='apple-touch-icon'>
@@ -61,7 +61,7 @@
     <!-- Header -->
 
     <header class="themeHeader">
-        <div class="container mx-auto">
+        <div class="container mx-auto px-4">
             <nav class="py-3.5" aria-label="Global">
                 <div class="flex lg:flex-1">
                     <a href="{{ url('/') }}" class="-m-1.5 p-1.5">
@@ -69,26 +69,9 @@
                         <img class="responsive" src="{{ asset('asset/front/images/logo.svg') }}" alt="" />
                     </a>
                 </div>
-                <div class="flex lg:hidden">
-                    <button type="button"
-                        class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700">
-                        <span class="sr-only">Open main menu</span>
-                        <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                            aria-hidden="true" data-slot="icon">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                        </svg>
-                    </button>
-                </div>
-                <ul class="hidden lg:flex lg:gap-x-12 themenav">
-                    <li class="navlits"><a href="#" class="navitems">About</a></li>
-                    <li class="navlits"><a href="{{ route('how-it-work') }}" class="navitems">How It Works</a></li>
-                    <li class="navlits"><a href="{{ route('faq') }}" class="navitems">FAQ</a></li>
-                    <li class="navlits"><a href="{{ route('contact') }}" class="navitems">Contact</a></li>
-                </ul>
-                <div class="hidden lg:flex lg:flex-1 lg:justify-end lg:gap-x-3 rightBtns">
-                    <a href="{{ route('register') }}" class="secondaryBtn flex items-center">Register</a>
-                    <a href="{{ route('login') }}" class="themeBtn flex items-center gap-x-1">Log in <span class="icon">
+                <div class="flex flex-1 justify-end gap-x-3 rightBtns">
+                    <a href="{{ route('register') }}" class="secondaryBtn hidden sm:flex items-center">{{ __('login.about.register') }}</a>
+                    <a href="{{ route('login') }}" class="themeBtn flex items-center gap-x-1">{{ __('login.submit') }} <span class="icon">
                             <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path d="M4 9.5H15M15 9.5L9.72 5M15 9.5L9.72 14" stroke="currentColor"
@@ -108,41 +91,11 @@
 
     </section>
     <footer class="themeFooter">
-        <div class="mx-auto container">
-            <div class="grid grid-cols-2 gap-8 md:grid-cols-3">
-                <div class="footerNavWidget py-6 lg:py-10">
-                    <h4 class="mb-6 text-base font-semibold text-white mb-6 dark:text-white">Pages</h4>
-                    <ul
-                        class="text-sm/6 text-white flex flex-wrap gap-x-12 gap-y-2 dark:text-gray-400  font-normal fnavlists">
-                        <li>
-                            <a href="#">About us</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('how-it-work') }}">How It Works</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('contact') }}">Contact us</a>
-                        </li>
-                        <li>
-                            <a href="#">Blogs</a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="footerNavWidget py-6 lg:py-10 lg:pl-16">
-                    <h4 class="mb-6 text-base font-semibold text-white mb-6 dark:text-white">Social</h4>
-                    <ul
-                        class="text-sm/6 text-white flex flex-wrap gap-x-14 gap-y-2 dark:text-gray-400 font-normal fnavlists">
-                        <li>
-                            <a href="#">Youtube</a>
-                        </li>
-                        <li>
-                            <a href="#">Linkedin</a>
-                        </li>
-                    </ul>
-                </div>
+        <div class="mx-auto container px-4">
+            <div>
                 @if (config('zedville.contact_email'))
-                <div class="footerNavWidget fwlocation py-6 lg:py-10 md:pl-16">
-                    <h4 class="mb-6 text-base font-semibold text-white mb-6 dark:text-white">Contact</h4>
+                <div class="footerNavWidget fwlocation py-6 lg:py-10">
+                    <h4 class="mb-6 text-base font-semibold text-white mb-6 dark:text-white">{{ __('login.about.contact') }}</h4>
                     <div class="fwlocLists">
                         <div class=" mb-6">
                             <a href="mailto:{{ config('zedville.contact_email') }}"
@@ -166,14 +119,13 @@
             </div>
             <div class="footerBottom">
                 <div class="py-6 md:flex md:items-center md:justify-between">
-                    <span class="text-sm text-white dark:text-gray-300 sm:text-center">© {{ date('Y') }} Zedville. All rights
-                        reserved.
+                    <span class="text-sm text-white dark:text-gray-300 sm:text-center">© {{ date('Y') }} Zedville · {{ __('login.about.footer') }}
                     </span>
-                    <div class="text-sm sm:text-center flex gap-4">
-                        <a href="{{ route('legal.notice') }}">Legal notice</a>
-                        <a href="{{ route('privacy-policy') }}">Privacy</a>
-                        <a href="{{ route('terms-conditions') }}">Terms of use</a>
-                        <span>Designed by <a href="#" target="_blank">Nexovah</a></span>
+                    <div class="text-sm sm:text-center flex flex-wrap gap-x-4 gap-y-1">
+                        <a href="{{ route('legal.notice') }}">{{ __('legal.nav.notice') }}</a>
+                        <a href="{{ route('privacy-policy') }}">{{ __('legal.nav.privacy') }}</a>
+                        <a href="{{ route('terms-conditions') }}">{{ __('legal.nav.terms') }}</a>
+                        <span class="text-white">{{ __('login.about.credit') }}</span>
                     </div>
                 </div>
             </div>

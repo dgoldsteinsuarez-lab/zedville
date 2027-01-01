@@ -8,8 +8,8 @@
 @section('content')
 @php
     $pct = fn ($n) => \App\Services\PriceRise::pct($n, false);
-    $date = fn ($d) => \Carbon\Carbon::parse($d)->locale(app()->getLocale())->isoFormat('LL');
-    $short = fn ($d) => \Carbon\Carbon::parse($d)->locale(app()->getLocale())->isoFormat('D MMM YY');
+    $date = fn ($d) => \Carbon\Carbon::parse($d)->locale(app()->getLocale())->longDate();
+    $short = fn ($d) => \Carbon\Carbon::parse($d)->locale(app()->getLocale())->shortDate();
 @endphp
 <div class="zb-page">
     @include('bank.partials.nav')
@@ -160,8 +160,9 @@
             fits() { return Math.round((cfg.load + this.quote().instalment) * 100) <= Math.round(cfg.max * 100); },
             // as App\Support\Money::format: "Ƶ 1,000" in English, "1.000 Ƶ" in the others, and the cents only when there are some
             money(v) {
-                const n = Number(v).toLocaleString(cfg.lang === 'en' ? 'en-GB' : cfg.lang, { minimumFractionDigits: Math.round(v * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 });
-                return cfg.lang === 'en' ? 'Ƶ ' + n : n + ' Ƶ';
+                const style = @json(\App\Support\Money::style()), [whole, cents] = Number(v).toFixed(2).split('.');
+                const n = whole.replace(/\B(?=(\d{3})+(?!\d))/g, style.thou) + (cents === '00' ? '' : style.dec + cents);
+                return style.before ? 'Ƶ\u00A0' + n : n + '\u00A0Ƶ';
             },
         };
     }

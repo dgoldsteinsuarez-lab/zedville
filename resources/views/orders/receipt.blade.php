@@ -10,7 +10,7 @@
 @section('content')
 @php
     // the app keeps UTC; the time of day as the schools live it (Kernel: business timezone)
-    $date = \Carbon\Carbon::parse($order->created_at, 'UTC')->timezone('Europe/Berlin')->locale(app()->getLocale());
+    $date = \Carbon\Carbon::parse($order->created_at, 'UTC')->timezone('Europe/Berlin')->locale(app()->getLocale() === 'en' ? 'en_GB' : app()->getLocale());
 @endphp
 <div class="zvr">
     <h1 class="zvr-title">{{ __('shop.receipt.title') }}</h1>

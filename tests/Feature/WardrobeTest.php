@@ -108,6 +108,8 @@ class WardrobeTest extends TestCase
         foreach ([['2031-12-10 10:00', $price / 2], ['2036-12-10 10:00', 0], ['2040-12-10 10:00', 0]] as [$day, $value]) {
             Carbon::setTestNow($day);
             $this->assertEqualsWithDelta($value, $worth(), $price / 1000, $day);
+            // the same list as data: how much of its useful life has gone
+            $this->actingAs($student)->getJson('/closet/mine')->assertOk()->assertJsonPath('items.0.lifeUsedPct', $value > 0 ? 50 : 100);
         }
         // the tutor reads the same terms beside the student's things
         Carbon::setTestNow('2026-12-10 10:00');
@@ -163,7 +165,7 @@ class WardrobeTest extends TestCase
         $asked = [];
         foreach (range(1, 12) as $month) {
             $four = Wardrobe::examples($student, Carbon::create(2027, $month, 1));
-            $this->assertSame(Wardrobe::EXAMPLES[$month], $four->pluck('name')->all(), "month $month");
+            $this->assertSame(array_map(fn ($name) => ct('products', $name), Wardrobe::EXAMPLES[$month]), $four->pluck('name')->all(), "month $month");
             $this->assertCount(1, $four->where('best', true), "month $month: one answer");
             // what costs the least per year is never the cheapest to buy: that is what the question is for
             $this->assertNotSame($four->min('price'), $four->firstWhere('best', true)->price, "month $month");

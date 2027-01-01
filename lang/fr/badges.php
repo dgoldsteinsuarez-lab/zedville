@@ -48,7 +48,7 @@ return [
     'year_title' => 'Année scolaire',
     'year_next' => ':points sur :total points pour :badge',
     'year_top' => 'Le meilleur badge de l\'année !',
-    'dashboard_engagement' => 'Tu as été présent pour ta ville chaque semaine.',
+    'dashboard_engagement' => 'Tu as été là pour ta ville chaque semaine.',
     'dashboard_finhero' => 'Tu as gardé tes besoins, tes envies et ton épargne en équilibre.',
     'js' => [
         'no_badge_yet' => 'Pas encore de badge',
@@ -73,8 +73,8 @@ return [
             'none' => '« Ton histoire ne fait que commencer. Entre dans la ville et laisse ta marque. »',
         ],
         'fh_praise' => [
-            'legend' => '« Une maîtrise remarquable — tu fais partie des meilleurs. »',
-            'champion' => '« Belle performance — tu es en tête. »',
+            'legend' => '« Une maîtrise remarquable – tu as atteint le sommet. »',
+            'champion' => '« Belle performance – encore un pas jusqu\'à Légende. »',
             'finhero' => '« Super progrès — continue comme ça. »',
             'rookie' => '« Bon début — continue d\'apprendre. »',
             'none' => '« Commence ton aventure FinHero aujourd\'hui. »',

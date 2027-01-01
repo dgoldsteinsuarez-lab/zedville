@@ -38,7 +38,7 @@ return [
     'nothing' => 'Tu dépenses tout : tu n’épargnes rien',
     'need' => 'Pour vivre :months sans salaire, il te faut :zeds.',
     'dare' => 'Le défi : avoir cet argent à :age ans',
-    'have_at' => 'Tu as cet argent à :age',
+    'have_at' => 'Tu auras cet argent à :age',
     'made' => 'Défi relevé !',
     'age' => ':year ans',
     'age_one' => ':year ans et 1 mois',
@@ -107,7 +107,7 @@ return [
     ],
     'again' => 'Rejouer',
 
-    'bank' => ['title' => 'Ta liberté financière', 'say' => 'Avec ton épargne, tu pourrais vivre ce temps sans salaire.', 'sum' => ':savings d’épargne ÷ :spend de dépenses par mois'],
+    'bank' => ['title' => 'Ta liberté financière', 'say' => 'Voici combien de temps tu pourrais vivre de ton épargne, sans salaire.', 'sum' => ':savings d’épargne ÷ :spend de dépenses par mois'],
 
     'alt' => [
         'start' => 'Une fille avec un sac à dos regarde une île avec un drapeau ; seules trois des douze pierres qui y mènent sont posées',

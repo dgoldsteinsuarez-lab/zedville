@@ -9,7 +9,7 @@ return [
     'submitted_title' => 'Examen rendu',
     'submitted_text' => 'Tes réponses ont été enregistrées et corrigées. Tu verras ton résultat quand ton tuteur le publiera.',
     'submitted_on' => 'Rendu le :date',
-    'real_exam_intro' => 'Examen réel : tu ne peux le passer qu\'une fois. Tu verras ton résultat quand ton tuteur le publiera.',
+    'real_exam_intro' => 'Vrai examen : tu ne peux le passer qu\'une fois. Tu verras ton résultat quand ton tuteur le publiera.',
     'disclaimer' => 'Zedville n\'est ni affilié à l\'OCDE ou à son programme PISA, ni approuvé par eux, ni lié à eux. Ce sont des activités d\'entraînement écrites pour Zedville : beaucoup sont adaptées des unités d\'exemple publiées par l\'OCDE, avec de nouveaux noms, chiffres et graphiques.',
     // the exam on paper (Admin > Exam results > Print)
     'print_name' => 'Nom',

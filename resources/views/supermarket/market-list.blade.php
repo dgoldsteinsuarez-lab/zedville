@@ -149,7 +149,7 @@
     <x-city-scene :image="asset('asset/front/images/supermarket-list.jpg')" :width="4608" :height="3456"
         :title="__('shop.market_list_title')" :hint="__('shop.market_list_hint')" :fallback="route('supermarket.index')">
         @foreach (['omnivore' => 's1', 'pescatarian' => 's2', 'vegetarian' => 's3', 'vegan' => 's4'] as $section => $area)
-            <a class="store {{ $area }}" href="{{ route('supermarket.supermarket', $section) }}"><span>{{ ucfirst($section) }}</span></a>
+            <a class="store {{ $area }}" href="{{ route('supermarket.supermarket', $section) }}"><span>{{ __('shop.diets.' . $section) }}</span></a>
         @endforeach
     </x-city-scene>
 @else

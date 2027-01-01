@@ -11,7 +11,7 @@
     <p><strong>{{ __('mail.dear', ['name' => $user->display_name]) }}</strong></p>
     <p><strong>{{ __('emergency.kinds.' . $one->kind . '.title') }}.</strong> {{ __('emergency.kinds.' . $one->kind . '.text') }}</p>
     <p>{{ $expense
-        ? \App\Support\Hybrid::text('mail.vandalism.choose', fn ($l) => ['amount' => zeds($one->amount), 'date' => $expense->due_on->copy()->locale($l)->isoFormat('LL'), 'activity' => __('emergency.title', [], $l)])
+        ? \App\Support\Hybrid::text('mail.vandalism.choose', fn ($l) => ['amount' => zeds($one->amount), 'date' => $expense->due_on->copy()->locale($l)->longDate(), 'activity' => __('emergency.title', [], $l)])
         : __('mail.vandalism.taken', ['amount' => zeds($one->amount)]) }}</p>
     @if ($expense)<p><a href="{{ route('emergency.show') }}">{{ __('emergency.title') }}</a></p>@endif
     @unless (\App\Support\Hybrid::on())

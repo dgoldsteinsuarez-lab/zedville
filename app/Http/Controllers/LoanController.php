@@ -48,7 +48,7 @@ class LoanController extends Controller
         $first = $loan->instalments()->first();
 
         return back()->with('success', e(__('flash.loan_granted', ['amount' => zeds((float) $loan->amount), 'instalment' => zeds((float) $loan->instalment),
-            'date' => Carbon::parse($first->due_on)->locale(app()->getLocale())->isoFormat('LL')])));
+            'date' => Carbon::parse($first->due_on)->locale(app()->getLocale())->longDate()])));
     }
 
     public function cancel(Loan $loan)

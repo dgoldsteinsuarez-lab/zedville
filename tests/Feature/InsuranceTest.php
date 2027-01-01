@@ -181,7 +181,7 @@ class InsuranceTest extends TestCase
 
         // trying to change it now: refused, with the date
         $this->actingAs($student)->postJson(route('finhero.quiz.answers', 'task-15'), ['answers' => $this->answers($student), 'plan' => 'basic'])
-            ->assertOk()->assertJson(['error' => true, 'message' => __('flash.insurance_once_a_year', ['date' => Carbon::parse('2027-05-12')->locale('en')->isoFormat('LL')])]);
+            ->assertOk()->assertJson(['error' => true, 'message' => __('flash.insurance_once_a_year', ['date' => '12 May 2027'])]);
     }
 
     public function test_the_bank_and_the_admin_show_it(): void

@@ -88,7 +88,7 @@ class CompoundInterestActivitiesTest extends TestCase
 
         // Daniel, 2026-12-22: "explain better with an amount like 1000 zed and the result of 2000 zed. And it's compound interest or not?"
         $this->actingAs($student)->get(route('task.page', ['task' => 'task-8']))->assertOk()
-            ->assertSee('In 24 years, your Ƶ 1,000 become about Ƶ 2,000.')->assertSee('Ƶ 2,033')   // 1,000 × 1.03^24
+            ->assertSee('In 24 years, your Ƶ 1,000 becomes about Ƶ 2,000.')->assertSee('Ƶ 2,033')   // 1,000 × 1.03^24
             ->assertSee('The rule of 72 is for compound interest')->assertSee('you would have just Ƶ 1,720');
     }
 

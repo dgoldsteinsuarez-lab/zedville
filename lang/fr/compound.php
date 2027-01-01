@@ -6,7 +6,7 @@
 return [
     'snowball' => [
         'title' => 'La boule de neige : les intérêts composés',
-        'task' => 'Regarde comment grandit un argent auquel tu ne touches pas, et réponds aux questions.',
+        'task' => 'Regarde comment grandit l\'argent auquel tu ne touches pas, et réponds aux questions.',
         'intro' => 'Tu laisses :amount sur un compte qui rapporte :rate par an, comme ton compte à terme, et tu n\'y touches pas. Chaque année, les intérêts s\'ajoutent à ton argent.',
         'intro_hy' => 'Tu laisses :amount à :rate par an, sans y toucher.',
         'chart' => 'Ce que tu as au bout de…',
@@ -33,7 +33,7 @@ return [
         'interest' => 'Intérêts',
         'starts' => 'commence à :age ans, :monthly par mois',
         'q_put' => 'Qui a versé le plus d\'argent au total ?',
-        'why_put' => 'Bea a versé :bea_put et Ana :ana_put : Bea, :extra de plus.',
+        'why_put' => 'Bea a versé :bea_put et Ana :ana_put : Bea a donc versé :extra de plus.',
         'q_who' => 'Qui a le plus à 45 ans ?',
         'a_same' => 'Les deux la même chose',
         'why_who' => 'Ana a :ana_total et Bea :bea_total, alors que Bea a versé plus.',

@@ -23,7 +23,7 @@
                 $attempt = $best->get($n);
                 $line = trans_choice('academy.question_count', $count, ['count' => $count]);
                 if ($open) {
-                    $line .= ' · ' . ($attempt ? __('academy.best_score') . ': ' . $attempt->score . '/' . $attempt->total : __('academy.not_attempted_yet'));
+                    $line .= ' · ' . ($attempt ? __('academy.best_score') . colon() . ' ' . $attempt->score . '/' . $attempt->total : __('academy.not_attempted_yet'));
                 }
             @endphp
             @include('education.academy.monthly._card', [
@@ -40,7 +40,7 @@
             'title' => __('academy.final_review'),
             'status' => $finalReviewOpen ? __('academy.open') : __('academy.opens_in_month', ['n' => $finalReviewOpensIn]),
             'line' => $finalReviewOpen
-                ? __('academy.final_review_text', ['count' => $mixSize]) . ' · ' . ($finalAttempt ? __('academy.best_score') . ': ' . $finalAttempt->score . '/' . $finalAttempt->total : __('academy.not_attempted_yet'))
+                ? __('academy.final_review_text', ['count' => $mixSize]) . ' · ' . ($finalAttempt ? __('academy.best_score') . colon() . ' ' . $finalAttempt->score . '/' . $finalAttempt->total : __('academy.not_attempted_yet'))
                 : __('academy.final_review_locked', ['n' => $finalReviewOpensIn]),
         ])
     </div>

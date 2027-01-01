@@ -93,10 +93,11 @@ Route::get('/profile/consumer-profile-survey', [ConsumerSurveyController::class,
 Route::post('/profile/storesurvey', [ConsumerSurveyController::class, 'storesurvey'])->name('storesurvey')->middleware('auth');
 
 //Cms Routes
-Route::get('/how-it-work', [\App\Http\Controllers\CMSController::class, 'howItWork'])->name('how-it-work');
-Route::get('/faq', [\App\Http\Controllers\CMSController::class, 'faq'])->name('faq');
-Route::get('/contact', [\App\Http\Controllers\CMSController::class, 'contact'])->name('contact');
-Route::get('/thank-you', [\App\Http\Controllers\CMSController::class, 'thankYou'])->name('thank-you');
+// these three had text of a template: the front page says what Zedville is
+Route::redirect('/how-it-work', '/');
+Route::redirect('/faq', '/');
+Route::redirect('/thank-you', '/');
+Route::get('/contact', [\App\Http\Controllers\CMSController::class, 'contact'])->name('contact')->middleware('guest.locale');
 
 // The legal pages, for anyone, and the contract each school signs behind its private link (App\Support\Legal; Daniel, 2026-12-26).
 Route::controller(\App\Http\Controllers\LegalController::class)->group(function () {

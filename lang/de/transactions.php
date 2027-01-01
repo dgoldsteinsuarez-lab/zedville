@@ -34,7 +34,7 @@ return [
         'Loan instalment' => 'Kreditrate',
         'Personal loan returned' => 'Kredit innerhalb von 14 Tagen widerrufen',
         'Personal loan paid off' => 'Kredit vorzeitig zurückgezahlt',
-        'Saver bonus: welcome to the Intermediate' => 'Sparprämie: Willkommen im Intermediate',
+        'Saver bonus: welcome to the Intermediate' => 'Sparprämie: Willkommen in der Stufe Intermediate',
         'Saver bonus: the quarter' => 'Sparprämie des Quartals',
         'Health insurance premium' => 'Krankenversicherungsbeitrag',
         // the Intermediate's youth tax (App\Services\YouthTax)
@@ -105,7 +105,7 @@ return [
         'Study Space Setup' => 'Lernplatz',
         'Music Program Donation' => 'Spende für ein Musikprojekt',
         'New Sport Starter Kit' => 'Starter-Set für eine neue Sportart',
-        'Room Makeover' => 'Zimmer-Makeover',
+        'Room Makeover' => 'Zimmer verschönern',
         'Closet Restock' => 'Kleiderschrank auffüllen',
         'Computer Donation' => 'Computerspende',
         'Phone Replacement Gift' => 'Ersatzhandy als Geschenk',

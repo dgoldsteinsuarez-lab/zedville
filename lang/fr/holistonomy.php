@@ -16,7 +16,7 @@ return [
         'city' => 'Vivre ensemble',
     ],
     'pick' => 'Choisis un sujet : tu verras un changement et ce qu\'il provoque.',
-    'found' => ':n chaînes sur :all découvertes',
+    'found' => 'Chaînes découvertes : :n sur :all',
     'groups' => [
         'food' => 'Alimentation et agriculture',
         'energy' => 'Énergie et transport',
@@ -188,7 +188,7 @@ return [
             ],
             'also' => [
                 ['Les centrales nucléaires produisent moins', 'Les fleuves chauds les refroidissent mal (France, 2022).'],
-                ['Plus de ventilateurs ni de glaces en magasin', 'Tout le monde veut se rafraîchir.'],
+                ['Ventilateurs et glaces en rupture de stock', 'Tout le monde veut se rafraîchir.'],
             ],
             'stays' => 'L\'électricité devient gratuite',
         ],
@@ -283,17 +283,17 @@ return [
             'stays' => 'Les prêts deviennent moins chers',
         ],
         'zed' => [
-            'name' => 'Le Zed', 'when' => 'Zedland',
+            'name' => 'Le zed', 'when' => 'Zedland',
             'falls' => [
-                ['Le Zed vaut moins face aux autres monnaies', 'Par exemple, parce que les taux d\'intérêt baissent.'],
+                ['Le zed vaut moins face aux autres monnaies', 'Par exemple, parce que les taux d\'intérêt baissent.'],
                 ['Téléphones et carburant importés coûtent plus', 'On les paie en monnaie étrangère.'],
                 ['Les magasins augmentent le prix de ces produits', 'Eux aussi les paient plus cher.'],
-                ['Zedland est moins chère pour les touristes', 'Avec leur argent, ils achètent plus de Zeds.'],
+                ['Zedland est moins chère pour les touristes', 'Avec leur argent, ils achètent plus de zeds.'],
                 ['Les hôtels se remplissent et embauchent', 'Plus de touristes viennent.'],
             ],
             'also' => [
                 ['Zedland vend plus à l\'étranger', 'Là-bas, ses produits sont moins chers.'],
-                ['Voyager à l\'étranger coûte plus cher', 'Là-bas, tes Zeds achètent moins.'],
+                ['Voyager à l\'étranger coûte plus cher', 'Là-bas, tes zeds achètent moins.'],
             ],
             'stays' => 'Les téléphones importés coûtent moins cher',
         ],
@@ -347,7 +347,7 @@ return [
             'falls' => [
                 ['Une taxe sur les lave-linge étrangers', 'Un droit de douane est une taxe sur ce qui vient d\'autres pays.'],
                 ['Les lave-linge étrangers coûtent plus cher', 'Le magasin paie la taxe et l\'ajoute au prix.'],
-                ['Ceux fabriqués dans le pays coûtent aussi plus cher', 'Avec moins de concurrence, leurs usines peuvent vendre plus cher.'],
+                ['Ceux qui sont fabriqués dans le pays coûtent aussi plus cher', 'Avec moins de concurrence, leurs usines peuvent vendre plus cher.'],
                 ['Même les sèche-linge coûtent plus cher', 'On les vend avec les lave-linge.'],
                 ['Chaque nouvel emploi coûte une fortune', 'Environ 1 800 emplois, et près de 815 000 dollars par an pour chacun, payés par les acheteurs.'],
             ],
@@ -360,7 +360,7 @@ return [
         'copper' => [
             'name' => 'Mine de cuivre', 'when' => 'Panama, novembre 2023',
             'falls' => [
-                ['Une grande mine de cuivre ferme', 'La Cour juge son contrat contraire à la Constitution.'],
+                ['Une grande mine de cuivre ferme', 'La Cour suprême juge son contrat contraire à la Constitution.'],
                 ['Des milliers de personnes perdent leur emploi', 'La mine et ses fournisseurs en faisaient travailler environ 40 000.'],
                 ['Le Panama vend beaucoup moins aux autres pays', 'La mine représentait 5 % de toute son économie.'],
                 ['La note de crédit du pays baisse', 'Moins d\'impôts rentrent et les prêteurs doutent davantage.'],
@@ -378,7 +378,7 @@ return [
                 ['Grève dans la plus grande mine de cuivre du monde', 'Ouvriers et entreprise ne sont pas d\'accord sur le salaire.'],
                 ['La mine s\'arrête', 'Personne ne sort le cuivre.'],
                 ['Le cuivre coûte plus cher', 'Les acheteurs ont peur d\'en manquer.'],
-                ['L\'économie du Chili ne grandit presque plus', 'Le cuivre est ce qu\'il vend le plus à l\'étranger.'],
+                ['L\'économie du Chili ne progresse presque plus', 'Le cuivre est ce qu\'il vend le plus à l\'étranger.'],
                 ['L\'entreprise et les travailleurs perdent de l\'argent', 'Au bout de 43 jours, ils reprennent avec l\'ancien contrat.'],
             ],
             'also' => [

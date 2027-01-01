@@ -28,7 +28,9 @@ class HybridTranslator extends Translator
 
         $key = $this->shortKey($key);
 
-        return Hybrid::mixAny(parent::get($key, $this->said($replace), $locale, $fallback), parent::get($key, $this->said($replace, 'en'), 'en', $fallback));
+        $english = Hybrid::slots(parent::get($key, $this->said($replace, 'en'), 'en', $fallback));
+
+        return Hybrid::mixAny(parent::get($key, $this->said($replace), $locale, $fallback), $english);
     }
 
     public function choice($key, $number, array $replace = [], $locale = null)
@@ -45,10 +47,21 @@ class HybridTranslator extends Translator
         return Hybrid::mix($target, $english);
     }
 
-    /** The values as this language writes them: the ones given as a function of the language are asked for it. */
+    /**
+     * The values as this language writes them: the ones given as a function of the language are asked for it, and in an English
+     * sentence of a page in another language "20 %" is "20%", "1.000 Ƶ" is "Ƶ 1,000" and "noviembre" is "November".
+     */
     private function said(array $values, ?string $locale = null): array
     {
-        return array_map(fn ($value) => $value instanceof \Closure ? $value($locale ?? $this->getLocale()) : $value, $values);
+        $english = $locale === 'en' && $this->getLocale() !== 'en';
+
+        return array_map(function ($value) use ($locale, $english) {
+            if ($value instanceof \Closure) {
+                return $value($locale ?? $this->getLocale());
+            }
+
+            return $english && is_string($value) ? Hybrid::english($value) : $value;
+        }, $values);
     }
 
     /** The text's short version ("<key>_hy") when it has one. */

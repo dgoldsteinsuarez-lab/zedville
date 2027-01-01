@@ -43,7 +43,7 @@ return [
     'right_paper' => 'Ja, das ist aus: :paper!',
     'others' => 'Dieselbe Nachricht in den anderen zwei',
     'neutral' => 'Neutral',
-    'neutral_what' => 'Keine Partei: Sie nennt die Fakten und lässt beide Seiten sprechen.',
+    'neutral_what' => 'Keine Partei: Diese Zeitung nennt die Fakten und lässt beide Seiten sprechen.',
     'label' => ['taxes' => 'Steuern', 'state' => 'Der Staat zahlt', 'says' => 'Sie sagt', 'weak' => 'Ihr Schwachpunkt', 'paper' => 'Ihre Zeitung'],
     'parties' => [
         'opportunity' => ['name' => 'Chancen', 'motto' => 'Dieselben Regeln für alle', 'taxes' => 'Niedrig', 'state' => 'Öffentliche Ordnung, Verteidigung, Justiz und Grundschule', 'says' => 'Mit mehr eigenem Geld gründen Menschen Firmen und schaffen Arbeitsplätze.', 'weak' => 'Wer Pech hat, bekommt weniger Hilfe.'],
@@ -207,12 +207,12 @@ return [
             'head' => 'Zugtickets werden 5 % teurer',
             'lines' => ['Die Monatskarte kostet jetzt 42 Ƶ statt 40 Ƶ.', '{Die Regierung spricht von Kosten, „Solidarität“ von einem Fehler.}'],
             'why' => 'Sie nennt den Preis und was jede Partei sagt, ohne eigene Meinung.',
-            'others' => ['free' => 'Der Zug beginnt, sich selbst zu bezahlen', 'public' => 'Der Weg zur Arbeit wird wieder teurer'],
+            'others' => ['free' => 'Die Bahn trägt sich langsam selbst', 'public' => 'Der Weg zur Arbeit wird wieder teurer'],
         ],
         'pool' => [
             'head' => 'Ein besseres Schwimmbad, ohne neue Steuern',
             'lines' => ['Ab Mai betreibt eine private Firma das städtische Schwimmbad.', '{Der Staat soll nur das Nötige tun. Den Rest können Firmen besser.}'],
-            'why' => 'Beide Parteien bezahlen Polizei und Gerichte. Aber nur „Chancen“ will, dass der Staat kaum mehr tut als das.',
+            'why' => 'Beide Parteien wollen, dass der Staat Polizei und Gerichte bezahlt. Aber nur „Chancen“ will, dass er kaum mehr tut als das.',
             'others' => ['public' => 'Das Schwimmbad gehörte allen. Und jetzt?', 'daily' => 'Ab Mai betreibt eine Firma das städtische Schwimmbad'],
         ],
         'wage' => [

@@ -47,7 +47,7 @@
                     <div class="form-check form-switch">
                         <input type="hidden" name="frauds_enabled" value="0">
                         <input class="form-check-input" type="checkbox" role="switch" id="frauds_enabled" name="frauds_enabled" value="1" @checked(old('frauds_enabled', $settings['frauds']))>
-                        <label class="form-check-label" for="frauds_enabled">Students of {{ $level->name }} get the two frauds: a call on screen and a fake email from the Education Finance Department</label>
+                        <label class="form-check-label" for="frauds_enabled">Students of {{ $level->name }} get the two frauds: a call on screen and a fake email from the Educational Finance Department</label>
                     </div>
                 </div>
                 <div class="col-md-4">

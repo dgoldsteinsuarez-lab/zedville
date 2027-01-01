@@ -35,7 +35,7 @@ return [
         [
             'text' => 'Ana aún debe 5.000 Ƶ de un préstamo al 11 % anual y le quedan 2 años para pagarlo. Otro banco le ofrece un 7 % anual, con una comisión de apertura de 250 Ƶ que se paga una sola vez. Contando los intereses de forma sencilla, como en la imagen (cada año, el tipo × 5.000 Ƶ), ¿cuánto se ahorra si se cambia?',
             'options' => ['Se ahorra 150 Ƶ', 'Se ahorra 400 Ƶ', 'Se ahorra 200 Ƶ', 'Nada: cambiarse le cuesta 50 Ƶ más'],
-            'why' => 'Si se queda: el 11 % de 5.000 Ƶ son 550 Ƶ al año, 1.100 Ƶ en 2 años. Si se cambia: el 7 % de 5.000 Ƶ son 350 Ƶ al año, 700 Ƶ en 2 años, más los 250 Ƶ de comisión: 950 Ƶ. Se ahorra 1.100 Ƶ − 950 Ƶ = 150 Ƶ, mucho menos de lo que hace pensar la diferencia del 4 %.',
+            'why' => 'Si se queda: el 11 % de 5.000 Ƶ son 550 Ƶ al año, 1.100 Ƶ en 2 años. Si se cambia: el 7 % de 5.000 Ƶ son 350 Ƶ al año, 700 Ƶ en 2 años, más los 250 Ƶ de comisión: 950 Ƶ. Se ahorra 1.100 Ƶ − 950 Ƶ = 150 Ƶ, mucho menos de lo que hacen pensar los 4 puntos porcentuales de diferencia.',
             'alt' => 'Ana aún debe 5.000 Ƶ y le quedan 2 años. Su banco: 11 % de interés al año, sin comisión. Otro banco: 7 % al año y una comisión de 250 Ƶ, una sola vez. Cuenta sencilla: cada año, tipo × 5.000 Ƶ.',
         ],
         [

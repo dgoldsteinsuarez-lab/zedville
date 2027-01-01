@@ -9,7 +9,7 @@
 @section('content')
 @php
     $loc = app()->getLocale();
-    $monthLabel = fn ($m) => $m->copy()->locale($loc)->isoFormat(__('transactions.month_year'));
+    $monthLabel = fn ($m) => $m->copy()->locale($loc)->monthYear();
     $s = $statement;
     $groupLabels = ['needs' => 'm_needs', 'wants' => 'm_wants', 'savings' => 'm_savings', 'transfers' => 'g_transfers', 'bills' => 'g_bills', 'other' => 'g_other'];
 @endphp
@@ -75,7 +75,7 @@
                         </tr>
                         @foreach ($s['lines'] as $line)
                             <tr>
-                                <td style="white-space:nowrap">{{ $line['date']->copy()->locale($loc)->isoFormat('L') }}</td>
+                                <td style="white-space:nowrap">{{ $loc === 'en' ? $line['date']->shortDate() : $line['date']->copy()->locale($loc)->isoFormat('L') }}</td>
                                 <td>
                                     {{ $line['text'] }}
                                     @if ($line['memo'])

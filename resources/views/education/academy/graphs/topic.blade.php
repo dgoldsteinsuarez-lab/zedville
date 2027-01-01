@@ -34,7 +34,7 @@
             <div class="zg-buttons">
                 <button type="button" class="st-btn st-btn--soft" data-more>{{ __('maths.more') }}</button>
                 <a class="st-btn st-btn--soft" href="{{ route('academy.graphs') }}">{{ __('graphs.back') }}</a>
-                @if ($next)<a class="st-btn" href="{{ route('academy.graphs.topic', $next) }}">{{ __('graphs.topic') }}: {{ __('graphs.topics.' . $next) }}</a>@endif
+                @if ($next)<a class="st-btn" href="{{ route('academy.graphs.topic', $next) }}">{{ __('graphs.topic') }}{{ colon() }} {{ __('graphs.topics.' . $next) }}</a>@endif
             </div>
         </div>
     </div>

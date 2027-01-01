@@ -49,7 +49,7 @@ return [
     'tax' => 'Inflation ist wie eine Steuer',
     'tax_text' => 'Niemand schickt dir eine Rechnung, aber alle zahlen bei jedem Einkauf ein bisschen mehr.',
     'tax_try' => 'Geh einkaufen! Alles kostet 10 % mehr als letztes Jahr.',
-    'tax_items' => ['bread' => 'Brot', 'bus' => 'Busticket', 'cinema' => 'Kino', 'trainers' => 'Turnschuhe', 'shop' => 'Wocheneinkauf', 'phone' => 'Handy'],
+    'tax_items' => ['bread' => 'Brot', 'bus' => 'Monatskarte', 'cinema' => 'Kino', 'trainers' => 'Turnschuhe', 'shop' => 'Wocheneinkauf', 'phone' => 'Handy'],
     'tax_extra' => 'So viel hast du mehr bezahlt',
     'tax_done' => 'Du hast dieselben Dinge gekauft, aber :amount weniger übrig.',
     'tax_more' => 'Es ist keine echte Steuer: Kein Gesetz legt sie fest. Aber sie nimmt allen Geld weg. Am stärksten trifft sie Menschen, die alles ausgeben, was sie verdienen, und Menschen, die ihr Erspartes in bar aufbewahren. Wer Schulden hat, gewinnt: Sie sind jetzt weniger wert.',
@@ -78,7 +78,7 @@ return [
     // the president's window, and the steps of a banknote
     'why_worn' => 'Scheine nutzen sich ab',
     'why_worn_text' => 'Zerrissene Scheine werden gegen neue getauscht.',
-    'why_grow' => 'Das Land wächst',
+    'why_grow' => 'Die Wirtschaft wächst',
     'why_grow_text' => 'Die Menschen stellen mehr her und kaufen mehr: Man braucht etwas mehr Geld.',
     'why_much' => 'Aber nie zu viel!',
     'why_much_text' => 'Gibt es mehr Geld als Dinge zum Kaufen, steigen die Preise. Das ist Inflation.',

@@ -1,18 +1,11 @@
 <?php
 
+// What a form says when something is wrong. Every language has the same keys (tests/Feature/TranslationFilesTest). First Laravel's
+// sentences for any field; then "custom", the ones of the students' forms, which say what to do; and the names of the fields.
+// A class with two languages gets the "custom" ones in both and the others in the language to learn (App\Support\Hybrid::skips);
+// the limits are written as each language writes numbers (AppServiceProvider).
+
 return [
-
-    /*
-    |--------------------------------------------------------------------------
-    | Validation Language Lines
-    |--------------------------------------------------------------------------
-    |
-    | The following language lines contain the default error messages used by
-    | the validator class. Some of these rules have multiple versions such
-    | as the size rules. Feel free to tweak each of these messages here.
-    |
-    */
-
     'accepted' => 'The :attribute must be accepted.',
     'accepted_if' => 'The :attribute must be accepted when :other is :value.',
     'active_url' => 'The :attribute is not a valid URL.',
@@ -21,7 +14,7 @@ return [
     'alpha' => 'The :attribute must only contain letters.',
     'alpha_dash' => 'The :attribute must only contain letters, numbers, dashes and underscores.',
     'alpha_num' => 'The :attribute must only contain letters and numbers.',
-    'array' => 'The :attribute must be an array.',
+    'array' => 'The :attribute must be a list.',
     'ascii' => 'The :attribute must only contain single-byte alphanumeric characters and symbols.',
     'before' => 'The :attribute must be a date before :date.',
     'before_or_equal' => 'The :attribute must be a date before or equal to :date.',
@@ -41,8 +34,8 @@ return [
     'declined' => 'The :attribute must be declined.',
     'declined_if' => 'The :attribute must be declined when :other is :value.',
     'different' => 'The :attribute and :other must be different.',
-    'digits' => 'The :attribute must be :digits digits.',
-    'digits_between' => 'The :attribute must be between :min and :max digits.',
+    'digits' => 'The :attribute must have :digits digits.',
+    'digits_between' => 'The :attribute must have between :min and :max digits.',
     'dimensions' => 'The :attribute has invalid image dimensions.',
     'distinct' => 'The :attribute field has a duplicate value.',
     'doesnt_end_with' => 'The :attribute may not end with one of the following: :values.',
@@ -68,17 +61,17 @@ return [
     'image' => 'The :attribute must be an image.',
     'in' => 'The selected :attribute is invalid.',
     'in_array' => 'The :attribute field does not exist in :other.',
-    'integer' => 'The :attribute must be an integer.',
+    'integer' => 'The :attribute must be a whole number.',
     'ip' => 'The :attribute must be a valid IP address.',
     'ipv4' => 'The :attribute must be a valid IPv4 address.',
     'ipv6' => 'The :attribute must be a valid IPv6 address.',
     'json' => 'The :attribute must be a valid JSON string.',
     'lowercase' => 'The :attribute must be lowercase.',
     'lt' => [
-        'array' => 'The :attribute must have less than :value items.',
+        'array' => 'The :attribute must have fewer than :value items.',
         'file' => 'The :attribute must be less than :value kilobytes.',
         'numeric' => 'The :attribute must be less than :value.',
-        'string' => 'The :attribute must be less than :value characters.',
+        'string' => 'The :attribute must have fewer than :value characters.',
     ],
     'lte' => [
         'array' => 'The :attribute must not have more than :value items.',
@@ -91,7 +84,7 @@ return [
         'array' => 'The :attribute must not have more than :max items.',
         'file' => 'The :attribute must not be greater than :max kilobytes.',
         'numeric' => 'The :attribute must not be greater than :max.',
-        'string' => 'The :attribute must not be greater than :max characters.',
+        'string' => 'The :attribute must not be longer than :max characters.',
     ],
     'max_digits' => 'The :attribute must not have more than :max digits.',
     'mimes' => 'The :attribute must be a file of type: :values.',
@@ -100,14 +93,14 @@ return [
         'array' => 'The :attribute must have at least :min items.',
         'file' => 'The :attribute must be at least :min kilobytes.',
         'numeric' => 'The :attribute must be at least :min.',
-        'string' => 'The :attribute must be at least :min characters.',
+        'string' => 'The :attribute must have at least :min characters.',
     ],
     'min_digits' => 'The :attribute must have at least :min digits.',
-    'missing' => 'The :attribute field must be missing.',
-    'missing_if' => 'The :attribute field must be missing when :other is :value.',
-    'missing_unless' => 'The :attribute field must be missing unless :other is :value.',
-    'missing_with' => 'The :attribute field must be missing when :values is present.',
-    'missing_with_all' => 'The :attribute field must be missing when :values are present.',
+    'missing' => 'The :attribute field must be left empty.',
+    'missing_if' => 'The :attribute field must be left empty when :other is :value.',
+    'missing_unless' => 'The :attribute field must be left empty unless :other is :value.',
+    'missing_with' => 'The :attribute field must be left empty when :values is filled in.',
+    'missing_with_all' => 'The :attribute field must be left empty when :values are filled in.',
     'multiple_of' => 'The :attribute must be a multiple of :value.',
     'not_in' => 'The selected :attribute is invalid.',
     'not_regex' => 'The :attribute format is invalid.',
@@ -120,65 +113,142 @@ return [
         'uncompromised' => 'The given :attribute has appeared in a data leak. Please choose a different :attribute.',
     ],
     'present' => 'The :attribute field must be present.',
-    'prohibited' => 'The :attribute field is prohibited.',
-    'prohibited_if' => 'The :attribute field is prohibited when :other is :value.',
-    'prohibited_unless' => 'The :attribute field is prohibited unless :other is in :values.',
-    'prohibits' => 'The :attribute field prohibits :other from being present.',
+    'prohibited' => 'The :attribute field can\'t be filled in.',
+    'prohibited_if' => 'The :attribute field can\'t be filled in when :other is :value.',
+    'prohibited_unless' => 'The :attribute field can only be filled in when :other is :values.',
+    'prohibits' => 'If you fill in the :attribute field, leave :other empty.',
     'regex' => 'The :attribute format is invalid.',
     'required' => 'The :attribute field is required.',
     'required_array_keys' => 'The :attribute field must contain entries for: :values.',
-    'required_if' => 'The :attribute field is required when :other is :value.',
-    'required_if_accepted' => 'The :attribute field is required when :other is accepted.',
-    'required_unless' => 'The :attribute field is required unless :other is in :values.',
-    'required_with' => 'The :attribute field is required when :values is present.',
-    'required_with_all' => 'The :attribute field is required when :values are present.',
-    'required_without' => 'The :attribute field is required when :values is not present.',
-    'required_without_all' => 'The :attribute field is required when none of :values are present.',
-    'same' => 'The :attribute and :other must match.',
+    'required_if' => 'The :attribute field is required.',
+    'required_if_accepted' => 'The :attribute field is required.',
+    'required_unless' => 'The :attribute field is required.',
+    'required_with' => 'The :attribute field is required.',
+    'required_with_all' => 'The :attribute field is required.',
+    'required_without' => 'The :attribute field is required.',
+    'required_without_all' => 'The :attribute field is required.',
+    'same' => 'The :attribute and :other must be the same.',
     'size' => [
         'array' => 'The :attribute must contain :size items.',
         'file' => 'The :attribute must be :size kilobytes.',
         'numeric' => 'The :attribute must be :size.',
-        'string' => 'The :attribute must be :size characters.',
+        'string' => 'The :attribute must have :size characters.',
     ],
     'starts_with' => 'The :attribute must start with one of the following: :values.',
-    'string' => 'The :attribute must be a string.',
-    'timezone' => 'The :attribute must be a valid timezone.',
+    'string' => 'The :attribute must be a text.',
+    'timezone' => 'The :attribute must be a time zone.',
     'unique' => 'The :attribute has already been taken.',
     'uploaded' => 'The :attribute failed to upload.',
     'uppercase' => 'The :attribute must be uppercase.',
-    'url' => 'The :attribute must be a valid URL.',
+    'url' => 'The :attribute must be a web address.',
     'ulid' => 'The :attribute must be a valid ULID.',
     'uuid' => 'The :attribute must be a valid UUID.',
 
-    /*
-    |--------------------------------------------------------------------------
-    | Custom Validation Language Lines
-    |--------------------------------------------------------------------------
-    |
-    | Here you may specify custom validation messages for attributes using the
-    | convention "attribute.rule" to name the lines. This makes it quick to
-    | specify a specific custom language line for a given attribute rule.
-    |
-    */
-
     'custom' => [
-        'attribute-name' => [
-            'rule-name' => 'custom-message',
+        'amount' => [
+            'required' => 'Enter an amount.',
+            'numeric' => 'Write the amount in numbers.',
+            'integer' => 'Enter a whole number, without decimals.',
+            'min' => 'The minimum amount is Ƶ :min.',
+            'max' => 'The maximum amount is Ƶ :max.',
+        ],
+        'from_account' => [
+            'required' => 'Choose the account the money comes from.',
+        ],
+        'own_to' => [
+            'required_if' => 'Choose the account the money goes to.',
+        ],
+        'account_number' => [
+            'required' => 'Enter the account number.',
+            'required_if' => 'Enter the account number.',
+            'max' => 'That account number is too long.',
+        ],
+        'beneficiary_name' => [
+            'required' => 'Enter the name on the account.',
+            'required_if' => 'Enter the name on the account.',
+            'max' => 'That name is too long.',
+        ],
+        'memo' => [
+            'max' => 'The reference can have :max characters at most.',
+        ],
+        'paydate' => [
+            'required_if' => 'Choose the day of the payment.',
+            'date' => 'Choose the day of the payment.',
+            'after_or_equal' => 'That day is over: choose today or a later day.',
+        ],
+        'start_date' => [
+            'required_if' => 'Choose the first date.',
+        ],
+        'end_date' => [
+            'required_if' => 'Choose the last date.',
+            'after' => 'The last date must be later than the first one.',
+        ],
+        'frequency' => [
+            'required_if' => 'Choose how often it is paid.',
+        ],
+        'npo' => [
+            'required' => 'Choose a charity.',
+            'required_without' => 'Choose a charity.',
+        ],
+        'security_answer' => [
+            'required' => 'Answer the security question.',
+            'in' => 'The answer to the security question is not right.',
+        ],
+        'new_pin' => [
+            'required' => 'Enter a new PIN.',
+            'digits' => 'The new PIN must have :digits digits.',
+        ],
+        'confirm_pin' => [
+            'same' => 'The two PINs are not the same.',
+        ],
+        'pin' => [
+            'required' => 'Enter your PIN.',
+            'digits' => 'Your PIN has :digits digits.',
+        ],
+        'accept' => [
+            'accepted' => 'Read the conditions and tick the box.',
+        ],
+        'zeds.*' => [
+            'integer' => 'Enter whole numbers, without decimals.',
+            'min' => 'An amount can\'t be less than :min.',
+            'max' => 'You can enter Ƶ :max at most.',
         ],
     ],
 
-    /*
-    |--------------------------------------------------------------------------
-    | Custom Validation Attributes
-    |--------------------------------------------------------------------------
-    |
-    | The following language lines are used to swap our attribute placeholder
-    | with something more reader friendly such as "E-Mail Address" instead
-    | of "email". This simply helps us make our message more expressive.
-    |
-    */
-
-    'attributes' => [],
-
+    'attributes' => [
+        'account_number' => 'account number',
+        'amount' => 'amount',
+        'answer' => 'answer',
+        'answers' => 'answers',
+        'avatar' => 'avatar',
+        'beneficiary_name' => 'name',
+        'confirm_pin' => 'repeated PIN',
+        'current_password' => 'current password',
+        'description' => 'description',
+        'email' => 'email',
+        'fixed' => 'fixed amount',
+        'frequency' => 'frequency',
+        'from_account' => 'account the money comes from',
+        'homeAddress' => 'address',
+        'language' => 'language',
+        'lunch' => 'school lunch',
+        'memo' => 'reference',
+        'mood' => 'mood',
+        'name' => 'name',
+        'new_pin' => 'new PIN',
+        'nickname' => 'nickname',
+        'npo' => 'charity',
+        'own_to' => 'account the money goes to',
+        'password' => 'password',
+        'paydate' => 'day of the payment',
+        'percent' => 'percentage',
+        'pin' => 'PIN',
+        'restaurants' => 'eating out',
+        'security_answer' => 'security question',
+        'start_date' => 'start date',
+        'end_date' => 'end date',
+        'title' => 'title',
+        'transport' => 'transport',
+        'vote' => 'vote',
+    ],
 ];

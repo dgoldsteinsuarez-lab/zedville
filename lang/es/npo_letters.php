@@ -32,7 +32,7 @@ return [
         ['text' => 'Me llamo Lina y tengo nueve años. Tus :amount me han dado un abrigo y unas botas para el invierno, y ya no paso frío de camino al colegio.', 'from' => 'Lina, 9 años'],
     ],
     'elderly' => [
-        ['text' => 'Soy Rosa y tengo ochenta y dos años. Con tus :amount han comprado tabletas, y ahora hago videollamadas con mis nietos todos los domingos.', 'from' => 'Rosa'],
+        ['text' => 'Soy Rosa y tengo ochenta y dos años. Con tus :amount han comprado tablets, y ahora hago videollamadas con mis nietos todos los domingos.', 'from' => 'Rosa'],
         ['text' => 'Soy Antonio, el que cuida el huerto de la residencia. Tus :amount han pagado semillas y herramientas, y este mes hemos comido nuestros propios tomates.', 'from' => 'Antonio'],
         ['text' => 'Me llamo Carmen y me encanta bailar. Gracias a tus :amount tenemos clase de baile los jueves, y mis rodillas te lo agradecen.', 'from' => 'Carmen'],
         ['text' => 'Soy Pedro y llevaba diez años sin ver el mar. Con tus :amount fuimos de excursión a la playa, y me mojé los pies.', 'from' => 'Pedro'],

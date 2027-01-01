@@ -25,7 +25,7 @@
         },
         {
           "type": "mcq",
-          "question": "With the Basic plan, what is the 500-zed deductible?",
+          "question": "With the Basic plan, what is the 500-zed excess?",
           "options": [
             "The most the insurance pays for each health problem",
             "A fee you pay once, when you choose the plan",
@@ -37,7 +37,7 @@
         },
         {
           "type": "mcq",
-          "question": "A knee operation costs 1,500 zeds. How much do you pay with the Basic plan: a 500-zed deductible, then a 30% co-payment on the rest?",
+          "question": "A knee operation costs 1,500 zeds. How much do you pay with the Basic plan: a 500-zed excess, then a 30% co-payment on the rest?",
           "options": [
             "800 zeds",
             "450 zeds",
@@ -49,7 +49,7 @@
         },
         {
           "type": "mcq",
-          "question": "With the Complete plan there is no deductible and you pay 10% of each health problem. A hospital stay costs 2,400 zeds. How much do you pay?",
+          "question": "With the Complete plan there is no excess and you pay 10% of each health problem. A hospital stay costs 2,400 zeds. How much do you pay?",
           "options": [
             "0 zeds",
             "240 zeds",
@@ -63,8 +63,8 @@
           "type": "mcq",
           "question": "The Basic plan has a 3-month waiting period for the dentist. What does that mean?",
           "options": [
-            "For your first 3 months on the plan, it doesn't cover the dentist; emergencies are always covered",
-            "You have to wait 3 months for every dentist appointment",
+            "For your first 3 months, the plan doesn't pay the dentist, except in an emergency",
+            "You have to book every dentist appointment 3 months before the day you need it",
             "The plan pays the dentist only once every 3 months",
             "You pay the premium only every 3 months"
           ],
@@ -73,11 +73,11 @@
         },
         {
           "type": "mcq",
-          "question": "You didn't choose your health insurance in your first month of the Advance. What happens?",
+          "question": "You didn't choose your health insurance in your first month in the Advance level. What happens?",
           "options": [
             "You have no insurance and pay every doctor's bill yourself",
-            "The City Hall gives you the Basic plan, and you can still choose your own",
-            "The City Hall gives you the Complete plan for free",
+            "City Hall gives you the Basic plan, and you can still choose your own",
+            "City Hall gives you the Complete plan for free",
             "Universal Bank chooses the most expensive plan for you"
           ],
           "correct": 1,
@@ -157,7 +157,7 @@
           "question": "What does a loan's APR tell you?",
           "options": [
             "What the loan really costs you in a year, with the interest",
-            "How much you pay back each month",
+            "How much you pay back each month, with the interest",
             "How many months you have to pay it back",
             "The most the bank will lend you"
           ],
@@ -178,7 +178,7 @@
         },
         {
           "type": "mcq",
-          "question": "You took out a loan a few days ago, before its first instalment, and now you see you don't need the money. What can you do?",
+          "question": "You took out a loan a few days ago and haven't paid any instalment yet. Now you see that you don't need the money. What can you do?",
           "options": [
             "Nothing: once you sign, you must pay every instalment",
             "Give the money back and still pay all the interest",
@@ -214,15 +214,15 @@
         },
         {
           "type": "mcq",
-          "question": "You owe 650 zeds on your credit card. The minimum payment is 3% of what you owe, but at least 25 zeds. How much is it?",
+          "question": "You owe 600 zeds on your credit card. The minimum payment is 3% of what you owe, but at least 25 zeds. How much is it?",
           "options": [
-            "19.50 zeds",
+            "18 zeds",
             "25 zeds",
-            "65 zeds",
-            "650 zeds"
+            "60 zeds",
+            "600 zeds"
           ],
           "correct": 1,
-          "note": "The card's conditions (CreditCardService::minimum): 3% of 650 is 19.50, so the 25-zed floor applies."
+          "note": "The card's conditions (CreditCardService::minimum): 3% of 600 is 18, so the 25-zed floor applies."
         },
         {
           "type": "mcq",
@@ -231,7 +231,7 @@
             "When you pay only the minimum each month",
             "When you spend less than the 1,000-zed limit",
             "When you pay it all back on the 7th of the next month",
-            "Never: every purchase pays 20% interest"
+            "Never: you pay 20% interest on every purchase"
           ],
           "correct": 2,
           "note": "The card's conditions: “Paying it all on the 7th: free”; the 20% APR is only on what is deferred (CreditCardService)."
@@ -270,7 +270,7 @@
       "questions": [
         {
           "type": "mcq",
-          "question": "In the Advance, each month of play counts as 3 months for your saved money. You have 1,200 zeds in Zed Directo's savings account, at 7% a year. How much interest do you get each month of play?",
+          "question": "In the Advance level, each month of play counts as 3 months for your saved money. You have 1,200 zeds in Zed Directo's savings account, at 7% a year. How much interest do you get each month of play?",
           "options": [
             "7 zeds",
             "84 zeds",
@@ -282,7 +282,7 @@
         },
         {
           "type": "mcq",
-          "question": "Zed Directo's deposit lasts 6 months. In the Advance, where each month of play counts as 3 months for saved money, how many months of play does it last?",
+          "question": "Zed Directo's deposit lasts 6 months. In the Advance level, where each month of play counts as 3 months for saved money, how many months of play does it last?",
           "options": [
             "1 month of play",
             "2 months of play",
@@ -398,21 +398,21 @@
       "questions": [
         {
           "type": "mcq",
-          "question": "Your month's shopping had 40 zeds of olive oil and 150 zeds of fruit and vegetables. Olive oil went up 20% and fruit and vegetables 12%. What do these two cost you now?",
+          "question": "Your monthly shopping included 25 zeds of olive oil and 75 zeds of fruit and vegetables. Olive oil went up 20% and fruit and vegetables 12%. What do these two cost you now?",
           "options": [
-            "199.50 zeds",
-            "216 zeds",
-            "220.40 zeds",
-            "250.80 zeds"
+            "105 zeds",
+            "114 zeds",
+            "116 zeds",
+            "132 zeds"
           ],
           "correct": 1,
-          "note": "FinHero Task 10 — My shopping, before and after (PriceRise::GROUPS oil +20%, fruit_veg +12%): 48 + 168 = 216 zeds; 199.50 uses the 5% average, 220.40 the average of the two rates."
+          "note": "FinHero Task 10 — My shopping, before and after (PriceRise::GROUPS oil +20%, fruit_veg +12%): 30 + 84 = 114 zeds; 105 uses the 5% average, 116 the average of the two rates."
         },
         {
           "type": "mcq",
-          "question": "Your month's shopping went from 400 to 424 zeds, while prices in Zedville went up 5% on average. What does that tell you?",
+          "question": "Your monthly shopping went from 400 to 424 zeds, while prices in Zedville went up 5% on average. What does that tell you?",
           "options": [
-            "Your shopping went up 4%, less than the average",
+            "Your shopping went up 4%: it has more of the things that went up least",
             "Your shopping went up 24%, far more than the average",
             "Your shopping went up 6%: it has more of the things that went up most",
             "The Statistics Office got the average wrong"
@@ -460,10 +460,10 @@
           "type": "mcq",
           "question": "If your salary went up 3% while prices went up 5%, what would happen to your purchasing power?",
           "options": [
-            "It would go up 3%",
+            "It would go up, by about 3%",
             "It would stay the same",
             "It would go down, by about 2%",
-            "It would go up 8%"
+            "It would go up, by about 8%"
           ],
           "correct": 2,
           "note": "Purchasing power (the Statistics Office's page, FinHero Task 11): a salary that rises less than prices buys less; the same subtraction as real interest in month 5."
@@ -473,7 +473,7 @@
           "question": "Olive oil went up 20%, much more than most things. What is a sensible way to keep your shopping bill down?",
           "options": [
             "Buy less of what went up most, or swap it for something cheaper",
-            "Keep buying the same and save less each month",
+            "Keep buying the same, because prices always go down again after a while",
             "Pay for it with your Emergency Fund",
             "Take out a loan to keep buying the same"
           ],
@@ -482,15 +482,15 @@
         },
         {
           "type": "mcq",
-          "question": "Your transport costs 70 zeds a month, and fuel made transportation 8% dearer. How much more do you pay over a whole year?",
+          "question": "Your transport costs 75 zeds a month, and fuel made transport 8% more expensive. How much more do you pay over a whole year?",
           "options": [
-            "5.60 zeds",
-            "42 zeds",
-            "75.60 zeds",
-            "67.20 zeds"
+            "6 zeds",
+            "45 zeds",
+            "81 zeds",
+            "72 zeds"
           ],
           "correct": 3,
-          "note": "FinHero Task 10 (the year's extra cost) and PriceRise::GROUPS transport +8%: 5.60 zeds a month × 12 = 67.20 zeds."
+          "note": "FinHero Task 10 (the year's extra cost) and PriceRise::GROUPS transport +8%: 6 zeds a month × 12 = 72 zeds."
         },
         {
           "type": "true_false",
@@ -553,7 +553,7 @@
           "question": "Your savings earn 5% a year and prices also go up 5% a year. A year from now, what can your money buy?",
           "options": [
             "5% more than today",
-            "The same as today: there is no real gain",
+            "The same as today",
             "10% more than today",
             "5% less than today"
           ],
@@ -598,7 +598,7 @@
         },
         {
           "type": "mcq",
-          "question": "In the Money Factory you compared the price of the same burger in different countries, changed into zeds. It costs 6 zeds in Zedville and 8 zeds in another country. Against that country's currency, the Zed is…",
+          "question": "In the Money Factory you compared the price of the same burger in different countries, changed into zeds. It costs 6 zeds in Zedville and 8 zeds in another country. Against that country's currency, the zed is…",
           "options": [
             "Undervalued: your zeds buy less there than at home",
             "Overvalued: your zeds buy more there than at home",
@@ -655,7 +655,7 @@
       "questions": [
         {
           "type": "mcq",
-          "question": "On the supply-and-demand chart, what does the point where the two lines cross show?",
+          "question": "On the supply-and-demand chart for everything sold in Zedville, what does the point where the two lines cross show?",
           "options": [
             "The amount of money the Money Factory prints",
             "The central bank's interest rate",
@@ -715,7 +715,7 @@
         },
         {
           "type": "mcq",
-          "question": "After the drought, olive oil is much dearer, so many shoppers switch to sunflower oil, which does the same job. What happens to the demand for sunflower oil?",
+          "question": "After the drought, olive oil is much more expensive, so many shoppers switch to sunflower oil, which does the same job. What happens to the demand for sunflower oil?",
           "options": [
             "It moves to the right: people want more of it",
             "It moves to the left: people want less of it",
@@ -727,7 +727,7 @@
         },
         {
           "type": "mcq",
-          "question": "The Central Bank of Zedland raises interest rates: loans get dearer and people spend less. On the supply-and-demand chart, which line moves, and which way?",
+          "question": "The Central Bank of Zedland raises interest rates: loans get more expensive and people spend less. On the supply-and-demand chart, which line moves, and which way?",
           "options": [
             "Supply, to the left",
             "Supply, to the right",
@@ -741,7 +741,7 @@
           "type": "mcq",
           "question": "The Central Bank of Zedland wants prices to rise about 2% a year, not to fall. What can happen when prices keep falling (deflation)?",
           "options": [
-            "Shops sell more, because everything gets cheaper",
+            "Shops sell more, because everything gets cheaper, and they need more workers",
             "Savings quickly lose their value",
             "The central bank has to raise interest rates",
             "People wait to buy, shops sell less and some workers lose their jobs"
@@ -787,7 +787,7 @@
           "options": [
             "135 million zeds",
             "285 million zeds",
-            "1.5 million zeds",
+            "150 million zeds",
             "15 million zeds"
           ],
           "correct": 3,
@@ -848,7 +848,7 @@
             "So that it pays no taxes",
             "So that the government can't make it print money to pay its bills",
             "So that it can set everyone's salary",
-            "So that it can close the banks it doesn't like"
+            "So that it can lend the government as much money as the country needs"
           ],
           "correct": 1,
           "note": "Money Factory page «How does money get into the economy?» («When politicians print money»): that is why the European Central Bank is independent, and Article 123 of the EU Treaty forbids it to lend to governments."
@@ -859,23 +859,23 @@
           "options": [
             "That the shop is honest",
             "That its prices are the lowest",
-            "Only that your data travel encrypted: fake shops can have one too",
-            "That Universal Bank has checked the shop"
+            "Only that your data is sent encrypted: fake shops can have one too",
+            "That Universal Bank has checked the shop and will pay you back if it cheats you"
           ],
           "correct": 2,
           "note": "PISA FinHero Task 29 «Shop safely online»: https and the padlock mean an encrypted connection; fake shops can have one too."
         },
         {
           "type": "mcq",
-          "question": "An app says “Only 0.99 zeds*”. The small print says: “*0.99 zeds a week until you cancel”. If you never cancel, how much do you pay in a year (52 weeks)?",
+          "question": "An app says “Only 2 zeds*”. The small print says: “*2 zeds a week until you cancel”. If you never cancel, how much do you pay in a year (52 weeks)?",
           "options": [
-            "51.48 zeds",
-            "0.99 zeds",
-            "99 zeds",
-            "11.88 zeds"
+            "104 zeds",
+            "2 zeds",
+            "52 zeds",
+            "24 zeds"
           ],
           "correct": 0,
-          "note": "PISA FinHero Task 29: read the small print — a price “a day” or “a week” adds up (52 × 0.99 = 51.48)."
+          "note": "PISA FinHero Task 29: read the small print — a price “a day” or “a week” adds up (52 × 2 = 104)."
         },
         {
           "type": "true_false",
@@ -937,7 +937,7 @@
           "type": "mcq",
           "question": "The Central Bank of Zedland raises interest rates, and the zed goes up. Why?",
           "options": [
-            "Shops raise their prices",
+            "Prices in Zedland go up faster, so things cost more zeds",
             "Tourists stop coming to Zedville",
             "The Tax Office collects more taxes",
             "Saving in Zedland pays more, so investors want more zeds"
@@ -975,7 +975,7 @@
           "options": [
             "They get cheaper in zeds",
             "Their price in zeds stays the same",
-            "They get dearer in zeds",
+            "They get more expensive in zeds",
             "They can no longer be bought"
           ],
           "correct": 2,
@@ -1068,7 +1068,7 @@
           "options": [
             "35%",
             "20%",
-            "16.1%",
+            "16%",
             "23%"
           ],
           "correct": 3,
@@ -1076,7 +1076,7 @@
         },
         {
           "type": "mcq",
-          "question": "Alex earns 38,000 zeds a year and gets a raise of 4,000 zeds. With Zedville's bands (20% up to 40,000 zeds, 35% above), how much more income tax does Alex pay?",
+          "question": "Alex earns 38,000 zeds a year and gets a pay rise of 4,000 zeds. With Zedville's bands (20% up to 40,000 zeds, 35% above), how much more income tax does Alex pay?",
           "options": [
             "1,100 zeds more",
             "1,400 zeds more",
@@ -1136,7 +1136,7 @@
         },
         {
           "type": "true_false",
-          "question": "With income tax in bands, a raise can leave you with less money than before.",
+          "question": "With income tax in bands, a pay rise can leave you with less money than before.",
           "options": [
             "True",
             "False"
@@ -1167,7 +1167,7 @@
       "questions": [
         {
           "type": "mcq",
-          "question": "You break your leg and the hospital bill is 1,500 zeds. With the Basic plan (a 500-zed deductible, then a 30% co-payment on the rest), how much do you pay?",
+          "question": "You break your leg and the hospital bill is 1,500 zeds. With the Basic plan (a 500-zed excess, then a 30% co-payment on the rest), how much do you pay?",
           "options": [
             "450 zeds",
             "500 zeds",
@@ -1193,7 +1193,7 @@
           "type": "mcq",
           "question": "You owe 600 zeds on your credit card and pay only the minimum each month (3%, at least 25 zeds), with no new purchases. What happens?",
           "options": [
-            "The debt is paid off in about 3 months, with no interest",
+            "The debt goes down quickly: about 6 months and about 30 zeds of interest (20% APR)",
             "The bank cancels what is left after a year",
             "The minimum payments turn into savings",
             "The debt goes down slowly: about 30 months and about 140 zeds of interest (20% APR)"
@@ -1203,7 +1203,7 @@
         },
         {
           "type": "mcq",
-          "question": "In the Advance, each month of play is 3 months for your saved money. Zed Directo's savings account pays 7% a year. How much interest do 2,000 zeds earn there in one month of play?",
+          "question": "In the Advance level, each month of play is 3 months for your saved money. Zed Directo's savings account pays 7% a year. How much interest do 2,000 zeds earn there in one month of play?",
           "options": [
             "35 zeds",
             "About 12 zeds",
@@ -1242,9 +1242,9 @@
           "question": "Headline: “The Central Bank of Zedland raises interest rates”. What usually happens to the zed and to loans?",
           "options": [
             "The zed goes down and loans get cheaper",
-            "The zed goes up and loans get dearer",
+            "The zed goes up and loans get more expensive",
             "The zed goes up and loans get cheaper",
-            "The zed goes down and loans get dearer"
+            "The zed goes down and loans get more expensive"
           ],
           "correct": 1,
           "note": "Review of months 6 and 8: «Central bank for a day» (higher rates make loans dearer) and «Headlines that move the Zed» (saving pays more, so investors want Zeds)."
@@ -1294,9 +1294,9 @@
         {
           "title": "What a Year Really Costs",
           "lines": [
-            "In your first month of the Advance you choose your health plan, in the FinHero task “Choose your health insurance”.",
-            "• Basic — 30 zeds a month. For each health problem you pay the first 500 zeds (the deductible) and 30% of the rest (the co-payment)",
-            "• Complete — 80 zeds a month. No deductible: you pay 10% of each health problem",
+            "In your first month in the Advance level you choose your health plan, in the FinHero task “Choose your health insurance”.",
+            "• Basic — 30 zeds a month. For each health problem you pay the first 500 zeds (the excess) and 30% of the rest (the co-payment)",
+            "• Complete — 80 zeds a month. No excess: you pay 10% of each health problem",
             "To compare them, add up a whole year: the 12 premiums plus what you pay for each health problem.",
             "With no health problems, a year costs 360 zeds with Basic (12 × 30) and 960 with Complete (12 × 80)."
           ]
@@ -1309,15 +1309,15 @@
             "• A broken arm, 800 zeds — Basic: 360 + 500 + 90 = 950 zeds. Complete: 960 + 80 = 1,040 zeds",
             "• Appendicitis, 4,000 zeds — Basic: 360 + 500 + 1,050 = 1,910 zeds. Complete: 960 + 400 = 1,360 zeds",
             "With one 1,250-zed health problem, both plans cost 1,085 zeds in the year. If it costs more, Complete costs less.",
-            "Careful: each health problem has its own deductible, so two problems can mean paying up to 500 zeds twice."
+            "Careful: each health problem has its own excess, so two problems can mean paying up to 500 zeds twice."
           ]
         },
         {
           "title": "Which Plan Suits You?",
           "lines": [
-            "• Basic — if you are healthy and keep at least 500 zeds in your Emergency Fund to pay the deductible",
+            "• Basic — if you are healthy and keep at least 500 zeds in your Emergency Fund to pay the excess",
             "• Complete — if you expect big or frequent health costs, or couldn't pay a big bill",
-            "No plan by the end of your first month? The City Hall gives you Basic, and you can still choose your own.",
+            "No plan by the end of your first month? City Hall gives you Basic, and you can still choose your own.",
             "Once you choose, you can change only once a year: think about the whole year ahead.",
             "Before you choose, work out your year with each plan and check your Emergency Fund."
           ]
@@ -1328,10 +1328,10 @@
           "type": "mcq",
           "question": "To compare the two health plans fairly, what should you add up for a whole year?",
           "options": [
-            "Only the 12 premiums",
+            "Only the 12 premiums, because the insurance pays the rest",
             "The 12 premiums plus what you pay for each health problem",
-            "Only the deductible and the co-payment",
-            "One premium and one deductible"
+            "Only the excess and the co-payment",
+            "One premium and one excess"
           ],
           "correct": 1
         },
@@ -1394,9 +1394,9 @@
           "type": "mcq",
           "question": "Lena is healthy, does no risky sports and has 900 zeds in her Emergency Fund. Which plan probably suits her?",
           "options": [
-            "Complete: it's always cheaper in the end",
+            "Complete: she pays more each month, but by the end of the year it's always cheaper",
             "Neither: healthy people don't need insurance",
-            "Basic: its premiums cost 600 zeds less a year, and she can pay the deductible if she needs to",
+            "Basic: its premiums cost 600 zeds less a year, and she can pay the excess if she needs to",
             "Basic: with it she never pays anything when she's ill"
           ],
           "correct": 2
@@ -1407,7 +1407,7 @@
           "options": [
             "Complete: about 1,260 zeds for the year, against about 1,610 with Basic",
             "Basic, because its premium is lower",
-            "Basic, because the deductible is only 500 zeds",
+            "Basic, because the excess is only 500 zeds",
             "Both cost the same, because the insurance pays most of it"
           ],
           "correct": 0
@@ -1427,7 +1427,7 @@
           "type": "mcq",
           "question": "Why should you keep at least 500 zeds in your Emergency Fund if you have the Basic plan?",
           "options": [
-            "To pay the deductible if a health problem comes",
+            "To pay the excess if a health problem comes",
             "To pay the monthly premium",
             "Because the insurer takes it if you stay healthy",
             "Because without it the bank cancels your plan"
@@ -1445,7 +1445,7 @@
         {
           "title": "Compare Loans by Their Cost",
           "lines": [
-            "In the Advance you can borrow 500 to 4,000 zeds from Universal Bank over 6, 12 or 24 months, at an 8% APR.",
+            "In the Advance level you can borrow 500 to 4,000 zeds from Universal Bank over 6, 12 or 24 months, at an 8% APR.",
             "• APR — what a loan really costs a year, with the interest",
             "• Total interest — the instalment × the months − the amount you borrowed",
             "Example: 1,000 zeds over 12 months: 86.86 zeds a month, 1,042.32 in all, so 42.32 of interest.",
@@ -1569,7 +1569,7 @@
           "question": "Mia owes 1,000 zeds on her credit card and pays only the minimum. What is the best advice?",
           "options": [
             "Keep paying the minimum: it's the cheapest way",
-            "Wait a year, then pay it all at once",
+            "Pay the minimum now and pay off the whole debt in a year, when she has saved enough",
             "Stop paying: the bank will forget the debt",
             "Pay as much as she can each month: the faster the debt goes down, the less interest she pays"
           ],
@@ -1604,9 +1604,9 @@
           ]
         },
         {
-          "title": "Time in the Advance",
+          "title": "Time in the Advance level",
           "lines": [
-            "In the Advance, each month of play counts as 3 months for your saved money: every month you get 3 months of interest.",
+            "In the Advance level, each month of play counts as 3 months for your saved money: every month you get 3 months of interest.",
             "Example: 1,200 zeds in Zed Directo's savings account at 7% a year earn 1,200 × 7% × 3 ÷ 12 = 21 zeds each month of play.",
             "Zed Directo's 6-month deposit pays half a year's interest at its end, after 2 months of play.",
             "Your salary, your bills and your loan instalments stay monthly."
@@ -1620,7 +1620,7 @@
             "It's a quick estimate: at 6%, money really doubles in about 11.9 years.",
             "Twice the time doubles it twice: at 6%, 1,000 zeds become about 4,000 in 24 years.",
             "Turn it round: to double your money in 12 years, you need about 72 ÷ 12 = 6% a year.",
-            "It works for debts too: a debt at 20% a year that isn't paid back doubles in about 72 ÷ 20 ≈ 3.6 years.",
+            "It works for debts too: a debt at 20% a year that isn't paid back doubles in about 72 ÷ 20 = 3.6 years.",
             "Start early, and leave the money you won't need for a while untouched: time does the work."
           ]
         }
@@ -1639,7 +1639,7 @@
         },
         {
           "type": "mcq",
-          "question": "In the Advance, you have 2,400 zeds in your Money Market Account at 6% a year. How much interest do you get each month of play?",
+          "question": "In the Advance level, you have 2,400 zeds in your Money Market Account at 6% a year. How much interest do you get each month of play?",
           "options": [
             "12 zeds",
             "36 zeds",
@@ -1650,12 +1650,12 @@
         },
         {
           "type": "mcq",
-          "question": "In the Advance, what counts as 3 months in each month of play?",
+          "question": "In the Advance level, what counts as 3 months in each month of play?",
           "options": [
             "Your salary",
             "Your bills",
             "The interest on your saved money",
-            "Your loan instalments"
+            "The instalments of your loans and your card"
           ],
           "correct": 2
         },
@@ -1665,7 +1665,7 @@
           "options": [
             "80 zeds",
             "160 zeds",
-            "26.67 zeds",
+            "40 zeds",
             "960 zeds"
           ],
           "correct": 0
@@ -1769,7 +1769,7 @@
           "lines": [
             "If a salary stays at 3,950 zeds and prices rise 5%, it's worth about 3,762 zeds at the old prices: 3,950 ÷ 1.05.",
             "To buy as much as before, it would have to rise 5%, to about 4,150 zeds.",
-            "That's a loss of purchasing power. A pay rise smaller than inflation loses some too: pay 3% up and prices 5% up means about 2% less (3% − 5%).",
+            "That's a loss of purchasing power. With a pay rise smaller than inflation you lose some too: pay up 3% and prices up 5% means about 2% less (3% − 5%).",
             "What you can do: compare unit prices, buy less of what rose most or swap it for something similar and cheaper, and adjust your budget so you keep saving.",
             "On the Statistics Office's page, find what rose most in your own basket."
           ]
@@ -1780,7 +1780,7 @@
           "type": "mcq",
           "question": "The price index rose from 100 to 105. What does that mean?",
           "options": [
-            "Every price rose exactly 5%",
+            "Every price rose exactly 5%, from bread to rent",
             "The same things cost 5% more on average",
             "Prices rose 105%",
             "Salaries rose 5%"
@@ -1792,20 +1792,20 @@
           "question": "Why does rent count more than olive oil in the price index?",
           "options": [
             "Rent rose more than olive oil",
-            "Olive oil isn't in the index",
-            "The City Hall sets the rent",
+            "Olive oil isn't in the index because its price changes too much",
+            "City Hall sets the rent",
             "People spend much more on rent than on olive oil"
           ],
           "correct": 3
         },
         {
           "type": "mcq",
-          "question": "Before the rise you spent 60 zeds a month on transport, which rose 8%. What do you spend now?",
+          "question": "Before the rise you spent 50 zeds a month on transport, which rose 8%. What do you spend now?",
           "options": [
-            "68 zeds",
-            "64.80 zeds",
-            "60.48 zeds",
-            "55.20 zeds"
+            "58 zeds",
+            "54 zeds",
+            "52 zeds",
+            "46 zeds"
           ],
           "correct": 1
         },
@@ -1825,7 +1825,7 @@
           "question": "Prices in Zedville rose 5% on average, but Leo's basket rose 8%. What is the most likely reason?",
           "options": [
             "The Statistics Office made a mistake",
-            "Leo pays higher prices than other people",
+            "Leo pays higher prices than other people for the same things",
             "Leo buys more of the things that rose most, like oil and fruit",
             "Leo's salary went down"
           ],
@@ -1858,7 +1858,7 @@
           "question": "Suppose your pay rose 6% while prices rose 5%. What happens to your purchasing power?",
           "options": [
             "It rises a little: about 1%",
-            "It falls: about 1%",
+            "It falls a little: about 1%",
             "It rises 6%",
             "It rises 11%"
           ],
@@ -1868,7 +1868,7 @@
           "type": "mcq",
           "question": "Fruit and vegetables rose 12%, and your shopping budget is tight. What is a sensible thing to do?",
           "options": [
-            "Pay for the shopping with your Emergency Fund",
+            "Pay for the shopping with your Emergency Fund until prices go down again",
             "Compare unit prices and swap some items for similar, cheaper ones",
             "Take out a loan to keep buying the same",
             "Stop saving for good"
@@ -1900,14 +1900,14 @@
             "The rate a bank shows you is the nominal rate: how many more zeds you will have.",
             "The real rate tells you how much more those zeds will buy: real interest ≈ nominal rate − inflation.",
             "Example: your Emergency Fund pays 2% and prices rise 5%: 2% − 5% = −3%. You have more zeds, but they buy about 3% less.",
-            "Cash at home earns 0%: with prices 5% up, its real interest is −5%.",
+            "Cash at home earns 0%: with prices up 5%, its real interest is −5%.",
             "Example: 1,000 zeds at 7% become 1,070 in a year, and what cost 1,000 zeds costs 1,050. You can buy it and have 20 zeds left: a real gain of about 2%."
           ]
         },
         {
           "title": "Your Savings, Compared",
           "lines": [
-            "With prices 5% up, this is what your savings really earn:",
+            "With prices up 5%, this is what your savings really earn:",
             "• Emergency Fund — 2% a year: real −3%",
             "• Money Market Account — 6%: real +1%",
             "• Zed Directo's savings account — 7%: real +2%",
@@ -1918,7 +1918,7 @@
         {
           "title": "Where to Keep Each Zed",
           "lines": [
-            "The Emergency Fund loses value, but its money is there the day a surprise comes: keep in it what you may need soon, like the Basic plan's 500-zed deductible.",
+            "The Emergency Fund loses value, but its money is there the day a surprise comes: keep in it what you may need soon, like the Basic plan's 500-zed excess.",
             "Money you won't need for a while can earn a positive real interest elsewhere.",
             "By the rule of 72, prices rising 5% a year double in about 14 years: cash kept at home would then buy half as much.",
             "Before you choose where to save, check the real interest in Zed Directo's “Compare before you choose” table, not just the rate."
@@ -1941,7 +1941,7 @@
           "type": "mcq",
           "question": "What does the real interest rate tell you?",
           "options": [
-            "How many more zeds you will have",
+            "How many more zeds you will have at the end of the year",
             "How much more your money will be able to buy",
             "What a loan costs you a year",
             "How much prices will rise"
@@ -1977,13 +1977,13 @@
             "You have 630 zeds",
             "You still have 600 zeds, but they buy about 5% less",
             "Your 600 zeds buy about 5% more",
-            "Nothing: cash keeps its value"
+            "Nothing: cash keeps its value even when prices rise"
           ],
           "correct": 1
         },
         {
           "type": "mcq",
-          "question": "With prices 5% up, which of these has a negative real interest?",
+          "question": "With prices up 5%, which of these has a negative real interest?",
           "options": [
             "The Emergency Fund, at 2%",
             "The Money Market Account, at 6%",
@@ -1998,8 +1998,8 @@
           "options": [
             "It's the account that gains the most value",
             "Its real interest will soon turn positive",
-            "Its money is there the day a surprise comes, like a 500-zed deductible",
-            "The bank doesn't let you save anywhere else"
+            "Its money is there the day a surprise comes, like a 500-zed excess",
+            "The bank doesn't let you have another account until this one is full"
           ],
           "correct": 2
         },
@@ -2049,7 +2049,7 @@
           "lines": [
             "A market is wherever buyers and sellers meet.",
             "On a supply-and-demand chart, the price goes up the side and the quantity along the bottom.",
-            "• Demand — how much people want to buy at each price. It slopes down: the dearer something is, the less people buy.",
+            "• Demand — how much people want to buy at each price. It slopes down: the more expensive something is, the less people buy.",
             "• Supply — how much businesses want to sell at each price. It slopes up: a higher price makes it worth producing more.",
             "Economics books call them curves, even when they are straight."
           ]
@@ -2068,7 +2068,7 @@
           "title": "What Moves Each Line",
           "lines": [
             "When only the price changes, you move along the lines. A whole line moves when something else changes:",
-            "• Demand moves right when people have more money, a product becomes fashionable or a substitute (a product that does the same job) gets dearer. The opposite moves it left.",
+            "• Demand moves right when people have more money, a product becomes fashionable or a substitute (a product that does the same job) gets more expensive. The opposite moves it left.",
             "• Supply moves right when producing gets cheaper or easier: a new machine, a good harvest. Higher costs, a drought or a storm move it left.",
             "Then read where the lines now cross:",
             "• Demand right: the price and the quantity both go up. Demand left: both go down.",
@@ -2094,7 +2094,7 @@
           "type": "mcq",
           "question": "Suppose that in the weekly market for pears, at 2 zeds a kilo people want 900 kg and farms offer 500 kg; at 3 zeds, 700 kg and 700 kg; at 4 zeds, 500 kg and 900 kg. What is the equilibrium price?",
           "options": [
-            "2 zeds: people want the most",
+            "2 zeds: the lowest price is the one that suits people best",
             "3 zeds: the quantity wanted equals the quantity offered",
             "4 zeds: farms offer the most",
             "Whatever price the farms choose"
@@ -2127,7 +2127,7 @@
           "type": "mcq",
           "question": "Cinema tickets in Zedville go up from 8 to 12 zeds. What happens in the market for streaming services, which do a similar job?",
           "options": [
-            "Demand for streaming moves left, because films got dearer",
+            "Demand for streaming moves left, because films got more expensive",
             "Supply of streaming moves right, so it gets cheaper",
             "Nothing: they are different products",
             "Demand for streaming moves right: more people want it at every price"
@@ -2136,11 +2136,11 @@
         },
         {
           "type": "mcq",
-          "question": "A bad harvest makes strawberries dearer, and people buy fewer of them. What happened to the demand line?",
+          "question": "A bad harvest makes strawberries more expensive, and people buy fewer of them. What happened to the demand line?",
           "options": [
             "It moved left, because people buy fewer strawberries",
             "It didn't move: supply moved, and buyers moved along the demand line",
-            "It moved right, because strawberries are dearer",
+            "It moved right, because strawberries are more expensive",
             "It moved left, together with the supply line"
           ],
           "correct": 1
@@ -2311,7 +2311,7 @@
           "question": "Zedland's government asks the Central Bank of Zedland to create 50 million zeds to pay its bills. What does an independent central bank do?",
           "options": [
             "It creates the money: the government is its boss",
-            "It creates half of it, to keep everyone happy",
+            "It creates half of it, and the government pays it back the next year",
             "It says no: the government must spend less, raise taxes or borrow",
             "It lends the money to Universal Bank instead"
           ],
@@ -2356,7 +2356,7 @@
             "• Which way? — the chart then shows what happens to the price and the quantity",
             "• And then? — more sales need more workers; fewer sales cost jobs",
             "Example: “Zedland's bikes are a hit abroad.” Demand for them moves right: price and sales rise, and the factories hire. Buyers abroad need zeds to pay, so the zed goes up.",
-            "Or: “The Central Bank of Zedland raises interest rates.” Loans get dearer, people spend less and prices rise more slowly."
+            "Or: “The Central Bank of Zedland raises interest rates.” Loans get more expensive, people spend less and prices rise more slowly."
           ]
         },
         {
@@ -2365,7 +2365,7 @@
             "The zed has a price too: it rises when more people want zeds and falls when fewer do.",
             "• Up — tourists coming, exports selling, higher interest rates in Zedland, investors calling it safe",
             "• Down — more buying from abroad, political chaos, printing money",
-            "A stronger zed makes trips and goods from abroad cheaper, but Zedland's exports dearer for foreign buyers. A weaker zed does the opposite.",
+            "A stronger zed makes trips and goods from abroad cheaper, but Zedland's exports more expensive for foreign buyers. A weaker zed does the opposite.",
             "Example: suppose 1 zed = 1.20 dollars. Then 50 zeds = 50 × 1.20 = 60 dollars, and a 60-dollar game costs 60 ÷ 1.20 = 50 zeds."
           ]
         },
@@ -2406,12 +2406,12 @@
         },
         {
           "type": "mcq",
-          "question": "Suppose 1 zed = 0.80 pounds. A concert ticket in London costs 48 pounds. How many zeds is that, before any commission?",
+          "question": "Suppose 1 zed = 0.80 pounds. A concert ticket in London costs 80 pounds. How many zeds is that, before any commission?",
           "options": [
-            "38.40 zeds",
-            "48 zeds",
-            "60 zeds",
-            "57.60 zeds"
+            "64 zeds",
+            "80 zeds",
+            "100 zeds",
+            "96 zeds"
           ],
           "correct": 2
         },
@@ -2430,7 +2430,7 @@
           "type": "mcq",
           "question": "A bike made in Zedland costs 400 zeds. Suppose the zed rises from 1.10 to 1.25 dollars. What happens to its price for buyers in the United States?",
           "options": [
-            "It goes from 440 to 500 dollars: dearer for them",
+            "It goes from 440 to 500 dollars: more expensive for them",
             "It goes from 440 to 320 dollars: cheaper for them",
             "It stays at 440 dollars: the bike still costs 400 zeds",
             "It goes from 364 to 320 dollars: cheaper for them"
@@ -2439,12 +2439,12 @@
         },
         {
           "type": "mcq",
-          "question": "Headline: “Inflation in Zedland falls from 5% to 3%.” A basket cost 200 zeds a year ago and 210 zeds today. If the 3% comes true, what will it cost a year from now?",
+          "question": "Headline: “Inflation in Zedland falls from 5% to 3%.” A basket of goods cost 2,000 zeds a year ago and 2,100 zeds today. If the 3% comes true, what will it cost a year from now?",
           "options": [
-            "205.80 zeds: prices fall 2%",
-            "216.30 zeds",
-            "220.50 zeds",
-            "206 zeds"
+            "2,058 zeds: prices fall 2%",
+            "2,163 zeds",
+            "2,205 zeds",
+            "2,060 zeds"
           ],
           "correct": 1
         },
@@ -2485,10 +2485,10 @@
           "type": "mcq",
           "question": "Headline: “The Central Bank of Zedland raises interest rates.” Which chain of effects is right?",
           "options": [
-            "Loans get cheaper, people spend more and prices rise faster",
-            "Loans get dearer, and the zed goes down as investors leave",
+            "Loans get cheaper, people spend more, prices rise faster and the zed goes down",
+            "Loans get more expensive, and the zed goes down as investors leave",
             "Saving pays less, so investors sell their zeds",
-            "Loans get dearer, people spend less, prices rise more slowly and the zed goes up"
+            "Loans get more expensive, people spend less, prices rise more slowly and the zed goes up"
           ],
           "correct": 3
         }
@@ -2523,7 +2523,7 @@
           "lines": [
             "In many countries, gifts to charities lower your income tax. Suppose Zedville lets you deduct them: they are taken off your income before the tax is worked out.",
             "A deduction saves you your marginal rate on it: deduct 1,000 zeds in the 20% band and you pay 200 zeds less. The gift still costs you 800.",
-            "If your tax ends up below what was withheld, you get the difference back: a refund. The Intermediate's youth tax worked like this: 2% withheld, 1.5% due.",
+            "If your tax ends up below what was withheld, you get the difference back: a refund. In the Intermediate level, the youth tax worked like this: 2% withheld, 1.5% due.",
             "Use it: in real life, keep the receipts for your donations and check that your tax return includes them."
           ]
         }
@@ -2564,7 +2564,7 @@
         },
         {
           "type": "mcq",
-          "question": "Eva earns 34,000 zeds a year and gets a raise of 10,000 zeds. With Zedville's bands, how much of the raise does she keep after tax?",
+          "question": "Eva earns 34,000 zeds a year and gets a pay rise of 10,000 zeds. With Zedville's bands, how much of the pay rise does she keep after tax?",
           "options": [
             "7,400 zeds",
             "6,500 zeds",
@@ -2630,7 +2630,7 @@
         },
         {
           "type": "mcq",
-          "question": "Remember the Intermediate's youth tax: 2% withheld every payday, 1.5% due. Suppose your salary were 4,000 zeds a month for 12 months. How big would the refund be?",
+          "question": "Remember the youth tax of the Intermediate level: 2% withheld every payday, 1.5% due. Suppose your salary were 4,000 zeds a month for 12 months. How big would the refund be?",
           "options": [
             "240 zeds",
             "960 zeds",

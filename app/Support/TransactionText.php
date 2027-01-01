@@ -57,7 +57,7 @@ class TransactionText
             '/^Monthly plan: (?<name>.+)$/' => fn ($m) => __('transactions.monthly_plan', ['name' => \App\Models\WantsPlan::translatedName($m['name'])]),
             // the Money Factory (CurrencyExchangeService::lineText): "Currency exchange: 1,234.56 USD"
             '/^Currency exchange: (?<amount>[\d,]+(?:\.\d+)?) (?<code>[A-Z]{3})$/' => fn ($m) => __('transactions.currency_exchange', [
-                'amount' => Money::number((float) str_replace(',', '', $m['amount']), str_contains($m['amount'], '.') ? 2 : 0) . "\u{00A0}" . $m['code'],
+                'amount' => Money::bare(str_replace(',', '', $m['amount'])) . "\u{00A0}" . $m['code'],
             ]),
             '/^Reversal - (?<original>.+)$/' => fn ($m) => __('transactions.reversal', ['original' => self::forStudent($m['original'])]),
         ];
@@ -99,7 +99,10 @@ class TransactionText
     private static function month(string $english, string $format, string $iso): string
     {
         try {
-            return Carbon::createFromFormat('!' . $format, $english)->locale(app()->getLocale())->isoFormat($iso);
+            $month = Carbon::createFromFormat('!' . $format, $english)->locale(app()->getLocale())->isoFormat($iso);
+            Hybrid::means($month, $english);
+
+            return $month;
         } catch (\Throwable $e) {
             return $english;
         }

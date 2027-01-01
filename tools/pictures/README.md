@@ -29,7 +29,7 @@ picture: the website only loads that picture (30 to 200 KB), never the 3D.
    | `invest.txt` | The investments: `n_news-<name>`, one for each piece of news of the market (`App\Support\Market::STORIES`), `n_share`, `n_one`, `n_many`, `n_fund`, `n_iup` and `n_idiv`, the ones of «Your first investment», and `n_basket-0`...`10`, the basket with that many eggs (words: `lang/<language>/invest.php`); and `b_<name>` and `ibubble`, the ones of «The bubble» (words: `game_bubble.php`) | `invest/<name without n_>`, `holistonomy/bubble-<name>`, `holistonomy/game-bubble` |
    | `kiosk.txt` | The Kiosk: `k_scene`, `k_bias`, `k_line`, `k_election` (the ballot box), the two candidates `k_candidate-opportunity` and `k_candidate-solidarity` (words: `lang/<language>/election.php`), and `k_mapiso` and `k_maptop`, the kiosk on the City Map (see below) | `kiosk/<name without k_>` |
    | `closet.txt` | `closet`, the student's closet, empty: the page puts in it what each student has bought (see below) | `closet/scene` |
-   | `shop.txt` | `s_<name>`, products of the shops that had no photo: cushion, blanket, curtains, rug, bean bag; and the two footballs (`sewnBall` in `tkit.js` paints a real one, panel by panel) | `shop/<name without s_>` |
+   | `shop.txt` | `s_<name>`, products of the shops that had no photo: cushion, blanket, curtains, rug, bean bag; the two footballs (`sewnBall` in `tkit.js` paints a real one, panel by panel); and the two basses and the two flutes, in `musickit.js`, where 1 is 10 cm, so they have the proportions of real ones | `shop/<name without s_>` |
    | `city-hall.txt` | `clerk`, the receptionist of City Hall (see below) | |
    | `piggy-banks.js` | `pigs`, the three glass piggy banks at fifteen levels, all in ten seconds | `piggy-banks/<pig>-<level>` |
 
@@ -45,7 +45,7 @@ It needs Google Chrome and a graphics card.
 - `cast.js`: the people with a name (zoe, omar, nia, grandma...): hair, skin, eyes and clothes. `people.js` sculpts them,
   in the style of the supermarket's and the Educational Finance Department's; `sdf.js` has the shapes they are sculpted
   from and `worker.js` makes several at once.
-- `kit.js`, `k2.js`, `out.js`, `mfkit.js`, `wkit.js`, `pkit.js`, `tkit.js`, `pactkit.js`, `futurekit.js`, `machkit.js`, `tradekit.js`, `investkit.js`, `kioskkit.js` and `streetkit.js`: the furniture, animals, shops, money, machines, goods, houses, trees and
+- `kit.js`, `k2.js`, `out.js`, `mfkit.js`, `wkit.js`, `pkit.js`, `tkit.js`, `pactkit.js`, `futurekit.js`, `machkit.js`, `tradekit.js`, `investkit.js`, `kioskkit.js`, `streetkit.js` and `musickit.js`: the furniture, animals, shops, money, machines, goods, houses, trees, instruments and
   vehicles the scenes share. `all.js` puts them all together.
 - `world.js`: the countries of the globe (Natural Earth, public domain).
 - `ic/`: the little colour pictures on some things (Fluent Emoji, MIT: see `public/images/icons/LICENSE.txt`).

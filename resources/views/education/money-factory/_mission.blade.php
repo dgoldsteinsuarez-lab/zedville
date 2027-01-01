@@ -17,7 +17,7 @@
             <a class="zm-btn" href="{{ $mission->studentUrl() }}">{{ $mission->startLabel() }} →</a>
         @endif
         @if ($mission->until)
-            <span class="zm-small">{{ \App\Support\Hybrid::text('engagement.easy_until', fn ($l) => ['date' => \Carbon\Carbon::parse($mission->until)->locale($l)->isoFormat('LL')]) }}</span>
+            <span class="zm-small">{{ \App\Support\Hybrid::text('engagement.easy_until', fn ($l) => ['date' => \Carbon\Carbon::parse($mission->until)->locale($l)->longDate()]) }}</span>
         @endif
     </div>
 </article>

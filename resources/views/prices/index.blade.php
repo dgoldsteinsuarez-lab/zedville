@@ -57,14 +57,14 @@
 
     <section class="zp-card" aria-labelledby="zp-index">
         <h2 id="zp-index">{{ __('prices.chart_index') }}</h2>
-        <svg class="zp-line" viewBox="0 0 {{ $w }} {{ $h }}" role="img" aria-label="{{ __('prices.chart_index') }}: {{ collect($series)->map(fn ($p) => __('prices.month_n', ['n' => $p['month']]) . ' ' . $p['value'])->implode(', ') }}">
+        <svg class="zp-line" viewBox="0 0 {{ $w }} {{ $h }}" role="img" aria-label="{{ __('prices.chart_index') }}{{ colon() }} {{ collect($series)->map(fn ($p) => __('prices.month_n', ['n' => $p['month']]) . ' ' . $p['value'])->implode(', ') }}">
             @foreach ([98, 100, 102, 104, 106] as $tick)
                 <line x1="{{ $padL }}" x2="{{ $w - $padR }}" y1="{{ $y($tick) }}" y2="{{ $y($tick) }}" class="zp-grid"/>
                 <text x="{{ $padL - 8 }}" y="{{ $y($tick) + 5 }}" text-anchor="end" class="zp-axis">{{ $tick }}</text>
             @endforeach
             <polyline fill="none" class="zp-path" points="{{ collect($series)->map(fn ($p, $i) => $x($i) . ',' . $y($p['value']))->implode(' ') }}"/>
             @foreach ($series as $i => $p)
-                <circle cx="{{ $x($i) }}" cy="{{ $y($p['value']) }}" r="5" class="zp-dot"><title>{{ __('prices.month_n', ['n' => $p['month']]) }}: {{ $p['value'] }}</title></circle>
+                <circle cx="{{ $x($i) }}" cy="{{ $y($p['value']) }}" r="5" class="zp-dot"><title>{{ __('prices.month_n', ['n' => $p['month']]) }}{{ colon() }} {{ $p['value'] }}</title></circle>
                 @if ($count <= 4 || $i === 0 || $i === $count - 1 || ($i % 3 === 0 && $count - 1 - $i >= 2))
                     <text x="{{ $x($i) }}" y="{{ $h - 12 }}" text-anchor="middle" class="zp-axis">{{ __('prices.month_n', ['n' => $p['month']]) }}</text>
                 @endif

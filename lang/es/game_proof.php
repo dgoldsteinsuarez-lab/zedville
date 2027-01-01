@@ -59,7 +59,7 @@ return [
         'why' => [
             'before' => '¿Y si la delincuencia ya bajaba en todas partes? No podrías separar las dos cosas.',
             'worst' => 'Los peores ya eran distintos desde el principio. La comparación no sería justa.',
-            'lot' => 'Sí. El azar hace los dos grupos parecidos: la diferencia viene de limpiar.',
+            'lot' => 'Sí. El azar hace los dos grupos parecidos: la diferencia se debe a la limpieza.',
         ],
         'term' => 'Ensayo controlado aleatorizado',
         'term_is' => 'El azar decide quién recibe el cambio; el grupo de control no lo recibe.',

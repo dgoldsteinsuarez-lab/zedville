@@ -18,7 +18,7 @@
         {{-- «Broken windows»: what happens now, and not what would happen --}}
         @if ($count['result'] === 'tie')<p>{{ __('mail.vandalism.after_tie') }}</p>@endif
         <p>{{ $count['result'] === 'yes'
-            ? \App\Support\Hybrid::text('mail.vandalism.after_yes', fn ($l) => ['date' => \App\Services\BrokenWindows::payDay($item)->locale($l)->isoFormat('LL'), 'fee' => zeds(\App\Services\BrokenWindows::FEE)])
+            ? \App\Support\Hybrid::text('mail.vandalism.after_yes', fn ($l) => ['date' => \App\Services\BrokenWindows::payDay($item)->locale($l)->longDate(), 'fee' => zeds(\App\Services\BrokenWindows::FEE)])
             : __('mail.vandalism.after_no') }}</p>
     @else
     @foreach ($sides as $side)

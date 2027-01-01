@@ -4,10 +4,10 @@
 // the shops' notice and what each group is called and why it rose.
 return [
     'groups' => [
-        'oil' => 'Oil',
+        'oil' => 'Cooking oil',
         'electricity' => 'Electricity',
         'fruit_veg' => 'Fruit and vegetables',
-        'transport' => 'Transportation',
+        'transport' => 'Transport',
         'bread' => 'Bread, pasta, rice and potatoes',
         'eating_out' => 'Eating out and school lunch',
         'protein' => 'Meat, fish, eggs and pulses',
@@ -44,7 +44,7 @@ return [
     'intro' => 'Every month, the Statistics Office checks what the things a typical Zedville student buys cost: shopping, bills, transport and leisure. Since :month they cost :index more.',
     'intro_hy' => 'What a typical student buys costs :index more.',
     'why_title' => 'Why are prices going up?',
-    'why' => 'A drought has spoiled the harvest: there is less fruit, fewer vegetables and fewer olives, and what is scarce gets dearer. Gas is dearer too, and part of the electricity is made with gas. Not everything goes up the same: some things go up more than :index, others not at all, and electronics even get cheaper.',
+    'why' => 'A drought has spoiled the harvest: there is less fruit, fewer vegetables and fewer olives, and what is scarce gets more expensive. Gas is more expensive too, and part of the electricity is made with gas. Not everything goes up the same: some things go up more than :index, others not at all, and electronics even get cheaper.',
     'salary' => 'Your salary does not go up with prices: with the same money, you can buy less. This is called losing purchasing power.',
     'salary_hy' => 'Your salary does not go up with prices: with the same money, you buy less.',
     'chart_groups' => 'How much has each thing gone up?',

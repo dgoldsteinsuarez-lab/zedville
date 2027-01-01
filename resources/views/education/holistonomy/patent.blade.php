@@ -13,7 +13,7 @@
     $t = fn ($key, $with = []) => __('game_patent.' . $key, $with);
     $hybrid = \App\Support\Hybrid::on();
     $faces = ['👩', '👦', '👴', '🧕', '👧', '👨', '👵', '👶', '👨‍🦱', '👩‍🦰', '🧒', '🧔', '👳', '👩‍🦳', '👱‍♀️', '👨‍🦰', '🧓', '👩‍🦱', '🧑', '👱'];
-    $words = ['price' => $t('price_set', ['price' => '#n']), 'years' => $t('years_set', ['years' => '#n'])];
+    $words = ['price' => \App\Support\Hybrid::forScript('game_patent.price_set'), 'years' => \App\Support\Hybrid::forScript('game_patent.years_set')];
     $source = \App\Support\Patents::COST_SOURCE;
 @endphp
 <div class="st zp{{ $hybrid ? ' is-hybrid' : '' }}" x-data="zpPatent(@js(['acts' => $acts, 'words' => $words, 'spent' => \App\Support\Patents::SPENT, 'most' => \App\Support\Patents::MOST, 'found' => $state->pieces]))">
@@ -51,12 +51,12 @@
                         <p>{{ $t('price_ask') }}</p>
                         <div><label for="zp-price">{{ $t('price') }}</label><output x-text="row.say"></output></div>
                         <input id="zp-price" class="st-range" type="range" min="0" :max="act.prices.length - 1" step="1" x-model.number="at" :aria-valuetext="row.say">
-                        <button type="button" class="st-btn" @click="settle()" x-text="cfg.words.price.replaceAll('#n', row.say)"></button>
+                        <button type="button" class="st-btn" @click="settle()" x-text="zvSay(cfg.words.price, { price: row.say })"></button>
                     </div></template>
                     <template x-if="act.rows"><div class="zp-slide">
                         <div><label for="zp-years">{{ $t('years_ask') }}</label><output x-text="row.say"></output></div>
                         <input id="zp-years" class="st-range" type="range" min="0" :max="act.rows.length - 1" step="1" x-model.number="at" :aria-valuetext="row.say">
-                        <button type="button" class="st-btn" @click="settle()" x-text="cfg.words.years.replaceAll('#n', row.say)"></button>
+                        <button type="button" class="st-btn" @click="settle()" x-text="zvSay(cfg.words.years, { years: row.say })"></button>
                     </div></template>
                 </div></template>
 
@@ -66,7 +66,7 @@
                         <p class="is-good"><b>{{ $t('good') }}</b><span x-text="out.good"></span></p>
                         <p class="is-bad"><b>{{ $t('bad') }}</b><span x-text="out.bad"></span></p>
                     </div>
-                    <div class="zg-real"><b>{{ __('learning.really') }}</b><p x-text="out.real"></p><template x-for="source in out.sources" :key="source[1]"><a :href="source[1]" target="_blank" rel="noopener" x-text="@js(__('learning.source')) + ': ' + source[0]"></a></template></div>
+                    <div class="zg-real"><b>{{ __('learning.really') }}</b><p x-text="out.real"></p><template x-for="source in out.sources" :key="source[1]"><a :href="source[1]" target="_blank" rel="noopener" x-text="@js(__('learning.source') . colon() . ' ') + source[0]"></a></template></div>
                     <p class="st-answer" x-text="act.lesson"></p>
                     <div class="zg-buttons">
                         <button type="button" class="st-btn st-btn--soft" @click="again()">{{ $t('again') }}</button>
@@ -102,7 +102,7 @@
                     <p class="zp-label">{{ $t('cured') }}</p>
                     <div class="zp-bar"><i :style="`width:${row.cured}%`"></i></div>
                 </div></template>
-                @unless ($hybrid)<p class="st-note"><span x-text="act.note"></span> <a x-show="act.key === 'inventor'" href="{{ $source[1] }}" target="_blank" rel="noopener">{{ __('learning.source') }}: {{ $source[0] }}</a></p>@endunless
+                @unless ($hybrid)<p class="st-note"><span x-text="act.note"></span> <a x-show="act.key === 'inventor'" href="{{ $source[1] }}" target="_blank" rel="noopener">{{ __('learning.source') }}{{ colon() }} {{ $source[0] }}</a></p>@endunless
             </div>
         </div></template>
     </section>

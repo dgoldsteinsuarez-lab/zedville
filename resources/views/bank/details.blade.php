@@ -19,7 +19,7 @@
         ['label' => 'BIC', 'value' => $bankAccount->card_swift, 'tip' => __('bank_ui.d_bic_tip')],
         ['label' => __('bank_ui.d_bank'), 'value' => $bankAccount->bank_name ?: 'Universal Bank', 'tip' => null],
     ];
-    $all = collect($details)->map(fn ($d) => $d['label'] . ': ' . $d['value'])->implode("\n");
+    $all = collect($details)->map(fn ($d) => $d['label'] . colon() . ' ' . $d['value'])->implode("\n");
 @endphp
 <div class="zb-page" x-data="{ copied: null, showCard: false, showPin: false, changePin: {{ $errors->has('new_pin') || $errors->has('confirm_pin') || $errors->has('security_answer') ? 'true' : 'false' }},
     copy(text, id) { const done = () => { this.copied = id; setTimeout(() => this.copied = null, 1600); };
@@ -87,7 +87,7 @@
                 @csrf
                 <input type="hidden" name="bank_account_id" value="{{ $bankAccount->id }}">
                 <div class="zb-field">
-                    <label for="zb-question">{{ __('bank.security_question') }}: {{ __('bank.what_is_10_11') }}</label>
+                    <label for="zb-question">{{ __('bank.security_question') }} {{ __('bank.what_is_10_11') }}</label>
                     <input id="zb-question" name="security_answer" type="number" class="form-control" required style="max-width:160px">
                 </div>
                 <div class="zb-row2">

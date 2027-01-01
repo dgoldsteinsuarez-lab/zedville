@@ -184,7 +184,7 @@ class SavingsCheckTest extends TestCase
         $user = $this->student($this->classAt('Intermediate', ['language_mode' => 'locked', 'default_language' => 'es', 'language_level' => 'hybrid']), '2026-08-15', ['2026-12' => 400]);
 
         $this->actingAs($user)->get(route('task.page', ['task' => 'task-5']))->assertOk()
-            ->assertSee('¿En qué país guardan más las familias?')->assertSee(__('savings_check.ask.families.q', [], 'en'))
+            ->assertSee('¿En qué país ahorran más las familias?')->assertSee(__('savings_check.ask.families.q', [], 'en'))
             ->assertDontSee(__('savings_check.ask.families.then', [], 'en'))->assertDontSee(__('savings_check.ask.families.then', [], 'es'));
     }
 

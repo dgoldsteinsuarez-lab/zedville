@@ -58,7 +58,7 @@ return [
     'tie' => 'Es steht unentschieden',
     'clear' => 'Fast die ganze Klasse hat gleich gewählt.',
     'few' => 'Weniger als fünf Personen haben gewählt, deshalb bleiben die Stimmen geheim.',
-    'turnout' => ':n von :all haben gewählt',
+    'turnout' => 'Wahlbeteiligung: :n von :all',
     'again' => 'Den Wahlkampf noch einmal ansehen',
     'go' => 'Weiter',
 ];

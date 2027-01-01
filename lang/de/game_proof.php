@@ -105,7 +105,7 @@ return [
     ],
     'card' => [
         'title' => 'Das nimmst du mit',
-        'lines' => ['Zwei Dinge gleichzeitig: Suche ein drittes.', 'Zufall und Kontrollgruppe helfen, die Ursache zu finden.', 'Zu den wahren Kosten gehört, was andere zahlen.'],
+        'lines' => ['Passieren zwei Dinge gleichzeitig, such nach einem dritten.', 'Zufall und Kontrollgruppe helfen, die Ursache zu finden.', 'Zu den wahren Kosten gehört, was andere zahlen.'],
     ],
     'alt' => [
         'metro' => 'Jemand reinigt einen U-Bahn-Zug von Graffiti.',

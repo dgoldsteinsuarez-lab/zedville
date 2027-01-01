@@ -103,9 +103,10 @@ class Hours
         // each language writes the numbers its own way
         $values = fn ($locale) => ['month_is' => ['weeks' => Money::number(self::WEEKS, 2, $locale)], 'finland' => ['least' => self::WEEK['least'], 'most' => self::WEEK['most']],
             'job_note' => ['job' => self::WEEK['job']], 'year' => ['more' => Money::percent(self::YEAR, $locale)]];
-        $counted = array_combine($names = ['n', 'week', 'month', 'price', 'hour', 'time', 'study', 'less', 'more', 'skill', 'salary', 'then'], array_map(fn ($name) => '#' . $name, $names));
+        $names = ['n', 'week', 'month', 'price', 'hour', 'time', 'study', 'less', 'more', 'skill', 'salary', 'then'];
+        $counted = fn (string $locale) => array_combine($names, array_map(fn ($name) => ($locale === app()->getLocale() ? '#' : '#en:') . $name, $names));
 
         return collect(Arr::dot(trans('game_hours', [], 'en')))->keys()->reject(fn ($key) => str_ends_with($key, '_hy') || str_starts_with($key, 'alt.'))
-            ->mapWithKeys(fn ($key) => [$key => Hybrid::fragment(e(Hybrid::text("game_hours.$key", fn ($locale) => ($values($locale)[$key] ?? []) + $counted)))])->all();
+            ->mapWithKeys(fn ($key) => [$key => Hybrid::fragment(e(Hybrid::text("game_hours.$key", fn ($locale) => ($values($locale)[$key] ?? []) + $counted($locale))))])->all();
     }
 }

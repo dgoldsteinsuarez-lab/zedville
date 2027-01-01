@@ -34,7 +34,7 @@ return [
     'row_withheld' => 'Withheld (:rate)',
     'row_due' => 'Your youth tax (:rate)',
     'row_refund' => 'Your refund',
-    'later' => 'From the Intermediate on, a small youth tax will be withheld from your salary.',
+    'later' => 'From the Intermediate level on, a small youth tax will be withheld from your salary.',
     'task_link' => 'Do the task “:task”',
 
     // FinHero, Task 18

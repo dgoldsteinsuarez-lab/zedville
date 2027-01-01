@@ -41,7 +41,7 @@ class PasswordController extends Controller
             'Settings',
             'password_changed',
             'Password Changed',
-            'Your account password was successfully updated on ' . now()->format('F j, Y') . '.',
+            'Your account password was successfully updated on ' . now()->format('j F Y') . '.',
             'shield',
             'amber'
         );

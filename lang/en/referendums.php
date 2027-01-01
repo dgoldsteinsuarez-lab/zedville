@@ -105,7 +105,7 @@ return [
         'cents' => [
             'q' => 'Should the city stop using 1 and 2 cent coins and round cash payments?',
             'now' => 'many prices end in 99, like Ƶ 1.99.',
-            'yes' => ['Your pocket is lighter, and the city makes fewer coins.', 'If you pay in cash, Ƶ 1.99 becomes Ƶ 2.00.'],
+            'yes' => ['Your pocket is lighter, and the city makes fewer coins.', 'If you pay in cash, Ƶ 1.99 becomes Ƶ 2.'],
             'no' => ['You always pay the exact price.', 'Making such a small coin can cost more than it is worth.'],
             'yes_not' => ['Everything costs Ƶ 1 less.', 'You can\'t pay with coins any more.'],
             'no_not' => ['The city makes fewer coins.', 'All cash payments are rounded.'],
@@ -195,7 +195,7 @@ return [
         'windows' => [
             'q' => 'Should everyone pay Ƶ 50, once, to repair all the damage right away?',
             'now' => 'broken lamps and graffiti stay for weeks, and every month there are more.',
-            'yes' => ['The city repairs lamps, benches and walls within a few days.', 'Ƶ 50 leave your account, even if you voted no.'],
+            'yes' => ['The city repairs lamps, benches and walls within a few days.', 'Ƶ 50 leaves your account, even if you voted no.'],
             'no' => ['Nobody pays anything now.', 'The damage stays, and repairing something at home costs more than Ƶ 50.'],
             'yes_not' => ['Nobody will ever paint a wall again.', 'You pay Ƶ 50 every month.'],
             'no_not' => ['The city repairs everything for free.', 'You pay the Ƶ 50 anyway.'],

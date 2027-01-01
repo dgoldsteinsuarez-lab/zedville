@@ -105,7 +105,7 @@ return [
     ],
     'card' => [
         'title' => 'Ce que tu retiens',
-        'lines' => ['Deux choses en même temps : cherches-en une troisième.', 'Le hasard et un groupe témoin aident à trouver la cause.', 'Le coût réel comprend ce que paient les autres.'],
+        'lines' => ['Si deux choses arrivent en même temps, cherches-en une troisième.', 'Le hasard et un groupe témoin aident à trouver la cause.', 'Le coût réel comprend ce que paient les autres.'],
     ],
     'alt' => [
         'metro' => 'Une personne nettoie les graffitis d\'un métro.',

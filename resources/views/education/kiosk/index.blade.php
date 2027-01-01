@@ -50,7 +50,7 @@
                         @if (!$event)<p>{{ __('election.later') }}</p>
                         @else
                             <p>{{ __($open ? 'learning.what.news-election' : 'election.result') }}</p>
-                            <a class="st-btn" href="{{ route('kiosk.election') }}">{{ $open ? __('election.until', ['date' => fn ($locale) => $event->end->copy()->subDay()->locale($locale)->isoFormat('LL')]) : ($result->winner ? __('election.wins', ['party' => fn ($locale) => __("kiosk.parties.$result->winner.name", [], $locale)]) : __('election.result')) }}@if ($vote->state->done) ✓@endif</a>
+                            <a class="st-btn" href="{{ route('kiosk.election') }}">{{ $open ? __('election.until', ['date' => fn ($locale) => $event->end->copy()->subDay()->locale($locale)->longDate()]) : ($result->winner ? __('election.wins', ['party' => fn ($locale) => __("kiosk.parties.$result->winner.name", [], $locale)]) : __('election.result')) }}@if ($vote->state->done) ✓@endif</a>
                         @endif
                     </div>
                 </section>

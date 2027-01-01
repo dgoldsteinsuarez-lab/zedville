@@ -5,7 +5,7 @@
 @php $f = \App\Models\Fraud::find($fraud); @endphp
 @if ($f)
     @php $t = \App\Services\FraudService::amounts(); @endphp
-    <p style="font-size:14px;color:#5C5C5C">{{ __('fraud.email_from') }}: {{ __('fraud.email_dept') }} &lt;{{ \App\Services\FraudService::FAKE_SENDER }}&gt;</p>
+    <p style="font-size:14px;color:#5C5C5C">{{ __('fraud.email_from') }}{{ colon() }} {{ __('fraud.email_dept') }} &lt;{{ \App\Services\FraudService::FAKE_SENDER }}&gt;</p>
     <p><strong>{{ __('fraud.emails.' . $script . '.hello') }}</strong></p>
     <p>{{ __('fraud.emails.' . $script . '.text', $t) }}</p>
     @if ($f->status === 'open')

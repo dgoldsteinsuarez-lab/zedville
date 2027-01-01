@@ -794,7 +794,7 @@
   @include('finhero._i18n')
   <script>
     // Texts in the student's language (lang/<language>/finhero.php).
-    const T = {{ \Illuminate\Support\Js::from(['common' => __('finhero.common'), 'levels' => __('finhero.income_levels'), 'task' => __('finhero.task3')]) }};
+    const T = {{ \Illuminate\Support\Js::from(['common' => \App\Support\Hybrid::forScript('finhero.common'), 'levels' => __('finhero.income_levels'), 'task' => \App\Support\Hybrid::forScript('finhero.task3')]) }};
 
     // ───────────────────────────────────────────────────────────────
     // CONFIG (same as JSX original)
@@ -826,12 +826,8 @@
       9000: { label: T.levels.high.label,      emoji: "🟣", color: "#7C3AED", bg: "#EDE9FE", border: "#C4B5FD" },
     };
 
-    const ACTUAL_SPENDING = {
-      2000: { needs: 1100, wants: 500,  savings: 400  },
-      4000: { needs: 2000, wants: 1200, savings: 800  },
-      6000: { needs: 2700, wants: 1800, savings: 1500 },
-      9000: { needs: 3600, wants: 2700, savings: 2700 },
-    };
+    // An example month that adds up for this salary (App\Services\Finhero\BudgetMonth::example).
+    const EXAMPLE_MONTH = {{ \Illuminate\Support\Js::from(['needs' => $budget['needs'], 'wants' => $budget['wants'], 'savings' => $budget['savings']]) }};
 
     function getStyle(salary) {
       if (salary <= 2500) return { ...SCALE_STYLES[2000], key: 2000 };
@@ -883,19 +879,19 @@
           tag: T.task.q6_tag },
         { id: 7,  question: zvT(T.task.q7, { amount: fmt(actual.needs), salary: fmt(salary) }), answer: needsPct, answerType: "percent",
           hint: zvT(T.task.q7_hint, { amount: fmt(actual.needs), salary: fmt(salary) }),
-          steps: `${fmt(actual.needs)} ÷ ${fmt(salary)} = ${dec(share(actual.needs), 2)}\n${dec(share(actual.needs), 2)} × 100 = ${needsPct}%`,
+          steps: `${fmt(actual.needs)} ÷ ${fmt(salary)} = ${dec(share(actual.needs), 2)}\n${dec(share(actual.needs), 2)} × 100 = ${zvPct(needsPct)}`,
           tag: T.task.q7_tag, tolerance: 1 },
         { id: 8,  question: zvT(T.task.q8, { amount: fmt(actual.wants), salary: fmt(salary) }), answer: wantsPct, answerType: "percent",
           hint: zvT(T.task.q8_hint, { amount: fmt(actual.wants), salary: fmt(salary) }),
-          steps: `${fmt(actual.wants)} ÷ ${fmt(salary)} = ${dec(share(actual.wants), 2)}\n${dec(share(actual.wants), 2)} × 100 = ${wantsPct}%`,
+          steps: `${fmt(actual.wants)} ÷ ${fmt(salary)} = ${dec(share(actual.wants), 2)}\n${dec(share(actual.wants), 2)} × 100 = ${zvPct(wantsPct)}`,
           tag: T.task.q8_tag, tolerance: 1 },
         { id: 9,  question: zvT(T.task.q9, { amount: fmt(actual.savings), salary: fmt(salary) }), answer: savingsPct, answerType: "percent",
           hint: zvT(T.task.q9_hint, { amount: fmt(actual.savings), salary: fmt(salary) }),
-          steps: `${fmt(actual.savings)} ÷ ${fmt(salary)} = ${dec(share(actual.savings), 2)}\n${dec(share(actual.savings), 2)} × 100 = ${savingsPct}%`,
+          steps: `${fmt(actual.savings)} ÷ ${fmt(salary)} = ${dec(share(actual.savings), 2)}\n${dec(share(actual.savings), 2)} × 100 = ${zvPct(savingsPct)}`,
           tag: T.task.q9_tag, tolerance: 1 },
         { id: 10, question: zvT(T.task.q10, { amount: fmt(needs50), salary: fmt(salary) }), answer: 50, answerType: "percent",
           hint: zvT(T.task.q10_hint, { amount: fmt(needs50), salary: fmt(salary) }),
-          steps: `${fmt(needs50)} ÷ ${fmt(salary)} = ${dec(0.5, 1)}\n${dec(0.5, 1)} × 100 = 50%`,
+          steps: `${fmt(needs50)} ÷ ${fmt(salary)} = ${dec(0.5, 1)}\n${dec(0.5, 1)} × 100 = ${zvPct(50)}`,
           tag: T.task.q10_tag },
       ];
     }
@@ -946,7 +942,7 @@
     (async function init() {
       state.salary    = await getStudentSalary();
       state.scale     = getStyle(state.salary);
-      state.actual    = ACTUAL_SPENDING[state.scale.key];
+      state.actual    = EXAMPLE_MONTH;
       state.questions = buildQuestions(state.salary, state.actual);
 
       state.questions.forEach(q => {
@@ -1172,11 +1168,11 @@
       // Correct
       const corrEl = card.querySelector(".msg-correct");
       if (done) {
-        const answerSuffix = isPercent ? "%" : " " + T.common.zeds;
+        const answer = isPercent ? zvPct(q.answer) : zvNum(q.answer) + " " + T.common.zeds;
         const ptsText = qs.earned > 0 ? zvT(qs.earned === 1 ? T.common.plus_points_one : T.common.plus_points_many, { points: qs.earned }) : '';
         corrEl.innerHTML = `
           <span class="msg-correct-icon">🎉</span>
-          <span>${zvT(T.common.correct_answer, { answer: zvNum(q.answer) + answerSuffix })}${ptsText}</span>
+          <span>${zvT(T.common.correct_answer, { answer })}${ptsText}</span>
         `;
         corrEl.classList.remove("hidden");
       } else {

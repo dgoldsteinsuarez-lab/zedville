@@ -162,7 +162,7 @@ class WantsPlanTest extends TestCase
 
         $this->assertCount(4, $offers);
         $this->assertTrue($offers->every(fn ($p) => $p->kind === 'high' && $p->monthlyCost() >= WantsPlanService::HIGH_MIN * \App\Models\CitySalary::of()));
-        $this->actingAs($student)->get(route('dashboard'))->assertOk()->assertSee('High Spending 4')->assertSee($offers->first()->name);
+        $this->actingAs($student)->get(route('dashboard'))->assertOk()->assertSee('<span class="zv-plan-label">High Spending</span>', false)->assertSee($offers->first()->name);
     }
 
     public function test_a_new_four_every_month_the_same_for_the_class(): void
@@ -191,7 +191,7 @@ class WantsPlanTest extends TestCase
         $plan = $offers->last();
 
         $this->actingAs($student)->get(route('dashboard'))->assertOk()
-            ->assertSee('Low Spending 4')->assertSee('Your plan for November')->assertSee('Choose this plan')->assertSee($plan->name)
+            ->assertSee('<span class="zv-plan-label">Low Spending</span>', false)->assertSee('Your plan for November')->assertSee('Choose this plan')->assertSee($plan->name)
             ->assertDontSee('Save the money')->assertDontSee('Three low-budget plans');
 
         $other = WantsPlan::whereNotIn('id', $offers->pluck('id'))->first();
@@ -364,11 +364,11 @@ class WantsPlanTest extends TestCase
     {
         $trip = $this->onlyPlan(800);
         Carbon::setTestNow('2026-11-02 10:00');
-        foreach (['standard' => 'Tu nómina aún no ha llegado, así que hoy no hay suficiente dinero en tu cuenta corriente. '
-                . "Los 800\u{00A0}Ƶ se cargarán en tu cuenta automáticamente cuando llegue tu nómina, el 6 de noviembre.",
-            // a long text: in English, with its own date
+        foreach (['standard' => 'Tu sueldo aún no ha llegado, así que hoy no hay suficiente dinero en tu cuenta corriente. '
+                . "Los 800\u{00A0}Ƶ se cargarán en tu cuenta automáticamente cuando llegue tu sueldo, el 6 de noviembre.",
+            // a long text: in English, with its own date and its amount written the English way
             'hybrid' => 'Your salary hasn\'t arrived yet, so there isn\'t enough money in your current account today. '
-                . "The 800\u{00A0}Ƶ will be paid automatically when your salary arrives, on 6 November."] as $level => $text) {
+                . "The Ƶ\u{00A0}800 will be paid automatically when your salary arrives, on 6 November."] as $level => $text) {
             $class = $this->classWith('Cosy Winter');
             $class->update(['default_language' => 'es', 'language_level' => $level]);
             $student = $this->student($class, 100);

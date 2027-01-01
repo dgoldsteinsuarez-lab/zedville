@@ -146,7 +146,7 @@
   <a class="store s6" href="{{ route('education.spending-tracker', ['type' => 'comfort-zone']) }}"><span>Comfort Zone</span></a>
   <a class="store s7" href="{{ route('education.spending-tracker', ['type' => 'beu-beLuxury']) }}"><span>BeU-BeLuxury</span></a>
   <a class="store s8" href="{{ route('education.spending-tracker', ['type' => 'accessories']) }}"><span>Accessories</span></a>
-  <a class="store s9" href="{{ route('education.spending-tracker', ['type' => 'bespirit-sport-shop']) }}"><span>BeSpint-Sport Shop</span></a>
+  <a class="store s9" href="{{ route('education.spending-tracker', ['type' => 'bespirit-sport-shop']) }}"><span>BeSpirit-Sport Shop</span></a>
   <a class="store s10" href="{{ route('education.spending-tracker', ['type' => 'beats-music-store']) }}"><span>Beats-Music Store</span></a>
 </x-city-scene>
 <script>

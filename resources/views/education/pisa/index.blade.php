@@ -34,7 +34,7 @@
                 @if ($mine)
                     {{ __('learning.yours') }} · {{ __('calendar.' . ($mine->position === 'required' ? 'required' : 'optional') . '_one') }} · {{ __('learning.until', ['date' => \Carbon\Carbon::parse($mine->until)->locale(app()->getLocale())->shortDay()]) }}
                 @elseif ($next)
-                    {{ __('pisa.next_up') }}: <strong>{{ ct('curriculum', $next->title) }}</strong> · {{ ct('activities', $next->pisaLevel->name) }}
+                    {{ __('pisa.next_up') }}{{ colon() }} <strong>{{ ct('curriculum', $next->title) }}</strong> · {{ ct('activities', $next->pisaLevel->name) }}
                 @else
                     {{ __('pisa.all_done') }}
                 @endif

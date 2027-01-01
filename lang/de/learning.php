@@ -105,7 +105,7 @@ return [
         'game-monthly' => 'Wähle etwas, das dir Spaß macht, und lass die Bank jeden Monat dafür zahlen.',
         'game-later' => 'Heute ausgeben oder warten: Entscheide für dich und für ein Land.',
         'game-freedom' => 'Berechne, wie viele Monate du von deinem Ersparten leben könntest.',
-        'game-machines' => 'Erfindungen, die Arbeitsplätze bedrohten, von Rom bis zur KI.',
+        'game-machines' => 'Erfindungen, die Arbeitsplätze bedrohten, von Rom bis zur KI: Was ist passiert?',
         'game-bubble' => 'Alle kaufen die digitale Münze „Komet“: Kaufst du sie auch?',
         'maths-change' => 'Addiere deinen Einkauf und zähl das Wechselgeld.',
         'maths-round' => 'Runde die Preise, dann weißt du, ob es reicht.',

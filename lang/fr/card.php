@@ -3,7 +3,7 @@
 // La carte de crédit, à partir du niveau Intermédiaire (App\Services\CreditCardService ; bank/card, partials/pay-with).
 return [
     'title' => 'Carte de crédit',
-    'intro' => 'Paie maintenant au City Mall et dans les activités de dépense, et rembourse la banque le 7 du mois suivant : tout, ce qui ne coûte rien, ou une partie, avec des intérêts sur le reste.',
+    'intro' => 'Paie maintenant au centre commercial et dans les activités de dépense, et rembourse la banque le 7 du mois suivant : tout, ce qui ne coûte rien, ou une partie, avec des intérêts sur le reste.',
     'intro_hy' => 'Paie maintenant et rembourse la banque le 7 du mois suivant.',
     'conditions' => 'Les conditions',
     'c_limit' => 'Plafond : :limit',
@@ -29,7 +29,7 @@ return [
     'mode_minimum' => 'La mensualité minimale (:pct, au moins :floor)',
     'mode_fixed' => 'Un montant fixe chaque mois',
     'mode_save' => 'Enregistrer',
-    'next_due' => 'Le :date, la banque prélèvera :amount : ton relevé de :month était de :owed.',
+    'next_due' => 'Le :date, la banque prélèvera :amount : ton relevé (:month) était de :owed.',
     'next_none' => 'Tu ne dois rien du mois dernier : pas de prélèvement ce mois-ci.',
     'running' => 'Ce mois-ci, tu as dépensé :amount avec la carte : ce sera sur le relevé du mois prochain.',
     'statements' => 'Relevés',

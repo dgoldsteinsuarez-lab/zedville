@@ -30,13 +30,13 @@ class CityMallCatalogTest extends TestCase
         ]);
 
         $storesAndASampleItem = [
-            'basicco' => 'Shirt',
-            'stationery-store' => 'Writing Tools',
+            'basicco' => 'T-shirt', // the names of resources/content-translations/en/products.php
+            'stationery-store' => 'Pens and Pencils',
             'daily-essentials' => 'Toiletries',
-            'tech-hub' => 'Take it Easy Phone',
-            'beu-beLuxury' => 'Fashion t-shirt',
+            'tech-hub' => 'Take It Easy Phone',
+            'beu-beLuxury' => 'Fashion T-shirt',
             'accessories' => 'Sunglasses',
-            'bespirit-sport-shop' => 'Basic Soccer Shoes',
+            'bespirit-sport-shop' => 'Basic Football Boots',
             'beats-music-store' => 'Acoustic Guitar',
         ];
 

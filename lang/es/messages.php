@@ -5,8 +5,8 @@ return [
 
     // Sidebar navigation
     'nav_home' => 'Inicio',
-    'nav_city_mailbox' => 'Buzón de la Ciudad',
-    'nav_bank_account' => 'Cuenta Bancaria',
+    'nav_city_mailbox' => 'Buzón de la ciudad',
+    'nav_bank_account' => 'Cuenta bancaria',
     'nav_city' => 'Ciudad',
     'nav_educational_finance_department' => 'Departamento de Educación Financiera',
     'nav_academy' => 'Academia',

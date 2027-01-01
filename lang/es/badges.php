@@ -73,8 +73,8 @@ return [
             'none' => '«Tu historia acaba de empezar. Entra en la ciudad y deja tu huella.»',
         ],
         'fh_praise' => [
-            'legend' => '«Un dominio excepcional: estás entre los mejores.»',
-            'champion' => '«Un gran rendimiento: vas a la cabeza.»',
+            'legend' => '«Un dominio excepcional: has llegado a lo más alto.»',
+            'champion' => '«Un gran rendimiento: estás a un paso de Leyenda.»',
             'finhero' => '«Gran progreso: sigue creciendo.»',
             'rookie' => '«Buen comienzo: sigue aprendiendo.»',
             'none' => '«Empieza hoy tu camino FinHero.»',

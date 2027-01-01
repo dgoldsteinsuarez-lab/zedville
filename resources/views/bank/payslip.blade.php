@@ -8,7 +8,7 @@
 @section('content')
 @php
     $loc = app()->getLocale();
-    $monthLabel = fn ($m) => $m->copy()->locale($loc)->isoFormat(__('transactions.month_year'));
+    $monthLabel = fn ($m) => $m->copy()->locale($loc)->monthYear();
 @endphp
 <div class="zb-page">
     @include('bank.partials.nav')
@@ -35,7 +35,7 @@
                 <div><dt>{{ __('bank_ui.payslip.employer') }}</dt><dd>{{ __('bank_ui.payslip.employer_name') }}</dd></div>
                 <div><dt>{{ __('bank_ui.payslip.employee') }}</dt><dd>{{ $user->name }}</dd></div>
                 <div><dt>{{ __('bank_ui.payslip.period') }}</dt><dd>{{ $monthLabel($month) }}</dd></div>
-                <div><dt>{{ __('bank_ui.payslip.paid_on') }}</dt><dd>{{ $slip['paid_on']->copy()->locale($loc)->isoFormat('LL') }}</dd></div>
+                <div><dt>{{ __('bank_ui.payslip.paid_on') }}</dt><dd>{{ $slip['paid_on']->copy()->locale($loc)->longDate() }}</dd></div>
             </dl>
 
             <table class="zps-table">

@@ -48,7 +48,7 @@ class FitPicturesTaskAndFinishTest extends TestCase
         foreach ([route('supermarket.market-list'), route('spendingactivities.market-list', ['activity_id' => 1])] as $url) {
             $this->actingAs($student)->get($url)->assertOk()
                 ->assertSeeInOrder(['class="zs" data-zs', 'class="zvBackBtn zs-back"', 'aspect-ratio: 4608 / 3456', 'class="store s1"', 'class="store s2"', 'class="store s3"', 'class="store s4"',
-                    '<h1 class="zs-title">Supermarket Market List</h1>', '<p class="zs-hint">Click a shelf to start shopping</p>'], false);
+                    '<h1 class="zs-title">Supermarket Shopping List</h1>', '<p class="zs-hint">Click a shelf to start shopping</p>'], false);
         }
         // each shelf goes into its own shop, in the activity too
         $this->actingAs($student)->get(route('spendingactivities.market-list', ['activity_id' => 1]))

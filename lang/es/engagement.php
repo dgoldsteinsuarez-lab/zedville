@@ -2,13 +2,13 @@
 
 // Retos de participación - actualización de la cesta (bienes sustitutivos).
 return [
-    'substitute_goods_title' => 'Bienes sustitutos: mi cesta de la compra',
-    'shopping_basket_update' => 'Bienes sustitutos: mi cesta de la compra',
+    'substitute_goods_title' => 'Bienes sustitutivos: mi cesta de la compra',
+    'shopping_basket_update' => 'Bienes sustitutivos: mi cesta de la compra',
     'special_challenge_shopping_basket_update' => '🛒 Alerta en la tienda: ¡hay productos agotados!',
-    'a_few_items_in_your_shopping' => '¡Vaya! Algunos productos de tu cesta están <strong>agotados</strong> en el supermercado este mes. En la vida real pasa todo el tiempo: a los proveedores se les acaba el producto, los precios suben o un producto desaparece de las estanterías. ¡Quien compra con cabeza se adapta! Un producto que puede cumplir la misma función que otro se llama <strong>bien sustituto</strong> (piensa en el pollo y el tofu, o la mantequilla y la margarina).',
+    'a_few_items_in_your_shopping' => '¡Vaya! Algunos productos de tu cesta están <strong>agotados</strong> en el supermercado este mes. En la vida real pasa todo el tiempo: a los proveedores se les acaba el producto, los precios suben o un producto desaparece de las estanterías. ¡Quien compra con cabeza se adapta! Un producto que puede cumplir la misma función que otro se llama <strong>bien sustitutivo</strong> (piensa en el pollo y el tofu, o la mantequilla y la margarina).',
     'your_challenge' => 'Tu misión:',
-    'look_at_your_current_shopping_basket' => 'Ve al supermercado, a la sección de tu dieta, y busca "Mi cesta de la compra".',
-    'unavailable_rule' => 'Cada producto marcado como <strong>"Agotado"</strong> necesita un sustituto.',
+    'look_at_your_current_shopping_basket' => 'Ve al supermercado, a la sección de tu dieta, y busca «Mi cesta de la compra».',
+    'unavailable_rule' => 'Cada producto marcado como <strong>«Agotado»</strong> necesita un sustituto.',
     'choose_a_replacement_from_the_other' => 'Cámbialo por otro producto de la sección de tu dieta.',
     'keep_your_basket_at_the_same' => 'Es un cambio directo: sale uno y entra otro. Tu cesta mantiene el mismo número de productos.',
     'substitution_strategy' => 'Consejos para un buen cambio:',

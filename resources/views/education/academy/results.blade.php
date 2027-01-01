@@ -42,7 +42,7 @@
             <div class="text-4xl mb-3">&#9989;</div>
             <p class="text-lg font-semibold mb-2">{{ __('exams.submitted_title') }}</p>
             <p class="text-gray-600 mb-2">{{ __('exams.submitted_text') }}</p>
-            <p class="text-sm text-gray-500 mb-0">{{ __('exams.submitted_on', ['date' => $attempt->completed_at?->isoFormat('LLL')]) }}</p>
+            <p class="text-sm text-gray-500 mb-0">{{ __('exams.submitted_on', ['date' => $attempt->completed_at?->longDateTime()]) }}</p>
         </div>
     @else
         @if ($item->is_real_exam)
@@ -114,17 +114,17 @@
                                 @if ($answer->is_correct)
                                     {{ __('academy.correct') }}{{ $answer->option ? ' · ' . ct('curriculum', $answer->option->option_text) : '' }}
                                 @else
-                                    {{ $answer->option ? __('academy.you_answered') . ': ' . ct('curriculum', $answer->option->option_text) : __('academy.not_answered') }}
+                                    {{ $answer->option ? __('academy.you_answered') . colon() . ' ' . ct('curriculum', $answer->option->option_text) : __('academy.not_answered') }}
                                 @endif
                             </p>
                             {{-- Hidden until the student asks to check the right answers. --}}
                             @if ($rightOption || $question?->explanation)
                                 <div class="zv-right-answer hidden">
                                     @if ($rightOption && !$answer->is_correct)
-                                        <p><strong>{{ __('exams.right_answer') }}:</strong> {{ ct('curriculum', $rightOption->option_text) }}</p>
+                                        <p><strong>{{ __('exams.right_answer') }}{{ colon() }}</strong> {{ ct('curriculum', $rightOption->option_text) }}</p>
                                     @endif
                                     @if ($question?->explanation)
-                                        <p><strong>{{ __('exams.why') }}:</strong> {{ ct('curriculum', $question->explanation) }}</p>
+                                        <p><strong>{{ __('exams.why') }}{{ colon() }}</strong> {{ ct('curriculum', $question->explanation) }}</p>
                                     @endif
                                 </div>
                             @endif

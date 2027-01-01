@@ -218,8 +218,8 @@ class MonthEndPenaltyTest extends TestCase
         app()->setLocale('es');
 
         $this->assertSame('Multa: actividad no hecha – Plan del mes', TransactionText::forStudent('Fine: activity not done - Monthly plan'));
-        $this->assertStringStartsWith('Multa del ayuntamiento: tu plan de noviembre', $letter->subject);
-        $this->assertStringContainsString("En noviembre no elegiste tu plan del mes y gastaste menos del 91\u{00A0}% de tu sueldo, así que el ayuntamiento te ha cobrado una multa de", $letter->content);
+        $this->assertStringStartsWith('Multa del Ayuntamiento: tu plan de noviembre', $letter->subject);
+        $this->assertStringContainsString("En noviembre no elegiste tu plan del mes y gastaste menos del 91\u{00A0}% de tu sueldo, así que el Ayuntamiento te ha cobrado una multa de", $letter->content);
         $this->assertStringContainsString('como cualquier ciudadano adulto, tienes obligaciones', $letter->content);
         $this->assertStringContainsString('Ayuntamiento de Zedville', $letter->content);
 

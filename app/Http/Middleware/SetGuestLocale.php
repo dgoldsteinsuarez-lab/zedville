@@ -29,11 +29,13 @@ class SetGuestLocale
     public static function apply(Request $request): void
     {
         $languages = array_keys(config('zedville.languages'));
+        // an address that doesn't exist has no session yet
+        $session = $request->hasSession() ? $request->session() : null;
 
-        if (in_array($request->query('lang'), $languages, true)) {
-            $request->session()->put('guest_locale', $request->query('lang'));
+        if ($session && in_array($request->query('lang'), $languages, true)) {
+            $session->put('guest_locale', $request->query('lang'));
         }
 
-        App::setLocale($request->session()->get('guest_locale') ?? $request->getPreferredLanguage($languages) ?? config('app.locale'));
+        App::setLocale($session?->get('guest_locale') ?? $request->getPreferredLanguage($languages) ?? config('app.locale'));
     }
 }

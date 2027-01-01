@@ -9,7 +9,7 @@
         : __('badges.js.' . ($type === 'engagement' ? 'levels' : 'fh_levels') . '.' . strtolower($badge));
     $bdgSymbol = fn (string $type, ?string $badge) => '#m-' . (!$badge || $badge === 'NONE' ? ($type === 'engagement' ? 'eng-none' : 'fh-none') : strtolower($badge));
     $bdgPraise = fn (string $type, ?string $badge) => __('badges.js.' . ($type === 'engagement' ? 'praise' : 'fh_praise') . '.' . strtolower($badge ?: 'none'));
-    $bdgMonth = fn ($date, string $format = 'MMMM YYYY') => $date->copy()->locale(app()->getLocale())->isoFormat($format);
+    $bdgMonth = fn ($date, ?string $format = null) => $format ? $date->copy()->locale(app()->getLocale())->isoFormat($format) : $date->copy()->locale(app()->getLocale())->monthYear();
     $bdgName = fn (string $type) => $type === 'engagement' ? __('badges.engagement') : 'FinHero';
     $bdgPct = fn (float $value) => \App\Support\Money::number($value, $value == floor($value) ? 0 : 1) . (app()->getLocale() === 'en' ? '%' : "\u{00A0}%");
     // last month's new badges: the celebration
@@ -125,7 +125,7 @@
       <span class="bdg-party-ico" aria-hidden="true">🎉</span>
       <div>
         <strong>{{ __('badges.celebrate', ['month' => $bdgMonth($bdgFirst, 'MMMM')]) }}</strong>
-        <span>{{ $bdgNew->map(fn ($b) => $bdgName($b['type']) . ': ' . $bdgLabel($b['type'], $b['latest']['badge']))->implode(' · ') }}</span>
+        <span>{{ $bdgNew->map(fn ($b) => collect([$bdgName($b['type']), $bdgLabel($b['type'], $b['latest']['badge'])])->unique()->implode(colon() . ' '))->implode(' · ') }}</span>
       </div>
     </div>
   @endif
@@ -158,7 +158,7 @@
         <div class="bdg-year">
           <svg viewBox="0 0 120 130" aria-hidden="true"><use href="{{ $bdgSymbol($type, $year['badge']) }}"/></svg>
           <div style="flex:1;min-width:0">
-            <strong>{{ __('badges.year_title') }}: {{ $bdgLabel($type, $year['badge']) }}</strong>
+            <strong>{{ __('badges.year_title') }}{{ colon() }} {{ $bdgLabel($type, $year['badge']) }}</strong>
             @if ($year['next'])
               <span>{{ __('badges.year_next', ['points' => $year['points'], 'total' => $year['next']['points'], 'badge' => $bdgLabel($type, $year['next']['badge'])]) }}</span>
               <div class="bdg-year-bar"><i style="width:{{ min(100, round($year['points'] / $year['next']['points'] * 100)) }}%"></i></div>

@@ -224,7 +224,7 @@ class MoneyFactoryController extends Controller
                 'icon' => self::STOP_ICONS[$stop['key']] ?? self::STOP_ICONS[$stop['kind']] ?? '•',
                 'kind' => $stop['kind'],
                 'name' => BanknoteJourney::label($stop),
-                'date' => $stop['at']->copy()->locale(app()->getLocale())->isoFormat('D MMM, HH:mm'),
+                'date' => $stop['at']->copy()->locale(app()->getLocale())->shortDay() . ', ' . $stop['at']->format('H:i'),
                 'stayed' => $stop['kind'] === 'you' ? __('money_tasks.journey.now') : __('money_tasks.journey.stayed', ['time' => BanknoteJourney::duration($stop['hours'])]),
                 // how it went on to the next stop: "Paid a teacher for a private lesson."
                 'passed' => BanknoteJourney::passed($stop, $stops[$i + 1] ?? null),

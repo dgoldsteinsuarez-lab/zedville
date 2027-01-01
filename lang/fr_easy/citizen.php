@@ -4,7 +4,7 @@
 return [
     'bank' => [
         'subtitle' => 'Un <span class="term">compte courant</span> est un compte pour l\'argent de tous les jours. Ton salaire arrive dessus et tu paies tes factures avec. Ouvre le tien maintenant à Universal Bank.',
-        'narrative' => 'Tous les habitants de Zedville utilisent <strong>Universal Bank</strong>. C\'est la banque de la ville. Ton salaire en Zeds arrive sur ce compte et tes factures sont payées avec. L\'ouverture prend seulement une minute.',
+        'narrative' => 'Tous les habitants de Zedville utilisent <strong>Universal Bank</strong>. C\'est la banque de la ville. Ton salaire en zeds arrive sur ce compte et tes factures sont payées avec. L\'ouverture prend seulement une minute.',
     ],
     'salary' => [
         'subtitle' => 'Dis oui au <span class="term">virement de ton salaire</span>. Ainsi, ton salaire arrive tout seul sur ton compte chaque jour de paie.',

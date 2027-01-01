@@ -139,7 +139,7 @@
 
             <template x-if="screen === 'end'"><div>
                 <h2 class="st-h zp-big">{{ $n('end') }}</h2>
-                <div class="zg-real"><b>{{ $t("stories.$story.when") }}</b><p>{{ $t("stories.$story.real") }}</p>@foreach ($game['sources'] as [$from, $url])<a href="{{ $url }}" target="_blank" rel="noopener">{{ __('learning.source') }}: {{ $from }}</a>@endforeach</div>
+                <div class="zg-real"><b>{{ $t("stories.$story.when") }}</b><p>{{ $t("stories.$story.real") }}</p>@foreach ($game['sources'] as [$from, $url])<a href="{{ $url }}" target="_blank" rel="noopener">{{ __('learning.source') }}{{ colon() }} {{ $from }}</a>@endforeach</div>
                 <p class="zn-is"><small>{{ $n('square_is') }}</small> <span class="zx-sit is-{{ $now->situation }}">{{ $t("situations.{$now->situation}") }}</span><br>{{ $t("situation_says.{$now->situation}") }}</p>
                 <div class="zg-buttons"><a class="st-btn" href="{{ $back[0] }}">{{ $back[1] }}</a>@unless ($game['own'])<a class="st-btn st-btn--soft" href="{{ route('invest.start') }}">{{ $t('practice_start') }}</a>@endunless</div>
             </div></template>

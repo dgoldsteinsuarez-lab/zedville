@@ -17,7 +17,7 @@ return [
     'formula' => ['has' => 'Ersparnisse', 'spends' => 'Ausgaben im Monat'],
 
     'goal' => 'Wofür willst du deine Freiheit?',
-    'goal_sub' => 'Mit so vielen gesparten Monaten geht das ohne Lohn.',
+    'goal_sub' => 'Mit so vielen angesparten Monaten geht das ohne Lohn.',
     'goal_sub_hy' => 'Das geht dann ohne Lohn.',
     'goals' => ['job' => 'Eine bessere Arbeit suchen', 'travel' => 'Eine große Reise machen', 'study' => 'Noch einmal studieren', 'business' => 'Ein eigenes Geschäft eröffnen'],
 
@@ -37,7 +37,7 @@ return [
     'short' => 'Jeden Monat fehlen dir :zeds',
     'nothing' => 'Du gibst alles aus und sparst nichts',
     'need' => 'Für :months ohne Lohn brauchst du :zeds.',
-    'dare' => 'Die Aufgabe: Hab dieses Geld mit :age',
+    'dare' => 'Die Herausforderung: dieses Geld mit :age zu haben',
     'have_at' => 'Du hast dieses Geld mit :age',
     'made' => 'Geschafft!',
     'age' => ':year Jahren',
@@ -77,7 +77,7 @@ return [
     'boss_rule' => 'Mit Ersparnissen entscheidest du. Ohne entscheiden andere für dich.',
 
     'road' => 'Mit 30 hast du :months Freiheit',
-    'road_goal' => ['yes' => 'Dein Ziel waren :months: Du hattest sie mit :age.', 'no' => 'Dein Ziel sind :months: Du hast sie mit :age.', 'never' => 'Dein Ziel sind :months, und mit diesem Leben schaffst du es nicht.'],
+    'road_goal' => ['yes' => 'Dein Ziel waren :months: Du hattest sie mit :age.', 'no' => 'Dein Ziel sind :months: Du erreichst sie mit :age.', 'never' => 'Dein Ziel sind :months, und mit diesem Leben schaffst du es nicht.'],
     'road_change' => 'Mein Leben ändern',
     'events' => ['raise' => 'Mehr Lohn', 'guru' => 'Das Video', 'boss' => 'Der Chef'],
 

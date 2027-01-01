@@ -60,7 +60,7 @@ return [
 
     // was passiert ist (das Ende des Anrufs, fraud/lesson)
     'safe_title' => 'Gut erkannt!',
-    'safe_text' => 'Es war Betrug, und du hast richtig reagiert: Du bekommst einen Teilnahmepunkt.',
+    'safe_text' => 'Es war Betrug, und du hast richtig reagiert: Du bekommst einen Beteiligungspunkt.',
     'fell_title' => 'Es war Betrug',
     'fell_text' => 'Die Betrüger haben dir :amount abgenommen. Decke es innerhalb von 30 Tagen mit deinem Notgroschen oder einem Kredit, unter „:activity“.',
     'go_resolve' => 'Jetzt decken',
@@ -93,15 +93,15 @@ return [
         'bank_code' => 'Auflegen und selbst die Bank anrufen, unter ihrer offiziellen Nummer (:phone).',
         'safe_account' => 'Auflegen. Deine Bank bittet dich nie, dein Geld zu verschieben.',
         'tech_support' => 'Auflegen.',
-        'family' => 'Die alte Nummer anrufen oder etwas fragen, das nur diese Person weiß.',
-        'verify' => 'Nicht auf den Link drücken: als Betrug melden. Die Abteilung bittet dich nie, dein Konto zu bestätigen.',
+        'family' => 'Die gewohnte Nummer anrufen oder etwas fragen, das nur diese Person weiß.',
+        'verify' => 'Nicht auf den Link klicken, sondern als Betrug melden. Die Abteilung bittet dich nie, dein Konto zu bestätigen.',
         'refund' => 'Löschen und melden.',
         'prize' => 'Ignorieren.',
-        'parcel' => 'Nicht drücken: auf der offiziellen Website nachsehen.',
+        'parcel' => 'Nicht klicken, sondern auf der offiziellen Website nachsehen.',
         'job' => 'Nein sagen: Das heißt, Finanzagent zu werden, und das ist eine Straftat.',
     ],
     'slogan' => 'Stoppen, Hinterfragen, Schützen.',
-    'back' => 'Zurück zum Postfach',
+    'back' => 'Zurück zum Briefkasten',
 
     // die Hilfe der Bank (bank/bank-help)
     'bank_contact_title' => 'Die Telefonnummer der Universal Bank',

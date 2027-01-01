@@ -234,7 +234,7 @@ class CityReferendumsTest extends TestCase
         }
         // whoever voted no reads what would happen with a No first
         $this->actingAs($other)->get($url)->assertSee('You voted no.')->assertSeeInOrder([$text['no'][0], $text['yes'][0]]);
-        $this->actingAs($me)->get('/education/civic-chamber')->assertSee('You have voted.')->assertSee('January 1, 2027')->assertDontSee('class="rf-bar"', false);
+        $this->actingAs($me)->get('/education/civic-chamber')->assertSee('You have voted.')->assertSee('1 January 2027')->assertDontSee('class="rf-bar"', false);
 
         $this->vote($referendum, $me, 'no')->assertJson(['success' => false]);
         $this->assertSame('yes', ReferendumVote::where('student_id', $me->id)->sole()->vote);
@@ -331,7 +331,7 @@ class CityReferendumsTest extends TestCase
         $do('windows', 'out')->assertRedirect();
         $this->assertSame([Referendum::SKIPPED, 0, 0], [Referendum::sole()->state(), ReferendumVote::count(), AppNotification::where('type', 'vote_cast')->count()]);
         $this->assertNull(CityReferendums::openDue($class), 'it stays out');
-        $this->actingAs($student)->get('/education/civic-chamber')->assertDontSee('name="vote"', false)->assertSee('The next referendum opens on April 1, 2027.');
+        $this->actingAs($student)->get('/education/civic-chamber')->assertDontSee('name="vote"', false)->assertSee('The next referendum opens on 1 April 2027.');
 
         $do('windows', 'back')->assertRedirect();
         $this->assertSame(Referendum::OPEN, Referendum::sole()->state());

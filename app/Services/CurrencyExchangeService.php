@@ -74,10 +74,10 @@ class CurrencyExchangeService
         return in_array($code, self::NO_CENTS, true) ? 0 : 2;
     }
 
-    /** "94.96 USD" the way the student's language writes numbers. */
+    /** "94.96 USD", "100 USD" the way the student's language writes numbers. */
     public static function amount(float $amount, string $code): string
     {
-        return \App\Support\Money::number($amount, self::decimals($code)) . "\u{00A0}" . $code;
+        return \App\Support\Money::number($amount, fmod(round($amount, 2), 1) ? self::decimals($code) : 0) . "\u{00A0}" . $code;
     }
 
     /** The board: every currency, its rate now and at the start of the day (Zedville's time). */
@@ -115,7 +115,7 @@ class CurrencyExchangeService
     /** The bank line's text, in English like every line ("Currency exchange: 94.96 USD"). */
     public static function lineText(float $foreign, string $code): string
     {
-        return 'Currency exchange: ' . number_format($foreign, self::decimals($code)) . ' ' . $code;
+        return 'Currency exchange: ' . number_format($foreign, fmod(round($foreign, 2), 1) ? self::decimals($code) : 0) . ' ' . $code;
     }
 
     /** How long the rate the student confirmed holds, in seconds - like a real exchange office's quote. */

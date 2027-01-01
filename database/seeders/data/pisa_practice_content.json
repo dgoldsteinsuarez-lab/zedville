@@ -16,10 +16,10 @@
                         "Ƶ 11.20"
                     ],
                     "correct": 3,
-                    "explanation": "The TOTAL line adds up all the items: 2.40 + 1.10 + 3.20 + 4.50 = 11.20 zeds. Ƶ 20.00 is the note Kai paid with, not the cost."
+                    "explanation": "The TOTAL line adds up all the items: 2.40 + 1.10 + 3.20 + 4.50 = 11.20 zeds. Ƶ 20 is the note Kai paid with, not the cost."
                 },
                 {
-                    "question": "Kai paid with a Ƶ 20.00 note. How much change should he get back?",
+                    "question": "Kai paid with a Ƶ 20 note. How much change should he get back?",
                     "options": [
                         "Ƶ 9.20",
                         "Ƶ 8.80",
@@ -27,7 +27,7 @@
                         "Ƶ 7.80"
                     ],
                     "correct": 1,
-                    "explanation": "Change = money given - total cost = 20.00 - 11.20 = 8.80 zeds."
+                    "explanation": "Change = money given − total cost = 20 − 11.20 = 8.80 zeds."
                 },
                 {
                     "question": "Which item on the receipt cost the most?",
@@ -46,7 +46,7 @@
                         "You need it to enter the shop again",
                         "It gives you a discount next time",
                         "You can check you paid the right amount and return an item if needed",
-                        "It shows how much money is in your bank account"
+                        "It shows how much money is left in your bank account after you pay"
                     ],
                     "correct": 2,
                     "explanation": "A receipt is proof of what you bought and paid. You can check the shop charged you correctly, and you usually need it to return or exchange something."
@@ -56,7 +56,7 @@
         {
             "level": "Below Level 1",
             "title": "Lina's Week with 50 Zeds",
-            "description": "Lina has Ƶ 50 for the whole week. She must pay her school bus ticket (Ƶ 12) and her lunches (Ƶ 20). She would also like a new phone case (Ƶ 15) and a cinema ticket (Ƶ 9).",
+            "description": "Lina has Ƶ 50 for the whole week. She must pay for her school bus ticket (Ƶ 12) and her lunches (Ƶ 20). She would also like a new phone case (Ƶ 15) and a cinema ticket (Ƶ 9).",
             "image": null,
             "questions": [
                 {
@@ -71,7 +71,7 @@
                     "explanation": "A need is something you must have, like getting to school. The phone case, cinema and games are wants: nice to have, but not necessary."
                 },
                 {
-                    "question": "How much money does Lina have left after paying the bus ticket and her lunches?",
+                    "question": "How much money does Lina have left after paying for her bus ticket and her lunches?",
                     "options": [
                         "Ƶ 32",
                         "Ƶ 38",
@@ -79,29 +79,29 @@
                         "Ƶ 18"
                     ],
                     "correct": 3,
-                    "explanation": "Needs cost 12 + 20 = 32 zeds. 50 - 32 = 18 zeds left."
+                    "explanation": "Needs cost 12 + 20 = 32 zeds. 50 − 32 = 18 zeds left."
                 },
                 {
                     "question": "Can Lina buy both the phone case and the cinema ticket this week?",
                     "options": [
                         "No, together they cost Ƶ 24 and she only has Ƶ 18 left",
                         "Yes, she has enough",
-                        "Yes, if she skips the bus ticket",
+                        "Yes, if she skips the bus ticket, because it isn't a need",
                         "No, because cinema tickets are a need"
                     ],
                     "correct": 0,
-                    "explanation": "15 + 9 = 24 zeds, but after her needs she only has 18 zeds. Skipping the bus ticket would mean not getting to school - needs come first."
+                    "explanation": "15 + 9 = 24 zeds, but after her needs she only has 18 zeds. Skipping the bus ticket would mean not getting to school – needs come first."
                 },
                 {
                     "question": "What is a sensible choice for Lina?",
                     "options": [
-                        "Borrow money from a friend for both",
+                        "Borrow money from a friend and buy both this week",
                         "Skip lunch to buy both",
                         "Buy one of the wants now and save for the other",
                         "Spend everything on the first day"
                     ],
                     "correct": 2,
-                    "explanation": "Choosing one want now and saving for the other keeps Lina inside her money without giving up her needs or going into debt."
+                    "explanation": "Choosing one want now and saving for the other keeps Lina within her budget, without giving up her needs or going into debt."
                 }
             ]
         },
@@ -120,7 +120,7 @@
                         "They all cost the same"
                     ],
                     "correct": 1,
-                    "explanation": "7 single rides cost 7 x 2.50 = 17.50 zeds. A 10-ride card costs 20 zeds and the monthly pass 48 zeds, so single rides are cheapest."
+                    "explanation": "7 single rides cost 7 × 2.50 = 17.50 zeds. A 10-ride card costs 20 zeds and the monthly pass 48 zeds, so single rides are cheapest."
                 },
                 {
                     "question": "Sara takes the bus 40 times this month. Which ticket is the cheapest for her?",
@@ -131,7 +131,7 @@
                         "They all cost the same"
                     ],
                     "correct": 0,
-                    "explanation": "Single rides: 40 x 2.50 = 100 zeds. 10-ride cards: 4 x 20 = 80 zeds. The monthly pass is only 48 zeds."
+                    "explanation": "Single rides: 40 × 2.50 = 100 zeds. 10-ride cards: 4 × 20 = 80 zeds. The monthly pass is only 48 zeds."
                 },
                 {
                     "question": "How much does one ride cost when you use a 10-ride card?",
@@ -142,7 +142,7 @@
                         "Ƶ 20.00"
                     ],
                     "correct": 2,
-                    "explanation": "The card costs 20 zeds for 10 rides: 20 / 10 = 2 zeds per ride."
+                    "explanation": "The card costs 20 zeds for 10 rides: 20 ÷ 10 = 2 zeds per ride."
                 },
                 {
                     "question": "How much does Sara save with the monthly pass instead of paying for 40 single rides?",
@@ -153,7 +153,7 @@
                         "Ƶ 52"
                     ],
                     "correct": 3,
-                    "explanation": "40 single rides cost 100 zeds. The pass costs 48 zeds. 100 - 48 = 52 zeds saved."
+                    "explanation": "40 single rides cost 100 zeds. The pass costs 48 zeds. 100 − 48 = 52 zeds saved."
                 }
             ]
         },
@@ -172,7 +172,7 @@
                         "Ƶ 10.00"
                     ],
                     "correct": 1,
-                    "explanation": "10.00 zeds for 5 kg: 10 / 5 = 2.00 zeds per kg - cheaper than 2.40 loose."
+                    "explanation": "10 zeds for 5 kg: 10 ÷ 5 = 2 zeds per kg – cheaper than 2.40 loose."
                 },
                 {
                     "question": "Max needs 5 kg of tomatoes. How much does he save by buying the box instead of 5 kg loose?",
@@ -183,7 +183,7 @@
                         "Ƶ 12.00"
                     ],
                     "correct": 2,
-                    "explanation": "5 kg loose cost 5 x 2.40 = 12.00 zeds. The box costs 10.00 zeds. 12.00 - 10.00 = 2.00 zeds saved."
+                    "explanation": "5 kg loose cost 5 × 2.40 = 12 zeds. The box costs 10 zeds. 12 − 10 = 2 zeds saved."
                 },
                 {
                     "question": "Jonas needs only 1 kg of oranges and does not want to waste food. What is the best choice?",
@@ -191,7 +191,7 @@
                         "Buy the 3 kg bag because it is cheaper per kilo",
                         "Buy two 3 kg bags",
                         "Buy tomatoes instead",
-                        "Buy 1 kg loose for Ƶ 3.00"
+                        "Buy 1 kg loose for Ƶ 3"
                     ],
                     "correct": 3,
                     "explanation": "The bag is cheaper per kilo, but Jonas would pay 7.50 zeds and throw away fruit he does not need. A lower price per kilo only helps if you use everything."
@@ -205,7 +205,7 @@
                         "Ƶ 4.50"
                     ],
                     "correct": 0,
-                    "explanation": "Bag: 7.50 / 3 = 2.50 zeds per kg. Loose: 3.00 zeds per kg. 3.00 - 2.50 = 0.50 zeds cheaper per kg."
+                    "explanation": "Bag: 7.50 ÷ 3 = 2.50 zeds per kg. Loose: 3 zeds per kg. 3 − 2.50 = 0.50 zeds cheaper per kg."
                 }
             ]
         },
@@ -218,13 +218,13 @@
                 {
                     "question": "How much money is paid into Nora's bank account for May?",
                     "options": [
-                        "Ƶ 1,800.00",
-                        "Ƶ 432.00",
-                        "Ƶ 2,232.00",
-                        "Ƶ 1,368.00"
+                        "Ƶ 1,800",
+                        "Ƶ 432",
+                        "Ƶ 2,232",
+                        "Ƶ 1,368"
                     ],
                     "correct": 3,
-                    "explanation": "The money paid into the account is the NET PAY: gross pay minus all deductions, 1,800 - 432 = 1,368 zeds."
+                    "explanation": "The money paid into the account is the NET PAY: gross pay minus all deductions, 1,800 − 432 = 1,368 zeds."
                 },
                 {
                     "question": "Which of these is a deduction from Nora's pay?",
@@ -246,7 +246,7 @@
                         "27%"
                     ],
                     "correct": 0,
-                    "explanation": "270 / 1,800 = 0.15, which is 15%."
+                    "explanation": "270 ÷ 1,800 = 0.15, which is 15%."
                 },
                 {
                     "question": "Next month Nora's gross pay rises to Ƶ 2,000 and her deductions stay at the same share of her pay (24%). What will her net pay be?",
@@ -257,7 +257,7 @@
                         "Ƶ 1,368"
                     ],
                     "correct": 1,
-                    "explanation": "Deductions are 432 / 1,800 = 24% of gross. 24% of 2,000 = 480. Net pay = 2,000 - 480 = 1,520 zeds."
+                    "explanation": "Deductions are 432 ÷ 1,800 = 24% of gross. 24% of 2,000 = 480. Net pay = 2,000 − 480 = 1,520 zeds."
                 }
             ]
         },
@@ -276,7 +276,7 @@
                         "Ƶ 28"
                     ],
                     "correct": 2,
-                    "explanation": "Basic includes 2 GB, so Mia needs 3 extra GB: 3 x 4 = 12 zeds. 8 + 12 = 20 zeds per month."
+                    "explanation": "Basic includes 2 GB, so Mia needs 3 extra GB: 3 × 4 = 12 zeds. 8 + 12 = 20 zeds per month."
                 },
                 {
                     "question": "Which plan is the cheapest for Mia (5 GB per month)?",
@@ -309,7 +309,7 @@
                         "Ƶ 336"
                     ],
                     "correct": 3,
-                    "explanation": "14 zeds x 24 months = 336 zeds. Always look at the total cost of a contract, not just the monthly price."
+                    "explanation": "14 zeds × 24 months = 336 zeds. Always look at the total cost of a contract, not just the monthly price."
                 }
             ]
         },
@@ -350,18 +350,18 @@
                         "10 months"
                     ],
                     "correct": 1,
-                    "explanation": "She still needs 360 - 220 = 140 zeds. 140 / 35 = 4 months."
+                    "explanation": "She still needs 360 − 220 = 140 zeds. 140 ÷ 35 = 4 months."
                 },
                 {
                     "question": "About how much did Elif save on average per month?",
                     "options": [
-                        "Ƶ 30.00",
-                        "Ƶ 40.00",
-                        "Ƶ 45.00",
-                        "Ƶ 36.67"
+                        "Ƶ 30",
+                        "Ƶ 40",
+                        "Ƶ 45",
+                        "Ƶ 37"
                     ],
                     "correct": 3,
-                    "explanation": "Average = total / number of months = 220 / 6 ≈ 36.67 zeds."
+                    "explanation": "Average = total ÷ number of months = 220 ÷ 6 ≈ 37 zeds."
                 }
             ]
         },
@@ -374,7 +374,7 @@
                 {
                     "question": "What is the safest thing for Lucas to do?",
                     "options": [
-                        "Click the button quickly so the account is not closed",
+                        "Click the button quickly so the account is not closed, and check it later",
                         "Reply with his card number but not his PIN",
                         "Not click anything and contact his bank through its official app or phone number",
                         "Forward the e-mail to his friends to ask them"
@@ -407,7 +407,7 @@
                 {
                     "question": "Lucas already typed his card number on the page. What should he do first?",
                     "options": [
-                        "Wait to see if money disappears",
+                        "Wait a few days to see if any money disappears",
                         "Delete the e-mail and forget it",
                         "Change his e-mail password only",
                         "Call his bank straight away to block the card"
@@ -443,7 +443,7 @@
                         "Ƶ 31"
                     ],
                     "correct": 2,
-                    "explanation": "The price went from 20 to 31 zeds: a gain of 11 zeds per share. 10 shares x 11 = 110 zeds."
+                    "explanation": "The price went from 20 to 31 zeds: a gain of 11 zeds per share. 10 shares × 11 = 110 zeds."
                 },
                 {
                     "question": "By what percentage did the share price change from January to December?",
@@ -454,7 +454,7 @@
                         "180%"
                     ],
                     "correct": 1,
-                    "explanation": "Change = 36 - 20 = 16 zeds. 16 / 20 = 0.8 = 80%."
+                    "explanation": "Change = 36 − 20 = 16 zeds. 16 ÷ 20 = 0.8 = 80%."
                 },
                 {
                     "question": "Which statement is TRUE?",
@@ -465,7 +465,7 @@
                         "The price fell in some months, so share prices can go down as well as up"
                     ],
                     "correct": 3,
-                    "explanation": "The line goes down in March, June, July and October. Past rises never guarantee future rises - that is the risk of investing."
+                    "explanation": "The line goes down in March, June, July and October. Past rises never guarantee future rises – that is the risk of investing."
                 }
             ]
         },
@@ -495,7 +495,7 @@
                         "Ƶ 180"
                     ],
                     "correct": 1,
-                    "explanation": "Ana pays the excess, the first 150 zeds. The insurer pays the rest: 600 - 150 = 450 zeds."
+                    "explanation": "Ana pays the excess, the first 150 zeds. The insurer pays the rest: 600 − 150 = 450 zeds."
                 },
                 {
                     "question": "Why do younger riders pay a higher premium?",
@@ -503,7 +503,7 @@
                         "They have more money",
                         "The law says so",
                         "The insurer expects them to have more accidents",
-                        "Their scooters are more expensive"
+                        "Their scooters are more expensive to repair"
                     ],
                     "correct": 2,
                     "explanation": "Premiums follow risk. If a group is expected to claim more often, the insurer charges that group more."
@@ -517,7 +517,7 @@
                         "Ƶ 378"
                     ],
                     "correct": 3,
-                    "explanation": "With no claim he gets 10% off: 10% of 420 = 42. 420 - 42 = 378 zeds."
+                    "explanation": "With no claim he gets 10% off: 10% of 420 = 42. 420 − 42 = 378 zeds."
                 }
             ]
         },
@@ -536,7 +536,7 @@
                         "Ƶ 1,440"
                     ],
                     "correct": 0,
-                    "explanation": "12% of 6,000 = 0.12 x 6,000 = 720 zeds per year."
+                    "explanation": "12% of 6,000 = 0.12 × 6,000 = 720 zeds per year."
                 },
                 {
                     "question": "What is the total cost of the new offer over the 2 years (interest plus the fee)?",
@@ -554,17 +554,17 @@
                     "options": [
                         "Ƶ 300",
                         "Ƶ 480",
-                        "Nothing - it costs more",
+                        "Nothing – it costs more",
                         "Ƶ 180"
                     ],
                     "correct": 3,
-                    "explanation": "Current loan: 2 x 720 = 1,440 zeds. New offer: 1,260 zeds. 1,440 - 1,260 = 180 zeds saved - much less than the 4% rate difference suggests, because of the fee."
+                    "explanation": "Current loan: 2 × 720 = 1,440 zeds. New offer: 1,260 zeds. 1,440 − 1,260 = 180 zeds saved – much less than the difference of 4 percentage points suggests, because of the fee."
                 },
                 {
                     "question": "What else should Tom check before switching?",
                     "options": [
                         "The colour of the new bank's logo",
-                        "How many customers the new bank has",
+                        "How many customers the new bank has, because a big bank is always cheaper",
                         "Whether his current bank charges a penalty for paying the loan back early",
                         "Nothing, the interest rate is all that matters"
                     ],
@@ -588,7 +588,7 @@
                         "Ƶ 3,600"
                     ],
                     "correct": 3,
-                    "explanation": "The first 12,000 is tax-free. The next 18,000 (30,000 - 12,000) is taxed at 20%: 0.2 x 18,000 = 3,600 zeds."
+                    "explanation": "The first 12,000 is tax-free. The next 18,000 (30,000 − 12,000) is taxed at 20%: 0.2 × 18,000 = 3,600 zeds."
                 },
                 {
                     "question": "Clara earns Ƶ 50,000 a year. How much income tax does she pay?",
@@ -610,10 +610,10 @@
                         "About 25%"
                     ],
                     "correct": 0,
-                    "explanation": "9,100 / 50,000 = 0.182, about 18% - much lower than her top rate of 35%."
+                    "explanation": "9,100 ÷ 50,000 = 0.182, about 18% – much lower than her top rate of 35%."
                 },
                 {
-                    "question": "Clara gets a raise of Ƶ 1,000. How much more income tax will she pay?",
+                    "question": "Clara gets a pay rise of Ƶ 1,000. How much more income tax will she pay?",
                     "options": [
                         "Ƶ 182",
                         "Ƶ 200",
@@ -621,7 +621,7 @@
                         "All her income is now taxed at a higher rate"
                     ],
                     "correct": 2,
-                    "explanation": "The extra 1,000 falls in the top band, so only that 1,000 is taxed at 35%: 350 zeds. A raise never makes you lose money because of a higher band."
+                    "explanation": "The extra 1,000 falls in the top band, so only that 1,000 is taxed at 35%: 350 zeds. A pay rise never makes you lose money because of a higher band."
                 }
             ]
         },
@@ -652,7 +652,7 @@
                         "Ƶ 87.40"
                     ],
                     "correct": 2,
-                    "explanation": "The line \"Delivery (fixed)\" shows Ƶ 6.00. Ƶ 7.40 is the tax."
+                    "explanation": "The line \"Delivery (fixed)\" shows Ƶ 6. Ƶ 7.40 is the tax."
                 },
                 {
                     "question": "By which date must Mia pay?",
@@ -697,12 +697,12 @@
                     "explanation": "You need a home and food to live. Garden chairs, a bigger TV and streaming are nice to have."
                 },
                 {
-                    "question": "They have money left after the needs. What is the wisest plan?",
+                    "question": "They have money left after paying for their needs. What is the wisest plan?",
                     "options": [
                         "Buy everything on the list today",
                         "Borrow money to buy the TV",
                         "Keep some money for the rest of the month and choose one want",
-                        "Spend it all before the next pay day"
+                        "Spend it all before the next pay day, because prices keep going up"
                     ],
                     "correct": 2,
                     "explanation": "With no savings, keeping a cushion protects them from surprises. One want can be bought if money is left."
@@ -720,7 +720,7 @@
                     "question": "What should Elena do with her PIN?",
                     "options": [
                         "Learn it by heart",
-                        "Write it on a paper and keep it in her wallet",
+                        "Write it on a piece of paper and keep it in her wallet",
                         "Tell it to her best friends",
                         "Write it on the back of the card"
                     ],
@@ -761,13 +761,13 @@
                 {
                     "question": "Who is legally responsible for paying the bill?",
                     "options": [
-                        "Theo, because he uses the phone",
+                        "Theo, because he is the one who uses the phone",
                         "Theo's father, because he signed the contract",
                         "The phone shop",
                         "Nobody, because Theo is young"
                     ],
                     "correct": 1,
-                    "explanation": "The person who signs a contract must keep it. Theo's promise is between him and his father, not with the phone company."
+                    "explanation": "The person who signs a contract must do what it says. Theo's promise is between him and his father, not with the phone company."
                 },
                 {
                     "question": "Is this statement true or false? \"The phone shop must pay the bill if Theo and his father do not.\"",
@@ -802,7 +802,7 @@
                         "She gave too little money",
                         "Animal charities are not allowed",
                         "She gave her card details to a caller she did not know",
-                        "She paid by card instead of cash"
+                        "She paid by card instead of taking cash to the charity"
                     ],
                     "correct": 2,
                     "explanation": "The caller may not be a real charity, and with her card number and the 3 security numbers they can take more money later."
@@ -823,7 +823,7 @@
                     "options": [
                         "Nothing, it was only a donation",
                         "Call her bank to block the card and watch her statement",
-                        "Call the number back and ask for a receipt",
+                        "Call the number back and ask for a receipt for the donation",
                         "Share the number with her friends"
                     ],
                     "correct": 1,
@@ -889,7 +889,7 @@
                         "Ƶ 180"
                     ],
                     "correct": 3,
-                    "explanation": "3 evenings x 5 hours x Ƶ 8 = Ƶ 120. Plus Ƶ 60 tips = Ƶ 180."
+                    "explanation": "3 evenings × 5 hours × Ƶ 8 = Ƶ 120. Plus Ƶ 60 tips = Ƶ 180."
                 },
                 {
                     "question": "How much does he save each week?",
@@ -900,7 +900,7 @@
                         "Ƶ 180"
                     ],
                     "correct": 2,
-                    "explanation": "He saves half: 180 / 2 = Ƶ 90."
+                    "explanation": "He saves half: 180 ÷ 2 = Ƶ 90."
                 },
                 {
                     "question": "Mateo wants to save Ƶ 720 for a holiday. How many weeks will it take?",
@@ -911,7 +911,7 @@
                         "12 weeks"
                     ],
                     "correct": 0,
-                    "explanation": "720 / 90 = 8 weeks."
+                    "explanation": "720 ÷ 90 = 8 weeks."
                 }
             ]
         },
@@ -928,7 +928,7 @@
                         "You can never run out of credit",
                         "You cannot spend more than you put in, so there are no surprise bills",
                         "Calls are always free",
-                        "You get a new phone every month"
+                        "The longer you talk, the less you pay for each minute of your calls"
                     ],
                     "correct": 1,
                     "explanation": "With top-up credit your spending is limited to what you paid in advance, which makes budgeting easier."
@@ -942,12 +942,12 @@
                         "Vox"
                     ],
                     "correct": 0,
-                    "explanation": "TalkNow: 18 + 1,250 x 0.20 = 268. ZedCall: 18 + 1,250 x 0.18 = 243. Ringo: 25 + 1,150 x 0.22 = 278. Vox: 25 + 1,300 x 0.18 = 259. ZedCall is cheapest. Texts barely matter for Max."
+                    "explanation": "TalkNow: 18 + 1,250 × 0.20 = 268. ZedCall: 18 + 1,250 × 0.18 = 243. Ringo: 25 + 1,150 × 0.22 = 278. Vox: 25 + 1,300 × 0.18 = 259. ZedCall is cheapest. Texts barely matter for Max."
                 },
                 {
                     "question": "Which details matter MOST for Max?",
                     "options": [
-                        "Price per text and free texts",
+                        "Monthly fee, price per text and free texts",
                         "Monthly fee, price per minute and free minutes",
                         "Only the monthly fee",
                         "Only the number of free texts"
@@ -995,7 +995,7 @@
                         "Ƶ 1,500"
                     ],
                     "correct": 1,
-                    "explanation": "Total paid back 1,650 - 1,500 borrowed = Ƶ 150 of interest."
+                    "explanation": "He pays back 1,650 and borrowed 1,500: 1,650 − 1,500 = Ƶ 150 of interest."
                 }
             ]
         },
@@ -1015,7 +1015,7 @@
                         "Ƶ 320"
                     ],
                     "correct": 0,
-                    "explanation": "There are 4 transfer fees of Ƶ 1.20: 4 x 1.20 = Ƶ 4.80. The fees are listed one by one, not as a total."
+                    "explanation": "There are 4 transfer fees of Ƶ 1.20: 4 × 1.20 = Ƶ 4.80. The fees are listed one by one, not as a total."
                 },
                 {
                     "question": "How much did Mr Ruiz earn in wages in March?",
@@ -1026,7 +1026,7 @@
                         "Ƶ 2,440"
                     ],
                     "correct": 3,
-                    "explanation": "Four wage payments of Ƶ 610: 4 x 610 = Ƶ 2,440."
+                    "explanation": "Four wage payments of Ƶ 610: 4 × 610 = Ƶ 2,440."
                 },
                 {
                     "question": "What does the \"Interest\" line on 31 March mean?",
@@ -1034,7 +1034,7 @@
                         "The bank took Ƶ 3.40 as a fee",
                         "Mr Ruiz paid his rent",
                         "The bank paid Mr Ruiz Ƶ 3.40 for keeping money in the account",
-                        "Ana sent money back"
+                        "Mr Ruiz paid Ƶ 3.40 because his account went below zero"
                     ],
                     "correct": 2,
                     "explanation": "It is in the \"In\" column: the bank paid interest on his balance."
@@ -1057,7 +1057,7 @@
                         "Ƶ 25"
                     ],
                     "correct": 0,
-                    "explanation": "The small print says a new pack arrives (and is paid) every day: 7 x 2 = Ƶ 14. 25 - 14 = Ƶ 11."
+                    "explanation": "The small print says a new pack arrives (and is paid) every day: 7 × 2 = Ƶ 14. 25 − 14 = Ƶ 11."
                 },
                 {
                     "question": "If Lina had texted STOP straight after the first pack, how much would the \"Ƶ 2\" offer have cost her?",
@@ -1068,7 +1068,7 @@
                         "Nothing"
                     ],
                     "correct": 1,
-                    "explanation": "First pack Ƶ 2 + cancelling Ƶ 4 = Ƶ 6 - three times the advertised price."
+                    "explanation": "First pack Ƶ 2 + cancelling Ƶ 4 = Ƶ 6 – three times the advertised price."
                 },
                 {
                     "question": "What is the most important lesson from this advert?",
@@ -1094,9 +1094,9 @@
                     "question": "What could Kai have done to make his payment safer?",
                     "options": [
                         "Save his card details on the café computer",
-                        "Use the café computer but shout his card number",
+                        "Use the café computer when there is nobody else in the room",
                         "Use his own device at home instead of a public computer",
-                        "Pay faster"
+                        "Type his card details more quickly"
                     ],
                     "correct": 2,
                     "explanation": "Public computers can record what you type. Your own device on a private connection is much safer."
@@ -1104,13 +1104,13 @@
                 {
                     "question": "Which sign shows that the shop's payment page is more likely to be secure?",
                     "options": [
-                        "The address starts with https and shows a lock",
+                        "The address starts with https and shows a padlock",
                         "The page has many colours",
                         "The page asks for the PIN",
-                        "The page has a countdown timer"
+                        "The page says “100% secure” next to the pay button"
                     ],
                     "correct": 0,
-                    "explanation": "https and the lock mean the connection is encrypted. An online shop never needs your PIN."
+                    "explanation": "https and the padlock mean that the connection is encrypted. Anyone can write “100% secure” on a page, and an online shop never needs your PIN."
                 },
                 {
                     "question": "Which payment method protects Kai's bank details best?",
@@ -1141,7 +1141,7 @@
                         "Ƶ 28"
                     ],
                     "correct": 3,
-                    "explanation": "Membership Ƶ 18. School trips are under 45 minutes, so free. Two rides of 91+ minutes: 2 x 5 = Ƶ 10. Total Ƶ 28."
+                    "explanation": "Membership Ƶ 18. School trips are under 45 minutes, so free. Two rides of 91+ minutes: 2 × 5 = Ƶ 10. Total Ƶ 28."
                 },
                 {
                     "question": "Which part of the price is a fixed cost for Julia?",
@@ -1183,7 +1183,7 @@
                         "Ƶ 87.40"
                     ],
                     "correct": 0,
-                    "explanation": "Total before tax: 74 - 25 = 49. New tax: 10% of 49 = 4.90. Delivery stays 6. Total: 49 + 4.90 + 6 = Ƶ 59.90. If you kept the old tax (7.40) you got 62.40 - the tax must change too."
+                    "explanation": "Total before tax: 74 − 25 = 49. New tax: 10% of 49 = 4.90. Delivery stays 6. Total: 49 + 4.90 + 6 = Ƶ 59.90. If you kept the old tax (7.40) you got 62.40 – the tax must change too."
                 },
                 {
                     "question": "Why is Ƶ 62.40 NOT the right new total?",
@@ -1191,7 +1191,7 @@
                         "Delivery should be removed",
                         "Hoodies have no tax",
                         "The tax was calculated on the old amount and must be recalculated",
-                        "The socks were also wrong"
+                        "The socks were also wrong, so their price must be taken off too"
                     ],
                     "correct": 2,
                     "explanation": "Tax is 10% of the goods. Fewer goods means less tax: 4.90 instead of 7.40."
@@ -1205,7 +1205,7 @@
                         "Ƶ 6.00"
                     ],
                     "correct": 1,
-                    "explanation": "87.40 - 59.90 = Ƶ 27.50: the hoodie (25) plus its tax (2.50). Always check invoices against what you received."
+                    "explanation": "87.40 − 59.90 = Ƶ 27.50: the hoodie (25) plus its tax (2.50). Always check invoices against what you received."
                 }
             ]
         },
@@ -1225,15 +1225,15 @@
                         "Ƶ 2,189.10"
                     ],
                     "correct": 2,
-                    "explanation": "Start from the March closing balance 2,269.10 + 610 - 80 - 1.20 (the transfer fee) = Ƶ 2,797.90. Forgetting the fee gives 2,799.10."
+                    "explanation": "Start from the March closing balance 2,269.10 + 610 − 80 − 1.20 (the transfer fee) = Ƶ 2,797.90. Forgetting the fee gives 2,799.10."
                 },
                 {
                     "question": "Mr Ruiz wants to avoid most of the transfer fees. What would save the most?",
                     "options": [
                         "Send Ƶ 320 once a month instead of Ƶ 80 every week",
                         "Send Ƶ 40 twice a week",
-                        "Send the money in cash by post",
-                        "Ask the bank to show the fee in another colour"
+                        "Make the transfers from another branch of the same bank",
+                        "Make the transfers at the weekend, not during the week"
                     ],
                     "correct": 0,
                     "explanation": "One monthly transfer costs one fee (Ƶ 1.20) instead of four (Ƶ 4.80): about Ƶ 43 saved per year."
@@ -1255,16 +1255,16 @@
             "level": "Level 5",
             "title": "Monthly or Yearly Membership?",
             "image": "pisa_zedride_bill.svg",
-            "description": "Leo uses ZedRide with a monthly membership. This is his bill for May. (Prices: membership Ƶ 18 per month or Ƶ 160 per year; rides up to 45 minutes free; 46-90 minutes Ƶ 3; 91 minutes or more Ƶ 5.)",
+            "description": "Leo uses ZedRide with a monthly membership. This is his bill for May. (Monthly membership: Ƶ 18, with rides up to 45 minutes free, Ƶ 3 for 46 to 90 minutes and Ƶ 5 for 91 minutes or more. Yearly membership: Ƶ 160, all rides included.)",
             "adapted_from": "ZCycle Q2-Q4 (PISA 2018, Level 4-5)",
             "questions": [
                 {
                     "question": "Which line on Leo's bill is wrong?",
                     "options": [
-                        "Monthly membership - 18",
-                        "Rides up to 45 minutes - 12",
-                        "Rides of 46 to 90 minutes - 0",
-                        "Rides of 91 minutes or more - 10"
+                        "Monthly membership: 18",
+                        "Rides up to 45 minutes: 12",
+                        "Rides of 46 to 90 minutes: 0",
+                        "Rides of 91 minutes or more: 10"
                     ],
                     "correct": 1,
                     "explanation": "Rides up to 45 minutes are free for monthly members, so that line should be 0, not 12."
@@ -1289,7 +1289,7 @@
                         "They cost the same"
                     ],
                     "correct": 1,
-                    "explanation": "Monthly: 6 x 28 = Ƶ 168. Yearly: Ƶ 160, long rides included. Yearly is Ƶ 8 cheaper, even though Leo only rides for 6 months."
+                    "explanation": "Monthly: 6 × 28 = Ƶ 168. Yearly: Ƶ 160, long rides included. Yearly is Ƶ 8 cheaper, even though Leo only rides for 6 months."
                 }
             ]
         },
@@ -1322,7 +1322,7 @@
                         "Balance: Ƶ 23.80"
                     ],
                     "correct": 0,
-                    "explanation": "A plus sign (+) means money in, and a minus sign (−) means money out. Dad's transfer of Ƶ 20.00 came in; the two phone payments went out."
+                    "explanation": "A plus sign (+) means money in, and a minus sign (−) means money out. Dad's transfer of Ƶ 20 came in; the two phone payments went out."
                 },
                 {
                     "question": "When Amara pays with her phone, where does the money come from?",
@@ -1336,7 +1336,7 @@
                     "explanation": "Paying with a phone works like paying with a debit card: the money comes straight out of her bank account, and her balance goes down."
                 },
                 {
-                    "question": "Amara wants a T-shirt of her favourite band for Ƶ 25.00. Can she pay for it with her phone now?",
+                    "question": "Amara wants a T-shirt of her favourite band for Ƶ 25. Can she pay for it with her phone now?",
                     "options": [
                         "Yes: a phone can pay even with no money",
                         "No: there is only Ƶ 23.80 in her account",
@@ -1344,7 +1344,7 @@
                         "No: a phone can only pay for food"
                     ],
                     "correct": 1,
-                    "explanation": "A phone payment uses the money in her account, so she can only spend what is there. Ƶ 25.00 is more than her balance of Ƶ 23.80."
+                    "explanation": "A phone payment uses the money in her account, so she can only spend what is there. Ƶ 25 is more than her balance of Ƶ 23.80."
                 }
             ]
         },
@@ -1360,13 +1360,13 @@
                 {
                     "question": "How much cheaper is the second-hand bike helmet than a new one?",
                     "options": [
-                        "Ƶ 10.00",
-                        "Ƶ 20.00",
-                        "Ƶ 30.00",
-                        "Ƶ 40.00"
+                        "Ƶ 10",
+                        "Ƶ 20",
+                        "Ƶ 30",
+                        "Ƶ 40"
                     ],
                     "correct": 1,
-                    "explanation": "New price − second-hand price: Ƶ 30.00 − Ƶ 10.00 = Ƶ 20.00 cheaper."
+                    "explanation": "New price − second-hand price: Ƶ 30 − Ƶ 10 = Ƶ 20 cheaper."
                 },
                 {
                     "question": "Yusuf has Ƶ 15. Which of these can he buy?",
@@ -1377,24 +1377,24 @@
                         "The second-hand football boots"
                     ],
                     "correct": 3,
-                    "explanation": "The second-hand football boots cost Ƶ 14.00, less than his Ƶ 15. A new calculator costs Ƶ 20.00, the second-hand helmet and backpack Ƶ 22.00 together, and a new helmet Ƶ 30.00: all more than he has."
+                    "explanation": "The second-hand football boots cost Ƶ 14, less than his Ƶ 15. A new calculator costs Ƶ 20, the second-hand helmet and backpack Ƶ 22 together, and a new helmet Ƶ 30: all more than he has."
                 },
                 {
                     "question": "Yusuf buys the second-hand football boots. How much money does he have left?",
                     "options": [
-                        "Ƶ 1.00",
-                        "Ƶ 14.00",
-                        "Ƶ 29.00",
-                        "Ƶ 35.00"
+                        "Ƶ 1",
+                        "Ƶ 14",
+                        "Ƶ 29",
+                        "Ƶ 35"
                     ],
                     "correct": 0,
-                    "explanation": "What is left = what he had − what he paid: Ƶ 15.00 − Ƶ 14.00 = Ƶ 1.00."
+                    "explanation": "What is left = what he had − what he paid: Ƶ 15 − Ƶ 14 = Ƶ 1."
                 },
                 {
                     "question": "Buying second-hand is also good for the environment. Why?",
                     "options": [
                         "Second-hand things never break",
-                        "Because second-hand things are cheaper",
+                        "Second-hand things are cheaper",
                         "Things are used again, so fewer new ones are made",
                         "Second-hand things are always better than new ones"
                     ],
@@ -1443,7 +1443,7 @@
                         "Ƶ 6.05"
                     ],
                     "correct": 2,
-                    "explanation": "Take the extra juice off the total: Ƶ 9.95 − Ƶ 1.95 = Ƶ 8.00."
+                    "explanation": "Take the extra juice off the total: Ƶ 9.95 − Ƶ 1.95 = Ƶ 8."
                 },
                 {
                     "question": "What should Rania do?",
@@ -1495,7 +1495,7 @@
                         "Yes: it pays for everything Kenji owns",
                         "No: it does not pay for things stolen in the street",
                         "Yes: he pays Ƶ 8 every month",
-                        "No: insurance never pays for bikes"
+                        "No: home insurance never pays for a bike, wherever it is"
                     ],
                     "correct": 1,
                     "explanation": "The picture says that the home insurance does not pay for things stolen in the street. It pays only for things stolen from his home or his locked storeroom."
@@ -1545,7 +1545,7 @@
                     "explanation": "ZedStyle costs Ƶ 59.85 with delivery, and MegaZed Ƶ 57.50 with free delivery. Compare the totals you will pay, not only the prices."
                 },
                 {
-                    "question": "Priya buys the jacket from MegaZed. It arrives on 5 March, and she doesn't like it. Until which date can she still send it back?",
+                    "question": "Priya buys the jacket from MegaZed. It arrives on 5 March, and she doesn't like it. What is the last day she can send it back?",
                     "options": [
                         "19 March",
                         "14 March",
@@ -1627,7 +1627,7 @@
             "level": "Level 2",
             "title": "Paying with a Phone App",
             "image": "pisa_b_phone_app.svg",
-            "description": "Omar uses ZedPay, an app to pay and send money with his phone. ZedPay is linked to his current account at Universal Bank. Yesterday he paid the pizza dinner for himself and three friends. This is his ZedPay screen today.",
+            "description": "Omar uses ZedPay, an app to pay and send money with his phone. ZedPay is linked to his current account at Universal Bank. Yesterday he paid for a pizza dinner for himself and three friends. This is his ZedPay screen today.",
             "adapted_from": "Original, PISA 2022 framework: money and transactions (paying and sending money with a phone) and financial landscape (scams)",
             "source_url": "https://www.oecd.org/en/publications/pisa-2022-assessment-and-analytical-framework_dfe0bf9c-en.html",
             "taught_in": "Paying by phone takes the money straight from your current account: Rookie DB module task_8 Paying Your Bills ('paying with a debit card or phone; the money comes straight out of your bank account'); Library lib_junior_1 (the debit card pays from the same account). Price ÷ number = the share of one: FinHero task_19 Which is cheaper? ('Divide the price by the amount'). Strangers who ask for money in a hurry: Library lib_int_8 Spotting Frauds; Intermediate Log In month 4 (the 'Hi Mum' call). Money you send is very hard to get back: Library lib_int_13. Not taught: payment requests in phone apps (see Gaps).",
@@ -1657,24 +1657,24 @@
                 {
                     "question": "Omar has a payment request on his screen. What happens if he presses Accept?",
                     "options": [
-                        "Ƶ 40 leave his account and go to the stranger",
+                        "Ƶ 40 leaves his account and goes to the stranger",
                         "Omar receives Ƶ 40 from the stranger",
                         "ZedPay pays the stranger with its own money",
                         "Nothing: a request can't take money from him"
                     ],
                     "correct": 0,
-                    "explanation": "A payment request asks Omar to pay. If he accepts it, Ƶ 40 leave his current account at once, and that money is very hard to get back."
+                    "explanation": "A payment request asks Omar to pay. If he accepts it, Ƶ 40 leaves his current account at once, and that money is very hard to get back."
                 },
                 {
                     "question": "What should Omar do with the request?",
                     "options": [
                         "Accept it: the person said sorry, so it must be true",
                         "Accept it, and ask his bank to check it later",
-                        "Decline it: no Ƶ 40 has come into his account",
+                        "Decline it: he hasn't received Ƶ 40 from anybody",
                         "Send his card number so that they can check"
                     ],
                     "correct": 2,
-                    "explanation": "His movements show no Ƶ 40 coming in, only money going out. Asking you to 'send back' money that never arrived is a common scam."
+                    "explanation": "His transactions show no Ƶ 40 coming in, only money going out. Asking you to 'send back' money that never arrived is a common scam."
                 }
             ]
         },
@@ -1754,7 +1754,7 @@
                     "explanation": "The fee is 5% of 180: 0.05 × 180 = 9 zeds. The buyer pays 180 + 9 = 189 zeds, and Nadia gets her 180."
                 },
                 {
-                    "question": "Why may refusing Max's offer be a good financial decision for Nadia?",
+                    "question": "Why might refusing Max's offer be a good financial decision for Nadia?",
                     "options": [
                         "ReZell would take a fee from the extra Ƶ 40",
                         "Bank transfers take several weeks to arrive",
@@ -1773,7 +1773,7 @@
                         "He writes to her through ReZell's messages"
                     ],
                     "correct": 0,
-                    "explanation": "A buyer who offers more than you ask and wants to leave the website's payment is a typical scam. Keep every message and every payment inside the website."
+                    "explanation": "When a buyer offers more than you ask and wants to pay outside the website, it is usually a scam. Keep every message and every payment inside the website."
                 },
                 {
                     "question": "The same console costs Ƶ 300 new. What percentage of the new price does a buyer save by buying Nadia's console for Ƶ 180?",
@@ -1916,7 +1916,7 @@
                         "A: Ƶ 3,360, B: Ƶ 2,160"
                     ],
                     "correct": 1,
-                    "explanation": "Electricity a year: A 240 × 0.25 = 60 zeds, B 120 × 0.25 = 30 zeds. Over 12 years: A 480 + 12 × 60 = 1,200 and B 720 + 12 × 30 = 1,080, so B is dearer to buy but cheaper in total, and using half the electricity is also better for the environment."
+                    "explanation": "Electricity a year: A 240 × 0.25 = 60 zeds, B 120 × 0.25 = 30 zeds. Over 12 years: A 480 + 12 × 60 = 1,200 and B 720 + 12 × 30 = 1,080, so B is more expensive to buy but cheaper in total, and using half the electricity is also better for the environment."
                 },
                 {
                     "question": "After how many years has fridge B saved enough on electricity to make up for its higher price?",
@@ -1938,7 +1938,7 @@
                         "Fridge A becomes cheaper over 12 years"
                     ],
                     "correct": 0,
-                    "explanation": "B's yearly saving grows to 120 × 0.30 = 36 zeds, so 240 ÷ 36 ≈ 6.7 years. The dearer electricity is, the sooner an efficient appliance pays for itself."
+                    "explanation": "B's yearly saving grows to 120 × 0.30 = 36 zeds, so 240 ÷ 36 ≈ 6.7 years. The more expensive electricity is, the sooner an efficient appliance pays for itself."
                 },
                 {
                     "question": "Leila's friend Dario will live in his rented room for only 4 more years and will leave the fridge there. With electricity at Ƶ 0.25 per kWh, which fridge costs him less over those 4 years?",

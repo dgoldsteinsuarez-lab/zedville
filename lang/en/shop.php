@@ -11,8 +11,8 @@ return [
         'vegan' => 'Vegan',
     ],
     'supermarket' => 'Supermarket',
-    'secure_supermarket' => 'Secure Student Supermarket',
-    'shopping_portal' => 'Secure Student Shopping Portal',
+    'secure_supermarket' => 'Put your food in the cart and pay with your PIN.',
+    'shopping_portal' => 'Put what you want in the cart and pay with your PIN.',
     'store' => 'Store',
     'no_bank_account' => 'No bank account opened',
     'bank_required_title' => '⚠ Bank Account Required',
@@ -33,7 +33,7 @@ return [
     'grid_view' => '⸬ Grid',
     'your_cart' => 'Your Cart',
     'cart_empty' => 'Cart is empty',
-    'items_in_cart' => 'Items in cart',
+    'items_in_cart' => 'Items in cart:',
     'task' => 'Task',
     'total' => 'Total',
     'qty' => 'Qty: :n',
@@ -71,7 +71,7 @@ return [
         'Use your PIN for ATM withdrawals and card purchases',
         'Cover the keypad when entering your PIN',
         'Change your PIN regularly for security',
-        'Contact us immediately if compromised',
+        'Tell us straight away if somebody else knows it',
     ],
 
     // Spending Activity budget checks
@@ -83,10 +83,10 @@ return [
     'cannot_checkout' => '⚠️ Cannot checkout — Requirements not met:',
 
     // Shopping list (market-list)
-    'market_list_title' => 'Supermarket Market List',
+    'market_list_title' => 'Supermarket Shopping List',
     'market_list_hint' => 'Click a shelf to start shopping',
     'complete_survey_title' => 'Complete Your Food Survey',
-    'complete_survey_text' => 'Please complete the food preference survey to access your personalized supermarket categories.',
+    'complete_survey_text' => 'Fill in the survey about what you like to eat, and the supermarket will show you the shelves for you.',
     'take_survey' => 'Take Survey',
 
     // Shopping basket (substitute goods)
@@ -94,7 +94,7 @@ return [
         'title' => 'My Shopping Basket',
         'question_1' => 'Want to change something in your monthly shopping basket?',
         'question_2' => 'Do you know what substitute goods are?',
-        'intro' => 'They\'re products that can stand in for each other because they do the same job - like chicken and tofu, or butter and margarine. Here you can swap any item in your basket for a substitute. Pick one that gives you about the same value for a similar (or even better!) price. Your basket changes straight away.',
+        'intro' => 'They\'re products that can stand in for each other because they do the same job – like chicken and tofu, or butter and margarine. Here you can swap any item in your basket for a substitute. Pick one that gives you about the same value for a similar (or even better!) price. Your basket changes straight away.',
         'loading' => 'Loading your basket…',
         'empty' => 'Complete your monthly Consumer Profile survey to build a shopping basket.',
         'out_of_stock' => 'Out of stock',
@@ -114,7 +114,7 @@ return [
         'went_wrong' => 'Something went wrong. Please try again.',
         'done_title' => 'Well done! Activity completed',
         'done_text' => 'You found a substitute for every out-of-stock item. Smart shopping!',
-        'engagement_point' => '+1 Engagement point',
+        'engagement_point' => '+1 participation point',
         'great' => 'Great!',
     ],
 
@@ -123,14 +123,14 @@ return [
         'no_bank_account' => 'Bank account not found.',
         'invalid_pin' => 'Invalid PIN.',
         'product_unavailable' => 'One or more products are no longer available.',
-        'insufficient_balance' => 'Insufficient balance. Your available balance is Ƶ :balance. Required amount is Ƶ :required.',
+        'insufficient_balance' => "You don't have enough money: there is :balance in your account and this purchase costs :required.",
         'order_placed' => 'Order placed successfully.',
         'order_failed' => 'Unable to place order.',
         'no_basket' => 'No shopping basket found.',
         'not_in_basket' => 'That item is not in your basket.',
         'already_in_basket' => 'That item is already in your basket.',
         'also_unavailable' => 'That item is currently unavailable too.',
-        'not_in_diet' => 'That item is not part of your diet catalog.',
+        'not_in_diet' => 'That item is not part of your diet catalogue.',
     ],
 
     // The Supermarket's shelf labels: the price per kilo, litre or unit (App\Support\UnitPrice)

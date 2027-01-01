@@ -54,4 +54,10 @@ class Activity extends Model
     {
         return $this->translations[app()->getLocale()][$field] ?? ct('activities', $this->$field);
     }
+
+    /** The shop as the student reads it: the supermarket in their language; the others are names, as on their signs. */
+    public static function shopName(string $shop, ?string $locale = null): string
+    {
+        return $shop === 'Supermarket' ? __('shop.supermarket', [], $locale) : $shop;
+    }
 }

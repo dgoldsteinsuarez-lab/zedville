@@ -82,7 +82,7 @@ return [
     'phones_ask' => 'Who had the hardest time?',
     'phones_opts' => ['young' => 'Young women looking for their first job', 'staff' => 'Those who were already operators', 'senate' => 'The senators: now they dial themselves'],
     'phones_found' => ['right' => 'Yes! Those who were already operators', 'wrong' => 'Those who were already operators'],
-    'phones_say' => 'Ten years later, they were more likely to be paid less or not to be working. Young women found other jobs, in offices and restaurants.',
+    'phones_say' => 'Ten years later, they were more likely than others to be paid less or to be out of work. Young women found other jobs, in offices and restaurants.',
     'phones_say_hy' => 'Young women found other jobs, in offices and restaurants.',
     'rule' => 'The new jobs are not always for those who lost the old ones.',
 

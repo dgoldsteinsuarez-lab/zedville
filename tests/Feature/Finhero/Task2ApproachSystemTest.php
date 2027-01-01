@@ -26,7 +26,7 @@ class Task2ApproachSystemTest extends TestCase
         $response = $this->actingAs($student)->get('/finhero/task-2');
 
         $response->assertOk();
-        $response->assertSee('Finhero Badge Points: up to 24');
+        $response->assertSee('FinHero Badge Points: up to 24');
     }
 
     public function test_a_question_in_task_2_scores_through_the_shared_tiered_endpoint(): void

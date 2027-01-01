@@ -31,8 +31,8 @@ return [
     'the_percent' => 'El :percent',
     'ask' => [
         'families' => [
-            'q' => '¿En qué país guardan más las familias?',
-            'chart' => 'De cada 100 que ganan, guardan',
+            'q' => '¿En qué país ahorran más las familias?',
+            'chart' => 'De cada 100 que ganan, ahorran',
             'a' => 'Suecia: 16 de cada 100, y en Japón solo 1.',
             'then' => 'No hay una cifra buena para todos: la tuya la decides tú.',
         ],
@@ -50,7 +50,7 @@ return [
             'a' => '29 de cada 100: casi una de cada tres.',
             'then' => 'Tu fondo pagaría hoy :n imprevistos de :cost.',
             'then_one' => 'Tu fondo pagaría hoy un imprevisto de :cost.',
-            'then_none' => 'Tu fondo aún no llega para uno de :cost.',
+            'then_none' => 'Tu fondo aún no llega para un imprevisto de :cost.',
         ],
         'interest' => [
             'q' => 'Apartas :amount al mes durante 10 años, al :rate. ¿Cuánto pone el banco?',
@@ -73,9 +73,9 @@ return [
             'then' => 'No hace falta quitarlo todo: quita lo que menos te importa.',
         ],
         'first' => [
-            'q' => 'En una fábrica guardaban el :start del sueldo y decidieron guardar algo más con cada subida. ¿Cuánto guardaban 40 meses después?',
-            'q_hy' => 'Guardaban un poco más con cada subida de sueldo: ¿cuánto a los 40 meses?',
-            'chart' => 'De su sueldo, guardaban',
+            'q' => 'En una fábrica, los trabajadores ahorraban el :start del sueldo y decidieron ahorrar algo más con cada subida. ¿Cuánto ahorraban 40 meses después?',
+            'q_hy' => 'Ahorraban un poco más con cada subida de sueldo: ¿cuánto a los 40 meses?',
+            'chart' => 'De su sueldo, ahorraban',
             'start' => 'Al principio',
             'm28' => 'A los 28 meses',
             'm40' => 'A los 40 meses',
@@ -104,7 +104,7 @@ return [
             'then' => 'En tu cuenta remunerada, al :rate, compraría lo que hoy cuesta :bank.',
         ],
         'early' => [
-            'q' => 'Nia guarda :amount al mes de los 25 a los 35 años. Leo, de los 35 a los 65. ¿Quién tiene más a los 65?',
+            'q' => 'Nia ahorra :amount al mes de los 25 a los 35 años. Leo, de los 35 a los 65. ¿Quién tiene más a los 65?',
             'q_hy' => 'Nia ahorra de los 25 a los 35 y Leo de los 35 a los 65: ¿quién tiene más?',
             'chart' => 'A los 65 años, al :rate al año',
             'nia_put' => 'Nia puso',
@@ -116,9 +116,9 @@ return [
             'then' => 'Ese dinero tuvo más años para crecer.',
         ],
         'one' => [
-            'q' => 'En una pequeña ciudad de la India, las familias sin una meta guardaban el :start. ¿Con cuántas metas guardaron más?',
-            'q_hy' => '¿Con cuántas metas de ahorro guardaron más unas familias de la India?',
-            'chart' => 'De lo que ganaban, guardaban',
+            'q' => 'En una pequeña ciudad de la India, las familias sin una meta ahorraban el :start. ¿Con cuántas metas ahorraron más?',
+            'q_hy' => '¿Con cuántas metas ahorraron más unas familias de la India?',
+            'chart' => 'De lo que ganaban, ahorraban',
             'none' => 'Con ninguna',
             'single' => 'Con una',
             'three' => 'Con tres',

@@ -36,7 +36,7 @@
                     <img :src="cfg.pictures[name].src" :alt="cfg.pictures[name].alt" width="1280" height="720">
                     <template x-if="screen === 'order'"><p class="zr-says"><img :src="one.icon" alt=""><span x-html="say('want.' + one.key)"></span></p></template>
                 </figure></template>
-                <template x-if="screen === 'alone' && guess !== null"><div class="zg-real" role="status"><b>{{ __('learning.really') }}</b><p x-html="say('real_alone.' + one.key)"></p><a :href="one.alone.source[1]" target="_blank" rel="noopener" x-text="@js(__('learning.source')) + ': ' + one.alone.source[0]"></a></div></template>
+                <template x-if="screen === 'alone' && guess !== null"><div class="zg-real" role="status"><b>{{ __('learning.really') }}</b><p x-html="say('real_alone.' + one.key)"></p><a :href="one.alone.source[1]" target="_blank" rel="noopener" x-text="@js(__('learning.source') . colon() . ' ') + one.alone.source[0]"></a></div></template>
                 <template x-if="counting()"><div class="zr-gauges">
                     <div class="zr-money">
                         <p><span><img :src="cfg.icons.pays" alt=""><span>{{ $t('shop') }}</span> <b x-text="zgZeds(sum().pays)"></b></span><span class="is-left" :class="{ 'is-bad': sum().earn < 0 }"><span>{{ $t('left') }}</span> <b x-text="zgZeds(sum().earn)"></b></span></p>
@@ -119,7 +119,7 @@
                     <template x-if="!hit() || choice"><div role="status">
                         <p class="st-p" x-html="say(choice ? `then.${one.key}.${choice}` : 'safe.' + one.key)"></p>
                         <p class="zr-when" x-show="choice" :class="{ 'is-bad': sum().late }" x-html="when()"></p>
-                        <div class="zg-real"><b>{{ __('learning.really') }}</b><p x-html="say('real.' + one.key)"></p><a :href="one.event.source[1]" target="_blank" rel="noopener" x-text="@js(__('learning.source')) + ': ' + one.event.source[0]"></a></div>
+                        <div class="zg-real"><b>{{ __('learning.really') }}</b><p x-html="say('real.' + one.key)"></p><a :href="one.event.source[1]" target="_blank" rel="noopener" x-text="@js(__('learning.source') . colon() . ' ') + one.event.source[0]"></a></div>
                         <button type="button" class="st-btn" @click="leave()">{{ $t('watch') }}</button>
                     </div></template>
                 </div></template>

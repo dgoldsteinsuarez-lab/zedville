@@ -9,7 +9,7 @@
           "type": "mcq",
           "question": "Which of these shifts the demand curve for cinema tickets to the left?",
           "options": [
-            "Cinema tickets themselves get dearer",
+            "Cinema tickets themselves get more expensive",
             "Popcorn at the cinema gets much cheaper",
             "Watching films at home gets cheaper",
             "People in Zedville start earning more"
@@ -19,7 +19,7 @@
         },
         {
           "type": "mcq",
-          "question": "Coffee gets much dearer in Zedville. What happens in the market for tea, a substitute?",
+          "question": "Coffee gets much more expensive in Zedville. What happens in the market for tea, a substitute?",
           "options": [
             "Its demand shifts to the right, so its price tends to rise",
             "Its demand shifts to the left, so its price tends to fall",
@@ -59,7 +59,7 @@
           "options": [
             "The price at which quantity demanded equals quantity supplied",
             "The highest price that any buyer in the market is willing to pay",
-            "The price that the City Hall sets for each product in the city",
+            "The price that City Hall sets for each product in the city",
             "The price that gives sellers the biggest possible profit"
           ],
           "correct": 0,
@@ -67,7 +67,7 @@
         },
         {
           "type": "mcq",
-          "question": "Tickets for a concert in Zedville's park cost 30 zeds. At that price 5,000 fans want a ticket, but there are only 2,000. What is this?",
+          "question": "Tickets for a concert in Zedville's park cost 30 zeds. At that price 5,000 fans want a ticket, but there are only 2,000. What is there at this price?",
           "options": [
             "A surplus of 3,000 tickets",
             "The market is in equilibrium",
@@ -103,7 +103,7 @@
         },
         {
           "type": "true_false",
-          "question": "If people expect phones to get dearer next month, the demand for phones can rise today.",
+          "question": "If people expect phones to get more expensive next month, the demand for phones can rise today.",
           "options": [
             "True",
             "False"
@@ -189,19 +189,19 @@
         },
         {
           "type": "mcq",
-          "question": "Olive oil got much dearer after the drought, yet the olive groves couldn't produce much more within six months. Why?",
+          "question": "Olive oil got much more expensive after the drought, yet the olive groves couldn't produce much more within six months. Why?",
           "options": [
             "New trees take years to bear fruit: short-run supply is inelastic",
             "The growers don't want to earn any more money from the higher price",
             "Demand for olive oil is perfectly elastic, so nobody buys it now",
-            "The City Hall decides how much oil the olive groves may produce"
+            "City Hall decides how much oil the olive groves may produce"
           ],
           "correct": 0,
           "note": "Price elasticity of supply (PES): low in the short run when production takes a long time to expand."
         },
         {
           "type": "mcq",
-          "question": "Petrol gets 20% dearer. Why do people usually cut back on petrol more after five years than in the first six months?",
+          "question": "Petrol gets 20% more expensive. Why do people usually cut back on petrol more after five years than in the first six months?",
           "options": [
             "Petrol stations close down over the years, so it is harder to buy",
             "In time they switch to buses, bikes or cars that use less fuel",
@@ -303,7 +303,7 @@
           "options": [
             "Its light gets weaker when more and more people use it",
             "Only people who pay their taxes are able to see its light",
-            "It can be switched off at any time by the City Hall",
+            "It can be switched off at any time by City Hall",
             "Nobody can be kept from its light, even without paying"
           ],
           "correct": 3,
@@ -323,7 +323,7 @@
         },
         {
           "type": "mcq",
-          "question": "Suppose the City Hall wants a factory to stop polluting the river so much. Which policy makes the factory pay for the harm it causes?",
+          "question": "Suppose City Hall wants a factory to stop polluting the river so much. Which policy makes the factory pay for the harm it causes?",
           "options": [
             "A subsidy for every unit of goods it produces",
             "A tax on each tonne of waste it pours out",
@@ -385,15 +385,15 @@
         },
         {
           "type": "mcq",
-          "question": "A sugary drink cost 2 zeds. After a new tax of 1 zed per drink, it costs 2.70 zeds. Who really pays the tax?",
+          "question": "A pack of sugary drinks cost 8 zeds. After a new tax of 4 zeds per pack, it costs 11 zeds. Who really pays the tax?",
           "options": [
             "Customers pay all of it, because the price rose",
-            "Customers pay 0.70 zeds and shops 0.30 zeds",
-            "Customers pay 0.30 zeds and shops 0.70 zeds",
+            "Customers pay 3 zeds and shops 1 zed",
+            "Customers pay 1 zed and shops 3 zeds",
             "Shops pay all of it, because they hand it to the Tax Office"
           ],
           "correct": 1,
-          "note": "Tax incidence: buyers pay the rise in price (0.70); sellers keep 1.70 instead of 2 (0.30)."
+          "note": "Tax incidence: buyers pay the rise in price (3); sellers keep 7 instead of 8 (1)."
         },
         {
           "type": "mcq",
@@ -409,9 +409,9 @@
         },
         {
           "type": "mcq",
-          "question": "Suppose the City Hall paid bus companies 0.50 zeds for every ticket sold, to cut traffic and fumes. What would usually happen?",
+          "question": "Suppose City Hall paid bus companies 0.50 zeds for every ticket sold, to cut traffic and fumes. What would usually happen?",
           "options": [
-            "Tickets would get dearer and fewer people would take the bus",
+            "Tickets would get more expensive and fewer people would take the bus",
             "Nothing, because the money goes to the companies, not to passengers",
             "The demand for buses would shift to the left",
             "Supply would shift to the right: cheaper tickets and more passengers"
@@ -421,7 +421,7 @@
         },
         {
           "type": "mcq",
-          "question": "Suppose the City Hall set a maximum rent for flats, below the market rent. What is the most likely result?",
+          "question": "Suppose City Hall set a maximum rent for flats, below the market rent. What is the most likely result?",
           "options": [
             "More people want to rent than there are flats: a shortage",
             "Many flats stay empty because nobody wants them: a surplus",
@@ -433,7 +433,7 @@
         },
         {
           "type": "mcq",
-          "question": "Suppose the City Hall set a maximum rent below the market rent. Who would gain from it?",
+          "question": "Suppose City Hall set a maximum rent below the market rent. Who would gain from it?",
           "options": [
             "Flat owners, who earn more rent",
             "Everyone looking for a flat, who now finds one quickly",
@@ -543,15 +543,15 @@
         },
         {
           "type": "mcq",
-          "question": "The Statistics Office's price index rose from 100 to 105 this year. If next year it goes from 105 to 110.25, what will next year's inflation be?",
+          "question": "The Statistics Office's price index rose from 112 to 120 this year. If next year it goes from 120 to 126, what will next year's inflation be?",
           "options": [
-            "5.25%",
-            "10%",
-            "10.25%",
+            "6%",
+            "14%",
+            "26%",
             "5%"
           ],
           "correct": 3,
-          "note": "Inflation from a price index: (110.25 − 105) ÷ 105 = 5%; each year is compared with the year before."
+          "note": "Inflation from a price index: (126 − 120) ÷ 120 = 5%; each year is compared with the year before."
         },
         {
           "type": "mcq",
@@ -579,7 +579,7 @@
         },
         {
           "type": "mcq",
-          "question": "Gas gets much dearer around the world. In Zedland, prices rise fast and, at the same time, firms cut jobs. What is this mix called?",
+          "question": "Gas gets much more expensive around the world. In Zedland, prices rise fast and, at the same time, firms cut jobs. What is this mix called?",
           "options": [
             "Deflation: prices falling across the whole economy",
             "Stagflation: high inflation and rising unemployment together",
@@ -622,7 +622,7 @@
             "Zedland's government cuts income tax for everyone",
             "Universal Bank opens a new branch in Financial Square",
             "The Central Bank of Zedland raises interest rates",
-            "The City Hall builds a new park with its taxes"
+            "City Hall builds a new park with its taxes"
           ],
           "correct": 2,
           "note": "Monetary policy: the central bank's decisions on interest rates and the amount of money; taxes and public spending are fiscal policy (month 7)."
@@ -634,7 +634,7 @@
             "It doesn't: only the rate itself counts, not the price rise",
             "Because prices then stop rising at once, in the same month",
             "Because banks are never allowed to pay more than inflation",
-            "The real interest rate is now positive: saving pays and borrowing costs"
+            "Because the real interest rate is now positive: saving pays off"
           ],
           "correct": 3,
           "note": "Real interest rate and the policy stance: a rate above inflation (6% > 5%) gives a positive real rate (about 1%), which rewards saving and makes borrowing dearer in real terms."
@@ -679,10 +679,10 @@
           "type": "mcq",
           "question": "When the central bank raised its rate, your Money Market Account went from 5% to 6%. Why do banks' rates follow the central bank's?",
           "options": [
-            "The Tax Office orders every bank to change its rates",
+            "Because the Tax Office orders every bank to change its rates",
             "By chance: banks' rates and the central bank's rate aren't linked",
-            "Because banks want fewer customers when prices rise",
-            "The central bank's rate is what banks pay to borrow from it, so they pass changes on"
+            "Because the law says that banks must always pay exactly the same rate as the central bank",
+            "Because the central bank's rate is what banks pay to borrow from it, so they pass changes on"
           ],
           "correct": 3,
           "note": "Transmission: the base (policy) rate is what banks pay to borrow from the central bank, so their own savings and loan rates follow it (Money Market 5% → 6%)."
@@ -703,7 +703,7 @@
           "type": "mcq",
           "question": "In a deep crisis, the central bank's rate is already close to 0% and spending is still falling. What else can it do?",
           "options": [
-            "Raise its rate to 10% at once, so that people trust the Zed more",
+            "Raise its rate to 10% at once, so that people trust the zed more",
             "Create money to buy bonds (quantitative easing), lowering long-term rates",
             "Print money and hand it to the government to pay its bills",
             "Nothing more: a central bank can only move its own interest rate"
@@ -803,7 +803,7 @@
           "options": [
             "3 million zeds",
             "12 million zeds",
-            "1.2 million zeds",
+            "30 million zeds",
             "120 million zeds"
           ],
           "correct": 1,
@@ -865,7 +865,7 @@
           "options": [
             "Only to get rid of what they can't sell at home",
             "Because trade only helps the country that sells, never the one that buys",
-            "Each can specialise in what it makes best and buy the rest, so both can have more",
+            "Because each can specialise in what it makes best and buy the rest, so both can have more",
             "Because every country must buy what its neighbours make"
           ],
           "correct": 2,
@@ -885,15 +885,15 @@
         },
         {
           "type": "mcq",
-          "question": "Zedland puts a 20% tariff on imported cheese. A kilo of cheese costs 50 zeds when it arrives from abroad. What does it cost in Zedland if the whole tariff goes into the price?",
+          "question": "Zedland puts a 20% tariff on imported cheese. A kilo of cheese costs 10 zeds when it arrives from abroad. What does it cost in Zedland if the whole tariff goes into the price?",
           "options": [
-            "60 zeds",
-            "50.20 zeds",
-            "40 zeds",
-            "70 zeds"
+            "12 zeds",
+            "20 zeds",
+            "8 zeds",
+            "30 zeds"
           ],
           "correct": 0,
-          "note": "A tariff is a tax on imports: 20% of 50 = 10 zeds more."
+          "note": "A tariff is a tax on imports: 20% of 10 = 2 zeds more."
         },
         {
           "type": "mcq",
@@ -909,12 +909,12 @@
         },
         {
           "type": "mcq",
-          "question": "A bike made in Zedland costs 1,000 zeds. At 0.85 euros per zed, it costs 850 euros abroad. If the Zed rose to 0.90 euros, what would it cost abroad?",
+          "question": "A bike made in Zedland costs 1,000 zeds. At 0.85 euros per zed, it costs 850 euros abroad. If the zed rose to 0.90 euros, what would it cost abroad?",
           "options": [
             "800 euros: cheaper abroad, so Zedland may sell more",
-            "900 euros: dearer abroad, so Zedland may sell fewer",
+            "900 euros: more expensive abroad, so Zedland may sell fewer",
             "850 euros: the price abroad doesn't change",
-            "900 euros: dearer abroad, so Zedland will sell more"
+            "900 euros: more expensive abroad, so Zedland will sell more"
           ],
           "correct": 1,
           "note": "A stronger currency makes exports dearer abroad: 1,000 zeds × 0.90 = 900 euros instead of 850 (the Zed is worth 0.85 euro on the Money Factory's board, CurrencyExchangeService)."
@@ -933,7 +933,7 @@
         },
         {
           "type": "mcq",
-          "question": "The Zed gets stronger against other currencies. Who in Zedland is most likely to gain?",
+          "question": "The zed gets stronger against other currencies. Who in Zedland is most likely to gain?",
           "options": [
             "Families who buy imported goods or travel abroad",
             "Bike factories that sell most of their bikes abroad",
@@ -945,12 +945,12 @@
         },
         {
           "type": "mcq",
-          "question": "Economists sometimes compare the price of the same fast-food burger in different countries to judge whether a currency is cheap or dear. Why is this only a rough guide?",
+          "question": "Economists sometimes compare the price of the same fast-food burger in different countries to judge whether a currency is cheap or expensive. Why is this only a rough guide?",
           "options": [
             "Because the same burger is made with the same recipe in every country",
             "Because all the prices have to be changed into one currency first",
             "Because exchange rates never change from one year to the next",
-            "Prices also depend on local wages, rents and taxes, and burgers aren't traded"
+            "Because prices also depend on local wages, rents and taxes, and burgers aren't traded"
           ],
           "correct": 3,
           "note": "The burger-index idea from the Money Factory (purchasing power parity) and its limits: local costs and taxes differ, and burgers aren't traded."
@@ -995,7 +995,7 @@
         },
         {
           "type": "mcq",
-          "question": "A country produces 50 billion zeds a year and has 5 million people. What is its GDP per person?",
+          "question": "A country produces goods and services worth 50 billion zeds a year and has 5 million people. What is its GDP per person?",
           "options": [
             "10 zeds",
             "1,000 zeds",
@@ -1046,8 +1046,8 @@
           "question": "In Zedville, families pay school fees. Why can this make inequality last from one generation to the next?",
           "options": [
             "Because fees make everyone earn the same",
-            "Children from poorer families may get less education, and later earn less",
-            "Because richer families pay no fees",
+            "Because children from poorer families may get less education, and later earn less",
+            "Because richer families pay no fees, so they can spend more on other things",
             "It can't: education has nothing to do with what people earn"
           ],
           "correct": 1,
@@ -1117,7 +1117,7 @@
         },
         {
           "type": "mcq",
-          "question": "The Zed gets weaker, so Zedland's bikes get cheaper abroad. When will Zedland sell many more bikes?",
+          "question": "The zed gets weaker, so Zedland's bikes get cheaper abroad. When will Zedland sell many more bikes?",
           "options": [
             "When demand for its bikes abroad is price inelastic",
             "When demand for its bikes abroad is price elastic",
@@ -1143,7 +1143,7 @@
           "type": "mcq",
           "question": "Zedland pays its bike factories a subsidy for every bike they sell abroad. Why do other countries often complain?",
           "options": [
-            "Zedland's bikes become dearer abroad, so they lose customers",
+            "Zedland's bikes become more expensive abroad, so they lose customers",
             "The subsidies make Zedland buy more of their bikes",
             "They have to pay part of the subsidy to Zedland's government",
             "Zedland's bikes become artificially cheap, which hurts their own bike makers"
@@ -1153,12 +1153,12 @@
         },
         {
           "type": "mcq",
-          "question": "Imagine gas gets much dearer: prices rise fast while companies sell less and unemployment rises. Why is this hard for the central bank?",
+          "question": "Imagine gas gets much more expensive: prices rise fast while companies sell less and unemployment rises. Why is this hard for the central bank?",
           "options": [
             "Because cutting rates would bring inflation and unemployment down together",
             "It isn't hard: the central bank only looks at unemployment",
-            "Raising rates fights inflation but can push unemployment up even more",
-            "Because a central bank can't change rates when gas gets dearer"
+            "Because raising rates fights inflation but can push unemployment up even more",
+            "Because a central bank can't change rates when gas gets more expensive"
           ],
           "correct": 2,
           "note": "Review of months 5 and 6: a supply shock (cost-push inflation, as when gas got dearer in Zedville) raises prices and unemployment together, so monetary policy faces a hard trade-off."
@@ -1177,7 +1177,7 @@
         },
         {
           "type": "mcq",
-          "question": "When the central bank raises interest rates, the Zed often gets stronger. How does that also help bring inflation down?",
+          "question": "When the central bank raises interest rates, the zed often gets stronger. How does that also help bring inflation down?",
           "options": [
             "Exports get cheaper abroad",
             "Goods from abroad cost fewer zeds",
@@ -1194,7 +1194,7 @@
             "Because it always pays for itself within a year",
             "Because it lowers interest rates",
             "Because it reduces what the country buys from abroad",
-            "Healthier, better-trained workers can produce more"
+            "Because healthier, better-trained workers can produce more"
           ],
           "correct": 3,
           "note": "Review of month 9: human capital raises productivity and long-term growth."
@@ -1242,7 +1242,7 @@
           "lines": [
             "A change in the good's own price is a movement along its curve: the quantity demanded or supplied changes; the curve stays put.",
             "Anything else that changes shifts the whole curve: right means more at every price, left means less.",
-            "• Demand shifts with incomes, tastes, expectations, the number of buyers and related prices: a dearer substitute or a cheaper complement raises it (tea when coffee gets dearer; games when consoles get cheaper)",
+            "• Demand shifts with incomes, tastes, expectations, the number of buyers and related prices: a more expensive substitute or a cheaper complement raises it (tea when coffee gets more expensive; games when consoles get cheaper)",
             "• Normal goods sell more when incomes rise; inferior goods, like the cheapest pasta, sell more when incomes fall",
             "• Supply shifts with costs (wages, materials, energy), technology, the number of firms and the weather"
           ]
@@ -1250,7 +1250,7 @@
         {
           "title": "Equilibrium, Shortage and Surplus",
           "lines": [
-            "At the equilibrium price, the quantity demanded equals the quantity supplied: the market clears.",
+            "At the equilibrium price, the quantity demanded equals the quantity supplied: everything offered is sold, and the market clears.",
             "• Below it — a shortage (excess demand): quantity demanded − quantity supplied. Buyers bid the price up",
             "• Above it — a surplus (excess supply): quantity supplied − quantity demanded. Sellers cut prices to sell the rest",
             "Example: smoothies. At 3 zeds, 700 are wanted a day but 400 offered: a shortage of 300. At 5 zeds, 300 wanted, 600 offered: a surplus of 300. At 4 zeds, 500 and 500: equilibrium.",
@@ -1265,7 +1265,7 @@
           "question": "What does the law of demand say?",
           "options": [
             "When the price of a good rises, the quantity demanded falls, other things being equal",
-            "When the price of a good rises, firms want to sell more of it",
+            "When the price of a good rises, firms offer more of it, other things being equal",
             "When the demand for a good rises, its price falls",
             "When incomes rise, people buy less of every good"
           ],
@@ -1317,7 +1317,7 @@
         },
         {
           "type": "mcq",
-          "question": "At 6 zeds a ticket, 1,500 people want to see the school play, but the hall has only 1,200 seats. What is this?",
+          "question": "At 6 zeds a ticket, 1,500 people want to see the school play, but the hall has only 1,200 seats. What is there at this price?",
           "options": [
             "A surplus of 300 seats",
             "A shortage of 2,700 seats",
@@ -1350,7 +1350,7 @@
         },
         {
           "type": "mcq",
-          "question": "A heatwave makes more people want ice cream, and at the same time the milk used to make it gets dearer. What can we say for sure?",
+          "question": "A heatwave makes more people want ice cream, and at the same time the milk used to make it gets more expensive. What can we say for sure?",
           "options": [
             "The price rises and more ice cream is sold",
             "The price falls and less ice cream is sold",
@@ -1569,7 +1569,7 @@
           "question": "What is an externality?",
           "options": [
             "A tax that the government adds to a price",
-            "A good that a country buys from abroad",
+            "A cost that a firm has abroad, left out of the price at home",
             "A cost or benefit for people outside a deal, left out of its price",
             "The extra profit a firm makes when its price rises"
           ],
@@ -1659,18 +1659,18 @@
             "A subsidy that makes each vaccine cheaper",
             "A tax on each vaccine sold",
             "A limit on the number of vaccines each family may buy",
-            "Nothing: the market already buys the right amount"
+            "Nothing: the market already provides the right amount"
           ],
           "correct": 0
         },
         {
           "type": "mcq",
-          "question": "Each car journey into the town centre causes 3 zeds of harm to others in jams and fumes. Suppose Zedland wanted drivers to pay for it. What charge per journey would do that?",
+          "question": "Each car journey into the town centre causes 4 zeds of harm to others in jams and fumes. Suppose Zedland wanted drivers to pay for it. What charge per journey would do that?",
           "options": [
             "Nothing: drivers already pay for their petrol",
             "A charge so high that nobody drives into the centre",
-            "3 zeds a journey: the harm each journey does to others",
-            "1.50 zeds: drivers and others share the harm"
+            "4 zeds a journey: the harm each journey does to others",
+            "2 zeds: drivers and others share the harm"
           ],
           "correct": 2
         }
@@ -1690,7 +1690,7 @@
             "But the price usually rises by less than the tax, because at a higher price fewer people buy. How the tax is shared is its incidence:",
             "• Buyers pay the rise in the price",
             "• Sellers pay the rest: the tax − the rise in the price",
-            "Example: a juice cost 2.00 zeds; with a tax of 0.50 zeds it costs 2.40. Buyers pay 0.40 and sellers 0.10: they now keep 1.90 instead of 2.00.",
+            "Example: a juice cost 2 zeds; with a tax of 0.50 zeds it costs 2.40. Buyers pay 0.40 and sellers 0.10: they now keep 1.90 instead of 2.",
             "Whoever reacts less pays more: the more inelastic the demand, the bigger the buyers' share. Tax revenue = tax per unit × units sold."
           ]
         },
@@ -1714,12 +1714,12 @@
       "questions": [
         {
           "type": "mcq",
-          "question": "A sandwich cost 4.00 zeds. After a tax of 0.60 zeds per sandwich, it costs 4.45 zeds. How is the tax shared?",
+          "question": "A concert ticket cost 30 zeds. After a tax of 4 zeds per ticket, it costs 33 zeds. How is the tax shared?",
           "options": [
-            "Buyers pay all 0.60 zeds",
-            "Buyers pay 0.45 zeds and sellers 0.15 zeds",
-            "Buyers pay 0.15 zeds and sellers 0.45 zeds",
-            "Buyers pay 0.45 zeds and sellers 0.60 zeds"
+            "Buyers pay all 4 zeds",
+            "Buyers pay 3 zeds and sellers 1 zed",
+            "Buyers pay 1 zed and sellers 3 zeds",
+            "Buyers pay 3 zeds and sellers 4 zeds"
           ],
           "correct": 1
         },
@@ -1736,7 +1736,7 @@
         },
         {
           "type": "mcq",
-          "question": "Suppose the City Hall pays a subsidy of 0.40 zeds for each bus ride, and rides go up to 25,000 a week. How much does the subsidy cost each week?",
+          "question": "Suppose City Hall pays a subsidy of 0.40 zeds for each bus ride, and rides go up to 25,000 a week. How much does the subsidy cost each week?",
           "options": [
             "1,000 zeds",
             "62,500 zeds",
@@ -1791,7 +1791,7 @@
         },
         {
           "type": "mcq",
-          "question": "Suppose the City Hall caps the price of tickets for a big concert at 20 zeds, below the market price. What often happens?",
+          "question": "Suppose City Hall caps the price of tickets for a big concert at 20 zeds, below the market price. What often happens?",
           "options": [
             "Many tickets stay unsold: a surplus",
             "Everyone who wants a ticket gets one at 20 zeds",
@@ -1881,7 +1881,7 @@
           "options": [
             "6%",
             "4%",
-            "3.8%",
+            "104%",
             "56%"
           ],
           "correct": 1
@@ -1899,12 +1899,12 @@
         },
         {
           "type": "mcq",
-          "question": "A basket of goods cost 400 zeds in the base year, when the CPI was 100. Today the same basket costs 430 zeds. What is the CPI today?",
+          "question": "A basket of goods cost 400 zeds in the base year, when the CPI was 100. Today the same basket costs 440 zeds. What is the CPI today?",
           "options": [
-            "430",
-            "130",
-            "93",
-            "107.5"
+            "440",
+            "140",
+            "91",
+            "110"
           ],
           "correct": 3
         },
@@ -1946,7 +1946,7 @@
           "question": "Why do many central banks aim for inflation of about 2%, not 0%?",
           "options": [
             "Prices must rise 2% a year to pay for the central bank",
-            "With 2% inflation, everyone's savings grow 2% a year",
+            "With 2% inflation, everyone's savings grow 2% a year without any risk",
             "A small rise keeps a margin against deflation, which makes people wait to buy",
             "The higher the inflation, the richer the country"
           ],
@@ -1999,7 +1999,7 @@
             "• Borrowing costs more — families and firms put off buying homes, cars and new factories",
             "• Saving pays more — people save more and spend less now",
             "• Variable-rate loans cost more — instalments go up, leaving less to spend",
-            "• The Zed tends to get stronger — saving in Zedland pays more, so investors want zeds, and imports get cheaper",
+            "• The zed tends to get stronger — saving in Zedland pays more, so investors want zeds, and imports get cheaper",
             "Total spending (aggregate demand) and prices grow more slowly; the cost is slower growth and, for a while, more unemployment.",
             "Example: on a 60,000-zed variable-rate loan, a rise of 1 percentage point costs 600 zeds more interest a year."
           ]
@@ -2043,7 +2043,7 @@
           "question": "The central bank raises its policy rate. What is most likely to happen?",
           "options": [
             "Firms put off building new factories, because loans cost more",
-            "Imports get dearer, because the Zed gets weaker",
+            "Imports get more expensive, because the zed gets weaker",
             "Instalments on variable-rate loans go down",
             "Banks cut the rates they pay on savings"
           ],
@@ -2076,8 +2076,8 @@
           "question": "Inflation in Zedland is 7% and the policy rate is 4%. What is the real interest rate, roughly, and what does it mean?",
           "options": [
             "About −3%: in real terms, borrowing is still cheap",
-            "About +3%: in real terms, borrowing is dear",
-            "About +11%: borrowing is very dear",
+            "About +3%: in real terms, borrowing is expensive",
+            "About +11%: borrowing is very expensive",
             "4%: only the rate the bank shows counts"
           ],
           "correct": 0
@@ -2099,17 +2099,17 @@
           "options": [
             "The government gets new money to pay its bills",
             "Long-term interest rates fall, so borrowing gets cheaper",
-            "The Zed gets stronger, so imports cost fewer zeds",
+            "The zed gets stronger, so imports cost fewer zeds",
             "Banks are no longer allowed to charge interest"
           ],
           "correct": 1
         },
         {
           "type": "mcq",
-          "question": "When the Central Bank of Zedland raises its rate, the Zed often gets stronger. Why?",
+          "question": "When the Central Bank of Zedland raises its rate, the zed often gets stronger. Why?",
           "options": [
             "Saving in Zedland pays more, so investors want more zeds",
-            "Prices in Zedland rise faster",
+            "Prices in Zedland rise faster, so everyone needs more zeds",
             "The Money Factory prints more banknotes",
             "Zedland buys more goods from abroad"
           ],
@@ -2207,7 +2207,7 @@
             "3%",
             "30%",
             "333%",
-            "0.3%"
+            "45%"
           ],
           "correct": 1
         },
@@ -2227,7 +2227,7 @@
           "question": "Which of these is an automatic stabiliser?",
           "options": [
             "A new law to build a bridge",
-            "A cut in the central bank's policy rate",
+            "A cut in the policy rate that the central bank decides in a recession",
             "A tariff on imported cheese",
             "Income tax revenue that falls by itself when incomes fall"
           ],
@@ -2246,12 +2246,12 @@
         },
         {
           "type": "mcq",
-          "question": "With a multiplier of 2.5, the government spends 8 million zeds more on new schools. In the simple model, by how much does GDP rise in the end?",
+          "question": "With a multiplier of 2, the government spends 10 million zeds more on new schools. In the simple model, by how much does GDP rise in the end?",
           "options": [
-            "8 million zeds",
-            "3.2 million zeds",
+            "10 million zeds",
+            "5 million zeds",
             "20 million zeds",
-            "10.5 million zeds"
+            "12 million zeds"
           ],
           "correct": 2
         },
@@ -2271,7 +2271,7 @@
           "question": "In a recession, the government plans a new hospital, but the building work can only start two years later. What is the risk?",
           "options": [
             "There is no risk: extra spending helps whenever it comes",
-            "The central bank will have to pay for the hospital",
+            "The central bank will have to pay for the hospital by printing new banknotes",
             "Tax revenue will fall because of the hospital",
             "By then the recession may be over, and the extra spending may push prices up"
           ],
@@ -2308,11 +2308,11 @@
           "title": "Exchange Rates: Who Gains?",
           "lines": [
             "An exchange rate is the price of one currency in another. Suppose 1 zed = 1.20 US dollars.",
-            "• Appreciation — the Zed buys more, say 1.50 dollars: imports get cheaper and exports dearer abroad",
-            "• Depreciation — the Zed buys less, say 1 dollar: imports get dearer and exports cheaper abroad",
+            "• Appreciation — the zed buys more, say 1.50 dollars: imports get cheaper and exports more expensive abroad",
+            "• Depreciation — the zed buys less, say 1 dollar: imports get more expensive and exports cheaper abroad",
             "Zeds into dollars: multiply by the rate; dollars into zeds: divide. A 600-zed bike costs 720 dollars at 1.20, but 900 at 1.50; a 60-dollar game costs 50 zeds at 1.20, but 40 at 1.50.",
-            "A strong Zed helps importers and travellers and keeps inflation down, but hurts exporters and tourism; a weak one, the opposite.",
-            "Before a trip abroad, check the Money Factory's exchange rates: the stronger the Zed, the more you get."
+            "A strong zed helps importers and travellers and keeps inflation down, but hurts exporters and tourism; a weak one, the opposite.",
+            "Before a trip abroad, check the Money Factory's exchange rates: the stronger the zed, the more you get."
           ]
         }
       ],
@@ -2343,7 +2343,7 @@
           "type": "mcq",
           "question": "With the same numbers, which country has the comparative advantage in apples?",
           "options": [
-            "Zedland: it produces more apples a day, 10 kilos against 6",
+            "Zedland: it produces more apples a day, 10 kilos against its neighbour's 6",
             "Neither: Zedland is better at both goods",
             "The neighbour: a kilo costs it a sixth of a jacket, and Zedland half a jacket",
             "Both: each produces at least 6 kilos a day"
@@ -2385,29 +2385,29 @@
         },
         {
           "type": "mcq",
-          "question": "Suppose 1 zed = 1.20 dollars, and then the Zed appreciates to 1.50 dollars. What happens to the price abroad of a 200-zed jacket made in Zedland?",
+          "question": "Suppose 1 zed = 1.20 dollars, and then the zed appreciates to 1.50 dollars. What happens to the price abroad of a 300-zed jacket made in Zedland?",
           "options": [
-            "It falls from 240 to 192 dollars",
-            "It stays at 240 dollars: its price is set in zeds",
-            "It rises from 240 to 300 dollars",
-            "It falls from 166.67 to 133.33 dollars"
+            "It falls from 360 to 288 dollars",
+            "It stays at 360 dollars: its price is set in zeds",
+            "It rises from 360 to 450 dollars",
+            "It falls from 250 to 200 dollars"
           ],
           "correct": 2
         },
         {
           "type": "mcq",
-          "question": "Suppose 1 zed = 1.25 dollars. A game costs 50 dollars on a foreign website. How many zeds is that?",
+          "question": "Suppose 1 zed = 1.25 dollars. A game costs 60 dollars on a foreign website. How many zeds is that?",
           "options": [
-            "62.50 zeds",
-            "40 zeds",
-            "48.75 zeds",
-            "51.25 zeds"
+            "75 zeds",
+            "48 zeds",
+            "45 zeds",
+            "60 zeds"
           ],
           "correct": 1
         },
         {
           "type": "mcq",
-          "question": "The Zed depreciates against other currencies. Who in Zedland is most likely to gain?",
+          "question": "The zed depreciates against other currencies. Who in Zedland is most likely to gain?",
           "options": [
             "Families planning a holiday abroad",
             "Shops that sell imported phones",
@@ -2418,10 +2418,10 @@
         },
         {
           "type": "mcq",
-          "question": "The Zed appreciates. What happens to Zedland's imports and exports?",
+          "question": "The zed appreciates. What happens to Zedland's imports and exports?",
           "options": [
-            "Imports get dearer in zeds; exports get cheaper abroad",
-            "Imports get cheaper in zeds; exports get dearer abroad",
+            "Imports get more expensive in zeds; exports get cheaper abroad",
+            "Imports get cheaper in zeds; exports get more expensive abroad",
             "Nothing changes until shops change their prices in zeds",
             "Exports get cheaper abroad, so Zedland sells more"
           ],
@@ -2474,7 +2474,7 @@
             "Growth is for rich countries; development is for poor ones",
             "Growth is a rise in real GDP; development is a rise in well-being, such as health and education",
             "They are two names for the same thing",
-            "Growth is a rise in prices; development is a rise in exports"
+            "Growth is a rise in the population; development is a rise in what the country sells abroad"
           ],
           "correct": 1
         },
@@ -2517,7 +2517,7 @@
           "options": [
             "One person has all the income",
             "The poorest half of the people earn nothing",
-            "Every income is taxed at the same rate",
+            "Everyone pays the same tax: the poorest 20% pay 20% of all taxes",
             "Everyone earns the same: the poorest 20% get 20% of all income"
           ],
           "correct": 3
@@ -2548,7 +2548,7 @@
           "type": "mcq",
           "question": "After taxes and transfers, Zedland's Gini falls from 0.45 to 0.30. What does this mean?",
           "options": [
-            "Incomes became more unequal",
+            "Incomes became more unequal: the Lorenz curve moved away from the line of equality",
             "Zedland's GDP fell by a third",
             "Incomes became less unequal: the Lorenz curve moved towards the line of equality",
             "Everyone now pays the same tax"
@@ -2559,7 +2559,7 @@
           "type": "mcq",
           "question": "What does a microfinance bank, like the village bank on Yunus Island, usually do?",
           "options": [
-            "It gives money that never has to be paid back",
+            "It gives the poorest families money for food that never has to be paid back",
             "It lends small amounts to people normal banks turn away, often to start a business",
             "It lends large sums to governments",
             "It only keeps the savings of rich families"

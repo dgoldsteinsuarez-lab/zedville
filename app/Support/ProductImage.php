@@ -16,9 +16,13 @@ class ProductImage
         'Personal Care & Household' => '🧴', 'Home & Comfort' => '🛋️',
     ];
 
-    /** The products without a photo, drawn by code (tools/pictures, "s_<name>"): images/shop. The footballs had one of an American football. */
+    /**
+     * The products without a photo, drawn by code (tools/pictures, "s_<name>"): images/shop. Some had the photo of another
+     * thing: the footballs, an American football; the basses, electric guitars; the flutes, a recorder and an oboe.
+     */
     private const DRAWN = ['Cushion' => 'cushion', 'Throw Blanket' => 'blanket', 'Curtains' => 'curtains', 'Rug' => 'rug', 'Bean Bag' => 'beanbag',
-        'Practice Football' => 'football', 'Official Football' => 'matchball'];
+        'Practice Football' => 'football', 'Official Football' => 'matchball',
+        'Bass Guitar' => 'bass', 'Bass Guitar Pro' => 'basspro', 'Flute Beginner' => 'flute', 'Flute Concert' => 'concertflute'];
 
     /** The drawing of a product without a photo, if there is one. */
     public static function drawn(object $product): ?string

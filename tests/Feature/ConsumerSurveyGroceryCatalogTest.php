@@ -46,4 +46,15 @@ class ConsumerSurveyGroceryCatalogTest extends TestCase
         $this->assertNotNull($mixedNuts);
         $this->assertEquals(0.80, (float) $mixedNuts['quantity']);
     }
+
+    /** Milk cost 3.53 and the nuts 7.00 in the pescatarian part, and 1.06 and 17.64 in the others (2027-01-01). */
+    public function test_a_product_costs_the_same_in_every_diet(): void
+    {
+        $prices = \Illuminate\Support\Facades\DB::table('supermarkets')->whereIn('type', ['vegetarian', 'vegan', 'omnivore', 'pescatarian'])
+            ->get(['product_name', 'type', 'price'])->groupBy('product_name')->map(fn ($rows) => $rows->pluck('price', 'type')->all());
+
+        $this->assertSame(['1.06'], array_values(array_unique($prices['Milk'])));
+        $this->assertSame(['17.64'], array_values(array_unique($prices['Mixed Nuts'])));
+        $this->assertSame([], $prices->filter(fn ($byDiet) => count(array_unique($byDiet)) > 1)->all());
+    }
 }

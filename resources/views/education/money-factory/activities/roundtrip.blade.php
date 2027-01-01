@@ -8,8 +8,8 @@
                 <span class="zm-bureau-head">{{ __('money_tasks.roundtrip.we_sell') }}</span>
                 <span class="zm-bureau-head">{{ __('money_tasks.roundtrip.we_buy') }}</span>
                 <span class="zm-code">{{ $stage['code'] }}</span>
-                <span class="zm-val">{{ $stage['sell'] }} Ƶ</span>
-                <span class="zm-val">{{ $stage['buy'] }} Ƶ</span>
+                <span class="zm-val">{{ \App\Support\Money::style()['before'] ? 'Ƶ ' . $stage['sell'] : $stage['sell'] . ' Ƶ' }}</span>
+                <span class="zm-val">{{ \App\Support\Money::style()['before'] ? 'Ƶ ' . $stage['buy'] : $stage['buy'] . ' Ƶ' }}</span>
             </div>
             <p class="zm-board-note">{{ __('money_tasks.roundtrip.per_unit', ['code' => $stage['code'], 'name' => $stage['name']]) }}</p>
         </div>

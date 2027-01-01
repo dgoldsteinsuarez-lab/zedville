@@ -44,7 +44,8 @@
                     </ul>
                     <p>{{ $taskList['complete'] ? __('spending.list.already_complete') : __('spending.list.intro') }}</p>
                     @unless ($taskList['complete'])
-                        <p>{{ __('spending.list.range', ['min' => \App\Support\Money::number($taskList['range']['min']), 'max' => \App\Support\Money::number($taskList['range']['max'])]) }}</p>
+                        @php [$taskLeast, $taskMost] = [\App\Support\Money::bare($taskList['range']['min']), \App\Support\Money::bare($taskList['range']['max'])]; @endphp
+                        <p>{{ $taskLeast === $taskMost ? __('spending.list.range_one', ['cost' => $taskLeast]) : __('spending.list.range', ['min' => $taskLeast, 'max' => $taskMost]) }}</p>
                     @endunless
                 </div>
             @endif
@@ -57,9 +58,9 @@
             <div class="zv-task-grid">
                 @if ($taskList)
                     <div><div class="zv-task-caption">{{ __('spending.list.budget') }}</div><div class="zv-task-value is-orange">{{ zeds($taskList['budget']) }}</div></div>
-                    <div><div class="zv-task-caption">&nbsp;</div><div class="zv-task-value is-teal">{{ __('spending.list.budget_left', ['left' => \App\Support\Money::number($taskList['left'])]) }}</div></div>
+                    <div><div class="zv-task-caption">&nbsp;</div><div class="zv-task-value is-teal">{{ __('spending.list.budget_left', ['left' => \App\Support\Money::bare($taskList['left'])]) }}</div></div>
                 @else
-                <div><div class="zv-task-caption">{{ __('spending.budget_range') }}</div><div class="zv-task-value is-orange">Ƶ {{ $taskMin }}–{{ $taskMax }} (10–20%)</div></div>
+                <div><div class="zv-task-caption">{{ __('spending.budget_range') }}</div><div class="zv-task-value is-orange">{{ \App\Support\Money::style()['before'] ? "Ƶ {$taskMin}–{$taskMax} (10–20%)" : "{$taskMin}–{$taskMax}\u{00A0}Ƶ (10–20\u{00A0}%)" }}</div></div>
                 <div><div class="zv-task-caption">{{ __('spending.items_required') }}</div><div class="zv-task-value is-teal">{{ $taskItems }}</div></div>
                 @endif
                 <div><div class="zv-task-caption">{{ __('spending.shop_at') }}</div><div class="zv-task-value">{{ $activity->shop }}</div></div>
@@ -80,7 +81,7 @@
             @endunless
             @foreach ($shopLinks ?? [] as $shop => $url)
                 @if (in_array($shop, $taskShops, true))
-                    <a href="{{ $url }}" class="zv-task-go">{{ __('spending.start_shopping', ['shop' => $shop]) }}</a>
+                    <a href="{{ $url }}" class="zv-task-go">{{ \App\Support\Hybrid::text('spending.start_shopping', fn ($lang) => ['shop' => \App\Models\Activity::shopName($shop, $lang)]) }}</a>
                 @endif
             @endforeach
         </div>

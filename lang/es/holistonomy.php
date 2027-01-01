@@ -173,7 +173,7 @@ return [
             ],
             'also' => [
                 ['Crece el pueblo de la mina', 'Llegan empleo y carreteras. Hay que cuidar el agua.'],
-                ['Hay luz del sol también de noche', 'Las baterías la guardan hasta entonces.'],
+                ['Hay electricidad solar también de noche', 'Las baterías la guardan hasta entonces.'],
             ],
             'stays' => 'Las baterías cuestan más',
         ],
@@ -283,17 +283,17 @@ return [
             'stays' => 'Los préstamos cuestan menos',
         ],
         'zed' => [
-            'name' => 'El Zed', 'when' => 'Zedland',
+            'name' => 'El zed', 'when' => 'Zedland',
             'falls' => [
-                ['El Zed vale menos frente a otras monedas', 'Por ejemplo, porque bajan los tipos de interés.'],
+                ['El zed vale menos frente a otras monedas', 'Por ejemplo, porque bajan los tipos de interés.'],
                 ['Los móviles y el combustible de fuera cuestan más', 'Se pagan con moneda extranjera.'],
                 ['Las tiendas suben el precio de esos productos', 'A ellas también les cuestan más.'],
-                ['Zedland es más barata para los turistas', 'Con su dinero compran más Zeds.'],
+                ['Zedland es más barata para los turistas', 'Con su dinero compran más zeds.'],
                 ['Los hoteles se llenan y contratan a gente', 'Vienen más turistas.'],
             ],
             'also' => [
                 ['Zedland vende más en el extranjero', 'Allí sus productos son más baratos.'],
-                ['Viajar fuera cuesta más', 'Allí tus Zeds compran menos.'],
+                ['Viajar fuera cuesta más', 'Allí tus zeds compran menos.'],
             ],
             'stays' => 'Los móviles de fuera cuestan menos',
         ],
@@ -360,7 +360,7 @@ return [
         'copper' => [
             'name' => 'Mina de cobre', 'when' => 'Panamá, noviembre de 2023',
             'falls' => [
-                ['Cierra una gran mina de cobre', 'La Corte dice que su contrato va contra la Constitución.'],
+                ['Cierra una gran mina de cobre', 'La Corte Suprema dice que su contrato va contra la Constitución.'],
                 ['Miles de personas pierden su trabajo', 'La mina y sus proveedores daban empleo a unas 40.000.'],
                 ['Panamá vende mucho menos a otros países', 'La mina era el 5 % de toda su economía.'],
                 ['Baja la nota de crédito del país', 'Entran menos impuestos y quien le presta duda más.'],

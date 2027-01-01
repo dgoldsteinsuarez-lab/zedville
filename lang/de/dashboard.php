@@ -25,11 +25,11 @@ return [
     'balance' => 'Kontostand',
     'savings' => 'Ersparnisse',
     'zeds' => 'Zeds',
-    'savings_goal_pct' => ':pct % deiner Notreserve für 3 Monate',
+    'savings_goal_pct' => ':pct % von deinem Ziel: 3 Monate mit wichtigen Ausgaben',
     'choose_a_month' => 'Wähle einen Monat',
     'view_statement' => 'Kontoauszug ansehen',
     'no_bank_account_yet' => 'Noch kein Bankkonto',
-    'no_bank_account_hint' => 'Schließe deine Bürger-Aktivierung ab, um dein Konto zu eröffnen.',
+    'no_bank_account_hint' => 'Schließe die Schritte zur Bürgerschaft ab und eröffne dein Konto.',
 
     'my_badges' => 'Meine Abzeichen',
     'no_badges_yet' => 'Noch keine Abzeichen',
@@ -51,4 +51,12 @@ return [
     'mailbox_no_new' => 'Briefkasten · keine neuen Nachrichten',
     'mailbox_new_messages' => '{1} Briefkasten · :count neue Nachricht|[2,*] Briefkasten · :count neue Nachrichten',
     'open' => 'Öffnen',
+
+    // liest ein Screenreader vor: die Teile der Seite
+    'aria' => [
+        'city' => 'In die Stadt gehen',
+        'links' => 'Schnellzugriff auf die Gebäude',
+        'tasks' => 'Aufgaben und Geld',
+        'badges' => 'Abzeichen und Stimmung',
+    ],
 ];

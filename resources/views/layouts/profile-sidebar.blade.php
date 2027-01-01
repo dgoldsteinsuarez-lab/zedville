@@ -93,12 +93,12 @@
             @endphp
             <a href="{{ route('profile.edit') }}" class="sidebarUserSection flex items-center relative gap-x-2 w-full justify-between">
                 <div class="userImg relative">
-                    <img src="{{ asset('asset/front/images/' . ($selectedAvatar->name ?? 'default-avatar.png'))}}" class="w-11 h-11 rounded-full object-cover" :class="{'w-8 h-8': !isSidebarOpen}" alt="User Avatar">
+                    <img src="{{ asset('asset/front/images/' . ($selectedAvatar->name ?? 'default-avatar.png'))}}" class="w-11 h-11 rounded-full object-cover" :class="{'w-8 h-8': !isSidebarOpen}" alt="">
                     <span class="absolute bottom-[4px] 2xl:bottom-[-10px] xl:bottom-[-4px] right-[-6px] 2xl:right-[-10px] xl:right-[-6px]" :class="{'bottom-0 right-0 w-4': !isSidebarOpen}">
                         <img src="{{ asset('asset/front/images/label1.svg')}}" :class="[
                             {'w-4': !isSidebarOpen},
                             'w-4 xl:w-5 2xl:w-auto'
-                            ]" alt="User Label">
+                            ]" alt="">
                     </span>
                 </div>
                 <div class="userName mr-auto" :class="{'hidden': !isSidebarOpen}">
@@ -108,27 +108,6 @@
                 
             </a>
         </div>
-    </div>
-
-    <!-- Dropdown menu -->
-    <div id="dropdown" class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44 dark:bg-gray-700">
-        <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownDefaultButton">
-            <li>
-                <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Dashboard</a>
-            </li>
-            <li>
-                <a href="{{ route('profile.edit') }}" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Settings</a>
-            </li>
-            <li>
-                <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Earnings</a>
-            </li>
-            <li>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <a href="{{ route('logout') }}" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white" onclick="event.preventDefault(); this.closest('form').submit();">Sign out</a>
-                </form>
-            </li>
-        </ul>
     </div>
 
     <nav class="sidenav flex-1 px-3 py-3 overflow-hidden hover:overflow-y-auto" :class="{'px-[12px]': !isSidebarOpen}">

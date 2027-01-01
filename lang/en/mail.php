@@ -31,7 +31,7 @@ return [
         'newest' => 'Congratulations! You\'re officially <span style="color:#3c41fb">Zedville\'s newest citizen.</span>',
         'citizen_id' => 'Your Citizen ID:',
         'how_title' => 'How it works:',
-        'how' => 'Every month, you\'ll <span style="color:#3c41fb">receive a salary in Zeds</span> (our virtual currency). Use it to practise budgeting, pay bills and make money decisions — just like in real adult life!',
+        'how' => 'Every month, you\'ll <span style="color:#3c41fb">receive a salary in zeds</span> (our virtual currency). Use it to practise budgeting, pay bills and make money decisions — just like in real adult life!',
         'start_title' => 'Get started now:',
         'step1' => 'Go to the <strong>Bank</strong>',
         'step2' => '<span style="color:#3c41fb">Open your first bank account</span>',
@@ -75,9 +75,9 @@ return [
     // the City Hall's letter for the month-end fine (App\Services\MonthEndPenaltyService)
     'city-hall-fine' => [
         'subject' => 'City Hall fine: your plan for :month',
-        'what' => 'In :month you didn\'t choose your plan of the month and you spent less than :share of your salary, so the City Hall has charged you a fine of :amount.',
+        'what' => 'In :month you didn\'t choose your plan of the month and you spent less than :share of your salary, so City Hall has charged you a fine of :amount.',
         'what_hy' => 'City Hall fine of :amount: no plan for :month and under :share spent.',
-        'why' => 'You receive a salary to prepare for your future and, like any adult citizen, you have obligations. If you don\'t meet them, the City Hall takes from your account what you didn\'t spend of that month\'s salary, up to 99%.',
+        'why' => 'You receive a salary to prepare for your future and, like any adult citizen, you have obligations. If you don\'t meet them, City Hall takes from your account what you didn\'t spend of that month\'s salary, up to 99%.',
         'next' => 'So that it doesn\'t happen again, choose your plan every month: it appears when you log in, after the Daily Quiz.',
         'next_hy' => 'Choose your plan every month.',
     ],
@@ -109,7 +109,7 @@ return [
         'savings' => ['Set savings goals', 'Automatic reminders'],
         'alerts_title' => 'Notifications and alerts',
         'alerts' => 'Get notified about your balance and account activity.',
-        'questions' => 'Any questions? Have a look at the Help section in the Bank.',
+        'questions' => 'Any questions? Open Help in the bank.',
         'thanks' => 'Thank you for banking with Universal Bank',
     ],
 
@@ -145,7 +145,7 @@ return [
         'benefits' => ['No maintenance fees', 'Your savings account earns interest every year'],
         'start_title' => 'How to start:',
         'start' => ['Go to the Bank', 'Open your account'],
-        'questions' => 'Any questions? Have a look at the Help section in the Bank.',
+        'questions' => 'Any questions? Open Help in the bank.',
         'signature' => 'Universal Bank',
     ],
     'npo-thanks' => [
@@ -172,7 +172,7 @@ return [
     'vandalism' => [
         'subject' => 'Vandalism has reached your home',
         'taken' => 'Repairing it costs :amount. The money has been taken from your current account.',
-        'choose' => 'Repairing it costs :amount. You have until :date: choose how to pay it in «:activity».',
+        'choose' => 'Repairing it costs :amount. You have until :date: choose how to pay it in “:activity”.',
         'why_title' => 'Why has this happened?',
         'why' => 'Your city didn\'t approve the repairs, so the broken lamps and the graffiti stayed. A place that looks abandoned probably invites people to break more things.',
         'maybe' => 'Nobody can be sure: things also get broken in streets that are well looked after.',
@@ -186,7 +186,7 @@ return [
         'subject' => 'Prices in Zedville have gone up',
         'what' => 'The Zedville Statistics Office has published its price index: since :month, what we buy costs :index more on average.',
         'what_hy' => 'Since :month, prices in Zedville have gone up :index on average.',
-        'why' => 'A drought has spoiled the harvest of fruit, vegetables and olives, and gas, which makes part of the electricity, is dearer. Not everything goes up the same: oil goes up :oil, internet stays the same and electronics even get cheaper.',
+        'why' => 'A drought has spoiled the harvest of fruit, vegetables and olives, and gas, which makes part of the electricity, is more expensive. Not everything goes up the same: cooking oil goes up :oil, internet stays the same and electronics even get cheaper.',
         'you' => 'Your salary does not go up with prices. Your bills and your monthly shopping go from :before to :after: :extra more every month.',
         'you_hy' => 'Your salary does not go up with prices. Your bills and shopping: from :before to :after a month.',
         'next' => 'See what went up, and by how much, at the Statistics Office:',
@@ -196,7 +196,7 @@ return [
     'new-salary' => [
         'subject' => 'Your salary has changed',
         'what' => 'From :month on, your salary is :after a month. Until now it was :before.',
-        'why' => 'The City Hall looks at the salary again from time to time, as many companies do once a year.',
+        'why' => 'City Hall looks at the salary again from time to time, as many companies do once a year.',
         'more' => 'That is :extra more every month. Before you get used to spending it, decide how much of it you are going to save.',
         'more_hy' => 'That is :extra more every month.',
         'less' => 'That is :extra less every month. Look for what you can cut: the plan of the month, your purchases or getting around.',
@@ -224,9 +224,9 @@ return [
     // The Intermediate's saver bonus (App\Services\SaverBonus)
     'saver-bonus' => [
         'subject' => 'Your saver bonus',
-        'welcome' => 'Welcome to the Intermediate. As a reward for what you saved in the Rookie, the City Hall has paid you :amount: :pct of your Emergency Fund (at most :max).',
-        'quarter' => 'The quarter\'s bonus: the City Hall has paid you :amount, :pct of what you saved in the last three months (at most :max).',
-        'why' => 'The City Hall gives you a salary so that you are responsible with it, and it wants to reward those who save. In some countries this really happens: in Germany, the State adds money to what workers save from their payslip.',
+        'welcome' => 'Welcome to the Intermediate level. As a reward for what you saved in the Rookie level, City Hall has paid you :amount: :pct of your Emergency Fund (at most :max).',
+        'quarter' => 'The quarter\'s bonus: City Hall has paid you :amount, :pct of what you saved in the last three months (at most :max).',
+        'why' => 'City Hall gives you a salary so that you are responsible with it, and it wants to reward those who save. In some countries this really happens: in Germany, the State adds money to what workers save from their payslip.',
         'next' => 'Every three months there is a new bonus: :pct of what you save in your fund, your Money Market Account and Zed Directo.',
     ],
     // The overdraft (App\Services\Overdraft)
@@ -240,10 +240,10 @@ return [
     // The health insurance the City Hall gives whoever doesn't choose (App\Services\InsuranceService::assignDefault)
     'insurance-default' => [
         // the Intermediate: the City Hall gives the Basic plan from the first bills (App\Support\LevelFeatures 'insurance_choice' off)
-        'given_simple' => 'Every resident of Zedville has health insurance. The City Hall gives you the :plan: :premium a month, with the bills.',
+        'given_simple' => 'Every resident of Zedville has health insurance. City Hall gives you the :plan: :premium a month, with the bills.',
         'pays' => 'If an illness or an accident costs a lot, the insurance pays part of it; small costs you pay yourself.',
         'subject' => 'Your health insurance',
-        'given' => 'Every resident of Zedville must have health insurance, and you had not chosen yours in your first month. The City Hall has given you the :plan: :premium a month, with the bills.',
+        'given' => 'Every resident of Zedville must have health insurance, and you had not chosen yours in your first month. City Hall has given you the :plan: :premium a month, with the bills.',
         'why' => 'Without insurance, you would pay the whole cost of an illness or an accident yourself.',
         'next' => 'You can still choose your own plan once, in the FinHero task “:task”.',
     ],
@@ -254,8 +254,8 @@ return [
         'insured' => 'It costs :cost; your :plan covers :covered, so you pay :amount.',
         'no_insurance' => 'It costs :cost. You have no health insurance, so you pay all of it.',
         'waiting' => 'It costs :cost. Your plan doesn\'t cover the dentist yet (its waiting period), so you pay all of it.',
-        'deductible' => 'It costs :cost. Your :plan has a :deductible deductible, so you pay all of it.',
-        'due' => 'You have 30 days to pay it, until :date: in “:activity”, on the board of the Education Finance Department.',
+        'deductible' => 'It costs :cost. Your :plan has a :deductible excess, so you pay all of it.',
+        'due' => 'You have 30 days to pay it, until :date: in “:activity”, on the board of the Educational Finance Department.',
         'why' => 'This is what your Emergency Fund is for. If you don\'t pay it in time, it will be taken from your current account, even if that puts it into overdraft.',
         'from' => [
             'arm' => 'Zedville Hospital',
@@ -268,14 +268,14 @@ return [
     ],
     // The frauds (App\Services\FraudService): the fake emails' subjects, as the mailbox lists them, and the bank's letter
     'fraud-verify' => ['subject' => 'URGENT: your account will be blocked'],
-    'fraud-refund' => ['subject' => 'You have a refund of Ƶ 450.00'],
+    'fraud-refund' => ['subject' => 'You have a refund of Ƶ 450'],
     'fraud-prize' => ['subject' => 'Congratulations! You have won a mobile phone'],
     'fraud-parcel' => ['subject' => 'Your school materials are on hold'],
-    'fraud-job' => ['subject' => 'A job for students: earn Ƶ 50.00 for each transfer'],
+    'fraud-job' => ['subject' => 'A job for students: earn Ƶ 50 for each transfer'],
     'fraud-loss' => [
         'subject' => 'You have been the victim of a fraud',
         'call' => 'Today you answered a call from someone pretending to be “:caller” and did what they asked.',
-        'email' => 'Today you pressed the link in an email that pretended to come from the Education Finance Department.',
+        'email' => 'Today you clicked the link in an email that pretended to come from the Educational Finance Department.',
         'lost' => 'It was a fraud: you have lost :amount.',
         'cover' => 'You have 30 days to cover it with your Emergency Fund or a loan, in “:activity”.',
         'real' => 'In real life, if a scammer pays with a code you gave them, the bank must usually give the money back (you lose at most 50 €); if you make the transfer yourself, in the EU the bank doesn\'t have to return it.',

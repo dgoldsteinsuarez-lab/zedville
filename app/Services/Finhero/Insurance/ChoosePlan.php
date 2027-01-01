@@ -105,6 +105,6 @@ class ChoosePlan
 
     public static function date(?\Carbon\Carbon $date): string
     {
-        return $date ? $date->copy()->locale(app()->getLocale())->isoFormat('LL') : '';
+        return $date ? $date->copy()->locale(app()->getLocale())->longDate() : '';
     }
 }

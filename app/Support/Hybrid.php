@@ -31,9 +31,16 @@ class Hybrid
 
     private static bool $enabled = false;
 
+    /** What the short texts of this page, shown in the language to learn only, say in English. */
+    private static array $short = [];
+
+    /** While a script asks for the texts that it fills itself: see forScript(). */
+    private static bool $forScript = false;
+
     public static function enable(bool $enabled = true): void
     {
         self::$enabled = $enabled;
+        self::$short = [];
     }
 
     /** On for this request, and the language to learn isn't English. */
@@ -44,7 +51,9 @@ class Hybrid
 
     public static function skips(string $key): bool
     {
-        return in_array($key, self::SKIP, true) || str_contains($key, 'format');
+        return in_array($key, self::SKIP, true) || str_contains($key, 'format')
+            // a form's sentence with the name of the field inside: the English one would get the name in the other language
+            || (str_starts_with($key, 'validation.') && !str_starts_with($key, 'validation.custom'));
     }
 
     /** Runs $callback with mixing off (e.g. to get one language only). */
@@ -74,6 +83,8 @@ class Hybrid
         $sentences = preg_match_all('/[.!?](\s|$)/u', $plain);
 
         if ($words <= 2) {
+            self::means($target, $english);
+
             return $target;
         }
         if ($words <= 14 && $sentences <= 1) {
@@ -98,6 +109,65 @@ class Hybrid
         $key = app('translator')->has($key . '_hy', 'en') ? $key . '_hy' : $key;
 
         return self::mix(__($key, self::without(fn () => $values($locale)), $locale), __($key, $values('en'), 'en'));
+    }
+
+    /** The page shows $target only: what it says in English, for a sentence that gets it as a value - see english(). */
+    public static function means(string $target, string $english): void
+    {
+        if (self::on()) {
+            self::$short[$target] = $english;
+        }
+    }
+
+    /**
+     * A value of a sentence, for its English side: a short text of the page ("en Canadá" is "in Canada"), a month, a date, an
+     * amount or a percentage come in English, inside a link or a tag too; anything else, a name for example, as it is.
+     */
+    public static function english(string $value): string
+    {
+        if (preg_match('/^((?:<[^>]+>\s*)+)([^<]+)((?:\s*<\/[a-z0-9]+>)+)$/iu', $value, $tag)) {
+            return $tag[1] . self::english($tag[2]) . $tag[3];
+        }
+
+        return self::$short[$value] ?? self::months()[$value] ?? Money::inEnglish($value);
+    }
+
+    /**
+     * Texts that a script of the page fills itself ("You have :amount"): in a hybrid class their English asks for ":en_amount",
+     * and window.zvSay (partials/say) writes there the amount, the date or the name in English.
+     */
+    public static function forScript(string $key)
+    {
+        self::$forScript = true;
+        try {
+            return __($key);
+        } finally {
+            self::$forScript = false;
+        }
+    }
+
+    /** The English of a text on its way to mix(): with the names of its values changed when a script asks for it. */
+    public static function slots($english)
+    {
+        if (!self::$forScript) {
+            return $english;
+        }
+
+        return is_array($english) ? array_map([self::class, 'slots'], $english)
+            : (is_string($english) ? preg_replace('/:([a-z][a-z_0-9]*)/', ':en_$1', $english) : $english);
+    }
+
+    /** The months of the page's language => their English names. */
+    private static function months(): array
+    {
+        static $months = [];
+        $locale = app()->getLocale();
+
+        return $months[$locale] ??= collect(range(1, 12))->mapWithKeys(function (int $month) use ($locale) {
+            $first = \Carbon\Carbon::create(2000, $month, 1);
+
+            return [$first->copy()->locale($locale)->isoFormat('MMMM') => $first->locale('en')->isoFormat('MMMM')];
+        })->all();
     }
 
     /** A translation that may be a list of texts: each text mixed with its English. */
@@ -142,6 +212,20 @@ class Hybrid
         return self::on() ? self::html($html) : $html;
     }
 
+    /** A text of a script or an attribute as the page reads it: "1 l\u00e1cteo" is "1 lácteo" (Js::from() escapes it twice). */
+    private static function unescaped(string $text): string
+    {
+        for ($i = 0; $i < 3 && str_contains($text, '\\'); $i++) {
+            $read = json_decode('"' . $text . '"');
+            if (!is_string($read) || $read === $text) {
+                break;
+            }
+            $text = $read;
+        }
+
+        return html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
     /** "Target (English)" - for attributes, scripts, JSON and plain text. */
     public static function plain(string $content): string
     {
@@ -160,9 +244,19 @@ class Hybrid
             return self::plain($html);
         }
 
-        $out = preg_replace_callback(self::PATTERN, function ($m) use ($starts, $maxEnds) {
+        // what a script that fills texts (partials/say) may get as a value: "Cuenta corriente" => ["Cuenta corriente", "Current account"]
+        $words = str_contains($html, 'zvSay(') || str_contains($html, 'zvEn(') ? [] : null;
+        foreach ($words === null ? [] : self::$short as $target => $english) {
+            $words[$target] = [(string) $target, $english];
+        }
+        $out = preg_replace_callback(self::PATTERN, function ($m) use ($starts, $maxEnds, &$words) {
             if (self::inZone($m[0][1], $starts, $maxEnds)) {
-                return $m[1][0] . ' (' . strip_tags($m[2][0]) . ')';
+                $plain = $m[1][0] . ' (' . strip_tags($m[2][0]) . ')';
+                if ($words !== null && strlen($key = self::unescaped($plain)) < 120) {
+                    $words[$key] = [self::unescaped($m[1][0]), self::unescaped(strip_tags($m[2][0]))];
+                }
+
+                return $plain;
             }
 
             return '<span class="zv-hy"><span class="zv-hy-t">' . $m[1][0] . '</span> <span class="zv-hy-e" lang="en">' . $m[2][0] . '</span></span>';
@@ -181,7 +275,12 @@ class Hybrid
             . '.zv-hy-e.is-on-dark{color:#FF922B}.zv-hy-e.is-on-colour{color:inherit;font-weight:400;opacity:.85}</style>'
             . '<script id="zv-hybrid-colour">' . self::COLOUR_SCRIPT . '</script>';
 
-        return stripos($out, '</head>') !== false ? preg_replace('~</head>~i', $style . '</head>', $out, 1) : $out;
+        if ($words) {
+            $style .= '<script id="zv-hybrid-words">window.zvEnWords=' . json_encode($words, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . '</script>';
+        }
+        $head = stripos($out, '</head>');
+
+        return $head === false ? $out : substr_replace($out, $style, $head, 0);
     }
 
     /**

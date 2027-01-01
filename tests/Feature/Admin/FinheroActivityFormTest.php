@@ -269,7 +269,7 @@ class FinheroActivityFormTest extends TestCase
     /** The tasks that say they have a salary are the ones that use it. */
     public function test_the_tasks_with_a_salary_are_the_ones_that_use_it(): void
     {
-        $use = collect(glob(resource_path('views/finhero/task-*.blade.php')))->filter(fn ($file) => str_contains(file_get_contents($file), '$salary'))
+        $use = collect(glob(resource_path('views/finhero/task-*.blade.php')))->filter(fn ($file) => preg_match('/\$(salary|budget)\b/', file_get_contents($file))) // $budget: a month with that salary (Finhero\BudgetMonth)
             ->map(fn ($file) => str_replace(['-', '.blade.php'], ['_', ''], basename($file)))->sort()->values()->all();
 
         $this->assertSame(\App\Support\FinheroTaskCatalog::WITH_SALARY, $use);

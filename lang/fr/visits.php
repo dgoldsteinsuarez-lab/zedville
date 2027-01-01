@@ -53,7 +53,7 @@ return [
         1 => 'Le boulanger se lève tôt pour gagner de l\'argent, et toi, tu as du pain frais.',
         2 => 'L\'argent auquel tu ne touches pas pendant des années grandit de plus en plus vite.',
         3 => 'Quand personne n\'achète, des magasins ferment et des gens perdent leur travail.',
-        4 => 'Sur le prix d\'un t-shirt, combien reçoit la personne qui l\'a cousu ?',
+        4 => 'Sur le prix d\'un T-shirt, combien reçoit la personne qui l\'a cousu ?',
         5 => 'Est-il juste de vendre l\'eau trois fois plus cher après un tremblement de terre ?',
         6 => 'Si tout le monde avait deux fois plus d\'argent, une pizza coûterait vite le double.',
         7 => 'Les fruits sont moins chers en saison, parce qu\'il y en a plus.',

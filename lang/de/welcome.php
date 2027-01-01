@@ -24,7 +24,7 @@ return [
         'line3' => 'Aber Vorsicht: Mit diesem Geld bezahlst du <b>alle deine Ausgaben</b>, genau wie ein Erwachsener:',
         'line4' => 'Was übrig bleibt, gehört dir: Du kannst es <b>sparen, ausgeben oder spenden</b>. Jede Entscheidung hat Folgen, gute oder schlechte. Wie im Leben.',
         'line5' => 'Mal sehen, wie du dich schlägst. Hier ist deine <b>erste Entscheidung</b>…',
-        'bills' => ['🏠 Miete', '🎓 Schule', '💡 Strom', '🚿 Wasser', '📶 Internet', '🛒 Essen', '🚌 Verkehr'],
+        'bills' => ['🏠 Miete', '🎓 Schule', '💡 Strom', '🚿 Wasser', '📶 Internet', '🛒 Essen', '🚌 Fahrten'],
         'go' => 'Zeig her →',
     ],
 
@@ -37,7 +37,7 @@ return [
         'want' => 'Das Paar für :pricey',
         'want_sub' => 'Das habe ich mir verdient.',
         'verdict_need' => '✅ <b>Bedürfnis gedeckt.</b> Dir bleiben :left für den Rest des Monats, und :diff mehr zum Sparen oder für etwas anderes.',
-        'verdict_want' => '🤔 <b>Ein Wunsch, und sich etwas gönnen ist okay.</b> Aber dir bleiben nur :left: Die :diff Unterschied fehlen jetzt für Essen, Verkehr oder Sparen.',
+        'verdict_want' => '🤔 <b>Ein Wunsch, und sich etwas gönnen ist okay.</b> Aber dir bleiben nur :left: Diese :diff fehlen dir jetzt für Essen, Fahrten oder zum Sparen.',
         'real_title' => 'Im echten Leben…',
         'real' => 'Keine Wahl ist verboten: Jede Entscheidung hat Opportunitätskosten. Was du hier ausgibst, fehlt dir dort.',
         'learn_title' => 'In Zedville lernst du…',
@@ -59,7 +59,7 @@ return [
         'electricity' => 'Strom',
         'water' => 'Wasser',
         'internet' => 'Internet',
-        'left_row' => 'Verfügbar für Essen, Verkehr, Freizeit und Sparen',
+        'left_row' => 'Verfügbar für Essen, Fahrten, Freizeit und Sparen',
         'rights_title' => 'Deine Rechte',
         'rights' => [
             'Ein Konto bei der Universal Bank und jeden Monat ein Gehalt.',

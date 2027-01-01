@@ -22,14 +22,14 @@
     @endif
     @php $released = $item->is_real_exam && $item->best_score && \App\Models\ExamSession::forStudent($item, auth()->user())?->results_released_at; @endphp
     @if ($released)
-        <p class="text-sm text-green-700 mb-0">{{ __('exams.your_result') }}: {{ $item->best_score->score }}/{{ $item->best_score->total_questions }}</p>
+        <p class="text-sm text-green-700 mb-0">{{ __('exams.your_result') }}{{ colon() }} {{ $item->best_score->score }}/{{ $item->best_score->total_questions }}</p>
     @elseif ($item->is_real_exam && $item->best_score)
         {{-- The mark of a real exam is the tutor's until they release it. --}}
         <p class="text-sm text-green-700 mb-0">{{ __('exams.submitted_title') }}</p>
     @elseif ($item->is_real_exam)
         <p class="text-sm text-gray-500 mb-0">{{ __('exams.opens_on_exam_day') }}</p>
     @elseif ($item->best_score)
-        <p class="text-sm text-green-700 mb-0">{{ __('academy.best_score') }}: {{ $item->best_score->score }}/{{ $item->best_score->total_questions }}</p>
+        <p class="text-sm text-green-700 mb-0">{{ __('academy.best_score') }}{{ colon() }} {{ $item->best_score->score }}/{{ $item->best_score->total_questions }}</p>
     @elseif ($item->type === 'quiz')
         <p class="text-sm text-gray-500 mb-0">{{ __('academy.not_attempted_yet') }}</p>
     @endif

@@ -100,7 +100,7 @@ return [
         'cents' => [
             'q' => '¿Quieres que la ciudad retire las monedas de 1 y 2 céntimos y redondee los pagos en efectivo?',
             'now' => 'muchos precios acaban en 99, como 1,99 Ƶ.',
-            'yes' => ['Llevas menos peso en el bolsillo y la ciudad fabrica menos monedas.', 'Si pagas en efectivo, 1,99 Ƶ pasan a ser 2,00 Ƶ.'],
+            'yes' => ['Llevas menos peso en el bolsillo y la ciudad fabrica menos monedas.', 'Si pagas en efectivo, 1,99 Ƶ pasan a ser 2 Ƶ.'],
             'no' => ['Siempre pagas el precio exacto.', 'Fabricar una moneda tan pequeña puede costar más de lo que vale.'],
             'yes_not' => ['Todo cuesta 1 Ƶ menos.', 'Ya no puedes pagar con monedas.'],
             'no_not' => ['La ciudad fabrica menos monedas.', 'Se redondean todos los pagos en efectivo.'],

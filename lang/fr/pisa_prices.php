@@ -21,19 +21,19 @@ return [
         'Compare : le plus petit nombre est le moins cher.',
     ],
     'formula' => ['price' => 'prix', 'amount' => 'quantité', 'one' => 'le crayon'],
-    'example' => ['price' => '2,00 Ƶ', 'amount' => '8 crayons', 'one' => '0,25 Ƶ'],
+    'example' => ['price' => '2 Ƶ', 'amount' => '8 crayons', 'one' => '0,25 Ƶ'],
     'questions' => [
         [
             'text' => 'Mia a besoin de 2 kg de pommes. Qu\'est-ce qui coûte le moins cher ?',
             'options' => ['Un sac de 2 kg', 'Deux sacs de 1 kg', 'C\'est le même prix', 'Un sac de 1 kg'],
-            'why' => 'Deux sacs de 1 kg coûtent 2 × 2,00 Ƶ = 4,00 Ƶ, plus que les 3,60 Ƶ du sac de 2 kg.',
-            'alt' => 'Un sac de pommes de 1 kg à 2,00 Ƶ et un sac de 2 kg à 3,60 Ƶ.',
+            'why' => 'Deux sacs de 1 kg coûtent 2 × 2 Ƶ = 4 Ƶ, plus que les 3,60 Ƶ du sac de 2 kg.',
+            'alt' => 'Un sac de pommes de 1 kg à 2 Ƶ et un sac de 2 kg à 3,60 Ƶ.',
         ],
         [
-            'text' => 'Yaourts : un pack de 4 coûte 2,00 Ƶ et un pack de 6, 2,70 Ƶ. Lequel revient le moins cher par yaourt ?',
+            'text' => 'Yaourts : un pack de 4 coûte 2 Ƶ et un pack de 6, 2,70 Ƶ. Lequel revient le moins cher par yaourt ?',
             'options' => ['Le pack de 6', 'Le pack de 4', 'Deux packs de 4', 'Les deux coûtent pareil par yaourt'],
-            'why' => '2,00 Ƶ ÷ 4 = 0,50 Ƶ le yaourt, et 2,70 Ƶ ÷ 6 = 0,45 Ƶ le yaourt. Le pack de 6 coûte plus au total, mais chaque yaourt revient moins cher.',
-            'alt' => 'Un pack de 4 yaourts à 2,00 Ƶ et un pack de 6 yaourts à 2,70 Ƶ.',
+            'why' => '2 Ƶ ÷ 4 = 0,50 Ƶ le yaourt, et 2,70 Ƶ ÷ 6 = 0,45 Ƶ le yaourt. Le pack de 6 coûte plus au total, mais chaque yaourt revient moins cher.',
+            'alt' => 'Un pack de 4 yaourts à 2 Ƶ et un pack de 6 yaourts à 2,70 Ƶ.',
         ],
         [
             'text' => 'Quel jus est le moins cher au litre ?',

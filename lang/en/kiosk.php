@@ -212,7 +212,7 @@ return [
         'pool' => [
             'head' => 'A better pool, with no new taxes',
             'lines' => ['A private company will run the city’s swimming pool from May.', '{A state should do only what is necessary. The rest, companies do better.}'],
-            'why' => 'Both parties pay for the police and the courts. But only Opportunity wants the state to do little more than that.',
+            'why' => 'Both parties want the state to pay for the police and the courts. But only Opportunity wants it to do little more than that.',
             'others' => ['public' => 'The pool belonged to everyone. And now?', 'daily' => 'A company will run the city pool from May'],
         ],
         'wage' => [

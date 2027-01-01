@@ -177,7 +177,7 @@
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <input type="number" id="donationAmount" placeholder="0.00" min="1" step="0.01" class="w-28 text-right text-2xl font-bold text-warm-600 bg-transparent border-b-2 border-warm-300 focus:border-warm-500 outline-none placeholder-warm-300">
-                                        <span class="text-lg font-semibold text-warm-500">Zed</span>
+                                        <span class="text-lg font-semibold text-warm-500">{{ __('npos.zeds') }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -278,7 +278,7 @@
                             </div>
                             
                             <h2 class="text-3xl font-bold text-gray-800 mb-2">{{ __('npos.thank_you') }}</h2>
-                            <p class="text-lg text-warm-500 font-bold mb-4">{!! __('npos.donated', ['amount' => '<span id="donatedAmount">0.00</span>']) !!}</p>
+                            <p class="text-lg text-warm-500 font-bold mb-4">{!! __('npos.donated', ['amount' => '<span class="donated-amount">0</span>']) !!}</p>
                             
                             <p id="thankYouMessage" class="text-gray-600 mb-6 leading-relaxed">
                                 {{ __('npos.thanks.' . $thanksKey) }}
@@ -554,9 +554,10 @@
             
             
             // Display the donated amount
-            const amount = document.getElementById('donationAmount').value || '0.00';
-            document.getElementById('donatedAmount').textContent = parseFloat(amount)
-                .toLocaleString(document.documentElement.lang, { minimumFractionDigits: Math.round(amount * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 });
+            const amount = document.getElementById('donationAmount').value || 0;
+            const given = parseFloat(amount)
+                .toLocaleString(document.documentElement.lang, { useGrouping: 'always', minimumFractionDigits: Math.round(amount * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 });
+            document.querySelectorAll('.donated-amount').forEach((el) => { el.textContent = el.closest('.zv-hy-e') ? zvEn(given) : given; });
 
             checkoutForm.classList.add('hidden');
             thankYouScreen.classList.remove('hidden');

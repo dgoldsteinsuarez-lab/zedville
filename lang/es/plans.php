@@ -23,9 +23,9 @@ return [
     'chosen_title' => '¡Buena elección!',
     'chosen_text' => 'Este mes: :name.',
     // not enough money: the payment waits ("cargo en cuenta", Banco de España; "nómina" as in the bank)
-    'waiting_salary' => 'Tu nómina aún no ha llegado, así que hoy no hay suficiente dinero en tu cuenta corriente. Los :amount se cargarán en tu cuenta automáticamente cuando llegue tu nómina, :date.',
-    'waiting_salary_soon' => 'Tu nómina aún no ha llegado, así que hoy no hay suficiente dinero en tu cuenta corriente. Los :amount se cargarán en tu cuenta automáticamente cuando llegue tu nómina.',
-    'waiting_money' => 'Hoy no hay suficiente dinero en tu cuenta corriente. Los :amount se cargarán en tu cuenta automáticamente en cuanto haya suficiente, como muy tarde cuando llegue tu próxima nómina, :date.',
+    'waiting_salary' => 'Tu sueldo aún no ha llegado, así que hoy no hay suficiente dinero en tu cuenta corriente. Los :amount se cargarán en tu cuenta automáticamente cuando llegue tu sueldo, :date.',
+    'waiting_salary_soon' => 'Tu sueldo aún no ha llegado, así que hoy no hay suficiente dinero en tu cuenta corriente. Los :amount se cargarán en tu cuenta automáticamente cuando llegue tu sueldo.',
+    'waiting_money' => 'Hoy no hay suficiente dinero en tu cuenta corriente. Los :amount se cargarán en tu cuenta automáticamente en cuanto haya suficiente, como muy tarde cuando llegue tu próximo sueldo, :date.',
     'ok' => 'Vale',
     'error' => 'Algo ha fallado. Inténtalo de nuevo.',
     'bank_line' => 'Plan del mes: :name',

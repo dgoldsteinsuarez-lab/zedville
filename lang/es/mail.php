@@ -26,20 +26,20 @@ return [
     'citizen_id' => 'ID ciudadano oficial:',
 
     'welcome' => [
-        'subject' => '¡Bienvenido/a a Zedville, :name!',
+        'subject' => '¡Te damos la bienvenida a Zedville, :name!',
         'hello' => 'Hola, :name',
-        'newest' => '¡Enhorabuena! Ya eres oficialmente <span style="color:#3c41fb">el ciudadano o la ciudadana más reciente de Zedville.</span>',
+        'newest' => '¡Enhorabuena! Ya formas parte oficialmente de <span style="color:#3c41fb">Zedville.</span>',
         'citizen_id' => 'Tu ID ciudadano:',
         'how_title' => 'Cómo funciona:',
-        'how' => 'Cada mes <span style="color:#3c41fb">recibirás un salario en Zeds</span> (nuestra moneda virtual). Úsalo para practicar con tu presupuesto, pagar facturas y tomar decisiones con tu dinero, ¡igual que en la vida adulta!',
+        'how' => 'Cada mes <span style="color:#3c41fb">recibirás un sueldo en zeds</span> (nuestra moneda virtual). Úsalo para practicar con tu presupuesto, pagar facturas y tomar decisiones con tu dinero, ¡igual que en la vida adulta!',
         'start_title' => 'Empieza ya:',
         'step1' => 'Ve al <strong>Banco</strong>',
         'step2' => '<span style="color:#3c41fb">Abre tu primera cuenta bancaria</span>',
-        'step3' => 'Espera a que llegue tu primer salario',
+        'step3' => 'Espera a que llegue tu primer sueldo',
         'city_hall' => '<strong>Ayuntamiento</strong>: completa actividades y usa los servicios de la ciudad',
         'efd' => '<strong>Departamento de Educación Financiera</strong>: aprende a manejar tu dinero con lecciones interactivas',
-        'profile' => '<strong>Tu perfil</strong>: personaliza tus datos de ciudadano/a',
-        'closing' => '¡Bienvenido/a a tu nueva vida virtual! Nos alegra mucho tenerte aquí.',
+        'profile' => '<strong>Tu perfil</strong>: personaliza tus datos',
+        'closing' => '¡Te damos la bienvenida a tu nueva vida virtual! Nos alegra mucho tenerte aquí.',
     ],
 
     'auto-debit' => [
@@ -74,10 +74,10 @@ return [
 
     // la carta del ayuntamiento por la multa de fin de mes (App\Services\MonthEndPenaltyService)
     'city-hall-fine' => [
-        'subject' => 'Multa del ayuntamiento: tu plan de :month',
-        'what' => 'En :month no elegiste tu plan del mes y gastaste menos del :share de tu sueldo, así que el ayuntamiento te ha cobrado una multa de :amount.',
-        'what_hy' => 'Multa del ayuntamiento de :amount: sin plan de :month y menos del :share gastado.',
-        'why' => 'Recibes un sueldo para prepararte para el futuro y, como cualquier ciudadano adulto, tienes obligaciones. Si no las cumples, el ayuntamiento te descuenta de la cuenta lo que no gastaste del sueldo de ese mes, hasta el 99 %.',
+        'subject' => 'Multa del Ayuntamiento: tu plan de :month',
+        'what' => 'En :month no elegiste tu plan del mes y gastaste menos del :share de tu sueldo, así que el Ayuntamiento te ha cobrado una multa de :amount.',
+        'what_hy' => 'Multa del Ayuntamiento de :amount: sin plan de :month y menos del :share gastado.',
+        'why' => 'Recibes un sueldo para prepararte para el futuro y, como cualquier ciudadano adulto, tienes obligaciones. Si no las cumples, el Ayuntamiento te descuenta de la cuenta lo que no gastaste del sueldo de ese mes, hasta el 99 %.',
         'next' => 'Para que no vuelva a pasar, elige tu plan cada mes: aparece al entrar, después de la Pregunta del día.',
         'next_hy' => 'Elige tu plan cada mes.',
     ],
@@ -109,13 +109,13 @@ return [
         'savings' => ['Fijar objetivos de ahorro', 'Recordatorios automáticos'],
         'alerts_title' => 'Notificaciones y avisos',
         'alerts' => 'Recibe avisos sobre tu saldo y los movimientos de tu cuenta.',
-        'questions' => '¿Tienes dudas? Consulta la sección de Ayuda del Banco.',
+        'questions' => '¿Tienes dudas? Abre la Ayuda del banco.',
         'thanks' => 'Gracias por confiar en Universal Bank',
     ],
 
     'salary-deposite' => [
-        'subject' => 'Ya ha llegado tu primer salario',
-        'text' => 'Te hemos ingresado tu primer salario mensual:',
+        'subject' => 'Ya ha llegado tu primer sueldo',
+        'text' => 'Te hemos ingresado tu primer sueldo mensual:',
         'amount' => 'Importe:',
     ],
 
@@ -124,9 +124,9 @@ return [
         'hello' => 'Hola, <strong>:name</strong>:',
         'intro' => 'Te pedimos <span style="color:#3c41fb">dos pasos rápidos</span>: domiciliar tu nómina y domiciliar tus recibos.',
         'title' => 'Domicilia tu nómina',
-        'text' => 'Autoriza a la ciudad a ingresar tu salario mensual directamente en tu cuenta: es la forma más rápida y segura de cobrar.',
+        'text' => 'Autoriza a la ciudad a ingresar tu sueldo mensual directamente en tu cuenta: es la forma más rápida y segura de cobrar.',
         'authorize' => 'Autorizarás:',
-        'item' => 'Que se ingrese el 100 % de tu salario en tu cuenta de Universal Bank',
+        'item' => 'Que se ingrese el 100 % de tu sueldo en tu cuenta de Universal Bank',
         'button' => 'Rellenar el formulario',
     ],
 
@@ -140,12 +140,12 @@ return [
         'subject' => '¡Abre hoy tu cuenta bancaria de estudiante!',
         'dear' => 'Hola:',
         'why' => 'Abre tu cuenta hoy para:',
-        'reasons' => ['Cobrar tu salario', 'Controlar tus gastos fácilmente', 'Pagar facturas en línea', 'Ahorrar para el futuro'],
+        'reasons' => ['Cobrar tu sueldo', 'Controlar tus gastos fácilmente', 'Pagar facturas en línea', 'Ahorrar para el futuro'],
         'benefits_title' => 'Ventajas:',
         'benefits' => ['Sin comisiones de mantenimiento', 'Tu cuenta de ahorro te da intereses cada año'],
         'start_title' => 'Cómo empezar:',
         'start' => ['Entra en el Banco', 'Abre tu cuenta'],
-        'questions' => '¿Tienes dudas? Consulta la sección de Ayuda del Banco.',
+        'questions' => '¿Tienes dudas? Abre la Ayuda del banco.',
         'signature' => 'Universal Bank',
     ],
     'npo-thanks' => [
@@ -196,7 +196,7 @@ return [
     'new-salary' => [
         'subject' => 'Tu sueldo ha cambiado',
         'what' => 'Desde :month, tu sueldo es de :after al mes. Hasta ahora era de :before.',
-        'why' => 'El ayuntamiento revisa el sueldo de vez en cuando, como hacen muchas empresas una vez al año.',
+        'why' => 'El Ayuntamiento revisa el sueldo de vez en cuando, como hacen muchas empresas una vez al año.',
         'more' => 'Son :extra más cada mes. Antes de acostumbrarte a gastarlos, decide cuánto vas a ahorrar.',
         'more_hy' => 'Son :extra más cada mes.',
         'less' => 'Son :extra menos cada mes. Busca qué gastos puedes reducir: el plan del mes, tus compras o el transporte.',
@@ -224,9 +224,9 @@ return [
     // The Intermediate's saver bonus (App\Services\SaverBonus)
     'saver-bonus' => [
         'subject' => 'Tu premio al ahorro',
-        'welcome' => 'Bienvenido/a al Intermedio. Como premio por lo que ahorraste en el Rookie, el ayuntamiento te ha ingresado :amount: el :pct de tu fondo de emergencia (como mucho, :max).',
-        'quarter' => 'Premio del trimestre: el ayuntamiento te ha ingresado :amount, el :pct de lo que has ahorrado en los últimos tres meses (como mucho, :max).',
-        'why' => 'El ayuntamiento te da un sueldo para que seas responsable con él, y quiere premiar a quien ahorra. En algunos países pasa de verdad: en Alemania, el Estado añade dinero a lo que los trabajadores ahorran de su nómina.',
+        'welcome' => 'Te damos la bienvenida al nivel Intermedio. Como premio por lo que ahorraste en el nivel Rookie, el Ayuntamiento te ha ingresado :amount: el :pct de tu fondo de emergencia (como mucho, :max).',
+        'quarter' => 'Premio del trimestre: el Ayuntamiento te ha ingresado :amount, el :pct de lo que has ahorrado en los últimos tres meses (como mucho, :max).',
+        'why' => 'El Ayuntamiento te da un sueldo para que seas responsable con él, y quiere premiar a quien ahorra. En algunos países pasa de verdad: en Alemania, el Estado añade dinero a lo que los trabajadores ahorran de su nómina.',
         'next' => 'Cada tres meses hay un nuevo premio: el :pct de lo que ahorres en tu fondo, tu cuenta remunerada y Zed Directo.',
     ],
     // The overdraft (App\Services\Overdraft)
@@ -268,10 +268,10 @@ return [
     ],
     // Los fraudes (App\Services\FraudService): los asuntos de los correos falsos, como los lista el buzón, y la carta del banco
     'fraud-verify' => ['subject' => 'URGENTE: tu cuenta va a ser bloqueada'],
-    'fraud-refund' => ['subject' => 'Tienes una devolución de 450,00 Ƶ'],
+    'fraud-refund' => ['subject' => 'Tienes una devolución de 450 Ƶ'],
     'fraud-prize' => ['subject' => '¡Enhorabuena! Has ganado un móvil'],
     'fraud-parcel' => ['subject' => 'Tu material escolar está retenido'],
-    'fraud-job' => ['subject' => 'Trabajo para alumnos: gana 50,00 Ƶ por cada transferencia'],
+    'fraud-job' => ['subject' => 'Trabajo para alumnos: gana 50 Ƶ por cada transferencia'],
     'fraud-loss' => [
         'subject' => 'Has sido víctima de un fraude',
         'call' => 'Hoy has contestado una llamada de alguien que se hacía pasar por «:caller» y has hecho lo que te pedía.',

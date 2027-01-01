@@ -294,7 +294,7 @@
                 const frame = image.getBoundingClientRect(), scale = frame.width / W, time = times[0] + (times.at(-1) - times[0]) * Math.min(1, Math.max(0, ((event.clientX - frame.left) / scale - L) / (W - L - R)));
                 const near = news.find(([day]) => Math.abs(x(Date.parse(day)) - x(time)) < 9), when = near ? Date.parse(near[0]) : time, price = at(when);
                 here.setAttribute('visibility', 'visible'); here.firstChild.setAttribute('x1', x(when)); here.firstChild.setAttribute('x2', x(when)); here.lastChild.setAttribute('cx', x(when)); here.lastChild.setAttribute('cy', y(price));
-                tip.replaceChildren(Object.assign(document.createElement('b'), { textContent: this.zeds(Math.round(price * 100) / 100) }), new Date(when).toLocaleDateString(cfg.locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }) + (near ? ' · ' + cfg.titles[near[1]] : ''));
+                tip.replaceChildren(Object.assign(document.createElement('b'), { textContent: this.zeds(Math.round(price * 100) / 100) }), new Date(when).toLocaleDateString(cfg.locale === 'en' ? 'en-GB' : cfg.locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(/^1 (?=\p{L}{3})/u, cfg.locale === 'fr' ? '1er ' : '1 ') + (near ? ' · ' + cfg.titles[near[1]] : ''));
                 tip.hidden = false; tip.style.left = Math.min(frame.width - tip.offsetWidth, Math.max(0, x(when) * scale - tip.offsetWidth / 2)) + 'px'; tip.style.top = Math.max(0, y(price) * scale - tip.offsetHeight - 14) + 'px';
             });
             image.addEventListener('pointerleave', leave);

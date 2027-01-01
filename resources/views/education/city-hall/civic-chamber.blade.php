@@ -675,7 +675,7 @@
 
                             {{ __('cityhall.you_started') }}
                         @else
-                            {{ __('cityhall.started', ['time' => $petition->created_at->diffForHumans()]) }}
+                            {{ __('cityhall.started', ['time' => fn ($locale) => $petition->created_at->copy()->locale($locale)->diffForHumans()]) }}
 
                         @endif
 

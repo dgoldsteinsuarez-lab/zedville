@@ -49,7 +49,7 @@ return [
         ],
         'why' => [
             'glass' => 'Ese es el precio del cristal. Divide el total entre los habitantes.',
-            'one' => 'Sí: :all entre :residents habitantes es :each cada uno. Parece muy poco.',
+            'one' => 'Sí: :all entre :residents habitantes son :each cada uno. Parece muy poco.',
             'all' => 'Eso lo pagan entre todos. Divídelo entre :residents.',
         ],
     ],

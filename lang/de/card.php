@@ -3,7 +3,7 @@
 // Die Kreditkarte, ab dem Intermediate (App\Services\CreditCardService; bank/card, partials/pay-with).
 return [
     'title' => 'Kreditkarte',
-    'intro' => 'Bezahle jetzt in der City Mall und bei den Ausgabe-Aktivitäten und zahle der Bank am 7. des nächsten Monats zurück: alles, was nichts kostet, oder einen Teil, mit Zinsen auf den Rest.',
+    'intro' => 'Bezahle jetzt im Einkaufszentrum und bei den Ausgabe-Aktivitäten und zahle der Bank am 7. des nächsten Monats zurück: alles, was nichts kostet, oder einen Teil, mit Zinsen auf den Rest.',
     'intro_hy' => 'Bezahle jetzt und zahle der Bank am 7. des nächsten Monats zurück.',
     'conditions' => 'Die Bedingungen',
     'c_limit' => 'Limit: :limit',
@@ -24,7 +24,7 @@ return [
     'owed' => 'Du schuldest',
     'available' => 'Verfügbar',
     'limit' => 'Limit',
-    'mode_title' => 'Wie du jede Abrechnung zahlst',
+    'mode_title' => 'Wie du jede Abrechnung bezahlst',
     'mode_full' => 'Alles (kostenlos)',
     'mode_minimum' => 'Die Mindestrate (:pct, mindestens :floor)',
     'mode_fixed' => 'Jeden Monat ein fester Betrag',

@@ -676,7 +676,7 @@
 @include('finhero._i18n')
 <script>
     // Texts in the student's language (lang/<language>/finhero.php).
-    const T = {{ \Illuminate\Support\Js::from(['common' => __('finhero.common'), 'levels' => __('finhero.income_levels'), 'task' => __('finhero.task2')]) }};
+    const T = {{ \Illuminate\Support\Js::from(['common' => \App\Support\Hybrid::forScript('finhero.common'), 'levels' => __('finhero.income_levels'), 'task' => \App\Support\Hybrid::forScript('finhero.task2')]) }};
 
     // ───────────────────────────────────────────────────────────────
     // CONFIG (same as JSX original)
@@ -702,17 +702,18 @@
         return {{ $salary ?? 0 }};
     }
     const SALARY_SCALES = {
-      2000: { label: T.levels.low.label,       emoji: "🟢", color: "#059669", bg: "#D1FAE5", border: "#6EE7B7", income: 2000, needs: 1100, wants: 500,  savings: 400,  cutAmount: 200, saveGoal: 1000 },
-      4000: { label: T.levels.middle.label,    emoji: "🟡", color: "#CA8A04", bg: "#FEF9C3", border: "#FDE047", income: 4000, needs: 2000, wants: 1200, savings: 800,  cutAmount: 400, saveGoal: 2000 },
-      6000: { label: T.levels.upper_mid.label, emoji: "🟠", color: "#EA580C", bg: "#FED7AA", border: "#FB923C", income: 6000, needs: 2700, wants: 1800, savings: 1500, cutAmount: 600, saveGoal: 3000 },
-      9000: { label: T.levels.high.label,      emoji: "🟣", color: "#7C3AED", bg: "#EDE9FE", border: "#C4B5FD", income: 9000, needs: 3600, wants: 2700, savings: 2700, cutAmount: 900, saveGoal: 5000 },
+      2000: { label: T.levels.low.label,       emoji: "🟢", color: "#059669", bg: "#D1FAE5", border: "#6EE7B7" },
+      4000: { label: T.levels.middle.label,    emoji: "🟡", color: "#CA8A04", bg: "#FEF9C3", border: "#FDE047" },
+      6000: { label: T.levels.upper_mid.label, emoji: "🟠", color: "#EA580C", bg: "#FED7AA", border: "#FB923C" },
+      9000: { label: T.levels.high.label,      emoji: "🟣", color: "#7C3AED", bg: "#EDE9FE", border: "#C4B5FD" },
     };
 
+    // An example month that adds up for this salary (App\Services\Finhero\BudgetMonth::example).
+    const MONTH = {{ \Illuminate\Support\Js::from(['income' => $budget['salary'], 'needs' => $budget['needs'], 'wants' => $budget['wants'], 'savings' => $budget['savings'], 'cutAmount' => $budget['cut'], 'saveGoal' => $budget['goal']]) }};
+
     function getScale(salary) {
-      if (salary <= 2500) return SALARY_SCALES[2000];
-      if (salary <= 5000) return SALARY_SCALES[4000];
-      if (salary <= 7500) return SALARY_SCALES[6000];
-      return SALARY_SCALES[9000];
+      const look = salary <= 2500 ? 2000 : salary <= 5000 ? 4000 : salary <= 7500 ? 6000 : 9000;
+      return { ...SALARY_SCALES[look], ...MONTH };
     }
 
     function buildQuestions(s) {
@@ -920,7 +921,7 @@
       byId("bank-sticky").innerHTML = items.map(item => `
         <div class="bank-item">
           <span class="bank-item-icon">${item.icon}</span>
-          <span class="bank-item-label">${item.label}:</span>
+          <span class="bank-item-label">${item.label}{{ colon() }}</span>
           <span class="bank-item-value">${zvNum(item.val)}</span>
         </div>
       `).join("");

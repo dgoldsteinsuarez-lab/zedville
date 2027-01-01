@@ -33,7 +33,7 @@ return [
         'vampire' => [
             'text' => 'Vergessene **Abos** beißen jeden Monat zu.',
             'by' => 'Abos', 'who' => '',
-            'mean' => '9,99 Ƶ im Monat sind 119,88 Ƶ im Jahr. Welche nutzt du noch?',
+            'mean' => '10 Ƶ im Monat sind 120 Ƶ im Jahr. Welche nutzt du noch?',
         ],
         'sheep' => [
             'text' => 'Sei **ängstlich**, wenn andere **gierig** sind, und gierig nur, wenn andere ängstlich sind.',
@@ -97,7 +97,7 @@ return [
         ],
         'pizza' => [
             'text' => '**50** Bedürfnisse · **30** Wünsche · **20** Sparen',
-            'by' => 'Die 50-30-20-Regel', 'who' => 'Elizabeth Warren und Amelia Warren Tyagi, 2005',
+            'by' => 'Die 50/30/20-Regel', 'who' => 'Elizabeth Warren und Amelia Warren Tyagi, 2005',
             'mean' => 'Teil dein Gehalt auf wie eine Pizza: die Hälfte für das, was du brauchst.',
         ],
         'rain' => [
@@ -176,7 +176,7 @@ return [
             'mean' => 'Die weiße Münze ist die aus Silber. Was du in guten Zeiten sparst, hilft dir in schlechten.',
         ],
         'chute' => [
-            'text' => 'Drei Monatsausgaben gespart: **dein Fallschirm**.',
+            'text' => 'Die Ausgaben von drei Monaten gespart: **dein Fallschirm**.',
             'by' => 'Notgroschen', 'who' => '',
             'mean' => 'Wenn der Kühlschrank kaputtgeht, musst du dir nichts leihen.',
         ],
@@ -236,8 +236,8 @@ return [
             'mean' => 'In einem kleinen Topf bleibt jeder Baum klein. Zum Wachsen braucht man guten Boden: Schule, Gesundheit, einen Kredit.',
         ],
         'cups' => [
-            'text' => 'Ein Getränk für 2,50 Ƶ am Tag macht **912,50 Ƶ** im Jahr.',
-            'by' => 'Rechne nach', 'who' => '2,50 × 365',
+            'text' => 'Ein Getränk für 2 Ƶ am Tag macht **730 Ƶ** im Jahr.',
+            'by' => 'Rechne nach', 'who' => '2 × 365',
             'mean' => 'Du musst nicht darauf verzichten. Entscheide nur, ob es dir das wert ist.',
         ],
         'crystal' => [

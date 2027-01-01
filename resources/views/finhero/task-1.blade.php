@@ -561,7 +561,7 @@
   @include('finhero._i18n')
   <script>
     // Texts in the student's language (lang/<language>/finhero.php).
-    const T = {{ \Illuminate\Support\Js::from(['common' => __('finhero.common'), 'levels' => __('finhero.income_levels'), 'task' => __('finhero.task1')]) }};
+    const T = {{ \Illuminate\Support\Js::from(['common' => \App\Support\Hybrid::forScript('finhero.common'), 'levels' => __('finhero.income_levels'), 'task' => \App\Support\Hybrid::forScript('finhero.task1')]) }};
     const levelText = (id) => T.levels[id.replace('-', '_')];
     const levelRange = (min, max) => max === Infinity
       ? zvT(T.task.range_open, { min: zvNum(min) })

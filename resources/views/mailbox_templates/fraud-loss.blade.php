@@ -10,9 +10,9 @@
     <p>{{ $f->channel === 'call' ? __('mail.fraud-loss.call', ['caller' => __('fraud.callers.' . $f->script)]) : __('mail.fraud-loss.email') }}</p>
     <p><strong>{{ __('mail.fraud-loss.lost', ['amount' => zeds((float) optional($e)->amount)]) }}</strong> {{ __('mail.fraud-loss.cover', ['activity' => __('emergency.title')]) }}</p>
     @unless (\App\Support\Hybrid::on())
-        <p><strong>{{ __('fraud.signs_title') }}:</strong> {{ __('fraud.signs.' . $f->script) }}</p>
+        <p><strong>{{ __('fraud.signs_title') }}{{ colon() }}</strong> {{ __('fraud.signs.' . $f->script) }}</p>
     @endunless
-    <p><strong>{{ __('fraud.good_title') }}:</strong> {{ __('fraud.good.' . $f->script, ['phone' => \App\Services\FraudService::BANK_PHONE]) }}</p>
+    <p><strong>{{ __('fraud.good_title') }}{{ colon() }}</strong> {{ __('fraud.good.' . $f->script, ['phone' => \App\Services\FraudService::BANK_PHONE]) }}</p>
     @unless (\App\Support\Hybrid::on())
         <p>{{ __('mail.fraud-loss.real') }}</p>
     @endunless

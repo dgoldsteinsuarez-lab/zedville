@@ -76,7 +76,7 @@ class LibraryFigures
                 'reference' => ['value' => 5, 'label' => 'Price index: :value'],
             ]],
             'lib_advance_5' => [[
-                'after' => 1, 'type' => 'bars', 'title' => 'Real interest with prices 5% up', 'unit' => 'percent', 'diverging' => true,
+                'after' => 1, 'type' => 'bars', 'title' => 'Real interest with prices up 5%', 'unit' => 'percent', 'diverging' => true,
                 'rows' => [
                     ['label' => 'Cash at home', 'value' => -5],
                     ['label' => 'Emergency Fund', 'value' => -3],

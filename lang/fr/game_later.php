@@ -103,8 +103,8 @@ return [
     'stays' => ['school' => 'toujours pleines', 'clinic' => 'soignent toujours', 'bridge' => 'on y passe tous les jours', 'energy' => 'éclaire tous les jours'],
     'gone' => ['fuel' => 'a duré un an', 'cheque' => 'dépensé en un mois', 'party' => 'a duré un week-end', 'light' => 'a duré un mois'],
     'end' => ['lost' => 'Tu as perdu les élections, mais ceci est toujours là.', 'won' => 'Tu as gagné les élections et quelque chose est toujours là.', 'empty' => 'Tu as gagné les élections et il ne reste rien.'],
-    'lasts' => 'Dans les pays en développement, chaque Ƶ investi dans des réseaux d’électricité, d’eau et de transport plus résistants en rapporte 4.',
-    'lasts_hy' => 'Chaque Ƶ investi dans des réseaux plus résistants en rapporte 4.',
+    'lasts' => 'Dans les pays en développement, chaque zed investi dans des réseaux d’électricité, d’eau et de transport plus résistants en rapporte 4.',
+    'lasts_hy' => 'Chaque zed investi dans des réseaux plus résistants en rapporte 4.',
     'help' => 'Parfois, il faut dépenser aujourd’hui : dans une crise, les gens ont besoin d’aide tout de suite.',
     'govern_again' => 'Gouverner encore',
 

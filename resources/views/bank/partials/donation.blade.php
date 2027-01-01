@@ -79,7 +79,7 @@
         <div x-show="step === 'check'" x-cloak>
             <div class="zb-check">
                 <p x-text="summary()"></p>
-                <p class="zb-small">{{ __('bank_ui.account_number') }}: <b class="zb-num" x-text="(npos[npo] || {}).number"></b></p>
+                <p class="zb-small">{{ __('bank_ui.account_number') }}{{ colon() }} <b class="zb-num" x-text="(npos[npo] || {}).number"></b></p>
                 <p class="zb-small" x-text="startText()"></p>
                 <p class="zb-small">{{ __('bank_ui.donation_lock') }}</p>
             </div>
@@ -94,7 +94,7 @@
 <script>
     function zbDonation() {
         const npos = @js($charities->mapWithKeys(fn ($c) => [$c->id => ['name' => $npoName($c), 'number' => trim($c->account_number)]]));
-        const locale = @js(app()->getLocale());
+        const locale = @js(app()->getLocale() === 'en' ? 'en-GB' : app()->getLocale());
         const money = @js(\App\Support\Money::style());
         return {
             step: 'form', busy: false, npos,
@@ -109,13 +109,12 @@
             amount: @js(old('amount', $lastDonation ? round($lastDonation->amount) : '')),
             start: @js(old('start_date', now()->toDateString())),
             summary() {
-                return @js(__('bank_ui.summary_donate', ['amount' => '{amount}', 'name' => '{name}']))
-                    .replace('{amount}', this.fmt(this.amount)).replace('{name}', (npos[this.npo] || {}).name || '');
+                return zvSay(@js(\App\Support\Hybrid::forScript('bank_ui.summary_donate')), { amount: this.fmt(this.amount), name: (npos[this.npo] || {}).name || '' });
             },
             startText() {
                 if (!this.start) return '';
-                const date = new Date(this.start + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
-                return @js(__('bank_ui.donation_first', ['date' => '{date}'])).replace('{date}', date);
+                const say = (language) => new Date(this.start + 'T12:00:00').toLocaleDateString(language, { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 (?=\p{L}{3})/u, language === 'fr' ? '1er ' : '1 ');
+                return zvSay(@js(\App\Support\Hybrid::forScript('bank_ui.donation_first')), { date: { own: say(locale), en: say('en-GB') } });
             },
             check() {
                 if (!this.$refs.don.reportValidity()) return;

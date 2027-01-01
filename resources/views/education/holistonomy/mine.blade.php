@@ -13,7 +13,7 @@
 @php
     $t = fn ($key, $with = []) => __('game_mine.' . $key, $with);
     $hybrid = \App\Support\Hybrid::on();
-    $words = ['year' => $t('year', ['n' => '#n']), 'a_year' => $t('a_year', ['amount' => '#n']), 'summary' => $t('summary', ['years' => '#y', 'from' => '#f', 'to' => '#t']),
+    $words = ['year' => \App\Support\Hybrid::forScript('game_mine.year'), 'a_year' => \App\Support\Hybrid::forScript('game_mine.a_year'), 'summary' => \App\Support\Hybrid::forScript('game_mine.summary'),
         'm' => $t('money'), 's' => $t('skills'), 'p' => $t('power')];
     $icons = ['m' => \App\Support\Icon::url('🪙'), 's' => \App\Support\Icon::url('🎓'), 'p' => \App\Support\Icon::url('⚡')];
 @endphp
@@ -50,7 +50,7 @@
                         <p class="is-good"><b>{{ $t('good') }}</b><span x-text="out.good"></span></p>
                         <p class="is-bad"><b>{{ $t('bad') }}</b><span x-text="out.bad"></span></p>
                     </div></template>
-                    <div class="zg-real"><b>{{ __('learning.really') }}</b><p x-text="out.real"></p><template x-for="source in out.sources" :key="source[1]"><a :href="source[1]" target="_blank" rel="noopener" x-text="@js(__('learning.source')) + ': ' + source[0]"></a></template></div>
+                    <div class="zg-real"><b>{{ __('learning.really') }}</b><p x-text="out.real"></p><template x-for="source in out.sources" :key="source[1]"><a :href="source[1]" target="_blank" rel="noopener" x-text="@js(__('learning.source') . colon() . ' ') + source[0]"></a></template></div>
                     <div class="zg-buttons"><button type="button" class="st-btn" @click="next()" x-text="last() ? @js($t('last')) : @js($t('later'))"></button></div>
                 </div></template>
             </div></template>
@@ -58,9 +58,9 @@
             {{-- how it ended --}}
             <template x-if="screen === 'end'"><div>
                 <div class="zm-title"><img class="zg-news" src="{{ \App\Support\Icon::url('🏆') }}" x-show="has.step === 5" alt=""><h2 class="st-h" x-text="cfg.ends[has.step]"></h2></div>
-                <p class="st-p" x-text="cfg.words.summary.replaceAll('#y', turn * 5).replaceAll('#f', cfg.earns[0]).replaceAll('#t', cfg.earns[has.step])"></p>
+                <p class="st-p" x-text="zvSay(cfg.words.summary, { years: turn * 5, from: cfg.earns[0], to: cfg.earns[has.step] })"></p>
                 <p class="zm-held" x-text="cfg.held[held()]"></p>
-                <div class="zg-real"><b>{{ __('learning.really') }}</b><p>{{ $t('real.end') }}</p>@foreach (\App\Support\Mine::endSources() as $source)<a href="{{ $source[1] }}" target="_blank" rel="noopener">{{ __('learning.source') }}: {{ $source[0] }}</a>@endforeach</div>
+                <div class="zg-real"><b>{{ __('learning.really') }}</b><p>{{ $t('real.end') }}</p>@foreach (\App\Support\Mine::endSources() as $source)<a href="{{ $source[1] }}" target="_blank" rel="noopener">{{ __('learning.source') }}{{ colon() }} {{ $source[0] }}</a>@endforeach</div>
                 <p class="st-answer">{{ $t('lesson') }}</p>
                 <div class="zg-buttons">
                     <button type="button" class="st-btn" @click="begin()">{{ __('learning.again') }}</button>
@@ -87,7 +87,7 @@
                     <p><b x-text="cfg.words[what]"></b><span class="zm-dots"><template x-for="n in cfg.most" :key="n"><i :class="{ 'is-on': n <= has[what] }"><img :src="cfg.icons[what]" alt=""></i></template></span><em class="sr-only" x-text="has[what]"></em>
                         <s x-show="what === 'm' && sold > 0 && !out" x-text="`+${sold}`" title="{{ strip_tags($t('sales')) }}"></s></p>
                 </template>
-                <p><b x-text="cfg.words.p"></b><span class="zm-dots"><i :class="{ 'is-on': has.p }"><img :src="cfg.icons.p" alt=""></i></span><span class="zm-earns">{{ $t('earns') }} <b x-text="cfg.words.a_year.replaceAll('#n', cfg.earns[has.step])"></b></span></p>
+                <p><b x-text="cfg.words.p"></b><span class="zm-dots"><i :class="{ 'is-on': has.p }"><img :src="cfg.icons.p" alt=""></i></span><span class="zm-earns">{{ $t('earns') }} <b x-text="zvSay(cfg.words.a_year, { amount: cfg.earns[has.step] })"></b></span></p>
             </div>
             @unless ($hybrid)<p class="st-note" x-show="screen !== 'play'">{{ $t('note') }}</p>@endunless
         </div>
@@ -130,7 +130,7 @@
         return {
             cfg, screen: 'start', turn: 0, has: fresh(), event: null, out: null, picked: [], sold: 0, held_: {},
             begin() { this.has = fresh(); this.turn = 0; this.sold = 0; this.held_ = { s: 0, m: 0, p: 0, chose: 0 }; this.screen = 'play'; this.open(); },
-            year() { return cfg.words.year.replaceAll('#n', this.turn * 5); },
+            year() { return zvSay(cfg.words.year, { n: this.turn * 5 }); },
             /** The decision of this turn: three have their own year, and the rest is the next step's, until the country climbs it. */
             open() {
                 this.event = cfg.events[{ 0: 'mine', 1: 'first', 3: 'boom' }[this.turn] ?? cfg.climb[this.has.step]];

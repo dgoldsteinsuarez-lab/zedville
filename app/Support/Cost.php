@@ -119,7 +119,7 @@ class Cost
                 'max' => $zeds(self::MAX), 'near' => $zeds(self::SHOES['near']), 'far' => $zeds(self::SHOES['far']), 'save' => $zeds(self::SHOES['near'] - self::SHOES['far']),
                 'cash' => $zeds(self::PIGGY['cash']), 'rate' => Money::percent(self::PIGGY['rate'], $locale), 'interest' => $zeds(self::PIGGY['cash'] * self::PIGGY['rate']), 'then' => $zeds(self::PIGGY['cash'] * (1 + self::PIGGY['rate'])),
                 'fees' => $zeds(self::STUDY['fees']), 'wage' => $zeds(self::STUDY['wage']), 'year' => $zeds(array_sum(self::STUDY)),
-                'value' => '#value', 'n' => '#n',
+                'value' => ($locale === app()->getLocale() ? '#' : '#en:') . 'value', 'n' => ($locale === app()->getLocale() ? '#' : '#en:') . 'n',
             ];
         };
 

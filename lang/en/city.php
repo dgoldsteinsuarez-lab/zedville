@@ -82,7 +82,7 @@ return [
         'post-office' => 'Post Office (City Mailbox)',
         'student-houses' => 'Students\' Houses',
         'parks' => 'Parks',
-        'garden-houses' => 'Houses with Pool Garden',
+        'garden-houses' => 'Houses with Garden and Pool',
         'gas-station' => 'Gas Station',
         'camp' => 'Camping Cabins',
         'school' => 'School',

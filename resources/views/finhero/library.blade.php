@@ -115,7 +115,8 @@
                                 @foreach ($section['lines'] as $line)
                                     @if (str_starts_with($line, '• '))
                                         @if (!$inList)<ul>@php $inList = true; @endphp@endif
-                                        <li>{{ mb_substr(ct('library', $line), 2) }}</li>
+                                        {{-- in a hybrid class the line holds its two languages, each with its own bullet --}}
+                                        <li>{{ str_replace('• ', '', ct('library', $line)) }}</li>
                                     @else
                                         @if ($inList)</ul>@php $inList = false; @endphp@endif
                                         <p>{{ ct('library', $line) }}</p>

@@ -8,6 +8,7 @@ use App\Models\GradeLevel;
 use App\Models\SchoolClass;
 use App\Models\User;
 use App\Support\Hybrid;
+use App\Support\Money;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -70,7 +71,7 @@ class HybridClassTest extends TestCase
         $this->assertStringContainsString('.zv-hy-e.is-on-dark{color:#FF922B}', $html);
         $this->assertStringContainsString('id="zv-hybrid-colour"', $html);
         $this->assertStringNotContainsStringIgnoringCase('zvhy', $html);
-        $this->assertStringNotContainsStringIgnoringCase('zven', $html);
+        $this->assertStringNotContainsStringIgnoringCase('::zven', $html);
         $this->assertStringContainsString('Inicio', $html);
     }
 
@@ -88,6 +89,35 @@ class HybridClassTest extends TestCase
         $this->assertStringContainsString('<option>Enviar a un amigo o amiga (Send to a friend)</option>', $out);
         $this->assertStringContainsString('var t = "Enviar a un amigo o amiga (Send to a friend)";', $out);
         $this->assertStringContainsString('<span class="zv-hy-t">Enviar a un amigo o amiga</span>', $out);
+    }
+
+    /** Until 2026-12-31 the English next to a text said "Pay 20,50 Ƶ on 6 de diciembre": the values stayed in the other language. */
+    public function test_the_english_part_has_its_amounts_dates_and_names_in_english(): void
+    {
+        $lines = ['paid' => ['You paid :amount on :date.', 'Pagaste :amount el :date.'], 'kept' => ['Current account', 'Cuenta corriente'], 'part' => ['It is :share of your salary.', 'Es el :share de tu sueldo.'], 'from' => ['Move it from :account today', 'Pásalo hoy de :account']];
+        foreach (['en', 'es'] as $side => $language) {
+            app('translator')->addLines(collect($lines)->mapWithKeys(fn ($both, $key) => ["said.$key" => $both[$side]])->all(), $language);
+        }
+        app()->setLocale('es');
+        Hybrid::enable();
+
+        $day = \Carbon\Carbon::parse('2026-12-06')->locale('es')->dayMonth();
+        $this->assertSame("Pagaste 1.000,50\u{00A0}Ƶ el 6 de diciembre. (You paid Ƶ\u{00A0}1,000.50 on 6 December.)", Hybrid::plain(__('said.paid', ['amount' => zeds(1000.5), 'date' => $day])));
+        $this->assertSame("Es el 12,5\u{00A0}% de tu sueldo. (It is 12.5% of your salary.)", Hybrid::plain(__('said.part', ['share' => Money::percent(.125)])));
+        // a name that the page shows only in the language to learn, also inside a link
+        $account = __('said.kept');
+        $this->assertSame('Cuenta corriente', $account);
+        $this->assertSame('Pásalo hoy de Cuenta corriente (Move it from Current account today)', Hybrid::plain(__('said.from', ['account' => $account])));
+        $this->assertStringContainsString('Move it from <a href="/b">Current account</a> today', __('said.from', ['account' => '<a href="/b">' . $account . '</a>']));
+        $this->assertSame(["8.70\u{00A0}GBP", '1 Ƶ = 0.87' . "\u{00A0}GBP", '1,203', 'Leo', '2.11 HL'], array_map([Hybrid::class, 'english'], ["8,70\u{00A0}GBP", "1 Ƶ = 0,87\u{00A0}GBP", '1.203', 'Leo', '2.11 HL']));
+
+        // a text that the page's script fills: its English asks for the amount in English, and finds the names of the page
+        $this->assertSame('Pagaste :amount el :date. (You paid :en_amount on :en_date.)', Hybrid::plain(Hybrid::forScript('said.paid')));
+        $page = Hybrid::html('<html><head></head><body><script>const T = ' . \Illuminate\Support\Js::from(['a' => __('spending.list.groups.dairy') . '', 'b' => __('said.part', ['share' => 'é'])]) . '; zvSay(T.b, {});</script></body></html>');
+        preg_match('~window\.zvEnWords=(\{.*?\})</script>~', $page, $words);
+        $words = json_decode($words[1], true);
+        $this->assertSame(['Cuenta corriente', 'Current account'], $words['Cuenta corriente']);
+        $this->assertSame(['Es el é de tu sueldo.', 'It is é of your salary.'], $words['Es el é de tu sueldo. (It is é of your salary.)']);
     }
 
     public function test_an_english_class_and_other_classes_are_not_mixed(): void

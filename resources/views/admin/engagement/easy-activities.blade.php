@@ -60,7 +60,7 @@
                     like the other activities on the class calendar: a <strong>required</strong> one must be done for any badge,
                     an <strong>optional</strong> one raises the badge level. The app sees by itself when a student has done it.
                 </p>
-                <p class="mb-1">Students see them on the <strong>Education Finance Department</strong> board and do them at the
+                <p class="mb-1">Students see them on the <strong>Educational Finance Department</strong> board and do them at the
                     <strong>Money Factory</strong> (City Map &rarr; Financial Square).</p>
                 <p class="mb-1"><strong>Exchange money</strong> (exchange Zeds into another currency){{ $canEdit ? ' - you can make more below' : '' }}</p>
                 <ul class="mb-2" style="list-style:disc; padding-left:22px">
@@ -72,7 +72,7 @@
                 </ul>
                 <p class="mb-1"><strong>The built-in activities</strong> (where a banknote has been, real or fake, the story of money, the Big Mac index, central bank for a day...) - assign them below</p>
                 <ul class="mb-0" style="list-style:disc; padding-left:22px">
-                    <li>Each one has its own page at the Money Factory, opened from the Education Finance Department board; its card below says what the student does.</li>
+                    <li>Each one has its own page at the Money Factory, opened from the Educational Finance Department board; its card below says what the student does.</li>
                     <li>It's done when all the answers are right. Every student gets their own numbers, banknotes or order, so they can't copy the answers.</li>
                     <li>Shown in Spanish, French and German too. Hybrid classes see the task and the questions, without the explanations.</li>
                     <li>Each is for some levels (Junior to Intermediate, or Advance and Advance Economist){{ $canEdit ? '; you can change that in "Change this activity"' : '' }}.</li>

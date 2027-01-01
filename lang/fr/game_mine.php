@@ -100,7 +100,7 @@ return [
         'learn' => [
             'title' => 'Plus difficile',
             'story' => 'Un moteur est bien plus difficile à faire qu’un câble. Qui apprend à ton peuple à en faire ?',
-            'story_hy' => 'Qui vous apprend à faire des moteurs ?',
+            'story_hy' => 'Qui apprend à ton peuple à faire des moteurs ?',
             'choices' => [
                 'partner' => ['name' => 'Une entreprise étrangère, comme associée', 'good' => 'Elle apporte les machines et forme les gens.', 'good_hy' => 'Elle forme les gens.', 'bad' => 'Elle prend une part de ce que tu gagnes.', 'bad_hy' => 'Elle prend une part des bénéfices.'],
                 'copy' => ['name' => 'Personne : en démonter un et le copier', 'name_hy' => 'En démonter un et le copier', 'good' => 'Tu apprends vite et tu dépenses peu.', 'bad' => 'S’il est breveté, beaucoup de pays n’achètent pas le tien.', 'bad_hy' => 'S’il est breveté, certains ne l’achètent pas.'],
@@ -128,8 +128,8 @@ return [
         ],
     ],
     'real' => [
-        'mine' => 'Le Botswana a commencé avec 15 % de ses mines de diamants et a négocié jusqu’à en avoir la moitié. L’autre moitié est à l’entreprise De Beers.',
-        'mine_hy' => 'La moitié des mines de diamants du Botswana est au pays.',
+        'mine' => 'Le Botswana a commencé avec 15 % de ses mines de diamants et a négocié jusqu’à en avoir la moitié. L’autre moitié appartient à l’entreprise De Beers.',
+        'mine_hy' => 'La moitié des mines de diamants du Botswana appartient au pays.',
         'first' => 'En 1966, le Botswana avait 12 km de routes goudronnées et 22 diplômés de l’université. Jusqu’en 1999, le revenu par personne a augmenté de 7 % par an.',
         'first_hy' => 'En 1966, le Botswana n’avait que 22 diplômés de l’université.',
         'boom' => 'Le Chili a gardé une partie de l’argent du cuivre. Pendant la crise de 2009, il a utilisé plus de 8 milliards de dollars de ces économies.',

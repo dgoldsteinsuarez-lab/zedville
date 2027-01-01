@@ -198,8 +198,8 @@ return [
     'prices' => [
         'title' => 'Was kostet das in anderen Währungen?',
         'task' => 'Finde heraus, wie viel ein Preis aus Zedville in anderen Währungen ist.',
-        'intro' => 'Dasselbe Ding hat in jeder Währung einen anderen Preis. Die Wechselkurse zeigen, was 1 Ƶ wert ist.',
-        'intro_hy' => 'Dasselbe Ding hat in jeder Währung einen anderen Preis.',
+        'intro' => 'Dieselbe Sache hat in jeder Währung einen anderen Preis. Die Wechselkurse zeigen, was 1 Ƶ wert ist.',
+        'intro_hy' => 'Dieselbe Sache hat in jeder Währung einen anderen Preis.',
         'names' => ['ice_cream' => 'Eis', 'comic' => 'Comic', 'cinema' => 'Kinokarte', 'football' => 'Fußball'],
         'items' => ['ice_cream' => 'Ein Eis', 'comic' => 'Ein Comic', 'cinema' => 'Eine Kinokarte', 'football' => 'Ein Fußball'],
         'q_in' => ':item kostet in Zedville :price. Wie viel ist das ungefähr :in?',

@@ -45,7 +45,7 @@
                 <div class="zb-acc-name" id="zb-acc-{{ $key }}"><span class="zb-dot"></span>{{ __('bank_ui.' . $key) }}</div>
                 @if ($open[$key])
                     <div class="zb-amount">{{ zeds($balances[$key]) }}</div>
-                    <div class="zb-num">{{ __('bank_ui.account_number') }}: {{ $numbers[$key] }}</div>
+                    <div class="zb-num">{{ __('bank_ui.account_number') }}{{ colon() }} {{ $numbers[$key] }}</div>
                 @else
                     <div class="zb-amount zb-amount--off">{{ __('bank_ui.not_open') }}</div>
                 @endif
@@ -176,7 +176,7 @@
                 <div class="zb-row">
                     <div class="zb-row-main">
                         <div class="zb-row-title">{{ $line['text'] }}</div>
-                        <div class="zb-row-sub">{{ $line['date']->copy()->locale(app()->getLocale())->isoFormat('LL') }}</div>
+                        <div class="zb-row-sub">{{ $line['date']->copy()->locale(app()->getLocale())->longDate() }}</div>
                     </div>
                     <span class="zb-row-amount {{ $line['amount'] > 0 ? 'zb-in' : '' }}">{{ zeds($line['amount'], true) }}</span>
                 </div>

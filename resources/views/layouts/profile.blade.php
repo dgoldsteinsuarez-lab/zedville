@@ -153,6 +153,7 @@
     @container (max-width: 90px) { .zv-top-sky::after { display: none; } }
     </style>
     @include('partials.icons')
+    @include('partials.say')
 </head>
 
 <body>
@@ -271,7 +272,7 @@
                             <div class="bg-[#56F4CF]/10 p-4">
                                 <div class="flex items-center space-x-3">
                                     <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
-                                        <img src="{{ asset('asset/front/images/' . ($selectedAvatar->name ?? 'default-avatar.png')) }}" class="w-12 h-12 rounded-full object-cover" alt="User">
+                                        <img src="{{ asset('asset/front/images/' . ($selectedAvatar->name ?? 'default-avatar.png')) }}" class="w-12 h-12 rounded-full object-cover" alt="">
                                     </div>
                                     <div>
                                         <h3 class="font-semibold">{{ $user->display_name }}</h3>
@@ -279,7 +280,7 @@
                                         <p class="text-xs">{{ $bankAccounts->isNotEmpty() ? '****' . substr((string) $bankAccounts->first()->primary_savings_account_number, -4) : '' }}</p>
                                     </div>
                                 </div>
-                                <div class="mt-3 text-xs">{{ __('layout.last_login', ['when' => Auth::user()->loginTime ? \Carbon\Carbon::parse(Auth::user()->loginTime)->calendar() : __('layout.never')]) }}</div>
+                                <div class="mt-3 text-xs">{{ __('layout.last_login', ['when' => Auth::user()->loginTime ? fn ($locale) => \Carbon\Carbon::parse(Auth::user()->loginTime)->locale($locale === 'en' ? 'en_GB' : $locale)->calendar() : __('layout.never')]) }}</div>
                             </div>
                             <div class="max-h-96 overflow-y-auto px-4 py-2">
                                 <div>
@@ -568,16 +569,6 @@
                     </div>
                     </div>
                  @endif
-                <!-- Warning -->
-                <div class="flex items-center w-full justify-between max-w-xs p-2 mb-2 text-yellow-700 bg-yellow-100 rounded-lg shadow" role="alert" style="display:none">
-                    <svg class="w-5 h-5 mr-2 text-red-700" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M8.257 3.099c.366-.446.972-.446 1.338 0l6.857 8.333c.395.48.032 1.2-.669 1.2H3.217c-.701 0-1.064-.72-.669-1.2l6.857-8.333zM11 13a1 1 0 10-2 0 1 1 0 002 0zm-1-8a1 1 0 00-.993.883L9 6v4a1 1 0 001.993.117L11 10V6a1 1 0 00-1-1z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="text-sm font-medium mr-auto">Info toast message!</span>
-                    <button type="button" class="ml-2" onclick="this.parentElement.remove();">
-                        &times;
-                    </button>
-                </div>
                 <!-- Danger Error -->
                   @if(session('error'))
                 <!-- <div class="flex items-center w-full justify-between max-w-xs p-2 mb-2 text-red-700 bg-red-100 rounded-lg shadow" role="alert">

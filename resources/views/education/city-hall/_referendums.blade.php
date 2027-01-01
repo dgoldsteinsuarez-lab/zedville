@@ -5,7 +5,7 @@
      mala", 2026-12-25), and reads of a real place that tried it, one idea at a time. Nothing of that is in the
      page before voting. The result comes out when the referendum has closed. --}}
 @php
-    $day = fn ($date) => fn ($l) => ['date' => $date->copy()->locale($l)->isoFormat('LL')];
+    $day = fn ($date) => fn ($l) => ['date' => $date->copy()->locale($l)->longDate()];
     $resultOn = fn ($referendum) => $referendum->end_date
         ? \App\Support\Hybrid::text('referendums.result_on', $day($referendum->end_date->copy()->addDay()))
         : __('referendums.result_when');
@@ -260,7 +260,7 @@
                     @if ($count['total'])
                         <div>@foreach (['yes', 'no'] as $vote)<div class="rf-bar" style="--share: {{ $count[$vote . '_pct'] }}%; --side: var(--rf-{{ $vote }})"><span>{{ $side($vote) }}</span><i aria-hidden="true"></i><span>{{ \App\Services\PriceRise::pct($count[$vote . '_pct'], false) }}</span></div>@endforeach</div>
                     @endif
-                    <div class="rf-foot"><span>{{ trans_choice('cityhall.votes', $count['total']) }}@if ($referendum->end_date) · {{ $referendum->end_date->copy()->locale(app()->getLocale())->isoFormat('LL') }}@endif</span>
+                    <div class="rf-foot"><span>{{ trans_choice('cityhall.votes', $count['total']) }}@if ($referendum->end_date) · {{ $referendum->end_date->copy()->locale(app()->getLocale())->longDate() }}@endif</span>
                         @if ($referendum->consequences())<a class="rf-link" href="{{ route('education.civic-chamber', ['read' => $referendum->id]) }}">{{ __('referendums.read') }}</a>@endif</div>
                 </article>
             @endforeach

@@ -15,7 +15,7 @@
 @php
     $t = fn ($key, $with = []) => __('game_freedom.' . $key, $with);
     $from = \App\Support\Freedom::SOURCES;
-    $source = fn ($one) => '<a href="' . $from[$one][1] . '" target="_blank" rel="noopener">' . e(__('learning.source')) . ': ' . e($from[$one][0]) . '</a>';
+    $source = fn ($one) => '<a href="' . $from[$one][1] . '" target="_blank" rel="noopener">' . e(__('learning.source')) . colon() . ' ' . e($from[$one][0]) . '</a>';
     // a row of stones on the water, one for each month: how many there are, how many are saved, which one has the flag and what it says
     $stones = fn ($all, $saved, $flag = '0', $says = "''", $class = '') => '<span class="zf-lake ' . $class . '" aria-hidden="true"><template x-for="n in ' . $all . '" :key="n"><i :class="{ \'is-on\': ' . $saved . ' >= n }" :style="`--full: ${part(' . $saved . ', n)}%`"><template x-if="n === ' . $flag . '"><b x-text="' . $says . '"></b></template></i></template></span>';
 @endphp

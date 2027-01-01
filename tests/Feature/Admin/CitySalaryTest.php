@@ -120,7 +120,7 @@ class CitySalaryTest extends TestCase
         $this->assertTrue($pays($least));
         $this->assertFalse($pays($least - CitySalary::STEP));
 
-        foreach (['' => 'required', '4010' => 'steps', '4000.5' => 'integer', (string) ($least - 50) => 'at least', '10050' => 'at most', 'lots' => 'integer', '3950' => 'already'] as $amount => $why) {
+        foreach (['' => 'Enter an amount', '4010' => 'steps', '4000.5' => 'whole number', (string) ($least - 50) => 'at least', '10050' => 'at most', 'lots' => 'whole number', '3950' => 'already'] as $amount => $why) {
             $answer = $this->change((string) $amount);
             $answer->assertSessionHasErrors('amount');
             $this->assertStringContainsString($why, implode(' ', session('errors')->get('amount')), "«{$amount}»");

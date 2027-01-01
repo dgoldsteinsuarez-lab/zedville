@@ -35,7 +35,7 @@ return [
     'bias_world' => 'A big study found it in the :n countries it looked at.',
 
     'offer' => 'Offer :n of :all',
-    'names' => ['costume' => 'Outfit for your character', 'glasses' => 'Sunglasses', 'pizza' => 'Pizza at home', 'shirt' => 'Fashion t-shirt', 'skate' => 'Skateboard', 'concert' => 'Concert with your best friends'],
+    'names' => ['costume' => 'Outfit for your character', 'glasses' => 'Sunglasses', 'pizza' => 'Pizza at home', 'shirt' => 'Fashion T-shirt', 'skate' => 'Skateboard', 'concert' => 'Concert with your best friends'],
     'pitch' => ['costume' => 'Today only!', 'glasses' => 'Sale!', 'pizza' => 'Order with one tap', 'shirt' => 'Everyone is wearing it', 'skate' => 'Pay just :part today', 'concert' => 'Are you coming with us?'],
     'offer_ask' => 'What do you do?',
     'buy' => 'I buy it now',
@@ -103,8 +103,8 @@ return [
     'stays' => ['school' => 'still full', 'clinic' => 'still caring for people', 'bridge' => 'crossed every day', 'energy' => 'light every day'],
     'gone' => ['fuel' => 'lasted a year', 'cheque' => 'spent in a month', 'party' => 'lasted a weekend', 'light' => 'lasted a month'],
     'end' => ['lost' => 'You lost the election, but this is still here.', 'won' => 'You won the election, and something is still here.', 'empty' => 'You won the election, and nothing is left.'],
-    'lasts' => 'In developing countries, each Ƶ put into stronger power, water and transport networks gives back 4.',
-    'lasts_hy' => 'Each Ƶ put into stronger networks gives back 4.',
+    'lasts' => 'In developing countries, each zed invested in stronger power, water and transport networks gives back 4.',
+    'lasts_hy' => 'Each zed invested in stronger networks gives back 4.',
     'help' => 'Sometimes you have to spend today: in a crisis, people need help at once.',
     'govern_again' => 'Govern again',
 

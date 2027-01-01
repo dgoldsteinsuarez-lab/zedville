@@ -21,7 +21,7 @@
 
     {{-- The Substitute Goods activity, while it runs for this class. --}}
     <div class="zv-basket-alert" x-show="loaded && blockedCount() > 0" x-cloak>
-        <span x-text="blockedCount() === 1 ? @js(__('shop.basket.challenge_one')) : @js(__('shop.basket.challenge_many')).replace(':count', blockedCount())"></span>
+        <span x-text="blockedCount() === 1 ? @js(__('shop.basket.challenge_one')) : zvSay(@js(\App\Support\Hybrid::forScript('shop.basket.challenge_many')), { count: blockedCount() })"></span>
         <a href="{{ route('engagement.substitute-goods') }}" class="zv-basket-link">{{ __('shop.basket.how_it_works') }}</a>
     </div>
 

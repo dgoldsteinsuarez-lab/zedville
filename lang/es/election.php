@@ -41,7 +41,7 @@ return [
     'debate' => 'El debate',
     'which' => '¿Qué respuesta usa un truco?',
     'health' => ['ask' => '¿Quién debe pagar el médico?', 'opportunity' => 'Cada persona elige su seguro, y las clínicas compiten en precio.', 'solidarity' => 'Quieren dejar a los enfermos {tirados en la calle}.'],
-    'jobs' => ['ask' => '¿Cómo crearéis empleo?', 'opportunity' => 'Con nosotros habrá {muchos más empleos}.', 'solidarity' => 'Formaremos a 5.000 personas sin trabajo en dos años.'],
+    'jobs' => ['ask' => '¿Cómo van a crear empleo?', 'opportunity' => 'Con nosotros habrá {muchos más empleos}.', 'solidarity' => 'Formaremos a 5.000 personas sin trabajo en dos años.'],
     'fine' => 'Esa respuesta es limpia. El truco está en la otra.',
     'vote' => 'Tu voto',
     'secret' => 'Tu voto es secreto. Zedville solo lo cuenta: no guarda de quién es, y tu tutor no puede verlo.',

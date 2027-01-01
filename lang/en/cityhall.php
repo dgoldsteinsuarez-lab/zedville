@@ -132,7 +132,7 @@ return [
     ],
     'server' => [
         'proposal_pending' => 'You already have a quote waiting for your Tutor.',
-        'proposal_submitted' => 'Proposal submitted - your Tutor will review it.',
+        'proposal_submitted' => 'Proposal submitted – your Tutor will review it.',
         'no_class' => 'You must be in a class before proposing a quote for the city.',
         'petition_submitted' => 'Petition submitted successfully.',
         'only_students_vote' => 'Only students are eligible to vote in referendums.',

@@ -24,9 +24,15 @@
     window.ZV_LIST = @json($shoppingList);
     (function () {
         const L = window.ZV_LIST;
-        const T = @json(__('spending.list'));
-        const fill = (s, p) => Object.keys(p).sort((a, b) => b.length - a.length).reduce((x, k) => x.split(':' + k).join(p[k]), s);
-        const money = (n) => new Intl.NumberFormat(document.documentElement.lang || 'en', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
+        const T = @json(\App\Support\Hybrid::forScript('spending.list'));
+        const fill = (text, values) => zvSay(text, values);
+        // as App\Support\Money writes it in the student's language
+        const S = @json(\App\Support\Money::style());
+        const money = (n) => {
+            const [whole, cents] = Number(n).toFixed(2).split('.');
+            return whole.replace(/\B(?=(\d{3})+(?!\d))/g, S.thou) + (cents === '00' ? '' : S.dec + cents);
+        };
+        const zeds = (n) => S.before ? 'Ƶ ' + money(n) : money(n) + '\u00A0Ƶ';
 
         // the basket's products on this shop's lines, after what was bought before -
         // each one counts, the same product more than once too (2026-11-02)
@@ -57,20 +63,20 @@
             const left = L.budget - spent;
             document.getElementById('zvList').innerHTML =
                 `<div class="zv-list-head"><span>📝 ${T.your_list}</span>`
-                + `<span class="zv-list-budget ${left < -0.001 ? 'is-over' : ''}">${T.budget}: Ƶ ${money(L.budget)} · ${fill(T.budget_left, { left: money(Math.max(0, left)) })}</span></div>`
-                + `<p class="zv-list-range">${fill(T.range, { min: money(L.range.min), max: money(L.range.max) })}</p>`
+                + `<span class="zv-list-budget ${left < -0.001 ? 'is-over' : ''}">${T.budget}{{ colon() }} ${zeds(L.budget)} · ${fill(T.budget_left, { left: money(Math.max(0, left)) })}</span></div>`
+                + `<p class="zv-list-range">${money(L.range.min) === money(L.range.max) ? fill(T.range_one, { cost: money(L.range.min) }) : fill(T.range, { min: money(L.range.min), max: money(L.range.max) })}</p>`
                 + '<ul>' + L.lines.map((l, i) => {
                     const got = Math.min(c[i], l.qty);
                     const done = got >= l.qty;
                     return `<li class="${done ? 'is-done' : ''} ${l.here ? '' : 'is-elsewhere'}">`
                         + `<span class="zv-list-tick">${done ? '✓' : got + '/' + l.qty}</span>`
-                        + `<span>${l.label}${l.here ? '' : ' <em>(' + fill(T.buy_at, { shop: l.shop }) + ')</em>'}</span></li>`;
+                        + `<span>${l.label}${l.here || l.label.includes(l.shop) ? '' : ' <em>(' + fill(T.buy_at, { shop: l.shop }) + ')</em>'}</span></li>`;
                 }).join('') + '</ul>';
 
             if (L.complete) return { canPay: false, message: T.already_complete, type: 'success' };
             if (left < -0.001) return { canPay: false, message: fill(T.over_budget, { spent: money(spent), budget: money(L.budget) }), type: 'error' };
             const missing = L.lines.map((l, i) => (l.here && c[i] < l.qty) ? (l.labels[l.qty - c[i]] || l.label) : null).filter(Boolean);
-            if (missing.length) return { canPay: false, message: fill(T.missing_here, { items: missing.join('; ') }), type: cart.length ? 'warning' : 'info' };
+            if (missing.length) return { canPay: false, message: fill(T.missing_here, { items: { own: missing.map(zvOwn).join(@js(colon(';') . ' ')), en: missing.map(zvEn).join('; ') } }), type: cart.length ? 'warning' : 'info' };
             return { canPay: cart.length > 0, message: T.ready_here, type: 'success' };
         };
     })();

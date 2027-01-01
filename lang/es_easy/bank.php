@@ -2,8 +2,7 @@
 
 // Español para principiantes (A2/B1) - solo los textos más sencillos.
 return [
-    'any_withdrawal_during_a_month_reduces' => 'Si sacas dinero en un mes, ese mes solo recibes un 3,6 % de interés. El mes siguiente vuelves a recibir un 4 %, si no sacas dinero.',
-    'set_up_automatic_payments_for_your' => 'Deja que el banco pague tus facturas (escuela, internet, luz y agua) automáticamente. Así nunca pagas tarde y no tienes que pagar a mano.',
+    'set_up_automatic_payments_for_your' => 'Deja que el banco pague tus facturas (colegio, internet, luz y agua) automáticamente. Así nunca pagas tarde y no tienes que pagar a mano.',
     'authorize_the_city_to_deposit_your' => 'Deja que la ciudad ingrese tu sueldo mensual directamente en tu cuenta. Es la forma más rápida y segura de recibir tu dinero.',
     'i_hereby_authorize_zedville_city_hall' => '«Permito al Ayuntamiento de Zedville ingresar mi sueldo en mi cuenta bancaria. Puedo pararlo en cualquier momento con una carta al Departamento de Nóminas. Mis datos bancarios son correctos. Si están mal, el Ayuntamiento no es responsable de pagos tardíos o equivocados.»',
     'i_hereby_authorize_abc_group_companies' => '«Permito a ABC Group Companies (ABC School Co., ABC Communications, ABC Electric Utility Co. y ABC Water Utility Co.) cobrar de mi cuenta bancaria las facturas que elegí. Antes de cada pago recibo un mensaje. Puedo pararlo en cualquier momento con una carta a la empresa. Mis datos bancarios son correctos.»',

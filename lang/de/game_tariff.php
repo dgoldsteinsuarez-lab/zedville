@@ -55,7 +55,7 @@ return [
             'some' => ['Acht Jahre später', 'Die Fabrik hat gelernt: Sie baut das E-Bike jetzt für 950 Ƶ. Was machst du mit dem Zoll?'],
             'none' => ['Acht Jahre später', 'Die Fabrik schloss im ersten Jahr. Ihr E-Bike zu bauen kostete 1.200 Ƶ, und das aus dem Ausland gab es für :price.'],
             'choices' => [
-                'remove' => ['Den Zoll abschaffen', 'Das E-Bike sinkt auf 1.000 Ƶ, und die Fabrik verkauft jetzt auch in andere Länder.', 'Niemand schützt sie mehr: Sie muss jedes Jahr besser werden.'],
+                'remove' => ['Den Zoll abschaffen', 'Das E-Bike kostet nur noch 1.000 Ƶ, und die Fabrik verkauft jetzt auch in andere Länder.', 'Niemand schützt sie mehr: Sie muss jedes Jahr besser werden.'],
                 'keep' => ['Den Zoll für immer behalten', 'Die Fabrik und ihre Arbeitsplätze sind sicher.', 'Ohne Konkurrenz wird sie nicht mehr besser. Hier kostet das E-Bike :price, im Ausland immer weniger.'],
                 'help' => ['Der nächsten Fabrik Geld geben', 'Eine andere Fabrik kann anfangen, und E-Bikes bleiben billig.', 'Das zahlen die Steuern. Lernt sie nichts, ist das Geld verloren.'],
                 'buy' => ['Weiter im Ausland kaufen', 'Billige E-Bikes, und dein Land macht, was es am besten kann.', 'Vielleicht hast du nie eine Fahrradfabrik.'],
@@ -68,7 +68,7 @@ return [
             'line' => 'Es verkauft dir Schuhe und kauft deine Orangen.',
             'ask' => '„Führe einen Zoll auf die Schuhe des Nachbarlands ein. Unsere sind auch gut!“',
             'people' => ['price' => 'Ein Paar Schuhe kostet', 'jobs' => 'Jobs bei Schuhen', 'farm' => 'Jobs bei Orangen'],
-            'some' => ['Das Nachbarland antwortet!', 'Es führt einen Zoll von :t auf deine Orangen ein. Du hast :won Arbeitsplätze bei Schuhen gewonnen und verlierst :lost auf dem Land.'],
+            'some' => ['Das Nachbarland antwortet!', 'Es führt einen Zoll von :t auf deine Orangen ein. Du hast :won Arbeitsplätze in den Schuhfabriken gewonnen und verlierst :lost auf dem Land.'],
             'none' => ['Das Nachbarland überrascht dich!', 'Du hast nichts eingeführt, aber es führt einen Zoll von 20 % auf deine Orangen ein. Du verlierst 400 Arbeitsplätze auf dem Land.'],
             'choices' => [
                 'up' => ['Deinen Zoll erhöhen', 'Du zeigst dem Nachbarland, dass es auch ihm schadet.', 'Es erhöht seinen auch. Das ist ein Handelskrieg: Beide verlieren.'],

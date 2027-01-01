@@ -7,7 +7,7 @@ return [
     'pick_sub' => 'A patent is a right: for some years, nobody else may make or sell your invention.',
     'pick_sub_hy' => 'Patent: for some years, nobody else may sell your invention.',
     'table' => 'A patent pays for the invention. While it lasts, not everyone can pay for the medicine.',
-    'table_hy' => 'A patent pays for the invention, but the medicine is dearer.',
+    'table_hy' => 'A patent pays for the invention, but the medicine is more expensive.',
     'has' => 'Gets the medicine',
     'without' => 'Goes without',
     'back' => 'You get back',
@@ -52,7 +52,7 @@ return [
     'country' => [
         'name' => 'You govern a country',
         'note' => 'The Ƶ 10,000 and the Ƶ 350 are real prices. The rest is an example.',
-        'line' => 'The medicine exists, but it is very dear.',
+        'line' => 'The medicine exists, but it is very expensive.',
         'lesson' => 'Pay, negotiate or copy: everything has a price.',
         'story' => 'Many people in your country have an illness that can be treated. The medicine has a patent.',
         'story_hy' => 'Many people in your country need a medicine with a patent.',
@@ -76,12 +76,12 @@ return [
         'note' => 'These numbers are an example.',
         'line' => 'How many years should a patent last?',
         'lesson' => 'If the patent is too short, hardly anyone invents. If it is too long, few can pay for the medicine.',
-        'story' => 'Every country will use your rule. While a patent lasts, the medicine is dear; afterwards, anyone can make it.',
+        'story' => 'Every country will use your rule. While a patent lasts, the medicine is expensive; afterwards, anyone can make it.',
         'story_hy' => 'Every country will use your rule.',
         'outcomes' => [
             'short' => ['title' => 'Hardly anyone invents', 'good' => 'Copies come at once, and they are cheap.', 'bad' => 'Few companies spend years on research: there are only :n new medicines.', 'bad_hy' => 'There are only :n new medicines.'],
             'middle' => ['title' => 'A balance', 'good' => 'There are :n new medicines, and later they get cheap.', 'bad' => 'For :years some people can’t pay for them.'],
-            'long' => ['title' => 'Dear for longer', 'good' => 'There are :n new medicines, hardly more than with 20 years.', 'bad' => 'They stay dear for :years, and many go without.'],
+            'long' => ['title' => 'Expensive for longer', 'good' => 'There are :n new medicines, hardly more than with 20 years.', 'bad' => 'They stay expensive for :years, and many go without.'],
         ],
     ],
     'real' => [

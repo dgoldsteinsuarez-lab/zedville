@@ -5,12 +5,12 @@ return [
     'what_is' => '¿Qué es Zedville?',
     'language' => 'Idioma',
     'hello' => '¡Hola, ciudadano/a!',
-    'welcome' => '¡Bienvenido/a a Zedville!',
+    'welcome' => '¡Te damos la bienvenida a Zedville!',
     'intro' => 'Brilla el sol y tu ciudad está en plena actividad. Entra y toma tu próxima decisión.',
     'skyline' => 'El horizonte de Zedville: el Juzgado, el Ayuntamiento y la Biblioteca',
 
     'email' => 'Correo electrónico',
-    'email_placeholder' => 'tu@colegio.es',
+    'email_placeholder' => 'tu@colegio.org',
     'password' => 'Contraseña',
     'password_placeholder' => 'Tu contraseña',
     'show_password' => 'Mostrar contraseña',
@@ -52,7 +52,7 @@ return [
         'intro' => 'Escribe tu correo del colegio y elige una nueva.',
         'next' => 'Continuar',
         'back' => 'Volver a iniciar sesión',
-        'bad_email' => 'Escribe tu correo completo, como tu@colegio.es.',
+        'bad_email' => 'Escribe tu correo completo, como tu@colegio.org.',
         'no_account' => 'Ninguna cuenta tiene este correo. ¿Está bien escrito?',
         'too_many' => 'Demasiados intentos. Espera 10 minutos.',
         'sent_title' => 'Mira tu correo',
@@ -89,13 +89,13 @@ return [
         'link' => 'Los niveles',
         'kicker' => 'Los niveles',
         'title' => 'Cinco niveles: uno por curso, del grado 7 al 12',
-        'lead' => 'Se puede empezar en el grado 7 (1.º de ESO) con el Junior, aunque lo recomendado es empezar en el grado 9 (3.º de ESO) con el Rookie y subir un nivel cada curso. En cada nivel cambia lo que el alumno hace con su sueldo, y cada uno termina con un examen final sobre lo que ha enseñado.',
+        'lead' => 'Se puede empezar en el grado 7 con el Junior, aunque lo recomendado es empezar en el grado 9 con el Rookie y subir un nivel cada curso. En cada nivel cambia lo que el alumno hace con su sueldo, y cada uno termina con un examen final sobre lo que ha enseñado.',
         'step' => 'Nivel :n',
         'turn' => '1 mes de clase = :months meses en Zedville',
         'items' => [
             'junior' => [
                 'name' => 'Junior',
-                'grades' => 'Grados 7 y 8 (1.º y 2.º de ESO)',
+                'grades' => 'Grados 7 y 8 (12 a 14 años; en España, 1.º y 2.º de ESO)',
                 'goal' => 'Aprende a usar su dinero',
                 'points' => [
                     'Su primer sueldo, con su nómina, y su cuenta en el banco de la ciudad.',
@@ -106,7 +106,7 @@ return [
             ],
             'rookie' => [
                 'name' => 'Rookie',
-                'grades' => 'Grado 9 (3.º de ESO)',
+                'grades' => 'Grado 9 (14 a 15 años; en España, 3.º de ESO)',
                 'goal' => 'Reparte su sueldo con la regla 50/30/20',
                 'points' => [
                     'Un presupuesto: necesidades, deseos y ahorro.',
@@ -117,7 +117,7 @@ return [
             ],
             'intermediate' => [
                 'name' => 'Intermedio',
-                'grades' => 'Grado 10 (4.º de ESO)',
+                'grades' => 'Grado 10 (15 a 16 años; en España, 4.º de ESO)',
                 'goal' => 'Cubre lo necesario y ahorra todo lo que puede',
                 'points' => [
                     'Adiós a la regla 50/30/20: cada alumno decide cuánto ahorra.',
@@ -128,7 +128,7 @@ return [
             ],
             'advance' => [
                 'name' => 'Avanzado',
-                'grades' => 'Grado 11 (1.º de Bachillerato)',
+                'grades' => 'Grado 11 (16 a 17 años; en España, 1.º de Bachillerato)',
                 'goal' => 'Hace crecer su ahorro',
                 'points' => [
                     'Pide préstamos, usa una tarjeta de crédito y elige su seguro médico.',
@@ -138,7 +138,7 @@ return [
             ],
             'economist' => [
                 'name' => 'Advance Economist',
-                'grades' => 'Grado 12 (2.º de Bachillerato)',
+                'grades' => 'Grado 12 (17 a 18 años; en España, 2.º de Bachillerato)',
                 'goal' => 'Entiende la economía de la ciudad',
                 'points' => [
                     'En un curso pasan :years años en la ciudad.',
@@ -151,14 +151,14 @@ return [
         'ideas' => [
             ['🍲', 'A fuego lento, como un cocido', 'Manejar el dinero no se aprende en una clase. Cada mes, el alumno cobra su sueldo, paga sus recibos y decide; al ver cómo cambia su cuenta mes a mes, lo aprendido se cuece despacio y se queda.'],
             ['🚀', 'Lo obligatorio, y mucho más', 'Cada mes hay pocas actividades obligatorias, ajustadas al tiempo que elige el centro, desde media hora al mes. Quien quiera aprender más tiene muchas otras: las bibliotecas de todos los niveles, la Fábrica de dinero y la práctica de la Academia.'],
-            ['🎯', 'PISA, un añadido', 'El objetivo es la competencia financiera, no un examen. Aun así, al terminar el Rookie el alumno está preparado para las preguntas de PISA hasta el nivel 3 de 5, por encima del 2, el que la OCDE considera básico.'],
+            ['🎯', 'PISA, un extra', 'El objetivo es la competencia financiera, no un examen. Aun así, al terminar el Rookie el alumno está preparado para las preguntas de PISA hasta el nivel 3 de 5, por encima del 2, el que la OCDE considera básico.'],
             ['📈', 'Y en los niveles altos, economía', 'El Avanzado y el Advance Economist tratan temas de la asignatura de Economía, como la inflación, el banco central o la oferta y la demanda. La complementan; no la sustituyen.'],
         ],
     ],
 
     'about' => [
         'title' => 'Una ciudad virtual donde el alumnado aprende a manejar el dinero de la vida real.',
-        'lead' => 'Zedville es una <b>plataforma de educación financiera para centros educativos</b>. Su idea central: en lugar de subvencionar la escuela y darla gratis, el ayuntamiento de Zedville entrega a cada alumno el dinero que cuesta su educación, y es el alumno quien lo gestiona. Cada mes cobra un <b>sueldo en zeds</b>, abre su cuenta en el banco y paga con él la cuota escolar, el alquiler y los recibos; además hace la compra, ahorra, invierte y participa en la vida de la ciudad. <b>Nunca se usa dinero real</b>: equivocarse no cuesta nada y lo aprendido dura toda la vida.',
+        'lead' => 'Zedville es una <b>plataforma de educación financiera para centros educativos</b>. Su idea central: en lugar de subvencionar la escuela y darla gratis, el Ayuntamiento de Zedville entrega a cada alumno el dinero que cuesta su educación, y es el alumno quien lo gestiona. Cada mes cobra un <b>sueldo en zeds</b>, abre su cuenta en el banco y paga con él la cuota escolar, el alquiler y los recibos; además hace la compra, ahorra, invierte y participa en la vida de la ciudad. <b>Nunca se usa dinero real</b>: equivocarse no cuesta nada y lo aprendido dura toda la vida.',
         'students' => [
             'label' => 'Para el alumnado',
             'title' => 'Aprender viviéndolo',
@@ -200,6 +200,8 @@ return [
         'bring' => 'Lleva Zedville a tu centro',
         'login' => 'Entrar ↑',
         'footer' => 'Habilidades financieras para tu futuro',
+        // who made the first version of the website
+        'credit' => 'Primera versión desarrollada por Nexovah',
         'register' => 'Registrarse',
         'contact' => 'Contacto',
         'home' => 'Inicio',

@@ -3,7 +3,7 @@
 // The student page frame (layouts/profile.blade.php): top bar, account
 // menu, notifications, alerts, the Mood Meter and the Daily Quiz pop-ups.
 return [
-    'page_title' => 'Zedville - Financial Skills for Your Future',
+    'page_title' => 'Zedville – Financial Skills for Your Future',
 
     // Account menu
     'last_login' => 'Last login: :when',
@@ -25,7 +25,7 @@ return [
     'mark_all_read' => 'Mark all read',
     'mark_as_read' => 'Mark as read',
     'delete_notification' => 'Delete notification',
-    'no_notifications' => 'No notifications yet. Real activity from your account will show up here.',
+    'no_notifications' => 'No notifications yet. What happens in your account will show up here.',
     'read' => 'Read',
     'unread' => 'Unread',
     'settings' => 'Settings',
@@ -88,4 +88,14 @@ return [
     // a form sent from an expired page (App\Exceptions\Handler::pageExpired); "reload" for the page's scripts
     'page_expired' => 'The page had expired, so nothing was saved. Please try again.',
     'page_expired_reload' => 'The page had expired, so nothing was saved. Reload the page and try again.',
+
+    // the page for an address that doesn't exist or can't be opened (views/errors/minimal)
+    'error_page' => [
+        404 => ['title' => 'This page doesn’t exist', 'text' => 'Maybe it has moved, or there is a mistake in the address.'],
+        403 => ['title' => 'You can’t open this page', 'text' => 'If you think you should be able to, ask your tutor.'],
+        429 => ['title' => 'Too many tries', 'text' => 'Wait a minute and try again.'],
+        500 => ['title' => 'Something went wrong', 'text' => 'It isn’t your fault. Try again in a few minutes.'],
+        503 => ['title' => 'We’ll be right back', 'text' => 'We are improving Zedville. Come back in a few minutes.'],
+        'back' => 'Back to Zedville',
+    ],
 ];

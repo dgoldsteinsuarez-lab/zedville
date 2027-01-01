@@ -19,7 +19,7 @@ return [
     'solidarity' => [
         'candidate' => 'Hugo Lind', 'slogan' => 'Nobody left behind',
         'promises' => [
-            ['Free doctors and medicine for everyone', '800 million Ƶ a year', 'A higher tax on salaries above 1,500 Ƶ'],
+            ['Free doctors and medicine for everyone', '800 million Ƶ a year', 'A higher tax on salaries above Ƶ 1,500'],
             ['1,000 homes with low rents', '60 million Ƶ a year', 'A new tax on fortunes above a million'],
             ['5,000 more grants to study', '10 million Ƶ a year', 'There is less money for new roads'],
         ],

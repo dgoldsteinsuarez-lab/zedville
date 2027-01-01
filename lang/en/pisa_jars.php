@@ -20,7 +20,7 @@ return [
         ],
         [
             'text' => 'Which of these is a want?',
-            'options' => ['A shirt of your favourite team', 'The electricity bill', 'The rent', 'The bus ticket to school'],
+            'options' => ['Your favourite team\'s shirt', 'The electricity bill', 'The rent', 'The bus ticket to school'],
             'why' => 'The shirt is nice to have, but you could do without it. The others have to be paid.',
         ],
         [

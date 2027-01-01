@@ -100,7 +100,7 @@ return [
         'cents' => [
             'q' => 'Veux-tu que la ville retire les pièces de 1 et 2 centimes et arrondisse les paiements en espèces ?',
             'now' => 'beaucoup de prix finissent par 99, comme 1,99 Ƶ.',
-            'yes' => ['Ton porte-monnaie est plus léger, et la ville fabrique moins de pièces.', 'Si tu paies en espèces, 1,99 Ƶ devient 2,00 Ƶ.'],
+            'yes' => ['Ton porte-monnaie est plus léger, et la ville fabrique moins de pièces.', 'Si tu paies en espèces, 1,99 Ƶ devient 2 Ƶ.'],
             'no' => ['Tu paies toujours le prix exact.', 'Fabriquer une si petite pièce peut coûter plus que sa valeur.'],
             'yes_not' => ['Tout coûte 1 Ƶ de moins.', 'Tu ne peux plus payer avec des pièces.'],
             'no_not' => ['La ville fabrique moins de pièces.', 'Tous les paiements en espèces sont arrondis.'],
@@ -240,7 +240,7 @@ return [
         'flat' => [
             'q' => 'Veux-tu que tout le monde paie le même montant d\'impôts, quels que soient ses revenus ?',
             'now' => 'ceux qui gagnent plus paient plus d\'impôts.',
-            'yes' => ['Il est facile à calculer, et personne ne paie plus que les autres.', '100 Ƶ, c\'est peu pour certains, et une semaine de nourriture pour d\'autres.'],
+            'yes' => ['C\'est facile à calculer, et personne ne paie plus que les autres.', '100 Ƶ, c\'est peu pour certains, et une semaine de nourriture pour d\'autres.'],
             'no' => ['Chacun paie selon ce qu\'il gagne.', 'Ceux qui gagnent plus paient plus, et les calculs sont plus difficiles.'],
             'yes_not' => ['Ceux qui gagnent peu paient moins qu\'avant.', 'Plus tu gagnes, plus tu paies.'],
             'no_not' => ['Tout le monde paie exactement la même chose.', 'Ceux qui gagnent peu paient autant que ceux qui gagnent beaucoup.'],

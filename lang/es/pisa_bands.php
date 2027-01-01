@@ -4,7 +4,7 @@
 // option comes first: the page mixes them for each student. 'alt' describes its picture.
 return [
     'title' => 'El impuesto sobre la renta por tramos',
-    'intro' => 'En el Intermedio, el impuesto joven de Zedville es un impuesto sencillo, con un solo tipo igual para todos. Los adultos pagan el impuesto sobre la renta por tramos: la primera parte de los ingresos está libre de impuestos, y cada tipo se aplica solo a la parte de los ingresos que cae dentro de su tramo.',
+    'intro' => 'En el nivel Intermedio, el impuesto joven de Zedville es un impuesto sencillo, con un solo tipo igual para todos. Los adultos pagan el impuesto sobre la renta por tramos: la primera parte de los ingresos está libre de impuestos, y cada tipo se aplica solo a la parte de los ingresos que cae dentro de su tramo.',
     'help' => [
         'Parte libre de impuestos: los primeros 12.000 Ƶ de los ingresos de cada persona no pagan impuestos, aunque gane más.',
         'Divide los ingresos en tramos y aplica cada tipo solo a la parte que cae dentro de su tramo.',

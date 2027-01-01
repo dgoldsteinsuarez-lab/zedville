@@ -10,8 +10,8 @@ return [
         'step' => 'Bank Account',
         'title' => 'Open your city bank account',
         'subtitle' => 'In banking, a <span class="term">current account</span> is used for everyday money — receiving your salary and paying bills. Open yours at Universal Bank now.',
-        'narrative' => 'Every Zedville citizen banks at <strong>Universal Bank</strong> — the city\'s official bank. This is where your monthly salary in Zeds will land and where your expenses will be paid from. It only takes 60 seconds to open.',
-        'full_name' => 'Full Name',
+        'narrative' => 'Every Zedville citizen banks at <strong>Universal Bank</strong> — the city\'s official bank. This is where your monthly salary in zeds will land and where your expenses will be paid from. It only takes 60 seconds to open.',
+        'full_name' => 'Name',
         'typo_hint' => 'Made a typo? Fix it in :settings.',
         'settings' => 'Settings',
         'citizen_id' => 'Citizen ID (Auto-filled)',
@@ -28,7 +28,7 @@ return [
     'salary' => [
         'step' => 'Salary Setup',
         'title' => 'Get paid — set up your salary',
-        'subtitle' => 'Authorise a <span class="term">direct deposit</span> so your monthly Zeds salary goes straight into your Universal Bank account on payday.',
+        'subtitle' => 'Authorise a <span class="term">direct deposit</span> so your monthly salary in zeds goes straight into your Universal Bank account on payday.',
         'narrative' => 'A <strong>direct deposit</strong> means the city automatically transfers your salary into your bank account on payday — no action needed from you each month. This is how most workers receive their wages in real life. You are authorising <strong>100% of your salary</strong> to be deposited directly.',
         'definition' => 'A <strong>direct deposit authorisation</strong> is a signed instruction from you to your employer, giving them permission to transfer your wages electronically into your bank account. It is faster and safer than a paper cheque.',
         'account_holder' => 'Account Holder',
@@ -86,6 +86,6 @@ return [
         'salary_created' => 'Salary set up successfully!',
         'auto_debit_exists' => 'You have already submitted auto-debit for one or more services.',
         'auto_debit_done' => 'Congratulations, your auto-debit is set up. Now complete the survey.',
-        'profile_skipped' => 'Consumer profile skipped for now - you can fill in a real one later from your profile.',
+        'profile_skipped' => 'Consumer profile skipped for now – you can fill in a real one later from your profile.',
     ],
 ];

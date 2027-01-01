@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\FinheroBadgeRecord;
 use App\Models\FinheroLibraryModule;
 use App\Services\FinheroBadgeCalculatorService;
+use App\Services\Finhero\BudgetMonth;
 use App\Services\FinheroPointService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -187,7 +188,12 @@ class FinheroStudentController extends Controller
         $salary = (float) ($this->assignedActivityForStudent('task', $activityKey)?->salary
             ?: \App\Models\FinheroActivityDefault::salaries()[$activityKey] ?? \App\Models\CitySalary::of());
 
-        return view($viewPath, compact('salary', 'activityKey'));
+        // Task 4 compares the student's own last month (an example without one); Tasks 2 and 3 calculate with an example month.
+        $budget = $activityKey === 'task_4'
+            ? (BudgetMonth::real(Auth::user()) ?? BudgetMonth::typical($salary))
+            : BudgetMonth::example($salary);
+
+        return view($viewPath, compact('salary', 'activityKey', 'budget'));
     }
 
     /**

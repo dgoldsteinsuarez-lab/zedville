@@ -101,8 +101,8 @@ return [
             ],
             'lesson' => 'When something is scarce, whoever has it wins. And a new factory takes years.',
             'lesson_hy' => 'When something is scarce, whoever has it wins.',
-            'real' => 'In April 2021 Ford warned that, without chips, it would make half its cars for three months. The next day its share fell by about 9%.',
-            'real_hy' => 'In 2021 Ford fell by about 9% in a day for lack of chips.',
+            'real' => 'In April 2021 Ford warned that, without chips, it would make only half its cars for three months. The next day its share fell by about 9%.',
+            'real_hy' => 'In 2021 Ford’s share fell by about 9% in a day for lack of chips.',
         ],
         'motor' => [
             'name' => 'A motor without rare earths',
@@ -117,7 +117,7 @@ return [
             ],
             'lesson' => 'An invention can leave another company without customers.',
             'real' => 'In March 2023 Tesla said its next motor would have no rare earths. In a few days the shares of two mining companies, MP Materials and Lynas, fell by more than 16%.',
-            'real_hy' => 'In 2023 two mining companies fell more than 16% because of Tesla.',
+            'real_hy' => 'In 2023 the shares of two mining companies fell by more than 16% because of Tesla.',
         ],
         'mine' => [
             'name' => 'A huge mine',
@@ -133,7 +133,7 @@ return [
             ],
             'lesson' => 'When there is plenty of something, its price falls: whoever sells it loses, and whoever buys it wins.',
             'lesson_hy' => 'When there is plenty of something, its price falls.',
-            'real' => 'In 2011 rare earths were very dear, and mines opened. Then the price collapsed, and in 2015 Molycorp, which owned the only mine in the United States, went bankrupt.',
+            'real' => 'In 2011 rare earths were very expensive, and mines opened. Then the price collapsed, and in 2015 Molycorp, which owned the only mine in the United States, went bankrupt.',
             'real_hy' => 'In 2015 the only rare-earth mine in the United States went bankrupt.',
         ],
     ],

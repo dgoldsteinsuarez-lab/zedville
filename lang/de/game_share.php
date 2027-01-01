@@ -102,7 +102,7 @@ return [
             'lesson' => 'Wenn etwas knapp ist, gewinnt, wer es hat. Und eine neue Fabrik braucht Jahre.',
             'lesson_hy' => 'Wenn etwas knapp ist, gewinnt, wer es hat.',
             'real' => 'Im April 2021 warnte Ford, dass es ohne Chips drei Monate lang nur halb so viele Autos bauen könne. Am Tag danach fiel die Aktie um rund 9 %.',
-            'real_hy' => '2021 fiel Ford an einem Tag um rund 9 %, weil Chips fehlten.',
+            'real_hy' => '2021 fiel die Ford-Aktie an einem Tag um rund 9 %, weil Chips fehlten.',
         ],
         'motor' => [
             'name' => 'Ein Motor ohne Seltene Erden',
@@ -117,7 +117,7 @@ return [
             ],
             'lesson' => 'Eine Erfindung kann einem anderen Unternehmen die Kunden nehmen.',
             'real' => 'Im März 2023 sagte Tesla, sein nächster Motor komme ohne Seltene Erden aus. In wenigen Tagen fielen die Aktien zweier Bergbauunternehmen, MP Materials und Lynas, um mehr als 16 %.',
-            'real_hy' => '2023 fielen zwei Bergbauunternehmen wegen Tesla um mehr als 16 %.',
+            'real_hy' => '2023 fielen die Aktien zweier Bergbauunternehmen wegen Tesla um mehr als 16 %.',
         ],
         'mine' => [
             'name' => 'Eine riesige Mine',

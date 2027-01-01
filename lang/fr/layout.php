@@ -2,7 +2,7 @@
 
 // Cadre des pages élève (voir lang/en/layout.php).
 return [
-    'page_title' => "Zedville - Des compétences financières pour ton avenir",
+    'page_title' => "Zedville – Des compétences financières pour ton avenir",
 
     'last_login' => "Dernière connexion : :when",
     'never' => "Jamais",
@@ -22,7 +22,7 @@ return [
     'mark_all_read' => "Tout marquer comme lu",
     'mark_as_read' => "Marquer comme lu",
     'delete_notification' => "Supprimer la notification",
-    'no_notifications' => "Pas encore de notifications. L'activité réelle de ton compte s'affichera ici.",
+    'no_notifications' => 'Pas encore de notifications. Ce qui se passe sur ton compte s\'affichera ici.',
     'read' => "Lues",
     'unread' => "Non lues",
     'settings' => "Paramètres",
@@ -83,4 +83,14 @@ return [
     // a form sent from an expired page (App\Exceptions\Handler::pageExpired); "reload" for the page's scripts
     'page_expired' => "La page avait expiré : rien n'a été enregistré. Réessaie.",
     'page_expired_reload' => "La page avait expiré : rien n'a été enregistré. Recharge la page et réessaie.",
+
+    // the page for an address that doesn't exist or can't be opened (views/errors/minimal)
+    'error_page' => [
+        404 => ['title' => 'Cette page n’existe pas', 'text' => 'Elle a peut-être changé de place, ou il y a une erreur dans l’adresse.'],
+        403 => ['title' => 'Tu ne peux pas ouvrir cette page', 'text' => 'Si tu penses que c’est une erreur, demande à ton tuteur.'],
+        429 => ['title' => 'Trop d’essais', 'text' => 'Attends une minute et réessaie.'],
+        500 => ['title' => 'Quelque chose n’a pas marché', 'text' => 'Ce n’est pas ta faute. Réessaie dans quelques minutes.'],
+        503 => ['title' => 'Nous revenons tout de suite', 'text' => 'Nous améliorons Zedville. Reviens dans quelques minutes.'],
+        'back' => 'Retour à Zedville',
+    ],
 ];

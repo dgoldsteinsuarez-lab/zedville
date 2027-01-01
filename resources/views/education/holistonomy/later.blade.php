@@ -13,7 +13,7 @@
 @php
     $t = fn ($key, $with = []) => __('game_later.' . $key, $with);
     $from = \App\Support\Later::SOURCES;
-    $source = fn ($one) => '<a href="' . $from[$one][1] . '" target="_blank" rel="noopener">' . e(__('learning.source')) . ': ' . e($from[$one][0]) . '</a>';
+    $source = fn ($one) => '<a href="' . $from[$one][1] . '" target="_blank" rel="noopener">' . e(__('learning.source')) . colon() . ' ' . e($from[$one][0]) . '</a>';
 @endphp
 <div class="st zp zl{{ \App\Support\Hybrid::on() ? ' is-hybrid' : '' }}" x-data="zlLater(@js($game))">
     @include('education.holistonomy._shell')

@@ -51,7 +51,7 @@ return [
     'step_security_text' => 'Fühlen, sehen, kippen: Das fühlbare Relief, das Wasserzeichen im Gegenlicht und das Hologramm, das sich verändert, machen Falschgeld leicht erkennbar.',
     'step_security_text_hy' => 'Fühlen, sehen, kippen: So erkennst du Falschgeld.',
     'step_check' => 'Prüfen und schneiden',
-    'step_check_text' => 'Maschinen prüfen jeden Schein und schneiden die Bogen. Die Scheine gehen an die Zentralbank, dann an die Universal Bank und zu dir.',
+    'step_check_text' => 'Maschinen prüfen jeden Schein und schneiden die Bögen. Die Scheine gehen an die Zentralbank, dann an die Universal Bank und zu dir.',
     'step_check_text_hy' => 'Maschinen prüfen die Scheine und schneiden die Bögen.',
 
     'exchange_title' => 'Geldwechsel',

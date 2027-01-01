@@ -10,7 +10,7 @@ return [
     'prev' => 'Póster anterior',
     'next' => 'Póster siguiente',
     'count' => ':n de :total',
-    'school' => 'Póster de tu escuela',
+    'school' => 'Póster de tu colegio',
     'choose' => 'Este es mi favorito',
     'chosen' => 'Tu favorito',
     'chosen_where' => 'Ahora está colgado junto a tu armario.',
@@ -33,7 +33,7 @@ return [
         'vampire' => [
             'text' => 'Las **suscripciones** olvidadas muerden cada mes.',
             'by' => 'Suscripciones', 'who' => '',
-            'mean' => '9,99 Ƶ al mes son 119,88 Ƶ al año. ¿Cuáles usas todavía?',
+            'mean' => '10 Ƶ al mes son 120 Ƶ al año. ¿Cuáles usas todavía?',
         ],
         'sheep' => [
             'text' => 'Ten **miedo** cuando los demás sean **codiciosos**, y codicia solo cuando los demás tengan miedo.',
@@ -136,7 +136,7 @@ return [
             'mean' => 'Las cosas grandes se hacen con pasos pequeños. Ahorra un poco cada mes.',
         ],
         'double' => [
-            'text' => '**72** ÷ interés ≈ los años que tarda tu dinero en **doblarse**.',
+            'text' => '**72** ÷ interés ≈ los años que tarda tu dinero en **duplicarse**.',
             'by' => 'La regla del 72', 'who' => '',
             'mean' => 'Al 6 % anual: 72 ÷ 6 = 12 años. Al 2 %: 36 años.',
         ],
@@ -236,8 +236,8 @@ return [
             'mean' => 'En una maceta pequeña, cualquier árbol se queda pequeño. Para crecer hace falta buena tierra: escuela, salud, un préstamo.',
         ],
         'cups' => [
-            'text' => 'Una bebida de 2,50 Ƶ al día son **912,50 Ƶ** al año.',
-            'by' => 'Haz la cuenta', 'who' => '2,50 × 365',
+            'text' => 'Una bebida de 2 Ƶ al día son **730 Ƶ** al año.',
+            'by' => 'Haz la cuenta', 'who' => '2 × 365',
             'mean' => 'No tienes que dejarla. Solo decide si te compensa.',
         ],
         'crystal' => [

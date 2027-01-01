@@ -44,73 +44,7 @@ class EFDController extends Controller
         $user = auth()->user();
 
         // last month, counted from the 1st (on the 31st subMonth() gave this month)
-        $start = now()->startOfMonth()->subMonth();
-        $end = $start->copy()->endOfMonth();
-
-        $transactions = Transaction1::where('user_id', $user->id)
-            ->whereBetween('created_at', [$start, $end])
-            ->where('amount', '!=', 0)   // "Autopilot - [Month]" history lines move no money
-            ->orderBy('id', 'desc')
-            ->get();
-        $template = collect();
-
-        /* ===============================
-           PENALTY (SUM ALL)
-        =============================== */
-        $penaltyTransactions = $transactions->filter(function ($t) {
-            return strtolower($t->category) === 'penalty';
-        });
-
-        // The month-end penalty is one "Entertainment" line (Daniel,
-        // 2026-10-22); penalties from before that were one line per item.
-        if ($penaltyTransactions->isNotEmpty()) {
-            $penaltyTotal = $penaltyTransactions->sum(function ($t) {
-                return $t->type === 'debit'
-                    ? -(float) $t->amount
-                    : (float) $t->amount;
-            });
-
-            $template->push([
-                'id' => 'penalty',
-                'name' => txn_text($penaltyTransactions->count() === 1 ? $penaltyTransactions->first()->description : 'Entertainment'),
-                'amount' => $penaltyTotal,
-                'category' => 'wants',
-                'type' => 'expense',
-            ]);
-        }
-
-        // Orders placed before one-line-per-order have one line per item
-        // ("Purchase: Chicken (Order #4)"): each order is one line, named like
-        // new ones - "Compra en el supermercado", "Compra: fiesta de
-        // cumpleaños" (App\Support\OrderLine, Daniel 2026-11-02).
-        $transactions = \App\Support\OrderLine::fold($transactions);
-
-        /* ===============================
-           ALL OTHER TRANSACTIONS
-        =============================== */
-        // Not part of the budget to sort (bank review, 2026-10-29): money
-        // to or from classmates, money coming back from the student's own
-        // savings, and an admin's corrections. Moving money into savings is
-        // sorted as savings (budgetCategory) - it counted as a "want".
-        // A fine for an activity not done in time (ActivityFineService) is neither: not sorted either.
-        $notBudget = ['penalty', 'fund transfer', 'reversal', 'admin adjustment', 'fine'];
-        $transactions
-            ->filter(function ($t) use ($notBudget) {
-                $category = strtolower((string) $t->category);
-
-                return !in_array($category, $notBudget, true) && !($category === 'own transfer' && $t->type === 'credit');
-            })
-            ->each(function ($t) use ($template) {
-                $template->push([
-                    'id' => (string) ($t->order_key ?? $t->id),
-                    'name' => txn_text($t->description),
-                    'amount' => $t->type === 'debit'
-                        ? -(float) $t->amount
-                        : (float) $t->amount,
-                    'category' => $t->type === 'credit' ? 'income' : self::budgetCategory($t->category, $t->description),
-                    'type' => $t->type === 'credit' ? 'income' : 'expense',
-                ]);
-            });
+        $template = \App\Services\Finhero\BudgetMonth::lines($user, now()->startOfMonth()->subMonth());
 
         $simulated = $template->isEmpty();
         if ($simulated) {
@@ -805,7 +739,7 @@ class EFDController extends Controller
     {
         $data = $request->validate([
             'value' => 'required|string|max:' . CityProposal::LONGEST,
-        ]);
+        ], [], ['value' => __('cityhall.new_city_quote')]);
         $quote = CityProposal::clean($data['value']);
         abort_if($quote === '', 422);
 

@@ -48,7 +48,7 @@ return [
     'tax_kicker' => 'Una factura escondida',
     'tax' => 'La inflación es como un impuesto',
     'tax_text' => 'Nadie te manda una factura, pero todos pagan un poco más cada vez que compran algo.',
-    'tax_try' => '¡Vete de compras! Todo cuesta un 10 % más que el año pasado.',
+    'tax_try' => '¡Ve de compras! Todo cuesta un 10 % más que el año pasado.',
     'tax_items' => ['bread' => 'Pan', 'bus' => 'Abono de bus', 'cinema' => 'Cine', 'trainers' => 'Zapatillas', 'shop' => 'Compra semanal', 'phone' => 'Móvil'],
     'tax_extra' => 'Lo que has pagado de más',
     'tax_done' => 'Te llevas las mismas cosas, pero tienes :amount menos.',
@@ -78,7 +78,7 @@ return [
     // the president's window, and the steps of a banknote
     'why_worn' => 'Los billetes se gastan',
     'why_worn_text' => 'Los rotos se cambian por otros nuevos.',
-    'why_grow' => 'El país crece',
+    'why_grow' => 'La economía crece',
     'why_grow_text' => 'La gente produce y compra más: hace falta un poco más de dinero.',
     'why_much' => '¡Pero nunca demasiado!',
     'why_much_text' => 'Si hay más dinero que cosas que comprar, suben los precios. Eso es la inflación.',

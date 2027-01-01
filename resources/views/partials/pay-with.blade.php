@@ -19,6 +19,6 @@
 <script>
     window.zvPayWith = () => (document.querySelector('input[name="payWith"]:checked') || {}).value || 'account';
     window.zvPaidWith = (res) => res && res.paid_with === 'card'
-        ? @json(__('card.paid')).replace(':amount', res.total_text).replace(':available', res.card_available_text)
+        ? zvSay(@json(\App\Support\Hybrid::forScript('card.paid')), { amount: res.total_text, available: res.card_available_text })
         : null;
 </script>

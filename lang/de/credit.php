@@ -18,7 +18,7 @@ return [
         'q_interest_a' => 'Wie viel Zinsen zahlst du insgesamt mit Kredit A?',
         'why_interest_a' => ':instalment × :months = :total. Minus die :amount, die du leihst: :interest Zinsen.',
         'q_cheaper' => 'Welcher Kredit kostet dich insgesamt weniger?',
-        'why_cheaper' => 'A: :a Zinsen; B: :b. B hat den niedrigeren Zins und die niedrigere Rate, aber du zahlst doppelt so lange Zinsen.',
+        'why_cheaper' => 'A: :a Zinsen; B: :b. B hat den niedrigeren effektiven Jahreszins und die niedrigere Rate, aber du zahlst doppelt so lange Zinsen.',
         'q_same_term' => 'Wenn beide Kredite 12 Monate liefen, welcher wäre billiger?',
         'why_same_term' => 'Bei gleicher Laufzeit ist der niedrigere effektive Jahreszins immer billiger: B mit :tae_b würde :b Zinsen kosten, A mit :tae_a :a. Deshalb vergleicht man Kredite nach effektivem Jahreszins und Gesamtkosten, nie nach der Rate.',
         'q_bank' => 'Alle deine Raten zusammen dürfen höchstens :max im Monat sein. Würde dir die Bank Kredit A geben?',

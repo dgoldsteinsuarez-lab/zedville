@@ -35,7 +35,7 @@ return [
         [
             'text' => 'Ana schuldet noch 5.000 Ƶ aus einem Kredit mit 11 % Zinsen im Jahr, Restlaufzeit 2 Jahre. Eine andere Bank bietet ihr 7 % im Jahr an, mit einer einmaligen Gebühr von 250 Ƶ für den Wechsel. Rechne die Zinsen einfach wie im Bild (jedes Jahr Zinssatz × 5.000 Ƶ): Wie viel spart sie mit dem Wechsel?',
             'options' => ['Sie spart 150 Ƶ', 'Sie spart 400 Ƶ', 'Sie spart 200 Ƶ', 'Nichts: Der Wechsel kostet sie 50 Ƶ mehr'],
-            'why' => 'Wenn sie bleibt: 11 % von 5.000 Ƶ = 550 Ƶ im Jahr, 1.100 Ƶ in 2 Jahren. Wenn sie wechselt: 7 % von 5.000 Ƶ = 350 Ƶ im Jahr, 700 Ƶ in 2 Jahren, plus 250 Ƶ Gebühr: 950 Ƶ. Sie spart 1.100 Ƶ − 950 Ƶ = 150 Ƶ, viel weniger, als der Unterschied von 4 % vermuten lässt.',
+            'why' => 'Wenn sie bleibt: 11 % von 5.000 Ƶ = 550 Ƶ im Jahr, 1.100 Ƶ in 2 Jahren. Wenn sie wechselt: 7 % von 5.000 Ƶ = 350 Ƶ im Jahr, 700 Ƶ in 2 Jahren, plus 250 Ƶ Gebühr: 950 Ƶ. Sie spart 1.100 Ƶ − 950 Ƶ = 150 Ƶ, viel weniger, als der Unterschied von 4 Prozentpunkten vermuten lässt.',
             'alt' => 'Ana schuldet noch 5.000 Ƶ, Restlaufzeit 2 Jahre. Ihre Bank: 11 % Zinsen pro Jahr, keine Gebühr. Andere Bank: 7 % pro Jahr und eine Gebühr von 250 Ƶ, nur einmal. Einfach gerechnet: jedes Jahr Zinssatz × 5.000 Ƶ.',
         ],
         [

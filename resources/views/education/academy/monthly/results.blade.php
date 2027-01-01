@@ -19,9 +19,9 @@
                 @if ($row['is_correct'])
                     <p class="text-sm mb-0 text-green-700">{{ __('academy.correct') }} - {{ $row['chosen'] }}</p>
                 @else
-                    <p class="text-sm mb-0 text-red-600">{{ $row['chosen'] ? __('academy.you_answered') . ': ' . $row['chosen'] : __('academy.not_answered') }}</p>
+                    <p class="text-sm mb-0 text-red-600">{{ $row['chosen'] ? __('academy.you_answered') . colon() . ' ' . $row['chosen'] : __('academy.not_answered') }}</p>
                     @if ($row['correct'])
-                        <p class="text-sm mb-0 text-green-700">{{ __('academy.correct_answer') }}: {{ $row['correct'] }}</p>
+                        <p class="text-sm mb-0 text-green-700">{{ __('academy.correct_answer') }}{{ colon() }} {{ $row['correct'] }}</p>
                     @endif
                 @endif
             </div>

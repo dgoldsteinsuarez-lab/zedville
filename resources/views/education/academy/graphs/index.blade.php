@@ -30,7 +30,7 @@
                         <div class="zq-line">
                             @foreach ($topic as $kind => $one)
                                 @if ($kind === 'hl' && isset($topic['sl']))
-                                    <a @class(['zq-hl'] + $look($one)) href="{{ \App\Support\Learning::url($one->key) }}" title="{{ $says($one) }}" aria-label="{{ $code }} {{ __('graphs.hl') }}: {{ $says($one) }}">{{ __('graphs.hl') }}@if ($about($one)) <small>{{ $about($one) }}</small>@endif</a>
+                                    <a @class(['zq-hl'] + $look($one)) href="{{ \App\Support\Learning::url($one->key) }}" title="{{ $says($one) }}" aria-label="{{ $code }} {{ __('graphs.hl') }}{{ colon() }} {{ $says($one) }}">{{ __('graphs.hl') }}@if ($about($one)) <small>{{ $about($one) }}</small>@endif</a>
                                 @else
                                     <a @class(['zq-topic'] + $look($one)) href="{{ \App\Support\Learning::url($one->key) }}"><i>{{ $code }}</i><span>{{ $short($one) }}</span>@if ($kind === 'hl')<b>{{ __('graphs.hl') }}</b>@endif @if ($about($one))<small>{{ $about($one) }}</small>@endif</a>
                                 @endif

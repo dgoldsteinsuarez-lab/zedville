@@ -35,7 +35,7 @@ return [
         [
             'text' => 'Ana still owes Ƶ 5,000 on a loan at 11% a year, with 2 years left. Another bank offers her 7% a year, with a one-off fee of Ƶ 250 to switch. Counting the interest simply, as in the picture (each year, the rate × Ƶ 5,000), how much does she save by switching?',
             'options' => ['She saves Ƶ 150', 'She saves Ƶ 400', 'She saves Ƶ 200', 'Nothing: switching costs her Ƶ 50 more'],
-            'why' => 'Staying: 11% of Ƶ 5,000 = Ƶ 550 a year, Ƶ 1,100 in 2 years. Switching: 7% of Ƶ 5,000 = Ƶ 350 a year, Ƶ 700 in 2 years, plus the Ƶ 250 fee: Ƶ 950. She saves Ƶ 1,100 − Ƶ 950 = Ƶ 150, much less than the 4% difference suggests.',
+            'why' => 'Staying: 11% of Ƶ 5,000 = Ƶ 550 a year, Ƶ 1,100 in 2 years. Switching: 7% of Ƶ 5,000 = Ƶ 350 a year, Ƶ 700 in 2 years, plus the Ƶ 250 fee: Ƶ 950. She saves Ƶ 1,100 − Ƶ 950 = Ƶ 150, much less than the difference of 4 percentage points suggests.',
             'alt' => 'Ana still owes Ƶ 5,000 with 2 years left. Her bank: 11% interest a year, no fee. Other bank: 7% a year and a fee of Ƶ 250, only once. Simple count: each year, rate × Ƶ 5,000.',
         ],
         [
@@ -48,7 +48,7 @@ return [
             'text' => 'Ana reads her contract: paying the loan back early costs 1% of what she still owes. With this fee too, how much does she save by switching?',
             'options' => ['She saves Ƶ 100.00', 'She saves Ƶ 150.00', 'She saves Ƶ 200.00', 'She saves Ƶ 148.50'],
             'why' => '1% of the Ƶ 5,000 she still owes is Ƶ 50. The saving was Ƶ 150: Ƶ 150 − Ƶ 50 = Ƶ 100. Switching still pays off, but less. (Ƶ 148.50 takes 1% of the wrong amount.)',
-            'alt' => 'Part of Ana\'s loan contract: «9. Paying back early. Fee: 1% of the amount still owed.»',
+            'alt' => 'Part of Ana\'s loan contract: “9. Paying back early. Fee: 1% of the amount still owed.”',
         ],
     ],
 ];

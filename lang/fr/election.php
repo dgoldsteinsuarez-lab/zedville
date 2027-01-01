@@ -58,7 +58,7 @@ return [
     'tie' => 'Il y a égalité',
     'clear' => 'Presque toute la classe a voté pareil.',
     'few' => 'Moins de cinq personnes ont voté : les votes restent donc secrets.',
-    'turnout' => ':n sur :all ont voté',
+    'turnout' => 'Participation : :n sur :all',
     'again' => 'Revoir la campagne',
     'go' => 'Continuer',
 ];

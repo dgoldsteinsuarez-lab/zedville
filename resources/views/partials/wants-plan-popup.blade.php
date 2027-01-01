@@ -20,7 +20,7 @@
                     <div class="zv-plan-head">
                         <span class="zv-plan-icon" aria-hidden="true">🎟️</span>
                         <div>
-                            <span class="zv-plan-label">{{ match ($wantsPlanBox['kind']) { 'high' => 'High Spending 4', 'mid' => 'Spending 4', default => 'Low Spending 4' } }}</span>
+                            @if ($wantsPlanBox['kind'] !== 'mid')<span class="zv-plan-label">{{ __('spending.kinds.' . ($wantsPlanBox['kind'] === 'high' ? 'high' : 'low')) }}</span>@endif
                             <h4>{{ \App\Support\Hybrid::text('plans.title', fn ($lang) => ['month' => now()->locale($lang)->isoFormat('MMMM')]) }}</h4>
                             <p>{{ __($wantsPlanBox['save'] ? 'plans.subtitle_free' : 'plans.subtitle') }}</p>
                         </div>

@@ -72,7 +72,7 @@ class SaverBonusTest extends TestCase
         $this->assertSame('Bonus', Transaction1::where('user_id', $rookie->id)->where('description', SaverBonus::WELCOME)->value('category'));
         $this->assertSame(1, Mailbox::where('student_id', $rookie->id)->where('template', 'saver-bonus')->count());
         app()->setLocale('es');
-        $this->assertStringContainsString('Bienvenido/a al Intermedio', Mailbox::where('student_id', $rookie->id)->where('template', 'saver-bonus')->first()->content);
+        $this->assertStringContainsString('Te damos la bienvenida al nivel Intermedio', Mailbox::where('student_id', $rookie->id)->where('template', 'saver-bonus')->first()->content);
 
         // once: not again the same month, nor the next
         SaverBonus::payDue($rookie);

@@ -17,7 +17,7 @@ return [
     'todo_optional' => 'Opcionales',
     'todo_more' => 'y :n más',
     'overdue' => 'Atrasado',
-    'due' => 'Vence :day',
+    'due' => 'Vence el :day',
     'no_activities_right_now' => 'No hay actividades por ahora',
     'no_activities_hint' => 'Cuando tu tutor asigne una nueva actividad, aparecerá aquí.',
 
@@ -25,11 +25,11 @@ return [
     'balance' => 'Saldo',
     'savings' => 'Ahorros',
     'zeds' => 'zeds',
-    'savings_goal_pct' => ':pct % de tu reserva de emergencia de 3 meses',
+    'savings_goal_pct' => ':pct % de tu meta: 3 meses de gastos básicos',
     'choose_a_month' => 'Elige un mes',
     'view_statement' => 'Ver extracto',
     'no_bank_account_yet' => 'Aún no tienes cuenta bancaria',
-    'no_bank_account_hint' => 'Completa tu Activación de Ciudadano para abrir tu cuenta.',
+    'no_bank_account_hint' => 'Termina los pasos para ser ciudadano y abre tu cuenta.',
 
     'my_badges' => 'Mis insignias',
     'no_badges_yet' => 'Aún no tienes insignias',
@@ -45,10 +45,18 @@ return [
     'mood_high_energy' => 'Mucha energía',
     'mood_low_energy' => 'Poca energía',
     'mood_comfortable' => 'a gusto',
-    'mood_uncomfortable' => 'incómodo/a',
+    'mood_uncomfortable' => 'a disgusto',
 
     'mailbox' => 'Buzón',
     'mailbox_no_new' => 'Buzón · sin mensajes nuevos',
     'mailbox_new_messages' => '{1} Buzón · :count mensaje nuevo|[2,*] Buzón · :count mensajes nuevos',
     'open' => 'Abrir',
+
+    // las lee en voz alta un lector de pantalla: las partes de la página
+    'aria' => [
+        'city' => 'Entrar en la ciudad',
+        'links' => 'Accesos directos a los edificios',
+        'tasks' => 'Tareas y dinero',
+        'badges' => 'Insignias y estado de ánimo',
+    ],
 ];

@@ -407,7 +407,7 @@
           @foreach (['HC' => ['excited', 'happy', 'high_energy_comfortable'], 'HU' => ['nervous', 'angry', 'high_energy_uncomfortable'], 'LC' => ['calm', 'content', 'low_energy_comfortable'], 'LU' => ['sad', 'lonely', 'low_energy_uncomfortable']] as $corner => [$one, $two, $sub])
             <div class="quad m-{{ strtolower($corner) }}{{ $cityMood['corners'][$corner] ? '' : ' none' }}">
               <span class="quad-name">{{ \App\Services\CityMood::name($one) }} · {{ \App\Services\CityMood::name($two) }}</span>
-              <span class="quad-pct">{{ $cityMood['corners'][$corner] }}%</span>
+              <span class="quad-pct">{{ \App\Support\Money::percent($cityMood['corners'][$corner] / 100) }}</span>
               <span class="quad-sub">{{ __('cityhall.' . $sub) }}</span>
             </div>
           @endforeach

@@ -125,9 +125,10 @@ class Later
     {
         // each language writes the numbers its own way
         $values = fn ($locale) => ['bias_world' => ['n' => self::COUNTRIES], 'grow_sub' => ['rate' => Money::percent(self::RATE, $locale)], 'norway' => ['spends' => Money::percent(self::NORWAY['spends'], $locale)]];
-        $counted = array_combine($names = ['n', 'all', 'zeds', 'year', 'part', 'rest', 'votes'], array_map(fn ($name) => '#' . $name, $names));
+        $names = ['n', 'all', 'zeds', 'year', 'part', 'rest', 'votes'];
+        $counted = fn (string $locale) => array_combine($names, array_map(fn ($name) => ($locale === app()->getLocale() ? '#' : '#en:') . $name, $names));
 
         return collect(Arr::dot(trans('game_later', [], 'en')))->keys()->reject(fn ($key) => str_ends_with($key, '_hy') || str_starts_with($key, 'alt.'))
-            ->mapWithKeys(fn ($key) => [$key => Hybrid::fragment(e(Hybrid::text("game_later.$key", fn ($locale) => ($values($locale)[$key] ?? []) + $counted)))])->all();
+            ->mapWithKeys(fn ($key) => [$key => Hybrid::fragment(e(Hybrid::text("game_later.$key", fn ($locale) => ($values($locale)[$key] ?? []) + $counted($locale))))])->all();
     }
 }

@@ -612,7 +612,7 @@
                 <div class="p-6 bg-gray-50 rounded-lg border border-gray-200 mb-6">
                   <p class="text-sm text-gray-600 mb-4">{!! __('efd.ef_explainer') !!}</p>
                   <!-- <div class="mb-4 form-group">
-                                      <label class="block mb-2 text-base font-medium text-black">Monthly Essential Expenses (ZEDS)</label>
+                                      <label class="block mb-2 text-base font-medium text-black">Monthly Essential Expenses (zeds)</label>
                                       <input type="number" placeholder="Enter your monthly expenses" class="form-control" value="1000" />
                                   </div> -->
 
@@ -734,7 +734,7 @@
                         <div>
                           <p class="font-medium text-gray-900 text-sm">{{ txn_text($emmtxn->description) }}</p>
                           <div class="flex items-center space-x-2 text-xs text-gray-500">
-                            {{ \Carbon\Carbon::parse($emmtxn->transaction_date)->locale(app()->getLocale())->isoFormat('LL') }}</div>
+                            {{ \Carbon\Carbon::parse($emmtxn->transaction_date)->locale(app()->getLocale())->longDate() }}</div>
                         </div>
                       </div>
                       <div class="text-right">

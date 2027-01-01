@@ -53,6 +53,7 @@ return [
         'your_list' => 'Ta liste de courses',
         'intro' => 'Trouve ces articles, rien d\'autre, sans dépasser le budget. Un même produit peut compter plusieurs fois.',
         'range' => 'Cette liste coûte entre :min Ƶ et :max Ƶ, selon ce que tu choisis.',
+        'range_one' => 'Cette liste coûte :cost Ƶ.',
         'budget' => 'Budget',
         'budget_left' => 'Il te reste : :left Ƶ',
         'buy_at' => 'chez :shop',

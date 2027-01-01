@@ -14,11 +14,11 @@
                 <p class="zvq-type-tip">{{ $surveyProfile['tip'] }}</p>
                 <div class="zvq-type-next">
                     @if (!empty($upcomingSurvey))
-                        <p>{{ __('surveys.upcoming', ['month' => $upcomingSurvey->monthStart()->translatedFormat('F Y')]) }}</p>
+                        <p>{{ __('surveys.upcoming', ['month' => $upcomingSurvey->monthStart()->monthYear()]) }}</p>
                     @endif
                     <p>{{ __('surveys.changed_habits') }}</p>
                     @if ($surveyDoneThisMonth ?? true)
-                        <p><b>{{ __('surveys.once_per_month', ['date' => now()->startOfMonth()->addMonth()->translatedFormat('j F')]) }}</b></p>
+                        <p><b>{{ __('surveys.once_per_month', ['date' => now()->startOfMonth()->addMonth()->dayMonth()]) }}</b></p>
                     @else
                         <a href="{{ route('consumer-profile-survey') }}" class="themeBtn">{{ __('surveys.update_profile') }}</a>
                     @endif

@@ -103,4 +103,19 @@ class EveryLibraryTest extends TestCase
         ], false);
         $page->assertDontSee('data-months="1-3" open', false)->assertDontSee('data-months="7-10" open', false);
     }
+
+    /** A hybrid class reads each line of a list in its two languages: the bullet goes, never a piece of the mark that joins them (2026-12-31). */
+    public function test_the_lists_of_a_lesson_in_a_hybrid_class(): void
+    {
+        $grade = Grade::create(['sid' => '1', 'name' => 'Grade ' . uniqid(), 'grade_level_id' => GradeLevel::where('name', 'Rookie')->value('id')]);
+        $class = SchoolClass::create(['sid' => '1', 'name' => 'Class ' . uniqid(), 'grade_id' => $grade->id, 'language_mode' => 'locked', 'default_language' => 'es', 'language_level' => 'hybrid']);
+        $student = User::factory()->create(['role' => 4, 'sid' => '1', 'grade' => $class->id]);
+        $this->module('task_1', 'Introduction to Budget', 'Rookie')
+            ->update(['lesson' => [['title' => 'Lesson', 'lines' => ['• Savings — money you keep for later']]]]);
+
+        $this->actingAs($student)->get(route('library.page', 'task-1'))->assertOk()
+            ->assertSee('<li><span class="zv-hy"><span class="zv-hy-t">Ahorro: el dinero que guardas para más adelante</span>', false)
+            ->assertSee('Savings — money you keep for later')
+            ->assertDontSee('zvhy', false)->assertDontSee('• ', false);
+    }
 }

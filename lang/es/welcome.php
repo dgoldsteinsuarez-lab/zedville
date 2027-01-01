@@ -5,7 +5,7 @@
 // the citizenship letter to sign and the mission briefing.
 
 return [
-    'page_title' => 'Bienvenido/a a Zedville',
+    'page_title' => 'Te damos la bienvenida a Zedville',
     'back' => '← Atrás',
     'next' => 'Siguiente →',
 
@@ -50,7 +50,7 @@ return [
         'doc' => 'Notificación oficial de ciudadanía',
         'citizen_no' => 'Ciudadano/a nº :id',
         'dear' => 'Hola, :name:',
-        'p1' => 'Tengo el placer de comunicarte que, a partir de hoy, eres <b>ciudadano/a de pleno derecho de Zedville</b>. Como todo ciudadano adulto, recibirás un salario mensual y serás responsable de gestionarlo: pagar tu vivienda, tu educación y tus facturas, alimentarte, moverte por la ciudad… y decidir qué haces con lo que te quede.',
+        'p1' => 'Tengo el placer de comunicarte que, a partir de hoy, eres <b>ciudadano/a de pleno derecho de Zedville</b>. Como todo ciudadano adulto, recibirás un sueldo mensual y serás responsable de gestionarlo: pagar tu vivienda, tu educación y tus facturas, alimentarte, moverte por la ciudad… y decidir qué haces con lo que te quede.',
         'p2' => 'No siempre será fácil. Habrá facturas que llegan puntuales, tentaciones en el centro comercial e imprevistos que nadie espera. Exactamente igual que en la vida real. La diferencia es que aquí puedes equivocarte, aprender y volver a intentarlo.',
         'table_title' => 'Tus ingresos y obligaciones mensuales',
         'salary_row' => 'Salario mensual (ingresado en el Universal Bank)',
@@ -62,7 +62,7 @@ return [
         'left_row' => 'Disponible para comida, transporte, ocio y ahorro',
         'rights_title' => 'Tus derechos',
         'rights' => [
-            'Una cuenta en el Universal Bank y un salario cada mes.',
+            'Una cuenta en el Universal Bank y un sueldo cada mes.',
             'Comprar en el supermercado y en el centro comercial.',
             'Votar y presentar propuestas en el Ayuntamiento.',
             'Donar a las organizaciones de la ciudad.',
@@ -88,7 +88,7 @@ return [
     'mission' => [
         'stamp' => 'Tu misión',
         'title' => ':name, tu misión: <span>aprender a manejar tu dinero.</span>',
-        'sub' => 'Ya formas parte de Zedville. Recibirás un salario mensual para pagar todos tus gastos como estudiante. Cada decisión cuenta.',
+        'sub' => 'Ya formas parte de Zedville. Recibirás un sueldo mensual para pagar todos tus gastos como estudiante. Cada decisión cuenta.',
         'card_city' => 'Ciudad de Zedville',
         'card_id' => 'Número en la ciudad',
         'card_salary' => 'Salario mensual',

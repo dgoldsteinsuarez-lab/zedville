@@ -4,7 +4,7 @@ return [
     'title' => 'PISA',
     'what_is_pisa' => '¿Qué es PISA?',
     'explainer_p1' => 'PISA (el Programa para la Evaluación Internacional de Estudiantes) es una prueba internacional real que organiza la OCDE. La hacen alumnos de 15 años en decenas de países, normalmente en :grade. No solo mira lo que has memorizado: te plantea situaciones de la vida cotidiana y comprueba si sabes usar lo que sabes para resolverlas.',
-    'explainer_grade' => '4.º de ESO',
+    'explainer_grade' => 'Grado 10 (4.º de ESO)',
     'explainer_p2' => 'Una parte de PISA es la :fla: el dinero y las transacciones, la planificación y gestión de las finanzas, el riesgo y el beneficio, y el panorama financiero. Las actividades de aquí sirven para practicar justo eso: el mismo tipo de situaciones y de preguntas, ordenadas por los mismos niveles de rendimiento que usa PISA.',
     'financial_literacy_assessment' => 'evaluación de la competencia financiera',
     'proficiency_levels' => 'Niveles de rendimiento',

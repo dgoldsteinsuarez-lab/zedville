@@ -105,9 +105,10 @@
 <script>
 (function() {
   // Texts in the student's language (lang/<language>/finhero.php).
-  const T = {{ \Illuminate\Support\Js::from(__('finhero.badge')) }};
+  const T = {{ \Illuminate\Support\Js::from(\App\Support\Hybrid::forScript('finhero.badge')) }};
+  const PCT = @json(app()->getLocale() === 'en' ? '%' : "\u{00A0}%");
   const LANG = document.documentElement.lang || 'en';
-  const fill = (text, params) => Object.keys(params).reduce((s, k) => s.split(':' + k).join(params[k]), text);
+  const fill = (text, params) => zvSay(text, params);
   const monthName = (m) => new Date(2000, m - 1, 1).toLocaleString(LANG, { month: 'short' });
   const BADGE_META = {
     LEGEND:   { emoji: '🏆', label: T.legend,   short: T.short_legend,   color: '#FFF9E6', text: '#7A5C00' },
@@ -146,7 +147,7 @@
       document.getElementById('fh-total-pts').textContent    = `${current.total_earned} / ${current.total_available}`;
       const pct = current.total_available > 0 ? Math.min(100, Math.round(current.total_earned / current.total_available * 100)) : 0;
       document.getElementById('fh-monthly-bar').style.width     = `${pct}%`;
-      document.getElementById('fh-monthly-bar-label').textContent = `${pct}%`;
+      document.getElementById('fh-monthly-bar-label').textContent = pct + PCT;
     }
 
     // Accumulated
@@ -172,7 +173,7 @@
           <div class="text-xl mb-0.5">${m.emoji}</div>
           <div class="text-xs font-semibold" style="color:${m.text}">${m.short}</div>
           <div class="text-xs text-gray-400">${monthName(r.month)}</div>
-          <div class="text-xs text-gray-300">${r.monthly_pct}%</div>
+          <div class="text-xs text-gray-300">${r.monthly_pct}${PCT}</div>
           ${r.is_overridden ? '<div class="text-xs text-orange-400">★</div>' : ''}
         `;
         historyEl.appendChild(card);

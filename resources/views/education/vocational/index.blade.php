@@ -32,8 +32,7 @@
     $grown = fn ($years) => 100 * ((1 + .04 / 12) ** ($years * 12) - 1) / (.04 / 12);
     $cfg = [
         'money' => \App\Support\Money::style(),
-        'texts' => ['win_a' => $t('win_a', ['amount' => '#n']), 'win_l' => $t('win_l', ['amount' => '#n']), 'win_0' => $t('win_0'), 'early' => $t('early', ['extra' => '#n']),
-            'cross' => $t('cross', ['age' => '#n']), 'never' => $t('never'), 'at_age' => $t('at_age', ['age' => '#n'])],
+        'texts' => collect(['win_a', 'win_l', 'win_0', 'early', 'cross', 'never', 'at_age'])->mapWithKeys(fn ($key) => [$key => \App\Support\Hybrid::forScript('vocational.story.' . $key)])->all(),
     ];
 @endphp
 <div class="st zv" x-data="zvStory(@js($cfg))">
@@ -125,7 +124,7 @@
             @foreach ($working as $key => [$count, $color])
                 <div class="st-card">
                     <p class="zv-count"><b>{{ $count }}</b> {{ $t('jobs_' . $key) }}</p>
-                    <svg viewBox="0 0 104 208" role="img" aria-label="{{ $t('jobs_' . $key) }}: {{ $count }} / 100">
+                    <svg viewBox="0 0 104 208" role="img" aria-label="{{ $t('jobs_' . $key) }}{{ colon() }} {{ $count }} / 100">
                         @for ($i = 0; $i < 100; $i++)
                             @php($x = 7 + ($i % 10) * 10)
                             @php($y = 5 + intdiv($i, 10) * 20.5)
@@ -167,11 +166,11 @@
                     <label class="zv-saver"><span><i style="background:{{ $color }}"></i><b>{{ $t($who) }}</b> {{ $t('saves') }} <output x-text="zeds({{ $who }})">{{ zeds(100) }}</output></span>
                         <input class="st-range" style="background:{{ $color }}55" type="range" min="50" max="400" step="10" x-model.number="{{ $who }}"></label>
                 @endforeach
-                <label class="zv-saver"><span><b x-text="cfg.texts.at_age.replaceAll('#n', age)"></b></span><input class="st-range" style="background:#CFE0DA" type="range" min="18" max="65" step="1" x-model.number="age"></label>
+                <label class="zv-saver"><span><b x-text="zvSay(cfg.texts.at_age, { age })"></b></span><input class="st-range" style="background:#CFE0DA" type="range" min="18" max="65" step="1" x-model.number="age"></label>
                 <p class="zv-small-note">{{ $t('roads_note') }}</p>
             </div>
             <div class="st-card">
-                <p class="zv-win" aria-live="polite"><span x-text="cfg.texts.at_age.replaceAll('#n', age)"></span>: <b x-text="winner()"></b></p>
+                <p class="zv-win" aria-live="polite"><span x-text="zvSay(cfg.texts.at_age, { age })"></span>{{ colon() }} <b x-text="winner()"></b></p>
                 <svg viewBox="0 0 640 300" width="100%" class="zv-chart" role="img" aria-label="{{ $t('roads') }}">
                     <g x-html="grid()"></g>
                     <line x1="8" x2="560" y1="266" y2="266" stroke="#8A9A95"/>
@@ -312,13 +311,13 @@
             line(monthly, from) { let d = ''; for (let age = from; age <= 65; age++) d += (d ? 'L' : 'M') + this.x(age).toFixed(1) + ',' + this.y(this.saved(monthly, from, age)).toFixed(1); return d; },
             // the two names beside the ends of the lines, never one on top of the other
             nameY(who) { const mine = this.y(who === 'alma' ? this.a(65) : this.l(65)), other = this.y(who === 'alma' ? this.l(65) : this.a(65)); const near = Math.abs(mine - other) < 18; return 5 + (near ? (mine + other) / 2 + ((mine < other || (mine === other && who === 'alma')) ? -9 : 9) : mine); },
-            winner() { const gap = this.a(this.age) - this.l(this.age); return Math.abs(gap) < 1 ? cfg.texts.win_0 : cfg.texts[gap > 0 ? 'win_a' : 'win_l'].replaceAll('#n', this.zeds(Math.abs(gap))); },
+            winner() { const gap = this.a(this.age) - this.l(this.age); return Math.abs(gap) < 1 ? cfg.texts.win_0 : zvSay(cfg.texts[gap > 0 ? 'win_a' : 'win_l'], { amount: this.zeds(Math.abs(gap)) }); },
             // why Alma leads although she put in little more, or when Leo passes her
             why() {
-                for (let age = 24; age <= 65; age++) if (this.l(age) > this.a(age)) return cfg.texts.cross.replaceAll('#n', age);
+                for (let age = 24; age <= 65; age++) if (this.l(age) > this.a(age)) return zvSay(cfg.texts.cross, { age });
                 const extra = this.alma * (this.age - 18) * 12 - this.leo * Math.max(0, this.age - 23) * 12;
                 if (this.age < 30) return '';
-                return this.alma === this.leo ? cfg.texts.early.replaceAll('#n', this.zeds(extra)) : cfg.texts.never;
+                return this.alma === this.leo ? zvSay(cfg.texts.early, { extra: this.zeds(extra) }) : cfg.texts.never;
             },
             zeds(value) { const number = stMoney(cfg.money, value, 0); return cfg.money.before ? 'Ƶ\u00A0' + number : number + '\u00A0Ƶ'; },
         };

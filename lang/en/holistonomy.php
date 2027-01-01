@@ -283,17 +283,17 @@ return [
             'stays' => 'Loans get cheaper',
         ],
         'zed' => [
-            'name' => 'The Zed', 'when' => 'Zedland',
+            'name' => 'The zed', 'when' => 'Zedland',
             'falls' => [
-                ['The Zed is worth less against other currencies', 'For example, because interest rates fall.'],
+                ['The zed is worth less against other currencies', 'For example, because interest rates fall.'],
                 ['Phones and fuel from abroad cost more', 'They are paid for in foreign money.'],
                 ['Shops raise the price of those products', 'They pay more for them too.'],
-                ['Zedland is cheaper for tourists', 'Their money buys more Zeds.'],
+                ['Zedland is cheaper for tourists', 'Their money buys more zeds.'],
                 ['Hotels fill up and hire more people', 'More tourists come.'],
             ],
             'also' => [
                 ['Zedland sells more abroad', 'There, its products are cheaper.'],
-                ['Travelling abroad costs more', 'Your Zeds buy less there.'],
+                ['Travelling abroad costs more', 'Your zeds buy less there.'],
             ],
             'stays' => 'Foreign phones get cheaper',
         ],
@@ -360,7 +360,7 @@ return [
         'copper' => [
             'name' => 'Copper mine', 'when' => 'Panama, November 2023',
             'falls' => [
-                ['A big copper mine closes', 'The court says its contract is against the constitution.'],
+                ['A big copper mine closes', 'The Supreme Court says its contract is against the constitution.'],
                 ['Thousands of people lose their jobs', 'The mine and its suppliers gave work to about 40,000.'],
                 ['Panama sells much less to other countries', 'The mine was 5% of its whole economy.'],
                 ['The country gets a lower credit rating', 'Less tax comes in, and lenders have more doubts.'],

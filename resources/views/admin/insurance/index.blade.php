@@ -7,10 +7,10 @@
 @section('content')
 <div class="container-fluid">
     <details class="zv-how"><summary>How it works</summary>
-        <p>From the Intermediate on, every student has health insurance: Zedville has no public health care. In the Intermediate
-            the City Hall gives everyone the Basic plan with their first bills, with a short letter.</p>
-        <p>From the Advance on ({{ \App\Support\AdminMap::name('features') }}), students compare the two plans and choose one in FinHero Task 15 "Choose your health insurance" (give it
-            as Required in the level's first month); whoever has none when their first month ends gets the Basic plan from the
+        <p>From the Intermediate level on, every student has health insurance: Zedville has no public health care. In the Intermediate
+            level, City Hall gives everyone the Basic plan with their first bills, with a short letter.</p>
+        <p>From the Advance level on ({{ \App\Support\AdminMap::name('features') }}), students compare the two plans and choose one in FinHero Task 15 "Choose your health insurance" (give it
+            as Required in the level's first month); whoever has none when their first month ends gets the Basic plan from
             City Hall, with a letter, and may still choose once. After that they can change plan once a year.</p>
         <p>The premium is paid on the 7th with the bills and doesn't rise with prices. In a health emergency, the plan decides how much the student pays.</p>
     </details>
@@ -23,7 +23,7 @@
                 </thead>
                 <tbody>
                     <tr><td>Premium, every month</td><td>{{ number_format($plans['basic']['premium'], 2) }} Ƶ</td><td>{{ number_format($plans['complete']['premium'], 2) }} Ƶ</td></tr>
-                    <tr><td>Deductible: what the student pays first for each health problem</td><td>{{ number_format($plans['basic']['deductible'], 2) }} Ƶ</td><td>{{ number_format($plans['complete']['deductible'], 2) }} Ƶ</td></tr>
+                    <tr><td>Excess: what the student pays first for each health problem</td><td>{{ number_format($plans['basic']['deductible'], 2) }} Ƶ</td><td>{{ number_format($plans['complete']['deductible'], 2) }} Ƶ</td></tr>
                     <tr><td>Co-payment: the student's share of the rest</td><td>{{ $plans['basic']['copay'] * 100 }} %</td><td>{{ $plans['complete']['copay'] * 100 }} %</td></tr>
                     <tr><td>Waiting period</td><td>{{ $plans['basic']['dentist_wait'] }} months for the dentist; emergencies always covered</td><td>None</td></tr>
                 </tbody>

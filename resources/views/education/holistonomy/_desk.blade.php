@@ -24,7 +24,7 @@
         /** The pictures come while the student reads the first screen. */
         init() { addEventListener('load', () => Object.values(cfg.pictures).forEach((one) => { new Image().src = one.src; })); },
         /** A text of the game, with its values. */
-        say(key, values = {}) { return Object.entries(values).reduce((text, [name, value]) => text.replaceAll('#' + name, value), cfg.texts[key] ?? ''); },
+        say(key, values = {}) { return Object.entries(values).reduce((text, [name, value]) => text.replaceAll('#en:' + name, zvEn(value)).replaceAll('#' + name, zvOwn(value)), cfg.texts[key] ?? ''); },
         plain(key) { const box = document.createElement('div'); box.innerHTML = this.say(key); return box.textContent; },
         /** The keyboard goes on from what has just come up. (The side is taken before: a button that goes takes its $refs with it.) */
         settle() { const side = this.$refs.side; this.$nextTick(() => { side.focus({ preventScroll: true }); if (innerWidth < 900) document.querySelector('.zv-main')?.scrollTo({ top: 0 }); }); },

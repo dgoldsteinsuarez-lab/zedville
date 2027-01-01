@@ -82,7 +82,7 @@ return [
     'phones_ask' => '¿Quién lo pasó peor?',
     'phones_opts' => ['young' => 'Las jóvenes que buscaban su primer empleo', 'staff' => 'Las que ya eran telefonistas', 'senate' => 'Los senadores: ahora marcan ellos'],
     'phones_found' => ['right' => '¡Sí! Las que ya eran telefonistas', 'wrong' => 'Las que ya eran telefonistas'],
-    'phones_say' => 'Diez años después, era más fácil que cobraran menos o que no trabajaran. Las jóvenes encontraron otros empleos, en oficinas y restaurantes.',
+    'phones_say' => 'Diez años después, tenían más probabilidades que las demás de cobrar menos o de no tener trabajo. Las jóvenes encontraron otros empleos, en oficinas y restaurantes.',
     'phones_say_hy' => 'Las jóvenes encontraron otros empleos, en oficinas y restaurantes.',
     'rule' => 'Los trabajos nuevos no siempre son para quien perdió el viejo.',
 
@@ -112,7 +112,7 @@ return [
     'world_rows' => ['new' => 'trabajos nuevos', 'gone' => 'trabajos que desaparecen'],
     'world_n' => ['new' => '170 millones', 'gone' => '92 millones'],
     'world_key' => '= 10 millones',
-    'world_say' => 'Es una previsión: nadie lo sabe seguro.',
+    'world_say' => 'Es una previsión: nadie lo sabe con seguridad.',
 
     'end' => 'La misma pregunta desde hace 2.000 años',
     'end_first' => ['take' => 'Al empezar dijiste que las máquinas quitan trabajos.', 'make' => 'Al empezar dijiste que las máquinas traen otros trabajos.', 'both' => 'Al empezar dijiste que las máquinas quitan trabajos y traen otros.'],

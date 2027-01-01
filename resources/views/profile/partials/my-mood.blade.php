@@ -677,7 +677,7 @@
 <script>
     (function () {
         // Texts in the student's language (lang/<language>/mood.php, layout.php).
-        const MD_T = {{ \Illuminate\Support\Js::from(__('mood.js')) }};
+        const MD_T = {{ \Illuminate\Support\Js::from(\App\Support\Hybrid::forScript('mood.js')) }};
         const MOOD_NAMES = {{ \Illuminate\Support\Js::from(__('layout.mood')) }};
         /* ══════════════════════════════════════════════════════════════════
            MOOD DEFINITIONS
@@ -795,7 +795,7 @@
             let todayMood = null, todayExtra = '';
             if (isCurrent && todayMyLog) {
                 todayMood = moodById(todayMyLog.mood);
-                todayExtra = (todayMyLog.loginCount > 1 ? MD_T.checkins_today : MD_T.checkin_today).replace(':count', todayMyLog.loginCount);
+                todayExtra = zvSay(todayMyLog.loginCount > 1 ? MD_T.checkins_today : MD_T.checkin_today, { count: todayMyLog.loginCount });
             }
             const tq = todayMood ? QS[todayMood.q] : null;
 
@@ -842,9 +842,9 @@
         </div>
         <div class="summary-divider" style="background:${tq ? tq.color + '33' : 'var(--border)'}"></div>
         <div class="summary-col-right">
-            <div class="summary-section-label">${MD_T.month_average.replace(':month', MN[vM - 1])}</div>
+            <div class="summary-section-label">${zvSay(MD_T.month_average, { month: MN[vM - 1] })}</div>
             ${avgMood
-                    ? faceBlock(avgMood, 52, (daysLogged !== 1 ? MD_T.days_logged : MD_T.day_logged).replace(':count', daysLogged))
+                    ? faceBlock(avgMood, 52, zvSay(daysLogged !== 1 ? MD_T.days_logged : MD_T.day_logged, { count: daysLogged }))
                     : `<div style="font-size:12px;color:var(--text-muted);padding:8px 0">${MD_T.no_data}</div>`}
         </div>`;
 
@@ -953,7 +953,7 @@
                 <div class="city-current-header">
                     <div>
                         <div class="city-current-title">${MN[curM - 1]} ${curY}</div>
-                        <div class="city-current-sub">${MD_T.class_average} · ${MD_T.total_checkins.replace(':count', current.totalLogs)}</div>
+                        <div class="city-current-sub">${MD_T.class_average} · ${zvSay(MD_T.total_checkins, { count: current.totalLogs })}</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:10px">
                         <span class="current-badge">${MD_T.current_month}</span>
@@ -966,12 +966,12 @@
                         <div class="city-stat-row">
                             <div class="city-stat-label">⚡ ${MD_T.avg_energy}</div>
                             <div class="city-stat-track"><div class="city-stat-fill" style="width:${energyPct}%;background:${q.color}"></div></div>
-                            <div class="city-stat-val" style="color:${q.color}">${(+current.avgEnergy).toFixed(1)}/10</div>
+                            <div class="city-stat-val" style="color:${q.color}">${(+current.avgEnergy).toLocaleString(document.documentElement.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}/10</div>
                         </div>
                         <div class="city-stat-row">
                             <div class="city-stat-label">☀️ ${MD_T.avg_comfort}</div>
                             <div class="city-stat-track"><div class="city-stat-fill" style="width:${pleasantnessPct}%;background:${q.color}"></div></div>
-                            <div class="city-stat-val" style="color:${q.color}">${(+current.avgPleasantness).toFixed(1)}/10</div>
+                            <div class="city-stat-val" style="color:${q.color}">${(+current.avgPleasantness).toLocaleString(document.documentElement.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}/10</div>
                         </div>
                         <div class="city-stat-row">
                             <div class="city-stat-label">📅 ${MD_T.days_logged_label}</div>
@@ -1020,8 +1020,8 @@
                 <div class="past-info">
                     <div class="past-mood-name" style="color:${pq.color}">${m.label}</div>
                     <div class="past-meta">
-                        ⚡ ${MD_T.energy} ${(+r.avgEnergy).toFixed(1)}/10 · ☀️ ${MD_T.comfort} ${(+r.avgPleasantness).toFixed(1)}/10<br>
-                        ${(r.daysLogged !== 1 ? MD_T.days_logged : MD_T.day_logged).replace(':count', r.daysLogged)} · ${MD_T.total_checkins.replace(':count', r.totalLogs)}
+                        ⚡ ${MD_T.energy} ${(+r.avgEnergy).toLocaleString(document.documentElement.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}/10 · ☀️ ${MD_T.comfort} ${(+r.avgPleasantness).toLocaleString(document.documentElement.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}/10<br>
+                        ${zvSay(r.daysLogged !== 1 ? MD_T.days_logged : MD_T.day_logged, { count: r.daysLogged })} · ${zvSay(MD_T.total_checkins, { count: r.totalLogs })}
                     </div>
                 </div>
                 <div class="past-tag" style="color:${pq.color};background:${pq.bg};border-color:${pq.color}44">

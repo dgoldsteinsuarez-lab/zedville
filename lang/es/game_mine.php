@@ -52,7 +52,7 @@ return [
             'story' => 'Nadie en tu país sabe sacar el cobre. ¿Quién abre la mina?',
             'story_hy' => '¿Quién abre la mina?',
             'choices' => [
-                'half' => ['name' => 'Una empresa extranjera: os repartís las ganancias', 'good' => 'Entra dinero todos los años, y tu gente aprende en la mina.', 'good_hy' => 'Entra dinero, y tu gente aprende.', 'bad' => 'La mitad de las ganancias sale del país.'],
+                'half' => ['name' => 'Una empresa extranjera: las ganancias se reparten', 'good' => 'Entra dinero todos los años, y tu gente aprende en la mina.', 'good_hy' => 'Entra dinero, y tu gente aprende.', 'bad' => 'La mitad de las ganancias sale del país.'],
                 'once' => ['name' => 'Una empresa extranjera: te paga una sola vez', 'good' => 'Hoy recibes mucho dinero.', 'bad' => 'La mina es suya: mientras vendas solo mineral, no entra más dinero.', 'bad_hy' => 'La mina es suya: no entra más dinero.'],
                 'alone' => ['name' => 'Tu país, sin ayuda', 'good' => 'Toda la mina es tuya, y tu gente aprende mucho.', 'good_hy' => 'La mina es tuya, y tu gente aprende.', 'bad' => 'Tardas años en sacar cobre, y al principio entra poco dinero.', 'bad_hy' => 'Al principio entra poco dinero.'],
             ],

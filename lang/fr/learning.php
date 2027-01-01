@@ -132,7 +132,7 @@ return [
         'talk-jacket' => 'Une remise, un ticket de caisse et un échange.',
         'talk-account' => 'Ouvre ton premier compte à la banque.',
         'talk-card' => 'Choisis une carte et retire de l’argent en sécurité.',
-        'talk-lost' => 'Appelle la banque et bloque la carte.',
+        'talk-lost' => 'Appelle la banque et fais opposition à la carte.',
         'talk-fraud' => 'Quelqu’un appelle Mamie. Est-ce vraiment la banque ?',
         'talk-bike' => 'On veut vendre une assurance à Ben.',
         'invest-start' => 'Découvre ce qu’est une action et investis de l’argent d’essai.',

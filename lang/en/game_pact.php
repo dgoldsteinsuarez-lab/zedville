@@ -119,8 +119,8 @@ return [
 
     'see_numbers' => 'See the hidden numbers',
     'numbers' => 'The numbers you couldn’t see',
-    'table' => 'What each of you earns in one month, in Zeds',
-    'table_matrix' => 'Payoff matrix: what each of you earns in one month, in Zeds',
+    'table' => 'What each of you earns in one month, in zeds',
+    'table_matrix' => 'Payoff matrix: what each of you earns in one month, in zeds',
     'cols' => ['keep' => 'Otto keeps the pact', 'cheat' => 'Otto hands out vouchers'],
     'cells' => ['keep' => 'You keep the pact', 'cheat' => 'You hand out vouchers'],
     'steps' => [

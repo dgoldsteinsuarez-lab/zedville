@@ -73,7 +73,7 @@ return [
         'phone' => 'The permit takes about 45 days, and your phone needs a magnet that costs :one.', 'phone_hy' => 'The permit takes about 45 days.',
     ],
     'safe' => [
-        'lipstick' => 'Your tubes do not go through there. Buying near cost you more, and today it protects you.', 'lipstick_hy' => 'Your tubes do not go through there.',
+        'lipstick' => 'Your tubes do not go through there. Buying nearby cost you more, and today it protects you.', 'lipstick_hy' => 'Your tubes do not go through there.',
         'jeans' => 'Your cotton does not come from India: it is still on its way.', 'phone' => 'Your magnets come from Japan. You paid :two more, and today your phone goes ahead.', 'phone_hy' => 'Your magnets come from Japan.',
     ],
     'do' => 'What do you do?',
@@ -84,7 +84,7 @@ return [
     'buy_in' => ['BR' => 'Buy in Brazil', 'JP' => 'Buy in Japan', 'TR' => 'Buy in Turkey', 'US' => 'Buy in the United States'],
     'unknown' => 'Which day?',
     'then' => [
-        'lipstick' => ['wait' => 'It is the cheapest, but the shop does not wait.', 'switch' => 'It costs more and it comes sooner.', 'plane' => 'It flies over the problem: fast, but expensive.'],
+        'lipstick' => ['wait' => 'It is the cheapest option, but the shop won’t wait.', 'switch' => 'It costs more and it comes sooner.', 'plane' => 'It flies over the problem: fast, but expensive.'],
         'spread' => ['pay' => 'You earn less, but it tastes the same.', 'switch' => 'They went up there too, but less.', 'fewer' => 'Today you earn more. If your customers notice, tomorrow they will not come back.', 'fewer_hy' => 'Today you earn more, but your customers may notice.'],
         'jeans' => ['wait' => 'You were lucky: it only lasted a week.', 'switch' => 'More days at sea, but it arrives.', 'recycled' => 'It is made right there, from old clothes.'],
         'phone' => ['wait' => 'The whole phone waits for a part that costs :one.', 'switch' => 'Only :two more, and the phone goes ahead.', 'design' => 'A good idea for next year, not for today.'],
@@ -154,7 +154,7 @@ return [
     'alt' => [
         'call' => 'A shopkeeper on the phone in her shop, with empty shelves.', 'full' => 'Somebody delivers the boxes and the shopkeeper celebrates: the shop is full.', 'late' => 'The shop is still empty. The customers ask, and the shopkeeper looks at them beside a clock.',
         'suez' => 'A huge ship, stuck across the Suez Canal. The others wait in a line.', 'frost' => 'A farmer with hazelnuts in their hands, among hazel trees covered in ice.', 'cotton' => 'A guard stops a buyer. Behind them there is a warehouse full of cotton.',
-        'magnet' => 'An assembly line at a stop: the phones lack a round piece and the box is empty.', 'alone_lipstick' => 'A boy waits next to an hourglass, among cactuses full of red insects.',
+        'magnet' => 'An assembly line at a standstill: the phones are missing a round piece and the box is empty.', 'alone_lipstick' => 'A boy waits next to an hourglass, among cactuses full of red insects.',
         'alone_spread' => 'Cocoa trees in a heated greenhouse, in the middle of the snow.', 'alone_jeans' => 'One person sews jeans alone. The label says 66 dollars.', 'alone_phone' => 'A phone factory that is being built, with cranes and a digger.',
     ],
 ];

@@ -54,7 +54,7 @@
      "options": [
       "A shopping list",
       "A list of the money that came in and went out",
-      "A letter from your school"
+      "A letter in which the bank tells you your salary has gone up"
      ],
      "correct": 1,
      "note": "The first monthly statement students receive."
@@ -75,7 +75,7 @@
      "options": [
       "You have 100 zeds in your account right now",
       "You spent 100 zeds today",
-      "You must pay 100 zeds"
+      "You must pay 100 zeds before the end of the month"
      ],
      "correct": 0,
      "note": "Reading the balance on the first statement."
@@ -85,7 +85,7 @@
      "question": "Every month, part of your salary moves into your Emergency Fund Account. What is that money for?",
      "options": [
       "Sweets after school",
-      "The latest video game",
+      "The latest video game, when it comes out",
       "Surprises, like fixing a broken bike"
      ],
      "correct": 2,
@@ -236,7 +236,7 @@
      "question": "Which of these is income?",
      "options": [
       "Buying a comic",
-      "Pocket money from your parents",
+      "Pocket money",
       "Paying for the bus"
      ],
      "correct": 1,
@@ -413,7 +413,7 @@
      "question": "Your Emergency Fund Account grows every payday. Why?",
      "options": [
       "The bank doubles it every month",
-      "Your bills are paid from it",
+      "The money left from your bills goes into it",
       "Part of your salary goes into it automatically"
      ],
      "correct": 2,
@@ -432,7 +432,7 @@
     },
     {
      "type": "mcq",
-     "question": "Which helps you reach a savings goal faster?",
+     "question": "Which of these helps you reach a savings goal faster?",
      "options": [
       "Saving less each week",
       "Stopping saving for a while",
@@ -472,7 +472,7 @@
      "type": "mcq",
      "question": "Why is it good to have an emergency fund?",
      "options": [
-      "You can buy more toys",
+      "You can buy the toys that your friends have",
       "You never have to pay bills",
       "You can pay for surprises without borrowing"
      ],
@@ -491,7 +491,7 @@
     },
     {
      "type": "mcq",
-     "question": "The 50-30-20 rule splits your money into three parts. What are they?",
+     "question": "The 50/30/20 rule splits your money into three parts. What are they?",
      "options": [
       "Needs, wants and savings",
       "Food, toys and games",
@@ -502,7 +502,7 @@
     },
     {
      "type": "mcq",
-     "question": "In the 50-30-20 rule, which part gets 20%?",
+     "question": "In the 50/30/20 rule, which part gets 20%?",
      "options": [
       "Needs",
       "Savings",
@@ -513,7 +513,7 @@
     },
     {
      "type": "mcq",
-     "question": "Imagine you have 100 zeds. With the 50-30-20 rule, how much goes to wants?",
+     "question": "Imagine you have 100 zeds. With the 50/30/20 rule, how much goes to wants?",
      "options": [
       "20 zeds",
       "50 zeds",
@@ -524,7 +524,7 @@
     },
     {
      "type": "true_false",
-     "question": "In the 50-30-20 rule, half of your money goes to needs.",
+     "question": "In the 50/30/20 rule, half of your money goes to needs.",
      "options": [
       "True",
       "False"
@@ -534,7 +534,7 @@
     },
     {
      "type": "mcq",
-     "question": "You get 10 zeds of pocket money. With the 50-30-20 rule, how much do you save?",
+     "question": "You get 10 zeds of pocket money. With the 50/30/20 rule, how much do you save?",
      "options": [
       "2 zeds",
       "5 zeds",
@@ -834,7 +834,7 @@
      "options": [
       "A monthly bus pass that always costs the same",
       "Ice creams in summer",
-      "Presents for friends"
+      "Presents for friends, each one at a different price"
      ],
      "correct": 0,
      "note": ""
@@ -969,7 +969,7 @@
      "options": [
       "Everyone accepts it in exchange for things",
       "It is always made of gold",
-      "Only adults can use it"
+      "The bank gives it to everyone who needs it"
      ],
      "correct": 0,
      "note": "Money Factory: “What is money?”"
@@ -1001,7 +1001,7 @@
      "options": [
       "Nothing at all",
       "A hidden picture called a watermark",
-      "A QR code"
+      "A QR code that opens the bank's website"
      ],
      "correct": 1,
      "note": "Real or fake banknote?: look against the light (the watermark)."
@@ -1113,7 +1113,7 @@
      "question": "What is a charity?",
      "options": [
       "A group that uses its money to help others",
-      "A shop that sells toys",
+      "A shop that sells toys at a very low price",
       "A bank that lends money"
      ],
      "correct": 0,
@@ -1190,9 +1190,9 @@
      "question": "What is a direct deposit?",
      "options": [
       "Money you take out of the bank",
-      "A bill that is paid by itself",
+      "A bill that gets paid automatically",
       "Money sent straight into your account, like your salary",
-      "A secret code for your card"
+      "Money you take to the bank yourself, in cash"
      ],
      "correct": 2
     },
@@ -1213,7 +1213,7 @@
      "options": [
       "Yes: the card adds the missing zeds",
       "No: you only have 40 zeds, so 20 zeds are missing",
-      "Yes: the shop pays the rest",
+      "Yes: you pay 40 zeds now and the shop waits for the rest",
       "No: 100 zeds are missing"
      ],
      "correct": 1
@@ -1298,7 +1298,7 @@
       "Example: Mia gets 50 zeds a month. She plans 20 zeds for the bus, 10 zeds to save, 15 zeds for the cinema and 5 zeds for snacks.",
       "20 + 10 + 15 + 5 = 50: her plan uses all her money, and not a zed more.",
       "Does your plan add up to more than comes in? Change it before you spend: cut some wants.",
-      "In Zedville, your rent and school fees are needs. Your plan of the month is a want: check what is left in your current account before you choose it."
+      "In Zedville, your rent and school fees are needs. The plan of the month, the fun activity you choose, is a want: check what is left in your current account before you choose it."
      ]
     }
    ],
@@ -1343,7 +1343,7 @@
       "Wants, like a new game",
       "Whatever is on sale",
       "Needs, like food and the bus to school",
-      "Treats for the weekend"
+      "Treats for the weekend, because you have waited all week"
      ],
      "correct": 2
     },
@@ -1364,7 +1364,7 @@
      "options": [
       "Yes: it adds up to 50 zeds",
       "No: it adds up to 55 zeds, 5 zeds more than she gets",
-      "Yes: 5 zeds are left over",
+      "Yes: it adds up to 45 zeds, so 5 zeds are left over",
       "No: it adds up to 65 zeds"
      ],
      "correct": 1
@@ -1397,7 +1397,7 @@
      "options": [
       "The plan of the month you choose",
       "Your rent",
-      "Your school fees",
+      "The school fees you pay every month",
       "Your water bill"
      ],
      "correct": 0
@@ -1407,7 +1407,7 @@
      "question": "Before you choose your plan of the month, what should you check?",
      "options": [
       "What is left in your current account",
-      "What your friends chose",
+      "What your friends chose, so you all do the same",
       "Which plan costs the most",
       "Nothing: the plan is free"
      ],
@@ -1451,7 +1451,7 @@
      "question": "Which of these is money coming in?",
      "options": [
       "Paying for the bus",
-      "20 zeds your aunt gives you for your birthday",
+      "20 zeds for your birthday",
       "Buying a comic",
       "Your electricity bill"
      ],
@@ -1529,7 +1529,7 @@
      "options": [
       "Only the money you saved",
       "The prices at the Supermarket",
-      "Your plan for next month",
+      "Your plan for next month and what it will cost",
       "The money in, the money out and your balance"
      ],
      "correct": 3
@@ -1551,7 +1551,7 @@
      "options": [
       "At the Supermarket",
       "On your debit card",
-      "In the City Hall's letters",
+      "In City Hall's letters",
       "In the bank's Statements tab"
      ],
      "correct": 3
@@ -1583,7 +1583,7 @@
       "Example: a 100-zed bike, saving 10 zeds a week: 100 ÷ 10 = 10 weeks.",
       "Already saved some? Take it off first: a 60-zed trip with 40 zeds saved leaves 20 zeds to go.",
       "Save a bit more each week, and you get there sooner.",
-      "Savings are for later, not for never: once you reach your goal, spend them on it.",
+      "You save in order to use the money one day: once you reach your goal, spend it on that.",
       "Try it: pick a goal and work out how many weeks you need."
      ]
     }
@@ -1651,7 +1651,7 @@
       "The bank doubles it every month",
       "Your bills are paid into it",
       "On payday, 20% of your salary moves into it by itself",
-      "You must fill it by hand every day"
+      "You must fill it by hand with what is left at the end of the month"
      ],
      "correct": 2
     },
@@ -1683,7 +1683,7 @@
      "options": [
       "No: savings can never be spent",
       "Only on your birthday",
-      "Yes: savings are for later, not for never",
+      "Yes: that is what you were saving for",
       "Only the bank can use them"
      ],
      "correct": 2
@@ -1738,7 +1738,7 @@
      "options": [
       "A new video game comes out",
       "Your school shoes split and you need new ones",
-      "Your friend's party next month",
+      "Your friend's party is next month and you have no present",
       "A sale at the City Mall"
      ],
      "correct": 1
@@ -1791,7 +1791,7 @@
      "type": "mcq",
      "question": "Nora has 100 zeds and spends 45 zeds on wants. What does the 50/30/20 rule say?",
      "options": [
-      "That's fine: wants can be any amount",
+      "That's fine: you can spend any amount on wants",
       "She saved too much",
       "She spent 45 zeds more than the rule says",
       "She spent 15 zeds more on wants than the rule says"
@@ -1826,8 +1826,8 @@
      "options": [
       "To your plan of the month",
       "To your Emergency Fund, by itself, every payday",
-      "To the City Hall",
-      "To a friend's account"
+      "To City Hall",
+      "To your current account, so you can spend it on wants"
      ],
      "correct": 1
     },
@@ -1882,7 +1882,7 @@
       "Extra money the bank pays you for keeping your savings there",
       "A fee you pay the bank to keep your money safe",
       "The money you put into your savings account",
-      "Money the City Hall adds to your salary"
+      "Money City Hall adds to your salary"
      ],
      "correct": 0
     },
@@ -1926,7 +1926,7 @@
       "The bank, to the person who borrows",
       "The person who borrows, to the bank",
       "Nobody: loans have no interest",
-      "The City Hall"
+      "City Hall"
      ],
      "correct": 1
     },
@@ -2082,7 +2082,7 @@
      "options": [
       "From your Emergency Fund",
       "Automatically from your current account, by auto-debit",
-      "In cash at the City Hall",
+      "In cash at City Hall",
       "By hand: you must pay each one yourself every month"
      ],
      "correct": 1
@@ -2125,7 +2125,7 @@
      "question": "You want to pay a bill yourself in the bank. Where do you do it?",
      "options": [
       "In Pay & transfer, under “Pay a bill”",
-      "In the Statements tab",
+      "In the Statements tab, next to your balance",
       "In the Pay slip tab",
       "In the Card & details tab"
      ],
@@ -2189,7 +2189,7 @@
      "options": [
       "Ice creams on hot days",
       "Birthday presents for friends",
-      "Bus tickets on rainy days",
+      "Bus tickets you buy only on the days when it rains",
       "A dance class that costs 12 zeds every month"
      ],
      "correct": 3
@@ -2253,7 +2253,7 @@
      "type": "mcq",
      "question": "Why are fixed expenses easy to plan?",
      "options": [
-      "They are always small",
+      "They are always smaller than your other expenses",
       "You never have to pay them",
       "You know the amount before the month starts",
       "They change every month"
@@ -2265,7 +2265,7 @@
      "question": "How can you plan a variable expense, like presents?",
      "options": [
       "Look at what you spent before and plan about the same",
-      "Plan nothing: it changes anyway",
+      "Plan nothing and use your Emergency Fund for the presents",
       "Plan the same amount as your rent",
       "Spend it all at the start of the month"
      ],
@@ -2311,7 +2311,7 @@
      "options": [
       "Paying with coins",
       "Paying by card",
-      "Keeping money in a bank",
+      "Buying things at a lower price in a street market",
       "Swapping things without using money"
      ],
      "correct": 3
@@ -2332,7 +2332,7 @@
      "question": "Mia has eggs and wants a book. Why could barter be hard for her?",
      "options": [
       "She must find someone with a book who wants eggs",
-      "Eggs are worth nothing",
+      "The law says that food can't be swapped for other things",
       "Books can't be swapped",
       "She needs a bank card first"
      ],
@@ -2343,7 +2343,7 @@
      "question": "Why did people start using money instead of barter?",
      "options": [
       "It is always made of gold",
-      "Swapping was against the law",
+      "Kings ordered people to stop swapping their things",
       "Everyone accepts it, so you can buy from anyone",
       "Only adults were allowed to swap"
      ],
@@ -2439,7 +2439,7 @@
      "lines": [
       "A charity uses the money it gets to help others, like animals or children.",
       "In Zedville you give 4% to 6% of your salary by standing order: the bank sends it every month.",
-      "Example: 5% means 5 zeds of every 100, so 5% of your salary is about 198 zeds.",
+      "Example: 5% means 5 zeds of every 100. With a salary of 3,950 zeds, 5% is about 198 zeds.",
       "You can move it to another charity, but not cancel it, and each month a thank-you letter arrives.",
       "Choose safely: take a charity's name and account number from the Donation Center, never from an unexpected message.",
       "In real life too, look a charity up yourself before you give."
@@ -2454,7 +2454,7 @@
       "A place where you change money",
       "The money a country uses, like the yen or the euro",
       "The fee you pay to change money",
-      "A kind of bank card"
+      "A bank card that you can use only in other countries"
      ],
      "correct": 1
     },
@@ -2517,7 +2517,7 @@
      "type": "mcq",
      "question": "Which of these is a charity?",
      "options": [
-      "A pet shop that sells dog food",
+      "A pet shop that sells dog food at a lower price at the weekend",
       "A bank that lends money",
       "A company that makes phones",
       "An animal shelter that uses donations to care for abandoned pets"
@@ -2542,7 +2542,7 @@
       "You send it only once, at the start of the school year",
       "You can cancel it in the bank whenever you like",
       "A standing order sends it every month, and you can move it to another charity",
-      "The charity takes it from your Emergency Fund each month"
+      "The charity takes it from your Emergency Fund each month and decides the amount"
      ],
      "correct": 2
     },

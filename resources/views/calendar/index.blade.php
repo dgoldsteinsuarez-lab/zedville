@@ -166,7 +166,7 @@
 
 @push('scripts')
 @php
-    $texts = __('calendar');
+    $texts = \App\Support\Hybrid::forScript('calendar');
     // the same words as the Education department board; trans_choice always puts
     // the number in :count, so the plural is taken with 99 and given its :count back
     $texts['days_left'] = str_replace('99', ':count', trans_choice('efd.days_left', 99));
@@ -182,7 +182,11 @@ function zvCalendar(config) {
     const iso = (d) => d.toISOString().slice(0, 10);
     const add = (d, n) => new Date(d.getTime() + n * DAY);
     const between = (a, b) => Math.round((parse(b) - parse(a)) / DAY);
-    const fmt = (d, options) => new Intl.DateTimeFormat(config.locale, Object.assign({ timeZone: 'UTC' }, options)).format(typeof d === 'string' ? parse(d) : d);
+    const language = config.locale === 'en' ? 'en-GB' : config.locale; // British dates, as in the texts: "31 December"
+    const first = (text) => config.locale === 'fr' ? text.replace(/(?<!\d)1(?= \p{L}{3}| ?–)/gu, '1er') : text; // «1er février»
+    const dated = (lang, d, options) => new Intl.DateTimeFormat(lang, Object.assign({ timeZone: 'UTC' }, options)).format(typeof d === 'string' ? parse(d) : d);
+    const fmt = (d, options) => first(dated(language, d, options));
+    const both = (d, options) => ({ own: fmt(d, options), en: dated('en-GB', d, options) }); // for a sentence, which may have its English (zvSay)
     const capital = (s) => s.charAt(0).toLocaleUpperCase(config.locale) + s.slice(1);
     const T = config.texts;
 
@@ -210,7 +214,7 @@ function zvCalendar(config) {
             this.narrow = window.innerWidth <= 760;
         },
         say(text, values) {
-            return Object.keys(values).reduce((t, k) => t.split(':' + k).join(values[k]), text);
+            return zvSay(text, values);
         },
         setView(view) {
             this.view = view;
@@ -238,9 +242,9 @@ function zvCalendar(config) {
         get heading() {
             if (this.view === 'month') return capital(fmt(this.cursor, { month: 'long', year: 'numeric' }));
             if (this.view === 'day') return capital(fmt(this.cursor, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
-            const f = new Intl.DateTimeFormat(config.locale, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+            const f = new Intl.DateTimeFormat(language, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
             const from = this.weekStart, to = add(this.weekStart, 6);
-            return f.formatRange ? f.formatRange(from, to) : f.format(from) + ' – ' + f.format(to);
+            return first(f.formatRange ? f.formatRange(from, to) : f.format(from) + ' – ' + f.format(to));
         },
 
         // weeks start on Monday, as in Spanish, French and German schools
@@ -302,7 +306,7 @@ function zvCalendar(config) {
                     return {
                         key: i.key, item: i, row: n + 1, col: (from + 1) + ' / ' + (to + 2),
                         tail: i.last > last
-                            ? this.say(T.until, { date: fmt(i.last, { day: 'numeric', month: 'short' }) })
+                            ? this.say(T.until, { date: both(i.last, { day: 'numeric', month: 'short' }) })
                             : fmt(i.last, { weekday: 'short', day: 'numeric' }),
                     };
                 });
@@ -321,7 +325,7 @@ function zvCalendar(config) {
 
         get dayFree() {
             const free = this.free(this.cursor);
-            return free ? this.say(T.holidays_until, { name: free.name, date: fmt(free.last, { day: 'numeric', month: 'long' }) }) : '';
+            return free ? this.say(T.holidays_until, { name: free.name, date: both(free.last, { day: 'numeric', month: 'long' }) }) : '';
         },
         get dayTodo() {
             const date = this.cursor;
@@ -335,7 +339,7 @@ function zvCalendar(config) {
                         left: left === 1
                             ? (date === this.today ? T.last_day_today : T.last_day)
                             : this.say(T.days_left, { count: left }),
-                        lastText: this.say(T.last_day_on, { date: fmt(i.last, { day: 'numeric', month: 'short' }) }),
+                        lastText: this.say(T.last_day_on, { date: both(i.last, { day: 'numeric', month: 'short' }) }),
                     });
                 });
         },
@@ -352,7 +356,7 @@ function zvCalendar(config) {
                 .sort((a, b) => a.start.localeCompare(b.start))
                 .slice(0, 4)
                 .map((i) => Object.assign({}, i, {
-                    when: this.say(T.starts_on, { date: fmt(i.start, { day: 'numeric', month: 'long' }) }) + ' · ' + (i.required ? T.required_one : T.optional_one),
+                    when: this.say(T.starts_on, { date: both(i.start, { day: 'numeric', month: 'long' }) }) + ' · ' + (i.required ? T.required_one : T.optional_one),
                 }));
         },
     };

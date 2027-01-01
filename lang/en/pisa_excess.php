@@ -9,7 +9,7 @@ return [
         'The premium is the price of the insurance. You pay it every year or every month, even if nothing happens.',
         'The excess (also called the deductible) is the part of each claim you pay yourself. The insurer pays the rest: a Ƶ 600 repair with a Ƶ 100 excess means Ƶ 100 for you and Ƶ 500 for the insurer.',
         'If the repair costs less than the excess, you pay all of it and the insurer pays nothing.',
-        'Health insurance often has a co-payment too: first you pay the deductible, then a percentage of the rest. A Ƶ 1,000 bill with a Ƶ 200 deductible and a 20% co-payment: Ƶ 200 + Ƶ 160 = Ƶ 360 for you.',
+        'Health insurance often has a co-payment too: first you pay the excess, then a percentage of the rest. A Ƶ 1,000 bill with a Ƶ 200 excess and a 20% co-payment: Ƶ 200 + Ƶ 160 = Ƶ 360 for you.',
         'Premiums follow risk: people who are more likely to claim pay more. A year with no claims often brings a discount on next year\'s premium (a no-claims discount).',
         'Real life: a higher excess makes the premium cheaper, but keep enough savings to pay the excess if something happens.',
     ],
@@ -45,10 +45,10 @@ return [
             'alt' => 'ZedSafe scooter insurance: premium Ƶ 360 a year for riders aged 16 to 18, excess Ƶ 250 for each claim, covers accidents and theft, 10% off next year\'s premium with no claims.',
         ],
         [
-            'text' => 'Zedville has no public health care: everyone needs health insurance. With the City Hall\'s Basic plan, you break your arm and the hospital bill is Ƶ 800. Who pays how much?',
+            'text' => 'Zedville has no public health care: everyone needs health insurance. With City Hall\'s Basic plan, you break your arm and the hospital bill is Ƶ 800. Who pays how much?',
             'options' => ['You pay Ƶ 590 and the insurer Ƶ 210', 'You pay Ƶ 500 and the insurer Ƶ 300', 'You pay Ƶ 240 and the insurer Ƶ 560', 'You pay Ƶ 90 and the insurer Ƶ 710'],
-            'why' => 'First you pay the Ƶ 500 deductible. Of the other Ƶ 300 you pay 30%, the co-payment: Ƶ 90. You pay Ƶ 500 + Ƶ 90 = Ƶ 590, and the insurer Ƶ 800 − Ƶ 590 = Ƶ 210. The Ƶ 30 premium comes every month anyway.',
-            'alt' => 'The City Hall\'s Basic health plan: premium Ƶ 30 a month, deductible Ƶ 500 for each health problem, then a co-payment of 30% of the rest. A bill for a broken arm: Ƶ 800.',
+            'why' => 'First you pay the Ƶ 500 excess. Of the other Ƶ 300 you pay 30%, the co-payment: Ƶ 90. You pay Ƶ 500 + Ƶ 90 = Ƶ 590, and the insurer Ƶ 800 − Ƶ 590 = Ƶ 210. The Ƶ 30 premium comes every month anyway.',
+            'alt' => 'City Hall\'s Basic health plan: premium Ƶ 30 a month, excess Ƶ 500 for each health problem, then a co-payment of 30% of the rest. A bill for a broken arm: Ƶ 800.',
         ],
     ],
 ];

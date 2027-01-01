@@ -201,10 +201,10 @@ class LanguageSwitchTest extends TestCase
     {
         $student = $this->studentInClass('free', 'es', 'beginner');
 
-        // validation.php only exists in English - a beginner Spanish class
-        // must get that message, not a raw "validation.in" key.
+        // validation.php has no beginner version - a beginner Spanish class
+        // must get the standard sentence, not a raw "validation.in" key.
         $this->actingAs($student)->post(route('language.switch'), ['language' => 'it'])
-            ->assertSessionHasErrors(['language' => 'The selected language is invalid.']);
+            ->assertSessionHasErrors(['language' => 'Elige una de las opciones de «idioma».']);
     }
 
     public function test_beginner_texts_are_only_used_for_the_beginner_class(): void

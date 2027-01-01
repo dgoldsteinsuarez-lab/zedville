@@ -2,7 +2,7 @@
 
 // Practice and real exams (Academy and PISA): checking answers, the private real-exam result, the PISA disclaimer.
 return [
-    'check_answers' => 'Check the right answers',
+    'check_answers' => 'See the right answers',
     'hide_answers' => 'Hide the right answers',
     'right_answer' => 'Right answer',
     'why' => 'Why',

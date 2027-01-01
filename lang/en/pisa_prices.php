@@ -21,19 +21,19 @@ return [
         'Compare: the smaller number is the cheaper one.',
     ],
     'formula' => ['price' => 'price', 'amount' => 'amount', 'one' => 'each pencil'],
-    'example' => ['price' => 'Ƶ 2.00', 'amount' => '8 pencils', 'one' => 'Ƶ 0.25'],
+    'example' => ['price' => 'Ƶ 2', 'amount' => '8 pencils', 'one' => 'Ƶ 0.25'],
     'questions' => [
         [
             'text' => 'Mia needs 2 kg of apples. Which costs less?',
             'options' => ['One 2 kg bag', 'Two 1 kg bags', 'They cost the same', 'One 1 kg bag'],
-            'why' => 'Two 1 kg bags cost 2 × Ƶ 2.00 = Ƶ 4.00, more than the Ƶ 3.60 of the 2 kg bag.',
-            'alt' => 'A 1 kg bag of apples for Ƶ 2.00 and a 2 kg bag for Ƶ 3.60.',
+            'why' => 'Two 1 kg bags cost 2 × Ƶ 2 = Ƶ 4, more than the Ƶ 3.60 of the 2 kg bag.',
+            'alt' => 'A 1 kg bag of apples for Ƶ 2 and a 2 kg bag for Ƶ 3.60.',
         ],
         [
-            'text' => 'Yogurts: a pack of 4 costs Ƶ 2.00 and a pack of 6 costs Ƶ 2.70. Which is cheaper per yogurt?',
+            'text' => 'Yogurts: a pack of 4 costs Ƶ 2 and a pack of 6 costs Ƶ 2.70. Which is cheaper per yogurt?',
             'options' => ['The pack of 6', 'The pack of 4', 'Two packs of 4', 'Both cost the same per yogurt'],
-            'why' => 'Ƶ 2.00 ÷ 4 = Ƶ 0.50 a yogurt, and Ƶ 2.70 ÷ 6 = Ƶ 0.45 a yogurt. The pack of 6 costs more in total, but each yogurt is cheaper.',
-            'alt' => 'A pack of 4 yogurts for Ƶ 2.00 and a pack of 6 yogurts for Ƶ 2.70.',
+            'why' => 'Ƶ 2 ÷ 4 = Ƶ 0.50 a yogurt, and Ƶ 2.70 ÷ 6 = Ƶ 0.45 a yogurt. The pack of 6 costs more in total, but each yogurt is cheaper.',
+            'alt' => 'A pack of 4 yogurts for Ƶ 2 and a pack of 6 yogurts for Ƶ 2.70.',
         ],
         [
             'text' => 'Which juice is cheaper per litre?',

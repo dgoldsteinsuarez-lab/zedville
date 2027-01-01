@@ -102,7 +102,7 @@ return [
             'lesson' => 'Quand quelque chose est rare, celui qui en a gagne. Et une nouvelle usine prend des années.',
             'lesson_hy' => 'Quand quelque chose est rare, celui qui en a gagne.',
             'real' => 'En avril 2021, Ford a prévenu que, faute de puces, il ferait moitié moins de voitures pendant trois mois. Le lendemain, son action a baissé d’environ 9 %.',
-            'real_hy' => 'En 2021, Ford a perdu environ 9 % en un jour, faute de puces.',
+            'real_hy' => 'En 2021, l’action de Ford a perdu environ 9 % en un jour, faute de puces.',
         ],
         'motor' => [
             'name' => 'Un moteur sans terres rares',
@@ -117,7 +117,7 @@ return [
             ],
             'lesson' => 'Une invention peut laisser une autre entreprise sans clients.',
             'real' => 'En mars 2023, Tesla a dit que son prochain moteur n’aurait pas de terres rares. En quelques jours, les actions de deux entreprises minières, MP Materials et Lynas, ont perdu plus de 16 %.',
-            'real_hy' => 'En 2023, deux entreprises minières ont perdu plus de 16 % à cause de Tesla.',
+            'real_hy' => 'En 2023, les actions de deux entreprises minières ont perdu plus de 16 % à cause de Tesla.',
         ],
         'mine' => [
             'name' => 'Une mine géante',

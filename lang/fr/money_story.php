@@ -78,7 +78,7 @@ return [
     // the president's window, and the steps of a banknote
     'why_worn' => 'Les billets s\'usent',
     'why_worn_text' => 'Les billets déchirés sont remplacés par des neufs.',
-    'why_grow' => 'Le pays grandit',
+    'why_grow' => 'L\'économie se développe',
     'why_grow_text' => 'Les gens produisent et achètent plus : il faut un peu plus d\'argent.',
     'why_much' => 'Mais jamais trop !',
     'why_much_text' => 'S\'il y a plus d\'argent que de choses à acheter, les prix montent. C\'est l\'inflation.',

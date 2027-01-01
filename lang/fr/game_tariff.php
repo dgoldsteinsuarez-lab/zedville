@@ -55,12 +55,12 @@ return [
             'some' => ['Huit ans plus tard', 'L’usine a appris : elle fabrique maintenant le vélo pour 950 Ƶ. Que fais-tu du droit de douane ?'],
             'none' => ['Huit ans plus tard', 'L’usine a fermé la première année. Fabriquer son vélo coûtait 1 200 Ƶ, et celui de l’étranger se vendait :price.'],
             'choices' => [
-                'remove' => ['Supprimer le droit de douane', 'Le vélo descend à 1 000 Ƶ, et l’usine vend déjà dans d’autres pays.', 'Plus personne ne la protège : elle doit progresser chaque année.'],
+                'remove' => ['Supprimer le droit de douane', 'Le vélo descend à 1 000 Ƶ, et l’usine vend maintenant dans d’autres pays.', 'Plus personne ne la protège : elle doit progresser chaque année.'],
                 'keep' => ['Garder le droit de douane pour toujours', 'L’usine et ses emplois sont tranquilles.', 'Sans rivaux, elle ne progresse plus. Ici le vélo coûte :price, et à l’étranger de moins en moins.'],
                 'help' => ['Donner de l’argent à la prochaine usine', 'Une autre usine peut démarrer, et le vélo reste bon marché.', 'Les impôts paient. Si elle n’apprend pas, l’argent est perdu.'],
                 'buy' => ['Continuer d’acheter à l’étranger', 'Des vélos pas chers, et ton pays fait ce qu’il fait le mieux.', 'Tu n’auras peut-être jamais d’usine de vélos.'],
             ],
-            'real' => 'La Corée du Sud a aidé ses chantiers navals et ses aciéries seulement de 1973 à 1979, et ils ont continué à grandir. Le Brésil a protégé ses ordinateurs jusqu’en 1992 : ils avaient de trois à cinq ans de retard sur ceux de l’étranger.',
+            'real' => 'La Corée du Sud a aidé ses chantiers navals et ses aciéries seulement de 1973 à 1979, et ils ont continué à se développer. Le Brésil a protégé ses ordinateurs jusqu’en 1992 : ils avaient de trois à cinq ans de retard sur ceux de l’étranger.',
             'depends' => 'Ça dépend si le droit de douane est temporaire et si l’usine apprend.',
         ],
         'neighbour' => [
@@ -107,7 +107,7 @@ return [
                 'share' => ['En vendre aussi au voisin', 'Tu l’aides, et un jour il t’aidera.', 'Il en reste moins dans tes pharmacies.'],
                 'close' => ['Garder tous les masques', 'Il y en a pour tous tes hôpitaux.', 'Le voisin ne te vend pas les respirateurs dont tu as besoin.'],
                 'pay' => ['Payer ce qu’on demande', 'Ils arrivent dans les hôpitaux.', 'La boîte coûte 60 Ƶ, et ils arrivent tard.'],
-                'make' => ['Ouvrir vite une usine', 'Dans quelques mois, tu as les tiens.', 'En attendant ils manquent, et le tissu vient aussi de l’étranger.'],
+                'make' => ['Ouvrir vite une usine', 'En quelques mois, tu as les tiens.', 'En attendant ils manquent, et le tissu vient aussi de l’étranger.'],
                 'reserve' => ['Garder une réserve pour la prochaine fois', 'Avec des boîtes pour trois mois, tu as le temps de réagir.', 'Aujourd’hui, elle ne te sauve pas. Les stocker coûte de l’argent, et ils se périment.'],
             ],
             'real' => 'En avril 2020, environ 80 pays avaient limité la vente à l’étranger de masques et d’autre matériel médical.',

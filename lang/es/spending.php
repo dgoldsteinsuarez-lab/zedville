@@ -53,6 +53,7 @@ return [
         'your_list' => 'Tu lista de la compra',
         'intro' => 'Busca estas cosas, nada más, sin pasarte del presupuesto. Un mismo producto puede contar más de una vez.',
         'range' => 'Esta lista cuesta entre :min Ƶ y :max Ƶ, según lo que elijas.',
+        'range_one' => 'Esta lista cuesta :cost Ƶ.',
         'budget' => 'Presupuesto',
         'budget_left' => 'Te queda: :left Ƶ',
         'buy_at' => 'en :shop',

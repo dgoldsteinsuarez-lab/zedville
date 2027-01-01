@@ -28,7 +28,7 @@ return [
     'welcome' => [
         'subject' => 'Willkommen in Zedville, :name!',
         'hello' => 'Hallo :name',
-        'newest' => 'Glückwunsch! Du bist jetzt offiziell <span style="color:#3c41fb">die neueste Bürgerin bzw. der neueste Bürger von Zedville.</span>',
+        'newest' => 'Glückwunsch! Du gehörst jetzt offiziell zu <span style="color:#3c41fb">Zedville.</span>',
         'citizen_id' => 'Deine Bürger-ID:',
         'how_title' => 'So funktioniert es:',
         'how' => 'Jeden Monat <span style="color:#3c41fb">bekommst du ein Gehalt in Zeds</span> (unserer virtuellen Währung). Damit übst du, ein Budget zu planen, Rechnungen zu bezahlen und Entscheidungen über dein Geld zu treffen – genau wie im Erwachsenenleben!',
@@ -109,7 +109,7 @@ return [
         'savings' => ['Sparziele festlegen', 'Automatische Erinnerungen'],
         'alerts_title' => 'Benachrichtigungen',
         'alerts' => 'Lass dich über deinen Kontostand und deine Kontobewegungen benachrichtigen.',
-        'questions' => 'Fragen? Schau in den Hilfe-Bereich der Bank.',
+        'questions' => 'Fragen? Öffne die Hilfe der Bank.',
         'thanks' => 'Danke, dass du bei der Universal Bank bist',
     ],
 
@@ -145,7 +145,7 @@ return [
         'benefits' => ['Keine Kontoführungsgebühren', 'Dein Sparkonto bringt jedes Jahr Zinsen'],
         'start_title' => 'So startest du:',
         'start' => ['Geh zur Bank', 'Eröffne dein Konto'],
-        'questions' => 'Fragen? Schau in den Hilfe-Bereich der Bank.',
+        'questions' => 'Fragen? Öffne die Hilfe der Bank.',
         'signature' => 'Universal Bank',
     ],
     'npo-thanks' => [
@@ -186,7 +186,7 @@ return [
         'subject' => 'Die Preise in Zedville sind gestiegen',
         'what' => 'Das Amt für Statistik Zedville hat seinen Preisindex veröffentlicht: Seit :month kostet das, was wir kaufen, im Durchschnitt :index mehr.',
         'what_hy' => 'Seit :month sind die Preise in Zedville im Durchschnitt um :index gestiegen.',
-        'why' => 'Eine Dürre hat die Ernte von Obst, Gemüse und Oliven verdorben, und Gas, mit dem ein Teil des Stroms erzeugt wird, ist teurer geworden. Nicht alles steigt gleich: Öl wird :oil teurer, Internet bleibt gleich und Elektronik wird sogar billiger.',
+        'why' => 'Eine Dürre hat die Ernte von Obst, Gemüse und Oliven verdorben, und Gas, mit dem ein Teil des Stroms erzeugt wird, ist teurer geworden. Nicht alles steigt gleich: Speiseöl wird :oil teurer, Internet bleibt gleich und Elektronik wird sogar billiger.',
         'you' => 'Dein Gehalt steigt nicht mit den Preisen. Deine Rechnungen und deine Einkäufe im Monat steigen von :before auf :after: :extra mehr jeden Monat.',
         'you_hy' => 'Dein Gehalt steigt nicht mit den Preisen. Rechnungen und Einkäufe: von :before auf :after im Monat.',
         'next' => 'Schau beim Amt für Statistik nach, was teurer geworden ist und um wie viel:',
@@ -224,7 +224,7 @@ return [
     // The Intermediate's saver bonus (App\Services\SaverBonus)
     'saver-bonus' => [
         'subject' => 'Deine Sparprämie',
-        'welcome' => 'Willkommen im Intermediate. Als Belohnung für das, was du im Rookie gespart hast, hat dir das Rathaus :amount überwiesen: :pct deines Notgroschens (höchstens :max).',
+        'welcome' => 'Willkommen in der Stufe Intermediate. Als Belohnung für das, was du in der Stufe Rookie gespart hast, hat dir das Rathaus :amount überwiesen: :pct deines Notgroschens (höchstens :max).',
         'quarter' => 'Prämie des Quartals: Das Rathaus hat dir :amount überwiesen, :pct von dem, was du in den letzten drei Monaten gespart hast (höchstens :max).',
         'why' => 'Das Rathaus gibt dir ein Gehalt, damit du verantwortungsvoll damit umgehst, und es will belohnen, wer spart. In manchen Ländern gibt es das wirklich: In Deutschland legt der Staat Geld auf das drauf, was Beschäftigte von ihrem Lohn sparen.',
         'next' => 'Alle drei Monate gibt es eine neue Prämie: :pct von dem, was du auf deinem Notgroschen-Konto, deinem Geldmarktkonto und bei Zed Directo sparst.',
@@ -268,14 +268,14 @@ return [
     ],
     // Die Betrugsfälle (App\Services\FraudService): die Betreffzeilen der gefälschten E-Mails, wie das Postfach sie zeigt, und der Brief der Bank
     'fraud-verify' => ['subject' => 'DRINGEND: Ihr Konto wird gesperrt'],
-    'fraud-refund' => ['subject' => 'Sie haben eine Erstattung von 450,00 Ƶ'],
+    'fraud-refund' => ['subject' => 'Sie haben eine Erstattung von 450 Ƶ'],
     'fraud-prize' => ['subject' => 'Herzlichen Glückwunsch! Sie haben ein Handy gewonnen'],
     'fraud-parcel' => ['subject' => 'Ihr Schulmaterial wird zurückgehalten'],
-    'fraud-job' => ['subject' => 'Ein Job für Schüler: 50,00 Ƶ pro Überweisung'],
+    'fraud-job' => ['subject' => 'Ein Job für Schüler: 50 Ƶ pro Überweisung'],
     'fraud-loss' => [
         'subject' => 'Du bist Opfer eines Betrugs geworden',
         'call' => 'Heute hast du einen Anruf von jemandem angenommen, der sich als „:caller“ ausgab, und getan, was er verlangte.',
-        'email' => 'Heute hast du auf den Link in einer E-Mail gedrückt, die angeblich von der Abteilung für Finanzbildung kam.',
+        'email' => 'Heute hast du auf den Link in einer E-Mail geklickt, die angeblich von der Abteilung für Finanzbildung kam.',
         'lost' => 'Es war Betrug: Du hast :amount verloren.',
         'cover' => 'Du hast 30 Tage Zeit, es mit deinem Notgroschen oder einem Kredit zu decken, unter „:activity“.',
         'real' => 'Im echten Leben muss die Bank das Geld meist erstatten, wenn ein Betrüger mit einem Code zahlt, den du ihm gegeben hast (du verlierst höchstens 50 €); überweist du selbst, muss die Bank es in der EU nicht zurückzahlen.',

@@ -2,7 +2,6 @@
 
 // Français pour débutants (A2/B1) - seulement les textes plus simples.
 return [
-    'any_withdrawal_during_a_month_reduces' => 'Si tu retires de l\'argent pendant un mois, tu as seulement 3,6 % d\'intérêts ce mois-là. Le mois suivant, tu as de nouveau 4 %, si tu ne retires pas d\'argent.',
     'set_up_automatic_payments_for_your' => 'Laisse la banque payer tes factures (école, internet, électricité et eau) automatiquement. Comme ça, tu ne paies jamais en retard et tu n\'as rien à payer toi-même.',
     'authorize_the_city_to_deposit_your' => 'Laisse la ville verser ton salaire du mois directement sur ton compte. C\'est la façon la plus rapide et la plus sûre de recevoir ton argent.',
     'i_hereby_authorize_zedville_city_hall' => '« J\'autorise la mairie de Zedville à verser mon salaire sur mon compte bancaire. Je peux arrêter à tout moment avec une lettre au service de la paie. Mes informations bancaires sont exactes. Si elles sont fausses, la mairie n\'est pas responsable des paiements en retard ou erronés. »',

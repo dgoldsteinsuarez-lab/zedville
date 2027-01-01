@@ -12,7 +12,7 @@
         <h2 id="zb-pigs-title">{{ __('pigs.title') }}</h2>
         <nav class="zb-pigs-nav" aria-label="{{ __('pigs.others') }}">
             @if ($older)<a href="{{ $go($older) }}" title="{{ __('pigs.before') }}" aria-label="{{ __('pigs.before') }}">‹</a>@endif
-            <span>{{ $pigs['month']->locale(app()->getLocale())->isoFormat('MMMM YYYY') }}</span>
+            <span>{{ $pigs['month']->locale(app()->getLocale())->monthYear() }}</span>
             @if ($newer)<a href="{{ $go($newer) }}" title="{{ __('pigs.after') }}" aria-label="{{ __('pigs.after') }}">›</a>@endif
         </nav>
     </div>

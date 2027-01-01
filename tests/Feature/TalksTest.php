@@ -112,7 +112,7 @@ class TalksTest extends TestCase
     {
         $figures = fn ($scene) => collect(Talks::texts($scene, 'easy', 'en')['options']);
         // the pack that costs less per kilo or litre
-        $this->assertSame([["Ƶ\u{00A0}1.20", "150\u{00A0}g", "Ƶ\u{00A0}8.00/kg"], ["Ƶ\u{00A0}2.70", "300\u{00A0}g", "Ƶ\u{00A0}9.00/kg"]], array_column($figures('party')[0], 'tag'));
+        $this->assertSame([["Ƶ\u{00A0}1.20", "150\u{00A0}g", "Ƶ\u{00A0}8/kg"], ["Ƶ\u{00A0}2.70", "300\u{00A0}g", "Ƶ\u{00A0}9/kg"]], array_column($figures('party')[0], 'tag'));
         $this->assertEqualsWithDelta(8, 1.2 / .15, .001);
         $this->assertEqualsWithDelta(9, 2.7 / .3, .001);
         $this->assertLessThan(2 * 2.7, 4 * 1.2);

@@ -124,7 +124,7 @@
                 <div class="zp-picks zp-picks--row">@foreach (['you', 'other', 'customers'] as $one)<button type="button" class="st-choice" :class="{ 'is-right': chosen && '{{ $one }}' === 'customers', 'is-picked': chosen === '{{ $one }}' }" :disabled="chosen !== null" @click="chosen = '{{ $one }}'; settle()"><img src="{{ $game['icons'][$one] }}" alt=""><span>{{ $t("victims.$one") }}</span></button>@endforeach</div>
                 <template x-if="chosen"><div role="status">
                     <p class="st-p">{{ $t('victim_says') }}</p>
-                    <div class="zg-real"><b>{{ __('learning.really') }}</b><p>{{ $t('real') }}</p><a href="{{ $link }}" target="_blank" rel="noopener">{{ __('learning.source') }}: {{ $from }}</a></div>
+                    <div class="zg-real"><b>{{ __('learning.really') }}</b><p>{{ $t('real') }}</p><a href="{{ $link }}" target="_blank" rel="noopener">{{ __('learning.source') }}{{ colon() }} {{ $from }}</a></div>
                     <button type="button" class="st-btn" @click="go('change')">{{ $t('go') }}</button>
                 </div></template>
             </div></template>

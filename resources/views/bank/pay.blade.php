@@ -17,14 +17,15 @@
     $billerData = $billers->mapWithKeys(fn ($b) => [$b->id => ['name' => $b->name, 'label' => txn_text($b->name), 'number' => $b->account_number, 'amount' => (float) $b->amount]]);
     $fromDefault = old('from_account', $accounts['current']['from']);
     $memoNeeded = $easyActivities->isNotEmpty();
-    $date = fn ($d) => $d->copy()->locale(app()->getLocale())->isoFormat('LL');
+    $date = fn ($d) => $d->copy()->locale(app()->getLocale())->longDate();
     $texts = [
-        'send' => __('bank_ui.summary_send', ['amount' => '{amount}', 'name' => '{name}']),
-        'move' => __('bank_ui.summary_move', ['amount' => '{amount}', 'account' => '{name}']),
-        'pay' => __('bank_ui.summary_pay', ['amount' => '{amount}', 'name' => '{name}']),
-        'left' => __('bank_ui.summary_left', ['amount' => '{amount}']),
-        'later' => __('bank_ui.summary_later', ['date' => '{date}']),
-        'reference' => __('bank_ui.summary_reference', ['memo' => '{memo}']),
+        'send' => \App\Support\Hybrid::forScript('bank_ui.summary_send'),
+        'move' => \App\Support\Hybrid::forScript('bank_ui.summary_move'),
+        'pay' => \App\Support\Hybrid::forScript('bank_ui.summary_pay'),
+        'left' => \App\Support\Hybrid::forScript('bank_ui.summary_left'),
+        'later' => \App\Support\Hybrid::forScript('bank_ui.summary_later'),
+        'reference' => \App\Support\Hybrid::forScript('bank_ui.summary_reference'),
+        'available' => \App\Support\Hybrid::forScript('bank_ui.available'),
     ];
 @endphp
 <div class="zb-page" x-data="zbPay()">
@@ -57,7 +58,7 @@
                         <label for="zb-from">{{ __('bank_ui.from') }}</label>
                         <select id="zb-from" name="from_account" class="form-control" x-model="from" required>
                             @foreach ($accounts as $key => $account)
-                                <option value="{{ $account['from'] }}">{{ $account['name'] }} — {{ zeds($account['balance']) }}</option>
+                                <option value="{{ $account['from'] }}">{{ $account['name'] }} · {{ zeds($account['balance']) }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -102,7 +103,7 @@
                         </select>
                         <input type="hidden" name="beneficiary_name" x-model="name">
                         <input type="hidden" name="account_number" x-model="number">
-                        <p class="zb-help" x-show="number" x-cloak>{{ __('bank_ui.account_number') }}: <span class="zb-num" x-text="number"></span></p>
+                        <p class="zb-help" x-show="number" x-cloak>{{ __('bank_ui.account_number') }}{{ colon() }} <span class="zb-num" x-text="number"></span></p>
                     </div>
                 @endif
 
@@ -174,7 +175,7 @@
                 <div class="zb-check">
                     <p x-text="summary()"></p>
                     <p class="zb-small" x-text="leftText()"></p>
-                    <p class="zb-small" x-show="memo.trim()" x-text="texts.reference.replace('{memo}', memo.trim())"></p>
+                    <p class="zb-small" x-show="memo.trim()" x-text="zvSay(texts.reference, { memo: memo.trim() })"></p>
                     <p class="zb-small" x-show="type !== 'now'" x-text="laterText()"></p>
                     <p class="zb-warn" x-show="type === 'now' && left() < 0">{{ __('bank_ui.too_much') }}</p>
                 </div>
@@ -256,7 +257,7 @@
         const billers = @js($billerData);
         const money = @js(\App\Support\Money::style());
         const texts = @js($texts);
-        const locale = @js(app()->getLocale());
+        const locale = @js(app()->getLocale() === 'en' ? 'en-GB' : app()->getLocale());
         const ownNames = @js(collect($accounts)->map(fn ($a) => $a['name']));
         return {
             step: 'form', busy: false,
@@ -287,19 +288,19 @@
             },
             available() { return accounts[this.fromKey()] ? accounts[this.fromKey()].balance : 0; },
             left() { return this.available() - (Number(this.amount) || 0); },
-            availableText() { return @js(__('bank_ui.available', ['amount' => '{amount}'])).replace('{amount}', this.fmt(this.available())); },
-            leftText() { return texts.left.replace('{amount}', this.fmt(this.left())); },
+            availableText() { return zvSay(texts.available, { amount: this.fmt(this.available()) }); },
+            leftText() { return zvSay(texts.left, { amount: this.fmt(this.left()) }); },
             laterText() {
                 const d = this.type === 'later' ? this.paydate : this.start;
                 if (!d) return '';
-                const date = new Date(d + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
-                return texts.later.replace('{date}', date);
+                const say = (language) => new Date(d + 'T12:00:00').toLocaleDateString(language, { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 (?=\p{L}{3})/u, language === 'fr' ? '1er ' : '1 ');
+                return zvSay(texts.later, { date: { own: say(locale), en: say('en-GB') } });
             },
             summary() {
                 const amount = this.fmt(this.amount);
-                if (this.to === 'own') return texts.move.replace('{amount}', amount).replace('{name}', ownNames[this.ownTo] || '');
-                if (this.to === 'bill') return texts.pay.replace('{amount}', amount).replace('{name}', (billers[this.biller] || {}).label || this.name);
-                return texts.send.replace('{amount}', amount).replace('{name}', this.name.trim());
+                if (this.to === 'own') return zvSay(texts.move, { amount, account: ownNames[this.ownTo] || '' });
+                if (this.to === 'bill') return zvSay(texts.pay, { amount, name: (billers[this.biller] || {}).label || this.name });
+                return zvSay(texts.send, { amount, name: this.name.trim() });
             },
             pickBiller() {
                 const b = billers[this.biller];

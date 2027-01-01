@@ -3,7 +3,7 @@
     $school = $form->answers['school'] ?? [];
     $month = fn ($n) => $n ? \Illuminate\Support\Str::ucfirst(\Carbon\Carbon::create(2000, (int) $n, 1)->locale(app()->getLocale())->isoFormat('MMMM')) : '—';
     $q = fn (string $key) => __('school_form.classes.' . $key);
-    $day = fn ($date) => \Carbon\Carbon::parse($date)->locale(app()->getLocale())->isoFormat('D MMM YYYY');
+    $day = fn ($date) => \Carbon\Carbon::parse($date)->locale(app()->getLocale())->shortDate();
     $holidays = collect($school['holidays'] ?? [])->map(fn ($one) => $one['name'] . ' (' . $day($one['start_date']) . ($one['end_date'] === $one['start_date'] ? '' : ' – ' . $day($one['end_date'])) . ')');
     $contact = trim(($school['contact_name'] ?? '') . ' · ' . ($school['contact_email'] ?? ''), ' ·');
     $facts = [
@@ -33,7 +33,7 @@
             <dl>
                 <div><dt>{{ $q('level') }}</dt><dd>{{ $class['level'] === 'advise' ? __('school_form.options.advise') : __('login.levels.items.' . $class['level'] . '.name') }}{{ $class['years'] ? '. ' . __('school_form.options.years.' . $class['years']) : '' }}</dd></div>
                 <div><dt>{{ $q('students') }}</dt><dd>{{ $class['students'] }}</dd></div>
-                <div><dt>{{ $q('first') }}</dt><dd>{{ \Illuminate\Support\Str::ucfirst(\Carbon\Carbon::parse($class['first'] . '-01')->locale(app()->getLocale())->isoFormat('MMMM YYYY')) }}</dd></div>
+                <div><dt>{{ $q('first') }}</dt><dd>{{ \Illuminate\Support\Str::ucfirst(\Carbon\Carbon::parse($class['first'] . '-01')->locale(app()->getLocale())->monthYear()) }}</dd></div>
                 <div><dt>{{ $q('minutes') }}</dt><dd>{{ __('school_form.options.minutes')[$class['minutes']] ?? __('school_form.options.minutes_n', ['n' => $class['minutes']]) }}</dd></div>
                 <div><dt>{{ $q('language') }}</dt><dd>{{ config('zedville.languages')[$class['language']] ?? $class['language'] }}</dd></div>
                 <div><dt>{{ $q('language_level') }}</dt><dd>{{ __('school_form.options.language_level.' . $class['language_level']) }}</dd></div>

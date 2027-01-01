@@ -82,14 +82,14 @@ class Figure
                 . $name . '</title></polyline>';
             $end = end($series['points']);
             if (empty($series['no_dot'])) {
-                $svg .= self::dot($x($end[0]), $y($end[1]), $color, $name . ': ' . self::value($end[1], $f['y']['unit'] ?? 'plain', $f['y']['decimals'] ?? 0));
+                $svg .= self::dot($x($end[0]), $y($end[1]), $color, $name . colon() . ' ' . self::value($end[1], $f['y']['unit'] ?? 'plain', $f['y']['decimals'] ?? 0));
             }
             if (isset($series['label_at'])) {
                 [$lx, $ly] = $series['label_at'];
                 $svg .= self::text($x($lx), $y($ly) + match ($series['side'] ?? 'above') { 'above' => -10, 'middle' => 5, default => 22 }, $name, $series['anchor'] ?? 'end', true);
             }
             $legend[] = [$name, $color, 'line'];
-            $rows[] = [$name, implode('; ', array_map(fn ($p) => self::value($p[0], $f['x']['unit'] ?? 'plain', $f['x']['decimals'] ?? 0) . ' → '
+            $rows[] = [$name, implode(colon(';') . ' ', array_map(fn ($p) => self::value($p[0], $f['x']['unit'] ?? 'plain', $f['x']['decimals'] ?? 0) . ' → '
                 . self::value($p[1], $f['y']['unit'] ?? 'plain', $f['y']['decimals'] ?? 0), $series['points']))];
         }
         $svg .= self::marks($f, $x, $y);
@@ -133,7 +133,7 @@ class Figure
             $color = !empty($f['diverging']) ? self::COLORS[$row['value'] < 0 ? 'neg' : 'pos']
                 : (isset($f['emphasis']) ? ($f['emphasis'] === $i ? self::COLORS[3] : self::COLORS['gray']) : self::COLORS[1]);
             $svg .= self::text(6, $y0 + 17, $label, 'start');
-            $svg .= self::bar($x(0), $x($row['value']), $y0 + 25, 16, $color, true, $label . ': ' . $value);
+            $svg .= self::bar($x(0), $x($row['value']), $y0 + 25, 16, $color, true, $label . colon() . ' ' . $value);
             $tip = $row['value'] < 0 ? $x($row['value']) - 8 : max($x($row['value']), $x(0)) + 8;
             $svg .= self::text($tip, $y0 + 38, $value, $row['value'] < 0 ? 'end' : 'start', true);
             $table[] = [$label, $value];
@@ -180,7 +180,7 @@ class Figure
                 $isTop = $k === end($shown);
                 // a 2px gap between stacked parts
                 $svg .= self::column($cx - $width / 2, $width, $y($base + $v), $y($base) - ($base > 0 ? 2 : 0), $color, $isTop,
-                    ($parts ? self::t($parts[$k]['name']) . ': ' : '') . self::value($v, $unit, $decimals));
+                    ($parts ? self::t($parts[$k]['name']) . colon() . ' ' : '') . self::value($v, $unit, $decimals));
                 $base += $v;
             }
             $svg .= self::text($cx, $y($totals[$i]) - 8, self::value($totals[$i], $unit, $decimals), 'middle', true);
@@ -349,7 +349,7 @@ class Figure
 
     private static function points(array $points, array $f): string
     {
-        return implode('; ', array_map(fn ($p) => self::value($p[0], 'plain', 0) . ' → ' . self::value($p[1], $f['y']['unit'] ?? 'plain', $f['y']['decimals'] ?? 0), $points));
+        return implode(colon(';') . ' ', array_map(fn ($p) => self::value($p[0], 'plain', 0) . ' → ' . self::value($p[1], $f['y']['unit'] ?? 'plain', $f['y']['decimals'] ?? 0), $points));
     }
 
     private static function color(int|string $slot): string

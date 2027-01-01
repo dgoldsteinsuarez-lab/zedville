@@ -33,7 +33,7 @@ return [
         'vampire' => [
             'text' => 'Les **abonnements** oubliés mordent chaque mois.',
             'by' => 'Abonnements', 'who' => '',
-            'mean' => '9,99 Ƶ par mois, c\'est 119,88 Ƶ par an. Lesquels utilises-tu encore ?',
+            'mean' => '10 Ƶ par mois, c\'est 120 Ƶ par an. Lesquels utilises-tu encore ?',
         ],
         'sheep' => [
             'text' => 'Sois **craintif** quand les autres sont **avides**, et avide seulement quand les autres sont craintifs.',
@@ -177,7 +177,7 @@ return [
         ],
         'chute' => [
             'text' => 'Trois mois de dépenses de côté : **ton parachute**.',
-            'by' => 'Fonds d\'urgence', 'who' => '',
+            'by' => 'Épargne de précaution', 'who' => '',
             'mean' => 'Si le frigo tombe en panne, tu n\'as pas besoin d\'emprunter.',
         ],
         'glass' => [
@@ -236,8 +236,8 @@ return [
             'mean' => 'Dans un petit pot, n\'importe quel arbre reste petit. Pour grandir, il faut une bonne terre : l\'école, la santé, un prêt.',
         ],
         'cups' => [
-            'text' => 'Une boisson à 2,50 Ƶ par jour, c\'est **912,50 Ƶ** par an.',
-            'by' => 'Fais le calcul', 'who' => '2,50 × 365',
+            'text' => 'Une boisson à 2 Ƶ par jour, c\'est **730 Ƶ** par an.',
+            'by' => 'Fais le calcul', 'who' => '2 × 365',
             'mean' => 'Pas besoin d\'y renoncer. Décide juste si ça en vaut la peine.',
         ],
         'crystal' => [

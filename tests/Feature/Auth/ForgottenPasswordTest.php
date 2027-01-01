@@ -191,7 +191,7 @@ class ForgottenPasswordTest extends TestCase
     public function test_an_address_that_isnt_an_account_and_too_many_tries(): void
     {
         $this->get('/login?lang=es');
-        $this->post('/forgot-password', ['email' => 'lily@'])->assertSessionHasErrors(['email' => 'Escribe tu correo completo, como tu@colegio.es.']);
+        $this->post('/forgot-password', ['email' => 'lily@'])->assertSessionHasErrors(['email' => 'Escribe tu correo completo, como tu@colegio.org.']);
         $this->post('/forgot-password', ['email' => 'lyli@myschool.org'])->assertSessionHasErrors(['email' => 'Ninguna cuenta tiene este correo. ¿Está bien escrito?']);
         for ($i = 0; $i < 6; $i++) {
             $this->post('/forgot-password', ['email' => 'lily@myschool.org'])->assertRedirect(route('password.wait'));

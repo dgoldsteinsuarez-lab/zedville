@@ -25,7 +25,7 @@ return [
     'card_auto' => 'Este plan te lo ha dado el Ayuntamiento. Todavía puedes elegir el tuyo.',
     // the Intermediate (App\Support\LevelFeatures 'insurance_choice' off): no deductible or co-payment on show
     'card_terms_simple' => 'Si una enfermedad o un accidente cuesta mucho, el seguro paga una parte; los gastos pequeños los pagas tú.',
-    'card_auto_simple' => 'Este plan te lo ha dado el Ayuntamiento. En el Avanzado elegirás el tuyo.',
+    'card_auto_simple' => 'Este plan te lo ha dado el Ayuntamiento. En el nivel Avanzado elegirás el tuyo.',
     'card_choose' => 'Elegir mi seguro',
     'card_see' => 'Ver los planes',
 

@@ -73,8 +73,8 @@ return [
             'none' => '"Your story is just beginning. Step into the city and make your mark."',
         ],
         'fh_praise' => [
-            'legend' => '"Outstanding mastery — you are among the best."',
-            'champion' => '"Strong performance — you are leading."',
+            'legend' => '“Outstanding – you have reached the top.”',
+            'champion' => '“Strong performance – one more step to Legend.”',
             'finhero' => '"Great progress — keep growing."',
             'rookie' => '"Good start — keep learning."',
             'none' => '"Start your FinHero journey today."',

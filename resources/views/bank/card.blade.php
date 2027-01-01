@@ -8,7 +8,7 @@
 @section('content')
 @php
     $pct = fn ($n) => \App\Services\PriceRise::pct($n, false);
-    $date = fn ($d) => \Carbon\Carbon::parse($d)->locale(app()->getLocale())->isoFormat('LL');
+    $date = fn ($d) => \Carbon\Carbon::parse($d)->locale(app()->getLocale())->longDate();
     $monthName = fn (string $ym) => \Carbon\Carbon::createFromFormat('!Y-m', $ym)->locale(app()->getLocale())->isoFormat('MMMM');
     $S = \App\Services\CreditCardService::class;
     $line = fn (string $text) => \Illuminate\Support\Facades\Lang::has('card.lines.' . $text) ? __('card.lines.' . $text) : txn_text($text);

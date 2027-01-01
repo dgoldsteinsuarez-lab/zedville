@@ -55,6 +55,7 @@ return [
         'your_list' => 'Your shopping list',
         'intro' => 'Find these things, nothing else, and stay within the budget. The same product can count more than once.',
         'range' => 'This list costs between Ƶ :min and Ƶ :max, depending on what you choose.',
+        'range_one' => 'This list costs Ƶ :cost.',
         'budget' => 'Budget',
         'budget_left' => 'Left: Ƶ :left',
         'buy_at' => 'at :shop',

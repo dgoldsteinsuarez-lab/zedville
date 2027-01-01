@@ -95,7 +95,7 @@ return [
         'items' => [
             'junior' => [
                 'name' => 'Junior',
-                'grades' => 'Klassen 7 und 8',
+                'grades' => 'Klassen 7 und 8 (12 bis 14 Jahre)',
                 'goal' => 'Lernt den Umgang mit Geld',
                 'points' => [
                     'Das erste Gehalt mit Gehaltsabrechnung und ein Konto bei der Bank der Stadt.',
@@ -106,7 +106,7 @@ return [
             ],
             'rookie' => [
                 'name' => 'Rookie',
-                'grades' => 'Klasse 9',
+                'grades' => 'Klasse 9 (14 bis 15 Jahre)',
                 'goal' => 'Teilt das Gehalt nach der 50/30/20-Regel auf',
                 'points' => [
                     'Ein Budget: Bedürfnisse, Wünsche und Sparen.',
@@ -117,7 +117,7 @@ return [
             ],
             'intermediate' => [
                 'name' => 'Intermediate',
-                'grades' => 'Klasse 10',
+                'grades' => 'Klasse 10 (15 bis 16 Jahre)',
                 'goal' => 'Deckt das Nötige und spart, so viel es geht',
                 'points' => [
                     'Schluss mit der 50/30/20-Regel: Alle entscheiden selbst, wie viel sie sparen.',
@@ -128,7 +128,7 @@ return [
             ],
             'advance' => [
                 'name' => 'Advance',
-                'grades' => 'Klasse 11',
+                'grades' => 'Klasse 11 (16 bis 17 Jahre)',
                 'goal' => 'Lässt das Ersparte wachsen',
                 'points' => [
                     'Kredite aufnehmen, eine Kreditkarte nutzen und die Krankenversicherung wählen.',
@@ -138,7 +138,7 @@ return [
             ],
             'economist' => [
                 'name' => 'Advance Economist',
-                'grades' => 'Klasse 12',
+                'grades' => 'Klasse 12 (17 bis 18 Jahre)',
                 'goal' => 'Versteht die Wirtschaft der Stadt',
                 'points' => [
                     'In einem Schuljahr vergehen :years Jahre in der Stadt.',
@@ -200,6 +200,8 @@ return [
         'bring' => 'Zedville an Ihre Schule holen',
         'login' => 'Anmelden ↑',
         'footer' => 'Finanzwissen für deine Zukunft',
+        // who made the first version of the website
+        'credit' => 'Erste Version entwickelt von Nexovah',
         'register' => 'Registrieren',
         'contact' => 'Kontakt',
         'home' => 'Startseite',
@@ -211,7 +213,7 @@ return [
         'text' => 'Möchten Sie Zedville an Ihre Schule holen oder haben Sie eine Frage? Schreiben Sie uns, wir antworten per E-Mail.',
         'button' => 'E-Mail schreiben',
         'soon' => 'Unsere Adresse veröffentlichen wir hier in Kürze.',
-        'student' => 'Bist du Schüler? Frag zuerst deinen Tutor.',
+        'student' => 'Gehst du noch zur Schule? Frag zuerst deinen Tutor.',
     ],
 
     // back on the log-in page after sending an expired form (App\Exceptions\Handler::pageExpired)

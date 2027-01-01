@@ -11,7 +11,7 @@ return [
     'fact_day' => 'The instalment is taken on the 7th, with the bills',
     'fact_limit' => 'All your instalments together at most 20% of your salary: :max a month',
     'fact_cancel' => '14 days to change your mind: you give the money back and pay no interest',
-    'fact_late' => 'An instalment not paid in its month is late; two in 6 months and the bank lends you nothing for 6 months',
+    'fact_late' => 'An instalment not paid in its month is late. After two late ones in 6 months, the bank lends you nothing for 6 months',
     'sim_title' => 'Calculator: what does it cost me?',
     'amount' => 'How much',
     'months' => 'Term',
@@ -27,7 +27,7 @@ return [
     'yours' => 'Your loans',
     // the Intermediate: a simple loan only to pay an emergency (App\Support\LevelFeatures 'loan_requests' off)
     'simple_title' => 'A loan to pay an unexpected expense',
-    'simple_text' => 'In the Intermediate the bank lends you money only to pay an unexpected expense or a fraud, from «Sort out your unexpected expense»: a simple loan over 6 months. You pay it back in equal instalments with the bills, and you pay back more than you borrowed: the interest. Your loans are below.',
+    'simple_text' => 'In the Intermediate level the bank lends you money only to pay for an unexpected expense or to cover what a fraud took from you, from “Sort out your unexpected expense”: a simple loan over 6 months. You pay it back in equal instalments with the bills, and you pay back more than you borrowed: the interest. Your loans are below.',
     'none' => 'You have no loans.',
     'loan_line' => ':amount over :months months · :instalment a month · :interest in interest',
     'status_active' => 'Running',

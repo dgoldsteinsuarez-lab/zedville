@@ -103,8 +103,8 @@ return [
     'stays' => ['school' => 'immer noch voll', 'clinic' => 'helfen immer noch', 'bridge' => 'jeden Tag befahren', 'energy' => 'jeden Tag Licht'],
     'gone' => ['fuel' => 'hielt ein Jahr', 'cheque' => 'in einem Monat ausgegeben', 'party' => 'dauerte ein Wochenende', 'light' => 'hielt einen Monat'],
     'end' => ['lost' => 'Du hast die Wahl verloren, aber das hier ist noch da.', 'won' => 'Du hast die Wahl gewonnen, und etwas ist noch da.', 'empty' => 'Du hast die Wahl gewonnen, und nichts ist geblieben.'],
-    'lasts' => 'In Entwicklungsländern bringt jeder Ƶ für widerstandsfähigere Strom-, Wasser- und Verkehrsnetze 4 zurück.',
-    'lasts_hy' => 'Jeder Ƶ für widerstandsfähigere Netze bringt 4 zurück.',
+    'lasts' => 'In Entwicklungsländern bringt jeder Zed für widerstandsfähigere Strom-, Wasser- und Verkehrsnetze 4 zurück.',
+    'lasts_hy' => 'Jeder Zed für widerstandsfähigere Netze bringt 4 zurück.',
     'help' => 'Manchmal muss man heute ausgeben: In einer Krise brauchen die Menschen sofort Hilfe.',
     'govern_again' => 'Noch einmal regieren',
 

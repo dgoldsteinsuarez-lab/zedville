@@ -78,6 +78,6 @@ class Monthly
 
     private static function day(Carbon $date, string $locale): string
     {
-        return $date->copy()->locale($locale)->isoFormat('LL');
+        return $date->copy()->locale($locale)->longDate();
     }
 }

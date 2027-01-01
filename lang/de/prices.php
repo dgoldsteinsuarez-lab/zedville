@@ -4,7 +4,7 @@
 // the shops' notice and what each group is called and why it rose.
 return [
     'groups' => [
-        'oil' => 'Öl',
+        'oil' => 'Speiseöl',
         'electricity' => 'Strom',
         'fruit_veg' => 'Obst und Gemüse',
         'transport' => 'Fahrtkosten',
@@ -13,10 +13,10 @@ return [
         'protein' => 'Fleisch, Fisch, Eier und Hülsenfrüchte',
         'school' => 'Schulgeld',
         'dairy' => 'Milch, Käse und Joghurt',
-        'leisure' => 'Freizeit und Plan des Monats',
+        'leisure' => 'Freizeit und Monatsplan',
         'rent' => 'Miete',
         'water' => 'Wasser',
-        'mall' => 'Kleidung und Läden der City Mall',
+        'mall' => 'Kleidung und Läden im Einkaufszentrum',
         'internet' => 'Internet',
         'electronics' => 'Elektronik',
     ],
@@ -64,7 +64,7 @@ return [
     'no_survey' => 'Du hast die Umfrage zum Konsumprofil noch nicht gemacht: Sobald du sie machst, siehst du hier auch deine Einkäufe.',
     'on_average' => ':item (im Durchschnitt)',
     'month_extra' => 'Insgesamt kostet dein Monat :extra mehr: statt :before jetzt :after.',
-    'also' => 'Der Plan des Monats und die Geschäfte haben die neuen Preise auch schon.',
+    'also' => 'Der Monatsplan und die Geschäfte haben die neuen Preise auch schon.',
     'not_yet' => 'Die Preise in Zedville steigen im :month.',
     'banner' => 'Neue Preise seit :month: im Durchschnitt :index mehr.',
     'banner_link' => 'Sehen, was teurer geworden ist',

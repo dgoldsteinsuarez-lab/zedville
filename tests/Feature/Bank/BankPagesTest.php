@@ -161,7 +161,7 @@ class BankPagesTest extends TestCase
 
         $this->actingAs($user)->from(route('bank.transfer'))->post(route('bank.transfer_store'), ['to' => 'friend', 'amount' => 0])
             ->assertRedirect(route('bank.transfer'));
-        $this->actingAs($user)->get(route('bank.transfer'))->assertSee('Please check this:')->assertSee('The amount must be at least 0.01.');
+        $this->actingAs($user)->get(route('bank.transfer'))->assertSee('Please check this:')->assertSee("The minimum amount is Ƶ\u{00A0}0.01.");
     }
 
     public function test_the_old_pages_lead_to_the_new_ones(): void
@@ -191,5 +191,27 @@ class BankPagesTest extends TestCase
             ->assertSeeInOrder(['Girokonto', 'Notgroschen-Konto', 'Geldmarktkonto']);
         $this->actingAs($user)->get(route('bank.transfer'))->assertOk()
             ->assertSee('An einen Freund oder eine Freundin')->assertSee('Kontonummer oder IBAN');
+    }
+
+    /** The Help page was a template about another bank: links that went nowhere, invented figures, services Zedville doesn't have (2026-12-31). */
+    public function test_the_help_page_says_what_this_bank_does_and_every_link_works(): void
+    {
+        [$user] = $this->student();
+        $page = $this->actingAs($user)->get(route('bank.help'))->assertOk()
+            ->assertSee(\App\Services\FraudService::BANK_PHONE)->assertDontSee('views</span>', false)->assertDontSee('mobile app')->assertDontSee('ATM')
+            ->assertSee('In “Pay & transfer”. You need their name');
+        $content = strstr($page->getContent(), '<div class="zb-page">');
+        $this->assertStringNotContainsString('href="#"', $content);
+        foreach (['bank.transfer', 'bank.bank_statement_show', 'bank.payslip', 'bank.my_account'] as $route) {
+            $this->assertStringContainsString('href="' . route($route) . '" class="zb-choice"', $content);
+            $this->actingAs($user)->get(route($route))->assertOk();
+        }
+        // the days it tells are the ones the bank uses
+        foreach (['en', 'es', 'fr', 'de'] as $language) {
+            $this->assertMatchesRegularExpression('/\b' . \App\Http\Controllers\BankController::SALARY_DAY . '(th|\.|\b)/', __('bank_ui.help_page.a_salary', [], $language));
+            $this->assertMatchesRegularExpression('/\b' . \App\Services\LoanService::DAY . '(th|\.|\b)/', __('bank_ui.help_page.a_bills', [], $language));
+        }
+        $user->forceFill(['preferred_language' => 'de'])->save();
+        $this->actingAs($user)->get(route('bank.help'))->assertOk()->assertSee('Unter „Überweisungen & Zahlungen“.');
     }
 }

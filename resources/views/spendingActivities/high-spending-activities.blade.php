@@ -251,10 +251,10 @@
                     <div class="card-title">{{ $card->text('title') }}</div>
                     <div class="card-desc">{{ $card->text('mission') }}</div>
                     <div class="card-meta">
-                        <span class="meta-tag shop">🏪 {{ str_replace(',', ', ', $card->shop) }}</span>
+                        <span class="meta-tag shop">🏪 {{ collect(explode(',', (string) $card->shop))->map(fn ($shop) => \App\Models\Activity::shopName(trim($shop)))->implode(', ') }}</span>
                         <span class="meta-tag dest">📍 {{ $card->text('destination') }}</span>
                         @if ($card->budget)
-                            <span class="meta-tag budget">📝 {{ __('spending.list.budget') }}: {{ zeds($card->budget) }}</span>
+                            <span class="meta-tag budget">📝 {{ __('spending.list.budget') }}{{ colon() }} {{ zeds($card->budget) }}</span>
                         @endif
                     </div>
                 </div>

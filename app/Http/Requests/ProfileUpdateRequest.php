@@ -23,4 +23,9 @@ class ProfileUpdateRequest extends FormRequest
             // nothing else is the student's to change: not the class, nor the address, which the city gives
         ];
     }
+
+    public function messages(): array
+    {
+        return ['nickname.*' => __('login.register.bad_nickname')];
+    }
 }

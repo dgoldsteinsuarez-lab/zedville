@@ -22,7 +22,7 @@ return [
     'direct_text' => 'Se paga por lo que ganas o lo que tienes. Ejemplo: el impuesto sobre tu sueldo.',
     'indirect' => 'Impuesto indirecto',
     'indirect_text' => 'Se paga al comprar y ya va dentro del precio. Ejemplo: el IVA.',
-    'kinds_note' => 'En la vida real, el impuesto sobre el sueldo es el IRPF, y el IVA de casi todo lo que compras es del 21 %.',
+    'kinds_note' => 'En la vida real, el impuesto sobre el sueldo es el impuesto sobre la renta (en España, el IRPF), y en muchos países el IVA de casi todo lo que compras es de alrededor del 20 %.',
     'youth_title' => 'Tu impuesto joven',
     'youth_text' => 'Cada día de cobro, el :withheld de tu sueldo se retiene para Hacienda: es un pago por adelantado. En :month, Hacienda hace tu declaración automáticamente, sin que tengas que hacer nada. Para los jóvenes, el impuesto es solo el :rate, así que te devuelve la diferencia.',
     'youth_text_hy' => 'El :withheld de tu sueldo, cada día de cobro. En :month, declaración automática: el impuesto es el :rate y te devuelven el resto.',
@@ -34,7 +34,7 @@ return [
     'row_withheld' => 'Retenido (:rate)',
     'row_due' => 'Tu impuesto joven (:rate)',
     'row_refund' => 'Te devuelven',
-    'later' => 'Desde el Intermedio, de tu sueldo se retendrá un pequeño impuesto joven.',
+    'later' => 'Desde el nivel Intermedio, de tu sueldo se retendrá un pequeño impuesto joven.',
     'task_link' => 'Haz la tarea «:task»',
 
     // FinHero, tarea 18
@@ -51,7 +51,7 @@ return [
         'q_indirect' => '«Se paga al comprar y ya va dentro del precio.» ¿Qué palabra es?',
         'q_withholding' => '«La parte de tu sueldo que se guarda para Hacienda cada día de cobro, por adelantado.» ¿Qué palabra es?',
         'q_refund' => '«El dinero que Hacienda te devuelve si pagaste por adelantado más de lo que te tocaba.» ¿Qué palabra es?',
-        'q_vat' => 'Compras una camiseta en el City Mall. Parte de su precio es IVA. ¿Qué tipo de impuesto es el IVA?',
+        'q_vat' => 'Compras una camiseta en el centro comercial. Parte de su precio es IVA. ¿Qué tipo de impuesto es el IVA?',
         'q_youth' => 'Cada día de cobro se retiene una parte de tu sueldo para el impuesto joven. ¿Qué tipo de impuesto es?',
         'q_amount' => 'Tu sueldo es de :salary. ¿Cuánto se retiene cada día de cobro para tu impuesto joven (:rate)?',
         'why_direct' => 'Directo: lo pagas tú, según lo que ganas o lo que tienes.',

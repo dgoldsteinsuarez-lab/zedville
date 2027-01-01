@@ -273,7 +273,7 @@
                         $year = array_keys($inflation)[$i];
                         $w = 30; $x = $left + $i * $band + ($band - $w) / 2; $h = $base - $y($value); $r = min(5, $h);
                     @endphp
-                    <g @mouseenter="tip = @js($year . ': ' . $pct($value))" @mouseleave="tip = null">
+                    <g @mouseenter="tip = @js($year . colon() . ' ' . $pct($value))" @mouseleave="tip = null">
                         <rect x="{{ $left + $i * $band }}" y="{{ $top }}" width="{{ $band }}" height="{{ $base - $top + 26 }}" fill="transparent"/>
                         <path d="M{{ $x }},{{ $base }} V{{ $base - $h + $r }} Q{{ $x }},{{ $base - $h }} {{ $x + $r }},{{ $base - $h }} H{{ $x + $w - $r }} Q{{ $x + $w }},{{ $base - $h }} {{ $x + $w }},{{ $base - $h + $r }} V{{ $base }} Z" fill="#2a78d6"/>
                         <text x="{{ $x + $w / 2 }}" y="{{ $base + 20 }}" text-anchor="middle" font-size="13" fill="#5E7069" @class(['zs-year' => $i % 2])>{{ $year }}</text>
@@ -409,7 +409,7 @@
             state() { return ['less', 'same', 'more', 'hyper'][this.step]; },
             loaves() { return Math.floor(20 / (this.bread * this.times)); },
             buy(thing, more) { if (this.bought[thing]) return; this.bought = { ...this.bought, [thing]: true }; this.extra += more; },
-            zeds(value, decimals = 2) { const number = stMoney(cfg.money, value, decimals); return cfg.money.before ? 'Ƶ\u00A0' + number : number + ' Ƶ'; },
+            zeds(value) { const number = stMoney(cfg.money, value, Math.round(value * 100) % 100 ? 2 : 0); return cfg.money.before ? 'Ƶ\u00A0' + number : number + ' Ƶ'; },
         };
     };
     // The price of a loaf in Berlin runs up through all its zeros.

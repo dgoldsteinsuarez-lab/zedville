@@ -86,7 +86,7 @@ return [
         'term_is' => 'The best thing you give up when you use your money for something else.',
     ],
     'see' => [
-        'title' => 'And if you see it?',
+        'title' => 'What if you see it happening?',
         'say' => 'In the evening, you see somebody throwing stones at the bus stop.',
         'q' => 'What do you do?',
         'a' => [

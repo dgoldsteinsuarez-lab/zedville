@@ -152,7 +152,7 @@ return [
             'falls' => [
                 ['Der Rhein führt sehr wenig Wasser', 'Der Sommer ist sehr trocken.'],
                 ['Schiffe laden nur einen Teil', 'Voll beladen berühren sie den Grund.'],
-                ['Treibstoff auf dem Fluss zu bringen, kostet mehr', 'Für die gleiche Ladung sind mehr Fahrten nötig.'],
+                ['Der Treibstofftransport auf dem Fluss kostet mehr', 'Für die gleiche Ladung sind mehr Fahrten nötig.'],
                 ['Benzin wird in Süddeutschland teurer', 'Dort kommt weniger Treibstoff an.'],
                 ['Einige Fabriken stellen weniger her', 'Ihr Material kommt nicht rechtzeitig.'],
             ],
@@ -172,7 +172,7 @@ return [
                 ['Man kauft weniger Benzin', 'Mehr Leute fahren elektrisch.'],
             ],
             'also' => [
-                ['Der Ort bei der Mine wächst', 'Arbeit und Straßen kommen. Das Wasser braucht Schutz.'],
+                ['Der Ort bei der Mine wächst', 'Arbeitsplätze und Straßen entstehen. Das Wasser braucht Schutz.'],
                 ['Solarstrom auch in der Nacht', 'Batterien speichern ihn bis dahin.'],
             ],
             'stays' => 'Batterien werden teurer',
@@ -330,7 +330,7 @@ return [
         'wheat' => [
             'name' => 'Weizen', 'when' => 'Ukraine, 2022',
             'falls' => [
-                ['Der Krieg blockiert die Häfen', 'Der Weizen wurde mit Schiffen gebracht.'],
+                ['Der Krieg blockiert die Häfen', 'Der Weizen verließ das Land per Schiff.'],
                 ['Viel weniger Weizen erreicht die Welt', 'Er kommt nicht aus dem Land.'],
                 ['Weizen wird überall teurer', 'Viele Länder kauften ihn dort.'],
                 ['Brot und Nudeln werden teurer', 'Sie werden aus Weizen gemacht.'],
@@ -360,7 +360,7 @@ return [
         'copper' => [
             'name' => 'Kupfermine', 'when' => 'Panama, November 2023',
             'falls' => [
-                ['Eine große Kupfermine schließt', 'Das Gericht sagt: Ihr Vertrag verstößt gegen die Verfassung.'],
+                ['Eine große Kupfermine schließt', 'Das Oberste Gericht sagt: Ihr Vertrag verstößt gegen die Verfassung.'],
                 ['Tausende verlieren ihre Arbeit', 'Mine und Zulieferer gaben rund 40.000 Menschen Arbeit.'],
                 ['Panama verkauft viel weniger an andere Länder', 'Die Mine machte 5 % der ganzen Wirtschaft aus.'],
                 ['Das Land wird als Schuldner schlechter bewertet', 'Es kommen weniger Steuern herein, und die Geldgeber zweifeln mehr.'],

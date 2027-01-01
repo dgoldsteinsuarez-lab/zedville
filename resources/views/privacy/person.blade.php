@@ -63,7 +63,7 @@
     </div>
 
     <h1>{{ $t('title', ['name' => $person->name]) }}</h1>
-    <p class="pd-lead is-quiet">{{ $t('made', ['date' => now()->locale(app()->getLocale())->isoFormat('LL'), 'school' => $school ?: '—']) }}</p>
+    <p class="pd-lead is-quiet">{{ $t('made', ['date' => now()->locale(app()->getLocale())->longDate(), 'school' => $school ?: '—']) }}</p>
     <p class="pd-lead">{{ $t('invented') }}</p>
     <p class="pd-lead is-quiet">{{ $t('columns') }}</p>
     <ul class="pd-toc">@foreach ($data as $section => $tables)<li><a href="#{{ $section }}">{{ $t('sections.' . $section) }}</a></li>@endforeach</ul>

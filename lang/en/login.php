@@ -162,7 +162,7 @@ return [
 
     'about' => [
         'title' => 'A virtual city where students learn to manage real-life money.',
-        'lead' => 'Zedville is a <b>financial literacy platform for schools</b>. Its central idea: instead of subsidising school and making it free, Zedville\'s City Hall gives every student the money their education costs, and the student manages it. Each month they earn a <b>salary in Zeds</b>, open a bank account and use it to pay their school fees, rent and bills; they also shop, save, invest and take part in city life. <b>No real money is ever used</b>: mistakes cost nothing, and the lessons last a lifetime.',
+        'lead' => 'Zedville is a <b>financial literacy platform for schools</b>. Its central idea: instead of subsidising school and making it free, Zedville\'s City Hall gives every student the money their education costs, and the student manages it. Each month they earn a <b>salary in zeds</b>, open a bank account and use it to pay their school fees, rent and bills; they also shop, save, invest and take part in city life. <b>No real money is ever used</b>: mistakes cost nothing, and the lessons last a lifetime.',
         'students' => [
             'label' => 'For students',
             'title' => 'Learn by living it',
@@ -204,6 +204,8 @@ return [
         'bring' => 'Bring Zedville to your school',
         'login' => 'Log in ↑',
         'footer' => 'Financial skills for your future',
+        // who made the first version of the website
+        'credit' => 'First version built by Nexovah',
         'register' => 'Register',
         'contact' => 'Contact',
         'home' => 'Home',

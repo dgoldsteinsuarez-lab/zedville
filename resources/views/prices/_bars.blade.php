@@ -14,7 +14,7 @@
         <span></span>
     </div>
     @foreach ($groups as $group)
-        <div class="zp-bar-row" title="{{ $group['name'] }}: {{ \App\Services\PriceRise::pct($group['pct']) }}">
+        <div class="zp-bar-row" title="{{ $group['name'] }}{{ colon() }} {{ \App\Services\PriceRise::pct($group['pct']) }}">
             <span class="zp-bar-name">{{ $group['name'] }}</span>
             <span class="zp-bar-track">
                 @if ($group['pct'] > 0)

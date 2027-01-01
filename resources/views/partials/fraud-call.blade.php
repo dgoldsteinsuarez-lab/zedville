@@ -45,8 +45,8 @@
                         <p class="zfc-title" x-text="result.title"></p>
                         <p x-text="result.text"></p>
                         <p x-text="result.name"></p>
-                        <p x-show="result.sign"><strong>{{ __('fraud.signs_title') }}:</strong> <span x-text="result.sign"></span></p>
-                        <p><strong>{{ __('fraud.good_title') }}:</strong> <span x-text="result.good"></span></p>
+                        <p x-show="result.sign"><strong>{{ __('fraud.signs_title') }}{{ colon() }}</strong> <span x-text="result.sign"></span></p>
+                        <p><strong>{{ __('fraud.good_title') }}{{ colon() }}</strong> <span x-text="result.good"></span></p>
                         <p class="zfc-slogan" x-text="result.slogan"></p>
                         <div class="zfc-buttons">
                             <a x-show="result.resolve" :href="result.resolve" class="zfc-answer">{{ __('fraud.go_resolve') }}</a>

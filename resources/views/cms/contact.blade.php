@@ -6,7 +6,7 @@
 {{-- Only the address: the old form sent nothing. The address is ZEDVILLE_CONTACT_EMAIL in .env (config/zedville.php). --}}
 @php($email = config('zedville.contact_email'))
 <section class="registerSection xl:my-20 lg:my-16 md:my-12 sm:my-10 my-8">
-    <div class="container mx-auto">
+    <div class="container mx-auto px-4">
         <div class="pageHeading text-center max-w-[560px] mx-auto">
             <h1 class="themeHeading text-[28px] lg:text-[32px] xl:text-[48px] font-semibold leading-tight mb-8">{{ __('login.contact_page.title') }}</h1>
             <p class="text-base xl:text-lg leading-snug mb-10">{{ __('login.contact_page.text') }}</p>

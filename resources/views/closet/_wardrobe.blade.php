@@ -62,7 +62,7 @@
             <template id="wd-more-{{ $thing->id }}">
                 <b>{{ $thing->name }}@if ($thing->bought->gt(now()->subDays(7))) <i>{{ $t('new') }}</i>@endif</b>
                 <dl>
-                    <div><dt>{{ $t('bought') }}</dt><dd>{{ $thing->bought->locale(app()->getLocale())->isoFormat('ll') }}</dd></div>
+                    <div><dt>{{ $t('bought') }}</dt><dd>{{ $thing->bought->locale(app()->getLocale())->shortDate() }}</dd></div>
                     {{-- what a present cost isn't said --}}
                     @unless ($thing->from)<div><dt>{{ $t('price') }}</dt><dd>{{ $short($thing->price) }}</dd></div>@endunless
                     <div><dt>{{ $t('lasts') }}</dt><dd>{{ $t('years', ['n' => $thing->years]) }}</dd></div>
@@ -94,7 +94,7 @@
             <section class="wd-side">
                 <h2>{{ $t('durable') }}</h2>
                 <ul class="wd-list">
-                    @foreach ($things as $thing)<li><img src="{{ $thing->picture }}" alt=""><span><b>{{ $thing->name }}@if ($thing->qty > 1) ×{{ $thing->qty }}@endif</b> {{ $thing->bought->locale(app()->getLocale())->isoFormat('ll') }} · {{ $thing->from ? $t('present', ['name' => $thing->from]) : $short($thing->price) }}</span></li>@endforeach
+                    @foreach ($things as $thing)<li><img src="{{ $thing->picture }}" alt=""><span><b>{{ $thing->name }}@if ($thing->qty > 1) ×{{ $thing->qty }}@endif</b> {{ $thing->bought->locale(app()->getLocale())->shortDate() }} · {{ $thing->from ? $t('present', ['name' => $thing->from]) : $short($thing->price) }}</span></li>@endforeach
                 </ul>
             </section>
         @endif

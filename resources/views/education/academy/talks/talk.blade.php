@@ -28,7 +28,7 @@
                     <label><span>{{ $t('help') }}</span><select x-model="help"><option value="">–</option>@foreach ($languages as $code => $name)@if ($code !== $lang)<option value="{{ $code }}">{{ $name }}</option>@endif @endforeach</select></label>
                 </div>
                 <figure class="st-pic zt-pic"><template x-for="(url, i) in cfg.pictures" :key="url"><img :src="url" alt="" x-show="i === part" width="1200" height="750"></template>
-                    <template x-if="word && !over"><p class="zt-means" aria-live="polite"><b lang="{{ $lang }}" x-text="now.words[word - 1][0]"></b> <span lang="{{ $lang }}" x-text="now.words[word - 1][1]"></span><template x-if="help"><small :lang="help" x-text="cfg.texts[help].words[word - 1].join(': ')"></small></template></p></template>
+                    <template x-if="word && !over"><p class="zt-means" aria-live="polite"><b lang="{{ $lang }}" x-text="now.words[word - 1][0]"></b> <span lang="{{ $lang }}" x-text="now.words[word - 1][1]"></span><template x-if="help"><small :lang="help" x-text="cfg.texts[help].words[word - 1].join(help === 'fr' ? '\u00A0: ' : ': ')"></small></template></p></template>
                 </figure>
                 <div class="zt-words" lang="{{ $lang }}">
                     <template x-for="n in heard" :key="n"><button type="button" :class="{ 'is-on': word === n }" @click="word = word === n ? 0 : n" x-text="now.words[n - 1][0]"></button></template>

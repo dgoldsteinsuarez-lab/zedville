@@ -83,7 +83,7 @@ class SpendingShoppingListTest extends TestCase
         $this->assertSame(65.0, (float) $activity->fresh()->budget);
         $this->pay($user, $activity, 'supermarkets', $this->ids('supermarkets', 'omnivore',
             ['Seafood', 'Fish', 'Beef', 'Rice', 'Pasta', 'Mixed National Fruits', 'Mixed International Fruits', 'Cheese']))
-            ->assertStatus(422)->assertJson(['message' => 'That is over the budget: Ƶ 67.23 of Ƶ 65.00.']);
+            ->assertStatus(422)->assertJson(['message' => 'That is over the budget: Ƶ 67.23 of Ƶ 65.']);
         $this->assertSame(0, DB::table('orders')->count());
 
         // Daniel's party basket (Ƶ 56.51, over the old Ƶ 55): fish, seafood, two fruits the same
@@ -112,7 +112,7 @@ class SpendingShoppingListTest extends TestCase
 
         // the budget counts what was already spent: Ƶ 28 + a Ƶ 120 sweater is over Ƶ 80
         $this->pay($user, $activity, 'products', $this->ids('products', 'BeU - BeLuxury', ['Nice Sweater']))
-            ->assertStatus(422)->assertJson(['message' => 'That is over the budget: Ƶ 148.00 of Ƶ 80.00.']);
+            ->assertStatus(422)->assertJson(['message' => 'That is over the budget: Ƶ 148 of Ƶ 80.']);
         $this->pay($user, $activity, 'products', $this->ids('products', 'BeU - BeLuxury', ['Premium Socks']))
             ->assertOk()->assertJson(['list_complete' => true]);
         $this->assertDatabaseHas('activity_completions', ['student_id' => $user->id, 'activity_type' => 'low_budget_activity']);

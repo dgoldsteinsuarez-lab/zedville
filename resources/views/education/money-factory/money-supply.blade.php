@@ -89,7 +89,7 @@
         <div class="zm-stack" role="img" aria-label="{{ __('money.supply_chart_title') }}">
             @foreach ($parts as [$key, $value, $colour])
                 <span style="flex:{{ $value }};background:{{ $colour }}"
-                      @mouseenter="tip = @js(__('money.seg_' . $key) . ': ' . $n($value) . ' ' . __('money.billions') . ' (' . \App\Support\Money::number($value / $m3 * 100, 1) . ' %)')"
+                      @mouseenter="tip = @js(__('money.seg_' . $key) . colon() . ' ' . $n($value) . ' ' . __('money.billions') . ' (' . \App\Support\Money::number($value / $m3 * 100, 1) . ' %)')"
                       @mouseleave="tip = null"></span>
             @endforeach
         </div>

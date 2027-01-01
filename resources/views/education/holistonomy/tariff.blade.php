@@ -11,7 +11,7 @@
 @include('partials.story')
 @php
     $t = fn ($key, $with = []) => __('game_tariff.' . $key, $with);
-    $words = ['set' => $t('set', ['t' => '#t']), 'yours' => $t('yours', ['t' => '#t']), 'wins' => $t('wins'), 'loses' => $t('loses'), 'same' => $t('same')];
+    $words = ['set' => \App\Support\Hybrid::forScript('game_tariff.set'), 'yours' => \App\Support\Hybrid::forScript('game_tariff.yours'), 'wins' => $t('wins'), 'loses' => $t('loses'), 'same' => $t('same')];
 @endphp
 <div class="st zt{{ \App\Support\Hybrid::on() ? ' is-hybrid' : '' }}" x-data="ztTariff(@js(['cases' => $cases, 'words' => $words, 'found' => $state->pieces]))">
     @include('education.holistonomy._shell')
@@ -59,14 +59,14 @@
                         </div>
                     </template>
                 </div>
-                <button type="button" class="st-btn" @click="screen = 'then'; choice = null" x-text="cfg.words.set.replaceAll('#t', row.say.t)"></button>
+                <button type="button" class="st-btn" @click="screen = 'then'; choice = null" x-text="zvSay(cfg.words.set, { t: row.say.t })"></button>
             </div>
         </div></template>
 
         {{-- what happens because of it --}}
         <template x-if="one && screen === 'then'"><div class="zg-end zt-then">
             <div>
-                <div class="zt-news"><img class="zg-news" :src="news().icon" alt=""><span><small x-text="cfg.words.yours.replaceAll('#t', row.say.t)"></small><h2 class="st-h" x-text="news().title"></h2></span></div>
+                <div class="zt-news"><img class="zg-news" :src="news().icon" alt=""><span><small x-text="zvSay(cfg.words.yours, { t: row.say.t })"></small><h2 class="st-h" x-text="news().title"></h2></span></div>
                 <p class="st-p" x-text="fill(news().text)"></p>
                 <p class="zt-do">{{ $t('do') }}</p>
                 <div class="zg-picks zg-picks--list">
@@ -83,7 +83,7 @@
                         <p class="is-good"><b>{{ $t('good') }}</b><span x-text="fill(choice.good)"></span></p>
                         <p class="is-bad"><b>{{ $t('bad') }}</b><span x-text="fill(choice.bad)"></span></p>
                     </div>
-                    <div class="zg-real"><b>{{ __('learning.really') }}</b><p x-text="one.real"></p><template x-for="source in one.sources" :key="source[1]"><a :href="source[1]" target="_blank" rel="noopener" x-text="@js(__('learning.source')) + ': ' + source[0]"></a></template></div>
+                    <div class="zg-real"><b>{{ __('learning.really') }}</b><p x-text="one.real"></p><template x-for="source in one.sources" :key="source[1]"><a :href="source[1]" target="_blank" rel="noopener" x-text="@js(__('learning.source') . colon() . ' ') + source[0]"></a></template></div>
                     <p class="st-answer" x-text="one.depends"></p>
                     <div class="zg-buttons">
                         <button type="button" class="st-btn" @click="screen = 'pick'">{{ $t('other') }}</button>
@@ -139,7 +139,7 @@
             change(who) { const by = this.moved(who); return by && this.one.rows[0][who.what] ? (by > 0 ? '▲ ' : '▼ ') + (who.money ? zgZeds(Math.abs(by)) : zgNumber(Math.abs(by))) : ''; },
             feels(who) { const by = this.moved(who) * who.better; return by > 0 ? 'wins' : by < 0 ? 'loses' : 'same'; },
             news() { return this.row.t >= this.one.since ? this.one.some : this.one.none; },
-            fill(text) { return text.replace(/#(\w+)/g, (mark, key) => this.row.say[key] ?? mark); },
+            fill(text) { return text.replace(/#(en:)?(\w+)/g, (mark, en, key) => { const said = this.row.say[key]; return said === undefined ? mark : (en ? zvEn : zvOwn)(said); }); },
             choose(choice) {
                 this.choice = choice;
                 if (!this.found.includes(this.one.key)) this.found.push(this.one.key);

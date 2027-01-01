@@ -152,9 +152,9 @@ class Talks
         $tag = [];
         if (isset($look['pack'])) {
             [$size, $unit, $price, $each, $per] = $look['pack'];
-            $tag = [self::price($price, $language), Money::plain($size, 1, $language) . "\u{00A0}" . $unit, self::price($each, $language) . trans('shop.unit.per.' . $per, [], $language)];
+            $tag = [Money::short($price, 'Ƶ', $language), Money::plain($size, 1, $language) . "\u{00A0}" . $unit, Money::short($each, 'Ƶ', $language) . trans('shop.unit.per.' . $per, [], $language)];
         } elseif (isset($look['price'])) {
-            $tag = [self::price($look['price'], $language)];
+            $tag = [Money::short($look['price'], 'Ƶ', $language)];
         }
 
         return [
@@ -167,11 +167,5 @@ class Talks
             'digits' => $look['digits'] ?? null,
             'tag' => $tag,
         ];
-    }
-
-    /** A price as a label in a shop writes it, always with its cents. */
-    private static function price(float $amount, string $language): string
-    {
-        return str_replace(Money::number(1, 0, $language), Money::number($amount, 2, $language), Money::short(1, 'Ƶ', $language));
     }
 }

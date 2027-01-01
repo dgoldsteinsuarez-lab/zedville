@@ -8,8 +8,8 @@
 <div class="container-fluid">
     <p>There is nothing to do here: the students ask for a loan in the bank's Loans tab.</p>
     <details class="zv-how"><summary>How it works</summary>
-        <p>In the Intermediate, only a simple 6-month loan to pay an emergency or a fraud's loss (from "Sort out your unexpected
-            expense"). From the Advance on ({{ \App\Support\AdminMap::name('features') }}), students also ask for personal loans: {{ $rules['min'] }} to {{ $rules['max'] }} Ƶ over {{ implode(', ', $rules['terms']) }} months
+        <p>In the Intermediate level, students can only ask for a simple 6-month loan, to pay an emergency or a fraud's loss (from "Sort out your
+            unexpected expense"). From the Advance level on ({{ \App\Support\AdminMap::name('features') }}), students also ask for personal loans: {{ $rules['min'] }} to {{ $rules['max'] }} Ƶ over {{ implode(', ', $rules['terms']) }} months
             at {{ $rules['tae'] }} % APR, equal instalments taken on the 7th with the bills.</p>
         <p>The bank only lends while all of a student's
             instalments stay within {{ $rules['share'] }} % of the salary; {{ $rules['cancel'] }} days to change their mind; an instalment

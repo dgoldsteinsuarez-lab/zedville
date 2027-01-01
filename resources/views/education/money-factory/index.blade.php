@@ -51,7 +51,7 @@
             'not_enough' => __('money.not_enough'),
             'guess_number' => __('money.guess_number'),
             'error' => __('money.error'),
-            'balance' => __('money.balance', ['amount' => ':amount']),
+            'balance' => \App\Support\Hybrid::forScript('money.balance'),
         ],
     ];
 @endphp
@@ -123,7 +123,7 @@
                         </button>
                     </template>
                 </div>
-                <p class="zm-board-note">{{ __('money.rates_note', ['date' => \Carbon\Carbon::parse(\App\Services\CurrencyExchangeService::ECB_DATE)->locale(app()->getLocale())->isoFormat('LL')]) }}</p>
+                <p class="zm-board-note">{{ __('money.rates_note', ['date' => \Carbon\Carbon::parse(\App\Services\CurrencyExchangeService::ECB_DATE)->locale(app()->getLocale())->longDate()]) }}</p>
             </div>
 
             <div class="zm-form" id="zm-form">
@@ -173,7 +173,7 @@
                             <dt>{{ __('money.commission', ['percent' => (\App\Services\CurrencyExchangeService::COMMISSION * 100) . (app()->getLocale() === 'en' ? '%' : ' %')]) }}</dt><dd x-text="valid ? zeds(commission) : '—'"></dd>
                             <dt class="is-total">{{ __('money.you_pay') }}</dt><dd class="is-total" x-text="valid ? zeds(total) : '—'"></dd>
                         </dl>
-                        <p class="zm-small" style="margin:-4px 0 12px" x-text="cfg.t.balance.split(':amount').join(zeds(balance))"></p>
+                        <p class="zm-small" style="margin:-4px 0 12px" x-text="zvSay(cfg.t.balance, { amount: zeds(balance) })"></p>
                         <button type="button" class="zm-btn" x-show="step === 'form'" @click="review()">{{ __('money.exchange_button') }}</button>
                         <div class="zm-btns" x-show="step === 'confirm'" x-cloak>
                             <button type="button" class="zm-btn zm-btn--ghost" @click="step = 'form'">{{ __('money.back') }}</button>
@@ -221,7 +221,7 @@
         <div class="zm-tracker">
             <div class="zm-tracker-side">
                 <p class="zm-small" style="font-weight:700;margin-bottom:6px">{{ __('money_tasks.journey.your_note') }}</p>
-                <div class="zm-note" aria-label="{{ __('money_tasks.journey.your_note') }}: {{ $serial }}">
+                <div class="zm-note" aria-label="{{ __('money_tasks.journey.your_note') }}{{ colon() }} {{ $serial }}">
                     <span class="zm-note-z" aria-hidden="true">Ƶ</span><span class="zm-note-v" aria-hidden="true">20</span>
                     <span class="zm-note-serial">{{ $serial }}</span>
                 </div>
@@ -240,7 +240,7 @@
                     <a href="https://www.wheresgeorge.com/" target="_blank" rel="noopener">💵 {{ __('money_tasks.journey.tracker_us') }}</a>
                     <a href="https://www.eurobilltracker.com/" target="_blank" rel="noopener">💶 {{ __('money_tasks.journey.tracker_eu') }}</a>
                 </div>
-                <p class="zm-small zm-sources" style="list-style:none;padding:0;margin-top:8px">{{ __('money.sources') }}:
+                <p class="zm-small zm-sources" style="list-style:none;padding:0;margin-top:8px">{{ __('money.sources') }}{{ colon() }}
                     <a href="https://tutor2u.net/economics/blog/how-often-does-a-banknote-change-hands" target="_blank" rel="noopener">The Guardian / OnStride (tutor2u)</a> ·
                     <a href="https://www.banque-france.fr/en/publications-and-statistics/publications/banknote-issuance-while-velocity-their-circulation-slowing" target="_blank" rel="noopener">Banque de France</a></p>
             </div>
@@ -406,14 +406,16 @@
                 setTimeout(() => this.rows.forEach((row) => { row.flash = ''; }), 700);
             },
             clockTick() {
-                this.clock = new Date().toLocaleTimeString(cfg.locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                this.clock = new Date().toLocaleTimeString(cfg.locale === 'en' ? 'en-GB' : cfg.locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
             },
             num(value, decimals) {
                 const [whole, cents] = Math.abs(value).toFixed(decimals).split('.');
                 return (value < 0 ? '−' : '') + whole.replace(/\B(?=(\d{3})+(?!\d))/g, cfg.money.thou) + (decimals ? cfg.money.dec + cents : '');
             },
+            // cents only when there are some: 20, 94.91
+            short(value, decimals) { const cents = Math.round(Math.abs(value) * 100); return this.num(cents / 100, cents % 100 ? decimals : 0); },
             zeds(value) {
-                const number = this.num(Math.abs(value), 2);
+                const number = this.short(value, 2);
                 return (value < 0 ? '−' : '') + (cfg.money.before ? 'Ƶ ' + number : number + ' Ƶ');
             },
             row() { return this.rows.find((row) => row.code === this.currency) || this.rows[0]; },
@@ -431,7 +433,7 @@
             shownRate() { const row = this.row(); return this.step === 'confirm' ? this.rateAt(row, this.quoteAt) : row.rate; },
             foreignText() {
                 const row = this.row(), factor = Math.pow(10, row.cents);
-                return this.num(Math.round(this.zedsIn * this.shownRate() * factor) / factor, row.cents) + ' ' + row.code;
+                return this.short(Math.round(this.zedsIn * this.shownRate() * factor) / factor, row.cents) + ' ' + row.code;
             },
             pick(code) { this.currency = code; this.step = 'form'; this.error = ''; this.mission = null; this.guessResult = null; },
             current() { return cfg.missions.find((m) => m.id === this.mission); },

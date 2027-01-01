@@ -145,7 +145,7 @@
                 <span aria-hidden="true">✉️</span>
                 <span class="truncate">
                     @if(!empty($mailbox['unread']))
-                        {{ trans_choice('dashboard.mailbox_new_messages', $mailbox['unread'], ['count' => $mailbox['unread']]) }}@if(!empty($mailbox['latest'])) — {{ $mailbox['latest'] }}@endif
+                        {{ trans_choice('dashboard.mailbox_new_messages', $mailbox['unread'], ['count' => $mailbox['unread']]) }}@if(!empty($mailbox['latest'])) · {{ $mailbox['latest'] }}@endif
                     @else
                         {{ __('dashboard.mailbox_no_new') }}
                     @endif
@@ -155,10 +155,10 @@
         </div>
 
         {{-- Enter Zedville, with the building quick links in the same box, and the quote of the city under them (Daniel, 2026-12-30) --}}
-        <section aria-label="Enter the city" class="rounded-xl border border-[#B7E3D6] bg-[#EEF9F5] px-5 py-3">
+        <section aria-label="{{ __('dashboard.aria.city') }}" class="rounded-xl border border-[#B7E3D6] bg-[#EEF9F5] px-5 py-3">
             <div class="flex flex-col lg:flex-row lg:items-center gap-3">
             <h2 class="text-lg font-bold text-[#014A38] lg:mr-auto">{{ __('dashboard.enter_zedville') }}</h2>
-            <nav aria-label="Building quick links" class="flex flex-wrap gap-2 lg:justify-end">
+            <nav aria-label="{{ __('dashboard.aria.links') }}" class="flex flex-wrap gap-2 lg:justify-end">
                 <a href="{{ url('education/city-mall') }}" class="zv-quicklink">🏬 {{ __('dashboard.city_mall') }}</a>
                 <a href="{{ url('supermarket') }}" class="zv-quicklink">🛒 {{ __('dashboard.supermarket') }}</a>
                 <a href="{{ route('bank.index') }}" class="zv-quicklink">🏦 {{ __('dashboard.bank') }}</a>
@@ -172,7 +172,7 @@
         </section>
 
         {{-- Row 1: Activities | My bank --}}
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="Tasks and money">
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4" aria-label="{{ __('dashboard.aria.tasks') }}">
 
             {{-- Activities to do: the Required ones and the Optional ones apart, each with its sign (Daniel, 2026-12-29) --}}
             <div class="zv-card px-5 py-4">
@@ -192,7 +192,7 @@
                                     } elseif ($diff <= 3) {
                                         $due = [__('dashboard.due', ['day' => $d->locale(app()->getLocale())->isoFormat('ddd')]), 'text-red-600'];
                                     } else {
-                                        $due = [$d->locale(app()->getLocale())->isoFormat(app()->getLocale() === 'en' ? 'MMM D' : 'D MMM'), 'text-gray-500'];
+                                        $due = [$d->locale(app()->getLocale())->shortDay(), 'text-gray-500'];
                                     }
                                 }
                             @endphp
@@ -282,7 +282,7 @@
 
         {{-- Row 2: Badges | Mood --}}
         @php $asksMood = \App\Services\CityMood::asks(auth()->user()); @endphp
-        <section class="grid grid-cols-1 {{ $asksMood ? 'md:grid-cols-2' : '' }} gap-4" aria-label="Badges and mood">
+        <section class="grid grid-cols-1 {{ $asksMood ? 'md:grid-cols-2' : '' }} gap-4" aria-label="{{ __('dashboard.aria.badges') }}">
 
             {{-- My badges --}}
             <div class="zv-card px-5 py-4">

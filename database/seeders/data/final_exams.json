@@ -275,7 +275,7 @@
         },
         {
           "month": 5,
-          "question": "Yara earns Ƶ 2,700 a month. She spends Ƶ 1,290 on needs and Ƶ 920 on wants, and saves the rest. Compared with the 50-30-20 rule, which is true?",
+          "question": "Yara earns Ƶ 2,700 a month. She spends Ƶ 1,290 on needs and Ƶ 920 on wants, and saves the rest. Compared with the 50/30/20 rule, which is true?",
           "options": [
             "Her needs are Ƶ 60 over the rule",
             "Her wants are Ƶ 20 over the rule",
@@ -292,12 +292,12 @@
           "options": [
             "She has Ƶ 896",
             "She has Ƶ 96",
-            "She has Ƶ 900.41",
+            "She has Ƶ 812",
             "She has Ƶ 824"
           ],
           "correct": 0,
           "explanation": "Each year: Ƶ 800 × 3% = Ƶ 24, always worked out on the Ƶ 800. In 4 years: 4 × Ƶ 24 = Ƶ 96 of interest, so Ƶ 800 + Ƶ 96 = Ƶ 896.",
-          "source": "Log In month 6; Library task_6 'Simple Interest' (principal × rate × time; interest only on the original principal, the compound trap)"
+          "source": "Log In month 6; Library task_6 'Simple Interest' (principal × rate × time; interest only on the original principal; 812 takes 3% as 3 zeds a year)"
         },
         {
           "month": 6,
@@ -314,15 +314,15 @@
         },
         {
           "month": 7,
-          "question": "The invoice from the phone shop says: screen repair Ƶ 48, 2 phone cases × Ƶ 6.50 = Ƶ 13, total Ƶ 61. You got only one case. What should you pay once it is corrected?",
+          "question": "The invoice from the phone shop says: screen repair Ƶ 48, 2 phone cases × Ƶ 7 = Ƶ 14, total Ƶ 62. You got only one case. What should you pay once it is corrected?",
           "options": [
             "You pay Ƶ 48",
-            "You pay Ƶ 54.50",
-            "You pay Ƶ 61",
-            "You pay Ƶ 67.50"
+            "You pay Ƶ 55",
+            "You pay Ƶ 62",
+            "You pay Ƶ 69"
           ],
           "correct": 1,
-          "explanation": "With one case: Ƶ 48 + Ƶ 6.50 = Ƶ 54.50. Check every line of an invoice before you pay, and ask the seller to correct any mistake.",
+          "explanation": "With one case: Ƶ 48 + Ƶ 7 = Ƶ 55. Check every line of an invoice before you pay, and ask the seller to correct any mistake.",
           "source": "Library lib_rookie_4 'Receipts, Invoices and Your Statement' (month 7: check every line of an invoice; ask the seller to correct it); Log In month 7 'Paying bills'; FinHero task 20"
         },
         {
@@ -353,15 +353,15 @@
         },
         {
           "month": 9,
-          "question": "At the Supermarket, a 250 g pack of coffee costs Ƶ 2.90 and a 500 g pack costs Ƶ 5.40. Which is cheaper per kilo?",
+          "question": "At the Supermarket, a 250 g pack of coffee costs Ƶ 3 and a 500 g pack costs Ƶ 5. Which is cheaper per kilo?",
           "options": [
-            "The 250 g pack: Ƶ 5.80 a kilo",
-            "The 500 g pack: Ƶ 10.80 a kilo",
+            "The 250 g pack: Ƶ 6 a kilo",
+            "The 500 g pack: Ƶ 10 a kilo",
             "The 250 g pack, because it costs less",
             "Both packs cost the same per kilo"
           ],
           "correct": 1,
-          "explanation": "250 g is a quarter of a kilo: Ƶ 2.90 × 4 = Ƶ 11.60 a kilo. 500 g is half a kilo: Ƶ 5.40 × 2 = Ƶ 10.80 a kilo, so the 500 g pack is cheaper.",
+          "explanation": "250 g is a quarter of a kilo: Ƶ 3 × 4 = Ƶ 12 a kilo. 500 g is half a kilo: Ƶ 5 × 2 = Ƶ 10 a kilo, so the 500 g pack is cheaper.",
           "source": "Log In month 9; Library lib_rookie_3 'Unit Prices and Sales' (for 250 g multiply by 4, for 500 g by 2); FinHero task 19; the Supermarket's shelf labels (price per kilo)"
         },
         {
@@ -379,15 +379,15 @@
         },
         {
           "month": 10,
-          "question": "Marta's statement for May: opening balance Ƶ 640; money in: salary Ƶ 1,480; money out: rent Ƶ 700 and card payments Ƶ 385.60. There is also an account fee of Ƶ 4. What is her closing balance?",
+          "question": "Marta's statement for May: opening balance Ƶ 640; money in: salary Ƶ 1,480; money out: rent Ƶ 700 and card payments Ƶ 385. There is also an account fee of Ƶ 4. What is her closing balance?",
           "options": [
-            "Ƶ 1,034.40",
-            "Ƶ 390.40",
-            "Ƶ 1,038.40",
-            "Ƶ 1,030.40"
+            "Ƶ 1,035",
+            "Ƶ 391",
+            "Ƶ 1,039",
+            "Ƶ 1,031"
           ],
           "correct": 3,
-          "explanation": "Opening balance + money in − money out: Ƶ 640 + Ƶ 1,480 − Ƶ 700 − Ƶ 385.60 − Ƶ 4 = Ƶ 1,030.40. A fee is money out too.",
+          "explanation": "Opening balance + money in − money out: Ƶ 640 + Ƶ 1,480 − Ƶ 700 − Ƶ 385 − Ƶ 4 = Ƶ 1,031. A fee is money out too.",
           "source": "Log In month 10; Library lib_rookie_4 (opening balance + money in − money out = closing balance; fees are money out); FinHero task 24; the bank's Statements tab"
         },
         {
@@ -438,28 +438,28 @@
         },
         {
           "month": 2,
-          "question": "Before prices rose, Jon spent Ƶ 70 a month on fruit and vegetables and Ƶ 30 on electronics. Fruit and vegetables went up 12% and electronics went down 3%. What do the same things cost him now?",
+          "question": "Before prices rose, Jon spent Ƶ 100 a month on fruit and vegetables and Ƶ 100 on electronics. Fruit and vegetables went up 12% and electronics went down 3%. What do the same things cost him now?",
           "options": [
-            "Ƶ 105.00",
-            "Ƶ 109.00",
-            "Ƶ 108.40",
-            "Ƶ 107.50"
+            "Ƶ 210",
+            "Ƶ 218",
+            "Ƶ 212",
+            "Ƶ 209"
           ],
           "correct": 3,
-          "explanation": "Fruit and vegetables: Ƶ 70 + 12% (Ƶ 8.40) = Ƶ 78.40. Electronics: Ƶ 30 − 3% (Ƶ 0.90) = Ƶ 29.10. In all Ƶ 107.50: each thing changes by its own rate, not by the 5% average.",
+          "explanation": "Fruit and vegetables: Ƶ 100 + 12% (Ƶ 12) = Ƶ 112. Electronics: Ƶ 100 − 3% (Ƶ 3) = Ƶ 97. In all Ƶ 209: each thing changes by its own rate, not by the 5% average.",
           "source": "Library lib_int_3 'When Prices Rise' (5% is an average); FinHero task 9 'What went up?' (lang/en/inflation.php; PriceRise::GROUPS: fruit and vegetables +12%, electronics -3%); Log In month 2; the Statistics Office's page"
         },
         {
           "month": 3,
-          "question": "Zoe puts Ƶ 3,000 in a savings account that pays 7% a year. At the end of each year the interest is added to her money, and she takes nothing out. How much does she have after 2 years?",
+          "question": "Zoe puts Ƶ 4,000 in a savings account that pays 5% a year. At the end of each year the interest is added to her money, and she takes nothing out. How much does she have after 2 years?",
           "options": [
-            "Ƶ 3,420.00",
-            "Ƶ 3,434.70",
-            "Ƶ 3,224.70",
-            "Ƶ 3,210.00"
+            "Ƶ 4,400",
+            "Ƶ 4,410",
+            "Ƶ 4,210",
+            "Ƶ 4,200"
           ],
           "correct": 1,
-          "explanation": "Year 1: Ƶ 3,000 + 7% (Ƶ 210) = Ƶ 3,210. Year 2: Ƶ 3,210 + 7% (Ƶ 224.70) = Ƶ 3,434.70. The second year pays more because the first year's interest earns interest too.",
+          "explanation": "Year 1: Ƶ 4,000 + 5% (Ƶ 200) = Ƶ 4,200. Year 2: Ƶ 4,200 + 5% (Ƶ 210) = Ƶ 4,410. The second year pays more because the first year's interest earns interest too.",
           "source": "Library lib_int_4 'Interest That Grows: Compound Interest'; FinHero tasks 7 'Who will have more?' and 17 'Your money grows' (lang/en/compound.php); Log In month 3"
         },
         {
@@ -477,15 +477,15 @@
         },
         {
           "month": 3,
-          "question": "Ivo paid Ƶ 8.40 each for 15 shares. A year later he sold them all at Ƶ 7.60 each. Did he gain or lose money, and how much?",
+          "question": "Ivo paid Ƶ 9 each for 15 shares. A year later he sold them all at Ƶ 7 each. Did he gain or lose money, and how much?",
           "options": [
-            "He gained Ƶ 12.00",
-            "He lost Ƶ 0.80",
-            "He lost Ƶ 12.00",
-            "He lost Ƶ 1.20"
+            "He gained Ƶ 30",
+            "He lost Ƶ 2",
+            "He lost Ƶ 30",
+            "He lost Ƶ 13"
           ],
           "correct": 2,
-          "explanation": "Gain or loss = (selling price − buying price) × number of shares: (Ƶ 7.60 − Ƶ 8.40) × 15 = −Ƶ 12.00, a loss of Ƶ 12.00. A share's price can fall as well as rise.",
+          "explanation": "Gain or loss = (selling price − buying price) × number of shares: (Ƶ 7 − Ƶ 9) × 15 = −Ƶ 30, a loss of Ƶ 30. A share's price can fall as well as rise.",
           "source": "Library lib_int_10 'What Is a Share?'; FinHero task 30 'What is a share?' (lang/en/pisa_shares.php); Log In month 3 (PISA)"
         },
         {
@@ -614,7 +614,7 @@
       "questions": [
         {
           "month": 1,
-          "question": "With the Basic plan (a Ƶ 500 deductible, then a 30% co-payment on the rest), you sprain your wrist (Ƶ 300) and, months later, need a shoulder operation (Ƶ 1,700). Not counting the premiums, how much do you pay?",
+          "question": "You have the Basic plan (a Ƶ 500 excess, then a 30% co-payment on the rest). You sprain your wrist (Ƶ 300) and, months later, you need a shoulder operation (Ƶ 1,700). Not counting the premiums, how much do you pay?",
           "options": [
             "Ƶ 950",
             "Ƶ 800",
@@ -622,12 +622,12 @@
             "Ƶ 600"
           ],
           "correct": 2,
-          "explanation": "Each health problem has its own deductible: the wrist's Ƶ 300 is under Ƶ 500, so it is all yours. The shoulder costs you Ƶ 500 + 30% of Ƶ 1,200 = Ƶ 860: Ƶ 1,160 in all.",
+          "explanation": "Each health problem has its own excess: the wrist's Ƶ 300 is under Ƶ 500, so it is all yours. The shoulder costs you Ƶ 500 + 30% of Ƶ 1,200 = Ƶ 860: Ƶ 1,160 in all.",
           "source": "Library lib_advance_1 'Choosing Your Health Insurance' (each health problem has its own deductible); FinHero task 15 'Choose your health insurance'; Log In month 1; InsuranceService::studentPart (300 -> 300, 1,700 -> 860)"
         },
         {
           "month": 1,
-          "question": "Vera will need a Ƶ 2,000 operation this year. Basic costs Ƶ 30 a month (a Ƶ 500 deductible, then 30% of the rest) and Complete Ƶ 80 a month (10% of every cost). Premiums included, which plan costs her less this year?",
+          "question": "Vera will need a Ƶ 2,000 operation this year. Basic costs Ƶ 30 a month (a Ƶ 500 excess, then 30% of the rest) and Complete Ƶ 80 a month (10% of every cost). Premiums included, which plan costs her less this year?",
           "options": [
             "The Complete plan, by Ƶ 150",
             "The Basic plan, by Ƶ 600",
@@ -653,20 +653,20 @@
         },
         {
           "month": 2,
-          "question": "Your credit card statement is Ƶ 720. On the 7th you pay only the minimum: 3% of what you owe, but at least Ƶ 25. How much do you leave unpaid, at 20% APR?",
+          "question": "Your credit card statement is Ƶ 700. On the 7th you pay only the minimum: 3% of what you owe, but at least Ƶ 25. How much do you leave unpaid? (You pay interest on that part, at 20% APR.)",
           "options": [
-            "Ƶ 698.40",
-            "Ƶ 695",
-            "Ƶ 576",
+            "Ƶ 679",
+            "Ƶ 675",
+            "Ƶ 560",
             "Ƶ 25"
           ],
           "correct": 1,
-          "explanation": "3% of Ƶ 720 is Ƶ 21.60, less than Ƶ 25, so the minimum is Ƶ 25. You leave Ƶ 720 − Ƶ 25 = Ƶ 695 unpaid at 20% APR; paying all Ƶ 720 on the 7th would cost nothing.",
+          "explanation": "3% of Ƶ 700 is Ƶ 21, less than Ƶ 25, so the minimum is Ƶ 25. You leave Ƶ 700 − Ƶ 25 = Ƶ 675 unpaid at 20% APR; paying all Ƶ 700 on the 7th would cost nothing.",
           "source": "The bank's Credit card tab (minimum 3%, at least Ƶ 25; 20% APR on what is deferred; paying it all on the 7th is free; CreditCardService::minimum); Library lib_advance_2 'The Minimum Payment Trap'; Log In month 2"
         },
         {
           "month": 3,
-          "question": "You put Ƶ 1,750 in Zed Directo's 6-month deposit, at 8% a year. In the Advance, when does it pay you, and how much interest?",
+          "question": "You put Ƶ 1,750 in Zed Directo's 6-month deposit, at 8% a year. In the Advance level, when does it pay you the interest, and how much is it?",
           "options": [
             "After 2 months of play: Ƶ 140",
             "After 2 months of play: Ƶ 70",
@@ -674,7 +674,7 @@
             "After 6 months of play: Ƶ 140"
           ],
           "correct": 1,
-          "explanation": "In the Advance a month of play counts as 3 months for saved money, so 6 months are 2 months of play. The deposit then pays half a year's interest: Ƶ 1,750 × 8% × 6 ÷ 12 = Ƶ 70.",
+          "explanation": "In the Advance level a month of play counts as 3 months for saved money, so 6 months are 2 months of play. The deposit then pays half a year's interest: Ƶ 1,750 × 8% × 6 ÷ 12 = Ƶ 70.",
           "source": "Library lib_advance_3 'Compound Interest and Time' (Time in the Advance: the 6-month deposit pays half a year's interest after 2 months of play); Zed Directo's page (ZedDirecto::openDeposit, depositInterest); the bank's turn note (Level::turnMonths = 3); Log In month 3"
         },
         {
@@ -687,7 +687,7 @@
             "About Ƶ 3,750"
           ],
           "correct": 0,
-          "explanation": "72 ÷ 4 = 18, so the money doubles about every 18 years. In 36 years it doubles twice: Ƶ 1,250 → Ƶ 2,500 → Ƶ 5,000 (Ƶ 5,129.92 exactly).",
+          "explanation": "72 ÷ 4 = 18, so the money doubles about every 18 years. In 36 years it doubles twice: Ƶ 1,250 → Ƶ 2,500 → Ƶ 5,000 (more exactly, Ƶ 5,130).",
           "source": "FinHero task 8 'The rule of 72'; Library lib_advance_3 'Compound Interest and Time' (Start Early, and the Rule of 72: twice the time doubles it twice); FinHero task 6 'The snowball'; Log In month 3"
         },
         {
@@ -710,7 +710,7 @@
             "This year: its 6% is twice last year's 3%",
             "Both years: the account paid interest both times",
             "This year: 6% plus 7% makes a 13% gain",
-            "Last year: the interest beat the price rise by 2%"
+            "Last year: the interest beat the price rise by 2 percentage points"
           ],
           "correct": 3,
           "explanation": "Real interest ≈ interest − the price rise. Last year: 3% − 1% = +2%, a real gain; this year: 6% − 7% = −1%, so you have more zeds, but they buy less.",
@@ -718,7 +718,7 @@
         },
         {
           "month": 6,
-          "question": "News: electricity gets much dearer for Zedland's greenhouses, and tomatoes cost more in the shops. On the supply-and-demand chart, which line moved, and what is this kind of price rise called?",
+          "question": "News: electricity gets much more expensive for Zedland's greenhouses, and tomatoes cost more in the shops. On the supply-and-demand chart, which line moved, and what is this kind of price rise called?",
           "options": [
             "Supply moved left: cost-push inflation",
             "Demand moved right: demand-pull inflation",
@@ -731,15 +731,15 @@
         },
         {
           "month": 7,
-          "question": "This year Zedland's government spends Ƶ 215 million and collects Ƶ 200 million in taxes. It covers the gap by selling bonds at 4% a year. How much interest will those bonds cost it each year?",
+          "question": "This year Zedland's government spends Ƶ 225 million and collects Ƶ 200 million in taxes. It covers the gap by selling bonds at 4% a year. How much interest will those bonds cost it each year?",
           "options": [
-            "Ƶ 15 million",
+            "Ƶ 25 million",
             "Ƶ 8 million",
-            "Ƶ 0.6 million",
-            "Ƶ 8.6 million"
+            "Ƶ 1 million",
+            "Ƶ 9 million"
           ],
           "correct": 2,
-          "explanation": "The deficit is Ƶ 215 million − Ƶ 200 million = Ƶ 15 million, borrowed by selling bonds. Their interest is 4% of Ƶ 15 million = Ƶ 0.6 million, that is Ƶ 600,000 every year.",
+          "explanation": "The deficit is Ƶ 225 million − Ƶ 200 million = Ƶ 25 million, borrowed by selling bonds. Their interest is 4% of Ƶ 25 million = Ƶ 1 million every year.",
           "source": "Library lib_advance_7 'Deficits, Debt and Printing Money' (deficit; Four Ways to Cover the Gap: borrowing with bonds, whose interest is more spending); Money Factory «Print money or cut spending?»; Log In month 7"
         },
         {
@@ -747,21 +747,21 @@
           "question": "A website sells tickets for a sold-out concert at half price. It has https and a padlock, gives no address or phone number, and asks you to pay by bank transfer within 10 minutes. What should you think?",
           "options": [
             "It is safe: a padlock proves that the website is honest",
-            "It is probably a fake shop: a padlock only means the data travel encrypted",
+            "It is probably a fake shop: a padlock only means that the data is sent encrypted",
             "It is safe: a bank transfer is the safest way to pay",
             "It is a real bargain, if you pay before the 10 minutes end"
           ],
           "correct": 1,
-          "explanation": "A price far too good, no address or phone and a rush to pay by transfer are signs of a fake shop. A padlock only means the data travel encrypted: fake shops can have one too.",
+          "explanation": "A price far too good, no address or phone and a rush to pay by transfer are signs of a fake shop. A padlock only means that the data is sent encrypted: fake shops can have one too.",
           "source": "PISA FinHero task 29 'Shop safely online' (https and the padlock, the signs of a fake shop, paying safely); Log In month 7"
         },
         {
           "month": 8,
           "question": "Headline: “Zedland prints money to pay the government's bills.” What usually happens to the zed, and to the price in zeds of laptops bought abroad?",
           "options": [
-            "The zed goes up, and the laptops get dearer in zeds",
+            "The zed goes up, and the laptops get more expensive in zeds",
             "The zed goes up, and the laptops get cheaper in zeds",
-            "The zed goes down, and the laptops get dearer in zeds",
+            "The zed goes down, and the laptops get more expensive in zeds",
             "The zed goes down, and the laptops get cheaper in zeds"
           ],
           "correct": 2,
@@ -783,7 +783,7 @@
         },
         {
           "month": 9,
-          "question": "Iris earns Ƶ 38,500 a year and gets a raise of Ƶ 2,500. With Zedville's bands (20% up to Ƶ 40,000, 35% above), how much of the raise does she keep after tax?",
+          "question": "Iris earns Ƶ 38,500 a year and gets a pay rise of Ƶ 2,500. With Zedville's bands (20% up to Ƶ 40,000, 35% above), how much of the pay rise does she keep after tax?",
           "options": [
             "Ƶ 1,625",
             "Ƶ 2,000",
@@ -791,12 +791,12 @@
             "Ƶ 1,850"
           ],
           "correct": 3,
-          "explanation": "Ƶ 1,500 of the raise stays in the 20% band (Ƶ 300 of tax) and Ƶ 1,000 goes above Ƶ 40,000, at 35% (Ƶ 350). That is Ƶ 650 of tax, so she keeps Ƶ 2,500 − Ƶ 650 = Ƶ 1,850.",
+          "explanation": "Ƶ 1,500 of the pay rise stays in the 20% band (Ƶ 300 of tax) and Ƶ 1,000 goes above Ƶ 40,000, at 35% (Ƶ 350). That is Ƶ 650 of tax, so she keeps Ƶ 2,500 − Ƶ 650 = Ƶ 1,850.",
           "source": "Library lib_advance_9 'Tax Returns, Pay Rises and Deductions' (Pay Rises and Your Marginal Rate); PISA FinHero task 28 'Income tax in bands' (a raise is taxed only at the rate of its band); Log In month 9"
         },
         {
           "month": 10,
-          "question": "You have the Basic plan and Ƶ 2,500 of savings: Ƶ 500 you may need any day for the deductible, and Ƶ 2,000 you won't need for at least six months. Prices rise 5%. Where should you keep them?",
+          "question": "You have the Basic plan and Ƶ 2,500 of savings: Ƶ 500 you may need any day for the excess, and Ƶ 2,000 you won't need for at least six months. Prices rise 5%. Where should you keep them?",
           "options": [
             "Ƶ 500 in Zed Directo's deposit and Ƶ 2,000 in the Emergency Fund",
             "Ƶ 500 in the Emergency Fund and Ƶ 2,000 in Zed Directo's deposit",
@@ -842,15 +842,15 @@
         },
         {
           "month": 3,
-          "question": "Making a tonne of cement costs a Zedland plant Ƶ 80, and its dust does Ƶ 25 of harm to the people living nearby. Which policy makes the plant pay the full social cost of each tonne?",
+          "question": "Making a tonne of cement costs a Zedland plant Ƶ 80, and its dust does Ƶ 20 of harm to the people living nearby. Which policy makes the plant pay the full social cost of each tonne?",
           "options": [
-            "A tax of Ƶ 105 a tonne, so each tonne costs it Ƶ 185",
-            "A subsidy of Ƶ 25 a tonne, so each tonne costs it Ƶ 55",
-            "A tax of Ƶ 25 a tonne, so each tonne costs it Ƶ 105",
-            "A tax of Ƶ 12.50 a tonne, so each tonne costs it Ƶ 92.50"
+            "A tax of Ƶ 100 a tonne, so each tonne costs it Ƶ 180",
+            "A subsidy of Ƶ 20 a tonne, so each tonne costs it Ƶ 60",
+            "A tax of Ƶ 20 a tonne, so each tonne costs it Ƶ 100",
+            "A tax of Ƶ 10 a tonne, so each tonne costs it Ƶ 90"
           ],
           "correct": 2,
-          "explanation": "Social cost = private cost + external cost = 80 + 25 = Ƶ 105 a tonne. A tax equal to the harm, Ƶ 25 a tonne, puts that external cost into the plant's own costs.",
+          "explanation": "Social cost = private cost + external cost = 80 + 20 = Ƶ 100 a tonne. A tax equal to the harm, Ƶ 20 a tonne, puts that external cost into the plant's own costs.",
           "source": "Log In month 3 (Q2, Q7: a tax on each tonne of waste); Library lib_economist_3 'Market Failure: Externalities and Public Goods' (Social cost = private cost + external cost; the fix: a tax per unit equal to the harm)"
         },
         {
@@ -894,15 +894,15 @@
         },
         {
           "month": 5,
-          "question": "This year Zedland's nominal GDP rose from Ƶ 800 million to Ƶ 840 million, while the CPI rose from 120 to 124.8. About how much did real GDP grow?",
+          "question": "This year Zedland's nominal GDP rose from Ƶ 800 million to Ƶ 840 million, while the CPI rose from 125 to 130. About how much did real GDP grow?",
           "options": [
-            "By about 0.2%",
+            "It didn't grow",
             "By about 1%",
             "By about 5%",
             "By about 9%"
           ],
           "correct": 1,
-          "explanation": "Nominal GDP grew 40 ÷ 800 = 5%, and inflation was 4.8 ÷ 120 = 4%. Real growth ≈ nominal growth − inflation: 5% − 4% = about 1%.",
+          "explanation": "Nominal GDP grew 40 ÷ 800 = 5%, and inflation was 5 ÷ 125 = 4%. Real growth ≈ nominal growth − inflation: 5% − 4% = about 1%.",
           "source": "Log In month 5 (Q2 real against nominal GDP, Q5 inflation from a price index); Library lib_economist_5 'The Economy's Goals: Growth, Jobs and Stable Prices' (real growth ≈ nominal growth − inflation; inflation rate = (CPI this year − CPI last year) ÷ CPI last year × 100)"
         },
         {
@@ -922,26 +922,26 @@
           "month": 6,
           "question": "Inflation in Zedland is well above the 2% target, so the Central Bank of Zedland raises its policy rate. Which pair of effects is most likely?",
           "options": [
-            "Instalments on variable-rate loans rise, and the Zed gets weaker",
-            "Banks pay less on savings, and the Zed gets stronger",
-            "Instalments on variable-rate loans rise, and the Zed gets stronger",
-            "Firms borrow more to build factories, and imports get dearer"
+            "Instalments on variable-rate loans rise, and the zed gets weaker",
+            "Banks pay less on savings, and the zed gets stronger",
+            "Instalments on variable-rate loans rise, and the zed gets stronger",
+            "Firms borrow more to build factories, and imports get more expensive"
           ],
           "correct": 2,
-          "explanation": "Banks pass the higher rate on to loans and savings, so variable-rate instalments go up. Saving in Zedland pays more, so investors want zeds: the Zed gets stronger and imports get cheaper.",
+          "explanation": "Banks pass the higher rate on to loans and savings, so variable-rate instalments go up. Saving in Zedland pays more, so investors want zeds: the zed gets stronger and imports get cheaper.",
           "source": "Log In month 6 (Q3 variable-rate loan, Q4 investment, Q6 transmission); Library lib_economist_6 'Monetary Policy and Interest Rates', section 'How a Rate Rise Cools the Economy' (variable-rate instalments go up; the Zed tends to get stronger)"
         },
         {
           "month": 7,
-          "question": "In Zedland, 0.8 of each extra zed of income is spent again in the country. The government spends Ƶ 15 million on a new tram line. In the simple model, by how much does GDP rise?",
+          "question": "In Zedland, 0.8 of each extra zed of income is spent again in the country. The government spends Ƶ 20 million on a new tram line. In the simple model, by how much does GDP rise?",
           "options": [
-            "By Ƶ 12 million",
-            "By Ƶ 15 million",
-            "By Ƶ 18.75 million",
-            "By Ƶ 75 million"
+            "By Ƶ 16 million",
+            "By Ƶ 20 million",
+            "By Ƶ 25 million",
+            "By Ƶ 100 million"
           ],
           "correct": 3,
-          "explanation": "MPC = 0.8, so the multiplier is 1 ÷ (1 − 0.8) = 5. GDP rises by 5 × 15 = Ƶ 75 million, because each zed spent becomes someone else's income.",
+          "explanation": "MPC = 0.8, so the multiplier is 1 ÷ (1 − 0.8) = 5. GDP rises by 5 × 20 = Ƶ 100 million, because each zed spent becomes someone else's income.",
           "source": "Log In month 7 (Q7 the multiplier effect); Library lib_economist_7 'Fiscal Policy: The Government's Budget', section 'The Multiplier' (MPC; multiplier = 1 ÷ (1 − MPC); change in GDP = multiplier × the new spending)"
         },
         {
@@ -972,7 +972,7 @@
         },
         {
           "month": 8,
-          "question": "Suppose 1 zed = 1.60 dollars, and a pair of trainers costs 80 dollars on a foreign website. If the Zed depreciates to 1.25 dollars, what happens to their price in zeds?",
+          "question": "Suppose 1 zed = 1.60 dollars, and a pair of trainers costs 80 dollars on a foreign website. If the zed depreciates to 1.25 dollars, what happens to their price in zeds?",
           "options": [
             "It falls from Ƶ 128 to Ƶ 100",
             "It falls from Ƶ 64 to Ƶ 50",
@@ -980,25 +980,25 @@
             "It stays at Ƶ 50: the price is set in dollars"
           ],
           "correct": 2,
-          "explanation": "Dollars into zeds: divide by the rate, so the price goes from 80 ÷ 1.60 = Ƶ 50 to 80 ÷ 1.25 = Ƶ 64. A weaker Zed makes imports dearer.",
+          "explanation": "Dollars into zeds: divide by the rate, so the price goes from 80 ÷ 1.60 = Ƶ 50 to 80 ÷ 1.25 = Ƶ 64. A weaker zed makes imports more expensive.",
           "source": "Log In month 8 (Q5 exchange rate, Q7 winners and losers); Library lib_economist_8, section 'Exchange Rates: Who Gains?' ('Zeds into dollars: multiply by the rate; dollars into zeds: divide'; depreciation: imports get dearer)"
         },
         {
           "month": 9,
-          "question": "Each month, a tax takes Ƶ 90 from Nadia, who earns Ƶ 1,200, and Ƶ 225 from Marco, who earns Ƶ 4,500. What kind of tax is it?",
+          "question": "Each month, a tax takes Ƶ 90 from Nadia, who earns Ƶ 1,500, and Ƶ 225 from Marco, who earns Ƶ 4,500. What kind of tax is it?",
           "options": [
-            "Regressive: it takes 7.5% of Nadia's income and 5% of Marco's",
+            "Regressive: it takes 6% of Nadia's income and 5% of Marco's",
             "Progressive: Marco pays Ƶ 135 more than Nadia",
             "Proportional: each pays the same share of what they earn",
-            "Progressive: it takes 5% of Nadia's income and 7.5% of Marco's"
+            "Progressive: it takes 5% of Nadia's income and 6% of Marco's"
           ],
           "correct": 0,
-          "explanation": "Nadia pays 90 ÷ 1,200 = 7.5% of her income and Marco 225 ÷ 4,500 = 5%. The lower income pays the bigger share, so the tax is regressive, even though Marco pays more zeds.",
+          "explanation": "Nadia pays 90 ÷ 1,500 = 6% of her income and Marco 225 ÷ 4,500 = 5%. The lower income pays the bigger share, so the tax is regressive, even though Marco pays more zeds.",
           "source": "Log In month 9 (Q4 progressive tax, Q5 redistribution); Library lib_economist_9 'Development and Inequality', section 'Reducing Inequality and Poverty' (progressive and regressive taxes; VAT takes a bigger share of low incomes)"
         },
         {
           "month": 10,
-          "question": "Zedland buys most of its gas and petrol abroad. If the Zed depreciates sharply, what is likely to happen to inflation, and how might the Central Bank of Zedland respond?",
+          "question": "Zedland buys most of its gas and petrol abroad. If the zed depreciates sharply, what is likely to happen to inflation, and how might the Central Bank of Zedland respond?",
           "options": [
             "Inflation tends to fall, so the central bank may cut its rate",
             "Inflation tends to rise, so the central bank may raise its rate",
@@ -1006,7 +1006,7 @@
             "Nothing: exchange rates don't affect the prices people pay at home"
           ],
           "correct": 1,
-          "explanation": "A weaker Zed makes imports dearer: the same gas and petrol cost more zeds, so prices rise. To cool inflation, the central bank may raise its rate, which also tends to make the Zed stronger.",
+          "explanation": "A weaker zed makes imports more expensive: the same gas and petrol cost more zeds, so prices rise. To cool inflation, the central bank may raise its rate, which also tends to make the zed stronger.",
           "source": "Log In month 10 (review: Q5 and Q7, the exchange-rate channel) and month 8 (Q7); Library lib_economist_8 ('A strong Zed... keeps inflation down...; a weak one, the opposite') and lib_economist_6 ('Contractionary (tight) policy — raising the rate, to cool spending and inflation'; the Zed tends to get stronger)"
         }
       ]

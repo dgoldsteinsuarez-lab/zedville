@@ -68,7 +68,7 @@ return [
             'line' => 'The country next door sells you shoes and buys your oranges.',
             'ask' => '“Put a tariff on the neighbour’s shoes. Ours are good too!”',
             'people' => ['price' => 'A pair of shoes costs', 'jobs' => 'Jobs in shoes', 'farm' => 'Jobs in oranges'],
-            'some' => ['The neighbour answers!', 'They put a :t tariff on your oranges. You have gained :won jobs in shoes and you lose :lost on the farms.'],
+            'some' => ['The neighbour answers!', 'They put a :t tariff on your oranges. You have gained :won jobs in the shoe factories and you lose :lost on the farms.'],
             'none' => ['The neighbour surprises you!', 'You haven’t put anything on, but they put a 20% tariff on your oranges. You lose 400 jobs on the farms.'],
             'choices' => [
                 'up' => ['Raise your tariff', 'You show the neighbour that it costs them too.', 'They raise theirs as well. It is a trade war: both lose.'],
@@ -85,7 +85,7 @@ return [
             'ask' => '“Foreign steel is too cheap. Protect our steelworks!”',
             'tag' => 'A tonne of steel costs',
             'people' => ['jobs' => 'Jobs at the steelworks', 'users' => 'Jobs where steel is used', 'car' => 'A car costs'],
-            'some' => ['The car factories protest', 'Their steel is dearer. Where steel is used, :lost jobs are gone; the steelworks has created :won.'],
+            'some' => ['The car factories protest', 'Their steel is more expensive. Where steel is used, :lost jobs are gone; the steelworks has created :won.'],
             'none' => ['The steelworks protests', 'It can’t lower its price any more. It shuts down a furnace and lets 100 people go.'],
             'choices' => [
                 'cars' => ['Protect cars too', 'The car factories sell again.', 'Cars cost even more. Tomorrow taxis and garages will ask for help.'],
@@ -93,12 +93,12 @@ return [
                 'help' => ['Help it make special steel', 'It sells something few can make.', 'Taxes pay for it, and it takes years.'],
                 'leave' => ['Let it compete on its own', 'Steel stays cheap for the other factories.', 'If it closes, all the steel will come from abroad.'],
             ],
-            'real' => 'In 2018 the United States put a 25% tariff on steel. A study by its central bank found that factories lost more jobs, because of dearer materials and other countries’ answers, than protection gave them.',
+            'real' => 'In 2018 the United States put a 25% tariff on steel. A study by its central bank found that factories lost more jobs, because of more expensive materials and other countries’ answers, than protection gave them.',
             'depends' => 'It depends on how many factories use that product to work.',
         ],
         'masks' => [
             'name' => 'The face masks',
-            'line' => 'All face masks come from abroad. Making them in your country is dearer.',
+            'line' => 'All face masks come from abroad. Making them in your country is more expensive.',
             'ask' => '“With a 35% tariff we could make them here. What if one day they don’t arrive?”',
             'people' => ['price' => 'A box of 50 costs'],
             'some' => ['A pandemic!', 'Everyone wants masks, and many countries ban selling them abroad. Your factory works day and night.'],

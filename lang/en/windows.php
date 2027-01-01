@@ -24,7 +24,7 @@ return [
         'say' => 'People soon joined in. When something is already broken, breaking more seems less serious.',
     ],
     'idea' => [
-        'title' => '«Broken windows»',
+        'title' => '“Broken windows”',
         'say' => 'In 1982, two researchers wrote: a broken window that nobody repairs shows that nobody cares, and soon there are more.',
         'metro' => 'From 1984 to 1989, the New York subway tried it: a train with new graffiti did not run until it was clean.',
         'doubt' => 'Did it lower crime? Experts still disagree. Crime also fell in cities that did not do it.',
@@ -43,7 +43,7 @@ return [
     'choice' => [
         'title' => 'This vote is about your own money',
         'yes' => 'More votes for yes',
-        'yes_say' => 'Everyone pays :fee, also those who vote no. The city repairs everything.',
+        'yes_say' => 'Everyone pays :fee, even those who vote no. The city repairs everything.',
         'no' => 'More votes for no, or a tie',
         'no_say' => 'You pay nothing now. The damage stays, and it could reach your home.',
     ],

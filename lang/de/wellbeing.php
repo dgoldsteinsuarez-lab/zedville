@@ -22,7 +22,7 @@ return [
     'items' => [
         'home' => [
             'title' => 'Geldsorgen zu Hause',
-            'ask' => 'Was geht dir durch den Kopf? Dreh es um.',
+            'ask' => 'Was geht dir durch den Kopf? Dreh die Karte um.',
             'a' => 'Ich bin schuld.',
             'a_says' => 'Nein. Arbeit und Rechnungen sind Sache der Erwachsenen.',
             'b' => 'Ich muss das lösen.',

@@ -104,7 +104,7 @@ class NotificationLanguageTest extends TestCase
 
         // a hybrid class: each side with its own date
         Hybrid::enable();
-        $this->assertSame('Cambiaste tu contraseña el 10 de diciembre de 2026. (You changed your password on December 10, 2026.)', Hybrid::plain(NotificationText::for($notice('password_changed'))[1]));
+        $this->assertSame('Cambiaste tu contraseña el 10 de diciembre de 2026. (You changed your password on 10 December 2026.)', Hybrid::plain(NotificationText::for($notice('password_changed'))[1]));
     }
 
     public function test_every_language_has_the_notice_texts(): void

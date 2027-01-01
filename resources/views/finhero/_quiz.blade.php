@@ -40,9 +40,9 @@
         <div class="zq-chart">@include('finhero.quiz.' . $quizKey)</div>
     @endif
 
-    <section class="zq-card zq-ask" aria-labelledby="zq-questions" x-data="zqQuiz(@js(['url' => route('finhero.quiz.answers', str_replace('_', '-', $activityKey)), 'questions' => $questions, 'error' => __('quiz.error'), 'chart' => $stage['chart'] ?? null, 'pisa' => __('quiz.pisa')]))">
+    <section class="zq-card zq-ask" aria-labelledby="zq-questions" x-data="zqQuiz(@js(['url' => route('finhero.quiz.answers', str_replace('_', '-', $activityKey)), 'questions' => $questions, 'error' => __('quiz.error'), 'chart' => $stage['chart'] ?? null, 'pisa' => \App\Support\Hybrid::forScript('quiz.pisa')]))">
         <div class="zq-bar-top">
-            <h2 id="zq-questions">{{ __('quiz.questions') }} <span class="zq-qpisa" x-show="cfg.questions[at].pisa" x-text="cfg.pisa.replace(':level', cfg.questions[at].pisa)"></span></h2>
+            <h2 id="zq-questions">{{ __('quiz.questions') }} <span class="zq-qpisa" x-show="cfg.questions[at].pisa" x-text="zvSay(cfg.pisa, { level: cfg.questions[at].pisa })"></span></h2>
             {{-- one number for each question: answered, right or not right yet --}}
             <div class="zq-steps" x-show="cfg.questions.length > 1">
                 <template x-for="(q, qi) in cfg.questions" :key="qi">
@@ -59,7 +59,7 @@
                 </template>
                 <template x-if="q.chart === 'shift'">
                     {{-- supply (blue) and demand (orange); the one the option moves leaves its old place dashed --}}
-                    <svg class="zq-shift" viewBox="0 0 320 226" role="img" :aria-label="cfg.chart.title + ': ' + meet(qi).p">
+                    <svg class="zq-shift" viewBox="0 0 320 226" role="img" :aria-label="cfg.chart.title + @js(colon() . ' ') + meet(qi).p">
                         <defs><clipPath :id="'zqc' + qi"><rect x="41" y="14" width="272" height="183"></rect></clipPath></defs>
                         <line x1="40" y1="198" x2="312" y2="198" class="zq-axis"></line>
                         <line x1="40" y1="14" x2="40" y2="198" class="zq-axis"></line>

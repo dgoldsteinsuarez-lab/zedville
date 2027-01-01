@@ -14,8 +14,8 @@
 
     @forelse ($myAutopilot as $p)
         <div class="mb-3 p-3 rounded border border-[#D2DDDB]">
-            <div class="font-medium">{{ __('profile.autopilot_on_until', ['date' => $p->end_date->translatedFormat('d M Y')]) }}</div>
-            <div class="text-xs text-gray-500">{{ __('profile.autopilot_started', ['date' => $p->start_date->translatedFormat('d M Y'), 'reason' => $p->reason]) }}</div>
+            <div class="font-medium">{{ __('profile.autopilot_on_until', ['date' => $p->end_date->shortDate()]) }}</div>
+            <div class="text-xs text-gray-500">{{ __('profile.autopilot_started', ['date' => $p->start_date->shortDate(), 'reason' => $p->reason]) }}</div>
             <div class="text-xs text-gray-500 mt-1">{{ __('profile.set_by_your_tutor') }}</div>
         </div>
     @empty

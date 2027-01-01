@@ -2,7 +2,7 @@
 
 // Marco de las páginas del estudiante (ver lang/en/layout.php).
 return [
-    'page_title' => 'Zedville - Habilidades financieras para tu futuro',
+    'page_title' => 'Zedville – Habilidades financieras para tu futuro',
 
     'last_login' => 'Último acceso: :when',
     'never' => 'Nunca',
@@ -22,7 +22,7 @@ return [
     'mark_all_read' => 'Marcar todas como leídas',
     'mark_as_read' => 'Marcar como leída',
     'delete_notification' => 'Eliminar notificación',
-    'no_notifications' => 'Todavía no tienes notificaciones. Aquí aparecerá la actividad real de tu cuenta.',
+    'no_notifications' => 'Todavía no tienes notificaciones. Aquí verás lo que pase en tu cuenta.',
     'read' => 'Leídas',
     'unread' => 'No leídas',
     'settings' => 'Configuración',
@@ -83,4 +83,14 @@ return [
     // a form sent from an expired page (App\Exceptions\Handler::pageExpired); "reload" for the page's scripts
     'page_expired' => 'La página había caducado y no se ha guardado nada. Vuelve a intentarlo.',
     'page_expired_reload' => 'La página había caducado y no se ha guardado nada. Recarga la página y vuelve a intentarlo.',
+
+    // the page for an address that doesn't exist or can't be opened (views/errors/minimal)
+    'error_page' => [
+        404 => ['title' => 'Esta página no existe', 'text' => 'Quizá ha cambiado de sitio o hay un error en la dirección.'],
+        403 => ['title' => 'No puedes abrir esta página', 'text' => 'Si crees que deberías poder, pregunta a tu tutor.'],
+        429 => ['title' => 'Demasiados intentos', 'text' => 'Espera un minuto y vuelve a intentarlo.'],
+        500 => ['title' => 'Algo ha fallado', 'text' => 'No es culpa tuya. Vuelve a intentarlo en unos minutos.'],
+        503 => ['title' => 'Volvemos enseguida', 'text' => 'Estamos mejorando Zedville. Vuelve a entrar en unos minutos.'],
+        'back' => 'Volver a Zedville',
+    ],
 ];

@@ -310,7 +310,7 @@
             "In the bank, the Pay slip tab shows your pay slip for each month:",
             "• Employer and pay date — Zedville City Hall pays you on the 6th",
             "• Gross pay — your salary, plus any bonus",
-            "• Deductions — in the Intermediate, the youth tax: 2% of your salary",
+            "• Deductions — in the Intermediate level, the youth tax: 2% of your salary",
             "• Net pay — what reached your current account",
             "Example: if your salary were 3,000 zeds, 60 zeds would be withheld and your net pay would be 2,940 zeds.",
             "The share you send to your Emergency Fund isn't a deduction: it's your own saving, moved after payday."
@@ -470,7 +470,7 @@
             "Spread the risk: buy shares of several companies from different sectors. Don't put all your eggs in one basket.",
             "• Investment fund — it puts the money of many people into shares of many companies, so the risk is spread",
             "Money you'll need soon doesn't go into shares: keep it in your savings.",
-            "In the Intermediate you don't buy shares yet: investing comes later."
+            "In the Intermediate level you don't buy shares yet: investing comes later."
           ]
         }
       ],
@@ -609,7 +609,7 @@
         {
           "title": "Cheaper Premium, Bigger Excess",
           "lines": [
-            "From the Advance you can choose the Complete plan: 80 zeds a month, no excess, and you pay 10% of every bill.",
+            "From the Advance level you can choose the Complete plan: 80 zeds a month, no excess, and you pay 10% of every bill.",
             "For the 4,000-zed operation you'd pay only 400 zeds, but the premium is 50 zeds more every month.",
             "Why is Basic cheaper? With a big excess you pay the small bills yourself, so the insurer expects to pay less.",
             "Basic covers the dentist only after a 3-month waiting period. Emergencies are always covered.",
@@ -625,7 +625,7 @@
             "The part of each bill you pay first",
             "The price of the insurance, paid even if nothing happens",
             "The money the insurer pays you each month",
-            "Your share of the rest of the bill"
+            "The part the insurer gives back if nothing happens all year"
           ],
           "correct": 1
         },
@@ -635,8 +635,8 @@
           "options": [
             "350 zeds: all of it",
             "105 zeds: 30% of it",
-            "245 zeds: 70% of it",
-            "Nothing: the bill is less than the excess"
+            "245 zeds: 70% of the whole bill",
+            "0 zeds: it is less than the excess"
           ],
           "correct": 3
         },
@@ -733,7 +733,7 @@
         {
           "title": "Shorter or Longer?",
           "lines": [
-            "From the Advance you can choose the term: 6, 12 or 24 months, always at 8% a year.",
+            "From the Advance level you can choose the term: 6, 12 or 24 months, always at 8% a year.",
             "• Total paid back — the instalment × the number of months",
             "• Interest — the total paid back − the amount you borrowed",
             "Example: 3,200 zeds over 12 months is 277.95 zeds a month: 3,335.40 in all, so 135.40 of interest.",
@@ -891,7 +891,7 @@
             "Never pay by bank transfer to a seller you don't know: the money is very hard to get back.",
             "Type your card details only on the shop's payment page, never in an email or a chat.",
             "A free trial often turns into a paid subscription: cancel before it renews.",
-            "Example: a free 30-day trial, then 9.99 zeds a month. Forget to cancel, and the next 12 months cost you 119.88 zeds.",
+            "Example: a free 30-day trial, then 10 zeds a month. Forget to cancel, and the next 12 months cost you 120 zeds.",
             "SMS subscriptions keep charging you until you text STOP.",
             "Got a paid SMS you never asked for? Don't reply: call your phone company.",
             "Read the small print first: the real price, how often you pay and how to cancel."
@@ -912,7 +912,7 @@
           "type": "mcq",
           "question": "A shop's page shows a padlock and “https”. What does that tell you?",
           "options": [
-            "The shop is honest",
+            "The shop is honest, because not everybody gets a padlock",
             "The connection is secure, not that the shop is honest",
             "The shop has the lowest prices",
             "Your bank has checked the shop"
@@ -935,7 +935,7 @@
           "question": "A shop you don't know asks you to pay by bank transfer. Why is that risky?",
           "options": [
             "Transfers take longer than cards",
-            "The shop can see your balance",
+            "The shop can see your balance and take more money later",
             "If the shop is fake, the money is hard to get back",
             "Transfers only work in your country"
           ],
@@ -954,12 +954,12 @@
         },
         {
           "type": "mcq",
-          "question": "A music app has a free 30-day trial, then costs 7.99 zeds a month. You forget to cancel. What do you pay in the 6 months after the trial?",
+          "question": "A music app has a free 30-day trial, then costs 8 zeds a month. You forget to cancel. What do you pay in the 6 months after the trial?",
           "options": [
             "Nothing: it was free",
-            "7.99 zeds",
-            "95.88 zeds",
-            "47.94 zeds"
+            "8 zeds",
+            "96 zeds",
+            "48 zeds"
           ],
           "correct": 3
         },
@@ -980,7 +980,7 @@
           "options": [
             "It proves what you bought, what you paid and when",
             "It gives you a discount next time",
-            "The shop needs it to send the parcel",
+            "The shop needs it before it can send you the parcel",
             "It gives you more than 14 days"
           ],
           "correct": 0

@@ -93,7 +93,7 @@ return [
     'what' => [
         'game-domino' => 'Un cambio provoca otro: adivina cuál.',
         'game-routes' => 'Compra por el mundo las partes de un producto, a tiempo.',
-        'game-tariff' => 'Pon un impuesto a lo que viene de fuera: ¿quién gana?',
+        'game-tariff' => 'Pon un impuesto a lo que viene de fuera: ¿quién gana y quién pierde?',
         'game-share' => 'Llega una noticia: ¿qué acciones suben y cuáles bajan?',
         'game-patent' => 'Has inventado una medicina. ¿La proteges o la compartes?',
         'game-mine' => 'Tu país tiene cobre. Hazlo rico paso a paso.',

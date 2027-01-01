@@ -9,7 +9,7 @@
     $months = collect(range(0, 14))->mapWithKeys(function ($i) use ($locale) {
         $month = now()->startOfMonth()->addMonths($i);
 
-        return [$month->format('Y-m') => \Illuminate\Support\Str::ucfirst($month->copy()->locale($locale)->isoFormat('MMMM YYYY'))];
+        return [$month->format('Y-m') => \Illuminate\Support\Str::ucfirst($month->copy()->locale($locale)->monthYear())];
     })->all();
     $names = collect(range(1, 12))->mapWithKeys(fn ($n) => [$n => \Illuminate\Support\Str::ucfirst(\Carbon\Carbon::create(2000, $n, 1)->locale($locale)->isoFormat('MMMM'))]);
     $zones = collect(DateTimeZone::listIdentifiers())->groupBy(fn ($zone) => \Illuminate\Support\Str::before($zone, '/'));

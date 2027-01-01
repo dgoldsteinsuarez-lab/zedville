@@ -28,10 +28,10 @@ class LoginPageTest extends TestCase
     public function test_the_visitor_can_pick_a_language_and_it_is_remembered(): void
     {
         $this->get('/login?lang=es')->assertOk()
-            ->assertSee('¡Bienvenido/a a Zedville!')
+            ->assertSee('¡Te damos la bienvenida a Zedville!')
             ->assertSee('lang="es"', false);
 
-        $this->get('/login')->assertSee('¡Bienvenido/a a Zedville!');
+        $this->get('/login')->assertSee('¡Te damos la bienvenida a Zedville!');
     }
 
     public function test_the_browser_language_is_used_when_none_was_picked(): void

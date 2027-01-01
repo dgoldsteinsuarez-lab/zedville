@@ -10,7 +10,7 @@
     $pct = fn ($n, $sign = false) => \App\Services\PriceRise::pct($n, $sign);
     $index = \App\Services\PriceRise::INDEX;
     $line = fn (string $text) => \Illuminate\Support\Facades\Lang::has('transactions.lines.' . $text) ? __('transactions.lines.' . $text) : $text;
-    $date = fn ($d) => \Carbon\Carbon::parse($d)->locale(app()->getLocale())->isoFormat('LL');
+    $date = fn ($d) => \Carbon\Carbon::parse($d)->locale(app()->getLocale())->longDate();
     $savings = (float) $account->zd_savings_amount;
     $deposit = (float) $account->zd_deposit_amount;
 @endphp
@@ -55,7 +55,7 @@
                     </form>
                 @else
                     <p class="zd-amount">{{ zeds($savings) }}</p>
-                    <p class="zd-small">{{ __('zeddirecto.number') }}: {{ $account->zd_savings_number }} · {{ __('zeddirecto.interest_next', ['amount' => zeds(\App\Services\SavingsLedger::monthlyInterest($savings, \App\Services\ZedDirecto::SAVINGS))]) }}</p>
+                    <p class="zd-small">{{ __('zeddirecto.number') }}{{ colon() }} {{ $account->zd_savings_number }} · {{ __('zeddirecto.interest_next', ['amount' => zeds(\App\Services\SavingsLedger::monthlyInterest($savings, \App\Services\ZedDirecto::SAVINGS))]) }}</p>
                     <form method="POST" action="{{ route('zeddirecto.move') }}" class="zd-form">@csrf
                         <input type="hidden" name="way" value="in">
                         <label for="zd-in">{{ __('zeddirecto.in_title') }}</label>

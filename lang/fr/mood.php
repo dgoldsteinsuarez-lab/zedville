@@ -21,7 +21,7 @@ return [
         'checkins_today' => ':count humeurs notées aujourd\'hui',
         'today' => 'Aujourd\'hui',
         'not_logged' => 'Pas encore noté',
-        'month_average' => 'Moyenne de :month',
+        'month_average' => 'Moyenne : :month',
         'day_logged' => ':count jour noté',
         'days_logged' => ':count jours notés',
         'no_data' => 'Pas de données',

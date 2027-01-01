@@ -172,7 +172,7 @@
             </div></template>
         </div>
         </div>
-        <p class="zu-foot" x-show="known()" x-cloak><img src="{{ $icon('term') }}" alt=""><span><b>{{ $x('term') }}:</b> {{ $x('term_is') }}</span></p>
+        <p class="zu-foot" x-show="known()" x-cloak><img src="{{ $icon('term') }}" alt=""><span><b>{{ $x('term') }}{{ colon() }}</b> {{ $x('term_is') }}</span></p>
     </section>
 </div>
 <style>

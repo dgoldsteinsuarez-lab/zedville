@@ -108,7 +108,7 @@ class Tariffs
     {
         $all = [];
         foreach (self::CASES as $key => $case) {
-            $text = self::marks((array) __('game_tariff.cases.' . $key));
+            $text = self::marks((array) Hybrid::forScript('game_tariff.cases.' . $key));
             $then = fn (int $i, string $which) => [
                 'icon' => self::picture($case['then'][$i]), 'title' => $text[$which][0], 'text' => $text[$which][1],
                 'choices' => collect(self::CHOICES[$key][$i])->map(fn ($choice) => ['key' => $choice, 'name' => $text['choices'][$choice][0], 'good' => $text['choices'][$choice][1], 'bad' => $text['choices'][$choice][2]])->all(),
@@ -141,7 +141,7 @@ class Tariffs
     private static function marks(array $texts): array
     {
         array_walk_recursive($texts, function (&$text) {
-            $text = preg_replace('/:(' . implode('|', self::SAID) . ')\b/', '#$1', $text);
+            $text = preg_replace(['/:(' . implode('|', self::SAID) . ')\b/', '/:en_(' . implode('|', self::SAID) . ')\b/'], ['#$1', '#en:$1'], $text);
         });
 
         return $texts;

@@ -14,7 +14,7 @@ return [
     'what_title' => '¿Qué es el dinero?',
     'functions_intro' => 'El dinero es algo que todo el mundo acepta a cambio de cosas. Tiene tres funciones:',
     'functions_intro_hy' => 'El dinero tiene tres funciones:',
-    'function_exchange' => 'Medio de pago',
+    'function_exchange' => 'Medio de cambio',
     'function_exchange_text' => 'Pagas con él, en vez de cambiar tu bici por diez pizzas.',
     'function_exchange_text_hy' => 'Pagas con él.',
     'function_account' => 'Unidad de cuenta',
@@ -51,7 +51,7 @@ return [
     'step_security_text' => '«Toque, mire y gire»: el relieve, la marca de agua al trasluz y el holograma que cambia hacen fácil descubrir un billete falso.',
     'step_security_text_hy' => '«Toque, mire y gire» para descubrir billetes falsos.',
     'step_check' => 'Control y corte',
-    'step_check_text' => 'Unas máquinas revisan cada billete y cortan las hojas. Los billetes van al Banco Central, después a Universal Bank y a ti.',
+    'step_check_text' => 'Unas máquinas revisan cada billete y cortan los pliegos. Los billetes van al Banco Central, después a Universal Bank y a ti.',
     'step_check_text_hy' => 'Las máquinas revisan los billetes y cortan los pliegos.',
 
     'exchange_title' => 'Cambio de divisas',

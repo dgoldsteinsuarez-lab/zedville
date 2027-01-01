@@ -78,7 +78,7 @@ return [
     'one_year' => '1 año',
     'put' => 'Lo que pones',
     'interest' => 'Intereses',
-    'doubled' => '¡Se ha doblado sin que hagas nada!',
+    'doubled' => '¡Se ha duplicado sin que hagas nada!',
     'prices' => 'Los precios también suben: en un cajón, ese dinero compraría cada vez menos.',
 
     'country' => 'Un país también tiene tentaciones',
@@ -103,8 +103,8 @@ return [
     'stays' => ['school' => 'siguen llenas', 'clinic' => 'siguen atendiendo', 'bridge' => 'se cruzan cada día', 'energy' => 'da luz cada día'],
     'gone' => ['fuel' => 'duró un año', 'cheque' => 'se gastó en un mes', 'party' => 'duró un fin de semana', 'light' => 'duró un mes'],
     'end' => ['lost' => 'Perdiste las elecciones, pero esto sigue aquí.', 'won' => 'Ganaste las elecciones y algo sigue aquí.', 'empty' => 'Ganaste las elecciones y no queda nada.'],
-    'lasts' => 'En los países en desarrollo, cada Ƶ invertido en redes de luz, agua y transporte más resistentes devuelve 4.',
-    'lasts_hy' => 'Cada Ƶ invertido en redes más resistentes devuelve 4.',
+    'lasts' => 'En los países en desarrollo, cada zed invertido en redes eléctricas, de agua y de transporte más resistentes devuelve 4.',
+    'lasts_hy' => 'Cada zed invertido en redes más resistentes devuelve 4.',
     'help' => 'A veces hay que gastar hoy: en una crisis, la gente necesita ayuda enseguida.',
     'govern_again' => 'Gobernar otra vez',
 

@@ -96,7 +96,7 @@
                 <div>
                     <div class="zg-real"><b>{{ $t('real') }}</b>
                         <p x-html="say('job_note')"></p><p x-html="say('finland')"></p>
-                        @foreach (['job', 'teens'] as $one)<a href="{{ $from[$one][1] }}" target="_blank" rel="noopener">{{ __('learning.source') }}: {{ $from[$one][0] }}</a>@endforeach
+                        @foreach (['job', 'teens'] as $one)<a href="{{ $from[$one][1] }}" target="_blank" rel="noopener">{{ __('learning.source') }}{{ colon() }} {{ $from[$one][0] }}</a>@endforeach
                     </div>
                     <button type="button" class="st-btn" @click="go('same')">{{ $t('go') }}</button>
                 </div>
@@ -111,7 +111,7 @@
                 <template x-if="who"><div role="status">
                     <div class="zh-recall">@foreach ($game['remember'] as $when => $both)<div><b>{{ $t("after.$when") }}</b>@foreach ($both as $one => $part)<p class="is-{{ $one }}"><span>{{ $t("who.$one") }}</span><i style="--part: {{ $part }}%"></i><em>{{ \App\Support\Money::percent($part / 100) }}</em></p>@endforeach</div>@endforeach</div>
                     <p class="st-answer">{{ $t('same_says') }}</p>
-                    <p class="zh-go"><button type="button" class="st-btn" @click="go('habits')">{{ $t('go') }}</button><a href="{{ $from['remember'][1] }}" target="_blank" rel="noopener">{{ __('learning.source') }}: {{ $from['remember'][0] }}</a></p>
+                    <p class="zh-go"><button type="button" class="st-btn" @click="go('habits')">{{ $t('go') }}</button><a href="{{ $from['remember'][1] }}" target="_blank" rel="noopener">{{ __('learning.source') }}{{ colon() }} {{ $from['remember'][0] }}</a></p>
                 </div></template>
             </div></template>
 
@@ -162,7 +162,7 @@
                 <div>
                     <h2 class="st-h">{{ $t('ideas.' . $game['idea']) }}</h2>
                     <p class="st-p">{{ $t('ideas_say.' . $game['idea']) }}</p>
-                    <div class="zg-real"><b>{{ $t('real') }}</b><p x-html="say('year')"></p><p><strong x-html="say('yours', { price: zgZeds(price()), then: zgZeds(price() * (1 + cfg.year)) })"></strong></p><a href="{{ $from['year'][1] }}" target="_blank" rel="noopener">{{ __('learning.source') }}: {{ $from['year'][0] }}</a></div>
+                    <div class="zg-real"><b>{{ $t('real') }}</b><p x-html="say('year')"></p><p><strong x-html="say('yours', { price: zgZeds(price()), then: zgZeds(price() * (1 + cfg.year)) })"></strong></p><a href="{{ $from['year'][1] }}" target="_blank" rel="noopener">{{ __('learning.source') }}{{ colon() }} {{ $from['year'][0] }}</a></div>
                     <div class="zg-buttons">
                         <button type="button" class="st-btn" @click="again()">{{ $t('again') }}</button>
                         <a class="st-btn st-btn--soft" href="{{ route('holistonomy.index') }}">{{ __('learning.back') }}</a>

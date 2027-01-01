@@ -15,7 +15,7 @@ return [
     ],
     'city' => [
         'title' => 'Another city',
-        'say' => 'In the 1990s, crime also fell a lot in Los Angeles, where the police did not follow the «broken windows» idea.',
+        'say' => 'In the 1990s, crime also fell a lot in Los Angeles, where the police did not follow the “broken windows” idea.',
         'q' => 'What does that tell you?',
         'a' => [
             'far' => 'New York\'s trains also changed Los Angeles',
@@ -101,11 +101,11 @@ return [
             'sunk' => 'A sunk cost has been paid and can\'t be recovered. This one falls on other people.',
         ],
         'term' => 'Negative externality',
-        'term_is' => 'A cost of an action that falls on others and that whoever causes it doesn\'t pay.',
+        'term_is' => 'A cost that falls on other people and that whoever causes it doesn\'t pay.',
     ],
     'card' => [
         'title' => 'What you take with you',
-        'lines' => ['Two things at the same time: look for a third one.', 'Chance and a control group help you find the cause.', 'The real cost includes what others pay.'],
+        'lines' => ['If two things happen at the same time, look for a third.', 'Chance and a control group help you find the cause.', 'The real cost includes what others pay.'],
     ],
     'alt' => [
         'metro' => 'A worker cleans the graffiti off an underground train.',

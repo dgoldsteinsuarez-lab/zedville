@@ -3,7 +3,7 @@
 // La tarjeta de crédito, desde el Intermedio (App\Services\CreditCardService; bank/card, partials/pay-with).
 return [
     'title' => 'Tarjeta de crédito',
-    'intro' => 'Paga ahora en el City Mall y en las actividades de gasto, y devuélveselo al banco el día 7 del mes siguiente: todo, que no cuesta nada, o una parte, con intereses por el resto.',
+    'intro' => 'Paga ahora en el centro comercial y en las actividades de gasto, y devuélveselo al banco el día 7 del mes siguiente: todo, que no cuesta nada, o una parte, con intereses por el resto.',
     'intro_hy' => 'Paga ahora y devuélveselo al banco el día 7 del mes siguiente.',
     'conditions' => 'Las condiciones',
     'c_limit' => 'Límite: :limit',

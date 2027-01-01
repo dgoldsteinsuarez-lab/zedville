@@ -48,7 +48,7 @@ return [
         'age_yours' => 'Ton pays n\'est pas là ? Chacun a ses règles. Demande à ton tuteur, ou cherche « formation professionnelle » et le nom de ton pays.',
         'ai_k' => 'Et l\'intelligence artificielle ?',
         'ai' => 'Un robot ne sait pas tout faire',
-        'ai_text' => 'L\'IA aide pour les papiers, les textes et les images. Pour réparer un tableau électrique ou s\'occuper d\'une personne, il faut toi.',
+        'ai_text' => 'L\'IA aide pour les papiers, les textes et les images. Pour réparer un tableau électrique ou s\'occuper d\'une personne, on a encore besoin de toi.',
         'ai_try' => 'Touche chaque métier. Quelle part l\'IA pourrait-elle faire ?',
         'ai_level' => [
             1 => 'Presque rien',

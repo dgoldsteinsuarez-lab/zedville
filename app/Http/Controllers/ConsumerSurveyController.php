@@ -90,7 +90,7 @@ class ConsumerSurveyController extends Controller
         if (ConsumerSurvey::doneThisMonth($userId)) {
             return response()->json([
                 'status' => false,
-                'message' => __('surveys.once_per_month', ['date' => now()->startOfMonth()->addMonth()->translatedFormat('j F')]),
+                'message' => __('surveys.once_per_month', ['date' => now()->startOfMonth()->addMonth()->dayMonth()]),
             ], 422);
         }
 
@@ -212,8 +212,8 @@ class ConsumerSurveyController extends Controller
             return response()->json([
                 'status' => true,
                 'message' => $chargeNow || $waiting
-                    ? __('surveys.stored', ['month' => $month->translatedFormat('F Y')])
-                    : __('surveys.stored_next', ['month' => $month->translatedFormat('F Y')]),
+                    ? __('surveys.stored', ['month' => $month->monthYear()])
+                    : __('surveys.stored_next', ['month' => $month->monthYear()]),
                 'data' => $survey,
                 // The student's consumer type for the survey's last screen.
                 'profile' => ($profile = $survey->profile()) + ['html' => view('surveys._month', ['month' => $profile['month']])->render()],

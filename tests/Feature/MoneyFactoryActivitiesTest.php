@@ -88,7 +88,7 @@ class MoneyFactoryActivitiesTest extends TestCase
         $task = $this->assign('mf_headlines', $student);
 
         $this->actingAs($student)->get(route('education.money-factory.activity', 'headlines'))->assertOk()
-            ->assertSee('Read the news: does the Zed go up or down?')->assertDontSee('This activity isn\'t on your class\'s calendar');
+            ->assertSee('Read the news: does the zed go up or down?')->assertDontSee('This activity isn\'t on your class\'s calendar');
 
         $right = $this->answers('mf_headlines', $student);
         $wrong = $right;
@@ -100,7 +100,7 @@ class MoneyFactoryActivitiesTest extends TestCase
         $this->assertDatabaseMissing('activity_completions', ['student_id' => $student->id]);
 
         $this->actingAs($student)->postJson(route('education.money-factory.activity.answers', 'headlines'), ['answers' => $right])->assertOk()
-            ->assertJson(['done' => true, 'message' => 'All right! Activity done.']);
+            ->assertJson(['done' => true, 'message' => 'All correct! Activity done.']);
         $this->assertDatabaseHas('activity_completions', ['student_id' => $student->id, 'activity_type' => $task->key()]);
     }
 
@@ -120,7 +120,7 @@ class MoneyFactoryActivitiesTest extends TestCase
         // not assigned to the class: done on their own (Daniel, 2026-11-02: "Oro si hace otras actividades no
         // asignadas, pero si hay opcionales, no") - never instead of the class's own run of it
         $this->actingAs($student)->postJson(route('education.money-factory.activity.answers', 'story-of-money'), ['answers' => $right])
-            ->assertJson(['right' => [true, true, true, true], 'done' => false, 'own' => true, 'message' => 'All right! It counts towards Gold as an activity on your own.']);
+            ->assertJson(['right' => [true, true, true, true], 'done' => false, 'own' => true, 'message' => 'All correct! It counts towards Gold as an activity on your own.']);
         $this->assertDatabaseHas('activity_completions', ['student_id' => $student->id, 'activity_id' => 0, 'activity_type' => 'own:mf_history']);
         $this->assertSame(1, DB::table('activity_completions')->where('student_id', $student->id)->count());
 
@@ -128,7 +128,7 @@ class MoneyFactoryActivitiesTest extends TestCase
         DB::table('calendar_events')->insert(['classId' => $student->grade, 'sid' => '1', 'title' => 'Wants Plan', 'position' => 'optional',
             'start' => '2026-11-02 00:00:00', 'end' => '2026-11-30 00:00:00', 'created_at' => now(), 'updated_at' => now()]);
         $this->actingAs($student)->postJson(route('education.money-factory.activity.answers', 'story-of-money'), ['answers' => $right])
-            ->assertJson(['done' => false, 'message' => 'All right!']);
+            ->assertJson(['done' => false, 'message' => 'All correct!']);
         $this->actingAs($student)->get(route('education.money-factory.activity', 'story-of-money'))
             ->assertSee('This activity isn\'t on your class\'s calendar right now: you can try it, but it doesn\'t count yet.');
         $this->assertSame(1, DB::table('activity_completions')->where('student_id', $student->id)->count());

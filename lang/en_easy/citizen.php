@@ -4,7 +4,7 @@
 return [
     'bank' => [
         'subtitle' => 'A <span class="term">current account</span> is a bank account for everyday money. Your salary goes in, and you pay your bills from it. Open yours at Universal Bank now.',
-        'narrative' => 'All citizens of Zedville use <strong>Universal Bank</strong>. It is the bank of the city. Your salary in Zeds goes into this account, and your bills are paid from it. Opening it takes only one minute.',
+        'narrative' => 'All citizens of Zedville use <strong>Universal Bank</strong>. It is the bank of the city. Your salary in zeds goes into this account, and your bills are paid from it. Opening it takes only one minute.',
     ],
     'salary' => [
         'subtitle' => 'Say yes to a <span class="term">direct deposit</span>. Then your salary goes into your bank account by itself every payday.',

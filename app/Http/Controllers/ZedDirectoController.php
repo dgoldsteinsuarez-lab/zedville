@@ -85,7 +85,7 @@ class ZedDirectoController extends Controller
         $ends = Carbon::parse(BankAccount::where('student_id', auth()->id())->value('zd_deposit_matures_on'));
 
         return back()->with('success', e(__('flash.zd_deposit_made', ['amount' => zeds((float) $data['amount']),
-            'date' => $ends->locale(app()->getLocale())->isoFormat('LL')])));
+            'date' => $ends->locale(app()->getLocale())->longDate()])));
     }
 
     public function cancel()

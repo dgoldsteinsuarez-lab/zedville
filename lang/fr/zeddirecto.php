@@ -40,7 +40,7 @@ return [
     'deposit_make' => 'Ouvrir',
     'deposit_active' => 'Tu as :amount sur un dépôt jusqu\'au :date. Ce jour-là, tu recevras :interest d\'intérêts sur ton compte d\'épargne.',
     'deposit_cancel' => 'Retirer l\'argent avant',
-    'deposit_cancel_confirm' => 'Si tu le retires maintenant, tu perds :interest d\'intérêts. Tu es sûr(e) ?',
+    'deposit_cancel_confirm' => 'Si tu le retires maintenant, tu perds :interest d\'intérêts. Tu confirmes ?',
     'movements' => 'Opérations',
     'no_movements' => 'Pas encore d\'opérations.',
     'card_title' => 'Zed Directo, une autre banque de la ville',

@@ -11,12 +11,12 @@ use Tests\TestCase;
  * missing from lang/fr would show French students English in the middle of
  * a French page, and a typo in a beginner file would silently never be used.
  *
- * Every file in lang/en is checked except Laravel's own auth/pagination/
- * passwords/validation files, which exist in English only for now.
+ * Every file in lang/en is checked except Laravel's own pagination and
+ * passwords files, which no student's page uses.
  */
 class TranslationFilesTest extends TestCase
 {
-    private const ENGLISH_ONLY_FILES = ['auth', 'pagination', 'passwords', 'validation'];
+    private const ENGLISH_ONLY_FILES = ['pagination', 'passwords'];
 
     private function studentFiles(): array
     {

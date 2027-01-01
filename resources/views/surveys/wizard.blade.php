@@ -32,7 +32,7 @@
         'taxi' => \App\Models\ConsumerSurvey::TAXI,
         'bus' => \App\Models\ConsumerSurvey::BUS,
         'options' => $options,
-        'texts' => $w,
+        'texts' => \App\Support\Hybrid::forScript('surveys.wizard'),
         'lang' => app()->getLocale(),
         'context' => $context,
         'store' => url('/profile/storesurvey'),
@@ -81,7 +81,7 @@
                 <a href="{{ route('bank.index') }}" class="zvq-link">{{ __('surveys.open_bank_account') }} →</a>
             </div>
         @elseif ($surveyDone && $context !== 'activation')
-            <div class="zvq-note">{{ __('surveys.wizard.already_done', ['date' => now()->startOfMonth()->addMonth()->translatedFormat('j F')]) }}</div>
+            <div class="zvq-note">{{ __('surveys.wizard.already_done', ['date' => now()->startOfMonth()->addMonth()->dayMonth()]) }}</div>
         @else
             <label class="zvq-promise">
                 <input type="checkbox" x-model="promised">
@@ -221,12 +221,13 @@ function surveyWizard(config) {
 
         init() { window.addEventListener('resize', () => this.fit()); },
         t(key, params) {
-            let text = this.texts[key] || key;
-            Object.keys(params || {}).forEach(name => { text = text.split(':' + name).join(params[name]); });
-            return text;
+            return zvSay(this.texts[key] || key, params);
         },
         money(amount) {
-            return 'Ƶ' + Number(amount || 0).toLocaleString(config.lang, { minimumFractionDigits: Math.round((amount || 0) * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 });
+            const style = @json(\App\Support\Money::style()); // as App\Support\Money writes it in the student's language
+            const [whole, cents] = Number(amount || 0).toFixed(2).split('.');
+            const number = whole.replace(/\B(?=(\d{3})+(?!\d))/g, style.thou) + (cents === '00' ? '' : style.dec + cents);
+            return style.before ? 'Ƶ\u00A0' + number : number + '\u00A0Ƶ';
         },
         topic() {
             return this.texts[['intro', 'diet', 'groceries', 'lunch', 'transport', 'activities', 'restaurants', 'results'][this.step - 1] + '_title'];

@@ -27,7 +27,7 @@ class DashboardFitsOneScreenTest extends TestCase
                 '<h1 class="text-xl font-bold whitespace-nowrap">', 'class="zv-mailchip', 'Mailbox · no new messages', 'class="zv-mailchip-open">Open</span>',
                 '<section aria-label="Enter the city"', 'Enter Zedville', 'aria-label="Building quick links"',
                 'class="zv-quicklink">🏬 City Mall', 'class="zv-quicklink">🛒 Supermarket', 'class="zv-quicklink">🏦 Bank',
-                'class="zv-quicklink">🎓 Education Finance Department', 'Go to the city', '</section>',
+                'class="zv-quicklink">🎓 Educational Finance Department', 'Go to the city', '</section>',
                 'aria-label="Tasks and money"', 'aria-label="Badges and mood"',
             ], false)
             ->assertDontSee('<section aria-label="Mailbox">', false) // no band of its own at the bottom

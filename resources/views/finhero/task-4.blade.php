@@ -778,7 +778,7 @@
       <div class="intro-icon">📋</div>
       <h1 class="intro-title">{{ __('finhero.task4.title') }}</h1>
       <p class="intro-description">
-        {{ __('finhero.task4.intro') }}
+        {{ __($budget['month'] ? 'finhero.task4.intro' : 'finhero.task4.example_intro') }}
       </p>
 
       <div class="intro-bank">
@@ -799,7 +799,7 @@
     <div class="container">
       <div class="header">
         <h1 class="game-title">{{ __('finhero.task4.game_title') }}</h1>
-        <p class="game-subtitle">{{ __('finhero.task4.game_subtitle') }}</p>
+        <p class="game-subtitle">{{ __($budget['month'] ? 'finhero.task4.game_subtitle' : 'finhero.task4.example_subtitle') }}</p>
       </div>
 
       <div class="stats-row">
@@ -865,39 +865,14 @@
  @include('finhero._i18n')
  <script>
     // Texts in the student's language (lang/<language>/finhero.php).
-    const T = {{ \Illuminate\Support\Js::from(['common' => __('finhero.common'), 'task' => __('finhero.task4')]) }};
+    const T = {{ \Illuminate\Support\Js::from(['common' => \App\Support\Hybrid::forScript('finhero.common'), 'task' => \App\Support\Hybrid::forScript('finhero.task4')]) }};
 
     // ───────────────────────────────────────────────────────────────
     // CONFIG (same as JSX original)
     // ───────────────────────────────────────────────────────────────
 
-    // ╔════════════════════════════════════════════════════════════╗
-    // ║  🔌 IT TEAM: REPLACE THIS WITH A REAL API CALL             ║
-    // ║                                                            ║
-    // ║  These values must come from the student's Monthly Bank    ║
-    // ║  Statement (Needs vs Wants sorting activity).              ║
-    // ║                                                            ║
-    // ║  Example:                                                  ║
-    // ║    async function getStudentBankStatement() {              ║
-    // ║      const r = await fetch('/api/student/bank-statement'); ║
-    // ║      const d = await r.json();                             ║
-    // ║      return {                                              ║
-    // ║        salary:        d.salary,                            ║
-    // ║        actualNeeds:   d.needsTotal,                        ║
-    // ║        actualWants:   d.wantsTotal,                        ║
-    // ║        actualSavings: d.savingsTotal,                      ║
-    // ║      };                                                    ║
-    // ║    }                                                       ║
-    // ╚════════════════════════════════════════════════════════════╝
-    async function getStudentBankStatement() {
-      return {
-        //salary:        4000,
-        salary: {{ $salary ?? 0 }},
-        actualNeeds:   2200,
-        actualWants:   1100,
-        actualSavings: 700,
-      };
-    }
+    // The student's own last whole month, or an example with their salary (App\Services\Finhero\BudgetMonth).
+    const STATEMENT = {{ \Illuminate\Support\Js::from(['salary' => $budget['salary'], 'actualNeeds' => $budget['needs'], 'actualWants' => $budget['wants'], 'actualSavings' => $budget['savings']]) }};
 
     // ╔════════════════════════════════════════════════════════════╗
     // ║  🎯 HEALTHY RANGES — IT team can adjust if needed          ║
@@ -1092,7 +1067,7 @@
     // INITIALIZE
     // ───────────────────────────────────────────────────────────────
     (async function init() {
-      state.data      = await getStudentBankStatement();
+      state.data      = STATEMENT;
       state.questions = buildQuestions(state.data);
 
       state.questions.forEach(q => {
@@ -1123,7 +1098,7 @@
     // ───────────────────────────────────────────────────────────────
     function buildIntroBank() {
       byId("intro-bank-title").textContent =
-        zvT(T.task.bank_title, { salary: zvMoney(state.data.salary) });
+        zvT(T.task.{{ $budget['month'] ? 'bank_title' : 'example_title' }}, { month: {{ \Illuminate\Support\Js::from($budget['month']?->locale(app()->getLocale())->monthYear()) }}, salary: zvMoney(state.data.salary) });
 
       const items = [
         { label: T.common.needs,   val: state.data.actualNeeds,   pct: state.pcts.needs,   ideal: 50, icon: "🏠", colorClass: "needs"   },
@@ -1136,7 +1111,7 @@
           <div class="intro-bank-tile-icon">${item.icon}</div>
           <div class="intro-bank-tile-label">${item.label}</div>
           <div class="intro-bank-tile-val">${zvNum(item.val)}</div>
-          <div class="intro-bank-tile-pct ${item.colorClass}">${item.pct}% <span class="ideal">/ ${item.ideal}%</span></div>
+          <div class="intro-bank-tile-pct ${item.colorClass}">${zvPct(item.pct)} <span class="ideal">/ ${zvPct(item.ideal)}</span></div>
         </div>
       `).join("");
     }
@@ -1175,13 +1150,13 @@
               <div class="actual-fill"
                    style="width:${fillWidth}%;
                           background:linear-gradient(90deg, ${range.color}88, ${range.color});"></div>
-              <div class="actual-pct-label">${actualPct}%</div>
+              <div class="actual-pct-label">${zvPct(actualPct)}</div>
               <div class="ideal-label-top" style="left:${idealPct}%; color:${range.color};">${zvT(T.task.ideal_pct, { pct: idealPct })}</div>
             </div>
             <div class="comparison-bar-footer">
-              <span>0%</span>
+              <span>${zvPct(0)}</span>
               <span class="healthy-range" style="color:${range.color};">${zvT(T.task.healthy_range, { min: range.min, max: range.max })}</span>
-              <span>100%</span>
+              <span>${zvPct(100)}</span>
             </div>
           </div>
         `;
@@ -1527,7 +1502,7 @@
           <div class="health-summary-row">
             <span>${cat.emoji}</span>
             <span class="health-summary-cat ${cat.colorClass}">${cat.label}</span>
-            <span class="health-summary-pct">${cat.pct}%</span>
+            <span class="health-summary-pct">${zvPct(cat.pct)}</span>
             <span class="health-summary-status"
                   style="color:${getStatusColor(st, cat.key)};background:${getStatusBg(st)};">
               ${getStatusLabel(st, cat.key)}

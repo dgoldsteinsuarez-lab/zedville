@@ -106,6 +106,6 @@ class TextSpacingStandardTest extends TestCase
 
         $this->actingAs($student)->get('/finhero/task-4')->assertOk()
             ->assertViewHas('salary', config('zedville.monthly_salary'))
-            ->assertSee('salary: ' . config('zedville.monthly_salary') . ',', false);
+            ->assertViewHas('budget', fn ($month) => $month['salary'] === (int) config('zedville.monthly_salary') && $month['month'] === null);
     }
 }

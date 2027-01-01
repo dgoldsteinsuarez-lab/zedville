@@ -191,7 +191,7 @@ class ClosetController extends Controller
             'purchaseDate' => $thing->bought->toDateString(),
             'pricePaidZeds' => $thing->price,
             'lifespanYears' => $thing->years,
-            'lifeUsedPct' => (int) round($thing->used * 100),
+            'lifeUsedPct' => (int) round(100 * min(1, $thing->bought->floatDiffInYears(now()) / $thing->years)),
             'costPerYear' => $thing->year,
         ]);
 

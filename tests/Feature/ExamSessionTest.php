@@ -106,7 +106,7 @@ class ExamSessionTest extends TestCase
         // released: the student sees the mark and the right answers
         $this->actingAs($tutor)->post(route('admin.exam-results.release', ExamSession::first()))->assertSessionHas('success');
         $this->actingAs($student)->get(route('academy.item', $this->exam))->assertOk()
-            ->assertSee('Your result')->assertSee('1 / 1')->assertSee('Check the right answers');
+            ->assertSee('Your result')->assertSee('1 / 1')->assertSee('See the right answers');
         $this->actingAs($student)->get(route('academy.category', $this->exam->category))->assertSee('Your result: 1/1');
 
         // in Spanish too

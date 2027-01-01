@@ -17,15 +17,15 @@
       "questions": [
         {
           "type": "mcq",
-          "question": "A 200 g bar of chocolate costs 1.30 zeds. What is its price per kilo? (1 kg = 1,000 g)",
+          "question": "A 200 g bar of chocolate costs 3 zeds. What is its price per kilo? (1 kg = 1,000 g)",
           "options": [
-            "2.60 zeds per kilo",
-            "0.26 zeds per kilo",
-            "6.50 zeds per kilo",
-            "13.00 zeds per kilo"
+            "6 zeds per kilo",
+            "3 zeds per kilo",
+            "15 zeds per kilo",
+            "30 zeds per kilo"
           ],
           "correct": 2,
-          "note": "FinHero Task 19 — Which is cheaper? (grams and kilos, price ÷ amount) and the Supermarket's shelf labels, which show the price per kilo, litre or unit next to each price: 1,000 g ÷ 200 g = 5, and 5 × 1.30 = 6.50."
+          "note": "FinHero Task 19 — Which is cheaper? (grams and kilos, price ÷ amount) and the Supermarket's shelf labels, which show the price per kilo, litre or unit next to each price: 1,000 g ÷ 200 g = 5, and 5 × 3 = 15."
         },
         {
           "type": "mcq",
@@ -41,23 +41,23 @@
         },
         {
           "type": "mcq",
-          "question": "At the Zedville pool, one entry costs 3.50 zeds and a monthly pass costs 25.00 zeds. You will swim 8 times this month. Which is cheaper?",
+          "question": "At the Zedville pool, one entry costs 4 zeds and a monthly pass costs 24 zeds. You will swim 8 times this month. Which is cheaper?",
           "options": [
-            "Single entries, because one entry costs only 3.50 zeds",
-            "Single entries: 24.00 zeds in all",
+            "Single entries, because one entry costs only 4 zeds",
+            "Single entries: 12 zeds in all",
             "They cost the same",
-            "The monthly pass: 25.00 zeds instead of 28.00"
+            "The monthly pass: 24 zeds instead of 32"
           ],
           "correct": 3,
-          "note": "FinHero Task 19 — Which is cheaper? (tickets and passes: work out what each costs for the times you will really use it): 8 × 3.50 = 28.00 zeds, more than the 25.00-zed pass."
+          "note": "FinHero Task 19 — Which is cheaper? (tickets and passes: work out what each costs for the times you will really use it): 8 × 4 = 32 zeds, more than the 24-zed pass."
         },
         {
           "type": "mcq",
-          "question": "A music app costs 5.00 zeds a month, or 50.00 zeds a year paid at once. You will use it all year. Which is cheaper?",
+          "question": "A music app costs 5 zeds a month, or 50 zeds a year paid at once. You will use it all year. Which is cheaper?",
           "options": [
-            "Paying every month, because 5.00 is less than 50.00",
-            "The yearly price: 50.00 zeds instead of 60.00",
-            "Paying every month: 45.00 zeds less",
+            "Paying every month, because 5 is less than 50",
+            "The yearly price: 50 zeds instead of 60",
+            "Paying every month: 45 zeds less",
             "They cost the same"
           ],
           "correct": 1,
@@ -65,12 +65,12 @@
         },
         {
           "type": "mcq",
-          "question": "In the sale, a hoodie that costs 35.00 zeds has 20% off. What is the sale price?",
+          "question": "In the sale, a hoodie that costs 35 zeds has 20% off. What is the sale price?",
           "options": [
-            "28.00 zeds",
-            "15.00 zeds",
-            "7.00 zeds",
-            "42.00 zeds"
+            "28 zeds",
+            "15 zeds",
+            "7 zeds",
+            "42 zeds"
           ],
           "correct": 0,
           "note": "FinHero Task 21 — Sales and discounts: 10% of 35.00 is 3.50, so 20% is 7.00, and the sale price is 35.00 − 7.00 = 28.00."
@@ -87,15 +87,15 @@
         },
         {
           "type": "mcq",
-          "question": "Tins of tuna cost 1.20 zeds each, with a “3 for 2” offer: take 3, pay for 2. How much do 3 tins cost, and what does each one really cost?",
+          "question": "Tins of tuna cost 3 zeds each, with a “3 for 2” offer: take 3, pay for 2. How much do 3 tins cost, and what does each one really cost?",
           "options": [
-            "3.60 zeds: 1.20 zeds a tin",
-            "1.20 zeds: 0.40 zeds a tin",
-            "2.40 zeds: 0.80 zeds a tin",
-            "2.40 zeds: 1.20 zeds a tin"
+            "9 zeds: 3 zeds a tin",
+            "3 zeds: 1 zed a tin",
+            "6 zeds: 2 zeds a tin",
+            "6 zeds: 3 zeds a tin"
           ],
           "correct": 2,
-          "note": "FinHero Task 21 — Sales and discounts (offers on several items: add up what you pay and divide by the number of items): 2 × 1.20 = 2.40, and 2.40 ÷ 3 = 0.80."
+          "note": "FinHero Task 21 — Sales and discounts (offers on several items: add up what you pay and divide by the number of items): 2 × 3 = 6, and 6 ÷ 3 = 2."
         },
         {
           "type": "true_false",
@@ -119,12 +119,12 @@
         },
         {
           "type": "mcq",
-          "question": "You babysit for 3 hours on Friday and 4 hours on Saturday, for 6.00 zeds an hour. How much do you earn?",
+          "question": "You babysit for 3 hours on Friday and 4 hours on Saturday, for 6 zeds an hour. How much do you earn?",
           "options": [
-            "18.00 zeds",
-            "42.00 zeds",
-            "24.00 zeds",
-            "13.00 zeds"
+            "18 zeds",
+            "42 zeds",
+            "24 zeds",
+            "13 zeds"
           ],
           "correct": 1,
           "note": "FinHero Task 22 — Gross and net pay and the Library module “Your Pay: Gross and Net” (pay = hours × pay per hour): (3 + 4) × 6.00 = 42.00."
@@ -145,7 +145,7 @@
       "questions": [
         {
           "type": "mcq",
-          "question": "Your statement shows an opening balance of 460.00 zeds, money in of 3,950 zeds and money out of 1,300.00 zeds. What is the closing balance?",
+          "question": "Your statement shows an opening balance of 460 zeds, money in of 3,950 zeds and money out of 1,300 zeds. What is the closing balance?",
           "options": [
             "2,650 zeds",
             "3,110 zeds",
@@ -160,9 +160,9 @@
           "question": "Many banks charge fees. Which line of a bank statement is a fee?",
           "options": [
             "“Monthly salary +3,950”",
-            "“Interest +1.25”",
-            "“Transfer to Nina −20.00”",
-            "“Account fee −3.00”"
+            "“Interest +2”",
+            "“Transfer to Nina −20”",
+            "“Account fee −3”"
           ],
           "correct": 3,
           "note": "FinHero Task 24 — Read your bank statement: a fee is money the bank takes for a service, on a line of its own. Universal Bank charges no account fee; many real banks do."
@@ -218,7 +218,7 @@
             "In cash, to a collector who comes to your door every month",
             "By telling your card number to the charity when it calls",
             "By a standing order to the charity's account, which you find in the Donation Center",
-            "The charity takes any amount it wants from your account"
+            "The charity takes the money from your account, and each month it decides the amount"
           ],
           "correct": 2,
           "note": "The Monthly Donation (DonationService): a standing order of 4–6% of the salary, set up in the bank; each charity's name and account number are in the Donation Center."
@@ -237,15 +237,15 @@
         },
         {
           "type": "mcq",
-          "question": "A summer camp costs 250 zeds and is in 4 months. You already have 30 zeds. How much must you save each month to have the money in time?",
+          "question": "A summer camp costs 240 zeds and is in 4 months. You already have 40 zeds. How much must you save each month to have the money in time?",
           "options": [
-            "62.50 zeds a month",
-            "55 zeds a month",
-            "220 zeds a month",
+            "60 zeds a month",
+            "50 zeds a month",
+            "200 zeds a month",
             "70 zeds a month"
           ],
           "correct": 1,
-          "note": "FinHero Task 25 — Reach your savings goal and the Library module “Saving for a Goal” (month 4): (250 − 30) ÷ 4 = 55."
+          "note": "FinHero Task 25 — Reach your savings goal and the Library module “Saving for a Goal” (month 4): (240 − 40) ÷ 4 = 50."
         },
         {
           "type": "true_false",
@@ -295,7 +295,7 @@
           "title": "Paid by the Hour, the Week or the Month",
           "lines": [
             "Many jobs pay by the hour: pay = hours worked × pay per hour.",
-            "Example: 14 hours at 9.50 zeds an hour = 133.00 zeds.",
+            "Example: 14 hours at 10 zeds an hour = 140 zeds.",
             "Some jobs pay every week, others every month.",
             "To compare them, work out the pay for a whole year: weekly pay × 52, monthly pay × 12.",
             "Example: 300 zeds a week = 15,600 zeds a year, and 1,250 zeds a month = 15,000 zeds a year. The weekly job pays more.",
@@ -350,12 +350,12 @@
         },
         {
           "type": "mcq",
-          "question": "A job pays 8.50 zeds an hour. How much do you earn for 7 hours?",
+          "question": "A job pays 9 zeds an hour. How much do you earn for 7 hours?",
           "options": [
-            "15.50 zeds",
-            "59.50 zeds",
-            "56.50 zeds",
-            "5.95 zeds"
+            "16 zeds",
+            "63 zeds",
+            "56 zeds",
+            "72 zeds"
           ],
           "correct": 1
         },
@@ -521,7 +521,7 @@
           "type": "mcq",
           "question": "To reach your goal on time you would need to save 150 zeds a month, but you can only save 100. What can you do?",
           "options": [
-            "Borrow the missing money every month",
+            "Borrow the missing 50 zeds every month until you get there",
             "Use your Emergency Fund for the rest",
             "Stop saving: the goal is impossible",
             "Give yourself more time, or choose a cheaper goal"
@@ -571,7 +571,7 @@
             "• Price per kilo — the price ÷ the number of kilos",
             "• Grams — 1 kg = 1,000 g. For 500 g, double the price to get the price per kilo; for 250 g, multiply it by 4.",
             "• Loose fruit and meat — you pay the price per kilo × the kilos you take",
-            "Example: pasta. A 500 g pack for 0.90 zeds is 1.80 zeds a kilo; a 2 kg bag for 3.20 zeds is 3.20 ÷ 2 = 1.60 zeds a kilo. The bag is cheaper per kilo."
+            "Example: rice. A 500 g pack for 2 zeds is 4 zeds a kilo; a 2 kg bag for 6 zeds is 6 ÷ 2 = 3 zeds a kilo. The bag is cheaper per kilo."
           ]
         },
         {
@@ -580,7 +580,7 @@
             "Cheaper per kilo is a bargain only if you use it all.",
             "• Waste — food that goes bad before you eat it is money thrown away",
             "• Too much — if you won't finish a big pack, the small one can cost you less",
-            "Example: a baguette costs 1.50 zeds, and a pack of 3 costs 3.30 zeds (1.10 each). If you eat only one before the others go stale, you paid 1.80 zeds more.",
+            "Example: a baguette costs 2 zeds, and a pack of 3 costs 5 zeds. If you eat only one before the others go stale, you paid 3 zeds more.",
             "• Pass or single tickets — count how often you will really go: single price × times, then compare with the pass",
             "• Monthly or yearly — a yearly plan is cheaper per month, but you pay for all 12 months, even the ones you don't use"
           ]
@@ -601,21 +601,21 @@
       "questions": [
         {
           "type": "mcq",
-          "question": "A 250 g pack of cheese costs 2.50 zeds. What is its price per kilo?",
+          "question": "A 250 g pack of cheese costs 3 zeds. What is its price per kilo?",
           "options": [
-            "5.00 zeds",
-            "10.00 zeds",
-            "2.50 zeds",
-            "25.00 zeds"
+            "6 zeds",
+            "12 zeds",
+            "3 zeds",
+            "30 zeds"
           ],
           "correct": 1
         },
         {
           "type": "mcq",
-          "question": "Cereal: a 500 g box costs 2.30 zeds and a 1 kg box costs 4.10 zeds. Which is cheaper per kilo?",
+          "question": "Cereal: a 500 g box costs 3 zeds and a 1 kg box costs 5 zeds. Which is cheaper per kilo?",
           "options": [
-            "The 1 kg box: 4.10 zeds a kilo",
-            "The 500 g box: 4.60 zeds a kilo",
+            "The 1 kg box: 5 zeds a kilo",
+            "The 500 g box: 6 zeds a kilo",
             "The 500 g box, because it costs less",
             "Both cost the same per kilo"
           ],
@@ -656,12 +656,12 @@
         },
         {
           "type": "mcq",
-          "question": "Juice cartons cost 1.20 zeds each, and the sign says “3 for 2”. You take 3. How much do you pay in all?",
+          "question": "Juice cartons cost 2 zeds each, and the sign says “3 for 2”. You take 3. How much do you pay in all?",
           "options": [
-            "2.40 zeds",
-            "3.60 zeds",
-            "1.20 zeds",
-            "0.80 zeds"
+            "4 zeds",
+            "6 zeds",
+            "2 zeds",
+            "3 zeds"
           ],
           "correct": 0
         },
@@ -719,7 +719,7 @@
             "• Items — each one with its quantity × price",
             "• Total — what you paid for everything",
             "• How you paid — by card or in cash; in cash, your change = what you gave − the total",
-            "Example: 2 cartons of milk × 0.95 = 1.90 zeds and 3 kg of potatoes × 0.70 = 2.10 zeds. Total: 4.00 zeds. If you pay with a 10-zed note, your change is 6.00 zeds.",
+            "Example: 2 cartons of milk × 0.95 = 1.90 zeds and 3 kg of potatoes × 0.70 = 2.10 zeds. Total: 4 zeds. If you pay with a 10-zed note, your change is 6 zeds.",
             "Keep it: you need it to return or change something, and to check your statement."
           ]
         },
@@ -732,7 +732,7 @@
             "• Invoice number — it tells this invoice apart from all others; give it when you pay",
             "• Due date — the last day to pay; paying late can cost you a late fee",
             "Check every line of a receipt or an invoice: an item charged twice or a wrong quantity makes the total wrong.",
-            "Example: an invoice says 3 T-shirts × 7.00 = 21.00 zeds, but you got 2. It should say 14.00 zeds: ask the seller to correct it."
+            "Example: an invoice says 3 T-shirts × 7 = 21 zeds, but you got 2. It should say 14 zeds: ask the seller to correct it."
           ]
         },
         {
@@ -795,12 +795,12 @@
         },
         {
           "type": "mcq",
-          "question": "An invoice charges 4 notebooks × 2.50 = 10.00 zeds, but the parcel had only 3. What should the right amount be?",
+          "question": "An invoice charges 4 notebooks × 2 = 8 zeds, but the parcel had only 3. What should the right amount be?",
           "options": [
-            "10.00 zeds",
-            "7.50 zeds",
-            "2.50 zeds",
-            "12.50 zeds"
+            "8 zeds",
+            "6 zeds",
+            "2 zeds",
+            "10 zeds"
           ],
           "correct": 1
         },
@@ -956,8 +956,8 @@
           "type": "mcq",
           "question": "A message from a number you don't know says: “Help the flood victims! Donate here:” with a link. What should you do?",
           "options": [
-            "Press the link: it's for a good cause",
-            "Don't press it: look the charity up yourself",
+            "Tap the link: it's for a good cause",
+            "Don't tap it: look the charity up yourself",
             "Forward it so your friends can give too",
             "Reply and ask for their bank details"
           ],

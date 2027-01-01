@@ -13,6 +13,11 @@ namespace App\Support;
  * Anything without a translation yet - e.g. a product an admin adds later -
  * shows in English, and an edited English text falls back to English until
  * its translation is updated too, so a stale translation never shows.
+ *
+ * content-translations/en holds only the names a student reads better in
+ * other words than the ones kept in the database ("Basic Soccer Shoes" are
+ * "Basic Football Boots"): the shopping lists, the closet and the orders
+ * find a product by the name in the database, so that one doesn't change.
  */
 class ContentTranslations
 {
@@ -25,16 +30,21 @@ class ContentTranslations
         }
 
         $locale = app()->getLocale();
+        $english = self::map('en', $group)[trim($text)] ?? $text;
         if ($locale === 'en') {
-            return $text;
+            return $english;
         }
 
-        $map = self::$cache[$locale][$group] ??= self::load($locale, $group);
-        $translated = self::symbolAfter($map[trim($text)] ?? self::localNumbers($text, $locale));
+        $translated = self::symbolAfter(self::map($locale, $group)[trim($text)] ?? self::localNumbers($english, $locale));
 
         // a hybrid class: products and names in the language to learn, longer
         // texts with their English (App\Support\Hybrid)
-        return Hybrid::on() ? Hybrid::mix($translated, $text) : $translated;
+        return Hybrid::on() ? Hybrid::mix($translated, $english) : $translated;
+    }
+
+    private static function map(string $locale, string $group): array
+    {
+        return self::$cache[$locale][$group] ??= self::load($locale, $group);
     }
 
     /**

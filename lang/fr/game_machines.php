@@ -101,7 +101,7 @@ return [
     'today_sub' => 'Cette fois, c’est toi qui décides.',
     'today_ask' => 'Qu’en fais-tu ?',
     'today_opts' => ['ban' => 'L’interdire', 'free' => 'Laisser chacun s’en servir', 'help' => 'S’en servir et aider ceux qui perdent leur emploi'],
-    'today_found' => ['ban' => 'Vespasien et Élisabeth Ire ont fait à peu près pareil', 'free' => 'C’est ce qu’ont vécu les téléphonistes', 'help' => 'Ainsi, moins de gens restent en arrière'],
+    'today_found' => ['ban' => 'Vespasien et Élisabeth Ire ont fait à peu près pareil', 'free' => 'C’est ce qu’ont vécu les téléphonistes', 'help' => 'Ainsi, moins de gens sont laissés de côté'],
     'today_say' => [
         'ban' => 'La machine à tricoter est arrivée quand même, d’un autre pays.',
         'free' => 'Il y a eu de nouveaux emplois, mais pas pour celles qui avaient perdu le leur.',
@@ -119,7 +119,7 @@ return [
     'end_say' => 'Une machine prend des emplois et en crée d’autres. Mais pas en même temps, ni pour les mêmes personnes.',
     'end_say_hy' => 'Une machine prend des emplois et en crée d’autres, mais pas pour les mêmes personnes.',
     'end_ask' => 'Et toi, que dirais-tu d’une nouvelle machine ?',
-    'mine' => ['learn' => 'J’apprendrai ce que la machine ne sait pas faire.', 'all' => 'Qu’elle épargne du travail à tout le monde.', 'help' => 'Que personne ne reste en arrière.'],
+    'mine' => ['learn' => 'J’apprendrai ce que la machine ne sait pas faire.', 'all' => 'Qu’elle épargne du travail à tout le monde.', 'help' => 'Que personne ne soit laissé de côté.'],
     'tap' => 'Touche chaque personne pour l’entendre à nouveau.',
     'idea' => ['tech' => 'Chômage technologique', 'destruction' => 'Destruction créatrice', 'structural' => 'Chômage structurel'],
     'idea_say' => [

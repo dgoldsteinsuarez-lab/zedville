@@ -35,7 +35,7 @@ return [
         [
             'text' => 'Ana doit encore 5 000 Ƶ sur un prêt à 11 % par an, à rembourser en 2 ans. Une autre banque lui propose 7 % par an, avec 250 Ƶ de frais de dossier, payés une seule fois. En comptant les intérêts simplement, comme sur l\'image (chaque année, le taux × 5 000 Ƶ), combien économise-t-elle en changeant ?',
             'options' => ['Elle économise 150 Ƶ', 'Elle économise 400 Ƶ', 'Elle économise 200 Ƶ', 'Rien : changer lui coûte 50 Ƶ de plus'],
-            'why' => 'Si elle garde son prêt : 11 % de 5 000 Ƶ = 550 Ƶ par an, 1 100 Ƶ en 2 ans. Si elle change : 7 % de 5 000 Ƶ = 350 Ƶ par an, 700 Ƶ en 2 ans, plus les 250 Ƶ de frais : 950 Ƶ. Elle économise 1 100 Ƶ − 950 Ƶ = 150 Ƶ, bien moins que ce que l\'écart de 4 % laisse croire.',
+            'why' => 'Si elle garde son prêt : 11 % de 5 000 Ƶ = 550 Ƶ par an, 1 100 Ƶ en 2 ans. Si elle change : 7 % de 5 000 Ƶ = 350 Ƶ par an, 700 Ƶ en 2 ans, plus les 250 Ƶ de frais : 950 Ƶ. Elle économise 1 100 Ƶ − 950 Ƶ = 150 Ƶ, bien moins que ce que l\'écart de 4 points de pourcentage laisse croire.',
             'alt' => 'Ana doit encore 5 000 Ƶ, à rembourser en 2 ans. Sa banque : 11 % d\'intérêts par an, sans frais. Autre banque : 7 % par an et 250 Ƶ de frais, une seule fois. Calcul simple : chaque année, taux × 5 000 Ƶ.',
         ],
         [

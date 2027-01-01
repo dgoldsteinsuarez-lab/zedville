@@ -6,7 +6,7 @@
      a lighter Intermediate with nothing deleted - each part can be switched on again for a level. --}}
 @section('content')
     <p>
-        The heavier parts of real life start in the Advance; the Intermediate keeps
+        The heavier parts of real life start in the Advance level; the Intermediate level keeps
         saving, prices, emergencies, frauds and its youth tax.
         {{ $canEdit ? 'What you change here is the same for every school.' : 'It is the same for every school, so only the Owner of Zedville changes it.' }}
     </p>

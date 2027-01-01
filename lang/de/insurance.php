@@ -1,6 +1,6 @@
 <?php
 
-// Die Krankenversicherung, ab dem Intermediate (App\Services\InsuranceService), und die FinHero-Aufgabe 15
+// Die Krankenversicherung, ab der Stufe Intermediate (App\Services\InsuranceService), und die FinHero-Aufgabe 15
 // „Wähle deine Krankenversicherung“ (App\Services\Finhero\Insurance\ChoosePlan). Begriffe: Beitrag,
 // Selbstbehalt, Zuzahlung, Wartezeit.
 return [
@@ -26,7 +26,7 @@ return [
     'card_auto' => 'Diesen Tarif hat dir das Rathaus gegeben. Du kannst noch deinen eigenen wählen.',
     // the Intermediate (App\Support\LevelFeatures 'insurance_choice' off): no deductible or co-payment on show
     'card_terms_simple' => 'Wenn eine Krankheit oder ein Unfall viel kostet, zahlt die Versicherung einen Teil davon; kleine Kosten zahlst du selbst.',
-    'card_auto_simple' => 'Diesen Tarif hat dir das Rathaus gegeben. Im Advance wählst du deinen eigenen.',
+    'card_auto_simple' => 'Diesen Tarif hat dir das Rathaus gegeben. In der Stufe Advance wählst du deinen eigenen.',
     'card_choose' => 'Meine Versicherung wählen',
     'card_see' => 'Tarife ansehen',
 

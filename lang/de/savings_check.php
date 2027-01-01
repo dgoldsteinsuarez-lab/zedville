@@ -50,7 +50,7 @@ return [
             'a' => '29 von 100: fast jeder Dritte.',
             'then' => 'Dein Notgroschen würde heute für :n Überraschungen zu je :cost reichen.',
             'then_one' => 'Dein Notgroschen würde heute für eine Überraschung von :cost reichen.',
-            'then_none' => 'Dein Notgroschen reicht noch nicht für eine von :cost.',
+            'then_none' => 'Dein Notgroschen reicht noch nicht für eine Überraschung von :cost.',
         ],
         'interest' => [
             'q' => 'Du legst 10 Jahre lang :amount im Monat zurück, zu :rate. Wie viel legt die Bank dazu?',

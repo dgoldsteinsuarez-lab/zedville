@@ -96,7 +96,7 @@ class EasyActivity extends Model
         ],
         'mf_headlines' => [
             'admin' => 'Money Factory: headlines that move the Zed',
-            'title' => 'Headlines that move the Zed',
+            'title' => 'Headlines that move the zed',
             'about' => 'Six news headlines (interest rates, tourists, exports, a safe economy, political chaos, printing money, imports): does the Zed go up or down?',
         ],
         'mf_central_bank' => [

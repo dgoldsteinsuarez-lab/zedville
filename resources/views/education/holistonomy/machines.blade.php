@@ -14,7 +14,7 @@
 @php
     $t = fn ($key, $with = []) => __('game_machines.' . $key, $with);
     $of = \App\Support\Machines::class;
-    $sources = fn ($one) => '<p class="zj-from">' . e(__('learning.source')) . ': ' . collect($of::SOURCES[$one])->map(fn ($from) => '<a href="' . e($from[1]) . '" target="_blank" rel="noopener">' . e($from[0]) . '</a>')->implode(' · ') . '</p>';
+    $sources = fn ($one) => '<p class="zj-from">' . e(__('learning.source')) . colon() . ' ' . collect($of::SOURCES[$one])->map(fn ($from) => '<a href="' . e($from[1]) . '" target="_blank" rel="noopener">' . e($from[0]) . '</a>')->implode(' · ') . '</p>';
     // so many times the same little picture
     $many = fn ($icon, $n) => collect(range(1, $n))->map(fn ($i) => '<img src="' . $game['icons'][$icon] . '" alt="" style="--i: ' . $i . '">')->implode('');
     // what each question is followed by, once it is answered

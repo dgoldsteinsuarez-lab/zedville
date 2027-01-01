@@ -80,7 +80,7 @@ return [
         'post-office' => 'Post (Briefkasten der Stadt)',
         'student-houses' => 'Häuser der Schüler',
         'parks' => 'Parks',
-        'garden-houses' => 'Häuser mit Poolgarten',
+        'garden-houses' => 'Häuser mit Garten und Pool',
         'gas-station' => 'Tankstelle',
         'camp' => 'Campinghütten',
         'school' => 'Schule',

@@ -69,7 +69,7 @@ class NotificationText
                     ? $dated('statement', 'month', fn ($locale) => \Carbon\Carbon::create($source->year, $source->month)->locale($locale)->isoFormat(__('transactions.month_year', [], $locale)))
                     : null;
             case 'password_changed':
-                return $dated('password', 'date', fn ($locale) => $notification->created_at->copy()->locale($locale)->isoFormat('LL'));
+                return $dated('password', 'date', fn ($locale) => $notification->created_at->copy()->locale($locale)->longDate());
             case 'donation_sent':
                 return $source instanceof \App\Models\Donation
                     ? $text('donation', ['amount' => zeds($source->amount), 'name' => ct('activities', $source->npo_name)]) : null;
@@ -123,7 +123,7 @@ class NotificationText
 
         if ($type === 'transfer_scheduled') {
             $first = $transfer->next_run_at ?? $transfer->scheduled_at ?? $transfer->start_date;
-            $date = $first ? $first->copy()->locale(app()->getLocale())->isoFormat('LL') : '';
+            $date = $first ? $first->copy()->locale(app()->getLocale())->longDate() : '';
             $key = $transfer->type === 'recurring' ? 'notifications.standing_order_body' : 'notifications.transfer_scheduled_body';
 
             return [__('notifications.transfer_scheduled_title'), __($key, ['amount' => $amount, 'name' => $name, 'date' => $date])];

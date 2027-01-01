@@ -53,8 +53,22 @@ class Handler extends ExceptionHandler
         });
 
         $this->renderable(function (HttpException $e, Request $request) {
-            return $e->getStatusCode() === 419 ? $this->pageExpired($request) : null;
+            if ($e->getStatusCode() === 419) {
+                return $this->pageExpired($request);
+            }
+            $this->speak($request); // for the page that says what happened (views/errors/minimal)
+
+            return null;
         });
+    }
+
+    /** From here on in the visitor's language: the student's, or before logging in the one of the log-in page. */
+    private function speak(Request $request)
+    {
+        $user = Auth::user();
+        $user ? SetStudentLocale::apply($user) : SetGuestLocale::apply($request);
+
+        return $user;
     }
 
     /**
@@ -66,8 +80,7 @@ class Handler extends ExceptionHandler
      */
     private function pageExpired(Request $request)
     {
-        $user = Auth::user();
-        $user ? SetStudentLocale::apply($user) : SetGuestLocale::apply($request);
+        $user = $this->speak($request);
 
         // a page's script: most send JSON without asking for JSON back (fetch's Accept is */*)
         if ($request->expectsJson() || $request->isJson()) {

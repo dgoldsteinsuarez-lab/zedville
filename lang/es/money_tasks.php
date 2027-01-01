@@ -326,7 +326,7 @@ return [
         'intro_hy' => 'Tu objetivo: que los precios suban alrededor de un :target al año.',
         'q' => 'Año :n: ¿qué haces?',
         'inflation' => 'Inflación',
-        'unemployment' => 'Paro',
+        'unemployment' => 'Desempleo',
         'growth' => 'Crecimiento',
         'years' => [
             'hot' => 'Las tiendas están llenas y todo el mundo compra. Los precios suben deprisa.',

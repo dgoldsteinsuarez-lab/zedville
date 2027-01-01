@@ -16,7 +16,7 @@ return [
         'leisure' => 'Ocio y plan del mes',
         'rent' => 'Alquiler',
         'water' => 'Agua',
-        'mall' => 'Ropa y tiendas del City Mall',
+        'mall' => 'Ropa y tiendas del centro comercial',
         'internet' => 'Internet',
         'electronics' => 'Electrónica',
     ],

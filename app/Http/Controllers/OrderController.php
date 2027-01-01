@@ -192,8 +192,8 @@ class OrderController extends Controller
                 return response()->json([
                     'status' => false,
                     'message' => __('shop.server.insufficient_balance', [
-                        'balance' => number_format($lastBalance, 2),
-                        'required' => number_format($serverTotal, 2),
+                        'balance' => \App\Support\Money::said($lastBalance),
+                        'required' => \App\Support\Money::said($serverTotal),
                     ])
                 ], 422);
             }

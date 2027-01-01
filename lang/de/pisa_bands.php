@@ -4,7 +4,7 @@
 // option comes first: the page mixes them for each student. 'alt' describes its picture.
 return [
     'title' => 'Die Einkommensteuer in Stufen',
-    'intro' => 'Im Intermediate ist die Jugendsteuer von Zedville eine einfache Steuer mit einem einzigen Satz, für alle gleich. Erwachsene zahlen in Zedville Einkommensteuer in Stufen: Der erste Teil des Einkommens ist steuerfrei, und jeder Steuersatz gilt nur für den Teil des Einkommens, der in seiner Stufe liegt.',
+    'intro' => 'In der Stufe Intermediate ist die Jugendsteuer von Zedville eine einfache Steuer mit einem einzigen Satz, für alle gleich. Erwachsene zahlen in Zedville Einkommensteuer in Stufen: Der erste Teil des Einkommens ist steuerfrei, und jeder Steuersatz gilt nur für den Teil des Einkommens, der in seiner Stufe liegt.',
     'help' => [
         'Steuerfreier Betrag: Die ersten 12.000 Ƶ des Einkommens sind bei allen steuerfrei, auch wenn sie mehr verdienen.',
         'Teile das Einkommen auf die Stufen auf und wende jeden Steuersatz nur auf den Teil in seiner Stufe an.',

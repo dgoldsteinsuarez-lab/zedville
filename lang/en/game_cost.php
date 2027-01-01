@@ -71,7 +71,7 @@ return [
     'lose' => 'You lose :n',
     'win' => 'You gain :n',
     'even' => 'You neither gain nor lose',
-    'often' => 'How many hours of study go like this each week?',
+    'often' => 'How many hours of study slip away like this each week?',
     'a_month' => 'In a month you lose about :n',
     'same_pay' => 'Your salary doesn’t go down. What you lose is what you don’t learn.',
     'same_pay_hy' => 'Your salary doesn’t go down: you lose what you don’t learn.',

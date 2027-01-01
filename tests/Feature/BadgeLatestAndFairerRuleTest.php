@@ -200,7 +200,7 @@ class BadgeLatestAndFairerRuleTest extends TestCase
         $page = $this->actingAs($student)->get('/profile')->assertOk()
             ->assertSee('Well done! In October you earned a new badge:')
             ->assertSee("Last month&#039;s badge", false)
-            ->assertSee('Engagement: Bronze · FinHero: FinHero')
+            ->assertSee('Engagement: Bronze · FinHero')->assertDontSee('FinHero: FinHero')
             ->assertSee('This month');
         $badges = $page->viewData('badges');
         $this->assertSame('BRONZE', $badges['engagement']['latest']['badge']);
@@ -210,7 +210,7 @@ class BadgeLatestAndFairerRuleTest extends TestCase
 
         // the home page shows it too, with its month and the medal itself, though November has none yet
         $this->actingAs($student)->get('/dashboard')->assertOk()
-            ->assertSee('Engagement (Bronze)')->assertSee('FinHero (FinHero)')->assertSee('October 2026')
+            ->assertSee('Engagement (Bronze)')->assertDontSee('FinHero (FinHero)')->assertSee('October 2026')
             ->assertSee('<symbol id="m-bronze"', false)->assertSee('<use href="#m-bronze"/>', false)->assertSee('<use href="#m-finhero"/>', false);
     }
 

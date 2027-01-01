@@ -3,23 +3,26 @@
 <script>
   const ZV_LANG = document.documentElement.lang || 'en';
 
-  // Fills :placeholders - longest names first, so :amount is never cut by :a.
+  // Fills :placeholders - longest names first, so :amount is never cut by :a (partials/say; the texts come from Hybrid::forScript).
   function zvT(text, params) {
-    Object.keys(params || {})
-      .sort((a, b) => b.length - a.length)
-      .forEach(name => { text = String(text).split(':' + name).join(params[name]); });
-    return text;
+    return zvSay(text, params);
   }
 
-  // A number written the way the student's language writes it: 4,000 / 4.000 / 4 000.
+  // A number written the way the student's language writes it: 4,000 / 4.000 / 4 000
+  // (always with the thousands mark: on its own, Spanish leaves it out of four figures, "4000").
   function zvNum(n, decimals) {
-    const options = decimals === undefined ? {} : { minimumFractionDigits: decimals, maximumFractionDigits: decimals };
+    const options = Object.assign({ useGrouping: 'always' }, decimals === undefined ? {} : { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
     return Number(n).toLocaleString(ZV_LANG, options);
   }
 
   // An amount of zeds: whole ones as they are (4,000), with cents always two digits (3,950).
   function zvMoney(n) {
     return zvNum(n, Number.isInteger(Number(n)) ? 0 : 2);
+  }
+
+  // A percentage: 55% in English, 55 % (with a space that never breaks) in Spanish, French and German.
+  function zvPct(n) {
+    return zvNum(n) + (ZV_LANG === 'en' ? '%' : '\u00A0%');
   }
 
   // Reads a typed number whatever separators the student used: "4,000",

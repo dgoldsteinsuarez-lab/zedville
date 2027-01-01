@@ -50,7 +50,7 @@ return [
             'a' => '29 in 100: almost one in three.',
             'then' => 'Today your fund would pay for :n surprises of :cost.',
             'then_one' => 'Today your fund would pay for one surprise of :cost.',
-            'then_none' => 'Your fund can\'t pay for one of :cost yet.',
+            'then_none' => 'Your fund can\'t pay for a surprise of :cost yet.',
         ],
         'interest' => [
             'q' => 'You put aside :amount a month for 10 years, at :rate. How much does the bank add?',

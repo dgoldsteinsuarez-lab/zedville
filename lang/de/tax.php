@@ -22,7 +22,7 @@ return [
     'direct_text' => 'Du zahlst sie auf das, was du verdienst oder besitzt. Beispiel: die Steuer auf dein Gehalt.',
     'indirect' => 'Indirekte Steuer',
     'indirect_text' => 'Du zahlst sie beim Einkaufen, sie ist schon im Preis enthalten. Beispiel: die Mehrwertsteuer.',
-    'kinds_note' => 'Im echten Leben ist die Steuer auf das Gehalt die Lohnsteuer, und die Mehrwertsteuer auf die meisten Einkäufe beträgt 19 %.',
+    'kinds_note' => 'Im echten Leben ist die Steuer auf das Gehalt die Einkommensteuer (in Deutschland: Lohnsteuer), und in vielen Ländern beträgt die Mehrwertsteuer auf die meisten Einkäufe rund 20 %.',
     'youth_title' => 'Deine Jugendsteuer',
     'youth_text' => 'An jedem Zahltag werden :withheld deines Gehalts für das Finanzamt einbehalten: Das ist eine Vorauszahlung. Im :month macht das Finanzamt deine Steuererklärung automatisch, ohne dass du etwas tun musst. Für junge Leute beträgt die Steuer nur :rate, deshalb bekommst du den Unterschied zurück.',
     'youth_text_hy' => ':withheld deines Gehalts an jedem Zahltag. Im :month automatische Steuererklärung: Die Steuer beträgt :rate, den Rest bekommst du zurück.',
@@ -34,7 +34,7 @@ return [
     'row_withheld' => 'Einbehalten (:rate)',
     'row_due' => 'Deine Jugendsteuer (:rate)',
     'row_refund' => 'Deine Erstattung',
-    'later' => 'Ab dem Intermediate wird von deinem Gehalt eine kleine Jugendsteuer einbehalten.',
+    'later' => 'Ab der Stufe Intermediate wird von deinem Gehalt eine kleine Jugendsteuer einbehalten.',
     'task_link' => 'Mach die Aufgabe „:task“',
 
     // FinHero, Aufgabe 18
@@ -51,7 +51,7 @@ return [
         'q_indirect' => '„Du zahlst sie beim Einkaufen, sie ist schon im Preis enthalten.“ Welches Wort ist das?',
         'q_withholding' => '„Der Teil deines Gehalts, der an jedem Zahltag im Voraus für das Finanzamt einbehalten wird.“ Welches Wort ist das?',
         'q_refund' => '„Das Geld, das dir das Finanzamt zurückgibt, wenn du im Voraus mehr gezahlt hast, als du musstest.“ Welches Wort ist das?',
-        'q_vat' => 'Du kaufst im City Mall ein T-Shirt. Ein Teil des Preises ist Mehrwertsteuer. Welche Art von Steuer ist die Mehrwertsteuer?',
+        'q_vat' => 'Du kaufst im Einkaufszentrum ein T-Shirt. Ein Teil des Preises ist Mehrwertsteuer. Welche Art von Steuer ist die Mehrwertsteuer?',
         'q_youth' => 'An jedem Zahltag wird ein Teil deines Gehalts für die Jugendsteuer einbehalten. Welche Art von Steuer ist sie?',
         'q_amount' => 'Dein Gehalt beträgt :salary. Wie viel wird an jedem Zahltag für deine Jugendsteuer (:rate) einbehalten?',
         'why_direct' => 'Direkt: Du zahlst sie selbst, nach dem, was du verdienst oder besitzt.',

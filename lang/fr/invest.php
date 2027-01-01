@@ -154,7 +154,7 @@ return [
                 'gold' => 'Les métaux montent, et l’or en est un.',
             ],
             'when' => 'Le monde entier, 2003-2008',
-            'real' => 'La Chine et d’autres pays grandissaient très vite. Le baril de pétrole est passé d’environ 30 à 147 dollars.',
+            'real' => 'La Chine et d’autres pays connaissaient une croissance très rapide. Le baril de pétrole est passé d’environ 30 à 147 dollars.',
         ],
         'oil' => [
             'title' => 'Une guerre prive le monde d’une partie de son pétrole',

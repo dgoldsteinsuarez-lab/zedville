@@ -157,7 +157,7 @@ class SavingsAccountController extends Controller
             'annual_rate' => $rate * 100,
             'earned' => round((float) SavingsTransaction::where('user_id', $userId)->where('account', $key)
                 ->where('category', 'Interest')->sum('amount'), 2),
-            'next_payment_date' => Carbon::now()->startOfMonth()->addMonth()->locale(app()->getLocale())->isoFormat('LL'),
+            'next_payment_date' => Carbon::now()->startOfMonth()->addMonth()->locale(app()->getLocale())->longDate(),
         ];
     }
 }

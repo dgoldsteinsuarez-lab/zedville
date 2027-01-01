@@ -56,6 +56,8 @@ const out = {
     k_mapiso: ['', 1056, 1056, 0],
     k_maptop: ['', 864, 864, 0],
     closet: ['closet/scene', ...PACT],   // the student's wardrobe: what they own is placed on it by the page
+    // the instruments of the music shop are drawn bigger, for their strings and keys
+    ...Object.fromEntries(['bass', 'basspro', 'flute', 'concertflute'].map(n => [`s_${n}`, [`shop/${n}`, 1500, 1500, 600]])),
     clerk: ['', 870, 844, 0],   // City Hall's receptionist: drawn here, put behind her desk by city-hall/make.py
 };
 // the posters of the poster room (p_...) and of the Wellbeing Room (w_...): also a small one, "-s", this wide

@@ -63,7 +63,7 @@ class Legal
 
     public static function date($date, string $language): string
     {
-        return Carbon::parse($date)->locale($language)->isoFormat('LL');
+        return Carbon::parse($date)->locale($language)->longDate();
     }
 
     /** What the texts say with a :placeholder. */

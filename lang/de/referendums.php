@@ -100,7 +100,7 @@ return [
         'cents' => [
             'q' => 'Soll die Stadt die Münzen zu 1 und 2 Cent abschaffen und Barzahlungen runden?',
             'now' => 'Viele Preise enden auf 99, zum Beispiel 1,99 Ƶ.',
-            'yes' => ['Dein Geldbeutel ist leichter, und die Stadt stellt weniger Münzen her.', 'Wenn du bar zahlst, werden aus 1,99 Ƶ genau 2,00 Ƶ.'],
+            'yes' => ['Dein Geldbeutel ist leichter, und die Stadt stellt weniger Münzen her.', 'Wenn du bar zahlst, werden aus 1,99 Ƶ genau 2 Ƶ.'],
             'no' => ['Du zahlst immer den genauen Preis.', 'Eine so kleine Münze herzustellen, kann mehr kosten, als sie wert ist.'],
             'yes_not' => ['Alles kostet 1 Ƶ weniger.', 'Du kannst nicht mehr mit Münzen bezahlen.'],
             'no_not' => ['Die Stadt stellt weniger Münzen her.', 'Alle Barzahlungen werden gerundet.'],
@@ -185,7 +185,7 @@ return [
             'yes_not' => ['Das Mehl wird für die Bäckereien billiger.', 'Das Brot wird jeden Monat teurer.'],
             'no_not' => ['Das Brot kostet das ganze Jahr gleich viel.', 'Die Bäckereien müssen mit Verlust verkaufen.'],
             'where' => 'Ungarn, 2022 und 2023',
-            'real' => ['Die Regierung legte Höchstpreise für einige Grundnahrungsmittel fest.', 'Die Geschäfte erhöhten andere Preise, und Lebensmittel wurden stärker teurer als sonst in der EU.'],
+            'real' => ['Die Regierung legte Höchstpreise für einige Grundnahrungsmittel fest.', 'Die Geschäfte erhöhten andere Preise, und Lebensmittel verteuerten sich stärker als in jedem anderen EU-Land.'],
         ],
         'windows' => [
             'q' => 'Sollen alle einmalig 50 Ƶ zahlen, damit alle Schäden sofort repariert werden?',
@@ -310,7 +310,7 @@ return [
         'metro' => [
             'q' => 'Soll die Stadt die U-Bahn bauen, bevor sie das Krankenhaus vergrößert?',
             'now' => 'Das Geld reicht nur für eins; das andere muss zehn Jahre warten.',
-            'yes' => ['Tausende kommen jeden Tag schneller zur Arbeit.', 'Auf eine Behandlung wartet man noch zehn Jahre so lange wie heute.'],
+            'yes' => ['Tausende kommen jeden Tag schneller zur Arbeit.', 'Die Wartelisten im Krankenhaus bleiben noch zehn Jahre so lang.'],
             'no' => ['Kranke werden früher behandelt.', 'Der Verkehr wird schlimmer, und später kostet die U-Bahn mehr.'],
             'yes_not' => ['Das Krankenhaus wird dieses Jahr vergrößert.', 'Die Staus werden schlimmer.'],
             'no_not' => ['Die U-Bahn öffnet früher.', 'Kranke warten noch zehn Jahre länger.'],

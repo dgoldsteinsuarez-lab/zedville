@@ -13,9 +13,9 @@
         <p>{{ $lesson['text'] }}</p>
         <p>{{ $lesson['name'] }}</p>
         @if ($lesson['sign'])
-            <p><strong>{{ __('fraud.signs_title') }}:</strong> {{ $lesson['sign'] }}</p>
+            <p><strong>{{ __('fraud.signs_title') }}{{ colon() }}</strong> {{ $lesson['sign'] }}</p>
         @endif
-        <p><strong>{{ __('fraud.good_title') }}:</strong> {{ $lesson['good'] }}</p>
+        <p><strong>{{ __('fraud.good_title') }}{{ colon() }}</strong> {{ $lesson['good'] }}</p>
         <p class="zl-slogan">{{ $lesson['slogan'] }}</p>
         <div class="zl-actions">
             @if ($lesson['resolve'])

@@ -35,7 +35,7 @@ return [
         'vampire' => [
             'text' => 'Forgotten **subscriptions** bite every month.',
             'by' => 'Subscriptions', 'who' => '',
-            'mean' => 'Ƶ 9.99 a month is Ƶ 119.88 a year. Which ones do you still use?',
+            'mean' => 'Ƶ 10 a month is Ƶ 120 a year. Which ones do you still use?',
         ],
         'sheep' => [
             'text' => 'Be **fearful** when others are **greedy** and greedy only when others are fearful.',
@@ -75,7 +75,7 @@ return [
         'snowball' => [
             'text' => 'Debt is like a **snowball**: the longer it rolls, the bigger it gets.',
             'by' => 'Interest', 'who' => '',
-            'mean' => 'You owe Ƶ 1,000 at 20 % a year and pay nothing back: after 4 years you owe Ƶ 2,074.',
+            'mean' => 'You owe Ƶ 1,000 at 20% a year and pay nothing back: after 4 years you owe Ƶ 2,074.',
         ],
         'hare' => [
             'text' => 'The stock market serves as a relocation center at which money is moved from the **active** to the **patient**.',
@@ -118,7 +118,7 @@ return [
             'mean' => 'It works with savings… and with small debts too.',
         ],
         'scarf' => [
-            'text' => '**50 % off** something you don\'t need? You save more by **leaving it in the shop**.',
+            'text' => '**50% off** something you don\'t need? You save more by **leaving it in the shop**.',
             'by' => 'Sales', 'who' => '',
             'mean' => 'A scarf at half price is no bargain for a cactus.',
         ],
@@ -140,7 +140,7 @@ return [
         'double' => [
             'text' => '**72** ÷ interest rate ≈ the years your money needs to **double**.',
             'by' => 'The rule of 72', 'who' => '',
-            'mean' => 'At 6 % a year: 72 ÷ 6 = 12 years. At 2 %: 36 years.',
+            'mean' => 'At 6% a year: 72 ÷ 6 = 12 years. At 2%: 36 years.',
         ],
         'kid' => [
             'text' => 'If you don\'t understand a company, if you can\'t explain it to a **ten-year-old** in 2 minutes or less, **don\'t own it**.',
@@ -238,8 +238,8 @@ return [
             'mean' => 'In a small pot, any tree stays small. To grow, people need good ground: school, health, a loan.',
         ],
         'cups' => [
-            'text' => 'One drink of Ƶ 2.50 a day is **Ƶ 912.50** a year.',
-            'by' => 'Do the sum', 'who' => '2.50 × 365',
+            'text' => 'One drink of Ƶ 2 a day is **Ƶ 730** a year.',
+            'by' => 'Do the sum', 'who' => '2 × 365',
             'mean' => 'You don\'t have to give it up. Just decide if it is worth it.',
         ],
         'crystal' => [
@@ -260,7 +260,7 @@ return [
         'einstein' => [
             'text' => '“Compound interest is the **eighth wonder** of the world.” There is no proof that Einstein said it. **The maths is proven.**',
             'by' => 'Fact check', 'who' => 'The phrase was already in an advertisement in 1925',
-            'mean' => 'Ƶ 100 at 7 % a year become Ƶ 761 in 30 years, without adding anything.',
+            'mean' => 'Ƶ 100 at 7% a year becomes Ƶ 761 in 30 years, without adding anything.',
         ],
         'scales' => [
             'text' => 'In the short run, the market is a **voting machine**, but in the long run it is a **weighing machine**.',
@@ -285,7 +285,7 @@ return [
         'future' => [
             'text' => '**Thank you!** Signed: **you**, in 40 years.',
             'by' => 'A message from the future', 'who' => '',
-            'mean' => 'Ƶ 50 a month at 5 % a year: after 40 years, more than Ƶ 76,000. You put in Ƶ 24,000.',
+            'mean' => 'Ƶ 50 a month at 5% a year: after 40 years, more than Ƶ 76,000. You put in Ƶ 24,000.',
         ],
     ],
 ];

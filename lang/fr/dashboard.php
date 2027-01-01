@@ -17,7 +17,7 @@ return [
     'todo_optional' => 'Facultatives',
     'todo_more' => 'et :n de plus',
     'overdue' => "En retard",
-    'due' => "À rendre le :day",
+    'due' => "À rendre :day",
     'no_activities_right_now' => "Aucune activité pour le moment",
     'no_activities_hint' => "Quand ton tuteur te donnera une nouvelle activité, elle apparaîtra ici.",
 
@@ -25,11 +25,11 @@ return [
     'balance' => "Solde",
     'savings' => "Épargne",
     'zeds' => "zeds",
-    'savings_goal_pct' => ':pct % de ta réserve d’urgence de 3 mois',
+    'savings_goal_pct' => ':pct % de ton objectif : 3 mois de dépenses essentielles',
     'choose_a_month' => "Choisis un mois",
     'view_statement' => "Voir le relevé",
     'no_bank_account_yet' => "Pas encore de compte bancaire",
-    'no_bank_account_hint' => "Termine ton activation de citoyen pour ouvrir ton compte.",
+    'no_bank_account_hint' => 'Termine les étapes pour devenir citoyen et ouvre ton compte.',
 
     'my_badges' => "Mes badges",
     'no_badges_yet' => "Pas encore de badges",
@@ -51,4 +51,12 @@ return [
     'mailbox_no_new' => "Boîte aux lettres · aucun nouveau message",
     'mailbox_new_messages' => "{1} Boîte aux lettres · :count nouveau message|[2,*] Boîte aux lettres · :count nouveaux messages",
     'open' => "Ouvrir",
+
+    // lues à voix haute par un lecteur d'écran : les parties de la page
+    'aria' => [
+        'city' => 'Entrer dans la ville',
+        'links' => 'Accès rapide aux bâtiments',
+        'tasks' => 'Tâches et argent',
+        'badges' => 'Badges et humeur',
+    ],
 ];

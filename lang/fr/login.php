@@ -161,7 +161,7 @@ return [
         'lead' => "Zedville est une <b>plateforme d'éducation financière pour les établissements scolaires</b>. Son idée centrale : au lieu de subventionner l'école et de la rendre gratuite, la mairie de Zedville donne à chaque élève l'argent que coûte son éducation, et c'est l'élève qui le gère. Chaque mois, il touche un <b>salaire en zeds</b>, ouvre son compte bancaire et paie avec ses frais de scolarité, son loyer et ses factures ; il fait aussi ses achats, épargne, investit et participe à la vie de la ville. <b>Aucun argent réel n'est utilisé</b> : les erreurs ne coûtent rien, et ce qu'on apprend reste pour la vie.",
         'students' => [
             'label' => "Pour les élèves",
-            'title' => "Apprendre en le vivant",
+            'title' => 'Apprendre par l\'expérience',
             'items' => [
                 "Prévois un budget mensuel avec ton propre salaire.",
                 "Distingue tes besoins de tes envies et achète malin.",
@@ -200,6 +200,8 @@ return [
         'bring' => "Faire venir Zedville dans votre établissement",
         'login' => "Se connecter ↑",
         'footer' => "Des compétences financières pour ton avenir",
+        // who made the first version of the website
+        'credit' => 'Première version développée par Nexovah',
         'register' => "S'inscrire",
         'contact' => "Contact",
         'home' => "Accueil",

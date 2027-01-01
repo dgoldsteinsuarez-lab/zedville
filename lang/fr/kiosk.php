@@ -207,12 +207,12 @@ return [
             'head' => 'Le billet de train augmente de 5 %',
             'lines' => ['L\'abonnement mensuel passe de 40 Ƶ à 42 Ƶ.', '{Le gouvernement parle de coûts ; Solidarité, d\'une erreur.}'],
             'why' => 'Il donne le prix et ce que dit chaque parti, sans opinion.',
-            'others' => ['free' => 'Le train commence à se payer lui-même', 'public' => 'Aller au travail coûte encore plus cher'],
+            'others' => ['free' => 'Le train commence à couvrir ses frais', 'public' => 'Aller au travail coûte encore plus cher'],
         ],
         'pool' => [
             'head' => 'Une meilleure piscine, sans nouvel impôt',
             'lines' => ['Une entreprise privée gérera la piscine municipale à partir de mai.', '{L’État, seulement pour le nécessaire. Le reste, les entreprises le font mieux.}'],
-            'why' => 'Les deux partis paient la police et les juges. Mais seul Opportunités veut que l’État ne fasse guère plus.',
+            'why' => 'Les deux partis veulent que l’État paie la police et les juges. Mais seul Opportunités veut qu’il ne fasse guère plus.',
             'others' => ['public' => 'La piscine était à tous. Et maintenant ?', 'daily' => 'Une entreprise gérera la piscine municipale à partir de mai'],
         ],
         'wage' => [

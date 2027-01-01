@@ -55,6 +55,30 @@ class ContentTranslationsTest extends TestCase
         }
     }
 
+    /** The database keeps "Basic Soccer Shoes", by which lists and orders find the product; a student reads "Basic Football Boots". */
+    public function test_the_english_names_of_the_products_are_the_ones_of_a_shop(): void
+    {
+        $english = $this->translations('en', 'products');
+        $rows = DB::table('products')->get(['type', 'product_name as name'])->concat(DB::table('supermarkets')->get(['type', 'product_name as name']));
+        $known = $rows->pluck('name')->merge(DB::table('products')->pluck('category'))->unique()->all();
+        $this->assertSame([], array_values(array_diff(array_keys($english), $known)), 'a name that no product has');
+
+        // two things of one shop never end with the same name
+        foreach (['en', 'es', 'fr', 'de'] as $locale) {
+            app()->setLocale($locale);
+            foreach ($rows->unique(fn ($row) => $row->type . '|' . $row->name)->groupBy('type') as $shop => $things) {
+                $names = $things->map(fn ($row) => ContentTranslations::get('products', $row->name));
+                $this->assertSame([], $names->duplicates()->values()->all(), "$locale, $shop");
+            }
+        }
+
+        app()->setLocale('en');
+        $this->assertSame('Basic Football Boots', ContentTranslations::get('products', 'Basic Soccer Shoes'));
+        $this->assertSame('Watch', ContentTranslations::get('products', 'Watch'));
+        app()->setLocale('es');
+        $this->assertSame('Camiseta', ContentTranslations::get('products', 'Shirt'));
+    }
+
     /** Every group (Library, Academy, activities...) has the same texts in es, fr and de. */
     public function test_every_group_has_the_same_texts_in_every_language(): void
     {
@@ -89,7 +113,7 @@ class ContentTranslationsTest extends TestCase
         ]);
 
         app()->setLocale('es');
-        $this->assertSame('¡Bienvenido/a a Zedville, Lucia Ferrer!', $mail->fresh()->subject);
+        $this->assertSame('¡Te damos la bienvenida a Zedville, Lucia Ferrer!', $mail->fresh()->subject);
         $this->assertStringContainsString('Tu ID ciudadano:', $mail->fresh()->content);
 
         // A message an admin wrote by hand keeps its own text.

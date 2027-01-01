@@ -6,7 +6,7 @@
 return [
     'title' => 'Todo lo que Zedville guarda sobre :name',
     'made' => 'Hecho el :date. Colegio: :school.',
-    'invented' => 'Zedville es un juego para aprender sobre el dinero. La ciudad, la dirección, el número de ciudadano, el salario y el banco son inventados, y el dinero (Ƶ) no es real.',
+    'invented' => 'Zedville es un juego para aprender sobre el dinero. La ciudad, la dirección, el número de ciudadano, el sueldo y el banco son inventados, y el dinero (Ƶ) no es real.',
     'columns' => 'Los nombres de las columnas son los de la base de datos, en inglés.',
     'print' => 'Imprimir o guardar en PDF',
     'file' => 'Descargar en un archivo',

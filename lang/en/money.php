@@ -4,11 +4,11 @@
 // where Zedland prints its money, the currency exchange, and two pages apart.
 return [
     'title' => 'Money Factory',
-    'lead' => 'Zedville is the capital of Zedland, and here, in the capital, Zedland prints its money: the Zed.',
-    'lead_hy' => 'Zedland prints its money, the Zed, here in Zedville.',
+    'lead' => 'Zedville is the capital of Zedland, and here, in the capital, Zedland prints its money: the zed.',
+    'lead_hy' => 'Zedland prints its money, the zed, here in Zedville.',
     'fact_country' => 'Country',
     'fact_capital' => 'Capital',
-    'fact_currency' => 'Money',
+    'fact_currency' => 'Currency',
     'zedland' => 'Zedland',
     'zed' => 'Zed (Ƶ)',
 
@@ -20,8 +20,8 @@ return [
     'function_exchange_text' => 'You pay with it, instead of swapping your bike for ten pizzas.',
     'function_exchange_text_hy' => 'You pay with it.',
     'function_account' => 'Unit of account',
-    'function_account_text' => 'Every price is a number of Zeds, so you can compare prices.',
-    'function_account_text_hy' => 'Prices are numbers of Zeds.',
+    'function_account_text' => 'Every price is a number of zeds, so you can compare prices.',
+    'function_account_text_hy' => 'Prices are numbers of zeds.',
     'function_store' => 'Store of value',
     'function_store_text' => 'You can save it: it keeps its value for later.',
     'function_store_text_hy' => 'You can save it for later.',
@@ -59,8 +59,8 @@ return [
 
     // Currency exchange
     'exchange_title' => 'Currency exchange',
-    'exchange_text' => 'Going abroad? Change your Zeds into the money of another country.',
-    'exchange_text_hy' => 'Change your Zeds into the money of another country.',
+    'exchange_text' => 'Going abroad? Change your zeds into the money of another country.',
+    'exchange_text_hy' => 'Change your zeds into the money of another country.',
     'live' => 'Live',
     'rates_title' => 'Exchange rates',
     'one_zed' => '1 Ƶ =',
@@ -141,7 +141,7 @@ return [
     'supply_title' => 'The money supply: M1, M2 and M3',
     'supply_intro' => 'Most money isn\'t banknotes: it is numbers in bank accounts. Economists count a country\'s money in rings, from money you can spend right now to money that takes a little longer to use. All of it together is the money supply.',
     'ring_cash' => 'Cash',
-    'ring_cash_text' => 'Banknotes and coins, like the Zeds printed in this factory.',
+    'ring_cash_text' => 'Banknotes and coins, like the zeds printed in this factory.',
     'ring_m1' => 'M1: ready to spend',
     'ring_m1_text' => 'Cash + money in accounts you can use today, like your current account at Universal Bank.',
     'ring_m2' => 'M2: + short-term savings',
@@ -166,7 +166,7 @@ return [
 
     // How money gets into the economy (advanced, 2026-11-02)
     'enter_card' => 'How does money get into the economy?',
-    'enter_card_text' => 'Banks, loans, the government - and politicians who print money.',
+    'enter_card_text' => 'Banks, loans, the government – and politicians who print money.',
     'enter_title' => 'How does money get into the economy?',
     'enter_intro' => 'New money doesn\'t fall from the sky. It gets into the economy through a few doors.',
     'door_cash' => 'Banknotes',
@@ -210,7 +210,7 @@ return [
     'right_text' => 'Prices rise slowly and steadily. The European Central Bank aims for prices to rise 2% a year.',
     'much_title' => 'Too much money',
     'much_text' => 'There is more money than things to buy, so prices rise (inflation) and savings buy less. When it gets out of control it is called hyperinflation: in Germany in November 1923, one US dollar cost 4.2 trillion marks.',
-    'did_you_know' => 'Did you know? In Germany in 1923, about 30,000 people worked printing banknotes - around 10 billion of them - and there still weren\'t enough.',
+    'did_you_know' => 'Did you know? In Germany in 1923, about 30,000 people worked printing banknotes – around 10 billion of them – and there still weren\'t enough.',
     // where too much money comes from: debts paid with new money (2026-11-02)
     'debts_title' => 'Printing money to pay the debts',
     'debts_text' => 'Where does too much money come from? Often from a government that owes a lot and pays with new money instead of with taxes:',

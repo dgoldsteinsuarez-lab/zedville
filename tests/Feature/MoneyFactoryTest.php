@@ -227,7 +227,7 @@ class MoneyFactoryTest extends TestCase
         $this->assertDatabaseMissing('activity_completions', ['student_id' => $student->id]);
 
         $this->actingAs($student)->postJson(route('education.money-factory.tracker.answers'), ['answers' => $right])->assertOk()
-            ->assertJson(['right' => [true, true, true, true], 'done' => true, 'message' => 'All right! Activity done.']);
+            ->assertJson(['right' => [true, true, true, true], 'done' => true, 'message' => 'All correct! Activity done.']);
         $this->assertDatabaseHas('activity_completions', ['student_id' => $student->id, 'activity_type' => $task->key()]);
     }
 
@@ -320,7 +320,7 @@ class MoneyFactoryTest extends TestCase
             ->assertSee('Printing money to pay debts')->assertSee('Instead of using taxes, they print money.')
             ->assertSee('In the euro area this is forbidden (Article 123 of the EU Treaty).')
             ->assertSee('the EU Court of Justice said so in 2018')
-            ->assertSee('The government wins... and your savings buy half as much too.')
+            ->assertSee('and your savings buy half as much too.')
             ->assertSee('164 billion marks')->assertSee('16.4 pfennigs');
 
         $this->actingAs($this->student(300, ['default_language' => 'es']))->get(route('education.money-factory.circulation'))->assertOk()
@@ -347,7 +347,7 @@ class MoneyFactoryTest extends TestCase
             ->assertSee('Cambia 150', false)
             // each side's own words inside the text, the date too
             ->assertSee('into euros.', false)->assertDontSee('Ƶ por euros.</span> <span class="zv-hy-e" lang="en">Exchange 150 Ƶ por', false)
-            ->assertSee('Until November 30, 2026');
+            ->assertSee('Until 30 November 2026');
     }
 
     public function test_a_diagram_has_one_language_inside_in_a_hybrid_class(): void

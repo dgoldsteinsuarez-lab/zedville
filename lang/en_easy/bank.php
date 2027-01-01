@@ -2,7 +2,6 @@
 
 // Beginner English (A2/B1) - only the texts written more simply.
 return [
-    'any_withdrawal_during_a_month_reduces' => 'If you take money out in a month, you get only 3.6% interest that month. The next month you get 4% again, if you do not take money out.',
     'set_up_automatic_payments_for_your' => 'Let the bank pay your bills (School, Internet, Electricity and Water) automatically. Then you never pay late and you do not have to pay by hand.',
     'authorize_the_city_to_deposit_your' => 'Let the city pay your monthly salary directly into your account. It is the fastest and safest way to get your money.',
     'i_hereby_authorize_zedville_city_hall' => '"I allow Zedville City Hall to pay my salary into my bank account. I can stop this at any time with a letter to the Payroll Department. My bank information is correct. If it is wrong, City Hall is not responsible for late or wrong payments."',

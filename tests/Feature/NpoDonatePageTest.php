@@ -71,8 +71,8 @@ class NpoDonatePageTest extends TestCase
 
         $this->actingAs($this->student())
             ->get(route('education.npos.donate', 'harbour-food-pantry'))
-            ->assertSee('No one should go hungry')
-            ->assertDontSee('rescued animals')
+            ->assertSee('Your donation buys tins, fresh food')
+            ->assertDontSee('the animals at the shelter')
             ->assertDontSee('Select an organization');
     }
 }

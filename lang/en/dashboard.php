@@ -9,7 +9,7 @@ return [
     'city_mall' => 'City Mall',
     'supermarket' => 'Supermarket',
     'bank' => 'Bank',
-    'education_finance_department' => 'Education Finance Department',
+    'education_finance_department' => 'Educational Finance Department',
     'education_finance_department_hy' => 'Financial Education',
 
     'activities_to_do' => 'Activities to do',
@@ -25,11 +25,11 @@ return [
     'balance' => 'Balance',
     'savings' => 'Savings',
     'zeds' => 'zeds',
-    'savings_goal_pct' => ':pct% of your 3-month emergency reserve',
+    'savings_goal_pct' => ':pct% of your goal: 3 months of essential expenses',
     'choose_a_month' => 'Choose a month',
     'view_statement' => 'View statement',
     'no_bank_account_yet' => 'No bank account yet',
-    'no_bank_account_hint' => 'Complete your Citizen Activation to open your account.',
+    'no_bank_account_hint' => 'Finish becoming a citizen to open your account.',
 
     'my_badges' => 'My badges',
     'no_badges_yet' => 'No badges yet',
@@ -51,4 +51,12 @@ return [
     'mailbox_no_new' => 'Mailbox · no new messages',
     'mailbox_new_messages' => '{1} Mailbox · :count new message|[2,*] Mailbox · :count new messages',
     'open' => 'Open',
+
+    // read aloud by a screen reader: the parts of the page
+    'aria' => [
+        'city' => 'Enter the city',
+        'links' => 'Building quick links',
+        'tasks' => 'Tasks and money',
+        'badges' => 'Badges and mood',
+    ],
 ];

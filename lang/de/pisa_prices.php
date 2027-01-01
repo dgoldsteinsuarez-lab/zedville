@@ -21,19 +21,19 @@ return [
         'Vergleiche: Die kleinere Zahl ist die günstigere.',
     ],
     'formula' => ['price' => 'Preis', 'amount' => 'Menge', 'one' => 'pro Bleistift'],
-    'example' => ['price' => '2,00 Ƶ', 'amount' => '8 Bleistifte', 'one' => '0,25 Ƶ'],
+    'example' => ['price' => '2 Ƶ', 'amount' => '8 Bleistifte', 'one' => '0,25 Ƶ'],
     'questions' => [
         [
             'text' => 'Mia braucht 2 kg Äpfel. Was ist günstiger?',
             'options' => ['Eine 2-kg-Tüte', 'Zwei 1-kg-Tüten', 'Beides kostet gleich viel', 'Eine 1-kg-Tüte'],
-            'why' => 'Zwei 1-kg-Tüten kosten 2 × 2,00 Ƶ = 4,00 Ƶ, mehr als die 3,60 Ƶ der 2-kg-Tüte.',
-            'alt' => 'Eine 1-kg-Tüte Äpfel für 2,00 Ƶ und eine 2-kg-Tüte für 3,60 Ƶ.',
+            'why' => 'Zwei 1-kg-Tüten kosten 2 × 2 Ƶ = 4 Ƶ, mehr als die 3,60 Ƶ der 2-kg-Tüte.',
+            'alt' => 'Eine 1-kg-Tüte Äpfel für 2 Ƶ und eine 2-kg-Tüte für 3,60 Ƶ.',
         ],
         [
-            'text' => 'Joghurts: Eine 4er-Packung kostet 2,00 Ƶ, eine 6er-Packung 2,70 Ƶ. Welche ist pro Joghurt günstiger?',
+            'text' => 'Joghurts: Eine 4er-Packung kostet 2 Ƶ, eine 6er-Packung 2,70 Ƶ. Welche ist pro Joghurt günstiger?',
             'options' => ['Die 6er-Packung', 'Die 4er-Packung', 'Zwei 4er-Packungen', 'Beide kosten pro Joghurt gleich viel'],
-            'why' => '2,00 Ƶ ÷ 4 = 0,50 Ƶ pro Joghurt und 2,70 Ƶ ÷ 6 = 0,45 Ƶ pro Joghurt. Die 6er-Packung kostet insgesamt mehr, aber jeder Joghurt ist günstiger.',
-            'alt' => 'Eine 4er-Packung Joghurt für 2,00 Ƶ und eine 6er-Packung für 2,70 Ƶ.',
+            'why' => '2 Ƶ ÷ 4 = 0,50 Ƶ pro Joghurt und 2,70 Ƶ ÷ 6 = 0,45 Ƶ pro Joghurt. Die 6er-Packung kostet insgesamt mehr, aber jeder Joghurt ist günstiger.',
+            'alt' => 'Eine 4er-Packung Joghurt für 2 Ƶ und eine 6er-Packung für 2,70 Ƶ.',
         ],
         [
             'text' => 'Welcher Saft ist pro Liter günstiger?',

@@ -27,7 +27,7 @@ return [
     'greeting_morning' => 'Good morning',
     'greeting_afternoon' => 'Good afternoon',
     'greeting_evening' => 'Good evening',
-    'greeting_night' => 'Good night',
+    'greeting_night' => 'Good evening',
 
     // Common actions
     'save' => 'Save',

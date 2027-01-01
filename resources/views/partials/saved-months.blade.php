@@ -23,7 +23,7 @@
         <ol>
             @foreach ($months as $i => $one)
                 <li tabindex="0" @class(['is-now' => $loop->last, 'is-under' => $one['percent'] < 0, 'is-old' => $i < count($months) - 7])>
-                    <span class="sr-only">{{ __('bank_ui.saver_month', ['month' => $one['month']->copy()->locale($in)->isoFormat('MMMM YYYY'), 'amount' => \App\Support\Money::short($one['amount'], 'Ƶ', $in), 'percent' => $say($one['percent'])], $lang) }}</span>
+                    <span class="sr-only">{{ __('bank_ui.saver_month', ['month' => $one['month']->copy()->locale($in)->monthYear(), 'amount' => \App\Support\Money::short($one['amount'], 'Ƶ', $in), 'percent' => $say($one['percent'])], $lang) }}</span>
                     <span class="zsm-at" aria-hidden="true"><i style="--v: {{ $at(abs($one['percent'])) }}"><b>{{ $say(round($one['percent'])) }}</b></i><em>{{ \App\Support\Money::short($one['amount'], 'Ƶ', $in) }}</em></span>
                     <small aria-hidden="true">{{ rtrim($one['month']->copy()->locale($in)->isoFormat('MMM'), '.') }}</small>
                 </li>

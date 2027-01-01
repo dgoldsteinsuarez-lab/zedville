@@ -209,12 +209,14 @@ class DashboardController extends Controller
                 if ($earned === 'NONE') {
                     continue;
                 }
+                $category = $type === 'engagement' ? __('badges.engagement') : 'FinHero';
+                $level = __('badges.js.' . $levels . '.' . strtolower($earned));
                 $out[] = [
                     'type'    => $type,
-                    'name'    => ($type === 'engagement' ? __('badges.engagement') : 'FinHero') . ' (' . __('badges.js.' . $levels . '.' . strtolower($earned)) . ')',
+                    'name'    => $level === $category ? $category : "$category ($level)", // «FinHero» is also one of its levels
                     // the medal itself (profile.partials.badge-medals), as on the Badges tab
                     'symbol'  => '#m-' . strtolower($earned),
-                    'month'   => $month->copy()->locale(app()->getLocale())->isoFormat('MMMM YYYY'),
+                    'month'   => $month->copy()->locale(app()->getLocale())->monthYear(),
                     'message' => __('badges.dashboard_' . $type),
                 ];
             }
@@ -282,7 +284,7 @@ class DashboardController extends Controller
 
         for ($i = 0; $i < 6; $i++) {
             $m = (clone $now)->subMonths($i);
-            $out[] = ['value' => $m->format('Y-m'), 'label' => $m->copy()->locale(app()->getLocale())->isoFormat(__('transactions.month_year'))];
+            $out[] = ['value' => $m->format('Y-m'), 'label' => $m->copy()->locale(app()->getLocale())->monthYear()];
         }
 
         return $out;

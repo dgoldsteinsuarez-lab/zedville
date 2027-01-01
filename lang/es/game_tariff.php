@@ -68,7 +68,7 @@ return [
             'line' => 'El país vecino te vende zapatos y te compra naranjas.',
             'ask' => '«Pon un arancel a los zapatos del vecino. ¡Los nuestros también son buenos!»',
             'people' => ['price' => 'Unos zapatos cuestan', 'jobs' => 'Empleos en zapatos', 'farm' => 'Empleos en naranjas'],
-            'some' => ['¡El vecino responde!', 'Pone un arancel del :t a tus naranjas. Has ganado :won empleos en zapatos y pierdes :lost en el campo.'],
+            'some' => ['¡El vecino responde!', 'Pone un arancel del :t a tus naranjas. Has ganado :won empleos en las fábricas de zapatos y pierdes :lost en el campo.'],
             'none' => ['¡El vecino te sorprende!', 'Tú no has puesto nada, pero pone un arancel del 20 % a tus naranjas. Pierdes 400 empleos en el campo.'],
             'choices' => [
                 'up' => ['Subir tu arancel', 'Le enseñas al vecino que a él también le cuesta.', 'Él también sube el suyo. Es una guerra comercial: pierden los dos.'],

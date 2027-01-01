@@ -33,7 +33,7 @@ return [
         'interest' => 'Zinsen',
         'starts' => 'fängt mit :age an, :monthly im Monat',
         'q_put' => 'Wer hat insgesamt mehr Geld eingezahlt?',
-        'why_put' => 'Bea hat :bea_put eingezahlt und Ana :ana_put: Bea :extra mehr.',
+        'why_put' => 'Bea hat :bea_put eingezahlt und Ana :ana_put, also Bea :extra mehr.',
         'q_who' => 'Wer hat mit 45 Jahren mehr?',
         'a_same' => 'Beide gleich viel',
         'why_who' => 'Ana hat :ana_total und Bea :bea_total, obwohl Bea mehr eingezahlt hat.',
@@ -73,7 +73,7 @@ return [
     'grows' => [
         'title' => 'Dein Geld wächst',
         'intro' => 'Du hast :amount auf deinem Geldmarktkonto, zu :rate im Jahr. Was passiert, wenn du es nicht anrührst?',
-        'intro_sample' => 'Wenn du :amount auf deinem Geldmarktkonto hättest, zu :rate im Jahr, und es nicht anrührst…',
+        'intro_sample' => 'Wenn du :amount auf deinem Geldmarktkonto hättest, zu :rate im Jahr, und es nicht anrühren würdest…',
         'intro_hy' => ':amount zu :rate im Jahr, nicht angerührt.',
         'q_five' => 'Wie viel hast du in 5 Jahren?',
         'why_five' => 'Jedes Jahr kommen die Zinsen dazu und bringen selbst Zinsen: In 5 Jahren werden deine :amount zu :result.',

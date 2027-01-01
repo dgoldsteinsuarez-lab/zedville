@@ -53,13 +53,13 @@ return [
     'tax_items' => ['bread' => 'Bread', 'bus' => 'Bus pass', 'cinema' => 'Cinema', 'trainers' => 'Trainers', 'shop' => 'Weekly shop', 'phone' => 'Phone'],
     'tax_extra' => 'What you paid extra',
     'tax_done' => 'You took home the same things, but you have :amount less.',
-    'tax_more' => 'It isn\'t a real tax: no law sets it. But it takes money from everyone. It hurts most those who spend everything they earn and those who keep their savings in cash. Whoever owes money gains: their debt is worth less.',
+    'tax_more' => 'It isn\'t a real tax: no law sets it. But it takes money from everyone. It hits hardest those who spend everything they earn and those who keep their savings in cash. Whoever owes money gains: their debt is worth less.',
 
     'debt_kicker' => 'Where does it come from?',
     'debt' => 'Printing money to pay debts',
     'debt_text' => 'Some governments owe a lot. Instead of using taxes, they print money.',
     'debt_owes' => 'The government owes :debt. How much bread is that?',
-    'debt_after' => 'The same debt, half the bread. The government wins... and your savings buy half as much too.',
+    'debt_after' => 'The same debt, half the bread. The government wins… and your savings buy half as much too.',
 
     'germany_kicker' => 'It really happened',
     'germany' => 'Germany, 1923',
@@ -79,7 +79,7 @@ return [
     // the president's window, and the steps of a banknote
     'why_worn' => 'Old notes wear out',
     'why_worn_text' => 'Torn notes are swapped for new ones.',
-    'why_grow' => 'The country grows',
+    'why_grow' => 'The economy grows',
     'why_grow_text' => 'People make and buy more, so a little more money is needed.',
     'why_much' => 'But never too much!',
     'why_much_text' => 'If there is more money than things to buy, prices go up. That is inflation.',

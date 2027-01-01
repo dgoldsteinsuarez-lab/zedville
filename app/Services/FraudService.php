@@ -44,7 +44,7 @@ class FraudService
     ];
 
     /** The amounts the scripts name (FraudService texts): the fake charge, the refund, the fees, the pay. */
-    public const AMOUNTS = ['charge' => 480.0, 'refund' => 450.0, 'repair' => 49.99, 'prize_fee' => 5.99, 'parcel_fee' => 1.79, 'pay' => 50.0];
+    public const AMOUNTS = ['charge' => 480.0, 'refund' => 450.0, 'repair' => 50.0, 'prize_fee' => 6.0, 'parcel_fee' => 2.0, 'pay' => 50.0];
 
     /** Universal Bank's real number - the one a spoofed call shows, and the one to call back (bank help); it never breaks across lines. */
     public const BANK_PHONE = '900' . "\u{00A0}" . '555' . "\u{00A0}" . '010';

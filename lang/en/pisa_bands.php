@@ -4,13 +4,13 @@
 // option comes first: the page mixes them for each student. 'alt' describes its picture.
 return [
     'title' => 'Income tax in bands',
-    'intro' => 'In the Intermediate, Zedville\'s youth tax is a simple flat tax: one rate, the same for everyone. Adults pay income tax in bands: the first part of the income is tax-free, and each rate is only for the part of the income inside its band.',
+    'intro' => 'In the Intermediate level, Zedville\'s youth tax is a simple flat tax: one rate, the same for everyone. Adults pay income tax in bands: the first part of the income is tax-free, and each rate is only for the part of the income inside its band.',
     'help' => [
         'Tax-free amount: the first Ƶ 12,000 of everyone\'s income is tax-free, even if they earn more.',
         'Split the income into the bands, and use each rate only for the part inside its band.',
         'Example, Ƶ 45,000: nothing on the first Ƶ 12,000; 20% of Ƶ 28,000 = Ƶ 5,600; 35% of the last Ƶ 5,000 = Ƶ 1,750. Tax: Ƶ 7,350.',
         'The average rate is all the tax ÷ all the income: Ƶ 7,350 ÷ Ƶ 45,000 ≈ 16%. It is always lower than the top rate you pay.',
-        'A raise is taxed only at the rate of the band it falls in, so you always keep part of it: a raise never leaves you with less money.',
+        'A pay rise is taxed only at the rate of the band it falls in, so you always keep part of it: a pay rise never leaves you with less money.',
         'Real life: the tax withheld from your pay is a payment in advance. The tax return works out the real tax: it gives back what you paid too much, or asks for what is missing.',
     ],
     'questions' => [
@@ -45,9 +45,9 @@ return [
             'alt' => 'Zedville\'s income tax for adults, in three bands: up to Ƶ 12,000, 0% (tax-free); from Ƶ 12,000 to Ƶ 40,000, 20%; above Ƶ 40,000, 35%.',
         ],
         [
-            'text' => 'Omar gets a raise of Ƶ 2,000 a year. How much more income tax does he pay?',
+            'text' => 'Omar gets a pay rise of Ƶ 2,000 a year. How much more income tax does he pay?',
             'options' => ['Ƶ 700 more', 'Ƶ 420 more', 'Ƶ 400 more', 'All his income is now taxed at 35%'],
-            'why' => 'His extra Ƶ 2,000 is all above Ƶ 40,000, in the 35% band: 35% of Ƶ 2,000 = Ƶ 700. The rest of his income is taxed as before. He keeps Ƶ 1,300 of the raise: a raise never leaves you with less money.',
+            'why' => 'His extra Ƶ 2,000 is all above Ƶ 40,000, in the 35% band: 35% of Ƶ 2,000 = Ƶ 700. The rest of his income is taxed as before. He keeps Ƶ 1,300 of it: a pay rise never leaves you with less money.',
             'alt' => 'Zedville\'s income tax for adults, in three bands: up to Ƶ 12,000, 0% (tax-free); from Ƶ 12,000 to Ƶ 40,000, 20%; above Ƶ 40,000, 35%.',
         ],
     ],

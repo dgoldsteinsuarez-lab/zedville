@@ -39,7 +39,7 @@ return [
 
     // the fake email (mailbox_templates/fraud-*)
     'email_from' => 'From',
-    'email_dept' => 'Education Finance Department',
+    'email_dept' => 'Educational Finance Department',
     'email_report' => 'Report as fraud',
     'emails' => [
         'verify' => ['subject' => 'URGENT: your account will be blocked', 'hello' => 'Dear user,',
@@ -71,7 +71,7 @@ return [
         'bank_code' => 'vishing, fraud by phone',
         'safe_account' => 'vishing, fraud by phone',
         'tech_support' => 'the tech support scam',
-        'family' => 'the ‘Hi Mum’ scam',
+        'family' => 'the “Hi Mum” scam',
         'verify' => 'phishing, fraud by email',
         'refund' => 'phishing, fraud by email',
         'prize' => 'phishing, fraud by email',
@@ -94,10 +94,10 @@ return [
         'safe_account' => 'Hang up. Your bank never asks you to move your money.',
         'tech_support' => 'Hang up.',
         'family' => 'Call their usual number, or ask something only that person would know.',
-        'verify' => 'Don\'t press the link: report it as fraud. The Department never asks you to verify your account.',
+        'verify' => 'Don\'t click the link: report it as fraud. The Department never asks you to verify your account.',
         'refund' => 'Delete it and report it.',
         'prize' => 'Ignore it.',
-        'parcel' => 'Don\'t press: check it on the official website.',
+        'parcel' => 'Don\'t click: check it on the official website.',
         'job' => 'Say no: it is being a money mule, and it is a crime.',
     ],
     'slogan' => 'Take Five: Stop, Challenge, Protect.',

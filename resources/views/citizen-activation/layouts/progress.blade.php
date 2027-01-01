@@ -1,14 +1,14 @@
 @php
     $step = $step ?? 1;
     $total = 6;
-    $percent = round(($step / $total) * 100);
+    $percent = \App\Support\Money::percent(round($step / $total, 2));
 @endphp
 
 <div class="progress-header">
 
     <div class="progress-label">
         <span>{{ __('citizen.progress', ['step' => $step, 'total' => $total]) }}</span>
-        <span>{{ $percent }}%</span>
+        <span>{{ $percent }}</span>
     </div>
 
     <div class="progress-track">

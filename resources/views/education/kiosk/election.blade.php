@@ -14,7 +14,7 @@
     $t = fn ($key, $with = []) => __('election.' . $key, $with);
     $parties = array_keys(Kiosk::PARTIES);
     $party = fn ($one) => __("kiosk.parties.$one.name");
-    $day = fn ($date) => fn ($locale) => $date->copy()->locale($locale)->isoFormat('LL');
+    $day = fn ($date) => fn ($locale) => $date->copy()->locale($locale)->longDate();
     $until = $event ? $event->end->copy()->subDay() : null;
     $urn = $one->picture;
     $canVote = $event && $open && !$voted;
@@ -32,7 +32,7 @@
                     <header>@if ($pictures[$one])<img src="{{ $pictures[$one] }}" alt="">@endif<div><h3>{{ $party($one) }}</h3><p>{{ $t("$one.slogan") }}</p><small>{{ $t("$one.candidate") }}</small></div></header>
                     <ul>
                         @foreach ($t("$one.promises") as [$promise, $cost, $who])
-                            <li><b>{{ $promise }}</b><span><i>{{ $t('costs') }}:</i> {{ $cost }}</span><span><i>{{ $t('pays') }}:</i> {{ $who }}</span></li>
+                            <li><b>{{ $promise }}</b><span><i>{{ $t('costs') }}{{ colon() }}</i> {{ $cost }}</span><span><i>{{ $t('pays') }}{{ colon() }}</i> {{ $who }}</span></li>
                         @endforeach
                     </ul>
                 </article>

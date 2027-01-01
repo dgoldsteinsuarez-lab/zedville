@@ -121,7 +121,7 @@ return [
         'pays_off' => 'Au bout de combien d’années le plus cher devient-il rentable ?',
         'year_rate' => 'Un prêt rapide coûte cela chaque mois. Combien est-ce par an ?',
         'tax' => 'Quel est l’impôt sur le revenu ?',
-        'in_band' => 'Quelle part des revenus est dans la tranche à :p ?',
+        'in_band' => 'Quel montant est dans la tranche à :p ?',
         'raise_left' => 'Combien gardes-tu de l’augmentation ?',
         'average_rate' => 'Quel est le taux moyen ?',
         'gain' => 'Combien gagnes-tu ?',
@@ -150,7 +150,7 @@ return [
         'simple' => 'intérêts simples', 'compound' => 'intérêts composés', 'borrowed' => 'emprunté', 'pay_back' => 'tu rembourses', 'more_interest' => 'intérêts en plus', 'you_owe' => 'tu dois',
         'repair' => 'réparation', 'excess' => 'franchise', 'insurer' => 'l’assureur', 'rest' => 'le reste', 'copay' => 'ticket modérateur', 'premium' => 'cotisation', 'premium_month' => 'cotisation par mois', 'bill' => 'facture',
         'income' => 'revenus', 'average_rate' => 'taux moyen', 'you_keep' => 'tu gardes', 'bought' => 'achetée à', 'gain' => 'gain', 'loss' => 'perte', 'shares' => 'actions', 'dividend' => 'dividende par action',
-        'power_year' => 'électricité par an', 'costs_year' => 'frais par an', 'dearer' => 'surcoût', 'saves_year' => 'économie par an',
+        'power_year' => 'électricité par an', 'costs_year' => 'coût par an', 'dearer' => 'surcoût', 'saves_year' => 'économie par an',
         'read' => 'Lis', 'choose' => 'Choisis', 'work_out' => 'Calcule', 'check' => 'Vérifie',
     ],
 ];

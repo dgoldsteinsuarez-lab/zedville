@@ -314,7 +314,7 @@ return [
     'can_fall' => 'Das Geld kann weniger wert sein, wenn du es brauchst.',
     'prize' => [
         'how' => 'Wie bekommt man die Prämie?',
-        'title' => 'Das Rathaus gibt :amount, wenn du diversifizierst',
+        'title' => 'Das Rathaus gibt dir :amount, wenn du diversifizierst',
         'quarter' => 'Jedes Quartal. Die nächste Prämie am :date',
         'month' => 'Jeden Monat. Die nächste Prämie am :date',
         'places' => 'Du hast Geld in :n Anlagen oder mehr.',

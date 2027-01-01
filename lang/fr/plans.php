@@ -35,7 +35,7 @@ return [
     // from the Intermediate on the plan is optional: the money can be saved instead (2026-12-22)
     'subtitle_free' => 'Que vas-tu faire ce mois-ci ? Choisis un plan ou épargne l\'argent. Un plan, c\'est une envie : tu le paies avec ton compte courant.',
     'save' => 'Sans plan : j\'épargne',
-    'save_text' => 'Tu n\'es pas obligé de choisir. Sans plan, tu gardes au moins :amount pour ton épargne.',
+    'save_text' => 'Choisir n’est pas obligatoire. Sans plan, tu gardes au moins :amount pour ton épargne.',
     'save_text_hy' => 'Sans plan, tu gardes au moins :amount pour ton épargne.',
     'saved_title' => 'Pas de plan ce mois-ci',
     'saved_text' => 'Tu gardes au moins :amount. Mets cet argent sur ton épargne à la banque avant de le dépenser autrement.',

@@ -78,8 +78,8 @@ class PisaTaskPageTest extends TestCase
         $this->assertCount(4, QuizTasks::questions('task_19', 1));
         $this->assertCount(3, QuizTasks::questions('task_32', 1));
         $options = collect(__('pisa_prices.questions'))->merge(__('pisa_passes.questions'))->pluck('options')->flatten();
-        foreach (['Ƶ 3.60', 'Ƶ 4.00', 'Ƶ 0.45', 'Ƶ 0.50', 'Ƶ 1.40', 'Ƶ 17.50', 'Ƶ 21.00', 'Ƶ 45.00', 'Ƶ 2.40', 'Ƶ 2.20', 'Ƶ 1.50'] as $price) {
-            $this->assertFalse($options->contains(fn ($option) => str_contains($option, $price)), $price);
+        foreach (['3.60', '4', '0.45', '0.50', '1.40', '17.50', '21', '45', '2.40', '2.20', '1.50'] as $price) {
+            $this->assertFalse($options->contains(fn ($option) => preg_match('/Ƶ ' . preg_quote($price, '/') . '(?![\d.,]\d|\d)/u', $option)), $price);
         }
     }
 

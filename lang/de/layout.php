@@ -2,7 +2,7 @@
 
 // Rahmen der Schülerseiten (siehe lang/en/layout.php).
 return [
-    'page_title' => 'Zedville - Finanzwissen für deine Zukunft',
+    'page_title' => 'Zedville – Finanzwissen für deine Zukunft',
 
     'last_login' => 'Letzte Anmeldung: :when',
     'never' => 'Nie',
@@ -22,7 +22,7 @@ return [
     'mark_all_read' => 'Alle als gelesen markieren',
     'mark_as_read' => 'Als gelesen markieren',
     'delete_notification' => 'Benachrichtigung löschen',
-    'no_notifications' => 'Noch keine Benachrichtigungen. Echte Aktivitäten deines Kontos erscheinen hier.',
+    'no_notifications' => 'Noch keine Benachrichtigungen. Was auf deinem Konto passiert, erscheint hier.',
     'read' => 'Gelesen',
     'unread' => 'Ungelesen',
     'settings' => 'Einstellungen',
@@ -83,4 +83,14 @@ return [
     // a form sent from an expired page (App\Exceptions\Handler::pageExpired); "reload" for the page's scripts
     'page_expired' => 'Die Seite war abgelaufen, deshalb wurde nichts gespeichert. Versuch es bitte noch einmal.',
     'page_expired_reload' => 'Die Seite war abgelaufen, deshalb wurde nichts gespeichert. Lade die Seite neu und versuch es noch einmal.',
+
+    // the page for an address that doesn't exist or can't be opened (views/errors/minimal)
+    'error_page' => [
+        404 => ['title' => 'Diese Seite gibt es nicht', 'text' => 'Vielleicht ist sie umgezogen, oder in der Adresse ist ein Fehler.'],
+        403 => ['title' => 'Du kannst diese Seite nicht öffnen', 'text' => 'Wenn du glaubst, dass das ein Fehler ist, frag deinen Tutor.'],
+        429 => ['title' => 'Zu viele Versuche', 'text' => 'Warte eine Minute und versuch es noch einmal.'],
+        500 => ['title' => 'Da ist etwas schiefgegangen', 'text' => 'Es liegt nicht an dir. Versuch es in ein paar Minuten noch einmal.'],
+        503 => ['title' => 'Wir sind gleich wieder da', 'text' => 'Wir verbessern Zedville gerade. Komm in ein paar Minuten wieder.'],
+        'back' => 'Zurück zu Zedville',
+    ],
 ];

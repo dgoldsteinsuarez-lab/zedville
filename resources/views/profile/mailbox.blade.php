@@ -51,7 +51,7 @@
                                                     <p class="text-xs leading-[18px] singlelineTxt">{{ Str::limit(html_entity_decode(\App\Support\Hybrid::side(strip_tags($mail->content), 'target'), ENT_QUOTES | ENT_HTML5), 100) }}</p>
                                                 </div>
                                                 <div class="datepanel text-xs text-[#5C5C5C]">
-                                                    <span class="time block">{{ $mail->created_at->isoFormat('LT') }}</span>
+                                                    <span class="time block">{{ $mail->created_at->format('H:i') }}</span>
                                                     <span class="date block">{{ $mail->created_at->shortDay() }}</span>
                                                 </div>
                                             </div>

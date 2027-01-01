@@ -53,6 +53,7 @@ return [
         'your_list' => 'Deine Einkaufsliste',
         'intro' => 'Finde diese Sachen, nichts anderes, und bleib im Budget. Dasselbe Produkt darf mehrmals zählen.',
         'range' => 'Diese Liste kostet zwischen :min Ƶ und :max Ƶ, je nachdem, was du wählst.',
+        'range_one' => 'Diese Liste kostet :cost Ƶ.',
         'budget' => 'Budget',
         'budget_left' => 'Noch übrig: :left Ƶ',
         'buy_at' => 'bei :shop',

@@ -80,11 +80,11 @@ return [
             'why' => 'Da la cifra y deja hablar a los dos lados.',
         ],
         'summer' => [
-            'head' => 'El paro baja {gracias a Oportunidad}',
+            'head' => 'El desempleo baja {gracias a Oportunidad}',
             'lines' => ['En junio había 3.000 personas menos sin trabajo que en mayo.', 'Los hoteles y los bares de playa buscan personal.'],
             'chart' => 'Personas sin trabajo', 'bars' => ['Mayo, hace 3 años', 'Junio, hace 3 años', 'Mayo, este año', 'Junio, este año'],
             'why' => 'Baja todos los veranos, gobierne quien gobierne, por los turistas.',
-            'fair' => 'El paro baja en 3.000 personas en junio, como todos los veranos',
+            'fair' => 'El desempleo baja en 3.000 personas en junio, como todos los veranos',
         ],
         'library' => [
             'head' => 'Las bibliotecas abrirán los sábados',
@@ -154,7 +154,7 @@ return [
             'fair' => 'El plan de Solidaridad sube la tasa de basura 3 Ƶ al mes',
         ],
         'steady' => [
-            'head' => 'El paro sigue en el 8 %, igual que hace un año',
+            'head' => 'El desempleo sigue en el 8 %, igual que hace un año',
             'lines' => ['Hay más empleo en el turismo y menos en las fábricas.', 'Los dos partidos dicen que debería ser más bajo.'],
             'why' => 'Casi nada ha cambiado, y eso es lo que dice.',
         ],
@@ -207,12 +207,12 @@ return [
             'head' => 'El billete de tren sube un 5 %',
             'lines' => ['El abono mensual pasa de 40 a 42 Ƶ.', '{El Gobierno habla de costes; Solidaridad, de un error.}'],
             'why' => 'Da el precio y lo que dice cada partido, sin opinar.',
-            'others' => ['free' => 'El tren empieza a pagarse solo', 'public' => 'Ir a trabajar vuelve a ser más caro'],
+            'others' => ['free' => 'El tren empieza a cubrir sus gastos', 'public' => 'Ir a trabajar, otra vez más caro'],
         ],
         'pool' => [
             'head' => 'Una piscina mejor, sin más impuestos',
             'lines' => ['Una empresa privada llevará la piscina municipal desde mayo.', '{El Estado, solo para lo necesario. Lo demás lo hacen mejor las empresas.}'],
-            'why' => 'Los dos partidos pagan la policía y los jueces. Pero solo Oportunidad quiere que el Estado haga poco más que eso.',
+            'why' => 'Los dos partidos quieren que el Estado pague la policía y los jueces. Pero solo Oportunidad quiere que haga poco más que eso.',
             'others' => ['public' => 'La piscina era de todos. ¿Y ahora?', 'daily' => 'Una empresa llevará la piscina municipal desde mayo'],
         ],
         'wage' => [

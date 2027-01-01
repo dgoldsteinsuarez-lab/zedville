@@ -11,7 +11,7 @@
         </ol>
         <div class="zb-task-foot">
             @if ($activity->until)
-                <span class="zb-small">{{ \App\Support\Hybrid::text('engagement.easy_until', fn ($l) => ['date' => \Carbon\Carbon::parse($activity->until)->locale($l)->isoFormat('LL')]) }}</span>
+                <span class="zb-small">{{ \App\Support\Hybrid::text('engagement.easy_until', fn ($l) => ['date' => \Carbon\Carbon::parse($activity->until)->locale($l)->longDate()]) }}</span>
             @endif
             @if ($link ?? false)
                 <a class="themeBtn" href="{{ $activity->studentUrl() }}">{{ $activity->startLabel() }} →</a>

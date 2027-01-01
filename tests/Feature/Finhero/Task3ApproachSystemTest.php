@@ -27,7 +27,7 @@ class Task3ApproachSystemTest extends TestCase
         $response = $this->actingAs($student)->get('/finhero/task-3');
 
         $response->assertOk();
-        $response->assertSee('Finhero Badge Points: up to 30');
+        $response->assertSee('FinHero Badge Points: up to 30');
     }
 
     public function test_default_reflects_the_ten_built_questions_not_the_docs_eleven(): void

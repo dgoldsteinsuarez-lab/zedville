@@ -3,7 +3,7 @@
 @php
     // "!" starts from the 1st: without it, opened on the 31st the mail pointed at the next month
     $statementMonth = !empty($month) ? \Carbon\Carbon::createFromFormat('!Y-m', $month) : \Carbon\Carbon::now()->startOfMonth()->subMonth();
-    $label = $statementMonth->copy()->locale(app()->getLocale())->isoFormat(__('transactions.month_year'));
+    $label = $statementMonth->copy()->locale(app()->getLocale())->monthYear();
     $statementUrl = route('bank.bank_statement_show', ['month' => $statementMonth->format('Y-m')]);
 @endphp
 
