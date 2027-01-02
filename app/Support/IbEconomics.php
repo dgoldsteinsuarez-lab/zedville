@@ -18,7 +18,7 @@ class IbEconomics
     /** Topic => [its name in the guide, HL only, its activities besides its graphs]. */
     public const TOPICS = [
         '1.1' => ['What is economics?', false, ['learn:game-cost']], // choice and opportunity cost
-        '1.2' => ['How do economists approach the world?', false, ['library:lib_advance_8', 'learn:game-proof']],
+        '1.2' => ['How do economists approach the world?', false, ['library:lib_advance_8', 'learn:game-proof', 'learn:game-swan']], // the two games: a proof, and the black swan that refutes
         '2.1' => ['Demand', false, ['task:task_14', 'library:lib_economist_1']],
         '2.2' => ['Supply', false, ['task:task_14', 'library:lib_economist_1']],
         '2.3' => ['Competitive market equilibrium', false, ['learn:game-domino', 'library:lib_advance_6', 'library:lib_economist_1']],

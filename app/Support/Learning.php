@@ -41,6 +41,7 @@ class Learning
         'game-freedom' => [[3, 4, 5], 7, 1, 'game-freedom'],
         'game-bubble' => [[3, 4, 5], 6, 1, 'game-bubble'],
         'game-machines' => [[1, 2, 3, 4, 5], 8, 1, 'game-machines'],
+        'game-swan' => [[1, 2, 3, 4, 5], 12, 1, 'game-swan'],
     ];
 
     /** The parts of Holistonomy's menu (named in holistonomy.parts) and the games of each. */
@@ -48,7 +49,7 @@ class Learning
         'world' => ['game-domino', 'game-routes', 'game-tariff', 'game-mine'],
         'firms' => ['game-share', 'game-patent', 'game-pact', 'game-machines'],
         'choose' => ['game-hours', 'game-cost', 'game-monthly'],
-        'future' => ['game-later', 'game-freedom', 'game-bubble'],
+        'future' => ['game-later', 'game-freedom', 'game-bubble', 'game-swan'],
         'city' => ['game-stop', 'game-proof'],
     ];
 

@@ -45,7 +45,7 @@ return [
     'depreciation_what' => 'So viel Wert verliert ein Gebrauchsgut durch Nutzung und Zeit. Pro Jahr etwa: Preis ÷ Nutzungsdauer.',
     'depreciation_what_hy' => 'Wertverlust pro Jahr: Preis ÷ Nutzungsdauer',
     // the frame beside it, and the links from the shop and the poster room
-    'frame' => 'Wähle dein Lieblingsposter',
+    'frame' => "Wähle dein Lieblings\u{AD}poster",
     'frame_yours' => 'Dein Lieblingsposter',
     'see' => 'Meinen Kleiderschrank ansehen',
     'in_closet' => 'Es ist schon in deinem Kleiderschrank.',

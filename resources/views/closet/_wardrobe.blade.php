@@ -101,7 +101,7 @@
     </div>
 </div>
 <style>
-    .wd.st { max-width: none; container-type: inline-size; color: #33443E; font-size: 15px; line-height: 1.4; }
+    .wd.st { max-width: none; container: wd / inline-size; color: #33443E; font-size: 15px; line-height: 1.4; }
     .wd-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-height: 40px; margin-bottom: 12px; } .wd-top .st-btn { padding: 7px 16px; font-size: 15px; }
     .st .wd-top h1, .st .wd-top h2 { margin: 0; font: 800 25px/1.2 "Manrope", "Open Sans", Inter, sans-serif; letter-spacing: -.01em; color: #0F2A22; text-transform: none; }
     .wd-count { padding: 4px 14px; border-radius: 99px; background: #E2F6EF; color: #016950; font: 700 14px/1.4 "Manrope", "Open Sans", Inter, sans-serif; }
@@ -137,11 +137,13 @@
     .wd-bubble dl .is-key { margin-top: 4px; padding: 6px 10px; border-radius: 12px; background: #E2F6EF; } .wd-bubble .is-key dt { color: #016950; font-weight: 700; } .wd-bubble .is-key dd { color: #016950; font-size: 16px; font-weight: 800; } .st .wd-bubble p { margin: 8px 0 0; font-size: 14px; }
     .wd-x { position: absolute; right: 9px; top: 9px; width: 30px; height: 30px; border: 0; border-radius: 99px; background: #E9F1EE; color: #016950; font: 800 14px/1 "Manrope", "Open Sans", Inter, sans-serif; cursor: pointer; }
 
+    .wd-ask { container: wd-ask / inline-size; }
     .wd-side { padding: 15px 17px 13px; border: 1px solid #D9E4E0; border-radius: 26px; background: linear-gradient(170deg, #F3FAFF, #F2FBF6); }
     .st .wd-side h2 { margin: 0; font: 800 20px/1.2 "Manrope", "Open Sans", Inter, sans-serif; color: #0F2A22; text-transform: none; text-wrap: balance; } .st .wd-side p { margin: 5px 0 0; }
     .wd-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 11px 0 8px; }
     .wd-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 8px 7px 8px; border: 2px solid #DCE8E4; border-radius: 18px; background: #fff; color: #33443E; text-align: center; font-size: 13.5px; line-height: 1.3; transition: transform .15s, border-color .15s; } .wd-card:hover, .wd-card:focus-visible { transform: translateY(-3px); border-color: #00A47D; color: #33443E; }
     .wd-card > img { width: 56px; height: 56px; object-fit: contain; } .is-hybrid .wd-card > img { width: 46px; height: 46px; } .wd-card > b { font: 800 14.5px/1.2 "Manrope", "Open Sans", Inter, sans-serif; color: #0F2A22; } .wd-card > span { display: block; } .wd-card strong { display: block; font: 800 17px/1.25 "Manrope", "Open Sans", Inter, sans-serif; color: #0F2A22; }
+    .wd-card > b { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
     .wd-card > i { position: absolute; right: 8px; top: -8px; padding: 1px 9px; border-radius: 99px; background: #E2F6EF; color: #016950; font: 700 12px/1.5 "Manrope", "Open Sans", Inter, sans-serif; }
     .wd-ask .wd-after, .wd-ask .wd-says, .wd-ask .wd-want, .wd-ask.is-answered .wd-before, .wd-ask.is-answered .wd-how { display: none; } .wd-ask.is-answered .wd-after, .wd-ask.is-answered .wd-says, .wd-ask.is-answered .wd-want { display: block; }
     .wd-card.is-best { border-color: #00A47D; background: #EAF9F3; } .wd-card.is-best strong { color: #016950; } .wd-card.is-best::before { content: "✓"; position: absolute; left: -7px; top: -7px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 99px; background: #00A47D; color: #fff; font: 800 15px/1 "Manrope", "Open Sans", Inter, sans-serif; }
@@ -150,13 +152,18 @@
     .st .wd-list { display: grid; gap: 7px; max-height: calc(100svh - 370px); min-height: 200px; margin: 12px 0 10px; padding: 0; overflow-y: auto; list-style: none; } .wd-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.35; } .wd-list img { width: 40px; height: 40px; object-fit: contain; flex: none; } .wd-list b { display: block; color: #0F2A22; }
 
     /* beside the drawing, each card has its picture on the left */
-    @container (min-width: 981px) {
+    @container wd (min-width: 981px) {
         .wd-ask .wd-card { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-content: center; column-gap: 8px; min-height: 96px; text-align: left; }
         .wd-ask .wd-card > img { grid-row: 1 / 4; align-self: center; width: 58px; height: 58px; } .wd-card > b, .wd-card > span { grid-column: 2; }
     }
+    /* in a tall window that panel is narrow: the last line of each card takes its whole width */
+    @container wd (min-width: 981px) { @container wd-ask (max-width: 340px) {
+        .wd-ask .wd-card { grid-template-columns: 38px minmax(0, 1fr); column-gap: 7px; padding: 8px 7px; } .wd-ask .wd-card > img { grid-row: 1 / 3; width: 38px; height: 38px; } .wd-card > b { font-size: 13.5px; }
+        .wd-ask:not(.is-answered) .wd-before, .wd-ask.is-answered .wd-after { display: contents; } .wd-before > strong, .wd-after > span { grid-column: 2; } .wd-before > span, .wd-after > strong { grid-column: 1 / 3; }
+    } }
     /* narrower: the question below, and on a phone the drawing slides sideways */
-    @container (max-width: 980px) { .st .wd-terms { gap: 8px; } .wd-terms > div { padding: 8px 10px; } .wd-in { grid-template-columns: minmax(0, 1fr); } .wd-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @container (max-width: 620px) { .st .wd-terms { grid-template-columns: 1fr; } .wd-scene { width: 660px; } .wd-cards { grid-template-columns: 1fr 1fr; } .wd-side { padding: 16px 14px; } }
+    @container wd (max-width: 980px) { .st .wd-terms { gap: 8px; } .wd-terms > div { padding: 8px 10px; } .wd-in { grid-template-columns: minmax(0, 1fr); } .wd-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @container wd (max-width: 620px) { .st .wd-terms { grid-template-columns: 1fr; } .wd-scene { width: 660px; } .wd-cards { grid-template-columns: 1fr 1fr; } .wd-side { padding: 16px 14px; } }
     @media (prefers-reduced-motion: reduce) { .wd-bubble, .wd-card.is-called { animation: none; } .wd .wd-thing img { transition: none; } }
 </style>
 <script>

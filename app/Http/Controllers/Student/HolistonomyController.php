@@ -23,6 +23,7 @@ use App\Support\Pact;
 use App\Support\Patents;
 use App\Support\PlacePicture;
 use App\Support\Shares;
+use App\Support\Swan;
 use App\Support\Tariffs;
 use App\Support\TradeRoutes;
 use Illuminate\Http\Request;
@@ -152,6 +153,12 @@ class HolistonomyController extends Controller
     private function cost(): array
     {
         return ['game' => Cost::all(Auth::user(), Level::order(Auth::user()))];
+    }
+
+    /** Did you see it coming?: five days without banks, on a copy of the student's account, and the black swan. */
+    private function swan(): array
+    {
+        return ['game' => Swan::all(Auth::user(), Level::order(Auth::user()))];
     }
 
     /** A treat every month: a purchase that the bank repeats, chosen after seeing what it comes to. */
