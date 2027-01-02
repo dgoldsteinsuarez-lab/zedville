@@ -8,6 +8,7 @@ use App\Models\SchoolClass;
 use App\Models\Transaction1;
 use App\Models\User;
 use App\Services\LearningActivities;
+use App\Support\AutomationCourses;
 use App\Support\Hybrid;
 use App\Support\Learning;
 use App\Support\Money;
@@ -203,6 +204,23 @@ class SwanTest extends TestCase
         $this->assertNotEmpty($activity);
         $this->assertStringNotContainsString('<form', $activity[0]);
         $this->assertSame(1, substr_count(file_get_contents(resource_path('views/education/holistonomy/swan.blade.php')), 'zgPiece('));
+    }
+
+    /** Daniel, 2027-01-02: «no hace falta que cambies trade routes, deja esto para todos como opcional». */
+    public function test_the_automation_gives_it_once_in_each_course_and_always_as_optional(): void
+    {
+        foreach ([1, 2] as $order) {
+            foreach (array_keys(AutomationCourses::names($order)) as $course) {
+                foreach (array_keys(AutomationCourses::VISITS) as $minutes) {
+                    $given = array_filter(array_map(fn ($n) => AutomationCourses::month($order, $course, $n, $minutes)['learn:game-swan'] ?? null, range(1, 10)));
+                    $this->assertSame(['optional'], array_values($given), "level $order, $course, $minutes minutes");
+                }
+            }
+        }
+        // and what was Required before it came still is
+        $this->assertSame('required', AutomationCourses::month(1, AutomationCourses::FIRST, 10, 60)['learn:game-routes']);
+        $second = AutomationCourses::month(2, AutomationCourses::PISA, 9, 60);
+        $this->assertSame(['required', 'required'], [$second['task:task_17'], $second[AutomationCourses::MATCH]]);
     }
 
     public function test_it_opens_for_every_level_and_its_last_screen_makes_it_done(): void

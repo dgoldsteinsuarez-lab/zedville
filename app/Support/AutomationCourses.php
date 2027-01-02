@@ -29,6 +29,9 @@ use App\Services\BadgeCalculatorService;
  * simple words or mixed with English; something to play of that month is then Optional in its place (TALKS). The Kiosk's
  * newspapers are Required every two or three months, and the elections in the middle of the Rookie's second year (Daniel, the same day).
  *
+ * A new game goes in as Optional and moves nothing (Daniel, 2027-01-02, about the black swan: «no hace falta que cambies
+ * trade routes, deja esto para todos como opcional»).
+ *
  * And half a year (Daniel, 2026-12-26: «si empiezo con una escuela o grado a partir de febrero, solo el segundo
  * semestre, ¿cómo podríamos hacerlo?»): the essentials in five or six months. When a class has fewer months than its
  * course, the last one is still the course's last, which leaves time for the final exam (numbers()).
@@ -147,7 +150,7 @@ class AutomationCourses
                 7 => ['library:lib_junior_7' => 30, self::CHARGES => 0, 'learn:game-pact' => 30, 'task:task_24' => 45, 'learn:maths-statement' => 60, self::BASKET => 60, 'library:lib_rookie_4' => 0, self::FRIEND => 0, self::FAKE => 0, self::HISTORY => 0, 'learn:news-line-1' => 30],
                 8 => ['task:task_4' => 30, 'library:lib_junior_8' => 30, 'learn:pisa-bills' => 45, 'learn:game-cost' => 30, self::PRICES => 0, 'library:lib_rookie_5' => 60, 'learn:talk-lost' => 0, self::MATCH => 0, self::BASKET => 0, self::FRIEND => 60],
                 9 => ['library:lib_junior_9' => 30, self::HISTORY => 30, self::FAKE => 30, 'learn:game-machines' => 30, 'learn:talk-fraud' => 0, 'library:lib_int_8' => 45, 'learn:pisa-pin' => 45, 'learn:maths-vat' => 60, self::MATCH => 60, self::BASKET => 0, self::NEW_YORK => 0, self::LONDON => 0],
-                10 => ['library:lib_junior_10' => 30, 'learn:maths-currency' => 30, self::JOURNEY => 30, self::GIFT => 30, 'learn:maths-pisa' => 45, 'learn:game-swan' => 60, 'learn:game-routes' => 0, 'task:task_32' => 0, self::BASKET => 60, self::MATCH => 0, self::LONDON => 0, self::PRICES => 0, 'learn:news-bias-2' => 30],
+                10 => ['library:lib_junior_10' => 30, 'learn:maths-currency' => 30, self::JOURNEY => 30, self::GIFT => 30, 'learn:maths-pisa' => 45, 'learn:game-routes' => 60, 'learn:game-swan' => 0, 'task:task_32' => 0, self::BASKET => 60, self::MATCH => 0, self::LONDON => 0, self::PRICES => 0, 'learn:news-bias-2' => 30],
             ],
             // five months, and a sixth one for the schools that have it
             self::HALF => [
@@ -181,7 +184,7 @@ class AutomationCourses
                 6 => ['library:lib_int_11' => 30, 'learn:maths-excess' => 30, 'learn:talk-bike' => 0, 'learn:game-mine' => 45, 'library:lib_int_13' => 60, self::CHARGES => 60, 'task:task_26' => 0, self::HISTORY => 0],
                 7 => ['learn:pisa-insurance' => 30, 'library:lib_int_8' => 30, self::FRIEND => 30, 'learn:pisa-pin' => 45, self::MATCH => 45, 'learn:game-domino' => 60, 'learn:game-pact' => 0, 'task:task_29' => 0, self::PARIS => 0, self::LONDON => 0],
                 8 => ['library:lib_int_10' => 30, 'learn:pisa-risk' => 30, self::BASKET => 0, 'learn:game-share' => 45, 'learn:pisa-online' => 60, self::ALPS => 60, self::CANADA => 60, 'learn:maths-shares' => 0, 'task:task_30' => 0, 'learn:news-bias-3' => 30],
-                9 => ['learn:maths-compound' => 30, 'learn:pisa-scams' => 30, self::HISTORY => 30, self::FAKE => 30, 'learn:talk-fraud' => 0, 'library:lib_int_4' => 45, 'learn:game-domino' => 45, 'learn:game-swan' => 60, 'task:task_17' => 0, self::MATCH => 0, self::BASKET => 0],
+                9 => ['learn:maths-compound' => 30, 'learn:pisa-scams' => 30, self::HISTORY => 30, self::FAKE => 30, 'learn:talk-fraud' => 0, 'library:lib_int_4' => 45, 'learn:game-domino' => 45, 'task:task_17' => 60, self::MATCH => 60, 'learn:game-swan' => 0, self::BASKET => 0],
                 // Daniel, 2026-12-29: «libertad financiera ... se tendría que añadir al segundo año ... al final»
                 10 => ['learn:game-freedom' => 30, 'learn:pisa-debt' => 45, 'task:task_7' => 60, self::FRIEND => 60, self::BASKET => 0, 'learn:game-routes' => 0, self::LONDON => 0, 'learn:news-bias-4' => 0],
             ],
